@@ -8,7 +8,7 @@
 (() => {
   'use strict';
   const KG = window.KG = window.KG || {};
-  KG.VERSION = '0.1';
+  KG.VERSION = '0.2';
   const W = 1920, H = 1080;
   const stage = document.getElementById('stage'), cv = document.getElementById('c'), ctx = cv.getContext('2d');
   const qs = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
