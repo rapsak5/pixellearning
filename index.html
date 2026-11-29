@@ -196,6 +196,10 @@ p{margin:0}
 .ans{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .ans button{min-width:64px;min-height:48px;border-radius:12px;border:3px solid var(--navy);background:#fff;font-weight:900;font-size:18px;box-shadow:0 4px 0 var(--navy)}
 .ans button.no{background:var(--red);color:#fff}
+.lamps{display:flex;gap:6px;justify-content:center}
+.lamps button{width:46px;height:58px;border:0;background:none;padding:4px;cursor:pointer;filter:grayscale(1) brightness(.6);transition:filter .15s,transform .15s}
+.lamps button.on{filter:drop-shadow(0 0 8px #FFC83D);transform:translateY(-4px)}
+.lamps button.fade{animation:blink .25s steps(2) infinite}
 .slide{width:100%;max-width:260px;appearance:none;-webkit-appearance:none;height:52px;border-radius:26px;background:linear-gradient(90deg,var(--gold) var(--v,0%),#F3E2B8 var(--v,0%));border:3px solid var(--navy)}
 .slide::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--navy);border:4px solid var(--gold);cursor:grab}
 .slide::-moz-range-thumb{width:46px;height:46px;border-radius:50%;background:var(--navy);border:4px solid var(--gold);cursor:grab}
@@ -322,7 +326,7 @@ body.bit,body.bit *{font-family:Silkscreen,monospace!important;letter-spacing:0!
 .hero a,.hero button{cursor:pointer}
 .strip{cursor:pointer}
 .strip.rewind .reel{animation-play-state:running!important}
-.visitor{position:fixed;z-index:70;border:0;background:none;padding:6px;cursor:pointer;width:68px;height:68px;touch-action:manipulation}
+.visitor{position:fixed;z-index:70;border:0;background:none;padding:6px;cursor:pointer;width:58px;height:58px;touch-action:manipulation}
 .visitor svg{width:100%;height:100%;display:block}
 .v-bug{bottom:4px;left:-80px;animation:crawl 10s linear forwards}
 @keyframes crawl{to{transform:translateX(calc(100vw + 160px))}}
@@ -440,7 +444,7 @@ html{scroll-behavior:auto}
 </div>
 <div class="chest" id="c2" data-panel="p2">
 <span class="box" data-chest></span><h3>Sådan gør vi</h3>
-<div class="task"><span class="lbl">Hvor mange baner har odderen?</span><div class="ans" id="ans"><button data-a="3">3</button><button data-a="9">9</button><button data-a="99">99</button></div></div>
+<div class="task"><span class="lbl">Tænd alle fem pærer</span><div class="lamps" id="lamps"><button aria-label="Pære 1"></button><button aria-label="Pære 2"></button><button aria-label="Pære 3"></button><button aria-label="Pære 4"></button><button aria-label="Pære 5"></button></div></div>
 </div>
 <div class="chest" id="c3" data-panel="p3">
 <span class="box" data-chest></span><h3>Kontakt</h3>
@@ -645,7 +649,7 @@ if($$('.chest.open').length===3)toast('Skatten er din','Alle tre kister er åbne
 {const box=$('#catch'),bug=$('#bug');const hop=()=>{const W=box.clientWidth-44,H=box.clientHeight-44;bug.style.left=Math.floor(Math.random()*Math.max(1,W))+'px';bug.style.top=Math.floor(Math.random()*Math.max(1,H))+'px'};hop();
 let bt=setInterval(()=>{if(!$('#c1').classList.contains('open'))hop();else clearInterval(bt)},reduce?2200:850);
 bug.addEventListener('click',e=>{clearInterval(bt);openChest('c1',e.clientX,e.clientY)})}
-$$('#ans button').forEach(b=>b.addEventListener('click',e=>{if(b.dataset.a==='9')openChest('c2',e.clientX,e.clientY);else{b.classList.add('no');toast('Prøv igen','Se på odderens kort øverst','star')}}));
+$$('#lamps button').forEach(b=>{b.innerHTML=LOGO;b.addEventListener('click',e=>{clearTimeout(b._t1);clearTimeout(b._t2);b.classList.remove('fade');b.classList.add('on');b._t1=setTimeout(()=>b.classList.add('fade'),1400);b._t2=setTimeout(()=>b.classList.remove('on','fade'),2200);if($$('#lamps button.on').length===5)openChest('c2',e.clientX,e.clientY)})});
 $('#unlock').addEventListener('input',e=>{const v=+e.target.value;e.target.style.setProperty('--v',v+'%');if(v>=97)openChest('c3')});
 $('#key').addEventListener('click',()=>{['c1','c2','c3'].forEach(openChest);secret('snyd','Du brugte nøglen. Snyd tæller også')});
 
@@ -864,8 +868,8 @@ const VCOIN=[".XXXX.","XGGGGX","XGHGGX","XGHGGX","XGGGGX",".XXXX."];
 const bmap={X:C.red,W:'#fff'},fmap={W:'#fff',B:'#8FD3FF',E:N,O:C.gold},cmap={X:C.gold2,G:C.gold,H:C.pale};
 let vis=null,squash=0;
 const visit=()=>{if(reduce||document.hidden||vis)return;const r=Math.random(),b=document.createElement('button');b.className='visitor';let frames=null,map,kind;
-if(r<.45){kind='bug';frames=VBUG;map=bmap;b.classList.add('v-bug');b.setAttribute('aria-label','En fejl. Tryk for at fange den')}
-else if(r<.75){kind='bird';frames=VBIRD;map=fmap;b.classList.add('v-bird');b.style.top=(12+Math.random()*30)+'vh';b.setAttribute('aria-label','En fugl. Tryk på den')}
+if(r<.2){kind='bug';frames=VBUG;map=bmap;b.classList.add('v-bug');b.setAttribute('aria-label','En fejl. Tryk for at fange den')}
+else if(r<.42){kind='bird';frames=VBIRD;map=fmap;b.classList.add('v-bird');b.style.top=(5+Math.random()*7)+'vh';b.setAttribute('aria-label','En fugl. Tryk på den')}
 else{kind='coin';map=cmap;b.classList.add('v-coin');b.style.left=(15+Math.random()*60)+'vw';b.setAttribute('aria-label','En mønt. Tryk for at tage den')}
 b.innerHTML=pxSVG(frames?frames[0]:VCOIN,map);let f=0;const flap=frames?setInterval(()=>{f^=1;if(!b.classList.contains('hit'))b.innerHTML=pxSVG(frames[f],map)},kind==='bird'?180:240):0;
 const done=()=>{clearInterval(flap);b.remove();vis=null};b.addEventListener('animationend',e=>{if(e.target===b)done()});
@@ -874,8 +878,8 @@ if(kind==='bug'){sparks(x,y,10,[C.red,'#fff',C.pale]);blip(220,.18,'square',-160
 else if(kind==='bird'){confetti(x,y,14);tune([1568,1976,1568,2349],70);addXP(5,x,y);secret('fugl','Du fik fat i fuglen')}
 else{sparks(x,y,12);tune([988,1319]);addXP(5,x,y)}setTimeout(done,450)});
 document.body.appendChild(b);vis=b};
-(function loop(){setTimeout(()=>{visit();loop()},vis?4000:13000+Math.random()*10000)})();
-setTimeout(visit,6000);
+(function loop(){setTimeout(()=>{visit();loop()},vis?6000:35000+Math.random()*25000)})();
+setTimeout(visit,20000);
 if(/[?&]bot\b/.test(location.search))window.__liv={visit,sparks,wave};
 }
 
