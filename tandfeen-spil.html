@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tandfeen | PixelLearning</title>
+<meta name="description" content="Tandfeen flyver gennem natten, samler mælketænder og bringer dem hjem til Tandslottet. Bygget til børn i venteværelset, også dem der ikke kan læse endnu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 9 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23FFE9A8%27 d=%27M2 0h5v1h-5zM1 1h7v1h-7zM0 2h9v4h-9zM1 6h7v1h-7zM2 7h5v1h-5z%27/%3E%3Cpath fill=%27%23FFC83D%27 d=%27M1 4h7v2h-7zM2 6h5v1h-5z%27/%3E%3Cpath fill=%27%238A93B8%27 d=%27M2 8h5v1h-5zM2 10h5v1h-5z%27/%3E%3Cpath fill=%27%235A6390%27 d=%27M2 9h5v1h-5zM3 11h3v1h-3z%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1C2357">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#1E2A5A;--navy2:#141D42;--navy3:#2B3A7A;--gold:#FFC83D;--gold2:#E0A100;--pale:#FFE9A8;--cream:#FFF6D6;--mist:#EEF1FA;--slate:#8A93B8;--slate2:#5A6390;--red:#E2475B}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--navy);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:20px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.px{font-family:Silkscreen,monospace}
+.nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:4px solid var(--navy2)}
+.nav .wrap{display:flex;align-items:center;gap:12px 18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:23px;flex:none}
+.logo svg{width:22px;height:30px}
+.logo b{font-weight:900}.logo em{font-style:normal;font-weight:600;color:var(--gold)}
+.nav .back{margin-left:auto;font-weight:800;text-decoration:none;padding:9px 12px;border-radius:10px}
+.nav .back:hover{background:var(--navy3);color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:10px 22px;border-radius:14px;border:3px solid var(--navy2);background:var(--gold);color:var(--navy);font-weight:900;font-size:17px;text-decoration:none;box-shadow:0 5px 0 var(--navy2);transition:transform .12s,box-shadow .12s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--navy2)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--navy2)}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.chip{display:inline-flex;align-items:center;gap:7px;font:700 13px/1 Silkscreen,monospace;padding:7px 10px;border-radius:8px;background:var(--navy3);color:#fff;white-space:nowrap}
+.chip.live{background:var(--gold);color:var(--navy)}
+.hero{background:var(--navy);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 48px;align-items:center}
+.hero h1{font-size:clamp(38px,5vw,64px);margin:14px 0}
+.hero .tag{color:var(--pale);font-weight:800}
+.hero .pitch{color:#DCE1F5;font-size:18px;margin:14px 0 22px;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.shot{border:8px solid var(--gold);border-radius:18px;overflow:hidden;background:var(--navy2);box-shadow:0 10px 0 var(--navy2)}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated}
+.smooth{image-rendering:auto!important}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fact{background:var(--cream);border:3px solid var(--navy);border-radius:16px;padding:16px;box-shadow:5px 5px 0 var(--navy)}
+.fact b{display:block;font:700 13px Silkscreen,monospace;color:var(--slate2);margin-bottom:6px}
+.fact span{font-weight:800;font-size:17px}
+.mist{background:var(--mist)}
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.world{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:18px}
+.world h3{font-size:22px;margin-bottom:10px}
+.world ol{margin:0;padding-left:1.4em;display:grid;gap:4px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.gal figure{margin:0;display:grid;gap:8px}
+.gal button{padding:0;border:5px solid var(--navy);border-radius:14px;overflow:hidden;background:var(--navy);cursor:zoom-in;transition:transform .15s}
+.gal button:hover{transform:translateY(-4px) rotate(-.5deg)}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated}
+.gal figcaption{font-size:15px;color:var(--slate2);font-weight:700}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.steps li{border-radius:16px;padding:16px;border:3px solid var(--navy);background:#fff;display:grid;gap:6px;align-content:start}
+.steps li.done{background:var(--cream)}
+.steps li.next{background:var(--gold)}
+.steps li.todo{border-style:dashed;color:var(--slate2)}
+.steps .d{font:700 13px Silkscreen,monospace}
+.steps strong{font-size:19px}
+.steps span{font-size:15px}
+.dark{background:var(--navy);color:#fff}
+.dark h2{color:#fff}
+.sounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.sounds button{min-height:64px;border-radius:14px;border:0;background:var(--navy3);color:#fff;font:800 16px Nunito,system-ui,sans-serif;display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;box-shadow:0 5px 0 var(--navy2);text-align:left}
+.sounds button:active,.sounds button.on{transform:translateY(4px);box-shadow:0 1px 0 var(--navy2);background:var(--gold);color:var(--navy)}
+.sounds svg{width:28px;height:28px;flex:none}
+.note{margin-top:14px;color:#C9D0EC;font-size:15px}
+.learn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.learn li{background:#fff;border:3px solid var(--navy);border-radius:14px;padding:14px 16px;font-weight:700}
+.learn small{display:block;color:var(--slate2);font-weight:600;margin-top:4px}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.pbox{border:3px solid var(--navy);border-radius:18px;padding:20px;background:#fff;box-shadow:6px 6px 0 var(--navy)}
+.pbox.main{background:var(--cream);box-shadow:6px 6px 0 var(--gold)}
+.pbox b{font:700 13px Silkscreen,monospace;color:var(--slate2)}
+.pbox .amt{font-size:clamp(34px,4vw,48px);font-weight:900;line-height:1.05;margin:6px 0;white-space:nowrap}
+.pbox .amt small{font-size:.42em}
+.pbox p{font-size:16px}
+.pbox.go{background:var(--navy);color:#fff;display:grid;gap:12px;align-content:center}
+footer{background:var(--navy2);color:#C9D0EC;padding:26px max(5vw,16px)}
+footer .wrap{display:flex;gap:14px 30px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer a{font-weight:700;text-decoration:none;padding:6px}
+footer a:hover{color:var(--gold)}
+dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw)}
+dialog::backdrop{background:rgba(10,15,40,.85)}
+dialog img{border:6px solid var(--gold);border-radius:14px;image-rendering:pixelated;width:100%}
+dialog p{color:#fff;font-weight:800;margin-top:10px;text-align:center}
+dialog button{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:var(--navy);font:900 22px Nunito,sans-serif;cursor:pointer}
+
+.sec{position:relative;background:var(--bg,#fff);color:var(--fg,var(--navy));padding-top:clamp(48px,6vw,84px)}
+.sec::before{content:"";position:absolute;left:0;right:0;top:-15px;height:16px;background:var(--bg,#fff);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' shape-rendering='crispEdges'%3E%3Cpath d='M0 16V8h8V0h8v8h8v8z'/%3E%3C/svg%3E") 0 0/32px 16px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' shape-rendering='crispEdges'%3E%3Cpath d='M0 16V8h8V0h8v8h8v8z'/%3E%3C/svg%3E") 0 0/32px 16px repeat-x;z-index:1}
+.sec h2{display:flex;align-items:center;gap:14px;padding-right:96px}
+.sec h2 .ic{width:46px;height:46px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--icbg,var(--g-main));color:var(--icfg,#fff);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.sec h2 .ic svg{width:26px;height:26px}
+.badge{position:absolute;right:max(4vw,14px);top:clamp(26px,3vw,44px);width:clamp(62px,7vw,84px);aspect-ratio:1;border-radius:50%;background:var(--g-acc);border:4px solid var(--g-dark);box-shadow:0 5px 0 var(--g-dark);display:grid;place-items:center;transform:rotate(var(--rot,-6deg));animation:bob 3.2s ease-in-out infinite;z-index:2;cursor:pointer}
+.badge svg{width:84%;height:84%}
+.badge:hover{animation:wig .4s}
+@keyframes bob{50%{transform:rotate(var(--rot,-6deg)) translateY(-5px)}}
+@keyframes wig{25%{transform:rotate(10deg) scale(1.08)}75%{transform:rotate(-10deg) scale(1.08)}}
+.s-hero{--bg:var(--g-dark);--fg:#fff}
+.s-facts{--bg:var(--g-light)}
+.s-worlds{--bg:var(--g-main);--fg:#fff;--icbg:var(--g-acc);--icfg:var(--g-accfg)}
+.s-mood{--bg:#fff}
+.s-proc{--bg:var(--g-soft);--icbg:var(--g-dark)}
+.s-lyd{--bg:var(--g-dark);--fg:#fff;--icbg:var(--g-acc);--icfg:var(--g-accfg)}
+.s-viden{--bg:var(--g-light);--icbg:var(--g-acc);--icfg:var(--g-accfg)}
+.s-pris{--bg:var(--navy);--fg:#fff;--icbg:var(--gold);--icfg:var(--navy)}
+.s-pris .badge{background:var(--gold);border-color:var(--navy2);box-shadow:0 5px 0 var(--navy2)}
+.s-hero{padding-top:clamp(36px,5vw,72px)}
+.s-hero::before{display:none}
+.s-hero .shot{border-color:var(--g-acc);box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.s-hero .hhead{width:64px;height:64px;border-radius:50%;background:var(--g-acc);border:4px solid #fff;display:inline-grid;place-items:center;vertical-align:middle}
+.s-hero .hhead svg{width:84%;height:84%}
+.s-hero .btn{background:var(--g-acc);color:var(--g-accfg)}
+.s-hero .btn.ghost{background:transparent;color:#fff}
+.s-hero .chip{background:rgba(255,255,255,.14)}
+.s-hero .chip.live{background:var(--g-acc);color:var(--g-accfg)}
+.fact{background:#fff;border-color:var(--g-dark);box-shadow:5px 5px 0 var(--g-main)}
+.fact b{color:var(--g-main)}
+.s-worlds .world{color:var(--navy);border-color:var(--g-dark);box-shadow:5px 5px 0 var(--g-dark)}
+.s-worlds .world h3{color:var(--g-main)}
+.s-worlds .world:nth-child(2) h3{color:var(--g-dark)}
+.s-mood .gal button{border-color:var(--g-main)}
+.s-mood .gal figure:nth-child(3n+2) button{border-color:var(--g-acc)}
+.s-mood .gal figure:nth-child(3n) button{border-color:var(--g-dark)}
+.steps li{border-color:var(--g-dark)}
+.steps li.done{background:#fff}
+.steps li.next{background:var(--g-acc);color:var(--g-accfg)}
+.steps li.done .d::before{content:"¹3  ";color:var(--g-main)}
+.s-lyd .sounds button{background:rgba(255,255,255,.12);box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.s-lyd .sounds button:nth-child(3n+1) svg{color:var(--g-acc)}
+.s-lyd .sounds button.on{background:var(--g-acc);color:var(--g-accfg)}
+.s-lyd .note{color:rgba(255,255,255,.75)}
+.s-viden .learn li{border-color:var(--g-dark);border-left:10px solid var(--g-main)}
+.s-viden .learn li:nth-child(even){border-left-color:var(--g-acc)}
+.s-pris .pbox{color:var(--navy)}
+.s-pris .pbox.go{background:var(--g-main);color:#fff;border-color:#fff;box-shadow:6px 6px 0 var(--gold)}
+footer{position:relative}
+@media(max-width:600px){.sec h2{padding-right:70px}.badge{width:56px;border-width:3px}}
+@media(prefers-reduced-motion:reduce){.badge{animation:none}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.price{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--g-dark:#1C2357;--g-main:#5865F2;--g-acc:#F06A9B;--g-light:#EEF0FF;--g-soft:#FFE3EE;--g-accfg:#1C2357}</style>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="logo" href="/" aria-label="PixelLearning, til forsiden"><svg viewBox="0 0 9 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FFE9A8" d="M2 0h5v1h-5zM1 1h7v1h-7zM0 2h9v4h-9zM1 6h7v1h-7zM2 7h5v1h-5z"/><path fill="#FFC83D" d="M1 4h7v2h-7zM2 6h5v1h-5z"/><path fill="#8A93B8" d="M2 8h5v1h-5zM2 10h5v1h-5z"/><path fill="#5A6390" d="M2 9h5v1h-5zM3 11h3v1h-3z"/></svg><span><b>Pixel</b><em>Learning</em></span></a><a class="back" href="/">Alle spil</a></div></header>
+<section class="hero band sec s-hero"><div class="wrap">
+<div>
+<div class="chips"><span class="hhead" data-head></span><span class="chip live">Moodboards klar</span><span class="chip">Til børn</span></div>
+<h1>Tandfeen</h1>
+<p class="tag">Lavet som forslag til en tandklinik</p>
+<p class="pitch">Tandfeen flyver gennem natten, samler mælketænder og bringer dem hjem til Tandslottet. Bygget til børn i venteværelset, også dem der ikke kan læse endnu.</p>
+<div class="cta"><a class="btn" href="/#kort">Vil I have spillet bygget?</a><a class="btn ghost" href="#moodboards">Se moodboards</a></div>
+</div>
+<div class="shot"><img src="/img/tand-start.png" alt="Startskærm A: natten over byen" class="" width="1280" height="720"></div>
+</div></section>
+<section class="band sec s-facts"><span class="badge" data-head style="--rot:-6deg" title="Hej!"></span><div class="wrap"><h2><span class="ic"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/></svg></span>Spillet kort</h2><div class="facts"><div class="fact"><b>Baner</b><span>9 baner i 3 verdener</span></div><div class="fact"><b>Styring</b><span>Swipe op og ned. Tap drysser feestøv</span></div><div class="fact"><b>Liv</b><span>Tre stjerner</span></div><div class="fact"><b>Quiz</b><span>Spørgsmål læses op, svarene er billeder</span></div></div></div></section>
+<section class="band sec s-worlds"><span class="badge" data-head style="--rot:-7deg" title="Hej!"></span><div class="wrap"><h2><span class="ic"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/></svg></span>Verdener og baner</h2><div class="worlds"><div class="world"><h3>Hjemme</h3><ol><li>Badeværelset (øvebane)</li><li>Børneværelset</li><li>Over tagene</li></ol></div><div class="world"><h3>Byen om natten</h3><ol><li>Amagerbrogade</li><li>Frederiksberg Allé</li><li>Søerne</li></ol></div><div class="world"><h3>Feernes land</h3><ol><li>Slikskoven</li><li>Sodavandssøen</li><li>Tandslottet</li></ol></div></div></div></section>
+<section class="band sec s-mood" id="moodboards"><span class="badge" data-head style="--rot:6deg" title="Hej!"></span><div class="wrap"><h2><span class="ic"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/></svg></span>Moodboards</h2><div class="gal"><figure><button data-zoom="Startskærm A: natten over byen" aria-label="Vis større: Startskærm A: natten over byen"><img src="/img/tand-start.png" alt="Startskærm A: natten over byen" class="" loading="lazy" width="1280" height="720"></button><figcaption>Startskærm A: natten over byen</figcaption></figure><figure><button data-zoom="Startskærm B: puden er startknappen" aria-label="Vis større: Startskærm B: puden er startknappen"><img src="/img/tand-pude.png" alt="Startskærm B: puden er startknappen" class="" loading="lazy" width="1280" height="720"></button><figcaption>Startskærm B: puden er startknappen</figcaption></figure><figure><button data-zoom="Startskærm C: vælg din tandfe" aria-label="Vis større: Startskærm C: vælg din tandfe"><img src="/img/tand-vaelg.png" alt="Startskærm C: vælg din tandfe" class="" loading="lazy" width="1280" height="720"></button><figcaption>Startskærm C: vælg din tandfe</figcaption></figure><figure><button data-zoom="Badeværelset: øvebanen" aria-label="Vis større: Badeværelset: øvebanen"><img src="/img/tand-bad.png" alt="Badeværelset: øvebanen" class="" loading="lazy" width="1280" height="720"></button><figcaption>Badeværelset: øvebanen</figcaption></figure><figure><button data-zoom="Byen om natten" aria-label="Vis større: Byen om natten"><img src="/img/tand-byen.png" alt="Byen om natten" class="" loading="lazy" width="1280" height="720"></button><figcaption>Byen om natten</figcaption></figure><figure><button data-zoom="Slikskoven med Tandslottet forude" aria-label="Vis større: Slikskoven med Tandslottet forude"><img src="/img/tand-slik.png" alt="Slikskoven med Tandslottet forude" class="" loading="lazy" width="1280" height="720"></button><figcaption>Slikskoven med Tandslottet forude</figcaption></figure><figure><button data-zoom="Quizzen med billedsvar" aria-label="Vis større: Quizzen med billedsvar"><img src="/img/tand-quiz.png" alt="Quizzen med billedsvar" class="" loading="lazy" width="1280" height="720"></button><figcaption>Quizzen med billedsvar</figcaption></figure></div></div></section>
+<section class="band sec s-proc"><span class="badge" data-head style="--rot:-4deg" title="Hej!"></span><div class="wrap"><h2><span class="ic"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/></svg></span>Sådan blev det til</h2><ol class="steps"><li class="done"><span class="d">27. nov.</span><strong>Moodboards</strong><span>Tre startskærme, tre baner, quiz og en julefrokostudgave</span></li><li class="next"><span class="d">Næste</span><strong>Valg</strong><span>Kunden vælger startskærm og figurer</span></li><li class="todo"><span class="d">Senere</span><strong>Prototype</strong><span>Odder-motoren genbruges: tre højder, quiz og oplæsning</span></li><li class="todo"><span class="d">Senere</span><strong>Level lab</strong><span></span></li><li class="todo"><span class="d">Senere</span><strong>Live</strong><span></span></li></ol></div></section>
+<section class="band sec s-lyd"><span class="badge" data-head style="--rot:8deg" title="Hej!"></span><div class="wrap"><h2><span class="ic"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/></svg></span>Lyde</h2><div class="sounds"><button data-sfx="collect"><svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 0h1v8H3V7H2V6H0V2h2V1h1zM6 1h1v1H6zM7 2h1v4H7zM6 6h1v1H6zM5 3h1v2H5z"/></svg>Mælketand</button><button data-sfx="sparkle"><svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 0h1v8H3V7H2V6H0V2h2V1h1zM6 1h1v1H6zM7 2h1v4H7zM6 6h1v1H6zM5 3h1v2H5z"/></svg>Feestøv</button><button data-sfx="pop"><svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 0h1v8H3V7H2V6H0V2h2V1h1zM6 1h1v1H6zM7 2h1v4H7zM6 6h1v1H6zM5 3h1v2H5z"/></svg>Bakterie fjernet</button><button data-sfx="right"><svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 0h1v8H3V7H2V6H0V2h2V1h1zM6 1h1v1H6zM7 2h1v4H7zM6 6h1v1H6zM5 3h1v2H5z"/></svg>Rigtigt svar</button><button data-sfx="hit"><svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 0h1v8H3V7H2V6H0V2h2V1h1zM6 1h1v1H6zM7 2h1v4H7zM6 6h1v1H6zM5 3h1v2H5z"/></svg>Av, slik</button><button data-sfx="win"><svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 0h1v8H3V7H2V6H0V2h2V1h1zM6 1h1v1H6zM7 2h1v4H7zM6 6h1v1H6zM5 3h1v2H5z"/></svg>Tandslottet</button></div><p class="note">Lydeffekterne laves i kode ligesom grafikken. Her er eksempler i samme stil.</p></div></section>
+<section class="band sec s-viden"><span class="badge" data-head style="--rot:5deg" title="Hej!"></span><div class="wrap"><h2><span class="ic"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/></svg></span>Viden i spillet</h2><ul class="learn"><li>Et barn har 20 mælketænder, ti i hver kæbe<small>Kilde: sundhed.dk</small></li><li>Den første mælketand kommer ofte ved 6 til 8 måneder<small>Kilde: sundhed.dk</small></li><li>Børst morgen og aften med fluortandpasta<small>Kilde: Tandlægeforeningen</small></li><li>Emalje er kroppens hårdeste væv<small>Kilde: lex.dk</small></li><li>Narhvalens stødtand er en tand<small>Kilde: lex.dk</small></li></ul></div></section>
+<section class="band sec s-pris"><span class="badge" data-head style="--rot:-9deg" title="Hej!"></span><div class="wrap"><h2><span class="ic"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/></svg></span>Et spil som dette til jer</h2><div class="price"><div class="pbox main"><b>Spillet</b><p class="amt">fra 15.000 <small>kr.</small></p><p>ekskl. moms, engangsbeløb. Moodboards, prototype, baner i jeres tema og juleudgave.</p></div><div class="pbox"><b>Årlig licens</b><p class="amt">1.999 <small>kr. om året</small></p><p>ekskl. moms. Drift, topscorerliste og små rettelser.</p></div><div class="pbox go"><b style="color:var(--pale)">Næste skridt</b><p>Først moodboards i jeres farver, så I kan se spillet, før noget bliver bygget.</p><a class="btn" href="/#kort">Kontakt Kasper</a></div></div></div></section>
+<footer><div class="wrap"><a class="logo" href="/"><svg viewBox="0 0 9 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FFE9A8" d="M2 0h5v1h-5zM1 1h7v1h-7zM0 2h9v4h-9zM1 6h7v1h-7zM2 7h5v1h-5z"/><path fill="#FFC83D" d="M1 4h7v2h-7zM2 6h5v1h-5z"/><path fill="#8A93B8" d="M2 8h5v1h-5zM2 10h5v1h-5z"/><path fill="#5A6390" d="M2 9h5v1h-5zM3 11h3v1h-3z"/></svg><span><b>Pixel</b><em>Learning</em></span></a><span>Skærmene er fra koncepter og moodboards. Navne og logoer på dem tilhører deres ejere.</span><a href="/">Alle spil</a></div></footer>
+<dialog id="lb" aria-label="Billede i stor størrelse"><button aria-label="Luk">x</button><img src="" alt=""><p></p></dialog>
+<script>{const N='#1E2A5A';const S3=`stroke="${N}" stroke-width="3"`;
+const face=sk=>`<circle cx="50" cy="56" r="30" fill="${sk}" ${S3}/><path d="M64 30 a30 30 0 0 1 0 52 a36 36 0 0 0 0 -52z" fill="#000" opacity=".09"/>`;
+const ears=sk=>`<circle cx="21" cy="60" r="5.5" fill="${sk}" ${S3}/><circle cx="79" cy="60" r="5.5" fill="${sk}" ${S3}/>`;
+const eyes=(y=57)=>`<ellipse cx="40" cy="${y}" rx="3.6" ry="4.6" fill="${N}"/><ellipse cx="60" cy="${y}" rx="3.6" ry="4.6" fill="${N}"/><circle cx="41.4" cy="${y-1.8}" r="1.4" fill="#fff"/><circle cx="61.4" cy="${y-1.8}" r="1.4" fill="#fff"/>`;
+const cheeks=(y=66)=>`<ellipse cx="32" cy="${y}" rx="5" ry="3" fill="#FF8FA0" opacity=".65"/><ellipse cx="68" cy="${y}" rx="5" ry="3" fill="#FF8FA0" opacity=".65"/>`;
+const smile=`<path d="M43 68 q7 6 14 0" stroke="${N}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+const HEADS={
+odder:()=>`<ellipse cx="22" cy="40" rx="6" ry="5.5" fill="#6E4226" ${S3}/><ellipse cx="78" cy="40" rx="6" ry="5.5" fill="#6E4226" ${S3}/><ellipse cx="50" cy="56" rx="35" ry="30" fill="#8A5634" ${S3}/><path d="M68 29 a35 30 0 0 1 0 54 a40 34 0 0 0 0 -54z" fill="#000" opacity=".1"/><path d="M20 62 q4 -14 18 -12 q12 4 12 4 q0 0 12 -4 q14 -2 18 12 q-2 20 -30 22 q-28 -2 -30 -22z" fill="#F1D9B5" ${S3}/>${eyes(47)}<path d="M41 57 q9 -5 18 0 q-2 6 -9 7 q-7 -1 -9 -7z" fill="#2A1A12"/><circle cx="46" cy="58" r="1.3" fill="#fff" opacity=".7"/><path d="M43 70 q7 5 7 -3 q0 8 7 3" stroke="${N}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M33 63 h-16 M33 67 l-15 5 M67 63 h16 M67 67 l15 5" stroke="#FFF6D6" stroke-width="2" stroke-linecap="round"/><circle cx="34" cy="64" r="1" fill="#8A5634"/><circle cx="66" cy="64" r="1" fill="#8A5634"/>`,
+fisker:()=>`${ears('#F3C9A5')}${face('#F3C9A5')}<path d="M21 60 q0 32 29 34 q29 -2 29 -34 q-7 14 -29 14 q-22 0 -29 -14z" fill="#F4F1EA" ${S3}/><path d="M38 70 q6 -5 12 0 q6 -5 12 0 q-6 4 -12 1 q-6 3 -12 -1z" fill="#F4F1EA" stroke="${N}" stroke-width="2.5"/>${eyes(55)}${cheeks(63)}<path d="M8 44 q42 -14 84 0 q-3 9 -12 9 q-30 -9 -60 0 q-9 0 -12 -9z" fill="#F2B21F" ${S3}/><path d="M25 40 q25 -32 50 0z" fill="#FFC83D" ${S3}/>`,
+loeber:()=>`${ears('#C98E63')}${face('#C98E63')}<path d="M21 52 q2 -24 29 -24 q27 0 29 24 q-10 -8 -29 -8 q-19 0 -29 8z" fill="#4A2E1E" ${S3}/>${eyes()}${cheeks()}${smile}<path d="M20 40 q10 -32 42 -27 q22 5 28 33z" fill="#E2475B" ${S3}/><rect x="15" y="35" width="70" height="12" rx="6" fill="#fff" ${S3}/><circle cx="90" cy="48" r="7" fill="#fff" ${S3}/>`,
+kollega:()=>`${ears('#F6D7BE')}${face('#F6D7BE')}${eyes()}<circle cx="40" cy="57" r="8.5" fill="none" ${S3}/><circle cx="60" cy="57" r="8.5" fill="none" ${S3}/><path d="M48.5 57 h3" ${S3}/>${cheeks(68)}${smile}<path d="M19 46 q0 -32 31 -32 q31 0 31 32z" fill="#901A1E" ${S3}/><rect x="16" y="38" width="68" height="11" rx="5.5" fill="#B23A3E" ${S3}/><circle cx="50" cy="12" r="6.5" fill="#fff" ${S3}/>`,
+fe:()=>`<ellipse cx="13" cy="46" rx="13" ry="22" fill="#CFE6FF" ${S3} transform="rotate(-22 13 46)"/><ellipse cx="87" cy="46" rx="13" ry="22" fill="#CFE6FF" ${S3} transform="rotate(22 87 46)"/><path d="M17 62 q-3 -38 33 -38 q36 0 33 38 q0 18 -6 24 l-4 -24 q-23 -14 -46 0 l-4 24 q-6 -6 -6 -24z" fill="#FFD25E" ${S3}/>${face('#F3C9A5')}<path d="M23 47 q8 -21 27 -19 q19 -2 27 19 q-14 -8 -27 -6 q-13 -2 -27 6z" fill="#FFD25E" ${S3}/>${eyes()}${cheeks()}${smile}<path d="M50 10 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="#FFC83D" stroke="${N}" stroke-width="2.5" stroke-linejoin="round"/>`,
+passer:()=>`${ears('#8D5A3B')}${face('#8D5A3B')}<path d="M24 50 q-2 -6 2 -10 h48 q4 4 2 10z" fill="#2A1A12"/>${eyes()}${cheeks()}${smile}<path d="M21 44 q2 -27 29 -27 q27 0 29 27z" fill="#3E8E4E" ${S3}/><path d="M50 42 h42 q2 7 -7 9 h-35z" fill="#2E6E3B" ${S3}/><circle cx="46" cy="30" r="5" fill="#FFC83D" stroke="${N}" stroke-width="2"/>`,
+landmand:()=>`<circle cx="17" cy="76" r="9.5" fill="#E07B39" ${S3}/><circle cx="83" cy="76" r="9.5" fill="#E07B39" ${S3}/>${face('#F6D7BE')}<path d="M23 50 q27 -16 54 0 q-2 -12 -27 -14 q-25 2 -27 14z" fill="#E07B39" ${S3}/>${eyes()}${cheeks()}<circle cx="34" cy="62" r="1.2" fill="#C26A3A"/><circle cx="37" cy="65" r="1.2" fill="#C26A3A"/><circle cx="66" cy="62" r="1.2" fill="#C26A3A"/><circle cx="63" cy="65" r="1.2" fill="#C26A3A"/>${smile}<ellipse cx="50" cy="40" rx="44" ry="9" fill="#F3D27A" ${S3}/><path d="M29 39 q21 -30 42 0z" fill="#F3D27A" ${S3}/><path d="M30 37 q20 -7 40 0 l-1 -6 q-19 -6 -38 0z" fill="#E2475B"/>`
+};
+const head=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${HEADS[k]()}</svg>`;
+
+const HK='fe';document.querySelectorAll('[data-head]').forEach(e=>e.innerHTML=head(HK));
+let AC=null;const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}return AC};
+const tone=(f,t,d,type='square',v=.15,f2)=>{const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+t+d);g.gain.setValueAtTime(v,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+d+.02)};
+const noise=(t,d,v=.25,lp=1200)=>{const a=ac();if(!a)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.type='lowpass';f.frequency.value=lp;g.gain.value=v;s.buffer=b;s.connect(f).connect(g).connect(a.destination);s.start(a.currentTime+t)};
+const SFX={
+collect:()=>{tone(880,0,.06);tone(1320,.06,.1)},
+coin:()=>{tone(988,0,.08,'square',.12);tone(1319,.08,.25,'square',.12)},
+jump:()=>tone(300,0,.18,'square',.13,700),
+hit:()=>{noise(0,.18,.3,900);tone(220,0,.2,'sawtooth',.1,90)},
+punch:()=>{noise(0,.1,.4,500);tone(140,0,.12,'square',.15,60)},
+right:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.12,'square',.11))},
+wrong:()=>{tone(196,0,.18,'sawtooth',.12);tone(147,.18,.3,'sawtooth',.12)},
+win:()=>{[523,523,659,784,659,784,1047].forEach((f,i)=>tone(f,i*.11,.14,'square',.1))},
+splash:()=>{noise(0,.35,.3,2500);tone(600,0,.2,'sine',.08,200)},
+bubble:()=>{tone(300,0,.12,'sine',.2,900);tone(500,.1,.1,'sine',.15,1200)},
+clink:()=>{tone(2093,0,.25,'triangle',.15);tone(2637,.04,.3,'triangle',.1)},
+pop:()=>{tone(700,0,.07,'square',.14,1400)},
+bip:()=>{tone(1568,0,.09,'square',.12);tone(1568,.14,.09,'square',.12)},
+honk:()=>{tone(392,0,.18,'square',.13);tone(330,0,.18,'square',.1);tone(392,.24,.25,'square',.13);tone(330,.24,.25,'square',.1)},
+combo:()=>{[660,880,1100,1320].forEach((f,i)=>tone(f,i*.05,.08,'square',.1))},
+snap:()=>{noise(0,.05,.5,4000);tone(1200,0,.05,'square',.08)},
+sparkle:()=>{[1568,2093,2637,3136,2637].forEach((f,i)=>tone(f,i*.05,.12,'triangle',.08))},
+buzz:()=>{const a=ac();if(!a)return;const o=a.createOscillator(),l=a.createOscillator(),lg=a.createGain(),g=a.createGain();o.type='sawtooth';o.frequency.value=220;l.frequency.value=22;lg.gain.value=30;l.connect(lg).connect(o.frequency);g.gain.setValueAtTime(.06,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.8);o.connect(g).connect(a.destination);o.start();l.start();o.stop(a.currentTime+.85);l.stop(a.currentTime+.85)}
+};
+document.querySelectorAll('[data-sfx]').forEach(b=>b.addEventListener('click',()=>{try{(SFX[b.dataset.sfx]||SFX.collect)()}catch(_){}b.classList.add('on');setTimeout(()=>b.classList.remove('on'),180)}));
+const dlg=document.getElementById('lb');
+document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{const im=b.querySelector('img');dlg.querySelector('img').src=im.src;dlg.querySelector('img').className=im.className;dlg.querySelector('p').textContent=b.dataset.zoom;try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}}));
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.tagName==='BUTTON')dlg.close()});
+
+const SAY=['collect','pop','jump','bubble','sparkle','coin'];document.querySelectorAll('.badge').forEach((b,i)=>b.addEventListener('click',()=>{try{SFX[SAY[i%SAY.length]]()}catch(_){}}));}</script>
+</body>
+</html>

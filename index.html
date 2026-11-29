@@ -74,6 +74,7 @@ p{margin:0}
 .filters button svg{width:20px;height:20px}
 .filters button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 .grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 22px;padding-top:44px}
+.om{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.om b{font:700 13px Silkscreen,monospace;color:var(--pale);margin-right:4px}.om a{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:15px;text-decoration:none;border:2px solid rgba(255,255,255,.18)}.om a:hover{background:var(--gold);color:var(--navy)}.om .oh{width:34px;height:34px;display:grid}.om .oh svg{width:100%;height:100%}
 .tile{position:relative;display:flex;flex-direction:column;background:var(--cream);color:var(--navy);border-radius:22px;border:5px solid var(--navy2);box-shadow:0 8px 0 var(--navy2);text-decoration:none;transition:transform .18s,box-shadow .18s;cursor:pointer;text-align:left;padding:0;font:inherit}
 .tile:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 0 var(--navy2)}
 .tile:active{transform:translateY(4px);box-shadow:0 2px 0 var(--navy2)}
@@ -318,6 +319,7 @@ html{scroll-behavior:auto}
 </div>
 </div>
 <div class="grid" id="grid"></div>
+<nav class="om" id="om-wrap" aria-label="Om spillene"><b>For voksne: sådan blev de til</b><span id="om" style="display:contents"></span></nav>
 </div>
 </section>
 
@@ -539,16 +541,17 @@ const speak=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='da-DK';u.rat
 
 /* spillene */
 const GAMES=[
-{id:'odderen',name:'Odderen redder havet',img:'odder-start.png',say:'Hjælp odderen med at samle plastik i havet',aud:'born',url:'https://minikurser.dk/odderen/',h:'odder'},
-{id:'tand',name:'Tandfeen',img:'tand-start.png',say:'Flyv gennem natten og saml mælketænder',aud:'born',h:'fe'},
-{id:'zoo',name:'Fodretid i Zoo',img:'zoo-start.png',say:'Giv dyrene den rigtige mad',aud:'born',h:'passer'},
-{id:'kloever',name:'Kløvergården',img:'kloever-start.jpg',smooth:true,say:'Dyrk din egen økologiske gård',aud:'born',h:'landmand'},
-{id:'julefrokost',name:'Julefrokost på Amager',img:'jul-dragoer.png',say:'Løb gennem Amager med en kæmpe pokal',aud:'voksne',url:'https://minikurser.dk/julefrokost/',h:'fisker'},
-{id:'party',name:'Late for the Party',img:'lfp-start.png',say:'Nå julefrokosten inden klokken 18',aud:'voksne',url:'https://minikurser.dk/deloitte/',h:'loeber'},
-{id:'frb',name:'Nå julefrokosten',img:'frb-start.png',say:'Nå din plads ved bordet inden halv tre',aud:'voksne',url:'https://minikurser.dk/frb/',h:'kollega'}
+{id:'odderen',slug:'odderen',name:'Odderen redder havet',img:'odder-start.png',say:'Hjælp odderen med at samle plastik i havet',aud:'born',url:'/odderen',h:'odder'},
+{id:'tand',slug:'tandfeen',name:'Tandfeen',img:'tand-start.png',say:'Flyv gennem natten og saml mælketænder',aud:'born',h:'fe'},
+{id:'zoo',slug:'zoo',name:'Fodretid i Zoo',img:'zoo-start.png',say:'Giv dyrene den rigtige mad',aud:'born',h:'passer'},
+{id:'kloever',slug:'kloevergaarden',name:'Kløvergården',img:'kloever-start.jpg',smooth:true,say:'Dyrk din egen økologiske gård',aud:'born',h:'landmand'},
+{id:'julefrokost',slug:'julefrokost',name:'Julefrokost på Amager',img:'jul-dragoer.png',say:'Løb gennem Amager med en kæmpe pokal',aud:'voksne',url:'/julefrokost',h:'fisker'},
+{id:'party',slug:'deloitte',name:'Late for the Party',img:'lfp-start.png',say:'Nå julefrokosten inden klokken 18',aud:'voksne',url:'/deloitte',h:'loeber'},
+{id:'frb',slug:'frb',name:'Nå julefrokosten',img:'frb-start.png',say:'Nå din plads ved bordet inden halv tre',aud:'voksne',url:'/frb',h:'kollega'}
 ];
 $('#grid').innerHTML=GAMES.map(g=>{const inner=`<span class="head">${head(g.h)}</span><span class="scr"><img src="img/${g.img}" alt="" class="${g.smooth?'smooth':''}" width="1280" height="720"></span><span class="bar"><span><h3>${esc(g.name)}</h3><span class="tags"><span class="chip"><span>${icon(g.aud==='born'?'kid':'cup')}</span>${g.aud==='born'?'Børn':'Voksne'}</span>${g.url?'<span class="chip live"><i></i>Spil</span>':''}</span></span><span class="play">${icon(g.url?'play':'lock')}</span></span>`;
-return g.url?`<a class="tile" href="${g.url}" target="_blank" rel="noopener" data-id="${g.id}" data-aud="${g.aud}" aria-label="Spil ${esc(g.name)}">${inner}</a>`:`<button class="tile soon" data-id="${g.id}" data-aud="${g.aud}" aria-label="${esc(g.name)}, kommer snart">${inner}</button>`}).join('');
+return g.url?`<a class="tile" href="${g.url}" target="_blank" rel="noopener" data-id="${g.id}" data-aud="${g.aud}" aria-label="Spil ${esc(g.name)}">${inner}</a>`:`<a class="tile soon" href="/${g.slug}-spil" data-id="${g.id}" data-aud="${g.aud}" aria-label="${esc(g.name)}, kommer snart. Se moodboards">${inner}</a>`}).join('');
+$('#om').innerHTML=GAMES.map(g=>`<a href="/${g.slug}-spil"><span class="oh">${head(g.h)}</span>${esc(g.name)}</a>`).join('');
 $$('.tile').forEach(t=>{const g=GAMES.find(x=>x.id===t.dataset.id);
 t.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')addXP(0)});
 t.addEventListener('click',e=>{if(g.url){speak(g.name);addXP(5,e.clientX,e.clientY);confetti(e.clientX,e.clientY,14)}else{speak(g.name+'. Kommer snart.');toast('Kommer snart',g.name,'clock' in ICONS?'star':'star');addXP(2,e.clientX,e.clientY)}})});
