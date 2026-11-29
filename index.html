@@ -299,6 +299,45 @@ body.bit,body.bit *{font-family:Silkscreen,monospace!important;letter-spacing:0!
 .play svg{width:18px;height:18px}
 .tile.soon .scr::after{right:auto;left:auto;top:auto;bottom:8px;right:8px;font-size:11px}
 }
+
+/* liv: ryst ved scroll og ting man kan trykke paa */
+.wob-a{animation:wobA .65s cubic-bezier(.3,1.6,.5,1)}
+@keyframes wobA{20%{transform:rotate(-4deg) scale(1.04)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(1deg)}}
+.wob-b{animation:wobB .7s ease}
+@keyframes wobB{15%{transform:scale(1.08,.92)}30%{transform:scale(.94,1.06)}45%{transform:scale(1.04,.96)}60%{transform:scale(.98,1.02)}}
+.wob-c{animation:wobC .6s ease}
+@keyframes wobC{20%{transform:translateY(-12px) rotate(-2deg)}40%{transform:translateY(0)}60%{transform:translateY(-6px) rotate(1deg)}80%{transform:translateY(0)}}
+.letters{cursor:pointer;-webkit-user-select:none;user-select:none}
+.letters .w{display:inline-block;white-space:nowrap}
+.letters .ch{display:inline-block}
+.letters .ch.jump{animation:chj .55s cubic-bezier(.3,1.8,.5,1)}
+@keyframes chj{40%{transform:translateY(-16px) rotate(-8deg) scale(1.15);color:var(--gold)}}
+.letters .ch.big{animation:chbig .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes chbig{40%{transform:translateY(-26px) rotate(14deg) scale(1.6);color:var(--gold)}}
+.spark{position:fixed;z-index:95;width:6px;height:6px;pointer-events:none;animation:spark .55s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.shoot{position:fixed;z-index:60;width:110px;height:4px;pointer-events:none;background:linear-gradient(90deg,transparent,#FFE9A8 70%,#fff);border-radius:2px;animation:shoot .9s ease-out forwards}
+@keyframes shoot{from{transform:rotate(-24deg) translateX(0);opacity:1}to{transform:rotate(-24deg) translateX(300px);opacity:0}}
+.hero{cursor:crosshair}
+.hero a,.hero button{cursor:pointer}
+.strip{cursor:pointer}
+.strip.rewind .reel{animation-play-state:running!important}
+.visitor{position:fixed;z-index:70;border:0;background:none;padding:6px;cursor:pointer;width:68px;height:68px;touch-action:manipulation}
+.visitor svg{width:100%;height:100%;display:block}
+.v-bug{bottom:4px;left:-80px;animation:crawl 10s linear forwards}
+@keyframes crawl{to{transform:translateX(calc(100vw + 160px))}}
+.v-bird{right:-90px;animation:fly 7s linear forwards}
+.v-bird svg{transform:scaleX(-1)}
+@keyframes fly{25%{transform:translate(-25vw,-16px)}50%{transform:translate(-50vw,12px)}75%{transform:translate(-75vw,-14px)}to{transform:translate(calc(-100vw - 180px),0)}}
+.v-coin{bottom:-80px;animation:coinup 6s ease forwards}
+.v-coin svg{animation:cspin .8s linear infinite}
+@keyframes cspin{50%{transform:scaleX(.15)}}
+@keyframes coinup{12%{transform:translateY(-150px)}18%{transform:translateY(-125px)}24%{transform:translateY(-140px)}86%{transform:translateY(-140px)}to{transform:translateY(0)}}
+.visitor.hit{animation-play-state:paused}
+.visitor.hit svg{transform:scale(1.4,.25);opacity:0;transition:transform .12s,opacity .3s .12s}
+.hud .mute{border:0;background:none;padding:0;display:inline-flex;cursor:pointer;position:relative}
+.hud .mute[aria-pressed="true"]{opacity:.45}
+.hud .mute[aria-pressed="true"]::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:2px;background:var(--red);transform:rotate(-40deg)}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -320,6 +359,7 @@ html{scroll-behavior:auto}
 <div class="xpbar" aria-hidden="true"><b id="xpfill"></b></div>
 <span id="xpnum">0 XP</span>
 <span class="lvl" id="lvl">Lvl 1</span>
+<button class="mute" id="mute" aria-label="Lyd fra" aria-pressed="false" title="Lyd til og fra"><span data-icon="sound"></span></button>
 </div>
 </div>
 </header>
@@ -471,7 +511,7 @@ html{scroll-behavior:auto}
 <button class="egg" data-egg="5" style="right:3%;bottom:10px" aria-label="Gemt stjerne"></button>
 <div class="foot">
 <a class="logo" href="#spil"><span data-logo></span><span><b>Pixel</b><em>Learning</em></span></a>
-<p class="secrets" id="secrets">Hemmeligheder: 0 af 12</p>
+<p class="secrets" id="secrets">Hemmeligheder: 0 af 16</p>
 <small>Skærmene er fra koncepter. Navne og logoer på dem tilhører deres ejere. Prøv at skrive odder eller påske.</small>
 </div>
 </footer>
@@ -548,7 +588,7 @@ const head=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${HEADS[k]()}</svg>
 $('#moon').innerHTML=`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#FFF6D6" ${S3}/><path d="M44 10 a28 28 0 0 1 0 44 a32 32 0 0 0 0 -44z" fill="#000" opacity=".08"/><circle cx="22" cy="24" r="5" fill="#E9DDB0"/><circle cx="38" cy="40" r="7" fill="#E9DDB0"/><circle cx="24" cy="44" r="3.5" fill="#E9DDB0"/></svg>`;
 
 /* XP, toasts, hemmeligheder */
-let xp=0,lvl=1,best=0,gold=false;const got=new Set(),secrets=new Set(),eggs=new Set();const SECRETS=12;
+let xp=0,lvl=1,best=0,gold=false;const got=new Set(),secrets=new Set(),eggs=new Set();const SECRETS=16;
 const pop=(txt,x,y)=>{const e=document.createElement('span');e.className='xp-pop';e.textContent=txt;e.style.left=(x-20)+'px';e.style.top=(y-20)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),950)};
 const toast=(title,text,ic='trophy')=>{const t=document.createElement('div');t.className='toast';t.innerHTML=icon(ic)+`<p><b>${esc(title)}</b><span>${esc(text)}</span></p>`;$('#toasts').appendChild(t);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),320)},3200)};
 const drawXP=()=>{$('#xpfill').style.width=(xp%100)+'%';$('#xpnum').textContent=xp+' XP';$('#lvl').textContent='Lvl '+lvl;$('#stars').textContent=eggs.size+'/5';$('#secrets').textContent='Hemmeligheder: '+secrets.size+' af '+SECRETS};
@@ -778,6 +818,66 @@ addEventListener('keydown',e=>{if(!S.run||!gameVis)return;const k=e.key;if(k==='
 new IntersectionObserver(es=>{gameVis=es[0].isIntersecting}).observe(cv);
 (document.fonts?document.fonts.ready:Promise.resolve()).then(draw);draw()}
 
+
+
+/* liv: ryst ved scroll, lyde og ting man kan trykke paa */
+{let mute=false,ac=null;
+const blip=(f=660,d=.08,type='square',slide=0,vol=.045)=>{if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(40,f+slide),t+d);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d+.03)}catch(e){}};
+const tune=(fs,gap=60)=>fs.forEach((f,i)=>setTimeout(()=>blip(f,.09),i*gap));
+$('#mute').addEventListener('click',e=>{e.stopPropagation();mute=!mute;const b=$('#mute');b.setAttribute('aria-pressed',mute);b.setAttribute('aria-label',mute?'Lyd til':'Lyd fra');if(!mute)tune([523,784])});
+
+const sparks=(x,y,n=8,cols=[C.gold,C.pale,'#fff'])=>{if(reduce)return;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='spark';const a=Math.PI*2*i/n+Math.random()*.5,r=26+Math.random()*30;e.style.left=x-3+'px';e.style.top=y-3+'px';e.style.background=cols[i%cols.length];e.style.setProperty('--dx',Math.cos(a)*r+'px');e.style.setProperty('--dy',Math.sin(a)*r+'px');document.body.appendChild(e);setTimeout(()=>e.remove(),600)}};
+
+/* alle knapper og links giver en lille gnist og et bip */
+addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('button,a,.tile,input[type=range],select');if(!t||t.closest('.gctl,#over,.visitor,#mute'))return;sparks(e.clientX,e.clientY,7);blip(700+Math.random()*500,.05)},{passive:true});
+
+/* overskrifter: bogstaverne kan trykkes paa */
+const heads=$$('.menu-head h1,.band h2');
+heads.forEach(h=>{const t=h.textContent.trim();h.setAttribute('aria-label',t);h.classList.add('letters');let i=0;
+h.innerHTML=t.split(' ').map(w=>'<span class="w" aria-hidden="true">'+[...w].map(c=>`<span class="ch" data-i="${i++}">${esc(c)}</span>`).join('')+'</span>').join(' ');
+h.addEventListener('click',e=>{const c=e.target.closest('.ch');if(c){c.classList.remove('big','jump');void c.offsetWidth;c.classList.add('big');blip(392*Math.pow(2,(+c.dataset.i%12)/12),.12,'triangle');sparks(e.clientX,e.clientY,5)}else wave(h,true)})});
+const wave=(h,sound)=>{const cs=[...h.querySelectorAll('.ch')];cs.forEach((c,i)=>{c.classList.remove('jump','big');void c.offsetWidth;c.style.animationDelay=(i*35)+'ms';c.classList.add('jump')});if(sound)tune([523,587,659,784,880,1047],45)};
+$$('.letters .ch').forEach(c=>c.addEventListener('animationend',()=>{c.classList.remove('jump','big');c.style.animationDelay=''}));
+
+/* ting ryster, naar man scroller forbi dem */
+const WOB=['wob-a','wob-b','wob-c'];let wn=0;
+const shakeIt=(el,i)=>{const now=performance.now();if(el._wt&&now-el._wt<1800)return;el._wt=now;if(el.classList.contains('letters')){setTimeout(()=>wave(el,false),i*80);return}
+el.classList.remove(...WOB);void el.offsetWidth;el.style.animationDelay=(i*80)+'ms';el.classList.add(WOB[wn++%3])};
+const shakers=$$('.tile,.chest,.qcard,.gwrap,.om a,.filters button,.price,.key button,.gctl button,footer .logo,.crow,.best').concat(heads);
+shakers.forEach(el=>el.addEventListener('animationend',e=>{if(e.target===el&&WOB.some(w=>el.classList.contains(w))){el.classList.remove(...WOB);el.style.animationDelay=''}}));
+const wio=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{if(e.isIntersecting)shakeIt(e.target,i++)})},{threshold:.4});
+if(!reduce)shakers.forEach(el=>wio.observe(el));
+
+/* stjerneskud: tryk paa himlen */
+let shots=0;
+$('#spil').addEventListener('click',e=>{if(e.target.closest('a,button,.grid,.om,.filters,.letters,.say'))return;if(!reduce){const s=document.createElement('i');s.className='shoot';s.style.left=(e.clientX-110)+'px';s.style.top=e.clientY+'px';s.style.transformOrigin='100% 50%';document.body.appendChild(s);setTimeout(()=>s.remove(),950)}
+sparks(e.clientX,e.clientY,10,[C.pale,'#fff',C.gold]);blip(1400,.35,'sine',-900,.05);shots++;addXP(1,e.clientX,e.clientY);if(shots===10)secret('stjerneskud','Ti stjerneskud. Ønsk dig noget')});
+
+/* filmstrimlen: tryk og den spoler */
+{const st=$('.strip'),reel=$('#reel');let busy=false;st.addEventListener('click',()=>{const a=reel.getAnimations&&reel.getAnimations()[0];if(!a||busy)return;busy=true;st.classList.add('rewind');a.playbackRate=-14;for(let i=0;i<10;i++)setTimeout(()=>blip(300+i*60,.04,'sawtooth'),i*90);
+setTimeout(()=>{a.playbackRate=1;st.classList.remove('rewind');busy=false},1300);secret('spol','Du spolede filmen tilbage')})}
+
+/* besoegende: en fejl, en fugl og en moent dukker op en gang imellem */
+const VBUG=[["..X..X..","...XX...",".XXXXXX.","XXWXXWXX","XXXXXXXX",".XXXXXX.",".X.XX.X.","X......X"],["..X..X..","...XX...",".XXXXXX.","XXWXXWXX","XXXXXXXX",".XXXXXX.","X.X..X.X",".X....X."]];
+const VBIRD=[["W.......W","WW.....WW",".WWW.WWW.","..BBBBBEO","...BBBB..","....B.B.."],[".........",".........","..BBBBBEO",".WWBBBWW.","WW.....WW","W.......W"]];
+const VCOIN=[".XXXX.","XGGGGX","XGHGGX","XGHGGX","XGGGGX",".XXXX."];
+const bmap={X:C.red,W:'#fff'},fmap={W:'#fff',B:'#8FD3FF',E:N,O:C.gold},cmap={X:C.gold2,G:C.gold,H:C.pale};
+let vis=null,squash=0;
+const visit=()=>{if(reduce||document.hidden||vis)return;const r=Math.random(),b=document.createElement('button');b.className='visitor';let frames=null,map,kind;
+if(r<.45){kind='bug';frames=VBUG;map=bmap;b.classList.add('v-bug');b.setAttribute('aria-label','En fejl. Tryk for at fange den')}
+else if(r<.75){kind='bird';frames=VBIRD;map=fmap;b.classList.add('v-bird');b.style.top=(12+Math.random()*30)+'vh';b.setAttribute('aria-label','En fugl. Tryk på den')}
+else{kind='coin';map=cmap;b.classList.add('v-coin');b.style.left=(15+Math.random()*60)+'vw';b.setAttribute('aria-label','En mønt. Tryk for at tage den')}
+b.innerHTML=pxSVG(frames?frames[0]:VCOIN,map);let f=0;const flap=frames?setInterval(()=>{f^=1;if(!b.classList.contains('hit'))b.innerHTML=pxSVG(frames[f],map)},kind==='bird'?180:240):0;
+const done=()=>{clearInterval(flap);b.remove();vis=null};b.addEventListener('animationend',e=>{if(e.target===b)done()});
+b.addEventListener('click',e=>{e.stopPropagation();if(b.classList.contains('hit'))return;b.classList.add('hit');const x=e.clientX,y=e.clientY;
+if(kind==='bug'){sparks(x,y,10,[C.red,'#fff',C.pale]);blip(220,.18,'square',-160);pop('ZAP!',x,y);addXP(3);squash++;if(squash===5)secret('kryb','Fem fejl fanget')}
+else if(kind==='bird'){confetti(x,y,14);tune([1568,1976,1568,2349],70);addXP(5,x,y);secret('fugl','Du fik fat i fuglen')}
+else{sparks(x,y,12);tune([988,1319]);addXP(5,x,y)}setTimeout(done,450)});
+document.body.appendChild(b);vis=b};
+(function loop(){setTimeout(()=>{visit();loop()},vis?4000:13000+Math.random()*10000)})();
+setTimeout(visit,6000);
+if(/[?&]bot\b/.test(location.search))window.__liv={visit,sparks,wave};
+}
 
 /* hot reload */
 window.claude?.hot?.snapshot?.(()=>({xp,best,got:[...got],secrets:[...secrets],eggs:[...eggs]}));
