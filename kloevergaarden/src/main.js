@@ -1,0 +1,29 @@
+/* ============================================================
+   KLØVERGÅRDEN · main.js
+   Binder det hele sammen og starter spillet. Testkrogene ligger i
+   window.__kg (se tools/test_play.cjs og tools/test_flow.cjs).
+   ============================================================ */
+(() => {
+  'use strict';
+  const KG = window.KG;
+  KG.frameHooks.push(() => KG.cardPump());
+  KG.topDraw = (ctx, t) => { if (KG.scr === 'gaard' && KG.TUT && KG.TUT.active()) KG.TUT.drawTop(ctx, t); };
+  KG.onWake = () => { KG.SIM.tick(KG.st, KG.now()); };
+  KG.boot();
+  KG.requeue();
+
+  window.__kg = {
+    get scr() { return KG.scr; }, get fading() { return KG.fading; }, get st() { return KG.st; }, get xmas() { return KG.XMAS; },
+    get layer() { const l = KG.top(); return l ? l.name : ''; }, get portrait() { return KG.portrait; },
+    get tut() { return KG.TUT.active() ? { step: KG.TUT.step, sub: KG.TUT.sub, line: KG.TUT.line } : null; },
+    get fallbacks() { return KG.fallbacks; }, get said() { return KG.said; }, get lastSay() { return KG.lastSay; },
+    get area() { return KG.G.area; }, get sliding() { return !!KG.G.slide; },
+    now: () => KG.now(), skip: (ms) => KG.skip(ms), cache: () => KG.cacheInfo(),
+    /* midten af en navngiven trykzone eller et mærke på Marken, i logiske koordinater */
+    pt(name) { return KG.zonePt(name) || KG.G.marks[name] || null; },
+    zones() { return KG.zones().map((z) => z.name).filter(Boolean); },
+    target() { return KG.TUT.target(); },
+    usesArt: () => ({ art: KG.ART !== KG.PH_ART, ui: KG.UI !== KG.PH_UI, parts: KG.PARTS !== KG.PH_PARTS, cards: KG.CARDS !== KG.PH_CARDS }),
+    texts() { const out = []; const walk = (o) => { if (typeof o === 'string') out.push(o); else if (o && typeof o === 'object') Object.values(o).forEach(walk); }; walk(KG.CROPS); walk(KG.AREAS); walk(KG.SHOP); walk(KG.cards()); return out; }
+  };
+})();

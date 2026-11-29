@@ -1,0 +1,75 @@
+/* ============================================================
+   KLØVERGÅRDEN · sim/time.js
+   Tid som tidsstempler. tick(tilstand, nu) flytter tilstanden frem
+   til "nu" og tegner intet. Kan køres i Node (se tools/test_sim.cjs).
+   ============================================================ */
+(function (KG) {
+  'use strict';
+  var SIM = KG.SIM = KG.SIM || {};
+
+  /* fast tilfældighed: samme frø giver samme forløb */
+  SIM.rand = function (st) {
+    st.seed = (st.seed + 0x6D2B79F5) >>> 0;
+    var t = st.seed;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  SIM.inTut = function (st) { return st.tut < KG.STATE.TUT_DONE; };
+  /* væksttid i millisekunder. I øvebanen bruges sekunder i stedet for minutter */
+  SIM.dur = function (st, cropId) { var c = KG.CROPS[cropId]; return (SIM.inTut(st) ? c.oeve : c.tid) * 1000; };
+
+  function shift(st, ms) {
+    st.plots.forEach(function (p) { if (p.crop) { p.sownAt += ms; p.readyAt += ms; if (p.lusAt) p.lusAt += ms; } });
+    st.strips.forEach(function (s) { if (s.endAt) { s.sownAt += ms; s.bloomAt += ms; s.endAt += ms; } });
+  }
+
+  /* Flyt tilstanden frem til nu. Returnerer en liste af det, der skete. */
+  SIM.tick = function (st, now) {
+    var R = KG.REGLER, ev = [];
+    var gap = now - st.last;
+    if (gap < 0) { shift(st, gap); gap = 0; }                       // uret er stillet tilbage: lad intet gå tabt
+    var max = R.vaekMax * 1000;
+    if (gap > max) { shift(st, gap - max); ev.push({ type: 'vaek', timer: gap / 3600000 }); }   // højst 8 timers produktion venter
+    st.last = now;
+    st.plots.forEach(function (p) {
+      if (p.crop && p.lusAt && !p.sick && now >= p.lusAt) {
+        p.sick = true; st.stat.lus++; ev.push({ type: 'lus', plot: p.id });
+      }
+    });
+    st.strips.forEach(function (s) {
+      if (s.endAt && now >= s.endAt && SIM.stripBlade(st, s, now) === 0) {
+        s.sownAt = s.bloomAt = s.endAt = 0; s.taget = 0; ev.push({ type: 'visnet', strip: s.id });
+      }
+    });
+    return ev;
+  };
+
+  /* Hvad ser man på en mark lige nu? stage 0 til 3 som i KG.ART crop */
+  SIM.plotView = function (st, p, now) {
+    if (!p.crop) return { crop: null, ready: false, left: 0, frac: 0, stage: 0 };
+    var tot = Math.max(1, p.readyAt - p.sownAt), frac = Math.max(0, Math.min(1, (now - p.sownAt) / tot));
+    var ready = now >= p.readyAt;
+    return { crop: p.crop, ready: ready, left: Math.max(0, p.readyAt - now), frac: frac,
+      stage: ready ? 3 : frac < 0.12 ? 0 : frac < 0.5 ? 1 : 2, sick: p.sick };
+  };
+  SIM.stripView = function (st, s, now) {
+    if (!s.endAt) return { on: false, bloom: false, left: 0, blade: 0, stage: 0, frac: 0 };
+    var bloom = now >= s.bloomAt, tot = Math.max(1, s.bloomAt - s.sownAt), frac = Math.max(0, Math.min(1, (now - s.sownAt) / tot));
+    return { on: true, bloom: bloom, left: Math.max(0, s.bloomAt - now), blade: SIM.stripBlade(st, s, now), frac: frac,
+      stage: bloom ? 3 : frac < 0.12 ? 0 : frac < 0.5 ? 1 : 2, slut: Math.max(0, s.endAt - now) };
+  };
+  /* kløverblade, der venter på striben: ét når den springer ud, og ét for hver bladHver sekunder. Højst bladMax venter */
+  SIM.stripBlade = function (st, s, now) {
+    if (!s.endAt || now < s.bloomAt) return 0;
+    var R = KG.REGLER, t = Math.min(now, s.endAt);
+    var made = 1 + Math.floor((t - s.bloomAt) / (R.bladHver * 1000));
+    return Math.max(0, Math.min(R.bladMax, made - s.taget));
+  };
+  /* ur som tekst: 2:40 eller 1 t 05 */
+  SIM.clock = function (ms) {
+    var s = Math.ceil(ms / 1000);
+    if (s >= 3600) { var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h + ' t ' + (m < 10 ? '0' : '') + m; }
+    var mm = Math.floor(s / 60), ss = s % 60; return mm + ':' + (ss < 10 ? '0' : '') + ss;
+  };
+})(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

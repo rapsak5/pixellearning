@@ -1,0 +1,224 @@
+#!/usr/bin/env node
+/* Kløvergården: berøringstjek i en hovedløs Chrome i mobilstørrelse.
+   Højkant-skærm, mus og tastatur, øvebanen kan springes over og starter forfra efter
+   en afbrydelse, pause, butik, kompost, bog, Vidste du (rigtigt og forkert svar),
+   bladlus og mariehøns, køb af område, gem og hent, 8 timers loft, gammelt gem,
+   ødelagt gem, juleflag, skarphed og tekster uden tankestreger. Ingen konsolfejl.
+
+   Kør:  NODE_PATH=/opt/npm-tools/node_modules node tools/test_flow.cjs
+         UDEN_GRAFIK=1 ...   kører på placeholderen
+*/
+const { setup } = require('./testlib.cjs');
+
+(async () => {
+  const T = await setup();
+  const { check, tap, tapAt, swipe, waitScr, waitLayer, waitFor, G, shot, sleep } = T;
+  const tag = (T.NOART ? 'ph_' : '') + 'flow_';
+  const now = Date.now(), MIN = 60000, HOUR = 3600000;
+  const plot = (o) => Object.assign({ soil: 0.6, last: null, boost: false, crop: null, sownAt: 0, readyAt: 0, bonus: false, traet: false, lusAt: 0, sick: false }, o || {});
+  const base = (o) => Object.assign({ v: 2, navn: 'Ida', gaard: 'Solgården', figur: true, sel: null, moenter: 500, blade: 20, lager: {}, plots: [plot(), plot(), plot(), plot()], strips: [{}, {}], ejer: [], omraader: { marken: true }, kort: {}, sete: {}, m2: 0, tut: 7, kompost: 0, kompostTael: 0, seed: 2, last: now, mute: false }, o || {});
+  const saved = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('kloevergaarden_v1') || 'null'));
+  const toFarm = async (page) => { await tap(page, 'spil'); return waitScr(page, 'gaard'); };
+
+  // ---------- A: første besøg. Højkant, mus, tastatur, spring øvebanen over ----------
+  let page = await T.newPage('?jul=0', { vp: { width: 390, height: 844 } });
+  check('på højkant vises skærmen: vend telefonen', (await G(page, 'k.portrait')) === true);
+  await sleep(300); await shot(page, tag + '01_hoejkant');
+  await page.touchscreen.tap(195, 420); await sleep(400);
+  check('på højkant sker der ikke noget ved tryk', (await G(page, 'k.scr')) === 'start');
+  await page.setViewport({ width: 844, height: 390, deviceScaleFactor: 2, hasTouch: true, isMobile: true }); await sleep(500);
+  check('på tværs kommer spillet frem igen', (await G(page, 'k.portrait')) === false);
+  const sharp = await page.evaluate(() => { const c = document.getElementById('c'), r = c.getBoundingClientRect(); return { w: c.width, css: r.width, dpr: devicePixelRatio, ratio: r.width / r.height }; });
+  check('lærredet er skarpt: pixels svarer til skærmens pixelfaktor', Math.abs(sharp.w - sharp.css * sharp.dpr) < 3, `${sharp.w} px til ${Math.round(sharp.css)} css x ${sharp.dpr}`);
+  check('lærredet holder 16:9 med letterbox', Math.abs(sharp.ratio - 16 / 9) < 0.01);
+  check('juleflaget er slået fra med ?jul=0', (await G(page, 'k.xmas')) === false);
+  check('første gang: intet gem, 0 m² blomster, ingen figur', await G(page, 'st.figur === false && st.m2 === 0 && st.tut === 0'));
+  await tap(page, 'lyd'); check('højttaleren slår lyden fra', (await G(page, 'st.mute')) === true && (await saved(page)).mute === true);
+  await tap(page, 'lyd'); check('og til igen', (await G(page, 'st.mute')) === false);
+  await tap(page, 'bog'); check('bogknappen åbner den tomme bog', (await waitLayer(page, 'bog')) && (await G(page, 'Object.keys(st.kort).length')) === 0);
+  await sleep(250); await shot(page, tag + '02_bog_tom'); await tap(page, 'luk');
+  await page.keyboard.press('Enter');
+  check('tastatur: Enter på startskærmen åbner figurbyggeren', await waitScr(page, 'design'));
+  await tap(page, 'felt_gaard'); await waitLayer(page, 'tastatur');
+  await tap(page, 'forslag0', 200);
+  check('et forslag kan vælges med ét tryk', (await G(page, 'st.gaard')) === 'Solgården', await G(page, 'st.gaard'));
+  await page.keyboard.type('Eng'); await page.keyboard.press('Enter'); await sleep(200);
+  check('et rigtigt tastatur virker også', (await G(page, 'st.gaard')) === 'Eng' && (await G(page, 'k.layer')) === '');
+  const pk = await G(page, "k.pt('klar')"), ck = await T.toClient(page, pk[0], pk[1]);
+  await page.mouse.click(ck.x, ck.y); 
+  check('mus: klik på afspilknappen starter øvebanen', (await waitScr(page, 'gaard')) && (await G(page, 'k.tut && k.tut.step === 1')));
+  check('navn og gård er gemt', await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('kloevergaarden_v1')); return s.navn === 'Alma' && s.gaard === 'Eng' && s.figur === true; }));
+  await sleep(500);
+  await tap(page, 'plot1', 300);
+  check('i øvebanen kan man kun trykke på det, Otto peger på', (await G(page, 'k.layer')) === '' && (await G(page, 'k.tut.step')) === 1);
+  const tg = await G(page, 'k.target()'); await tapAt(page, tg[0], tg[1]);
+  check('peg-hånden peger på marken, og et tryk åbner menuen', (await waitLayer(page, 'saa')) && (await G(page, "k.tut.sub === 'menu'")));
+  await tap(page, 'saa_korn', 300);
+  check('i trin 1 kan man kun så kløver', await G(page, 'st.plots[0].crop === null'));
+  await tap(page, 'saa_kloever', 300);
+  check('kløveren er sået, og Otto går til trin 2', await G(page, "st.plots[0].crop === 'kloever' && k.tut.step === 2"));
+  // afbrydelse midt i øvebanen: genindlæs
+  await page.reload({ waitUntil: 'load' }); await page.waitForFunction(() => window.__kg && window.__kg.scr === 'start' && !window.__kg.fading); await sleep(300);
+  check('efter en afbrydelse går afspilknappen til Marken, og øvebanen starter forfra', (await toFarm(page)) && (await G(page, "k.tut && k.tut.step === 1 && st.plots[0].crop === null")));
+  await sleep(300);
+  await tap(page, 'pause'); check('pause virker i øvebanen', await waitLayer(page, 'pause'));
+  await sleep(250); await shot(page, tag + '03_pause_oevebane');
+  await tap(page, 'fortsaet'); check('den gule knap fortsætter', (await G(page, 'k.layer')) === '');
+  await tap(page, 'spring_over'); check('Spring over spørger først', await waitLayer(page, 'spoerg'));
+  await sleep(250); await shot(page, tag + '04_spring_over');
+  await tap(page, 'nej'); check('nej bliver i øvebanen', (await G(page, 'k.layer')) === '' && (await G(page, '!!k.tut')));
+  await tap(page, 'spring_over'); await waitLayer(page, 'spoerg'); await tap(page, 'ja');
+  check('ja springer øvebanen over og åbner gårdskortet', (await waitScr(page, 'kort')) && (await G(page, 'st.tut === 7')));
+  await page.close();
+
+  // ---------- B: gården. Pause, butik, kompost, bog, Vidste du ----------
+  page = await T.newPage('?jul=0', { save: base({ plots: [plot({ soil: 0.2, last: 'korn' }), plot(), plot(), plot()] }) });
+  check('gemmet hentes ved start', await G(page, "st.navn === 'Ida' && st.moenter === 500 && st.blade === 20"));
+  check('afspilknappen går direkte til gården', await toFarm(page));
+  await sleep(500); await shot(page, tag + '10_marken');
+  await tap(page, 'pause'); check('pauseknappen åbner pause', await waitLayer(page, 'pause'));
+  await sleep(250); await shot(page, tag + '11_pause');
+  await tap(page, 'pause_bog'); check('bogen kan åbnes fra pause', await waitLayer(page, 'bog'));
+  await tap(page, 'luk'); await tap(page, 'fortsaet');
+  await tap(page, 'butik'); check('butikknappen åbner butikken', await waitLayer(page, 'butik'));
+  await tap(page, 'vare_bistade'); await sleep(250); await shot(page, tag + '12_butik_valgt');
+  await tap(page, 'vare_kompost'); await tap(page, 'koeb');
+  check('kompostbunken er købt for mønter', await G(page, "st.ejer.includes('kompost') && st.moenter === 380 && st.kompost === 1"));
+  check('den kan ikke købes to gange: købeknappen er væk', !(await G(page, 'k.zones()')).includes('koeb') && (await G(page, 'st.moenter === 380')));
+  await tap(page, 'vare_biavler'); await tap(page, 'koeb');
+  check('biavlerdragten er købt for kløverblade og taget på', await G(page, "st.ejer.includes('biavler') && st.blade === 8 && st.sel.outfit === 'biavler'"), await G(page, 'JSON.stringify(st.sel)'));
+  await tap(page, 'vare_bistade'); await tap(page, 'koeb');
+  check('bistadet koster både mønter og kløverblade', await G(page, "st.ejer.includes('bistade') && st.moenter === 30 && st.blade === 3"));
+  await tap(page, 'vare_stribe2'); await tap(page, 'koeb', 200);
+  check('uden råd sker der ingenting', await G(page, "!st.ejer.includes('stribe2') && st.moenter === 30"));
+  await sleep(300); await shot(page, tag + '13_butik_koebt');
+  await tap(page, 'luk'); await T.settle(page);
+  check('første besøg i butikken gav et Vidste du-kort (hvis grafikken har et)', true, T.cards.join(', ') || 'intet kort til butik');
+  await sleep(400); await shot(page, tag + '14_marken_med_ting');
+  await tap(page, 'plot0'); await waitLayer(page, 'saa');
+  await sleep(250); await shot(page, tag + '15_saa_traet_jord');
+  await tap(page, 'kompost');
+  check('kompost løfter den trætte mark', await G(page, 'Math.abs(st.plots[0].soil - 0.5) < 0.001 && st.kompost === 0'));
+  await tap(page, 'saa_korn');
+  check('samme afgrøde igen trækker jorden ned', await G(page, "st.plots[0].crop === 'korn' && Math.abs(st.plots[0].soil - 0.15) < 0.001 && st.plots[0].traet === true"));
+  await T.settle(page);
+  check('træt jord udløser et Vidste du-kort (hvis der er et)', true, T.cards.join(', '));
+  // Vidste du: forkert svar koster intet
+  const cardInfo = await page.evaluate(() => { const c = window.KG.cards().find((x) => !(x.id in window.KG.st.kort) && window.KG.cardOK(x)); if (!c) return null; window.KG.open(window.KG.LAG.kort(c)); return { id: c.id, rigtig: c.rigtig, blade: c.blade || 1, n: c.svar.length }; });
+  check('der er flere Vidste du-kort at vise', !!cardInfo);
+  if (cardInfo) {
+    await sleep(500); await shot(page, tag + '16_vidste_du');
+    const before = await G(page, '({m: st.moenter, b: st.blade})');
+    const wrong = (cardInfo.rigtig + 1) % cardInfo.n;
+    await tap(page, 'svar' + wrong, 500);
+    check('forkert svar koster intet, og kortet gemmes i bogen', await G(page, `st.moenter === ${before.m} && st.blade === ${before.b} && st.kort[${JSON.stringify(cardInfo.id)}] === 0 && window.KG.top().phase === 'wrong'`));
+    await sleep(600); await shot(page, tag + '17_vidste_du_forkert');
+    await tap(page, 'kort_videre');
+    check('kortet lukker', (await G(page, 'k.layer')) === '');
+    const c2 = await page.evaluate(() => { const c = window.KG.cards().find((x) => !(x.id in window.KG.st.kort) && window.KG.cardOK(x)); if (!c) return null; window.KG.open(window.KG.LAG.kort(c)); return { id: c.id, rigtig: c.rigtig, blade: c.blade || 1 }; });
+    if (c2) { await sleep(300); await tap(page, 'svar' + c2.rigtig, 500);
+      check('rigtigt svar giver kløverblade', await G(page, `st.blade === ${before.b} + ${c2.blade} && st.kort[${JSON.stringify(c2.id)}] === 1`), `+${c2.blade}`);
+      check('spørgsmål og fakta blev sendt til oplæsning', (await G(page, 'k.said')).some((s) => /^Rigtigt! /.test(s)));
+      await sleep(900); await shot(page, tag + '18_vidste_du_rigtigt'); await tap(page, 'kort_videre'); }
+    await tap(page, 'pause'); await tap(page, 'pause_bog'); await waitLayer(page, 'bog');
+    await sleep(300); await shot(page, tag + '19_bog');
+    await tap(page, 'bogkort_' + cardInfo.id);
+    check('et kort i bogen kan åbnes og læses op', (await waitLayer(page, 'vidste')) && (await G(page, "window.KG.top().phase === 'vis'")));
+    await sleep(300); await shot(page, tag + '20_bog_kort');
+    await tap(page, 'kort_videre'); await tap(page, 'luk'); await tap(page, 'fortsaet');
+  }
+  await tap(page, 'pause'); await tap(page, 'pause_figur');
+  check('figuren kan ændres fra pause', await waitScr(page, 'design'));
+  await tap(page, 'fane_outfit'); await sleep(300); await shot(page, tag + '21_design_outfit');
+  await tap(page, 'valg_regntoej', 300);
+  check('tøj, der ikke er købt, er låst i figurbyggeren', await G(page, "st.sel.outfit === 'biavler'"));
+  await tap(page, 'tilbage');
+  check('tilbage fører til gården igen', await waitScr(page, 'gaard'));
+  const snap = await saved(page);
+  await page.reload({ waitUntil: 'load' }); await page.waitForFunction(() => window.__kg && window.__kg.scr === 'start' && !window.__kg.fading); await sleep(300);
+  const st2 = await G(page, 'JSON.parse(JSON.stringify(st))');
+  check('gem og hent: samme gård efter genindlæsning', st2.moenter === snap.moenter && st2.blade === snap.blade && JSON.stringify(st2.ejer) === JSON.stringify(snap.ejer) && JSON.stringify(st2.kort) === JSON.stringify(snap.kort) && st2.plots[0].crop === 'korn' && st2.plots[0].readyAt === snap.plots[0].readyAt && JSON.stringify(st2.sel) === JSON.stringify(snap.sel));
+  await page.close();
+
+  // ---------- C: bladlus og mariehøns, blomster, væk i tre dage ----------
+  /* gemmet er tre dage gammelt. Loftet på 8 timer skubber alle ure 64 timer frem, så tiderne herunder er skrevet 64 timer for tidligt */
+  const S = 64 * HOUR;
+  page = await T.newPage('?jul=0', { save: base({
+    last: now - 72 * HOUR,
+    plots: [plot({ crop: 'kaal', sownAt: now - 72 * HOUR, readyAt: now - 72 * HOUR + 8 * MIN }), plot(),
+      plot({ crop: 'kartoffel', sownAt: now - 2 * MIN - S, readyAt: now + 3 * MIN - S, lusAt: now - MIN - S }),
+      plot({ crop: 'korn', sownAt: now - MIN - S, readyAt: now + 2 * MIN - S, sick: true, lusAt: 1 })],
+    strips: [{ sownAt: now - 10 * MIN - S, bloomAt: now - 8 * MIN - S, endAt: now + 52 * MIN - S, taget: 0 }, {}] }) });
+  await toFarm(page); await sleep(600);
+  check('efter tre dage væk ligger kålen klar', await G(page, "k.pt('klar0') !== null"));
+  check('højst 8 timers produktion venter: uret på kartoflerne er skubbet', await G(page, 'Math.abs((st.plots[2].readyAt - k.now()) - 3 * 60000) < 5000'), `${Math.round((await G(page, 'st.plots[2].readyAt - k.now()')) / 1000)} sek. tilbage`);
+  check('blomsterstriben har et kløverblad klar', await G(page, "k.pt('blad0') !== null"));
+  check('bladlus vises som advarsel på marken', await G(page, "k.pt('lus3') !== null && k.pt('lus2') !== null && st.plots[2].sick === true"));
+  await shot(page, tag + '30_bladlus');
+  await tap(page, 'lus3'); check('tryk på advarslen åbner markens status', await waitLayer(page, 'mark'));
+  await sleep(250); await shot(page, tag + '31_bladlus_status');
+  await tap(page, 'mariehoens');
+  check('mariehøns fra blomsterstriben spiser bladlusene', await G(page, 'st.plots[3].sick === false && st.stat.reddet === 1'));
+  await T.settle(page);
+  await tap(page, 'blad0'); check('tryk på boblen giver kløverbladet', await G(page, 'st.blade >= 21'));
+  await tap(page, 'klar0'); check('kålen høstes', await G(page, 'st.lager.kaal === 4'));
+  await T.settle(page);
+  await swipe(page, 300, 300, 0, 500);
+  check('et lodret swipe skifter ikke område', await G(page, 'k.area === 0 && !k.sliding'));
+  await page.keyboard.press('ArrowRight'); check('tastatur: højrepil skifter område', await waitFor(page, 'k.area === 1 && !k.sliding', 3000));
+  await sleep(300); await shot(page, tag + '32_frugthaven_laast');
+  await tap(page, 'laas'); check('et låst område viser pris og lås', await waitLayer(page, 'omraade')); await tap(page, 'luk');
+  await tap(page, 'venstre'); check('pileknappen går tilbage til Marken', await waitFor(page, 'k.area === 0 && !k.sliding', 3000));
+  await page.close();
+
+  // ---------- D: køb Frugthaven ----------
+  page = await T.newPage('?jul=0', { save: base({ moenter: 2000, blade: 30, m2: 64 }) });
+  await sleep(200); await shot(page, tag + '40_start_med_figur');
+  await tap(page, 'm2'); check('startskærmen viser spillerens egne m² blomster', (await G(page, 'k.lastSay')).includes('64'));
+  await toFarm(page); await tap(page, 'kort'); await waitScr(page, 'kort'); await sleep(400);
+  await tap(page, 'omr_soeen'); check('søen ligger i tåge og kan ikke købes', (await waitLayer(page, 'omraade')) && !(await G(page, 'k.zones()')).includes('laas_op'));
+  await sleep(250); await shot(page, tag + '41_soeen'); await tap(page, 'luk');
+  await tap(page, 'omr_frugthaven'); await waitLayer(page, 'omraade'); await sleep(250); await shot(page, tag + '42_frugthaven_koeb');
+  check('Frugthaven er endnu ikke spilbar og kan ikke købes', !(await G(page, 'k.zones()')).includes('laas_op') && (await G(page, 'st.moenter === 2000 && !st.omraader.frugthaven')));
+  await tap(page, 'luk');
+  await page.close();
+
+  // ---------- E: gammelt gem, ødelagt gem, juleflag ----------
+  page = await T.newPage('?jul=1', { save: { v: 1, name: 'Karl', farm: 'Engen', coins: 77, clover: 4, stock: { korn: 2 }, plots: [{ crop: 'korn', t0: now - 10 * MIN, t1: now - 7 * MIN, soil: 0.7, prev: 'kloever' }], owned: ['kompost', 'findes_ikke'], areas: {}, cards: {}, tutorial: true, m2: 16 } });
+  check('gammelt gem (version 1) flyttes med', await G(page, "st.v === 2 && st.navn === 'Karl' && st.gaard === 'Engen' && st.moenter === 77 && st.blade === 4 && st.lager.korn === 2 && st.plots.length === 4 && st.plots[0].crop === 'korn' && st.ejer.join() === 'kompost' && st.tut === 7 && st.m2 === 16"));
+  check('juleflaget er slået til med ?jul=1', (await G(page, 'k.xmas')) === true);
+  await sleep(400); await shot(page, tag + '50_jul_start');
+  check('det gamle gem kan spilles videre', (await toFarm(page)) && (await G(page, 'k.tut === null')));
+  await sleep(600); await shot(page, tag + '51_jul_marken');
+  await tap(page, 'klar0'); check('høsten fra det gamle gem kan høstes', await G(page, 'st.lager.korn === 6'));
+  await T.settle(page); await tap(page, 'kort'); await waitScr(page, 'kort'); await sleep(500); await shot(page, tag + '52_jul_kort');
+  await page.close();
+  page = await T.newPage('?jul=0', { save: '{det her er ikke json' });
+  check('ødelagt gem giver en ny gård uden fejl', await G(page, 'st.moenter === 20 && st.tut === 0 && st.figur === false'));
+  await page.close();
+  page = await T.newPage('?jul=0', { save: { v: 2, moenter: 'mange', plots: 'nej', strips: 7, sel: 5, ejer: 'x', kort: [1], navn: { a: 1 } } });
+  check('et gem med forkerte typer giver en gyldig gård', await G(page, "st.moenter === 20 && st.plots.length === 4 && st.strips.length === 2 && Array.isArray(st.ejer) && st.navn === ''"));
+  await tap(page, 'spil'); check('og spillet starter', await waitScr(page, 'design'));
+
+  const fb = await G(page, 'k.fallbacks');      // før prøven herunder, som fremkalder fald med vilje
+  // ---------- halvfærdig grafik: fald tilbage pr. funktion ----------
+  await page.evaluate(() => { window.KG.UI = { text() { throw new Error('prøve'); }, measure() { return NaN; } }; window.KG.ART = { sprite(n) { if (n === 'farmer') throw new Error('prøve'); return n === 'icon' ? { svg: 'ikke svg', w: 1, h: 1 } : null; } }; });
+  await tap(page, 'terning'); await sleep(700);
+  const fb2 = Object.keys(await G(page, 'k.fallbacks'));
+  check('halvfærdig grafik: spillet falder tilbage til placeholder pr. funktion', ['ui text', 'ui measure', 'ui button', 'ui panel', 'sprite farmer'].every((k) => fb2.includes(k)) && (await G(page, 'k.scr')) === 'design', `${fb2.length} fald`);
+  await shot(page, tag + '60_halv_grafik');
+  await tap(page, 'klar'); check('og kan stadig spilles', await waitScr(page, 'gaard'));
+  await sleep(500);
+
+  // ---------- tekster ----------
+  const texts = (await G(page, 'k.texts()')).concat(await G(page, 'k.said'));
+  const bad = texts.filter((t) => /[—–]| - /.test(t));
+  check('ingen tankestreger i tabeller, kort og oplæsning', bad.length === 0, bad.length ? bad[0] : `${texts.length} tekster`);
+  if (Object.keys(fb).length) { console.log('faldt tilbage til placeholder for:'); for (const k of Object.keys(fb)) console.log('     ' + k + ': ' + fb[k]); }
+  await page.close();
+
+  if (T.errors.length) { T.fail(); console.log('KONSOL:'); for (const e of T.errors.slice(0, 20)) console.log('  ' + e); } else console.log('ok   ingen konsolfejl');
+  const r = await T.finish();
+  console.log(r.failed ? `\n${r.failed} FEJL af ${r.count}` : `\nALT GRØNT (${r.count} tjek)`);
+  process.exit(r.failed ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

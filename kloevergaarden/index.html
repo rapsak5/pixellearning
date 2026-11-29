@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Kløvergården | PixelLearning</title>
+<meta name="description" content="Kløvergården er et gårdspil om økologisk landbrug. Så, vent, høst og sælg, og pas godt på jorden.">
+<meta name="theme-color" content="#3f9a45">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Kløvergården">
+<meta property="og:description" content="Et gårdspil om økologisk landbrug. Så, vent, høst og sælg, og pas godt på jorden.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%234caf50' stroke='%232f8a3c' stroke-width='3'%3E%3Ccircle cx='22' cy='22' r='12'/%3E%3Ccircle cx='42' cy='22' r='12'/%3E%3Ccircle cx='22' cy='40' r='12'/%3E%3Ccircle cx='42' cy='40' r='12'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:500;font-display:swap;src:url('assets/fonts/fredoka-500.woff2') format('woff2')}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/fredoka-600.woff2') format('woff2')}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/fredoka-700.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#1f4f26;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#stage{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%)}
+canvas{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1920" height="1080" aria-label="Kløvergården. Et gårdspil om økologisk landbrug med startskærm, figurbygger, gårdskort og marker, hvor man sår, høster og sælger."></canvas></div>
+<noscript>Kløvergården kræver JavaScript.</noscript>
+<!-- Almindelige script-filer uden build-trin. Rækkefølgen er aftalt i KONTRAKT.md.
+     art.js, ui.js, parts.js og cards.js er grafikkens. Mangler en af dem, kører spillet med placeholder.js -->
+<script src="src/core.js"></script>
+<script src="src/art/placeholder.js"></script>
+<script src="src/art/art.js"></script>
+<script src="src/art/ui.js"></script>
+<script src="src/data/parts.js"></script>
+<script src="src/data/cards.js"></script>
+<script src="src/data/crops.js"></script>
+<script src="src/data/areas.js"></script>
+<script src="src/data/shop.js"></script>
+<script src="src/state.js"></script>
+<script src="src/sim/time.js"></script>
+<script src="src/sim/rules.js"></script>
+<script src="src/sim/events.js"></script>
+<script src="src/engine/iso.js"></script>
+<script src="src/engine/render.js"></script>
+<script src="src/engine/input.js"></script>
+<script src="src/screens/common.js"></script>
+<script src="src/screens/load.js"></script>
+<script src="src/screens/start.js"></script>
+<script src="src/screens/design.js"></script>
+<script src="src/screens/kort.js"></script>
+<script src="src/screens/gaard.js"></script>
+<script src="src/screens/lag.js"></script>
+<script src="src/tutorial.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
