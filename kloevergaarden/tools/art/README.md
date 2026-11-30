@@ -81,3 +81,11 @@ Alle funktioner fra kontrakten findes med de samme koordinater som placeholderen
 | bier | foerste_salg | Bier flytter blomsterstøv | Penn State Extension |
 
 De første fire og koeer, doedt_ved og roser er fakta fra PixelLearning-siden om Kløvergården. Æbler, økologi og bier er tjekket med websøgning 29. nov. 2026.
+
+## Billedbog v3 (30. november 2026)
+
+`src/art/billedbog.js` lægges oven på `art.js` (i `index.html`, `scenes.cjs` og `contact.cjs`).
+
+* Landmanden er tegnet om som malet 2D: ternet skjorte, denim med syninger, fingre, fregner på lys hud. Alle figurbyggerens valg virker: fem hudfarver, seks frisurer (krøller, kort, fletninger, pufler, langt, skæg), otte hårfarver, hatte (ingen, stråhat, kasket, sydvest, nissehue), trøje, overalls, støvler, biavlerdragt og regntøj. `KG.ART.figur(look, {wave, nisse, flip, head})` giver selve tegningen.
+* Alle tegninger får en sort streg rundt om (`feMorphology` på tegningens omrids). Figuren har en tyndere streg (0,7 enheder) end resten (1,2 enheder). Ikoner, faner og varer har ingen streg, så knapperne er skarpe.
+* Baggrundene i `assets/bg/` er bygget om med stregen.

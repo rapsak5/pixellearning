@@ -6,6 +6,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 global.window = global;
 require(path.join(ROOT, 'src/art/art.js'));
+require(path.join(ROOT, 'src/art/billedbog.js'));
 const ART = global.KG.ART;
 
 const LOOKS = [
