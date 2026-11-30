@@ -244,7 +244,7 @@
       all.sort((a, b) => (b.d.gx + b.d.gy + b.d.d) - (a.d.gx + a.d.gy + a.d.d));
       for (const a of all) if (ISO.hit(x, y, a.d.gx, a.d.gy, a.d.w, a.d.d, 0.08)) { if (a.type === 'plot') G.tapPlot(a.d.id); else G.tapStrip(a.d.id); return; }
       const sp = ISO.iso(STALL[0], STALL[1]); if (Math.abs(x - sp[0]) < 150 && y > sp[1] - 260 && y < sp[1] + 40 && (!tut() || KG.TUT.show('sell'))) { KG.sfx.tap(); G.openSell(); return; }
-      const f = ISO.iso(G.farmer.gx, G.farmer.gy); if (Math.abs(x - f[0]) < 80 && y > f[1] - 230 && y < f[1] + 20) { G.farmer.wave = 1.4; G.farmer.hop = 1; KG.sfx.tap(); KG.say('Hej! Jeg hedder ' + (st.navn || 'Alma') + '.'); }
+      const f = ISO.iso(G.farmer.gx, G.farmer.gy); if (Math.abs(x - f[0]) < 80 && y > f[1] - 230 && y < f[1] + 20) { G.farmer.wave = 1.4; G.farmer.hop = 1; KG.sfx.tap(); KG.say('Hej!'); }
     },
     swipe(dir) { G.go(dir); },
     key(k) {

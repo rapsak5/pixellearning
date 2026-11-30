@@ -125,7 +125,7 @@
           const r = SIM.sell(st); if (!r.ok) return;
           FX.fly('coin', KG.W / 2, py + ph - 100, Math.min(10, Math.max(3, Math.ceil(r.moenter / 8))), r.moenter);
           FX.text(KG.W / 2, py + ph - 200, '+' + KG.fmt(r.moenter), { icon: 'coin', fill: '#ffe27a', size: 64 });
-          KG.say('Du fik ' + r.moenter + ' mønter.'); KG.save();
+          KG.say('Du fik mønter!'); KG.save();
           const wasTut = tut(); if (!wasTut) KG.trigger('foerste_salg');
           KG.close(L); if (wasTut) KG.TUT.on('sell', r);
         }, 'saelg_alt', { gold: total > 0, disabled: total <= 0, art: { name: 'item', params: { kind: 'coin' } }, size: 50 });
@@ -170,7 +170,7 @@
           else if (!own) KG.pillBtn(ctx, px + pw - 520, by + 14, 440, 110, 'Køb', () => {
             const r = SIM.buy(st, it.id); if (!r.ok) { KG.sfx.laast(); return; }
             KG.sfx.koeb(); FX.pop(px + pw - 300, by + 60, '#ffe27a');
-            if (it.type === 'outfit') { const P = KG.parts(); for (const tab of P.tabs) for (const o of tab.options || []) if (o.shop === it.id) KG.sel()[tab.id] = o.id; KG.say('Sådan. ' + (st.navn || 'Landmanden') + ' har fået nyt tøj på.'); }
+            if (it.type === 'outfit') { const P = KG.parts(); for (const tab of P.tabs) for (const o of tab.options || []) if (o.shop === it.id) KG.sel()[tab.id] = o.id; KG.say('Sådan. Din landmand har fået nyt tøj på.'); }
             else KG.say(it.navn + ' står nu på gården.');
             KG.save();
           }, 'koeb', { gold: ok, disabled: !ok, size: 54, art: { name: 'icon', params: { kind: 'shop' } } });

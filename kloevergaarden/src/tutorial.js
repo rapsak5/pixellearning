@@ -16,7 +16,7 @@
   const DONE = KG.STATE.TUT_DONE;
   const T = KG.TUT = { step: 0, sub: '', line: '', wait: 0, running: false, age: 0 };
   const LINES = {
-    '1tap': () => 'Hej' + (KG.st.navn ? ' ' + KG.st.navn : '') + '! Jeg er Ormen Otto. Tryk på marken.',
+    '1tap': 'Hej! Jeg er Ormen Otto. Tryk på marken.',
     '1menu': 'Vi starter med kløver. Tryk på kløveren.',
     '2vent': 'Nu vokser kløveren. Kløver giver jorden ny kraft.',
     '3hoest': 'Kløveren er klar! Tryk og høst.',

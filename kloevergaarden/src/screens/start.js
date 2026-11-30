@@ -78,12 +78,12 @@
     cols.forEach(([k, v]) => { KG.putFit(ctx, 'item', { kind: k }, cx + 30, py + 128, 62, 62); ui.text(ctx, cx + 72, py + 130, v, 48, { fill: '#fff6e0', anchor: 'left', weight: 700 }); cx += 100 + ui.measure(ctx, v, 48, 700) + 30; });
     KG.putFit(ctx, 'item', { kind: 'blomst' }, cx + 30, py + 128, 66, 66);
     ui.text(ctx, cx + 72, py + 130, KG.fmt(st.m2) + ' m²', 48, { fill: '#fff6e0', anchor: 'left', weight: 700 });
-    KG.Z(px, py + 84, pw, 90, () => KG.say('Du har ' + st.moenter + ' mønter, ' + st.blade + ' kløverblade og har sået ' + st.m2 + ' kvadratmeter blomster.'), 'm2');
+    KG.Z(px, py + 84, pw, 90, () => KG.say('Her er dine mønter, dine kløverblade og dine blomster.'), 'm2');
     KG.pillBtn(ctx, px + pw - 250, py + ph - 90, 220, 68, 'Ny gård', () => KG.open(nyGaard()), 'ny_gaard', { gold: false, size: 32, art: { name: 'house', params: {} } });
   }
   KG.nyGaard = nyGaard;
   KG.screen('start', {
-    enter() { const st = KG.st; KG.say(st.figur ? 'Velkommen tilbage' + (st.navn ? ', ' + st.navn : '') + '. Tryk på den gule knap for at spille videre.' : 'Kløvergården. Tryk på den gule knap for at spille.'); },
+    enter() { const st = KG.st; KG.say(st.figur ? 'Velkommen tilbage. Tryk på den gule knap for at spille videre.' : 'Kløvergården. Tryk på den gule knap for at spille.'); },
     draw(ctx, t) {
       const st = KG.st;
       if (!R.bg(ctx, 'start_a')) fallbackFarm(ctx, t);
@@ -105,7 +105,7 @@
       ui.text(ctx, px + 140, py + ph / 2 + 2, KG.fmt(st.m2), 60, { fill: '#ffd34d', stroke: '#5a3418', sw: 8, anchor: 'left', weight: 700 });
       const nw = ui.measure(ctx, KG.fmt(st.m2), 60, 700);
       ui.text(ctx, px + 160 + nw, py + ph / 2 + 6, 'm² blomster har du sået', 34, { fill: '#fff6e0', anchor: 'left', weight: 500 });
-      KG.Z(px, py, pw, ph, () => KG.say('Du har sået ' + st.m2 + ' kvadratmeter blomster.'), 'm2');
+      KG.Z(px, py, pw, ph, () => KG.say('Her kan du se, hvor mange blomster du har sået.'), 'm2');
     },
     key(k) { if (k === 'Enter' || k === ' ') play(); else if (k === 'b') KG.open(KG.LAG.bog()); else return false; }
   });

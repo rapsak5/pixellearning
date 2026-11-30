@@ -174,7 +174,7 @@ const { setup } = require('./testlib.cjs');
   // ---------- D: køb Frugthaven ----------
   page = await T.newPage('?jul=0', { save: base({ moenter: 2000, blade: 30, m2: 64 }) });
   await sleep(200); await shot(page, tag + '40_start_med_figur');
-  await tap(page, 'm2'); check('startskærmen viser spillerens egne m² blomster', (await G(page, 'k.lastSay')).includes('64'));
+  await tap(page, 'm2'); check('startskærmen viser spillerens egne m² blomster', (await page.evaluate(() => KG.st.m2)) === 64 && /blomster/.test(await G(page, 'k.lastSay')));
   await toFarm(page); await tap(page, 'kort'); await waitScr(page, 'kort'); await sleep(400);
   await tap(page, 'omr_soeen'); check('søen ligger i tåge og kan ikke købes', (await waitLayer(page, 'omraade')) && !(await G(page, 'k.zones()')).includes('laas_op'));
   await sleep(250); await shot(page, tag + '41_soeen'); await tap(page, 'luk');

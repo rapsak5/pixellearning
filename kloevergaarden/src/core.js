@@ -97,15 +97,19 @@
   let daVoice = null;
   function pickVoice() { try { const v = speechSynthesis.getVoices(); daVoice = v.find((x) => /^da/i.test(x.lang)) || null; } catch (e) { daVoice = null; } }
   try { if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); } } catch (e) { /* ingen stemme */ }
-  KG.voiceOK = () => !!daVoice && !muted();
+  /* færdige lydfiler med Isabella (src/stemme.js og src/stemme-klip.js) */
+  try { if (window.Stemme && window.STEMME_KLIP) KG.VOICE = window.Stemme({ base: 'lyd/', klip: window.STEMME_KLIP }); } catch (e) { KG.VOICE = null; }
+  KG.voiceOK = () => !!(daVoice || KG.VOICE) && !muted();
   KG.lastSay = '';
   KG.said = [];
   KG.say = (t) => {
     if (!t) return; KG.lastSay = t; KG.said.push(t); if (KG.said.length > 60) KG.said.shift();
     if (!KG.voiceOK() || KG.manual) return;
+    if (KG.VOICE) { try { speechSynthesis.cancel(); } catch (e) { /* ingen stemme */ } if (KG.VOICE.say(t)) return; }
+    if (!daVoice) return;
     try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = daVoice; u.lang = daVoice.lang; u.rate = 0.92; u.pitch = 1.1; speechSynthesis.speak(u); } catch (e) { /* ingen stemme */ }
   };
-  KG.hush = () => { try { speechSynthesis.cancel(); } catch (e) { /* ingen stemme */ } };
+  KG.hush = () => { try { speechSynthesis.cancel(); } catch (e) { /* ingen stemme */ } if (KG.VOICE) KG.VOICE.stop(); };
   KG.toggleMute = () => { KG.st.mute = !KG.st.mute; KG.save(); if (KG.st.mute) KG.hush(); else { KG.sfx.tap(); if (KG.lastSay) KG.say(KG.lastSay); } };
 
   /* ---------- lærred og skalering ----------

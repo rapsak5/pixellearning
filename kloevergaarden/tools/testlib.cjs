@@ -5,6 +5,7 @@
                   så spillet kører på placeholderen.
    SHOTS=/sti     hvor skærmbilleder gemmes (standard /home/claude/kg-shots, ellers tools/shots)
 */
+const STEMME = require('./stemme_hook.cjs'), stemmeLog = {};
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -13,7 +14,7 @@ const puppeteer = require(process.env.PUPPETEER || 'puppeteer-core');
 const ROOT = path.resolve(__dirname, '..');
 const NOART = !!process.env.UDEN_GRAFIK;
 const SHOTS = process.env.SHOTS || (fs.existsSync('/home/claude') ? '/home/claude/kg-shots' : path.join(__dirname, 'shots'));
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.css': 'text/css' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.css': 'text/css', '.mp3': 'audio/mpeg' };
 const ARTFILES = /^\/(src\/art\/(art|ui)\.js|src\/data\/(parts|cards)\.js|assets\/bg\/)/;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -50,7 +51,8 @@ async function setup() {
     if (opt.save !== undefined) await page.evaluateOnNewDocument((s) => { if (!sessionStorage.getItem('__seeded')) { sessionStorage.setItem('__seeded', '1'); localStorage.setItem('kloevergaarden_v1', s); } }, typeof opt.save === 'string' ? opt.save : JSON.stringify(opt.save));
     page.on('console', (m) => { if (m.type() !== 'error' && m.type() !== 'warning') return; const loc = m.location() && m.location().url || ''; if (/Failed to load resource/.test(m.text()) && artMissing(loc)) return; errors.push(m.type() + ': ' + m.text() + (loc ? ' (' + loc.replace(base, '') + ')' : '')); });
     page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
-    page.on('requestfailed', (r) => { if (!artMissing(r.url())) errors.push('request: ' + r.url()); });
+    page.on('requestfailed', (r) => { if (!artMissing(r.url()) && !/\/lyd\//.test(r.url())) errors.push('request: ' + r.url()); });
+    await STEMME.attach(page, stemmeLog);
     page.on('response', (r) => { if (r.status() >= 400 && !/favicon/.test(r.url()) && !artMissing(r.url())) errors.push('http ' + r.status() + ': ' + r.url()); });
     await page.goto(base + query, { waitUntil: 'load' });
     await page.waitForFunction(() => window.__kg && window.__kg.scr === 'start' && !window.__kg.fading, { timeout: 30000 });
@@ -92,6 +94,7 @@ async function setup() {
   const shot = (page, name) => page.screenshot({ path: path.join(SHOTS, name + '.png') });
   async function finish() {
     const info = { failed, count };
+    STEMME.report(stemmeLog);
     await browser.close(); srv.close();
     return info;
   }
