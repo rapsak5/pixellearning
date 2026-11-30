@@ -185,6 +185,98 @@ window.STEMME_KLIP = [
 "Jeg er Ormen Otto. Tryk på marken."
 ],
 [
+"kg047.mp3",
+"Alma"
+],
+[
+"kg048.mp3",
+"Hej Alma!"
+],
+[
+"kg049.mp3",
+"Jeg hedder Alma."
+],
+[
+"kg050.mp3",
+"Karl"
+],
+[
+"kg051.mp3",
+"Hej Karl!"
+],
+[
+"kg052.mp3",
+"Jeg hedder Karl."
+],
+[
+"kg053.mp3",
+"Ida"
+],
+[
+"kg054.mp3",
+"Hej Ida!"
+],
+[
+"kg055.mp3",
+"Jeg hedder Ida."
+],
+[
+"kg056.mp3",
+"Noah"
+],
+[
+"kg057.mp3",
+"Hej Noah!"
+],
+[
+"kg058.mp3",
+"Jeg hedder Noah."
+],
+[
+"kg059.mp3",
+"Freja"
+],
+[
+"kg060.mp3",
+"Hej Freja!"
+],
+[
+"kg061.mp3",
+"Jeg hedder Freja."
+],
+[
+"kg062.mp3",
+"Malik"
+],
+[
+"kg063.mp3",
+"Hej Malik!"
+],
+[
+"kg064.mp3",
+"Jeg hedder Malik."
+],
+[
+"kg065.mp3",
+"Kløvergården"
+],
+[
+"kg066.mp3",
+"Solgården"
+],
+[
+"kg067.mp3",
+"Bakkegården"
+],
+[
+"kg068.mp3",
+"Engly"
+],
+[
+"kg069.mp3",
+"Bigården"
+],
+[
 "kg070.mp3",
 "Kløver."
 ],

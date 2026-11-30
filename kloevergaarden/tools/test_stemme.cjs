@@ -39,7 +39,10 @@ const TYPES = { '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.woff2': 'font/w
       'Kløveren gav ekstra høst.', 'Jorden var træt. Du fik kun det halve.', 'Bladlusene spiste med. Du fik kun det halve.', 'Du har ikke mønter nok.',
       'Det samme igen. Jorden bliver træt.', 'Mariehønsene spiser bladlusene.', 'Bladlus! Tryk på marken, så kommer mariehønsene.', 'Bladlus! Blomster lokker mariehøns til.',
       'Hej! Jeg er Ormen Otto. Tryk på marken.', 'Hud', 'Hår', 'Hat', 'Trøje', 'Overalls', 'Støvler', 'Særligt tøj');
-    T.push('Hej!');   /* navne læses ikke op */
+    T.push('Hej!');
+    /* faste navne (forslagene) læses op. Navne, man selv skriver, læses ikke op */
+    for (const n of ['Alma', 'Karl', 'Ida', 'Noah', 'Freja', 'Malik']) T.push(n, 'Hej ' + n + '! Jeg er Ormen Otto. Tryk på marken.', 'Hej! Jeg hedder ' + n + '.');
+    for (const g of ['Kløvergården', 'Solgården', 'Bakkegården', 'Engly', 'Bigården']) T.push(g);
     for (const c of Object.values(KG.CROPS)) { T.push('Du har ikke mønter nok til ' + c.navn.toLowerCase() + '.');
       for (const sick of [0, 1]) for (const tr of [0, 1]) T.push(c.navn + '.' + (sick ? ' Der er bladlus.' : '') + (tr ? ' Jorden er træt.' : '')); }
     for (const a of Object.values(KG.AREA)) { T.push(a.navn, a.siger); for (const x of [' Den åbner snart.', ' Du har råd. Tryk på lås op.', ' Du mangler lidt endnu.']) T.push(a.siger + x);
@@ -50,8 +53,10 @@ const TYPES = { '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.woff2': 'font/w
     try { for (const tb of KG.parts().tabs) if (tb && tb.navn) T.push(tb.navn); } catch (e) { /* ingen dele */ }
     const miss = [];
     for (const t of T.filter(Boolean)) { const p = V.plan(t); if (p.miss.length || !p.files.length) miss.push(t + '  [mangler: ' + p.miss.join(' | ') + ']'); }
-    return { n: T.filter(Boolean).length, miss, klip: window.STEMME_KLIP.map((k) => k[0]), antal: V.antal };
+    const egne = ['Mikkel', 'Hej Mikkel! Jeg er Ormen Otto. Tryk på marken.', 'Hej! Jeg hedder Prutfis.'].map((t) => V.plan(t));
+    return { egne, n: T.filter(Boolean).length, miss, klip: window.STEMME_KLIP.map((k) => k[0]), antal: V.antal };
   });
+  ok(r.egne[0].files.length === 0 && r.egne[2].files.length === 1 && r.egne[2].miss.length === 1, 'egne navne har ingen lyd (kun "Hej!" spilles)');
   ok(r.antal > 100, `${r.antal} lydfiler i kortet`);
   ok(r.miss.length === 0, `alle ${r.n} replikker har lyd` + (r.miss.length ? '\n     ' + r.miss.join('\n     ') : ''));
   const savn = r.klip.filter((f) => !fs.existsSync(path.join(ROOT, 'kloevergaarden', 'lyd', f)));

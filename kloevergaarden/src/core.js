@@ -105,7 +105,7 @@
   KG.say = (t) => {
     if (!t) return; KG.lastSay = t; KG.said.push(t); if (KG.said.length > 60) KG.said.shift();
     if (!KG.voiceOK() || KG.manual) return;
-    if (KG.VOICE) { try { speechSynthesis.cancel(); } catch (e) { /* ingen stemme */ } if (KG.VOICE.say(t)) return; }
+    if (KG.VOICE) { KG.VOICE.say(t); return; }   /* kun Isabella. Det, der ikke har en fil (fx navne, man selv skriver), læses ikke op */
     if (!daVoice) return;
     try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = daVoice; u.lang = daVoice.lang; u.rate = 0.92; u.pitch = 1.1; speechSynthesis.speak(u); } catch (e) { /* ingen stemme */ }
   };

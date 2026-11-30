@@ -16,7 +16,7 @@
   const DONE = KG.STATE.TUT_DONE;
   const T = KG.TUT = { step: 0, sub: '', line: '', wait: 0, running: false, age: 0 };
   const LINES = {
-    '1tap': 'Hej! Jeg er Ormen Otto. Tryk på marken.',
+    '1tap': () => 'Hej' + (KG.st.navn ? ' ' + KG.st.navn : '') + '! Jeg er Ormen Otto. Tryk på marken.',
     '1menu': 'Vi starter med kløver. Tryk på kløveren.',
     '2vent': 'Nu vokser kløveren. Kløver giver jorden ny kraft.',
     '3hoest': 'Kløveren er klar! Tryk og høst.',
@@ -43,7 +43,7 @@
   function set(step, sub) {
     T.step = step; T.sub = sub; T.age = 0; KG.st.tut = step;
     const l = LINES[step + sub]; T.line = typeof l === 'function' ? l() : (l || T.line);
-    if (l) KG.say(T.line);
+    if (l) KG.say(T.line.replace(/^Hej [^!]+!/, (m) => (KG.VOICE && KG.VOICE.has(m) ? m : 'Hej!')));
   }
   const crop = () => (T.step === 1 ? 'kloever' : T.step === 6 ? 'blomst' : 'korn');
   T.active = () => T.running && KG.st.tut < DONE;

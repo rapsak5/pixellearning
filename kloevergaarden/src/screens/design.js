@@ -51,7 +51,7 @@
       enter() { KG.say(field === 'navn' ? 'Hvad skal din landmand hedde? Tryk på et navn, eller skriv selv.' : 'Hvad skal gården hedde? Tryk på et navn, eller skriv selv.'); },
       type(ch) { let v = L.fresh ? '' : st[field]; L.fresh = false; if (v.length >= MAX[field]) { KG.sfx.laast(); return; } if (ch === ' ' && (!v || v.endsWith(' '))) return; v = nice((v + ch.toLowerCase())); st[field] = v; KG.sfx.tap(); },
       del() { L.fresh = false; st[field] = st[field].slice(0, -1); KG.sfx.tap(); },
-      ok() { st[field] = st[field].trim(); if (!st[field]) st[field] = NAMES[field][0]; KG.save(); KG.close(L); },
+      ok() { st[field] = st[field].trim(); if (!st[field]) st[field] = NAMES[field][0]; KG.save(); KG.close(L); KG.say(st[field]); },
       draw(ctx, t) {
         const s = KG.slideIn(L, t), px = 60, pw = 1800, ph = 700, py = 350 + (1 - s) * 80;
         KG.dim(ctx, 0.35 * s, () => L.ok()); ctx.globalAlpha = s;
@@ -64,7 +64,7 @@
         if (Math.sin(t * 6) > 0) { const w = ui.measure(ctx, v, 50, 700); ctx.fillStyle = COL.ink; ctx.fillRect(vx + w + 6, py + 62, 5, 58); }
         /* forslag */
         const sug = NAMES[field].filter((n) => n !== v).slice(0, 3); let sx = px + 730;
-        sug.forEach((n, i) => { const w = ui.measure(ctx, n, 40, 600) + 80; KG.pillBtn(ctx, sx, py + 46, w, 88, n, () => { st[field] = n; L.fresh = true; KG.sfx.tap(); }, 'forslag' + i, { gold: false, size: 40 }); sx += w + 22; });
+        sug.forEach((n, i) => { const w = ui.measure(ctx, n, 40, 600) + 80; KG.pillBtn(ctx, sx, py + 46, w, 88, n, () => { st[field] = n; L.fresh = true; KG.say(n); }, 'forslag' + i, { gold: false, size: 40 }); sx += w + 22; });
         /* taster */
         const kw = 140, kh = 112, gap = 12, x0 = (KG.W - (11 * kw + 10 * gap)) / 2, y0 = py + 190;
         const key = (x, y, w, label, fn, name, icon, gold) => {

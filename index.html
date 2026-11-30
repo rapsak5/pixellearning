@@ -605,7 +605,7 @@ let secret=(k,text)=>{if(secrets.has(k))return false;secrets.add(k);toast('Hemme
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const a=e.target.dataset.ach;if(!got.has(a)){got.add(a);toast('Bedrift',a);addXP(10)}}}),{threshold:.25});
 $$('[data-ach]').forEach(s=>io.observe(s));
 window.PLV=(()=>{try{return window.Stemme&&window.STEMME_KLIP?Stemme({base:'/lyd/',klip:STEMME_KLIP}):null}catch(_){return null}})();
-const speak=t=>{if(window.PLV){try{speechSynthesis.cancel()}catch(_){}if(window.PLV.say(t))return}try{const u=new SpeechSynthesisUtterance(t);u.lang='da-DK';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}};
+const speak=t=>{if(window.PLV){window.PLV.say(t);return}try{const u=new SpeechSynthesisUtterance(t);u.lang='da-DK';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}};
 
 /* spillene */
 const GAMES=[
