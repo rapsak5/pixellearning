@@ -15,17 +15,69 @@
 (function (KG) {
   'use strict';
   KG.CROPS = {
-    kloever:   { id: 'kloever',   navn: 'Kløver',    tid: 30,   oeve: 4, froe: 5,  udbytte: 4,  pris: 3,  sted: 'mark', siger: 'Kløver. Den giver jorden ny kraft.' },
-    korn:      { id: 'korn',      navn: 'Hvede',     tid: 45,   oeve: 5, froe: 10, udbytte: 4,  pris: 8,  sted: 'mark', siger: 'Hvede.' },
-    kartoffel: { id: 'kartoffel', navn: 'Kartofler', tid: 90,   oeve: 6, froe: 20, udbytte: 5,  pris: 14,  sted: 'mark', siger: 'Kartofler.' },
-    kaal:      { id: 'kaal',      navn: 'Kål',       tid: 300,  oeve: 7, froe: 50, udbytte: 6,  pris: 40, sted: 'mark', lus: 0.5, siger: 'Kål. Bladlus elsker kål, så så blomster tæt på.' },
-    jordbaer:  { id: 'jordbaer',  navn: 'Jordbær',   tid: 900,  oeve: 8, froe: 80, udbytte: 10, pris: 45, sted: 'mark', bestoev: true, siger: 'Jordbær. De giver flest bær, når bierne kommer forbi.' },
-    blomst:    { id: 'blomst',    navn: 'Blomster',  tid: 60,   oeve: 4, froe: 15,  udbytte: 0,  pris: 0,  sted: 'stribe', siger: 'Blomster til bier og mariehøns.' },
-    /* varer fra træer og dyr */
+    kloever:   { id: 'kloever',   navn: 'Kløver',    tid: 30,   oeve: 4, froe: 5,  udbytte: 4,  pris: 3,  sted: 'mark', siger: 'Kløver. Den giver jorden ny kraft.',
+      info: 'Kløver henter kvælstof fra luften. Den gør træt jord stærk igen.' },
+    korn:      { id: 'korn',      navn: 'Hvede',     tid: 45,   oeve: 5, froe: 10, udbytte: 4,  pris: 8,  sted: 'mark', siger: 'Hvede.',
+      info: 'Hvede bliver til mel og brød. Skift afgrøde bagefter, så jorden ikke bliver træt.' },
+    kartoffel: { id: 'kartoffel', navn: 'Kartofler', tid: 90,   oeve: 6, froe: 20, udbytte: 5,  pris: 14, sted: 'mark', siger: 'Kartofler.',
+      info: 'Kartofler giver mere mad pr. kvadratmeter end korn.' },
+    kaal:      { id: 'kaal',      navn: 'Kål',       tid: 300,  oeve: 7, froe: 50, udbytte: 6,  pris: 40, sted: 'mark', lus: 0.5, siger: 'Kål. Bladlus elsker kål, så så blomster tæt på.',
+      info: 'Kål er fuld af vitaminer. Bladlus elsker kål, så så blomster tæt på.' },
+    jordbaer:  { id: 'jordbaer',  navn: 'Jordbær',   tid: 900,  oeve: 8, froe: 80, udbytte: 10, pris: 45, sted: 'mark', bestoev: true, siger: 'Jordbær. De giver flest bær, når bierne kommer forbi.',
+      info: 'Bier gør jordbærrene større og flottere. Hold bier eller blomster tæt på.' },
+    blomst:    { id: 'blomst',    navn: 'Blomster',  tid: 60,   oeve: 4, froe: 15, udbytte: 0,  pris: 0,  sted: 'stribe', siger: 'Blomster til bier og mariehøns.',
+      info: 'Blomster giver mad til bier og husly til mariehøns, som spiser bladlus.' },
+    /* varer fra træer, buske og dyr */
+    spelt:     { id: 'spelt',     navn: 'Spelt',     pris: 13, sted: 'vare' },
     aeble:     { id: 'aeble',     navn: 'Æbler',     pris: 9,  sted: 'vare' },
+    ribs:      { id: 'ribs',      navn: 'Ribs',      pris: 6,  sted: 'vare' },
+    solbaer:   { id: 'solbaer',   navn: 'Solbær',    pris: 7,  sted: 'vare' },
+    stikkelsbaer: { id: 'stikkelsbaer', navn: 'Stikkelsbær', pris: 7, sted: 'vare' },
+    hindbaer:  { id: 'hindbaer',  navn: 'Hindbær',   pris: 9,  sted: 'vare' },
     aeg:       { id: 'aeg',       navn: 'Æg',        pris: 15, sted: 'vare' },
     maelk:     { id: 'maelk',     navn: 'Mælk',      pris: 30, sted: 'vare' }
   };
+
+  /* Sorter: hver afgrøde på marken har to sorter med hver sine fordele.
+     Tallene ganges på afgrødens tid, udbytte og froe. vare: høsten bliver til en anden vare (spelt sælges dyrere). jord ganges på kløverens løft af jorden.
+     jul ganges på udbyttet i december. Den første sort er standard.
+     Første høst af en ny sort giver kløverblade (REGLER.nySort), og mange sorter på marken
+     på én gang giver færre bladlus (REGLER.mangfold). */
+  KG.SORTER = {
+    kloever: [
+      { id: 'hvidkloever', navn: 'Hvidkløver', info: 'Lav og hurtig.' },
+      { id: 'roedkloever', navn: 'Rødkløver', tid: 1.6, jord: 1.6, info: 'Dybe rødder. Gror langsommere, men giver jorden ekstra kraft.' }
+    ],
+    korn: [
+      { id: 'vaarhvede', navn: 'Vårhvede', info: 'Almindelig hvede. Gror hurtigt.' },
+      { id: 'spelt', navn: 'Spelt', udbytte: 0.75, vare: 'spelt', info: 'En gammel hvedeart. Giver mindre, men sælges dyrere.' }
+    ],
+    kartoffel: [
+      { id: 'nyekartofler', navn: 'Nye kartofler', tid: 0.7, udbytte: 0.8, info: 'Tidlige kartofler. Hurtige, men færre.' },
+      { id: 'vinterkartofler', navn: 'Vinterkartofler', tid: 1.5, udbytte: 1.6, info: 'Sene kartofler. Tager længere tid og giver flere.' }
+    ],
+    kaal: [
+      { id: 'hvidkaal', navn: 'Hvidkål', info: 'Store, faste hoveder.' },
+      { id: 'groenkaal', navn: 'Grønkål', udbytte: 0.8, jul: 1.6, info: 'Tåler frost. Den laver sukker som en slags frostvæske. Giver ekstra i december.' }
+    ],
+    jordbaer: [
+      { id: 'tidligjordbaer', navn: 'Tidlig sort', tid: 0.7, udbytte: 0.8, info: 'Modner tidligt. Hurtig, men færre bær.' },
+      { id: 'senjordbaer', navn: 'Sen sort', tid: 1.4, udbytte: 1.4, info: 'Modner sent. Tager længere tid og giver flere bær.' }
+    ]
+  };
+  KG.SORT = {};
+  Object.keys(KG.SORTER).forEach(function (c) { KG.SORTER[c].forEach(function (s) { s.crop = c; KG.SORT[s.id] = s; }); });
+
+  /* Bærbuske i Frugthaven. Prisen stiger med antallet af buske (BUSK_PRIS) */
+  KG.BUSKE = {
+    ribs:         { id: 'ribs',         navn: 'Ribs',        vokse: 240, oeve: 5, frugt: 180, udbytte: 8,  siger: 'Ribs.', info: 'Ribs hænger i lange klaser. Bier bestøver blomsterne.' },
+    solbaer:      { id: 'solbaer',      navn: 'Solbær',      vokse: 240, oeve: 5, frugt: 200, udbytte: 8,  siger: 'Solbær.', info: 'Solbær er fulde af C-vitamin.' },
+    stikkelsbaer: { id: 'stikkelsbaer', navn: 'Stikkelsbær', vokse: 300, oeve: 5, frugt: 220, udbytte: 9,  siger: 'Stikkelsbær.', info: 'Stikkelsbær har torne. Bærrene kan være grønne, gule eller røde.' },
+    hindbaer:     { id: 'hindbaer',     navn: 'Hindbær',     vokse: 300, oeve: 5, frugt: 240, udbytte: 9,  siger: 'Hindbær.', info: 'Hindbær vokser på lange skud. Hvert bær er mange små frugter.' }
+  };
+  KG.BUSK_ORDER = ['ribs', 'solbaer', 'stikkelsbaer', 'hindbaer'];
+  KG.BUSK_PRIS = [150, 250, 400, 600, 850, 1200];
+
   KG.CROP_ORDER = ['kloever', 'korn', 'kartoffel', 'kaal', 'jordbaer'];
   /* de afgrøder, man har fra start. Resten låses op med opgaver */
   KG.CROP_START = ['kloever', 'korn'];
@@ -33,8 +85,8 @@
   /* Æbletræer. To sorter, fordi æbler skal have blomsterstøv fra en anden sort.
      Prisen stiger med antallet af træer (TREE_PRIS[antal træer, man har]) */
   KG.TREES = {
-    aeble:  { id: 'aeble',  navn: 'Rødt æbletræ', kort: 'Rød sort', vokse: 480, oeve: 6, frugt: 300, udbytte: 12, siger: 'Et æbletræ med røde æbler.' },
-    aeble2: { id: 'aeble2', navn: 'Gult æbletræ', kort: 'Gul sort', vokse: 480, oeve: 6, frugt: 300, udbytte: 12, siger: 'Et æbletræ med gule æbler.' }
+    aeble:  { id: 'aeble',  navn: 'Rødt æbletræ', kort: 'Rød sort', vokse: 480, oeve: 6, frugt: 300, udbytte: 12, siger: 'Et æbletræ med røde æbler.', info: 'Æbletræer skal have blomsterstøv fra en anden sort.' },
+    aeble2: { id: 'aeble2', navn: 'Gult æbletræ', kort: 'Gul sort', vokse: 480, oeve: 6, frugt: 300, udbytte: 12, siger: 'Et æbletræ med gule æbler.', info: 'Æbletræer skal have blomsterstøv fra en anden sort.' }
   };
   KG.TREE_PRIS = [150, 250, 400, 600, 850, 1200, { moenter: 1700, blade: 2 }, { moenter: 2300, blade: 3 }];
   KG.TREE_ORDER = ['aeble', 'aeble2'];
@@ -87,6 +139,10 @@
     enSort: 0.4, toSorter: 0.75,
     /* dødt ved og insekthotel i Skovkanten giver kløverblade */
     vedHver: 600, vedMax: 2,
+    nySort: 1,             // kløverblad første gang, man høster en ny sort
+    mangfold: 0.12,        // hver sort ud over den første på marken giver 12 % færre bladlus
+    mangfoldMin: 0.5,      // men højst det halve
+    buskUdenBier: 0.7,     // bærbuske uden bistade giver 70 %
     vaekMax: 8 * 3600      // højst 8 timers produktion venter
   };
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

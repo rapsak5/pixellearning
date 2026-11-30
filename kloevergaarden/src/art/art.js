@@ -996,6 +996,49 @@
     b.rect(-7, -74, 14, 12, 1.5, '#2e3e66'); b.rect(-10, -64, 20, 3, 1.5, '#243256'); b.rect(-7, -67, 14, 2.5, 0, '#d8383c');
     return b.done({ flip: !!p.flip });
   }
+  /* bærbusk: kind ribs, solbaer, stikkelsbaer, hindbaer. stage 0 lille, 1 halvstor, 2 blomster, 3 bær */
+  var BAER = { ribs: ['#e0262e', '#9a1018'], solbaer: ['#3a2048', '#160a20'], stikkelsbaer: ['#b8d870', '#6f9a32'], hindbaer: ['#e8405a', '#a01830'] };
+  function berry(b, x, y, kind, s) {
+    var c = BAER[kind] || BAER.ribs, g = b.rad([[0, shade(c[0], 0.45)], [0.55, c[0]], [1, c[1]]], 0.35, 0.3, 0.75);
+    if (kind === 'hindbaer') {
+      b.ell(x, y, s * 1.15, s * 1.4, g, { s: shade(c[1], -0.3), w: 0.3 });
+      for (var i = 0; i < 6; i++) b.circle(x + ((i % 3) - 1) * s * 0.6, y + (Math.floor(i / 3) - 0.5) * s * 0.9, s * 0.42, shade(c[0], 0.15), { op: 0.8 });
+    } else if (kind === 'stikkelsbaer') {
+      b.ell(x, y, s * 1.3, s * 1.5, g, { s: shade(c[1], -0.2), w: 0.4 });
+      b.line([[x, y - s * 1.3], [x, y + s * 1.3]], shade(c[1], -0.1), 0.35, { op: 0.6 });
+      b.circle(x - s * 0.4, y - s * 0.5, s * 0.35, '#fff', { op: 0.7 });
+    } else {
+      b.circle(x, y, s, g); b.circle(x - s * 0.35, y - s * 0.35, s * 0.3, '#fff', { op: 0.75 });
+    }
+  }
+  function sBerrybush(p) {
+    var kind = p.kind || 'ribs', st = Math.max(0, Math.min(3, p.stage | 0)), snow = !!p.snow;
+    var b = new B('berrybush' + stab(p)), r = rng('bb' + kind + (p.seed || 0)), i;
+    var k = st === 0 ? 0.55 : st === 1 ? 0.8 : 1;
+    var cols = kind === 'stikkelsbaer' ? ['#3a7a34', '#5a9e44', '#9ccf6a'] : kind === 'solbaer' ? ['#2c6a30', '#478c3c', '#7cbc58'] : ['#2f7a2c', '#4fa33f', '#86cc5a'];
+    if (snow) cols = cols.map(function (c) { return mix(c, '#3d6a5a', 0.35); });
+    b.shadow(2, 1, 20 * k, 6 * k, 0.3, snow ? '#3a5a8a' : undefined);
+    var tops;
+    if (kind === 'hindbaer') {
+      /* hindbær: lange skud med blade */
+      for (i = 0; i < 6; i++) { var x = (-12 + i * 5) * k, h = (26 + r() * 10) * k; b.path(b.P().M(x, 0).Q(x + (r() - 0.5) * 6, -h * 0.6, x + (r() - 0.5) * 10, -h), 'none', { s: '#7a5a3a', w: 1.6 * k }); }
+      tops = canopy(b, 0, -22 * k, 17 * k, cols, r, { sx: 1.1, sy: 1.25 });
+    } else tops = canopy(b, 0, -15 * k, 17 * k, cols, r, { sx: 1.2, sy: 0.95 });
+    if (snow) { tops.slice(0, 4).forEach(function (t) { snowCap(b, t[0], t[1], t[2]); }); return b.done(); }
+    if (st === 2) blossoms(b, 0, (kind === 'hindbaer' ? -22 : -15) * k, 15 * k, r, 10, ['#ffffff', '#f6e8f0', '#e8f4d8']);
+    if (st === 3) {
+      var cy = (kind === 'hindbaer' ? -20 : -13) * k;
+      if (kind === 'ribs' || kind === 'solbaer') {
+        /* klaser, der hænger ned */
+        for (i = 0; i < 7; i++) {
+          var x0 = -14 + r() * 28, y0 = cy - 8 + r() * 10;
+          b.line([[x0, y0 - 3], [x0 + 1, y0 + 6]], '#5a7a2a', 0.5);
+          for (var j = 0; j < 4; j++) berry(b, x0 + (j % 2 ? 0.8 : -0.6), y0 + j * 2.1, kind, kind === 'ribs' ? 1.25 : 1.45);
+        }
+      } else for (i = 0; i < 11; i++) { var a = r() * Math.PI * 2, d = Math.sqrt(r()) * 13; berry(b, Math.cos(a) * d * 1.1, cy + Math.sin(a) * d * 0.8, kind, kind === 'hindbaer' ? 1.6 : 1.7); }
+    }
+    return b.done();
+  }
   function sCoop(p) {
     /* lille hønsehus på pæle med rampe */
     var b = new B('coop' + stab(p)), snow = !!p.snow;
@@ -1562,6 +1605,15 @@
         pointHand(b, 0, -28, 0.95, 0); break;
       case 'kloever': fourLeaf(b, -2, -4, 34); break;
       case 'coin': coin(b, 0, 0, 26); break;
+      case 'zoomind': case 'zoomud':
+        b.circle(-5, -5, 19, '#e8f4ff', { s: BR, w: 6 });
+        b.line([[9, 9], [25, 25]], BR, 9);
+        b.line([[-14, -5], [4, -5]], BR, 6);
+        if (k === 'zoomind') b.line([[-5, -14], [-5, 4]], BR, 6);
+        break;
+      case 'info':
+        b.circle(0, -17, 6, BR); b.rect(-5, -6, 10, 28, 4, BR);
+        break;
       case 'gave':
         b.rect(-24, -8, 48, 32, 4, b.lin(['#ff6a5a', '#c82a30']), { s: BR, w: 4 });
         b.rect(-28, -20, 56, 14, 4, b.lin(['#ff8070', '#d83a3a']), { s: BR, w: 4 });
@@ -1615,6 +1667,13 @@
         cloverHead(b, -1, -9, 6, '#f39ab9');
         b.pop();
         break;
+      case 'ribs': case 'solbaer': case 'stikkelsbaer': case 'hindbaer':
+        b.push({ s: 2.2 });
+        if (k === 'ribs' || k === 'solbaer') { b.line([[0, -11], [1, 9]], '#5a7a2a', 0.9); for (i = 0; i < 6; i++) berry(b, (i % 2 ? 2.4 : -2.4), -7 + i * 3.4, k, 2.6); }
+        else { berry(b, -4, 2, k, 4.2); berry(b, 5, 3, k, 4); berry(b, 0, -5, k, 4.2); }
+        b.pop();
+        break;
+      case 'spelt':
       case 'korn':
         for (i = -3; i <= 3; i++) {
           var ang = i * 9;
@@ -1776,7 +1835,7 @@
     cow: sCow, hen: sHen, bee: sBee, butterfly: sButterfly, ladybug: sLadybug,
     farmer: sFarmer, farmer_head: sFarmerHead, boots: sBoots, shirt: sShirt, overalls: sOveralls,
     otto: sOtto, icon: sIcon, item: sItem, tab: sTab,
-    fence: sFence, coop: sCoop, vine: sVine, birdhouse: sBirdhouse, pond: sPond
+    fence: sFence, coop: sCoop, berrybush: sBerrybush, vine: sVine, birdhouse: sBirdhouse, pond: sPond
   };
   ART.names = Object.keys(SPR);
   var cache = {};

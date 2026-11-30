@@ -116,6 +116,36 @@ const { setup } = require('./testlib.cjs');
   await sleep(1200); await shot(page, tag + '15c_regnsky');
   await tap(page, 'hoest_alt'); await sleep(300);
   check('Høst alt høster alle marker, der er klar', await G(page, 'st.plots.every((p) => !p.crop)'), await G(page, 'JSON.stringify(st.lager)'));
+  // zoom og scroll: hjul, træk med én finger, knib med to fingre, knapper
+  await T.settle(page);
+  const mid = await T.toClient(page, 1100, 560);
+  for (let i = 0; i < 4; i++) { await page.mouse.move(mid.x, mid.y); await page.mouse.wheel({ deltaY: -150 }); await sleep(50); }
+  await sleep(300);
+  check('hjulet zoomer ind', (await page.evaluate(() => window.KG.G.cam.marken.z)) > 1.5);
+  const cx0 = await page.evaluate(() => window.KG.G.cam.marken.cx);
+  await swipe(page, 1100, 560, 500, 0);
+  check('zoomet ind: træk med en finger scroller og skifter ikke område', (await G(page, 'k.area')) === 0 && Math.abs((await page.evaluate(() => window.KG.G.cam.marken.cx)) - cx0) > 100);
+  await sleep(250); await shot(page, tag + '15d_zoom');
+  for (let i = 0; i < 4; i++) await tap(page, 'zoom_ud', 150);
+  await sleep(700);
+  check('lupknappen zoomer helt ud igen', Math.abs((await page.evaluate(() => window.KG.G.cam.marken.z)) - 1) < 0.02);
+  const cdp = await page.target().createCDPSession();
+  const a1 = await T.toClient(page, 1000, 560), a2 = await T.toClient(page, 1200, 560), b1 = await T.toClient(page, 800, 560), b2 = await T.toClient(page, 1400, 560);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: a1.x, y: a1.y, id: 1 }, { x: a2.x, y: a2.y, id: 2 }] });
+  for (let i = 1; i <= 8; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: a1.x + (b1.x - a1.x) * i / 8, y: a1.y, id: 1 }, { x: a2.x + (b2.x - a2.x) * i / 8, y: a2.y, id: 2 }] }); await sleep(20); }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await sleep(300);
+  check('to fingre, der knibes fra hinanden, zoomer ind uden at trykke', (await page.evaluate(() => window.KG.G.cam.marken.z)) > 2 && (await G(page, 'k.layer')) === '', (await page.evaluate(() => window.KG.G.cam.marken.z)).toFixed(2));
+  await page.keyboard.press('-'); await page.keyboard.press('-'); await page.keyboard.press('-'); await sleep(800);
+  // sorter og info i så-menuen
+  await tap(page, 'plot1'); await waitLayer(page, 'saa');
+  await tap(page, 'info_korn');
+  check('i-knappen læser om afgrøden og sorten', /mel og brød/.test(await G(page, 'k.lastSay')) && (await G(page, 'k.layer')) === 'saa');
+  await tap(page, 'sorth_korn');
+  check('pilen skifter sort til spelt', await G(page, "st.valg.korn === 'spelt'"));
+  await sleep(250); await shot(page, tag + '15e_sorter');
+  await tap(page, 'saa_korn');
+  check('der sås den valgte sort', await G(page, "st.plots[1].crop === 'korn' && st.plots[1].sort === 'spelt'"));
+  await T.settle(page);
   await T.settle(page);
   check('træt jord udløser et Vidste du-kort (hvis der er et)', true, T.cards.join(', '));
   // Vidste du: forkert svar koster intet
@@ -210,6 +240,18 @@ const { setup } = require('./testlib.cjs');
   await page.evaluate(() => { window.KG.st.dyr.hoens.readyAt = window.KG.now() - 1; });
   await sleep(300); await tap(page, 'saml_hoens');
   check('æggene samles til lageret', await G(page, 'st.lager.aeg === 2'));
+  // bærbuske i Frugthaven
+  await T.settle(page);
+  await tap(page, 'venstre'); await waitFor(page, 'k.area === 1 && !k.sliding', 3000); await T.settle(page);
+  await tap(page, 'buskplads0'); check('plusset ved hækken åbner bærbuskene', await waitLayer(page, 'busk'));
+  await tap(page, 'info_solbaer'); check('i-knappen læser om solbær uden at plante', /C-vitamin/.test(await G(page, 'k.lastSay')) && (await G(page, 'k.layer')) === 'busk');
+  await page.evaluate(() => { window.KG.st.moenter = 400; });
+  await tap(page, 'buskart_solbaer');
+  check('en solbærbusk er plantet', await G(page, "st.buske[0].sort === 'solbaer' && st.moenter === 250"));
+  await page.evaluate(() => { window.KG.st.buske[0].readyAt = window.KG.now() - 1; });
+  await sleep(300); await tap(page, 'buskpluk0');
+  check('bærrene plukkes, og første gang giver et kløverblad for en ny sort', await G(page, 'st.lager.solbaer > 0 && st.sorter.solbaer === 1'));
+  await T.settle(page); await sleep(300); await shot(page, tag + '45_buske');
   await page.close();
 
   // ---------- E: gammelt gem, ødelagt gem, juleflag ----------

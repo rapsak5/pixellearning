@@ -24,6 +24,8 @@
       plots: F.plots.map(function (p) { return newPlot(p.id, p.id < F.start); }),
       strips: F.strips.map(function (s) { return newStrip(s.id, s.id === 0); }),
       trees: KG.ORCHARD.slots.map(function (t) { return newTree(t.id); }),
+      buske: KG.ORCHARD.buske.map(function (t) { return newTree(t.id); }),
+      valg: {}, sorter: {},
       dyr: { hoens: newFlok(), koeer: newFlok() },
       ved: { log: now, hotel: now },
       power: { regnsky: 0, kasse: 0, bog: 0 },
@@ -45,7 +47,7 @@
   }
   function newPlot(id, open) {
     return { id: id, open: !!open, soil: KG.REGLER.jordStart, last: null, boost: false,
-      crop: null, sownAt: 0, readyAt: 0, bonus: false, traet: false, lusAt: 0, sick: false };
+      crop: null, sort: null, sownAt: 0, readyAt: 0, bonus: false, traet: false, lusAt: 0, sick: false };
   }
   function newStrip(id, open) {
     return { id: id, open: !!open, sownAt: 0, bloomAt: 0, endAt: 0, taget: 0 };
@@ -99,6 +101,7 @@
       p.last = CROPS[q.last] ? q.last : null; p.boost = !!q.boost;
       if (p.open && CROPS[q.crop] && CROPS[q.crop].sted === 'mark' && num(q.readyAt, 0) > 0) {
         p.crop = q.crop; p.sownAt = num(q.sownAt, now); p.readyAt = num(q.readyAt, now);
+        p.sort = KG.SORT[q.sort] && KG.SORT[q.sort].crop === q.crop ? q.sort : KG.SORTER[q.crop][0].id;
         if (p.readyAt < p.sownAt) p.readyAt = p.sownAt;
         p.bonus = !!q.bonus; p.traet = !!q.traet; p.lusAt = num(q.lusAt, 0, 0); p.sick = !!q.sick;
       }
@@ -113,6 +116,12 @@
       var q = Array.isArray(o.trees) ? o.trees[i] : null; if (!q || typeof q !== 'object' || !TREES[q.sort]) return;
       t.sort = q.sort; t.plantet = num(q.plantet, now); t.readyAt = num(q.readyAt, now); t.gen = Math.floor(num(q.gen, 0, 0, 99999));
     });
+    s.buske.forEach(function (t, i) {
+      var q = Array.isArray(o.buske) ? o.buske[i] : null; if (!q || typeof q !== 'object' || !KG.BUSKE[q.sort]) return;
+      t.sort = q.sort; t.plantet = num(q.plantet, now); t.readyAt = num(q.readyAt, now); t.gen = Math.floor(num(q.gen, 0, 0, 99999));
+    });
+    if (o.valg && typeof o.valg === 'object') for (var vc in KG.SORTER) if (KG.SORT[o.valg[vc]] && KG.SORT[o.valg[vc]].crop === vc) s.valg[vc] = o.valg[vc];
+    if (o.sorter && typeof o.sorter === 'object') for (var so in o.sorter) if (KG.SORT[so] || KG.TREES[so] || KG.BUSKE[so]) s.sorter[so] = 1;
     if (o.dyr && typeof o.dyr === 'object') for (var d in KG.DYR) {
       var f = o.dyr[d]; if (!f || typeof f !== 'object') continue;
       s.dyr[d].n = Math.floor(num(f.n, 0, 0, KG.DYR[d].max)); s.dyr[d].fedAt = num(f.fedAt, 0, 0); s.dyr[d].readyAt = num(f.readyAt, 0, 0);

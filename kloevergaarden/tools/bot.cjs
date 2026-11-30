@@ -32,6 +32,7 @@ function act(s, now, log, lang) {
   /* 2 høst og saml */
   for (const p of s.plots) if (p.open && p.crop && now >= p.readyAt) { if (p.sick && SIM.canCure(s, p.id, now)) { SIM.cure(s, p.id, now); return 'mariehøns'; } const c = p.crop; SIM.harvest(s, p.id, now); return 'høst ' + c; }
   for (const t of s.trees) if (t.sort && now >= t.readyAt) { SIM.pick(s, t.id, now); return 'pluk'; }
+  for (const t of s.buske) if (t.sort && now >= t.readyAt) { SIM.pickBusk(s, t.id, now); return 'pluk busk'; }
   for (const id in s.dyr) if (SIM.flokView(s, id, now).state === 'klar') { SIM.collect(s, id, now); return 'saml ' + id; }
   for (let i = 0; i < s.strips.length; i++) if (SIM.stripBlade(s, s.strips[i], now) > 0) { SIM.claimStrip(s, i, now); return 'blad'; }
   for (const k of ['log', 'hotel']) if (SIM.vedBlade(s, k, now) > 0) { SIM.claimVed(s, k, now); return 'ved'; }
@@ -62,7 +63,9 @@ function act(s, now, log, lang) {
       const opts = ['korn', 'kartoffel', 'kloever'].filter((c) => SIM.cropOpen(s, c) && c !== p.last);
       crop = opts.sort((a, b) => (C[b].udbytte * C[b].pris - C[b].froe) / C[b].tid - (C[a].udbytte * C[a].pris - C[a].froe) / C[a].tid)[0];
     }
-    if (crop && s.moenter >= C[crop].froe) { SIM.sow(s, p.id, crop, now); return 'så ' + crop; }
+    /* prøv den sort, man ikke har prøvet endnu */
+    if (crop && KG.SORTER[crop]) { const alt = KG.SORTER[crop].find((so) => !s.sorter[so.id]); s.valg[crop] = alt && !lang ? alt.id : KG.SORTER[crop][0].id; }
+    if (crop && s.moenter >= SIM.froeOf(crop, SIM.valgtSort(s, crop))) { SIM.sow(s, p.id, crop, now); return 'så ' + crop; }
   }
   for (let i = 0; i < s.strips.length; i++) if (s.strips[i].open && !s.strips[i].endAt && s.moenter >= C.blomst.froe + 50) { SIM.sowStrip(s, i, now); return 'blomster'; }
   /* 7 køb */
@@ -70,6 +73,8 @@ function act(s, now, log, lang) {
   const pp = SIM.plotPrice(s); if (pp) buys.push(['mark', pp, () => SIM.buyPlot(s, s.plots.find((p) => !p.open).id)]);
   const tc = SIM.treeCount(s);
   if (tc < s.trees.length) { const sort = s.trees.filter((t) => t.sort === 'aeble').length > s.trees.filter((t) => t.sort === 'aeble2').length ? 'aeble2' : 'aeble'; buys.push(['træ ' + sort, SIM.treePris(s), () => SIM.plant(s, s.trees.find((t) => !t.sort).id, sort, now)]); }
+  const bc = SIM.buskCount(s);
+  if (bc < s.buske.length) buys.push(['busk', SIM.buskPris(s), () => SIM.plantBusk(s, s.buske.find((t) => !t.sort).id, KG.BUSK_ORDER[bc % 4], now)]);
   for (const it of ['kompost', 'bistade', 'hotel']) if (!SIM.has(s, it) && (it !== 'hotel' || s.omraader.skovkanten)) buys.push([it, KG.ITEM[it].pris, () => SIM.buy(s, it)]);
   for (let i = 1; i < s.strips.length; i++) if (!s.strips[i].open) { buys.push(['stribe', SIM.stripPrice(s, i), () => SIM.buyStrip(s, i)]); break; }
   if (!s.omraader.skovkanten) buys.push(['skovkanten', KG.AREA.skovkanten.pris, () => SIM.buyArea(s, 'skovkanten')]);
@@ -78,7 +83,7 @@ function act(s, now, log, lang) {
   const qt = q && q.o.maal;
   const score = (b) => {
     let v = (b[1].moenter || 0) + (b[1].blade || 0) * 40;
-    if (qt && ((qt.type === 'marker' && b[0] === 'mark') || ((qt.type === 'trae' || qt.type === 'sorter') && b[0].startsWith('træ')) || (qt.type === 'ting' && b[0] === qt.id) || (qt.type === 'striber' && b[0] === 'stribe') || (qt.type === 'omraade' && b[0] === qt.id) || (qt.type === 'dyr' && b[0] === qt.id))) v -= 100000;
+    if (qt && ((qt.type === 'marker' && b[0] === 'mark') || ((qt.type === 'trae' || qt.type === 'sorter') && b[0].startsWith('træ')) || (qt.type === 'ting' && b[0] === qt.id) || (qt.type === 'striber' && b[0] === 'stribe') || ((qt.type === 'busk' || qt.type === 'buskarter') && b[0] === 'busk') || (qt.type === 'omraade' && b[0] === qt.id) || (qt.type === 'dyr' && b[0] === qt.id))) v -= 100000;
     return v;
   };
   buys.sort((a, b) => score(a) - score(b));
@@ -93,7 +98,7 @@ function play(o) {
   const s = o.state || efterOevebane(now), end = now + o.min * 60000;
   const log = [], milestones = {}, gaps = [];
   let lastAct = now, idleFrom = null;
-  const snap = (t) => ({ t: (t - (o.start || T0)) / 60000, marker: SIM.openPlots(s), traeer: SIM.treeCount(s), moenter: s.moenter, blade: s.blade, opg: s.opg.i, skov: !!s.omraader.skovkanten, hoens: s.dyr.hoens.n, koeer: s.dyr.koeer.n, afgr: s.afgr.join(',') });
+  const snap = (t) => ({ t: (t - (o.start || T0)) / 60000, marker: SIM.openPlots(s), traeer: SIM.treeCount(s), buske: SIM.buskCount(s), sorter: Object.keys(s.sorter).length, moenter: s.moenter, blade: s.blade, opg: s.opg.i, skov: !!s.omraader.skovkanten, hoens: s.dyr.hoens.n, koeer: s.dyr.koeer.n, afgr: s.afgr.join(',') });
   const marks = [10, 20, 30, 45, 60, 90, 120];
   while (now < end) {
     const online = o.profil === 'aktiv' || ((now - T0) / 60000) % o.hver < o.varer;

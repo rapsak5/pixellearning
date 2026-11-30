@@ -16,7 +16,11 @@ Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 6. Skovkanten: høns spiser hvede og giver æg, køer spiser kløver og giver mælk og gødning. Dødt ved og insekthotel giver kløverblade.
 7. Ottos opgaver øverst til venstre: 27 opgaver i træk med gaver (mønter, kløverblade, powerups og nye afgrøder).
 8. Gaver (powerups): regnsky (alt i området bliver klar), kartoffelkasse (ti kartofler), Ottos bog (et nyt Vidste du-kort).
-9. Gårdbutikken sælger én vare eller alt. Butikken sælger ting, tøj og powerups for mønter og kløverblade. Intet koster kroner.
+9. Zoom og scroll (v0.5): knib med to fingre, hjul eller lupknapperne zoomer (1 til 2,4 gange). Er der zoomet ind, scroller én finger. Ved zoom 1 skifter swipe område som før. Hvert område husker sin zoom. Øvebanen står altid på zoom 1.
+10. Sorter (v0.5): hver afgrøde på Marken har to sorter (pilene på kortet i så-menuen). Første høst af en ny sort giver et kløverblad. Mange sorter på Marken på én gang giver færre bladlus (mangfoldighed, vist med blomster øverst til venstre).
+11. Info (v0.5): i-knappen på hvert kort læser om afgrøden og sorten, fx at kløver gør træt jord stærk igen, og at kartofler giver mere mad pr. kvadratmeter end korn.
+12. Bærbuske (v0.5): seks pladser i Frugthaven til ribs, solbær, stikkelsbær og hindbær. Bistadet giver fuld høst.
+13. Gårdbutikken sælger én vare eller alt. Butikken sælger ting, tøj og powerups for mønter og kløverblade. Intet koster kroner.
 
 ## Reglerne (src/sim og src/data)
 
@@ -33,6 +37,9 @@ Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 | Æbler | vokser 8 min, derefter æbler hvert 5. min, 12 pr. pluk. Én sort 40 %, to sorter 75 %, to sorter og bistade 100 % |
 | Høns og køer | høne 1 hvede, 3 min, 2 æg. Ko 3 kløver, 7 min, 3 mælk og 1 gødning. Foder kan købes for to gange prisen |
 | Priser | start 150 mønter. Marker 125 til 6.000 (de sidste fire også kløverblade). Træer 150 til 2.300. Skovkanten 2.500 og 5 kløverblade |
+| Sorter | hvidkløver/rødkløver (langsommere, løfter jorden 60 % mere), vårhvede/spelt (75 % høst, sælges som spelt til 13), nye/vinterkartofler (0,7 tid og 0,8 høst mod 1,5 tid og 1,6 høst), hvidkål/grønkål (1,6 gange høst i december), tidlig/sen jordbær |
+| Mangfoldighed | hver sort ud over den første, der vokser på Marken, giver 12 % færre bladlus, højst det halve |
+| Bærbuske | vokser 4 til 5 min, bær hvert 3. til 4. min, 8 til 9 bær. Uden bistade 70 %. Pris 150 stigende til 1.200 |
 | Væk fra spillet | højst 8 timers produktion venter |
 
 Balancen er målt med robotten i `tools/bot.cjs` (se Test).
@@ -84,7 +91,8 @@ Kræver `puppeteer-core` og en Chrome (`CHROME=/sti`, standard `/usr/bin/google-
 * Lydfiler med Isabella til de nye replikker i v0.4 (opgaver, trin 7, Frugthaven, Skovkanten, gaver). De er stille, indtil filerne er lavet. `tools/test_stemme.cjs` viser, hvilke der mangler.
 * Server: ingen fælles tæller og ingen topscorer.
 * Søen. Vinmarken i Frugthaven er kun pynt.
-* Vidste du-kort til jordbær, kål og høns.
+* Vidste du-kort til jordbær, kål, høns og sorter.
+* Zoom er kun testet med mus, hjul og simulerede fingre i hovedløs Chrome, ikke på en rigtig telefon.
 * Julekalender. Juleudgaven giver kun sne, nissehue og julebaggrunde.
 * Betaling. Butikken tager kun mønter og kløverblade. Powerups er det oplagte at sælge senere.
 * Når alt er købt, hober mønterne sig op. Der mangler noget at bruge dem på (Søen, pynt).

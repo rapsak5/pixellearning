@@ -224,13 +224,17 @@
     return e.img;
   };
   /* tegn en sprite med ankeret i (x, y). opt: alpha, flip, rot (radianer om ankeret), sx, sy (stræk om ankeret). Sandt, hvis den blev tegnet */
+  /* skalaen rundes til trin på cirka 9 %, så zoom ikke laver et nyt billede for hver lille ændring.
+     Billedet strækkes det sidste stykke (højst 4,5 %) */
+  const quant = (sc) => Math.pow(2, Math.round(Math.log2(sc) * 8) / 8);
+  KG.quant = quant;
   KG.put = (c, name, params, x, y, sc, opt) => {
-    const im = KG.img(name, params, sc); if (!im) return false;
+    const q = quant(sc), f = sc / q, im = KG.img(name, params, q); if (!im) return false;
     if (opt && (opt.alpha != null || opt.flip || opt.rot || opt.sx != null || opt.sy != null)) {
       c.save(); if (opt.alpha != null) c.globalAlpha *= opt.alpha;
-      c.translate(x, y); if (opt.rot) c.rotate(opt.rot); c.scale((opt.flip ? -1 : 1) * (opt.sx == null ? 1 : opt.sx), opt.sy == null ? 1 : opt.sy);
+      c.translate(x, y); if (opt.rot) c.rotate(opt.rot); c.scale((opt.flip ? -1 : 1) * (opt.sx == null ? 1 : opt.sx) * f, (opt.sy == null ? 1 : opt.sy) * f);
       c.drawImage(im, -im.lax, -im.lay, im.lw, im.lh); c.restore();
-    } else c.drawImage(im, x - im.lax, y - im.lay, im.lw, im.lh);
+    } else c.drawImage(im, x - im.lax * f, y - im.lay * f, im.lw * f, im.lh * f);
     return true;
   };
   /* tegn en sprite, så den fylder mest muligt i en kasse med midte (cx, cy). Bruges til billeder på kort og knapper */

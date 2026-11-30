@@ -74,10 +74,11 @@ console.log('--- blomster, bladlus og jordbær ---');
   const t = done(T0); t.afgr.push('jordbaer'); t.moenter = 999;
   SIM.sow(t, 0, 'jordbaer', T0); t.plots[0].lusAt = 0;
   const j1 = SIM.harvest(t, 0, T0 + C.jordbaer.tid * 1000);
-  check('jordbær uden bier og blomster giver halv høst', j1.n === Math.round(C.jordbaer.udbytte * R.bestoevUden) && j1.uBier, `${j1.n}`);
+  const ju = KG.SORTER.jordbaer[0].udbytte;
+  check('jordbær uden bier og blomster giver halv høst', j1.n === Math.round(C.jordbaer.udbytte * ju * R.bestoevUden) && j1.uBier, `${j1.n}`);
   t.ejer.push('bistade'); SIM.sow(t, 1, 'jordbaer', T0); t.plots[1].lusAt = 0;
   const j2 = SIM.harvest(t, 1, T0 + C.jordbaer.tid * 1000);
-  check('med bistadet giver jordbærrene fuld høst', j2.n === C.jordbaer.udbytte, `${j2.n}`);
+  check('med bistadet giver jordbærrene fuld høst', j2.n === Math.round(C.jordbaer.udbytte * ju), `${j2.n}`);
 }
 console.log('--- Frugthaven ---');
 {
@@ -93,6 +94,42 @@ console.log('--- Frugthaven ---');
   s.ejer.push('bistade');
   check('to sorter og et bistade giver fuld høst', near(SIM.pollination(s), 1) && SIM.pickYield(s, s.trees[0]) === 12);
   check('prisen på træer stiger', SIM.treePris(s).moenter > 150);
+}
+console.log('--- sorter og mangfoldighed ---');
+{
+  const s = done(T0); s.moenter = 9999; s.afgr.push('kartoffel', 'kaal');
+  check('hver afgrøde på marken har to sorter, og den første er valgt', KG.CROP_ORDER.every((c) => KG.SORTER[c].length === 2) && SIM.valgtSort(s, 'korn').id === 'vaarhvede');
+  check('alle afgrøder og sorter har en infotekst uden tankestreger', Object.values(KG.CROPS).filter((c) => c.sted !== 'vare').every((c) => c.info && !/[—–]| - /.test(c.info)) && Object.values(KG.SORT).every((x) => x.info && !/[—–]| - /.test(x.info)));
+  SIM.vaelgSort(s, 'kartoffel');
+  SIM.sow(s, 0, 'kartoffel', T0); s.plots[0].lusAt = 0;
+  check('vinterkartofler tager længere tid og giver flere', s.plots[0].sort === 'vinterkartofler' && s.plots[0].readyAt - T0 === Math.round(C.kartoffel.tid * 1.5) * 1000 && SIM.yieldOf(s, s.plots[0], T0) === Math.round(C.kartoffel.udbytte * 1.6));
+  const b0 = s.blade, h = SIM.harvest(s, 0, s.plots[0].readyAt);
+  check('første høst af en ny sort giver kløverblade', h.nySort === R.nySort && s.blade === b0 + R.nySort && s.sorter.vinterkartofler === 1);
+  SIM.sow(s, 1, 'kartoffel', T0); s.plots[1].lusAt = 0; const h2 = SIM.harvest(s, 1, s.plots[1].readyAt);
+  check('anden gang giver den ingenting ekstra', h2.nySort === 0 && s.blade === b0 + R.nySort);
+  s.valg.korn = 'spelt'; SIM.sow(s, 2, 'korn', T0); s.plots[2].lusAt = 0; const h3 = SIM.harvest(s, 2, s.plots[2].readyAt);
+  check('spelt bliver til spelt på lageret og sælges dyrere end hvede', h3.vare === 'spelt' && s.lager.spelt > 0 && C.spelt.pris > C.korn.pris);
+  const s2 = done(T0); s2.moenter = 999; s2.afgr.push('kartoffel'); for (let i = 4; i < 8; i++) s2.plots[i].open = true;
+  SIM.sow(s2, 0, 'korn', T0);
+  const r1 = SIM.lusRisiko(s2, 0, T0);
+  s2.valg.korn = 'spelt'; SIM.sow(s2, 1, 'korn', T0); SIM.sow(s2, 2, 'kloever', T0); SIM.sow(s2, 3, 'kartoffel', T0);
+  check('fire sorter på marken giver færre bladlus end én', SIM.mangfold(s2) === 4 && SIM.lusRisiko(s2, 0, T0) < r1, `${r1.toFixed(2)} til ${SIM.lusRisiko(s2, 0, T0).toFixed(2)}`);
+  const g = done(Date.UTC(2026, 11, 10)); g.afgr.push('kaal'); g.valg.kaal = 'groenkaal'; g.moenter = 999; SIM.sow(g, 0, 'kaal', g.last); g.plots[0].lusAt = 0;
+  check('grønkål giver ekstra i december', SIM.yieldOf(g, g.plots[0], Date.UTC(2026, 11, 10)) > SIM.yieldOf(g, g.plots[0], Date.UTC(2026, 6, 10)));
+  check('rødkløver løfter jorden mere end hvidkløver', (() => { const a = done(T0), b2 = done(T0); a.plots[0].soil = b2.plots[0].soil = 0.3; b2.valg.kloever = 'roedkloever'; SIM.sow(a, 0, 'kloever', T0); SIM.sow(b2, 0, 'kloever', T0); SIM.harvest(a, 0, a.plots[0].readyAt); SIM.harvest(b2, 0, b2.plots[0].readyAt); return b2.plots[0].soil > a.plots[0].soil; })());
+}
+console.log('--- bærbuske ---');
+{
+  const s = done(T0); s.moenter = 9999;
+  const p = SIM.plantBusk(s, 0, 'solbaer', T0);
+  check('en bærbusk kan plantes for mønter', p.ok && s.moenter === 9999 - KG.BUSK_PRIS[0] && SIM.buskCount(s) === 1);
+  check('den skal vokse, før den giver bær', SIM.pickBusk(s, 0, T0 + 60000).why === 'vokser');
+  const r = SIM.pickBusk(s, 0, T0 + KG.BUSKE.solbaer.vokse * 1000);
+  check('uden bistade giver busken 70 %, og første pluk er en ny sort', r.ok && r.n === Math.round(8 * R.buskUdenBier) && r.nySort === R.nySort && s.lager.solbaer === r.n);
+  s.ejer.push('bistade');
+  check('med bistade giver den fuld høst', SIM.buskYield(s, s.buske[0]) === 8);
+  check('prisen stiger, og der er seks pladser', SIM.buskPris(s).moenter > KG.BUSK_PRIS[0] && s.buske.length === 6);
+  check('der er 16 sorter at afprøve i alt, og den sidste opgave passer', Object.keys(KG.SORT).length + Object.keys(KG.TREES).length + Object.keys(KG.BUSKE).length === 16 && KG.OPGAVER[KG.OPGAVER.length - 1].maal.n === 16);
 }
 console.log('--- Skovkanten ---');
 {
@@ -133,7 +170,7 @@ console.log('--- powerups og opgaver ---');
   q.tael.hoest_korn += 10;
   const g = SIM.opgHent(q);
   check('opgaven giver gaven, også en ny afgrøde', g.ok && SIM.cropOpen(q, 'kartoffel'));
-  check('alle opgaver har en gyldig type', KG.OPGAVER.every((o) => SIM.opgTal(done(T0), o.maal) >= 0 && ['marker', 'hoest', 'saa', 'saelg', 'trae', 'sorter', 'pluk', 'omraade', 'ting', 'dyr', 'fodr', 'kort', 'striber'].includes(o.maal.type)));
+  check('alle opgaver har en gyldig type', KG.OPGAVER.every((o) => SIM.opgTal(done(T0), o.maal) >= 0 && ['marker', 'hoest', 'saa', 'saelg', 'trae', 'sorter', 'pluk', 'omraade', 'ting', 'dyr', 'fodr', 'kort', 'striber', 'afproev', 'busk', 'buskarter'].includes(o.maal.type)));
   check('ingen tankestreger i opgaverne', !KG.OPGAVER.some((o) => /[—–]| - /.test(o.tekst)));
 }
 console.log('--- tid og gem ---');
@@ -155,7 +192,7 @@ console.log('\n--- balance: den første time, aktiv spiller ---');
 {
   const r = B.play({ min: 120 });
   const m = r.milestones, at = (k) => m[k] || {};
-  for (const k of ['t10', 't20', 't30', 't45', 't60', 't90', 't120']) { const x = at(k); console.log(`   ${String(Math.round(x.t)).padStart(3)} min: ${x.marker} marker, ${x.traeer} træer, ${x.hoens} høns, ${x.koeer} køer, Skovkanten ${x.skov ? 'åben' : 'lukket'}, opgave ${x.opg}, ${x.moenter} mønter, ${x.blade} kløverblade`); }
+  for (const k of ['t10', 't20', 't30', 't45', 't60', 't90', 't120']) { const x = at(k); console.log(`   ${String(Math.round(x.t)).padStart(3)} min: ${x.marker} marker, ${x.traeer} træer, ${x.buske} buske, ${x.sorter} sorter, ${x.hoens} høns, ${x.koeer} køer, Skovkanten ${x.skov ? 'åben' : 'lukket'}, opgave ${x.opg}, ${x.moenter} mønter, ${x.blade} kløverblade`); }
   const opg = Object.keys(m).filter((k) => k.startsWith('opgave')).map((k) => k.slice(7) + '@' + m[k]).join(' ');
   console.log('   opgaver: ' + opg);
   const g30 = r.gaps.filter((g) => g[0] < 30), max30 = g30.reduce((a, g) => Math.max(a, g[1]), 0);

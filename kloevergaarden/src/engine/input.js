@@ -1,37 +1,68 @@
 /* ============================================================
    KLØVERGÅRDEN · engine/input.js
-   Tap og swipe (finger og mus) og tastatur.
+   Tap, swipe, træk, knib (to fingre), mus, hjul og tastatur.
    Tap: KG.tap(x, y) rammer trykzoner og ellers skærmens tapFree.
    Swipe til siden: skærmens swipe(-1 | 1). Ét skift pr. swipe,
    uanset hvor langt fingeren trækkes.
+   Kan skærmen scrolle (canDrag() er sand, fx når der er zoomet ind),
+   flytter en finger i stedet billedet med drag(dx, dy).
+   To fingre: pinch(faktor, x, y) og drag med midtpunktet.
+   Hjul: wheel(dy, x, y).
    ============================================================ */
 (() => {
   'use strict';
   const KG = window.KG;
   let ptr = null;
-  const SWIPE = 90, SLOP = 26;       // logiske pixels
+  const pts = new Map();               // alle fingre, der er nede: id -> {x, y}
+  let pinch = null;                    // {d, mx, my} mens to fingre er nede
+  const SWIPE = 90, SLOP = 26;         // logiske pixels
+  const two = () => { const a = [...pts.values()]; return { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), mx: (a[0].x + a[1].x) / 2, my: (a[0].y + a[1].y) / 2 }; };
   addEventListener('pointerdown', (e) => {
     KG.audioInit();
     const p = KG.logical(e);
-    ptr = KG.ptr = { id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y, moved: false, swiped: false };
+    pts.set(e.pointerId, { x: p.x, y: p.y });
+    if (pts.size === 2 && KG.cur().pinch) {
+      pinch = two();
+      if (ptr) { ptr.moved = true; ptr.swiped = true; }       // to fingre er aldrig et tryk eller et swipe
+    } else if (pts.size === 1) {
+      ptr = KG.ptr = { id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y, lx: p.x, ly: p.y, moved: false, swiped: false, dragging: false };
+    }
     e.preventDefault();
   }, { passive: false });
   addEventListener('pointermove', (e) => {
+    if (!pts.has(e.pointerId)) return;
+    const p = KG.logical(e), S = KG.cur();
+    pts.set(e.pointerId, { x: p.x, y: p.y });
+    if (pinch && pts.size >= 2) {
+      const n = two();
+      if (S.pinch && pinch.d > 0 && !KG.fading) S.pinch(n.d / pinch.d, n.mx, n.my);
+      if (S.drag && !KG.fading) S.drag(n.mx - pinch.mx, n.my - pinch.my);
+      pinch = n; e.preventDefault(); return;
+    }
     if (!ptr || e.pointerId !== ptr.id) return;
-    const p = KG.logical(e), dx = p.x - ptr.x0, dy = p.y - ptr.y0;
+    const dx = p.x - ptr.x0, dy = p.y - ptr.y0;
     ptr.x = p.x; ptr.y = p.y;
     if (Math.hypot(dx, dy) > SLOP) ptr.moved = true;
-    const S = KG.cur();
-    if (!ptr.swiped && S.swipe && Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(dy) * 1.3 && !KG.fading) { ptr.swiped = true; S.swipe(dx < 0 ? 1 : -1); }
+    if (!ptr.swiped && S.canDrag && S.canDrag() && !KG.top()) {
+      /* zoomet ind: fingeren flytter billedet */
+      if (ptr.moved) { ptr.dragging = true; S.drag(p.x - ptr.lx, p.y - ptr.ly); }
+    } else if (!ptr.swiped && !ptr.dragging && S.swipe && Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(dy) * 1.3 && !KG.fading) { ptr.swiped = true; S.swipe(dx < 0 ? 1 : -1); }
+    if (ptr.moved) { ptr.lx = p.x; ptr.ly = p.y; }
     e.preventDefault();
   }, { passive: false });
   const up = (e) => {
-    if (!ptr || (e && e.pointerId !== ptr.id)) return;
+    pts.delete(e.pointerId);
+    if (pts.size < 2) pinch = null;
+    if (!ptr || e.pointerId !== ptr.id) return;
     const p = ptr; ptr = KG.ptr = null;
     if (!p.swiped && !p.moved) KG.tap(p.x0, p.y0);
   };
   addEventListener('pointerup', up);
-  addEventListener('pointercancel', () => { ptr = KG.ptr = null; });
+  addEventListener('pointercancel', (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (ptr && e.pointerId === ptr.id) ptr = KG.ptr = null; });
+  addEventListener('wheel', (e) => {
+    const S = KG.cur(); if (!S.wheel || KG.fading || KG.portrait) return;
+    const p = KG.logical(e); S.wheel(e.deltaY * (e.deltaMode === 1 ? 30 : 1), p.x, p.y); e.preventDefault();
+  }, { passive: false });
   addEventListener('contextmenu', (e) => e.preventDefault());
   addEventListener('keydown', (e) => {
     KG.audioInit();

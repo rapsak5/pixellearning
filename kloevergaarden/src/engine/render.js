@@ -67,6 +67,8 @@
   };
   /* jorden på brede skærme: billedet i midten af hele bredden */
   R.ground = (ctx) => R.bg(ctx, KG.XMAS ? 'jord_sne' : 'jord');
+  /* jorden med gårdens kamera: c = {z, cx, cy} (midten af det, man ser, i hele skærmens koordinater ved zoom 1) */
+  R.groundCam = (ctx, c) => { ctx.save(); ctx.translate(KG.LW / 2 - c.cx * c.z, KG.H / 2 - c.cy * c.z); ctx.scale(c.z, c.z); R.ground(ctx); ctx.restore(); };
 
   /* ---------- ting på kortet ----------
      item: {n, p, gx, gy, z, bias, alpha, flip, rot, sx, sy, flat}
@@ -96,7 +98,7 @@
   };
   const cropCache = new Map();
   function drawCrops(ctx, it) {
-    const def = it.def, K = ISO.K, k = KG.k, cells = cellsOf(def);
+    const def = it.def, K0 = ISO.K, K = KG.quant(K0), f = K0 / K, k = KG.k, cells = cellsOf(def);
     const key = [it.crop, it.stage, it.sick ? 1 : 0, it.seed % 4, def.w, def.d, def.cell || 0.6, K.toFixed(3), k.toFixed(3)].join('|');
     const o = ISO.iso(def.gx, def.gy);
     let c = cropCache.get(key);
@@ -104,12 +106,12 @@
       const parts = []; let ok = true, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
       for (const q of cells) {
         const s = (q.i * 7 + q.j * 13 + it.seed * 5) % 4, im = KG.img('crop', { crop: it.crop, stage: it.stage, sick: it.sick, seed: s }, K);
-        const d = ISO.iso(def.gx + q.gx, def.gy + q.gy); const dx = d[0] - o[0], dy = d[1] - o[1];
-        if (!im) { ok = false; KG.put(ctx, 'crop', { crop: it.crop, stage: it.stage, sick: it.sick, seed: s }, d[0], d[1], K); continue; }
+        const d = ISO.iso(def.gx + q.gx, def.gy + q.gy); const dx = (d[0] - o[0]) / f, dy = (d[1] - o[1]) / f;
+        if (!im) { ok = false; KG.put(ctx, 'crop', { crop: it.crop, stage: it.stage, sick: it.sick, seed: s }, d[0], d[1], K0); continue; }
         parts.push([im, dx - im.lax, dy - im.lay]);
         x0 = Math.min(x0, dx - im.lax); y0 = Math.min(y0, dy - im.lay); x1 = Math.max(x1, dx - im.lax + im.lw); y1 = Math.max(y1, dy - im.lay + im.lh);
       }
-      if (!ok) { if (parts.length) for (const p of parts) ctx.drawImage(p[0], o[0] + p[1], o[1] + p[2], p[0].lw, p[0].lh); return; }
+      if (!ok) { if (parts.length) for (const p of parts) ctx.drawImage(p[0], o[0] + p[1] * f, o[1] + p[2] * f, p[0].lw * f, p[0].lh * f); return; }
       c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil((x1 - x0) * k)); c.height = Math.max(1, Math.ceil((y1 - y0) * k));
       const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, -x0 * k, -y0 * k);
       for (const p of parts) g.drawImage(p[0], p[1], p[2], p[0].lw, p[0].lh);
@@ -117,7 +119,7 @@
       if (cropCache.size > 240) cropCache.delete(cropCache.keys().next().value);
       cropCache.set(key, c);
     }
-    ctx.drawImage(c, o[0] + c.bx, o[1] + c.by, c.bw, c.bh);
+    ctx.drawImage(c, o[0] + c.bx * f, o[1] + c.by * f, c.bw * f, c.bh * f);
   }
   /* bier og sommerfugle, der flyver i små sløjfer om et punkt på kortet */
   R.flyers = (out, kind, n, gx, gy, rad, t, seed) => {

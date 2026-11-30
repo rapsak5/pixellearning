@@ -58,7 +58,39 @@
     st.lager.aeble = (st.lager.aeble || 0) + n;
     t.readyAt = now + d.frugt * 1000; t.gen++;
     tael(st, 'pluk'); tael(st, 'hoest_aeble', n); st.stat.hoest++;
-    return { ok: true, n: n, pol: pol, sorter: SIM.treeSorts(st) };
+    return { ok: true, n: n, pol: pol, sorter: SIM.treeSorts(st), nySort: SIM.nySort(st, t.sort) };
+  };
+
+  /* ---------- bærbuske ---------- */
+  SIM.buskCount = function (st) { var n = 0; st.buske.forEach(function (t) { if (t.sort) n++; }); return n; };
+  SIM.buskArter = function (st) { var s = {}; st.buske.forEach(function (t) { if (t.sort) s[t.sort] = 1; }); return Object.keys(s).length; };
+  SIM.buskPris = function (st) { var p = KG.BUSK_PRIS[SIM.buskCount(st)]; return p == null ? null : typeof p === 'number' ? { moenter: p } : p; };
+  SIM.plantBusk = function (st, slot, sort, now) {
+    var t = st.buske[slot], d = KG.BUSKE[sort];
+    if (!t || !d) return { ok: false, why: 'ukendt' };
+    if (!st.omraader.frugthaven) return { ok: false, why: 'laast' };
+    if (t.sort) return { ok: false, why: 'optaget' };
+    var pris = SIM.buskPris(st); if (!pris || !SIM.afford(st, pris)) return { ok: false, why: 'raad' };
+    SIM.pay(st, pris);
+    t.sort = sort; t.plantet = now; t.readyAt = now + d.vokse * 1000; t.gen = 0;
+    tael(st, 'busk');
+    return { ok: true };
+  };
+  SIM.buskView = function (st, t, now) {
+    if (!t.sort) return { sort: null, ready: false, stage: -1, left: 0, frac: 0 };
+    var d = KG.BUSKE[t.sort], start = t.gen ? t.readyAt - d.frugt * 1000 : t.plantet;
+    var tot = Math.max(1, t.readyAt - start), frac = Math.max(0, Math.min(1, (now - start) / tot)), ready = now >= t.readyAt;
+    return { sort: t.sort, ready: ready, stage: ready ? 3 : t.gen ? (frac < 0.45 ? 2 : 1) : frac < 0.5 ? 0 : 1, left: Math.max(0, t.readyAt - now), frac: frac, gen: t.gen };
+  };
+  SIM.buskYield = function (st, t) { return Math.max(1, Math.round(KG.BUSKE[t.sort].udbytte * (has(st, 'bistade') ? 1 : KG.REGLER.buskUdenBier))); };
+  SIM.pickBusk = function (st, slot, now) {
+    var t = st.buske[slot]; if (!t || !t.sort) return { ok: false, why: 'tom' };
+    if (now < t.readyAt) return { ok: false, why: 'vokser' };
+    var d = KG.BUSKE[t.sort], n = SIM.buskYield(st, t);
+    st.lager[t.sort] = (st.lager[t.sort] || 0) + n;
+    t.readyAt = now + d.frugt * 1000; t.gen++;
+    tael(st, 'pluk_busk'); tael(st, 'hoest_' + t.sort, n); st.stat.hoest++;
+    return { ok: true, n: n, vare: t.sort, bier: has(st, 'bistade'), nySort: SIM.nySort(st, t.sort) };
   };
 
   /* ---------- Skovkanten ---------- */
@@ -126,7 +158,7 @@
         st.plots.forEach(function (p) { if (p.open && p.crop && now < p.readyAt) { p.readyAt = now; if (p.lusAt && !p.sick) p.lusAt = 0; n++; } });
         st.strips.forEach(function (s) { if (s.endAt && now < s.bloomAt) { s.bloomAt = now; s.endAt = now + KG.REGLER.blomstTid * 1000; n++; } });
       } else if (area === 'frugthaven') {
-        st.trees.forEach(function (t) { if (t.sort && now < t.readyAt) { t.readyAt = now; n++; } });
+        st.trees.concat(st.buske).forEach(function (t) { if (t.sort && now < t.readyAt) { t.readyAt = now; n++; } });
       } else if (area === 'skovkanten') {
         for (var d in st.dyr) { var f = st.dyr[d]; if (f.readyAt && now < f.readyAt) { f.readyAt = now; n++; } }
       }
@@ -157,6 +189,9 @@
       case 'fodr': return st.tael['fodr_' + m.id] || 0;
       case 'kort': return Object.keys(st.kort).length;
       case 'striber': return st.strips.filter(function (x) { return x.open; }).length;
+      case 'afproev': return Object.keys(st.sorter).length;
+      case 'busk': return SIM.buskCount(st);
+      case 'buskarter': return SIM.buskArter(st);
       default: return 0;
     }
   };

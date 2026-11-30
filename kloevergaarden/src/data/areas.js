@@ -43,7 +43,9 @@
   KG.ORCHARD = {
     slots: SL.map(function (q, i) { return { id: i, gx: q[0] * 2.7, gy: q[1] * 2.7 }; }),
     bistade: [2.7, 2.7],
-    midt: [2.7, 2.9]
+    /* bærbuskene står i to hække langs forkanten */
+    buske: [[0.4, 7.2], [1.8, 7.2], [3.2, 7.2], [7.2, 0.4], [7.2, 1.8], [7.2, 3.2]].map(function (q, i) { return { id: i, gx: q[0], gy: q[1] }; }),
+    midt: [3.3, 3.5]
   };
 
   /* Skovkanten: hønsegård til venstre, kofold til højre, dødt ved og insekthotel foran */

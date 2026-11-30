@@ -17,12 +17,15 @@
   };
   SIM.inTut = function (st) { return st.tut < KG.STATE.TUT_DONE; };
   /* væksttid i millisekunder. I øvebanen bruges sekunder i stedet for minutter */
-  SIM.dur = function (st, cropId) { var c = KG.CROPS[cropId]; return (SIM.inTut(st) ? c.oeve : c.tid) * 1000; };
+  SIM.dur = function (st, cropId, sortId) {
+    var c = KG.CROPS[cropId], so = KG.SORT[sortId];
+    return SIM.inTut(st) ? c.oeve * 1000 : Math.round(c.tid * (so && so.tid || 1)) * 1000;
+  };
 
   function shift(st, ms) {
     st.plots.forEach(function (p) { if (p.crop) { p.sownAt += ms; p.readyAt += ms; if (p.lusAt) p.lusAt += ms; } });
     st.strips.forEach(function (s) { if (s.endAt) { s.sownAt += ms; s.bloomAt += ms; s.endAt += ms; } });
-    (st.trees || []).forEach(function (t) { if (t.sort) { t.plantet += ms; t.readyAt += ms; } });
+    (st.trees || []).concat(st.buske || []).forEach(function (t) { if (t.sort) { t.plantet += ms; t.readyAt += ms; } });
     for (var d in st.dyr || {}) { var f = st.dyr[d]; if (f.readyAt) { f.fedAt += ms; f.readyAt += ms; } }
     if (st.ved) { st.ved.log += ms; st.ved.hotel += ms; }
   }

@@ -20,13 +20,26 @@
   var tael = function (st, key, n) { st.tael[key] = (st.tael[key] || 0) + (n == null ? 1 : n); };
   SIM.tael = tael;
   SIM.cropOpen = function (st, cropId) { return st.afgr.indexOf(cropId) >= 0; };
+  /* sorter: den valgte sort for en afgrøde, prisen på frø og varen, som høsten bliver til */
+  SIM.valgtSort = function (st, cropId) { var L = KG.SORTER[cropId]; if (!L) return null; var id = st.valg[cropId]; return KG.SORT[id] && KG.SORT[id].crop === cropId ? KG.SORT[id] : L[0]; };
+  SIM.froeOf = function (cropId, sort) { return Math.round(KG.CROPS[cropId].froe * (sort && sort.froe || 1)); };
+  SIM.vareOf = function (cropId, sort) { return sort && sort.vare ? sort.vare : cropId; };
+  SIM.vaelgSort = function (st, cropId, dir) {
+    var L = KG.SORTER[cropId]; if (!L) return null;
+    var i = L.indexOf(SIM.valgtSort(st, cropId)); i = (i + (dir || 1) + L.length) % L.length; st.valg[cropId] = L[i].id; return L[i];
+  };
+  /* mangfoldighed: hvor mange forskellige sorter vokser på marken lige nu */
+  SIM.mangfold = function (st) { var s = {}; st.plots.forEach(function (p) { if (p.open && p.crop) s[p.sort || p.crop] = 1; }); return Object.keys(s).length; };
+  SIM.mangfoldFaktor = function (st) { var R = KG.REGLER; return Math.max(R.mangfoldMin, 1 - R.mangfold * Math.max(0, SIM.mangfold(st) - 1)); };
+  /* første høst af en sort giver kløverblade (ikke i øvebanen) */
+  SIM.nySort = function (st, id) { if (SIM.inTut(st) || st.sorter[id]) return 0; st.sorter[id] = 1; st.blade += KG.REGLER.nySort; return KG.REGLER.nySort; };
   SIM.canSow = function (st, plotId, cropId) {
     var p = st.plots[plotId], c = KG.CROPS[cropId];
     if (!p || !c || c.sted !== 'mark') return { ok: false, why: 'ukendt' };
     if (!p.open) return { ok: false, why: 'laast' };
     if (!SIM.inTut(st) && !SIM.cropOpen(st, cropId)) return { ok: false, why: 'afgroede' };
     if (p.crop) return { ok: false, why: 'optaget' };
-    if (!SIM.inTut(st) && st.moenter < c.froe) return { ok: false, why: 'raad' };
+    if (!SIM.inTut(st) && st.moenter < SIM.froeOf(cropId, SIM.valgtSort(st, cropId))) return { ok: false, why: 'raad' };
     return { ok: true };
   };
   /* hvad sker der med jorden, hvis man sår cropId her? Bruges af menuen til at vise en advarsel */
@@ -37,11 +50,11 @@
   };
   SIM.sow = function (st, plotId, cropId, now) {
     var chk = SIM.canSow(st, plotId, cropId); if (!chk.ok) return chk;
-    var R = KG.REGLER, p = st.plots[plotId], c = KG.CROPS[cropId];
+    var R = KG.REGLER, p = st.plots[plotId], sort = SIM.valgtSort(st, cropId);
     var same = p.last === cropId && cropId !== 'kloever';
-    st.moenter -= Math.min(st.moenter, c.froe);          // i øvebanen giver Otto frøene, hvis pungen er tom
+    st.moenter -= Math.min(st.moenter, SIM.froeOf(cropId, sort));          // i øvebanen giver Otto frøene, hvis pungen er tom
     p.soil = SIM.soilAfterSow(st, plotId, cropId);
-    p.crop = cropId; p.sownAt = now; p.readyAt = now + SIM.dur(st, cropId);
+    p.crop = cropId; p.sort = sort.id; p.sownAt = now; p.readyAt = now + SIM.dur(st, cropId, sort.id);
     p.bonus = !!p.boost && cropId !== 'kloever'; if (cropId !== 'kloever') p.boost = false;
     p.traet = p.soil < R.traet;
     p.sick = false; p.lusAt = 0;
@@ -53,23 +66,26 @@
   /* jordbær: bier fra bistadet eller en stribe i blomst tæt på giver fuld høst */
   SIM.bestoevet = function (st, plotId, now) { return has(st, 'bistade') || SIM.blomsterNaer(st, plotId, now); };
   SIM.yieldOf = function (st, p, now) {
-    var R = KG.REGLER, c = KG.CROPS[p.crop], m = 1;
+    var R = KG.REGLER, c = KG.CROPS[p.crop], so = KG.SORT[p.sort], m = so && so.udbytte || 1;
+    var t = now == null ? st.last : now;
+    if (so && so.jul && new Date(t).getMonth() === 11) m *= so.jul;
     if (p.bonus) m *= R.kloeverBonus;
     if (p.traet) m *= R.traetHoest;
     if (p.sick) m *= R.lusHoest;
-    if (c.bestoev && !SIM.bestoevet(st, p.id, now == null ? st.last : now)) m *= R.bestoevUden;
+    if (c.bestoev && !SIM.bestoevet(st, p.id, t)) m *= R.bestoevUden;
     return Math.max(1, Math.round(c.udbytte * m));
   };
   SIM.harvest = function (st, plotId, now) {
     var p = st.plots[plotId]; if (!p || !p.crop) return { ok: false, why: 'tom' };
     if (now < p.readyAt) return { ok: false, why: 'vokser' };
-    var R = KG.REGLER, id = p.crop, n = SIM.yieldOf(st, p, now);
-    var res = { ok: true, crop: id, n: n, normal: KG.CROPS[id].udbytte, bonus: p.bonus, traet: p.traet, sick: p.sick, kompost: false,
+    var R = KG.REGLER, id = p.crop, so = KG.SORT[p.sort] || KG.SORTER[id][0], n = SIM.yieldOf(st, p, now), vare = SIM.vareOf(id, so);
+    var res = { ok: true, crop: id, vare: vare, sort: so.id, n: n, normal: KG.CROPS[id].udbytte, bonus: p.bonus, traet: p.traet, sick: p.sick, kompost: false,
       uBier: !!KG.CROPS[id].bestoev && !SIM.bestoevet(st, plotId, now) };
-    st.lager[id] = (st.lager[id] || 0) + n;
+    st.lager[vare] = (st.lager[vare] || 0) + n;
     st.stat.hoest++; tael(st, 'hoest_' + id, n);
-    if (id === 'kloever') { p.soil = clamp(p.soil + R.kloeverJord, R.jordMin, 1); p.boost = true; }
-    p.last = id; p.crop = null; p.sownAt = p.readyAt = 0; p.bonus = p.traet = p.sick = false; p.lusAt = 0;
+    if (id === 'kloever') { p.soil = clamp(p.soil + R.kloeverJord * (so.jord || 1), R.jordMin, 1); p.boost = true; }
+    res.nySort = SIM.nySort(st, so.id);
+    p.last = id; p.crop = null; p.sort = null; p.sownAt = p.readyAt = 0; p.bonus = p.traet = p.sick = false; p.lusAt = 0;
     if (has(st, 'kompost')) {
       st.kompostTael++;
       if (st.kompostTael >= R.kompostHver) { st.kompostTael = 0; if (st.kompost < R.kompostMax) { st.kompost++; res.kompost = true; } }
