@@ -107,8 +107,8 @@
       /* grafikkens lade har sit eget podie. ART.ladeSpot fortæller, hvor fødderne står */
       const spot = hasBg && KG.ART && Array.isArray(KG.ART.ladeSpot) ? KG.ART.ladeSpot : [330, 900];
       ui.text(ctx, 960, 78, 'Design din landmand', 80, { fill: '#ffd34d', stroke: '#6b3a12', sw: 16, weight: 700 });
-      if (!D.first) KG.btn(ctx, 92, 84, 56, D.from === 'start' ? 'home' : 'back', done, 'tilbage');
-      KG.soundBtn(ctx, 1832, 84, 56);
+      if (!D.first) KG.btn(ctx, KG.EL + 92, 84, 56, D.from === 'start' ? 'home' : 'back', done, 'tilbage');
+      KG.soundBtn(ctx, KG.ER - 88, 84, 56);
       /* figuren på sit podie */
       if (!hasBg) { ctx.save(); ctx.fillStyle = '#b98a4a'; ctx.beginPath(); ctx.ellipse(330, 905, 250, 56, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#e3bd7c'; ctx.beginPath(); ctx.ellipse(330, 890, 250, 56, 0, 0, 7); ctx.fill(); ctx.restore(); }
       KG.putH(ctx, 'farmer', KG.farmer({ wave: D.wave > 0, nisse: false }), spot[0], spot[1] - Math.abs(Math.sin(D.wave * 6)) * (D.wave > 0 ? 14 : 0), 690);

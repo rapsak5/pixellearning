@@ -6,32 +6,36 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
-## Hvad man kan
+## Hvad man kan (v0.4, 30/11)
 
-1. Startskærm A med logo, landmand, afspilknap, bog, højttaler og spillerens egne m² blomster.
-2. Design din landmand: faner, valgkort, farver, terning, navn og gårdnavn med forslag og skærmtastatur.
-3. Øvebanen med Ormen Otto i seks trin (sekunder i stedet for minutter). Kan springes over med en lille knap.
-4. Gårdskortet: Marken er åben. Frugthaven og Skovkanten kan låses op for mønter og kløverblade. Søen ligger i tåge.
-5. Marken: fire marker og en blomsterstribe. Så, vent, høst, sælg i gårdbutikken, køb i butikken.
-6. Vidste du-kort med tre billedsvar og en bog med de kort, man har samlet.
+1. Bredformat: den logiske bredde følger telefonen (1920 til 2400 x 1080). Gården fylder hele bredden. Startskærm, figurbygger, kort og menuer står i midten, og baggrunden spejles ud i siderne, så der ikke er sorte kanter.
+2. Startskærm A med profilkort, figurbygger med navn og gårdnavn.
+3. Øvebanen med Ormen Otto i syv trin. Trin 7: Otto giver Frugthaven i gave, man planter et æbletræ, bruger en regnsky og plukker æbler. Bagefter en kurv med gaver (2 regnskyer, 1 kartoffelkasse, 1 Ottos bog).
+4. Marken: 16 marker (4 fra start, resten købes med plus) og tre blomsterstriber (én fra start). Så på én eller alle tomme marker. Høst alt.
+5. Frugthaven: otte træer rundt om bistadet, to sorter. Bestøvning vises med tre bier.
+6. Skovkanten: høns spiser hvede og giver æg, køer spiser kløver og giver mælk og gødning. Dødt ved og insekthotel giver kløverblade.
+7. Ottos opgaver øverst til venstre: 27 opgaver i træk med gaver (mønter, kløverblade, powerups og nye afgrøder).
+8. Gaver (powerups): regnsky (alt i området bliver klar), kartoffelkasse (ti kartofler), Ottos bog (et nyt Vidste du-kort).
+9. Gårdbutikken sælger én vare eller alt. Butikken sælger ting, tøj og powerups for mønter og kløverblade. Intet koster kroner.
 
-## Reglerne (src/sim og src/data/crops.js)
+## Reglerne (src/sim og src/data)
 
 | Regel | Tal |
 | --- | --- |
-| Væksttid | kløver 1 min, hvede 3, kartofler 5, kål 8, blomster 2 |
-| Sædskifte | samme afgrøde igen trækker jorden 0,35 ned. En ny afgrøde tærer 0,05 |
-| Træt jord | under 0,4 på ormemåleren. Høsten halveres |
+| Afgrøder (tid, frø, udbytte x pris) | kløver 30 sek, 5, 4 x 3. Hvede 45 sek, 10, 4 x 8. Kartofler 1,5 min, 20, 5 x 14. Kål 5 min, 50, 6 x 40. Jordbær 15 min, 80, 10 x 45 |
+| Låses op | kløver og hvede fra start. Kartofler, kål og jordbær med opgaver |
+| Sædskifte | samme afgrøde igen trækker jorden 0,3 ned. En ny afgrøde tærer 0,04. Under 0,4 er jorden træt, og høsten halveres |
 | Kløver | løfter jorden 0,25 og giver 25 % ekstra på næste afgrøde |
-| Kompost | en skovlfuld løfter jorden 0,3. Bunken giver en skovlfuld for hver fjerde høst |
-| Blomsterstribe | blomstrer en time. Et kløverblad når den springer ud og et hvert 10. minut. Højst 3 venter |
-| Bladlus | 24 % risiko pr. såning (ikke kløver). Halvt så stor med blomster inden for to felter |
-| Mariehøns | spiser bladlusene, hvis en stribe i blomst står inden for to felter. Ellers halveres høsten |
-| Væk fra spillet | højst 8 timers produktion venter. Høsten ligger klar, til man trykker |
-| Start | 20 mønter. Frugthaven 1.500 mønter og 15 kløverblade. Skovkanten 4.000 og 45 |
+| Kompost og gødning | løfter jorden 0,3. Bunken giver en skovlfuld for hver fjerde høst. Køerne giver gødning |
+| Blomsterstribe | blomstrer en time. Striben gennem midten dækker alle marker (2,5 felter). Kløverblade som før |
+| Bladlus | 20 % pr. såning, kål 50 %. Halvt med blomster i nærheden. Mariehøns spiser dem |
+| Jordbær | halv høst uden bier (bistade) eller blomster i nærheden |
+| Æbler | vokser 8 min, derefter æbler hvert 5. min, 12 pr. pluk. Én sort 40 %, to sorter 75 %, to sorter og bistade 100 % |
+| Høns og køer | høne 1 hvede, 3 min, 2 æg. Ko 3 kløver, 7 min, 3 mælk og 1 gødning. Foder kan købes for to gange prisen |
+| Priser | start 150 mønter. Marker 125 til 6.000 (de sidste fire også kløverblade). Træer 150 til 2.300. Skovkanten 2.500 og 5 kløverblade |
+| Væk fra spillet | højst 8 timers produktion venter |
 
-Tid er tidsstempler (`KG.now()`). `SIM.tick(tilstand, nu)` flytter tilstanden frem og tegner intet, så samme kode kører i Node.
-Tilfældighed (bladlus) har fast frø i tilstanden.
+Balancen er målt med robotten i `tools/bot.cjs` (se Test).
 
 ## Filer
 
@@ -41,11 +45,12 @@ Tilfældighed (bladlus) har fast frø i tilstanden.
 | `src/core.js` | KG, lærred 1920x1080 med letterbox og pixelfaktor, `KG.now()`, juleflag, gem, lyd, oplæsning, billedcache (`KG.img`, `KG.put`), trykzoner, skærme, lag og hovedløkke |
 | `src/art/placeholder.js` | Nødgrafik: `KG.ART`, `KG.UI`, `KG.PARTS` og `KG.CARDS` i en enkel udgave. Bruges pr. funktion, når grafikkens mangler eller fejler |
 | `src/art/art.js`, `src/art/ui.js`, `src/data/parts.js`, `src/data/cards.js`, `assets/` | Grafikkens filer (se `KONTRAKT.md`) |
-| `src/data/crops.js` | Afgrøder og alle balancetal (`KG.REGLER`) |
-| `src/data/areas.js` | Områder, priser, pladser på kortet og markernes plads |
+| `src/data/crops.js` | Afgrøder, træer, dyr, powerups og alle balancetal (`KG.REGLER`) |
+| `src/data/areas.js` | Områder, priser, pladser på kortet, markernes, træernes og dyrenes plads |
 | `src/data/shop.js` | Butikkens varer. Kun mønter og kløverblade |
+| `src/data/opgaver.js` | Ottos opgaver i rækkefølge |
 | `src/state.js` | Tilstanden, versionsnummer og flytning af gamle gem |
-| `src/sim/time.js`, `rules.js`, `events.js` | Tid, regler og hændelser. Ren logik |
+| `src/sim/time.js`, `rules.js`, `events.js`, `have.js` | Tid, regler, hændelser, Frugthaven, Skovkanten, powerups og opgaver. Ren logik |
 | `src/engine/iso.js`, `render.js`, `input.js` | Isometrisk kort (2:1), tegning og effekter, tap, swipe, mus og tastatur |
 | `src/screens/*.js` | Indlæsning, start, figurbygger, kort, gård og lagene (menu, salg, butik, kort, bog, pause) |
 | `src/tutorial.js` | Øvebanen med Ormen Otto |
@@ -56,7 +61,7 @@ Tilfældighed (bladlus) har fast frø i tilstanden.
 * `?fart=40` lader spillets ur gå 40 gange hurtigere (til test).
 * `?jul=1` og `?jul=0` tvinger juleudgaven til og fra. Ellers er den slået til i december.
 
-Gemmet ligger i `localStorage` under `kloevergaarden_v1` med versionsnummer inde i gemmet (nu version 2).
+Gemmet ligger i `localStorage` under `kloevergaarden_v1` med versionsnummer inde i gemmet (nu version 3). Gem fra v0.3 flyttes med: øvebanen er klaret, Frugthaven er åben, og alle fire gamle afgrøder er låst op.
 
 ## Test
 
@@ -66,9 +71,9 @@ NODE_PATH=/opt/npm-tools/node_modules node tools/test_play.cjs
 NODE_PATH=/opt/npm-tools/node_modules node tools/test_flow.cjs
 ```
 
-* `test_sim.cjs`: reglerne som enhedstest, og en robot, der spoler en uge frem med tre slags spillere (flittig, doven, glemsom) og skriver økonomien ud. `VERBOSE=1` viser dag for dag.
-* `test_play.cjs`: en robot i hovedløs Chrome (844x390, berøring) går fra startskærm gennem figurbygger og alle seks trin i øvebanen til kortet og Marken, og sår, venter, høster og sælger med `?fart=40`.
-* `test_flow.cjs`: højkant, mus og tastatur, pause, butik, kompost, bog, Vidste du, bladlus, køb af område, gem og hent, gammelt gem, juleflag.
+* `test_sim.cjs`: reglerne som enhedstest, og robotten fra `tools/bot.cjs`, der spiller den første time aktivt (hvornår kommer man hvor langt, og hvor længe står man uden noget at lave) og en uge, hvor man kun kigger ind. `VERBOSE=1` viser robottens log. `node tools/bot.cjs 120` spiller to timer.
+* `test_play.cjs`: en robot i hovedløs Chrome (844x390, berøring) går fra startskærm gennem figurbygger og alle syv trin i øvebanen til kortet og Marken, og sår, venter, høster, sælger, køber en mark, henter en opgave og planter et træ med `?fart=10`.
+* `test_flow.cjs`: højkant, bredformat, mus og tastatur, pause, butik, powerups, så på alle, regnsky, høst alt, kompost, bog, Vidste du, bladlus, Skovkanten med høns og foder, gem og hent, gamle gem (v1 og v2), juleflag.
 * `UDEN_GRAFIK=1` foran en af de to sidste kører spillet på nødgrafikken. `JUL=1` kører `test_play.cjs` i juleudgaven.
 * Skærmbilleder gemmes i `/home/claude/kg-shots/` (eller `SHOTS=/sti`), ikke i repoet.
 
@@ -76,13 +81,13 @@ Kræver `puppeteer-core` og en Chrome (`CHROME=/sti`, standard `/usr/bin/google-
 
 ## Ikke bygget endnu
 
-* Server: ingen fælles tæller og ingen topscorer. Startskærmen viser kun spillerens egne m² blomster.
-* Frugthaven og Skovkanten som spilbare områder. De kan låses op og ses, men der er ikke noget at lave endnu.
-* Søen. Den står på kortet med pris, men kan ikke købes.
+* Lydfiler med Isabella til de nye replikker i v0.4 (opgaver, trin 7, Frugthaven, Skovkanten, gaver). De er stille, indtil filerne er lavet. `tools/test_stemme.cjs` viser, hvilke der mangler.
+* Server: ingen fælles tæller og ingen topscorer.
+* Søen. Vinmarken i Frugthaven er kun pynt.
+* Vidste du-kort til jordbær, kål og høns.
 * Julekalender. Juleudgaven giver kun sne, nissehue og julebaggrunde.
-* Betaling. Butikken tager kun mønter og kløverblade.
-* Bistadet er pynt og bier, indtil Frugthaven er bygget.
-* Lyd er små toner i kode. Ingen musik.
+* Betaling. Butikken tager kun mønter og kløverblade. Powerups er det oplagte at sælge senere.
+* Når alt er købt, hober mønterne sig op. Der mangler noget at bruge dem på (Søen, pynt).
 
 ## Oplæsning med Isabella
 

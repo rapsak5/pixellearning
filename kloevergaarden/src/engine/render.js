@@ -36,14 +36,36 @@
     }
     return c;
   }
-  R.bg = (ctx, name) => {
+  /* billedet i 1920x1080 i midten og spejlet ud i siderne, så bredformat ikke får sorte kanter.
+     x0 er, hvor billedet starter (0 på centrerede skærme). Siderne dækker hele den logiske bredde */
+  function mirrored(ctx, im, x0) {
+    const W = KG.W, H = KG.H, iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, sx = iw / W;
+    ctx.drawImage(im, x0, 0, W, H);
+    const left = x0 + KG.curOX, right = KG.LW - (left + W);
+    if (left > 0) { const w = Math.min(left, W); ctx.save(); ctx.translate(x0, 0); ctx.scale(-1, 1); ctx.drawImage(im, 0, 0, w * sx, ih, 0, 0, w, H); ctx.restore(); if (left > W) { ctx.fillStyle = '#3f9a45'; ctx.fillRect(x0 - left, 0, left - W, H); } }
+    if (right > 0) { const w = Math.min(right, W); ctx.save(); ctx.translate(x0 + 2 * W, 0); ctx.scale(-1, 1); ctx.drawImage(im, (W - w) * sx, 0, w * sx, ih, W - w, 0, w, H); ctx.restore(); }
+  }
+  /* baggrunden sættes sammen én gang pr. bredde og skærmopløsning og tegnes derefter med ét kald */
+  const comp = {};
+  function composite(src, key) {
+    const k = KG.k, LW = KG.LW, H = KG.H, id = key + '|' + LW + '|' + k.toFixed(3);
+    let e = comp[key];
+    if (e && e.id === id && e.src === src) return e.c;
+    const c = document.createElement('canvas'); c.width = Math.round(LW * k); c.height = Math.round(H * k);
+    const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); g.imageSmoothingQuality = 'high';
+    const save = KG.curOX; KG.curOX = 0; try { mirrored(g, src, (LW - KG.W) / 2); } finally { KG.curOX = save; }
+    comp[key] = { id, src, c };
+    return c;
+  }
+  R.bg = (ctx, name, x0) => {
     const im = KG.bg(name);
-    if (im) { ctx.drawImage(im, 0, 0, KG.W, KG.H); return true; }
     const key = name === 'lade' || name === 'jord_sne' ? name : 'jord';
-    const c = fallbackBg[key] || (fallbackBg[key] = paint(key));
-    ctx.drawImage(c, 0, 0, KG.W, KG.H);
-    return false;
+    const src = im || fallbackBg[key] || (fallbackBg[key] = paint(key));
+    /* x0 bruges ikke længere: billedet står altid midt på hele bredden */
+    ctx.drawImage(composite(src, im ? name : 'ph_' + key), -KG.curOX, 0, KG.LW, KG.H);
+    return !!im;
   };
+  /* jorden på brede skærme: billedet i midten af hele bredden */
   R.ground = (ctx) => R.bg(ctx, KG.XMAS ? 'jord_sne' : 'jord');
 
   /* ---------- ting på kortet ----------
@@ -54,23 +76,49 @@
     for (const it of items) it._d = (it.flat ? -1000 : 0) + ISO.depth(it.gx, it.gy) + (it.bias || 0);
     items.sort((a, b) => a._d - b._d);
     for (const it of items) {
+      if (it.n === '__crops') { drawCrops(ctx, it); continue; }
       const p = ISO.iso(it.gx, it.gy, it.z || 0);
       const opt = (it.alpha != null || it.flip || it.rot || it.sx != null || it.sy != null) ? it : null;
       KG.put(ctx, it.n, it.p, p[0], p[1], K * (it.k || 1), opt);
     }
   };
-  /* en mark med afgrøder i celler på 0.5 x 0.5 flise. view kommer fra SIM.plotView eller stripView */
+  /* en mark med afgrøder i celler på cirka 0.6 x 0.6 flise (def.cell). Afgrøderne på en mark
+     tegnes samlet som ét billede, så seksten marker ikke koster flere hundrede tegninger pr. billede */
+  const cellsOf = (def) => {
+    const cell = def.cell || 0.6, nx = Math.max(1, Math.round(def.w / cell)), ny = Math.max(1, Math.round(def.d / cell)), cw = def.w / nx, cd = def.d / ny, out = [];
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) out.push({ i, j, gx: (i + 0.5) * cw, gy: (j + 0.5) * cd });
+    return out;
+  };
   R.plotItems = (out, def, soil, crop, stage, sick, t, seed) => {
     out.push({ n: 'plot', p: { w: def.w, d: def.d, soil: Math.round(soil * 20) / 20 }, gx: def.gx, gy: def.gy, flat: true, bias: def.gy * 0.01 });
     if (!crop) return;
-    const nx = Math.max(1, Math.round(def.w * 2)), ny = Math.max(1, Math.round(def.d * 2)), cw = def.w / nx, cd = def.d / ny;
-    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-      const s = (i * 7 + j * 13 + seed * 5) % 4, ph = i * 0.9 + j * 1.7 + seed;
-      const it = { n: 'crop', p: { crop, stage, sick: !!sick, seed: s }, gx: def.gx + (i + 0.5) * cw, gy: def.gy + (j + 0.5) * cd };
-      if (stage >= 2) it.rot = Math.sin(t * 1.5 + ph) * 0.035;          // afgrøderne svajer let
-      out.push(it);
-    }
+    out.push({ n: '__crops', def, crop, stage, sick: !!sick, seed, gx: def.gx + def.w * 0.5, gy: def.gy + def.d * 0.5, bias: 0 });
   };
+  const cropCache = new Map();
+  function drawCrops(ctx, it) {
+    const def = it.def, K = ISO.K, k = KG.k, cells = cellsOf(def);
+    const key = [it.crop, it.stage, it.sick ? 1 : 0, it.seed % 4, def.w, def.d, def.cell || 0.6, K.toFixed(3), k.toFixed(3)].join('|');
+    const o = ISO.iso(def.gx, def.gy);
+    let c = cropCache.get(key);
+    if (!c) {
+      const parts = []; let ok = true, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      for (const q of cells) {
+        const s = (q.i * 7 + q.j * 13 + it.seed * 5) % 4, im = KG.img('crop', { crop: it.crop, stage: it.stage, sick: it.sick, seed: s }, K);
+        const d = ISO.iso(def.gx + q.gx, def.gy + q.gy); const dx = d[0] - o[0], dy = d[1] - o[1];
+        if (!im) { ok = false; KG.put(ctx, 'crop', { crop: it.crop, stage: it.stage, sick: it.sick, seed: s }, d[0], d[1], K); continue; }
+        parts.push([im, dx - im.lax, dy - im.lay]);
+        x0 = Math.min(x0, dx - im.lax); y0 = Math.min(y0, dy - im.lay); x1 = Math.max(x1, dx - im.lax + im.lw); y1 = Math.max(y1, dy - im.lay + im.lh);
+      }
+      if (!ok) { if (parts.length) for (const p of parts) ctx.drawImage(p[0], o[0] + p[1], o[1] + p[2], p[0].lw, p[0].lh); return; }
+      c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil((x1 - x0) * k)); c.height = Math.max(1, Math.ceil((y1 - y0) * k));
+      const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, -x0 * k, -y0 * k);
+      for (const p of parts) g.drawImage(p[0], p[1], p[2], p[0].lw, p[0].lh);
+      c.bx = x0; c.by = y0; c.bw = x1 - x0; c.bh = y1 - y0;
+      if (cropCache.size > 240) cropCache.delete(cropCache.keys().next().value);
+      cropCache.set(key, c);
+    }
+    ctx.drawImage(c, o[0] + c.bx, o[1] + c.by, c.bw, c.bh);
+  }
   /* bier og sommerfugle, der flyver i små sløjfer om et punkt på kortet */
   R.flyers = (out, kind, n, gx, gy, rad, t, seed) => {
     for (let i = 0; i < n; i++) {
@@ -83,10 +131,11 @@
   /* ---------- sne i juleudgaven ---------- */
   R.snow = (ctx, t) => {
     if (!KG.XMAS) return;
-    ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.9)';
-    for (let i = 0; i < 70; i++) {
-      const sp = 40 + (i % 7) * 14, x = (i * 173.3 + Math.sin(t * 0.6 + i) * 40) % KG.W, y = (i * 97.1 + t * sp) % (KG.H + 40) - 20;
-      ctx.beginPath(); ctx.arc((x + KG.W) % KG.W, y, 3 + (i % 3) * 1.6, 0, 7); ctx.fill();
+    ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.translate(-KG.curOX, 0);
+    const LW = KG.LW, n = Math.round(70 * LW / KG.W);
+    for (let i = 0; i < n; i++) {
+      const sp = 40 + (i % 7) * 14, x = (i * 173.3 + Math.sin(t * 0.6 + i) * 40) % LW, y = (i * 97.1 + t * sp) % (KG.H + 40) - 20;
+      ctx.beginPath(); ctx.arc((x + LW) % LW, y, 3 + (i % 3) * 1.6, 0, 7); ctx.fill();
     }
     ctx.restore();
   };
@@ -98,7 +147,9 @@
     target: { coin: [84, 66], kloeverblad: [84, 150] },
     bump: { coin: 0, kloeverblad: 0 },
     /* n ting flyver fra (x, y) til tælleren. amount lægges på tælleren, efterhånden som de lander */
+    /* koordinater gives i det, der tegnes lige nu, og gemmes i hele skærmens koordinater */
     fly(kind, x, y, n, amount, to) {
+      x += KG.curOX; if (to) to = [to[0] + KG.curOX, to[1]];
       const key = kind === 'coin' ? 'moenter' : kind === 'kloeverblad' ? 'blade' : null;
       n = KG.clamp(n, 1, 12); if (key) FX.hold[key] += amount || 0;
       const tgt = to || FX.target[kind] || FX.target.coin;
@@ -107,8 +158,8 @@
         fx.push({ type: 'fly', kind, x0: x + (Math.random() - 0.5) * 60, y0: y + (Math.random() - 0.5) * 40, x1: tgt[0], y1: tgt[1], t: -i * 0.07, dur: 0.75 + Math.random() * 0.2, key, part, lift: 140 + Math.random() * 120 });
       }
     },
-    text(x, y, s, o) { fx.push({ type: 'text', x, y, s, t: 0, dur: (o && o.dur) || 1.5, fill: (o && o.fill) || '#fff', size: (o && o.size) || 52, icon: o && o.icon }); },
-    pop(x, y, color) { fx.push({ type: 'pop', x, y, t: 0, dur: 0.45, color: color || '#fff' }); },
+    text(x, y, s, o) { x += KG.curOX; fx.push({ type: 'text', x, y, s, t: 0, dur: (o && o.dur) || 1.5, fill: (o && o.fill) || '#fff', size: (o && o.size) || 52, icon: o && o.icon }); },
+    pop(x, y, color) { x += KG.curOX; fx.push({ type: 'pop', x, y, t: 0, dur: 0.45, color: color || '#fff' }); },
     clear() { fx.length = 0; FX.hold.moenter = 0; FX.hold.blade = 0; },
     update(dt) {
       for (const k in FX.bump) FX.bump[k] = Math.max(0, FX.bump[k] - dt * 4);
@@ -121,6 +172,7 @@
       }
     },
     draw(ctx) {
+      ctx.save(); ctx.translate(-KG.curOX, 0);
       for (const f of fx) {
         if (f.t < 0) continue;
         const u = f.t / f.dur;
@@ -138,6 +190,7 @@
           ctx.save(); ctx.globalAlpha = 1 - u; ctx.strokeStyle = f.color; ctx.lineWidth = 8 * (1 - u) + 2; ctx.beginPath(); ctx.arc(f.x, f.y, 20 + u * 70, 0, 7); ctx.stroke(); ctx.restore();
         }
       }
+      ctx.restore();
     },
     get busy() { return fx.length > 0; }
   };

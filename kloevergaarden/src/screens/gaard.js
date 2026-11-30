@@ -1,204 +1,458 @@
 /* ============================================================
    KLØVERGÅRDEN · screens/gaard.js
-   Gården set tæt på. Marken er det spilbare område: fire marker og
-   en blomsterstribe. Swipe til siden flytter ét område ad gangen.
+   Gården set tæt på i bredformat (hele telefonens bredde).
+   Tre områder, swipe til siden flytter ét ad gangen:
+     Marken      16 marker (fire fra start, resten købes) og tre blomsterstriber
+     Frugthaven  otte pladser til æbletræer og et bistade
+     Skovkanten  hønsegård, kofold, dødt ved og insekthotel
    Skærmen spørger sim/ om alt og tegner svaret.
    ============================================================ */
 (() => {
   'use strict';
   const KG = window.KG, ui = KG.ui, ISO = KG.ISO, R = KG.RENDER, FX = KG.FX, SIM = KG.SIM;
   const LIST = ['marken', 'frugthaven', 'skovkanten'];
-  const STALL = [6.9, 3.5];
-  const POS = { sell: [1520, 978], shop: [1676, 978], map: [1832, 978], sound: [1690, 84], pause: [1832, 84] };
-  const G = KG.G = { area: 0, slide: null, farmer: { gx: -0.5, gy: 5.6, tx: -0.5, ty: 5.6, hop: 0, flip: false, wave: 0 }, soil: [], dirty: 0, marks: {}, said: {} };
+  const CY = 592;
+  /* flisens bredde følger skærmen, så Marken fylder bredden uden at gå ind under knapperne */
+  const twBase = () => KG.clamp((KG.LW - 520) / 9.525, 140, 176);
+  const TWMUL = { marken: 1, frugthaven: 1.0, skovkanten: 1.22 }, CYA = { marken: 0, frugthaven: 60, skovkanten: 0 };
+  const G = KG.G = { area: 0, slide: null, farmer: { gx: -1.2, gy: 6.2, tx: -1.2, ty: 6.2, hop: 0, flip: false, wave: 0 }, soil: [], dirty: 0, marks: {}, said: {}, opgSet: -1 };
   KG.mark = (name, x, y) => { G.marks[name] = [x, y]; };
-  KG.durLabel = (ms) => { const s = Math.round(ms / 1000); return s < 60 ? s + ' sek' : Math.round(s / 60) + ' min'; };
+  KG.durLabel = (ms) => { const s = Math.round(ms / 1000); return s < 60 ? s + ' sek' : s < 3600 ? Math.round(s / 60) + ' min' : Math.round(s / 360) / 10 + ' t'; };
   const tut = () => KG.TUT && KG.TUT.active();
   const allow = (kind, id) => !tut() || KG.TUT.allow(kind, id);
+  const areaId = () => LIST[G.area];
 
-  const plotC = (d) => ISO.iso(d.gx + d.w / 2, d.gy + d.d / 2);
-  G.plotPt = (id) => plotC(KG.FIELD.plots[id]);
-  G.stripPt = (id) => plotC(KG.FIELD.strips[id]);
+  /* knapperne i kanten følger skærmens bredde */
+  const POS = {
+    get sell() { return [KG.LW - 400, 978]; }, get shop() { return [KG.LW - 244, 978]; }, get map() { return [KG.LW - 88, 978]; },
+    get sound() { return [KG.LW - 230, 84]; }, get pause() { return [KG.LW - 88, 84]; }, gave: [96, 978]
+  };
   G.POS = POS;
-  function walkTo(d) { const f = G.farmer; f.tx = d.gx - 0.55; f.ty = d.gy + d.d + 0.15; if (d.gy > 4) { f.tx = d.gx - 0.7; f.ty = d.gy + 0.6; } }
 
-  /* ---------- handlinger ---------- */
+  /* hvert område har sin egen midte, så det står midt på skærmen */
+  const MIDT = { marken: () => KG.FIELD.midt, frugthaven: () => KG.ORCHARD.midt, skovkanten: () => KG.WOODS.midt };
+  function setIso(id) { const m = MIDT[id](), TW = twBase() * TWMUL[id]; ISO.setup(KG.LW / 2 - (m[0] - m[1]) * TW / 2, CY + CYA[id] - (m[0] + m[1]) * TW / 4, TW); }
+  G.setIso = setIso;
+  const center = (d) => ISO.iso(d.gx + d.w / 2, d.gy + d.d / 2);
+  G.plotPt = (id) => { setIso('marken'); return center(KG.FIELD.plots[id]); };
+  G.stripPt = (id) => { setIso('marken'); return center(KG.FIELD.strips[id]); };
+  function walkTo(gx, gy) { const f = G.farmer; f.tx = gx; f.ty = gy; }
+  const walkPlot = (d) => walkTo(d.gx - 0.45, d.gy + d.d + 0.1);
+
+  /* små overlays over markerne. Skaleret ned, så seksten marker ikke drukner i skilte */
+  function small(ctx, x, y, s, fn) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); fn(); ctx.restore(); }
+
+  /* ---------- handlinger: Marken ---------- */
   G.harvest = (id) => {
+    setIso('marken');
     const st = KG.st, d = KG.FIELD.plots[id], r = SIM.harvest(st, id, KG.now()); if (!r.ok) return r;
-    const c = plotC(d); KG.sfx.hoest(); G.farmer.hop = 1; walkTo(d);
-    FX.fly(r.crop, c[0], c[1] - 60, Math.min(6, r.n), 0, POS.sell);
-    FX.text(c[0], c[1] - 120, '+' + r.n, { icon: r.crop, fill: r.bonus ? '#ffe27a' : '#fff' });
-    if (r.bonus) { FX.text(c[0], c[1] - 190, 'Ekstra fra kløveren', { size: 40, fill: '#b9f2a0', dur: 2 }); if (!tut()) KG.say('Kløveren gav ekstra høst.'); }
-    else if (r.traet) { FX.text(c[0], c[1] - 190, 'Træt jord. Halv høst', { size: 40, fill: '#ffd0a0', dur: 2 }); if (!tut()) KG.say('Jorden var træt. Du fik kun det halve.'); }
-    else if (r.sick) { FX.text(c[0], c[1] - 190, 'Bladlus. Halv høst', { size: 40, fill: '#ffd0a0', dur: 2 }); if (!tut()) KG.say('Bladlusene spiste med. Du fik kun det halve.'); }
-    if (r.kompost) FX.text(c[0], c[1] - 250, 'Ny kompost', { size: 36, fill: '#e9d2a8', dur: 2 });
+    const c = center(d); KG.sfx.hoest(); G.farmer.hop = 1; walkPlot(d);
+    FX.fly(r.crop, c[0], c[1] - 50, Math.min(6, r.n), 0, POS.sell);
+    FX.text(c[0], c[1] - 100, '+' + r.n, { icon: r.crop, fill: r.bonus ? '#ffe27a' : '#fff', size: 46 });
+    const note = (s, say) => { FX.text(c[0], c[1] - 160, s, { size: 36, fill: '#ffd0a0', dur: 2 }); if (!tut() && say) KG.say(say); };
+    if (r.bonus) { FX.text(c[0], c[1] - 160, 'Ekstra fra kløveren', { size: 36, fill: '#b9f2a0', dur: 2 }); if (!tut()) KG.say('Kløveren gav ekstra høst.'); }
+    else if (r.traet) note('Træt jord. Halv høst', 'Jorden var træt. Du fik kun det halve.');
+    else if (r.sick) note('Bladlus. Halv høst', 'Bladlusene spiste med. Du fik kun det halve.');
+    else if (r.uBier) note('Ingen bier. Halv høst', 'Jordbærrene fik ikke besøg af bier. Du fik kun det halve.');
+    if (r.kompost) FX.text(c[0], c[1] - 210, 'Ny kompost', { size: 34, fill: '#e9d2a8', dur: 2 });
     if (!tut() && r.crop === 'kloever') KG.trigger('foerste_kloever');
+    if (!tut() && r.crop === 'jordbaer') KG.trigger('jordbaer');
     KG.save(); if (tut()) KG.TUT.on('harvest', r);
     return r;
   };
   G.sow = (id, crop) => {
+    setIso('marken');
     const st = KG.st, d = KG.FIELD.plots[id], r = SIM.sow(st, id, crop, KG.now());
     if (!r.ok) { KG.sfx.laast(); if (r.why === 'raad') KG.say('Du har ikke mønter nok.'); return r; }
-    const c = plotC(d); KG.sfx.saa(); walkTo(d); G.farmer.hop = 1; FX.pop(c[0], c[1], '#fff6e0');
-    if (r.same) { FX.text(c[0], c[1] - 150, 'Samme igen. Jorden bliver træt', { size: 40, fill: '#ffd0a0', dur: 2.4 }); if (!tut()) KG.say('Det samme igen. Jorden bliver træt.'); }
-    else if (r.bonus) FX.text(c[0], c[1] - 150, 'Kløveren hjælper', { size: 40, fill: '#b9f2a0', dur: 2 });
+    const c = center(d); KG.sfx.saa(); walkPlot(d); G.farmer.hop = 1; FX.pop(c[0], c[1], '#fff6e0');
+    if (r.same) { FX.text(c[0], c[1] - 140, 'Samme igen. Jorden bliver træt', { size: 36, fill: '#ffd0a0', dur: 2.4 }); if (!tut()) KG.say('Det samme igen. Jorden bliver træt.'); }
+    else if (r.bonus) FX.text(c[0], c[1] - 140, 'Kløveren hjælper', { size: 36, fill: '#b9f2a0', dur: 2 });
     if (r.traet && !tut()) KG.trigger('traet_jord');
+    if (!tut() && crop === 'kaal') KG.trigger('kaal');
     KG.save(); if (tut()) KG.TUT.on('sow', { plot: id, crop, r });
     return r;
   };
+  /* så det samme på alle tomme marker, så længe der er råd */
+  G.sowAll = (crop) => {
+    const st = KG.st; let n = 0;
+    for (const p of st.plots) { if (!p.open || p.crop) continue; if (st.moenter < KG.CROPS[crop].froe) break; const r = SIM.sow(st, p.id, crop, KG.now()); if (r.ok) n++; }
+    if (n) { KG.sfx.saa(); G.farmer.hop = 1; if (crop === 'kaal') KG.trigger('kaal'); KG.save(); }
+    return n;
+  };
   G.sowStrip = (id) => {
+    setIso('marken');
     const st = KG.st, d = KG.FIELD.strips[id], r = SIM.sowStrip(st, id, KG.now());
     if (!r.ok) { KG.sfx.laast(); if (r.why === 'raad') KG.say('Du har ikke mønter nok.'); return r; }
-    const c = plotC(d); KG.sfx.saa(); walkTo(d); G.farmer.hop = 1; FX.pop(c[0], c[1], '#ffe27a');
-    FX.text(c[0], c[1] - 110, '+' + r.m2 + ' m² blomster', { size: 44, fill: '#ffe27a', dur: 2 });
+    const c = center(d); KG.sfx.saa(); walkTo(d.gx - 0.6, d.gy + 0.5); G.farmer.hop = 1; FX.pop(c[0], c[1], '#ffe27a');
+    FX.text(c[0], c[1] - 100, '+' + r.m2 + ' m² blomster', { size: 40, fill: '#ffe27a', dur: 2 });
     if (!tut()) KG.trigger('foerste_blomsterstribe');
     KG.save(); if (tut()) KG.TUT.on('sowStrip', { strip: id });
     return r;
   };
   G.claim = (id) => {
+    setIso('marken');
     const st = KG.st, r = SIM.claimStrip(st, id, KG.now()); if (!r.ok) return r;
-    const c = plotC(KG.FIELD.strips[id]); KG.sfx.blad(); G.farmer.hop = 1;
-    FX.fly('kloeverblad', c[0], c[1] - 110, r.n, r.n); FX.text(c[0], c[1] - 170, '+' + r.n, { icon: 'kloeverblad', fill: '#b9f2a0' });
+    const c = center(KG.FIELD.strips[id]); KG.sfx.blad(); G.farmer.hop = 1;
+    FX.fly('kloeverblad', c[0], c[1] - 100, r.n, r.n); FX.text(c[0], c[1] - 160, '+' + r.n, { icon: 'kloeverblad', fill: '#b9f2a0' });
     KG.save(); if (tut()) KG.TUT.on('claim', r);
     return r;
   };
   G.cure = (id) => {
+    setIso('marken');
     const r = SIM.cure(KG.st, id, KG.now()); if (!r.ok) { KG.sfx.laast(); return r; }
-    const c = plotC(KG.FIELD.plots[id]); KG.sfx.rigtigt(); FX.pop(c[0], c[1] - 40, '#ff8a8a'); FX.text(c[0], c[1] - 140, 'Mariehønsene spiser bladlusene', { size: 40, fill: '#ffd0d0', dur: 2.2 });
+    const c = center(KG.FIELD.plots[id]); KG.sfx.rigtigt(); FX.pop(c[0], c[1] - 40, '#ff8a8a'); FX.text(c[0], c[1] - 130, 'Mariehønsene spiser bladlusene', { size: 36, fill: '#ffd0d0', dur: 2.2 });
     KG.say('Mariehønsene spiser bladlusene.'); KG.save(); return r;
   };
   G.compost = (id) => {
+    setIso('marken');
     const r = SIM.compost(KG.st, id); if (!r.ok) { KG.sfx.laast(); return r; }
-    const c = plotC(KG.FIELD.plots[id]); KG.sfx.saa(); FX.text(c[0], c[1] - 140, 'Kompost. Jorden får det bedre', { size: 40, fill: '#e9d2a8', dur: 2 }); KG.save(); return r;
+    const c = center(KG.FIELD.plots[id]); KG.sfx.saa(); FX.text(c[0], c[1] - 130, 'Kompost. Jorden får det bedre', { size: 36, fill: '#e9d2a8', dur: 2 }); KG.save(); return r;
   };
   G.tapPlot = (id) => {
+    const st = KG.st, p = st.plots[id];
+    if (!p.open) { if (tut()) { KG.sfx.laast(); return; } KG.sfx.tap(); KG.open(KG.LAG.koebMark('plot', id)); return; }
     if (!allow('plot', id)) { KG.sfx.laast(); return; }
-    const st = KG.st, p = st.plots[id], v = SIM.plotView(st, p, KG.now());
+    const v = SIM.plotView(st, p, KG.now());
     if (!v.crop) { KG.sfx.tap(); KG.open(KG.LAG.saa({ type: 'plot', id })); if (tut()) KG.TUT.on('menu'); }
     else if (v.ready) G.harvest(id);
-    else if (tut()) { const c = G.plotPt(id); FX.text(c[0], c[1] - 150, SIM.clock(v.left), { size: 44, dur: 0.9 }); }
+    else if (tut()) { const c = G.plotPt(id); FX.text(c[0], c[1] - 140, SIM.clock(v.left), { size: 40, dur: 0.9 }); }
     else { KG.sfx.tap(); KG.open(KG.LAG.mark(id)); }
   };
   G.tapStrip = (id) => {
-    if (!SIM.stripOpen(KG.st, id)) return;
+    const st = KG.st, s = st.strips[id];
+    if (!s.open) { if (tut()) { KG.sfx.laast(); return; } KG.sfx.tap(); KG.open(KG.LAG.koebMark('strip', id)); return; }
     if (!allow('strip', id)) { KG.sfx.laast(); return; }
-    const st = KG.st, s = st.strips[id], v = SIM.stripView(st, s, KG.now()), c = G.stripPt(id);
+    const v = SIM.stripView(st, s, KG.now()), c = G.stripPt(id);
     if (!v.on) { KG.sfx.tap(); KG.open(KG.LAG.saa({ type: 'strip', id })); if (tut()) KG.TUT.on('menu'); }
     else if (v.blade > 0) G.claim(id);
-    else if (!v.bloom) FX.text(c[0], c[1] - 110, SIM.clock(v.left), { size: 44, dur: 0.9 });
-    else { KG.sfx.tap(); FX.text(c[0], c[1] - 110, 'Bierne arbejder', { size: 40, dur: 1.2, fill: '#ffe27a' }); }
+    else if (!v.bloom) FX.text(c[0], c[1] - 100, SIM.clock(v.left), { size: 40, dur: 0.9 });
+    else { KG.sfx.tap(); FX.text(c[0], c[1] - 100, 'Bierne arbejder', { size: 36, dur: 1.2, fill: '#ffe27a' }); }
   };
-  G.openSell = () => { if (!allow('sell')) { KG.sfx.laast(); return; } KG.open(KG.LAG.salg()); if (tut()) KG.TUT.on('sellOpen'); };
+  /* høst alt, der er klar (knap, når mere end én mark er klar) */
+  G.harvestAll = () => { const st = KG.st, now = KG.now(); let n = 0; st.plots.forEach((p) => { if (p.open && p.crop && now >= p.readyAt) { G.harvest(p.id); n++; } }); return n; };
+
+  /* ---------- handlinger: Frugthaven ---------- */
+  const treePt = (i) => { setIso('frugthaven'); const s = KG.ORCHARD.slots[i]; return ISO.iso(s.gx, s.gy); };
+  G.treePt = treePt;
+  G.plant = (slot, sort) => {
+    const st = KG.st, r = SIM.plant(st, slot, sort, KG.now());
+    if (!r.ok) { KG.sfx.laast(); if (r.why === 'raad') KG.say('Du har ikke mønter nok.'); return r; }
+    const c = treePt(slot); KG.sfx.saa(); FX.pop(c[0], c[1] - 40, '#b9f2a0'); G.farmer.hop = 1;
+    const s = KG.ORCHARD.slots[slot]; walkTo(s.gx - 0.8, s.gy + 0.6);
+    if (!tut()) { KG.say(r.sorter >= 2 ? 'Nu har du to sorter. Så får du flere æbler.' : 'Æbletræet er plantet. Det skal vokse.'); KG.trigger('aabn_frugthaven'); }
+    KG.save(); if (tut()) KG.TUT.on('plant', r);
+    return r;
+  };
+  G.pick = (slot) => {
+    const st = KG.st, r = SIM.pick(st, slot, KG.now()); if (!r.ok) return r;
+    const c = treePt(slot); KG.sfx.hoest(); G.farmer.hop = 1;
+    FX.fly('aeble', c[0], c[1] - 140, Math.min(6, r.n), 0, POS.sell);
+    FX.text(c[0], c[1] - 190, '+' + r.n, { icon: 'aeble', fill: r.pol >= 1 ? '#ffe27a' : '#fff', size: 46 });
+    if (!tut() && r.pol < KG.REGLER.toSorter) { FX.text(c[0], c[1] - 250, 'Træet mangler en anden sort', { size: 34, fill: '#ffd0a0', dur: 2.2 }); if (!G.said.pol) { G.said.pol = 1; KG.say('Æbletræet vil have en anden sort i nærheden. Så får du flere æbler.'); } }
+    KG.save(); if (tut()) KG.TUT.on('pick', r);
+    return r;
+  };
+  G.tapTree = (slot) => {
+    if (!allow('tree', slot)) { KG.sfx.laast(); return; }
+    const st = KG.st, t = st.trees[slot], v = SIM.treeView(st, t, KG.now());
+    if (!t.sort) { KG.sfx.tap(); KG.open(KG.LAG.trae(slot)); if (tut()) KG.TUT.on('menu'); }
+    else if (v.ready) G.pick(slot);
+    else { KG.sfx.tap(); KG.open(KG.LAG.traeInfo(slot)); }
+  };
+
+  /* ---------- handlinger: Skovkanten ---------- */
+  const flokPt = (id) => { setIso('skovkanten'); const w = KG.WOODS[id]; return ISO.iso(w.gx + w.w / 2, w.gy + w.d / 2); };
+  G.flokPt = flokPt;
+  G.collect = (id) => {
+    const st = KG.st, r = SIM.collect(st, id, KG.now()); if (!r.ok) return r;
+    const c = flokPt(id); KG.sfx.hoest(); G.farmer.hop = 1;
+    FX.fly(r.vare, c[0], c[1] - 80, Math.min(6, r.n), 0, POS.sell);
+    FX.text(c[0], c[1] - 130, '+' + r.n, { icon: r.vare, fill: '#fff', size: 46 });
+    if (r.goedning) { FX.text(c[0], c[1] - 190, '+' + r.goedning + ' gødning til jorden', { size: 34, fill: '#e9d2a8', dur: 2.2 }); if (!G.said.goed) { G.said.goed = 1; KG.say('Køerne gav gødning. Den løfter en træt mark.'); } }
+    KG.save(); return r;
+  };
+  G.feed = (id, buy) => {
+    const st = KG.st, r = SIM.feed(st, id, KG.now(), buy);
+    if (!r.ok) { KG.sfx.laast(); return r; }
+    const c = flokPt(id); KG.sfx.saa(); FX.pop(c[0], c[1] - 40, '#ffe27a');
+    FX.text(c[0], c[1] - 120, 'Mums', { size: 40, fill: '#fff', dur: 1.4 }); KG.save(); return r;
+  };
+  G.tapFlok = (id) => {
+    const st = KG.st, v = SIM.flokView(st, id, KG.now());
+    if (v.state === 'klar') G.collect(id);
+    else if (v.state === 'sulten' && v.have >= v.need) G.feed(id);
+    else { KG.sfx.tap(); KG.open(KG.LAG.dyr(id)); }
+  };
+  G.claimVed = (key) => {
+    const st = KG.st, r = SIM.claimVed(st, key, KG.now()); if (!r.ok) return r;
+    setIso('skovkanten'); const p = key === 'log' ? KG.WOODS.ved : KG.WOODS.hotel, c = ISO.iso(p[0], p[1]);
+    KG.sfx.blad(); FX.fly('kloeverblad', c[0], c[1] - 80, r.n, r.n); FX.text(c[0], c[1] - 140, '+' + r.n, { icon: 'kloeverblad', fill: '#b9f2a0' });
+    KG.trigger('doedt_ved'); KG.save(); return r;
+  };
+
+  /* ---------- powerups og opgaver ---------- */
+  G.usePower = (id) => {
+    const st = KG.st, r = SIM.usePower(st, id, areaId(), KG.now());
+    if (!r.ok) { KG.sfx.laast(); if (r.why === 'intet') KG.say('Der vokser ikke noget her lige nu.'); return r; }
+    const cx = KG.LW / 2;
+    if (id === 'regnsky') { G.rain = 1.6; KG.sfx.blad(); KG.say('Regnskyen. Alt, der vokser her, bliver klar med det samme.'); }
+    else if (id === 'kasse') { KG.sfx.koeb(); FX.fly('kartoffel', cx, 520, 6, 0, POS.sell); FX.text(cx, 470, '+' + r.n, { icon: 'kartoffel', size: 56 }); KG.say('En kasse med ti kartofler. De ryger direkte på lageret.'); }
+    else if (id === 'bog') {
+      const c = KG.cards().find((x) => KG.cardOK(x) && !(x.id in st.kort) && KG.cardQueue.indexOf(x.id) < 0);
+      if (c) KG.cardQueue.unshift(c.id); else { st.blade += 2; FX.fly('kloeverblad', cx, 520, 2, 2); KG.say('Du har alle kortene. Her er to kløverblade.'); }
+    }
+    KG.save(); if (tut()) KG.TUT.on('power', { id }); return r;
+  };
+  G.opgHent = () => {
+    const st = KG.st, r = SIM.opgHent(st); if (!r.ok) { KG.sfx.laast(); return r; }
+    const g = r.gave, x = 330, y = 246;
+    KG.sfx.rigtigt();
+    if (g.moenter) FX.fly('coin', x, y, Math.min(8, Math.max(3, Math.ceil(g.moenter / 40))), g.moenter);
+    if (g.blade) FX.fly('kloeverblad', x, y, Math.min(6, g.blade), g.blade);
+    if (g.power) for (const k in g.power) FX.fly(k, x, y, g.power[k], 0, POS.gave);
+    let say = 'Godt klaret!';
+    if (g.afgroede) { say += ' Nu kan du så ' + KG.CROPS[g.afgroede].navn.toLowerCase() + '.'; FX.text(KG.LW / 2, 420, KG.CROPS[g.afgroede].navn + ' er låst op', { icon: g.afgroede, size: 54, dur: 2.6, fill: '#ffe27a' }); }
+    KG.say(say); G.opgSay = KG.time + 2.6; KG.save();
+    return r;
+  };
+
   G.go = (dir) => {
-    if (G.slide || tut() || KG.top()) return;
+    if (G.slide || KG.top() || (tut() && !KG.TUT.allow('go', dir))) return;
     const to = G.area + dir; if (to < 0 || to >= LIST.length) { G.bump = dir * 0.25; KG.sfx.laast(); return; }
     G.slide = { from: G.area, to, t: 0, dir }; KG.sfx.tap(); KG.say(KG.AREA[LIST[to]].navn);
   };
 
-  /* ---------- tegning af områder ---------- */
-  function deco(items, seed, snow) {
-    /* hæk og træer rundt om området. Faste pladser, så billedet står stille */
-    const rnd = KG.rng(seed);
-    for (let i = 0; i < 9; i++) items.push({ n: 'bush', p: { seed: i, snow }, gx: -1.6 + i * 0.86, gy: -2.3 + (i % 2) * 0.12 });
-    const spots = [[-3.4, -1.6], [-3.9, 1.2], [-4.6, 3.4], [7.2, -2.9], [8.0, -0.6], [8.3, 2.0], [5.6, -3.9], [-1.9, -4.3], [2.2, -4.9], [9.6, 3.8], [-5.8, 6.2], [8.6, 6.4]];
-    spots.forEach((s, i) => items.push(i % 4 === 3 ? { n: 'pine', p: { seed: i, snow }, gx: s[0], gy: s[1] } : { n: 'tree', p: { kind: i % 2 ? 'skov' : 'skov2', seed: i + Math.floor(rnd() * 3), snow, fruit: false, blossom: false }, gx: s[0], gy: s[1] }));
+  /* ---------- pynt rundt om: træer og buske ude i siderne, så bredformatet er fyldt ---------- */
+  function sideTrees(items, seed, snow) {
+    const rnd = KG.rng(seed), half = KG.LW / 2;
+    const spots = [[-1.02, 250], [-0.9, 470], [-1.0, 720], [-0.86, 980], [-0.74, 170], [-0.66, 1010], [1.0, 260], [0.88, 160], [0.95, 520], [1.02, 800], [0.8, 1000], [0.68, 140]];
+    spots.forEach((s, i) => {
+      const x = KG.LW / 2 + s[0] * half, g = ISO.inv(x, s[1] + 40);
+      items.push(i % 4 === 3 ? { n: 'pine', p: { seed: i + seed, snow }, gx: g[0], gy: g[1] } : { n: 'tree', p: { kind: i % 2 ? 'skov' : 'skov2', seed: i + Math.floor(rnd() * 3), snow, fruit: false, blossom: false }, gx: g[0], gy: g[1] });
+    });
+  }
+
+  /* ---------- Marken ---------- */
+  function lockedOutline(ctx, d) {
+    const a = ISO.iso(d.gx, d.gy), b = ISO.iso(d.gx + d.w, d.gy), c = ISO.iso(d.gx + d.w, d.gy + d.d), e = ISO.iso(d.gx, d.gy + d.d);
+    ctx.save(); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(e[0], e[1]); ctx.closePath();
+    ctx.fillStyle = 'rgba(255,250,220,.16)'; ctx.fill();
+    ctx.setLineDash([16, 12]); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,250,225,.75)'; ctx.stroke(); ctx.restore();
   }
   function drawMarken(ctx, t, live) {
+    setIso('marken');
     const st = KG.st, now = KG.now(), F = KG.FIELD, items = [], snow = KG.XMAS;
-    deco(items, 11, snow);
+    sideTrees(items, 11, snow);
+    for (let i = 0; i < 11; i++) items.push({ n: 'bush', p: { seed: i, snow }, gx: -0.8 + i * 0.86, gy: -2.4 + (i % 2) * 0.12 });
     F.plots.forEach((d) => {
-      const p = st.plots[d.id], v = SIM.plotView(st, p, now);
+      const p = st.plots[d.id];
+      if (!p.open) { lockedOutline(ctx, d); return; }
+      const v = SIM.plotView(st, p, now);
       if (G.soil[d.id] == null) G.soil[d.id] = p.soil;
       R.plotItems(items, d, G.soil[d.id], v.crop, v.stage, v.sick, t, d.id);
-      if (v.crop === 'kloever' && v.stage === 3) R.flyers(items, 'bee', 2, d.gx + 1, d.gy + 1, 0.8, t, d.id * 3);
-      if (v.crop && v.sick === false && p.lusAt === 0 && st.stat.reddet > 0 && SIM.blomsterNaer(st, d.id, now) && d.id % 2 === 0) R.flyers(items, 'ladybug', 1, d.gx + 1, d.gy + 1, 0.6, t * 0.6, d.id);
+      if ((v.crop === 'kloever' || v.crop === 'jordbaer') && v.stage === 3 && d.id % 3 === 0) R.flyers(items, 'bee', 1, d.gx + 0.9, d.gy + 0.9, 0.7, t, d.id * 3);
     });
     F.strips.forEach((d) => {
-      if (!SIM.stripOpen(st, d.id)) return;
-      const v = SIM.stripView(st, st.strips[d.id], now);
+      const s = st.strips[d.id];
+      if (!s.open) { lockedOutline(ctx, d); return; }
+      const v = SIM.stripView(st, s, now);
       R.plotItems(items, d, 0.8, v.on ? 'blomst' : null, v.stage, false, t, d.id + 7);
-      if (v.bloom) { R.flyers(items, 'bee', SIM.has(st, 'bistade') ? 3 : 2, d.gx + d.w / 2, d.gy + d.d / 2, 1.5, t, d.id * 5 + 1); R.flyers(items, 'butterfly', 1, d.gx + d.w / 2, d.gy + d.d / 2, 1.8, t * 0.7, d.id * 9 + 2); }
+      if (v.bloom) { R.flyers(items, 'bee', SIM.has(st, 'bistade') ? 3 : 2, d.gx + d.w / 2, d.gy + d.d / 2, 2.2, t, d.id * 5 + 1); R.flyers(items, 'butterfly', 2, d.gx + d.w / 2, d.gy + d.d / 2, 2.6, t * 0.7, d.id * 9 + 2); }
     });
-    items.push({ n: 'stall', p: {}, gx: STALL[0], gy: STALL[1] });
-    items.push({ n: 'haybale', p: {}, gx: 7.3, gy: 1.3 }, { n: 'haybale', p: {}, gx: 7.75, gy: 1.55 });
-    if (SIM.has(st, 'kompost')) items.push({ n: 'compost', p: {}, gx: 5.9, gy: 0.4 });
-    if (SIM.has(st, 'bistade')) { items.push({ n: 'beehive', p: {}, gx: -1.5, gy: 1.0 }); R.flyers(items, 'bee', 2, -1.3, 1.2, 0.5, t * 1.2, 31); }
-    if (snow) items.push({ n: 'snowman', p: {}, gx: 7.4, gy: -0.6 });
+    items.push({ n: 'stall', p: {}, gx: 10.2, gy: 2.6 });
+    items.push({ n: 'haybale', p: {}, gx: 10.4, gy: 5.4 }, { n: 'haybale', p: {}, gx: 10.9, gy: 5.7 });
+    if (SIM.has(st, 'kompost')) items.push({ n: 'compost', p: {}, gx: 10.6, gy: 7.6 });
+    if (SIM.has(st, 'bistade')) { items.push({ n: 'beehive', p: {}, gx: -1.4, gy: 9.4 }); R.flyers(items, 'bee', 2, -1.2, 9.6, 0.5, t * 1.2, 31); }
+    if (snow) items.push({ n: 'snowman', p: {}, gx: 10.6, gy: -0.6 });
+    farmerItem(items, t);
+    R.scene(ctx, items);
+    if (!live) return;
+
+    /* plus på de marker, der kan købes (tegnes først, så de ikke dækker urene) */
+    const bob = Math.sin(t * 3.2) * 5;
+    let nextId = -1;
+    F.plots.forEach((d) => { if (!st.plots[d.id].open && nextId < 0) nextId = d.id; });
+    if (!tut()) F.plots.forEach((d) => {
+      if (st.plots[d.id].open) return;
+      const c = center(d), next = d.id === nextId;
+      ctx.save(); ctx.globalAlpha = next ? 1 : 0.6; KG.btn(ctx, c[0], c[1], next ? 40 : 30, 'plus', () => G.tapPlot(d.id), 'koebmark' + d.id, { gold: next, pad: 30 }); ctx.restore();
+      if (next) { const pr = SIM.plotPrice(st); if (pr) { const w = pr.blade ? 300 : 210; ui.pill(ctx, c[0] - w / 2, c[1] + 46, w, 58, { gold: false }); KG.price(ctx, c[0], c[1] + 76, pr, 32); } }
+    });
+    /* over hver åben mark: ur, høstboble eller advarsel og ormemåleren */
+    F.plots.forEach((d) => {
+      const p = st.plots[d.id], c = center(d);
+      KG.mark('plot' + d.id, c[0], c[1]);
+      if (!p.open) return;
+      const v = SIM.plotView(st, p, now), by = c[1] - 150;
+      small(ctx, c[0], c[1] - 96, 0.78, () => ui.wormbar(ctx, 0, 0, G.soil[d.id], 160));
+      if (v.ready) { small(ctx, c[0], by + bob, 0.85, () => { ui.ready(ctx, 0, 0, v.crop); if (v.sick) ui.warn(ctx, 52, -30, 24); }); KG.ZC(c[0], by, 56, () => G.tapPlot(d.id), 'klar' + d.id); }
+      else if (v.crop && v.sick) { ui.warn(ctx, c[0], by + bob, 30); KG.ZC(c[0], by, 50, () => G.tapPlot(d.id), 'lus' + d.id); }
+      else if (v.crop) small(ctx, c[0], by + 20, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
+    });
+    F.strips.forEach((d) => {
+      const s = st.strips[d.id], c = center(d);
+      KG.mark('stribe' + d.id, c[0], c[1]);
+      if (!s.open) { if (!tut()) { ctx.save(); ctx.globalAlpha = 0.75; KG.btn(ctx, c[0], c[1], 32, 'plus', () => G.tapStrip(d.id), 'koebstribe' + d.id, { pad: 24 }); ctx.restore(); } return; }
+      const v = SIM.stripView(st, s, now), by = c[1] - 100;
+      if (v.blade > 0) { small(ctx, c[0], by + bob, 0.85, () => { ui.ready(ctx, 0, 0, 'kloeverblad'); if (v.blade > 1) ui.badge(ctx, 40, -34, v.blade, 22); }); KG.ZC(c[0], by, 56, () => G.tapStrip(d.id), 'blad' + d.id); }
+      else if (v.on && !v.bloom) small(ctx, c[0], by + 20, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
+    });
+    const sp = ISO.iso(10.2, 2.6); KG.mark('bod', sp[0], sp[1] - 90);
+  }
+
+  /* ---------- Frugthaven ---------- */
+  /* pynt i siderne ud fra skærmpunkter: (andel af halv bredde, y) */
+  const atScreen = (fx, y) => ISO.inv(KG.LW / 2 + fx * KG.LW / 2, y);
+  function drawFrugthaven(ctx, t, live) {
+    setIso('frugthaven');
+    const st = KG.st, now = KG.now(), O = KG.ORCHARD, items = [], snow = KG.XMAS, open = !!st.omraader.frugthaven;
+    sideTrees(items, 23, snow);
+    for (let i = 0; i < 9; i++) items.push({ n: 'bush', p: { seed: i + 4, snow }, gx: -1.6 + i * 0.95, gy: -1.9 + (i % 2) * 0.12 });
+    /* vinmarken til venstre med roser for enden af rækkerne (kun pynt indtil videre) */
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 4; i++) { const g = atScreen(-0.92 + i * 0.08 + r * 0.045, 430 + r * 130 + i * 22); items.push({ n: i === 0 ? 'rose' : 'vine', p: { seed: r * 4 + i }, gx: g[0], gy: g[1] }); }
+    /* blomstereng til højre */
+    { const g = atScreen(0.62, 640); R.plotItems(items, { gx: g[0] - 0.9, gy: g[1] - 0.9, w: 1.8, d: 1.8 }, 0.8, 'blomst', 3, false, t, 41); }
+    O.slots.forEach((s) => {
+      const tr = st.trees[s.id], v = SIM.treeView(st, tr, now);
+      if (!tr.sort) { items.push({ n: 'plot', p: { w: 1, d: 1, soil: 0.7 }, gx: s.gx - 0.5, gy: s.gy - 0.5, flat: true }); return; }
+      const k = v.stage === 0 ? 0.55 : v.stage === 1 ? 0.85 : 1.2;
+      items.push({ n: 'tree', p: { kind: tr.sort, fruit: v.stage === 3, blossom: !!v.blossom, snow, seed: s.id }, gx: s.gx, gy: s.gy, k });
+    });
+    if (SIM.has(st, 'bistade')) { items.push({ n: 'beehive', p: {}, gx: O.bistade[0], gy: O.bistade[1] }); if (open) R.flyers(items, 'bee', 5, O.bistade[0], O.bistade[1], 2.6, t, 3); }
+    else if (open && SIM.treeSorts(st) >= 2) R.flyers(items, 'bee', 1, O.bistade[0], O.bistade[1], 2.4, t, 3);
+    if (open) farmerItem(items, t);
+    R.scene(ctx, items);
+    if (!live) return;
+    if (!open) { lockOverlay(ctx, 'frugthaven'); return; }
+    const bob = Math.sin(t * 3.2) * 5, firstFree = st.trees.findIndex((x) => !x.sort), K = ISO.K;
+    O.slots.forEach((s) => {
+      const tr = st.trees[s.id], v = SIM.treeView(st, tr, now), c = ISO.iso(s.gx, s.gy);
+      KG.mark('trae' + s.id, c[0], c[1] - 30);
+      if (!tr.sort) {
+        if (!tut() || KG.TUT.allow('tree', s.id)) { ctx.save(); ctx.globalAlpha = s.id === firstFree ? 1 : 0.7; KG.btn(ctx, c[0], c[1] - 10, s.id === firstFree ? 40 : 32, 'plus', () => G.tapTree(s.id), 'plant' + s.id, { gold: s.id === firstFree, pad: 40 }); ctx.restore(); }
+        return;
+      }
+      const top = c[1] - K * (v.stage === 0 ? 46 : v.stage === 1 ? 70 : 100);
+      KG.Z(c[0] - 34 * K, top, 68 * K, c[1] - top + 20, () => G.tapTree(s.id), 'trae_tap' + s.id);
+      if (v.ready) { small(ctx, c[0], top - 30 + bob, 0.9, () => ui.ready(ctx, 0, 0, 'aeble')); KG.ZC(c[0], top - 30, 56, () => G.tapTree(s.id), 'pluk' + s.id); }
+      else small(ctx, c[0], top - 6, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
+    });
+    /* bestøvning: tre bier. Én sort giver én bi, to sorter to, og bistadet den tredje */
+    const n = SIM.treeCount(st) ? (SIM.treeSorts(st) >= 2 ? (SIM.has(st, 'bistade') ? 3 : 2) : 1) : 0;
+    const bx = 36, byy = 318;
+    ui.pill(ctx, bx, byy, 300, 84, { gold: n === 3 });
+    for (let i = 0; i < 3; i++) KG.putFit(ctx, 'bee', {}, bx + 70 + i * 80, byy + 42, 64, 56, { alpha: i < n ? 1 : 0.25 });
+    KG.Z(bx, byy, 300, 84, () => KG.say(n >= 3 ? 'Fuld bestøvning. Bierne har travlt.' : n === 2 ? 'To sorter giver flere æbler. Et bistade giver endnu flere.' : 'Æbletræet vil have en anden sort i nærheden. Så får du flere æbler.'), 'bestoevning');
+  }
+
+  /* ---------- Skovkanten ---------- */
+  function fenceBox(items, w, snow) {
+    items.push({ n: 'fence', p: { len: w.w, dir: 'x', snow }, gx: w.gx, gy: w.gy, bias: -0.2 }, { n: 'fence', p: { len: w.d, dir: 'y', snow }, gx: w.gx, gy: w.gy, bias: -0.2 },
+      { n: 'fence', p: { len: w.w, dir: 'x', snow }, gx: w.gx, gy: w.gy + w.d, bias: 0.3 }, { n: 'fence', p: { len: w.d, dir: 'y', snow }, gx: w.gx + w.w, gy: w.gy, bias: 0.3 });
+  }
+  function drawSkovkanten(ctx, t, live) {
+    setIso('skovkanten');
+    const st = KG.st, now = KG.now(), W = KG.WOODS, items = [], snow = KG.XMAS, open = !!st.omraader.skovkanten;
+    sideTrees(items, 37, snow);
+    [[-2.0, -1.6, 'skov'], [0.2, -2.4, 'skov2'], [2.6, -2.2, 'skov'], [4.4, -3.2, 'skov2'], [6.8, -2.8, 'skov'], [9.0, -2.4, 'skov2'], [11.0, -1.2, 'skov']].forEach((s, i) => items.push({ n: 'tree', p: { kind: s[2], seed: i + 20, snow, fruit: false, blossom: false }, gx: s[0], gy: s[1] }));
+    fenceBox(items, W.hoens, snow); fenceBox(items, W.koeer, snow);
+    items.push({ n: 'coop', p: { snow }, gx: W.hoens.gx + W.hoens.hus[0], gy: W.hoens.gy + W.hoens.hus[1], k: 1.3 });
+    const nh = open ? st.dyr.hoens.n : 2, nk = open ? st.dyr.koeer.n : 2;
+    for (let i = 0; i < nh; i++) { const a = t * 0.3 + i * 1.7, x = W.hoens.gx + 2.1 + Math.cos(a) * 0.8 + (i % 3 - 1) * 0.45, y = W.hoens.gy + 2.1 + Math.sin(a * 1.3) * 0.6 + (i % 2) * 0.35; items.push({ n: 'hen', p: { flip: Math.sin(a) > 0, col: ['brun', 'hvid', 'sort'][i % 3] }, gx: x, gy: y }); }
+    for (let i = 0; i < nk; i++) { const x = W.koeer.gx + 1.1 + (i % 2) * 2.1 + Math.sin(t * 0.15 + i) * 0.25, y = W.koeer.gy + 1.2 + Math.floor(i / 2) * 1.9; items.push({ n: 'cow', p: { flip: i % 2 === 1, seed: i + 1, col: i === 2 ? 'brun' : 'sort' }, gx: x, gy: y, k: 1.15 }); }
+    items.push({ n: 'log', p: {}, gx: W.ved[0], gy: W.ved[1], k: 1.2 }, { n: 'mushroom', p: {}, gx: W.ved[0] + 0.8, gy: W.ved[1] + 0.4 }, { n: 'birdhouse', p: {}, gx: -1.6, gy: 3.6 });
+    { const g = atScreen(0.66, 700); R.plotItems(items, { gx: g[0] - 0.8, gy: g[1] - 0.8, w: 1.6, d: 1.6 }, 0.8, 'blomst', 3, false, t, 43); }
+    { const g = atScreen(-0.7, 760); items.push({ n: 'pond', p: { w: 2, d: 1.5 }, gx: g[0] - 1, gy: g[1] - 0.75, flat: true }); }
+    if (SIM.has(st, 'hotel')) items.push({ n: 'insect_hotel', p: {}, gx: W.hotel[0], gy: W.hotel[1] });
+    if (open) { R.flyers(items, 'butterfly', 2, 3.5, 6, 2.4, t, 5); farmerItem(items, t); }
+    R.scene(ctx, items);
+    if (!live) return;
+    if (!open) { lockOverlay(ctx, 'skovkanten'); return; }
+    const bob = Math.sin(t * 3.2) * 5;
+    ['hoens', 'koeer'].forEach((id) => {
+      const D = KG.DYR[id], w = W[id], v = SIM.flokView(st, id, now), c = ISO.iso(w.gx + w.w / 2, w.gy + w.d / 2), by = c[1] - 150;
+      KG.mark('flok_' + id, c[0], c[1]);
+      KG.Z(c[0] - 200, c[1] - 120, 400, 220, () => G.tapFlok(id), 'flok_tap_' + id);
+      if (v.state === 'tom') KG.btn(ctx, c[0], c[1] - 40, 44, 'plus', () => G.tapFlok(id), 'dyr_' + id, { gold: true, pad: 30 });
+      else if (v.state === 'klar') { small(ctx, c[0], by + bob, 0.85, () => ui.ready(ctx, 0, 0, D.giver)); KG.ZC(c[0], by, 56, () => G.tapFlok(id), 'saml_' + id); }
+      else if (v.state === 'sulten') { small(ctx, c[0], by + bob, 0.85, () => { ui.ready(ctx, 0, 0, D.foder); if (v.have < v.need) ui.warn(ctx, 48, -30, 22); }); KG.ZC(c[0], by, 56, () => G.tapFlok(id), 'fodr_' + id); }
+      else small(ctx, c[0], by + 20, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
+      if (v.n && v.n < D.max) { const e = ISO.iso(w.gx + w.w, w.gy + w.d); ctx.save(); ctx.globalAlpha = 0.8; KG.btn(ctx, e[0] + 24, e[1] - 20, 28, 'plus', () => { KG.sfx.tap(); KG.open(KG.LAG.dyr(id)); }, 'flere_' + id, { pad: 20 }); ctx.restore(); }
+    });
+    [['log', W.ved], ['hotel', W.hotel]].forEach(([key, p]) => {
+      if (!SIM.vedOpen(st, key)) return;
+      const c = ISO.iso(p[0], p[1]), n = SIM.vedBlade(st, key, now), by = c[1] - 110;
+      if (n > 0) { small(ctx, c[0], by + bob, 0.8, () => { ui.ready(ctx, 0, 0, 'kloeverblad'); if (n > 1) ui.badge(ctx, 40, -34, n, 22); }); KG.ZC(c[0], by, 56, () => G.claimVed(key), 'ved_' + key); }
+      else { small(ctx, c[0], by + 20, 0.7, () => ui.timer(ctx, 0, 0, SIM.clock(SIM.vedLeft(st, key, now)))); KG.Z(c[0] - 70, c[1] - 90, 140, 110, () => KG.say(key === 'log' ? 'Dødt ved. Insekter og svampe bor her. Det giver kløverblade.' : 'Insekthotellet. Vilde bier og biller bor her. Det giver kløverblade.'), 'ved_info_' + key); }
+    });
+  }
+
+  function lockOverlay(ctx, id) {
+    const area = KG.AREA[id], x = KG.LW / 2;
+    ctx.fillStyle = 'rgba(240,248,240,.5)'; ctx.fillRect(0, 0, KG.LW, KG.H);
+    ui.lock(ctx, x, 470, 90);
+    ui.pill(ctx, x - 250, 590, 500, 96, { gold: SIM.afford(KG.st, area.pris) });
+    KG.price(ctx, x, 638, area.pris, 46);
+    KG.Z(x - 300, 360, 600, 350, () => { KG.sfx.tap(); KG.open(KG.LAG.omraade(area)); }, 'laas');
+  }
+  function farmerItem(items, t) {
     const f = G.farmer, hop = Math.abs(Math.sin(f.hop * Math.PI)) * 22 + Math.max(0, Math.sin(t * 2.2)) * 3;
     items.push({ n: 'farmer', p: KG.farmer({ flip: f.flip, wave: f.wave > 0 }), gx: f.gx, gy: f.gy, z: hop });
-    R.scene(ctx, items);
-    if (!live) return;
+  }
+  const DRAW = { marken: drawMarken, frugthaven: drawFrugthaven, skovkanten: drawSkovkanten };
+  const HOME = { marken: [1.0, 10.7], frugthaven: [6.8, 3.6], skovkanten: [4.0, 6.6] };
+  const drawArea = (ctx, t, i, live) => DRAW[LIST[i]](ctx, t, live);
 
-    /* over hver mark: ormemåler, ur, høstboble eller advarsel */
-    const bob = Math.sin(t * 3.2) * 6;
-    F.plots.forEach((d) => {
-      const p = st.plots[d.id], v = SIM.plotView(st, p, now), c = plotC(d);
-      KG.mark('plot' + d.id, c[0], c[1]);
-      ui.wormbar(ctx, c[0], c[1] - 128, G.soil[d.id], 170);
-      const by = c[1] - 200;
-      if (v.ready) { ui.ready(ctx, c[0], by + bob, v.crop); KG.ZC(c[0], by, 62, () => G.tapPlot(d.id), 'klar' + d.id); if (v.sick) ui.warn(ctx, c[0] + 52, by - 30 + bob, 24); }
-      else if (v.crop && v.sick) { ui.warn(ctx, c[0], by + bob, 34); KG.ZC(c[0], by, 56, () => G.tapPlot(d.id), 'lus' + d.id); }
-      else if (v.crop) ui.timer(ctx, c[0], by + 8, SIM.clock(v.left));
-    });
-    F.strips.forEach((d) => {
-      if (!SIM.stripOpen(st, d.id)) return;
-      const v = SIM.stripView(st, st.strips[d.id], now), c = plotC(d);
-      KG.mark('stribe' + d.id, c[0], c[1]);
-      const by = c[1] - 120;
-      if (v.blade > 0) { ui.ready(ctx, c[0], by + bob, 'kloeverblad'); if (v.blade > 1) ui.badge(ctx, c[0] + 40, by - 34 + bob, v.blade, 22); KG.ZC(c[0], by, 62, () => G.tapStrip(d.id), 'blad' + d.id); }
-      else if (v.on && !v.bloom) ui.timer(ctx, c[0], by + 20, SIM.clock(v.left));
-    });
-    const sp = ISO.iso(STALL[0], STALL[1]); KG.mark('bod', sp[0], sp[1] - 110);
-  }
-  function drawOther(ctx, t, id, live) {
-    const items = [], snow = KG.XMAS, st = KG.st, open = !!st.omraader[id], area = KG.AREA[id];
-    deco(items, id.length, snow);
-    if (id === 'frugthaven') {
-      for (let j = 0; j < 2; j++) for (let i = 0; i < 3; i++) items.push({ n: 'tree', p: { kind: j ? 'aeble2' : 'aeble', fruit: !snow, blossom: false, snow, seed: i + j * 3 }, gx: 0.2 + i * 1.9, gy: 0.2 + j * 2.4 });
-      items.push({ n: 'beehive', p: {}, gx: 5.4, gy: 1.4 }, { n: 'beehive', p: {}, gx: 5.9, gy: 2.1 }, { n: 'rose', p: { seed: 1 }, gx: -0.6, gy: 4.6 }, { n: 'rose', p: { seed: 2 }, gx: 0.4, gy: 4.9 }, { n: 'stall', p: {}, gx: 5.2, gy: 4.6 });
-      if (open) R.flyers(items, 'bee', 4, 2.4, 1.8, 2.2, t, 3);
-    } else {
-      [[0.2, 0.4, 'skov'], [1.6, -0.4, 'skov2'], [3.4, 0.2, 'skov'], [4.8, -0.6, 'skov2']].forEach((s, i) => items.push({ n: 'tree', p: { kind: s[2], seed: i + 20, snow, fruit: false, blossom: false }, gx: s[0], gy: s[1] }));
-      items.push({ n: 'cow', p: { flip: false, seed: 1 }, gx: 1.2, gy: 2.9 }, { n: 'cow', p: { flip: true, seed: 2 }, gx: 2.8, gy: 3.6 }, { n: 'hen', p: { flip: false, seed: 1 }, gx: 4.6, gy: 3.0 }, { n: 'hen', p: { flip: true, seed: 2 }, gx: 5.1, gy: 3.7 },
-        { n: 'log', p: {}, gx: 0.2, gy: 5.0 }, { n: 'mushroom', p: {}, gx: 0.9, gy: 5.3 }, { n: 'insect_hotel', p: {}, gx: 5.6, gy: 1.2 });
-      if (open) R.flyers(items, 'butterfly', 2, 2.5, 3, 2.4, t, 5);
+  /* ---------- opgaven øverst til venstre ---------- */
+  function drawOpgave(ctx, t) {
+    const q = SIM.opgNu(KG.st); if (!q) return;
+    const x = 36, y = 196, w = 600, h = 100, done = q.done, pulse = done ? 1 + Math.sin(t * 5) * 0.02 : 1;
+    if (G.opgSet !== KG.st.opg.i) { G.opgSet = KG.st.opg.i; if (!KG.top() && KG.time > (G.opgSay || 0)) KG.say('Ny opgave. ' + q.o.tekst + '.'); else G.opgLater = true; }
+    if (G.opgLater && !KG.top() && KG.time > (G.opgSay || 0)) { G.opgLater = false; KG.say('Ny opgave. ' + q.o.tekst + '.'); }
+    ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.scale(pulse, pulse); ctx.translate(-x - w / 2, -y - h / 2);
+    ui.pill(ctx, x, y, w, h, { gold: done, pressed: KG.down(x, y, w, h) });
+    KG.putFit(ctx, 'icon', { kind: done ? 'check' : 'opgave' }, x + 52, y + h / 2, 70, 70);
+    const lines = KG.wrap(ctx, q.o.tekst, 32, 330);
+    KG.lines(ctx, x + 100, y + h / 2 - (q.n > 1 && !done ? 12 : 0), lines.slice(0, 2), lines.length > 1 ? 28 : 32, 330, { fill: KG.COL.ink, anchor: 'left', weight: 600, lh: 1.1 });
+    if (q.n > 1 && !done) {
+      const bw = 240, bx = x + 100, byy = y + h - 26;
+      ctx.fillStyle = 'rgba(90,52,24,.25)'; ctx.beginPath(); ctx.roundRect(bx, byy - 8, bw, 14, 7); ctx.fill();
+      ctx.fillStyle = '#6cc94f'; ctx.beginPath(); ctx.roundRect(bx, byy - 8, Math.max(14, bw * q.have / q.n), 14, 7); ctx.fill();
+      ui.text(ctx, bx + bw + 14, byy - 2, KG.fmt(q.have) + '/' + KG.fmt(q.n), 26, { fill: KG.COL.soft, anchor: 'left', weight: 600 });
     }
-    R.scene(ctx, items);
-    if (!live) return;
-    if (!open) {
-      ctx.fillStyle = 'rgba(240,248,240,.55)'; ctx.fillRect(0, 0, KG.W, KG.H);
-      ui.lock(ctx, 960, 470, 90);
-      ui.pill(ctx, 960 - 250, 590, 500, 96, { gold: false });
-      KG.price(ctx, 960, 638, area.pris, 46);
-      KG.Z(660, 360, 600, 350, () => { KG.sfx.tap(); KG.open(KG.LAG.omraade(area)); }, 'laas');
-    } else {
-      const lines = KG.wrap(ctx, area.snart, 40, 640);
-      KG.putH(ctx, 'otto', { hat: KG.XMAS ? 'nisse' : 'straa' }, 250, 1040, 290);
-      ui.bubble(ctx, 420, 850, 720, 60 + lines.length * 52, lines, { tail: [330, 900], size: 40 });
-    }
+    /* gaven */
+    const g = q.o.gave, gx = x + w - 62;
+    const art = g.afgroede ? ['item', { kind: g.afgroede }] : g.power ? ['item', { kind: Object.keys(g.power)[0] }] : g.blade ? ['item', { kind: 'kloeverblad' }] : ['item', { kind: 'coin' }];
+    KG.putFit(ctx, art[0], art[1], gx, y + h / 2, 70, 70);
+    if (!g.afgroede && !g.power) ui.text(ctx, gx, y + h - 12, '+' + KG.fmt(g.moenter || g.blade), 24, { fill: KG.COL.ink, stroke: '#fff6e0', sw: 5, weight: 700 });
+    ctx.restore();
+    KG.Z(x, y, w, h, () => { if (done) G.opgHent(); else { KG.sfx.tap(); KG.say(q.o.tekst + '.'); } }, done ? 'opgave_hent' : 'opgave');
+    if (done) ui.hand(ctx, x + w - 40, y + h - 10, 0.7, t);
   }
-  const drawArea = (ctx, t, i, live) => (LIST[i] === 'marken' ? drawMarken(ctx, t, live) : drawOther(ctx, t, LIST[i], live));
 
   KG.screen('gaard', {
+    wide: true,
     enter(arg) {
-      ISO.setup(1010, 372, 190);
-      G.area = Math.max(0, LIST.indexOf((arg && arg.area) || 'marken')); G.slide = null; G.soil = []; G.bump = 0; G.said = {};
+      G.area = Math.max(0, LIST.indexOf((arg && arg.area) || 'marken')); G.slide = null; G.soil = []; G.bump = 0; G.said = {}; G.rain = 0;
+      const h = HOME[areaId()]; G.farmer.gx = G.farmer.tx = h[0]; G.farmer.gy = G.farmer.ty = h[1];
       KG.countersReset(); FX.clear();
       SIM.tick(KG.st, KG.now());
+      G.opgSet = KG.st.opg.i;
       if (KG.TUT && KG.st.tut < KG.STATE.TUT_DONE) KG.TUT.start();
-      else KG.say(KG.AREA[LIST[G.area]].siger);
+      else KG.say(KG.AREA[areaId()].siger);
     },
     leave() { KG.save(); },
     update(dt) {
       const st = KG.st, ev = SIM.tick(st, KG.now());
-      for (const e of ev) { if (e.type === 'lus') { KG.sfx.lus(); if (!KG.top()) KG.say(SIM.canCure(st, e.plot, KG.now()) ? 'Bladlus! Tryk på marken, så kommer mariehønsene.' : 'Bladlus! Blomster lokker mariehøns til.'); G.dirty = 1; } }
+      for (const e of ev) { if (e.type === 'lus') { KG.sfx.lus(); if (!KG.top() && areaId() === 'marken') KG.say(SIM.canCure(st, e.plot, KG.now()) ? 'Bladlus! Tryk på marken, så kommer mariehønsene.' : 'Bladlus! Blomster lokker mariehøns til.'); G.dirty = 1; } }
       FX.update(dt);
       st.plots.forEach((p, i) => { if (G.soil[i] == null) G.soil[i] = p.soil; G.soil[i] += (p.soil - G.soil[i]) * Math.min(1, dt * 2.2); });
       const f = G.farmer, dx = f.tx - f.gx, dy = f.ty - f.gy, dist = Math.hypot(dx, dy);
-      if (dist > 0.02) { const step = Math.min(dist, dt * 3.2); f.gx += dx / dist * step; f.gy += dy / dist * step; f.flip = (dx - dy) < 0; }
+      if (dist > 0.02) { const step = Math.min(dist, dt * 4.5); f.gx += dx / dist * step; f.gy += dy / dist * step; f.flip = (dx - dy) < 0; }
       if (f.hop > 0) f.hop = Math.max(0, f.hop - dt * 2.4);
       if (f.wave > 0) f.wave -= dt;
-      if (G.slide) { G.slide.t += dt / 0.42; if (G.slide.t >= 1) { G.area = G.slide.to; G.slide = null; } }
+      if (G.rain > 0) G.rain -= dt;
+      if (G.slide) { G.slide.t += dt / 0.42; if (G.slide.t >= 1) { G.area = G.slide.to; G.slide = null; const h = HOME[areaId()]; G.farmer.gx = G.farmer.tx = h[0]; G.farmer.gy = G.farmer.ty = h[1]; if (tut()) KG.TUT.on('area', areaId()); } }
       if (G.bump) { G.bump *= Math.pow(0.001, dt); if (Math.abs(G.bump) < 0.004) G.bump = 0; }
       G.dirty += dt; if (G.dirty > 6) { G.dirty = 0; KG.save(); }
       if (KG.TUT) KG.TUT.update(dt);
@@ -206,53 +460,82 @@
     draw(ctx, t) {
       G.marks = {};
       R.ground(ctx);
-      const st = KG.st, inTut = tut();
+      const st = KG.st, inTut = tut(), LW = KG.LW;
       if (G.slide) {
-        const e = KG.ease(G.slide.t), off = e * KG.W * G.slide.dir;
+        const e = KG.ease(G.slide.t), off = e * LW * G.slide.dir;
         ctx.save(); ctx.translate(-off, 0); drawArea(ctx, t, G.slide.from, false); ctx.restore();
-        ctx.save(); ctx.translate(KG.W * G.slide.dir - off, 0); drawArea(ctx, t, G.slide.to, false); ctx.restore();
+        ctx.save(); ctx.translate(LW * G.slide.dir - off, 0); drawArea(ctx, t, G.slide.to, false); ctx.restore();
       } else { ctx.save(); ctx.translate(-G.bump * 300, 0); drawArea(ctx, t, G.area, true); ctx.restore(); }
       R.snow(ctx, t);
+      if (G.rain > 0) rain(ctx, t);
 
       /* HUD */
       KG.counters(ctx, 0.016);
-      const area = KG.AREA[LIST[G.slide ? G.slide.to : G.area]];
-      ui.sign(ctx, 960, 78, area.navn, 46, { rope: true });
+      const area = KG.AREA[LIST[G.slide ? G.slide.to : G.area]], here = !G.slide ? areaId() : null;
+      ui.sign(ctx, LW / 2, 78, area.navn, 46, { rope: true });
       KG.soundBtn(ctx, POS.sound[0], POS.sound[1], 56);
       KG.btn(ctx, POS.pause[0], POS.pause[1], 56, 'pause', () => KG.open(KG.LAG.pause()), 'pause');
-      const onMark = LIST[G.area] === 'marken' && !G.slide;
-      if (onMark && (!inTut || KG.TUT.show('sell'))) KG.btn(ctx, POS.sell[0], POS.sell[1], 66, 'sell', () => G.openSell(), 'saelg', { gold: SIM.stockCount(st) > 0, badge: SIM.stockCount(st) || 0 });
+      if (!inTut || KG.TUT.show('sell')) KG.btn(ctx, POS.sell[0], POS.sell[1], 66, 'sell', () => G.openSell(), 'saelg', { gold: SIM.stockCount(st) > 0, badge: SIM.stockCount(st) || 0 });
+      const pw = KG.POWER_ORDER.reduce((a, k) => a + (st.power[k] || 0), 0);
+      if (!inTut || KG.TUT.show('gave')) KG.btn(ctx, POS.gave[0], POS.gave[1], 62, 'gave', () => KG.open(KG.LAG.power()), 'gave', { gold: pw > 0, badge: pw || 0 });
       if (!inTut) {
         KG.btn(ctx, POS.shop[0], POS.shop[1], 66, 'shop', () => KG.open(KG.LAG.butik()), 'butik', { gold: true });
         KG.btn(ctx, POS.map[0], POS.map[1], 66, 'map', () => KG.go('kort'), 'kort');
-        if (!G.slide) {
-          if (G.area > 0) KG.btn(ctx, 76, 560, 50, 'back', () => G.go(-1), 'venstre');
-          if (G.area < LIST.length - 1) KG.btn(ctx, 1844, 560, 50, 'next', () => G.go(1), 'hoejre');
+        if (here && st.kompost > 0) { ui.pill(ctx, 36, 318 + (here === 'frugthaven' ? 96 : 0), 200, 66, { gold: false }); KG.putFit(ctx, 'compost', {}, 80, 351 + (here === 'frugthaven' ? 96 : 0), 58, 52); ui.text(ctx, 150, 353 + (here === 'frugthaven' ? 96 : 0), st.kompost + ' stk.', 32, { fill: KG.COL.ink, weight: 600 }); }
+        if (here === 'marken') {
+          const now = KG.now(), ready = st.plots.filter((p) => p.open && p.crop && now >= p.readyAt).length;
+          if (ready >= 2) KG.pillBtn(ctx, 196, 938, 320, 88, 'Høst alt', () => G.harvestAll(), 'hoest_alt', { gold: true, art: { name: 'icon', params: { kind: 'harvest' } }, size: 40 });
         }
-        /* prikker: hvilket område står man i */
-        for (let i = 0; i < LIST.length; i++) { ctx.fillStyle = i === (G.slide ? G.slide.to : G.area) ? '#fff6e0' : 'rgba(255,246,224,.45)'; ctx.beginPath(); ctx.arc(960 + (i - 1) * 44, 1040, i === G.area ? 13 : 9, 0, 7); ctx.fill(); }
-        if (onMark && SIM.has(st, 'kompost')) { ui.pill(ctx, 36, 200, 190, 66, { gold: false }); KG.putFit(ctx, 'compost', {}, 80, 233, 58, 52); ui.text(ctx, 150, 235, st.kompost + ' af ' + KG.REGLER.kompostMax, 34, { fill: KG.COL.ink, weight: 600 }); }
+        drawOpgave(ctx, t);
       }
+      if (!G.slide && (!inTut || KG.TUT.allow('go', 1) || KG.TUT.allow('go', -1))) {
+        if (G.area > 0 && (!inTut || KG.TUT.allow('go', -1))) KG.btn(ctx, 76, 600, 50, 'back', () => G.go(-1), 'venstre');
+        if (G.area < LIST.length - 1 && (!inTut || KG.TUT.allow('go', 1))) KG.btn(ctx, LW - 76, 600, 50, 'next', () => G.go(1), 'hoejre');
+      }
+      if (!inTut) for (let i = 0; i < LIST.length; i++) { ctx.fillStyle = i === (G.slide ? G.slide.to : G.area) ? '#fff6e0' : 'rgba(255,246,224,.45)'; ctx.beginPath(); ctx.arc(LW / 2 + (i - 1) * 44, 1046, i === G.area ? 13 : 9, 0, 7); ctx.fill(); }
       if (KG.TUT && inTut) KG.TUT.draw(ctx, t);
       FX.draw(ctx);
     },
     tapFree(x, y) {
-      if (G.slide || LIST[G.area] !== 'marken') return;
-      const F = KG.FIELD, st = KG.st;
-      /* forreste felt først */
-      const all = F.strips.filter((d) => SIM.stripOpen(st, d.id)).map((d) => ({ d, type: 'strip' })).concat(F.plots.map((d) => ({ d, type: 'plot' })));
-      all.sort((a, b) => (b.d.gx + b.d.gy + b.d.d) - (a.d.gx + a.d.gy + a.d.d));
-      for (const a of all) if (ISO.hit(x, y, a.d.gx, a.d.gy, a.d.w, a.d.d, 0.08)) { if (a.type === 'plot') G.tapPlot(a.d.id); else G.tapStrip(a.d.id); return; }
-      const sp = ISO.iso(STALL[0], STALL[1]); if (Math.abs(x - sp[0]) < 150 && y > sp[1] - 260 && y < sp[1] + 40 && (!tut() || KG.TUT.show('sell'))) { KG.sfx.tap(); G.openSell(); return; }
-      const f = ISO.iso(G.farmer.gx, G.farmer.gy); if (Math.abs(x - f[0]) < 80 && y > f[1] - 230 && y < f[1] + 20) { G.farmer.wave = 1.4; G.farmer.hop = 1; KG.sfx.tap(); KG.say('Hej! Jeg hedder ' + (st.navn || 'Alma') + '.'); }
+      if (G.slide) return;
+      const st = KG.st, id = areaId();
+      if (id === 'marken') {
+        setIso('marken');
+        const F = KG.FIELD;
+        const all = F.strips.map((d) => ({ d, type: 'strip' })).concat(F.plots.map((d) => ({ d, type: 'plot' })));
+        all.sort((a, b) => (b.d.gx + b.d.gy + b.d.d) - (a.d.gx + a.d.gy + a.d.d));
+        for (const a of all) if (ISO.hit(x, y, a.d.gx, a.d.gy, a.d.w, a.d.d, 0.06)) { if (a.type === 'plot') G.tapPlot(a.d.id); else G.tapStrip(a.d.id); return; }
+        const sp = ISO.iso(10.2, 2.6); if (Math.abs(x - sp[0]) < 140 && y > sp[1] - 220 && y < sp[1] + 40 && (!tut() || KG.TUT.show('sell'))) { KG.sfx.tap(); G.openSell(); return; }
+      } else if (id === 'frugthaven' && st.omraader.frugthaven) {
+        setIso('frugthaven');
+        for (const s of KG.ORCHARD.slots) if (ISO.hit(x, y, s.gx - 0.8, s.gy - 0.8, 1.6, 1.6, 0)) { G.tapTree(s.id); return; }
+      }
+      setIso(id);
+      const f = ISO.iso(G.farmer.gx, G.farmer.gy); if (Math.abs(x - f[0]) < 70 && y > f[1] - 200 && y < f[1] + 20) { G.farmer.wave = 1.4; G.farmer.hop = 1; KG.sfx.tap(); KG.say('Hej!'); }
     },
     swipe(dir) { G.go(dir); },
     key(k) {
       if (k === 'ArrowLeft') G.go(-1); else if (k === 'ArrowRight') G.go(1);
       else if (k === 'Escape' || k === 'p') KG.open(KG.LAG.pause());
-      else if (k >= '1' && k <= '4' && LIST[G.area] === 'marken') G.tapPlot(+k - 1);
+      else if (k >= '1' && k <= '4' && areaId() === 'marken') G.tapPlot(+k - 1);
       else if (k === 'b') G.tapStrip(0); else if (k === 's') G.openSell(); else if (k === 'm' && !tut()) KG.go('kort');
+      else if (k === 'h' && !tut()) G.harvestAll();
       else return false;
     }
   });
+  /* handlingerne regner i hele skærmens koordinater, også når de kaldes fra et centreret lag */
+  ['harvest', 'sow', 'sowStrip', 'claim', 'cure', 'compost', 'plant', 'pick', 'collect', 'feed', 'claimVed', 'usePower', 'opgHent', 'harvestAll', 'sowAll'].forEach((k) => {
+    const fn = G[k]; G[k] = function () { const o = KG.curOX; KG.curOX = 0; try { return fn.apply(null, arguments); } finally { KG.curOX = o; } };
+  });
+  G.openSell = () => { if (!allow('sell')) { KG.sfx.laast(); return; } KG.open(KG.LAG.salg()); if (tut()) KG.TUT.on('sellOpen'); };
+
+  /* regnskyen: et kort regnvejr over hele skærmen */
+  function rain(ctx, t) {
+    const a = Math.min(1, G.rain), LW = KG.LW;
+    ctx.save(); ctx.globalAlpha = a * 0.9;
+    KG.putFit(ctx, 'item', { kind: 'regnsky' }, LW / 2, 180, 420, 300);
+    ctx.strokeStyle = 'rgba(120,170,240,.75)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    for (let i = 0; i < 120; i++) { const x = (i * 97.3) % LW, y = ((i * 53.1 + t * 900) % 900) + 200; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 8, y + 26); ctx.stroke(); }
+    ctx.restore();
+  }
 })();

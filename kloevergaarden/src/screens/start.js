@@ -69,7 +69,7 @@
   };
   /* profilkortet nederst til højre */
   function profileCard(ctx, st) {
-    const px = 1190, py = 770, pw = 690, ph = 270;
+    const px = KG.ER - 730, py = 770, pw = 690, ph = 270;
     ui.panel(ctx, px, py, pw, ph, { dark: true });
     ui.text(ctx, px + 40, py + 58, st.navn || 'Din landmand', 56, { fill: '#ffd34d', stroke: '#5a3418', sw: 8, anchor: 'left', weight: 700 });
     if (st.gaard) { const nw = ui.measure(ctx, st.navn || 'Din landmand', 56, 700); ui.text(ctx, px + 60 + nw, py + 62, 'på ' + st.gaard, 36, { fill: '#fff6e0', anchor: 'left', weight: 500 }); }
@@ -95,11 +95,11 @@
       const pulse = 1 + Math.sin(t * 3) * 0.03;
       KG.btn(ctx, 800, 900, 108 * pulse, 'play', play, 'spil', { gold: true });
       KG.btn(ctx, 1000, 940, 66, 'book', () => KG.open(KG.LAG.bog()), 'bog');
-      KG.soundBtn(ctx, 1832, 84, 56);
-      if (st.figur) KG.btn(ctx, 1690, 84, 56, 'star', () => KG.go('design', { from: 'start' }), 'figur');
+      KG.soundBtn(ctx, KG.ER - 88, 84, 56);
+      if (st.figur) KG.btn(ctx, KG.ER - 230, 84, 56, 'star', () => KG.go('design', { from: 'start' }), 'figur');
       /* med en gård i forvejen: profilkortet. Ellers spillerens egne m² blomster (der er ingen fælles tæller endnu) */
       if (st.figur) { profileCard(ctx, st); return; }
-      const px = 1240, py = 900, pw = 640, ph = 120;
+      const px = KG.ER - 680, py = 900, pw = 640, ph = 120;
       ui.panel(ctx, px, py, pw, ph, { dark: true });
       KG.putFit(ctx, 'item', { kind: 'kloeverblad' }, px + 70, py + ph / 2, 110, 110);
       ui.text(ctx, px + 140, py + ph / 2 + 2, KG.fmt(st.m2), 60, { fill: '#ffd34d', stroke: '#5a3418', sw: 8, anchor: 'left', weight: 700 });

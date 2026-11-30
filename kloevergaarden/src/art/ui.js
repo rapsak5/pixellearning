@@ -40,7 +40,7 @@
     if (typeof document === 'undefined') { ctx.save(); ctx.translate(x, y); draw(ctx); ctx.restore(); return; }
     var ps = pxScale(ctx), k = key + '@' + ps, c = CACHE[k];
     if (!c) {
-      if (CN > 360) { CACHE = {}; CN = 0; }
+      if (CN > 600) { CACHE = {}; CN = 0; }
       c = document.createElement('canvas');
       c.width = Math.max(1, Math.ceil(bw * ps)); c.height = Math.max(1, Math.ceil(bh * ps));
       var g = c.getContext('2d'); g.scale(ps, ps); g.translate(-bx, -by); draw(g);
@@ -303,15 +303,16 @@
       g.strokeStyle = '#f59aac'; g.lineWidth = 6; g.stroke();
       circ(g, wx + 10.5, -4, 1.4); g.fillStyle = '#3a1a22'; g.fill();
     });
-    var x0 = x - w / 2 + 34, bw = w - 44, by = y - h / 2 + 6, bh = h - 12;
-    ctx.save();
-    rr(ctx, x0, by, bw, bh, bh / 2); ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fill();
-    if (frac > 0.01) {
-      var fw = Math.max(bh, bw * frac), col = frac < 0.4 ? ['#ffb04a', '#e8601a'] : frac < 0.7 ? ['#d8e85a', '#9ab82a'] : ['#8ee06a', '#3fa832'];
-      rr(ctx, x0, by, fw, bh, bh / 2); ctx.fillStyle = vgrad(ctx, by, by + bh, [[0, col[0]], [1, col[1]]]); ctx.fill();
-      rr(ctx, x0 + 4, by + 2, Math.max(0, fw - 8), bh * 0.35, bh * 0.2); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fill();
-    }
-    ctx.restore();
+    /* fyldet gemmes også som billede (i trin på 2,5 %), så seksten målere ikke tegner farveforløb i hvert billede */
+    var q = Math.round(frac * 40) / 40, bw = w - 44, bh = h - 12, ox = -w / 2 + 34, oy = -h / 2 + 6;
+    blit(ctx, 'wormf|' + w + '|' + q, x, y, ox - 1, oy - 1, bw + 2, bh + 2, function (g) {
+      rr(g, ox, oy, bw, bh, bh / 2); g.fillStyle = 'rgba(255,255,255,.12)'; g.fill();
+      if (q > 0.01) {
+        var fw = Math.max(bh, bw * q), col = q < 0.4 ? ['#ffb04a', '#e8601a'] : q < 0.7 ? ['#d8e85a', '#9ab82a'] : ['#8ee06a', '#3fa832'];
+        rr(g, ox, oy, fw, bh, bh / 2); g.fillStyle = vgrad(g, oy, oy + bh, [[0, col[0]], [1, col[1]]]); g.fill();
+        rr(g, ox + 4, oy + 2, Math.max(0, fw - 8), bh * 0.35, bh * 0.2); g.fillStyle = 'rgba(255,255,255,.4)'; g.fill();
+      }
+    });
   };
 
   /* ---------- bånd (midten) ---------- */

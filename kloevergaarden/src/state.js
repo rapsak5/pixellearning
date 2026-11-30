@@ -6,11 +6,13 @@
 
    KG.STATE.fresh(now)        ny tilstand
    KG.STATE.migrate(obj, now) gammelt eller ukendt gem -> gyldig tilstand
+   v3 (v0.4): 16 marker med open, tre striber, træer, dyr, powerups,
+   afgrøder der låses op, opgaver og tællere.
    ============================================================ */
 (function (KG) {
   'use strict';
-  var VERSION = 2;
-  var TUT_DONE = 7;   // tut: 0 ikke startet, 1 til 6 trin i øvebanen, 7 færdig
+  var VERSION = 3;
+  var TUT_DONE = 8;   // tut: 0 ikke startet, 1 til 7 trin i øvebanen, 8 færdig
 
   function fresh(now) {
     var R = KG.REGLER, F = KG.FIELD;
@@ -19,8 +21,15 @@
       navn: '', gaard: '', figur: false, sel: null,
       moenter: R.startMoenter, blade: 0,
       lager: {},
-      plots: F.plots.map(function (p) { return newPlot(p.id); }),
-      strips: F.strips.map(function (s) { return newStrip(s.id); }),
+      plots: F.plots.map(function (p) { return newPlot(p.id, p.id < F.start); }),
+      strips: F.strips.map(function (s) { return newStrip(s.id, s.id === 0); }),
+      trees: KG.ORCHARD.slots.map(function (t) { return newTree(t.id); }),
+      dyr: { hoens: newFlok(), koeer: newFlok() },
+      ved: { log: now, hotel: now },
+      power: { regnsky: 0, kasse: 0, bog: 0 },
+      afgr: KG.CROP_START.slice(),
+      opg: { i: 0, base: 0 },
+      tael: {},
       ejer: [],
       omraader: { marken: true },
       kort: {},
@@ -34,13 +43,15 @@
       stat: { hoest: 0, solgt: 0, tjent: 0, lus: 0, reddet: 0 }
     };
   }
-  function newPlot(id) {
-    return { id: id, soil: KG.REGLER.jordStart, last: null, boost: false,
+  function newPlot(id, open) {
+    return { id: id, open: !!open, soil: KG.REGLER.jordStart, last: null, boost: false,
       crop: null, sownAt: 0, readyAt: 0, bonus: false, traet: false, lusAt: 0, sick: false };
   }
-  function newStrip(id) {
-    return { id: id, sownAt: 0, bloomAt: 0, endAt: 0, taget: 0 };
+  function newStrip(id, open) {
+    return { id: id, open: !!open, sownAt: 0, bloomAt: 0, endAt: 0, taget: 0 };
   }
+  function newTree(id) { return { id: id, sort: null, plantet: 0, readyAt: 0, gen: 0 }; }
+  function newFlok() { return { n: 0, fedAt: 0, readyAt: 0 }; }
   var num = function (v, d, lo, hi) { v = Number(v); if (!isFinite(v)) v = d; if (lo != null) v = Math.max(lo, v); if (hi != null) v = Math.min(hi, v); return v; };
   var str = function (v, max) { return typeof v === 'string' ? v.replace(/[^A-Za-zÆØÅæøå0-9 ._]/g, '').slice(0, max) : ''; };
 
@@ -56,12 +67,26 @@
     };
   }
 
+  /* v2 havde fire marker, to striber (den anden fra butikken) og tut 7 som færdig */
+  function fromV2(o) {
+    var done = (o.tut | 0) >= 7;
+    o.v = 3;
+    o.tut = done ? TUT_DONE : 0;
+    if (Array.isArray(o.plots)) o.plots = o.plots.slice(0, 4).map(function (p) { p = p || {}; p.open = true; return p; });
+    var own = Array.isArray(o.ejer) ? o.ejer : [];
+    if (Array.isArray(o.strips)) o.strips = o.strips.slice(0, 2).map(function (q, i) { q = q || {}; q.open = i === 0 || own.indexOf('stribe2') >= 0; return q; });
+    o.afgr = ['kloever', 'korn', 'kartoffel', 'kaal'];
+    if (done) { o.omraader = o.omraader || {}; o.omraader.frugthaven = true; }
+    return o;
+  }
+
   function migrate(o, now) {
     var s = fresh(now);
     if (!o || typeof o !== 'object') return s;
     if ((o.v | 0) <= 1) o = fromV1(o);
+    if ((o.v | 0) === 2) o = fromV2(o);
     if ((o.v | 0) > VERSION) return s;            // gem fra en nyere udgave: start forfra hellere end at gætte
-    var R = KG.REGLER, CROPS = KG.CROPS;
+    var R = KG.REGLER, CROPS = KG.CROPS, TREES = KG.TREES;
     s.navn = str(o.navn, 12); s.gaard = str(o.gaard, 16); s.figur = !!o.figur && !!s.navn;
     s.sel = o.sel && typeof o.sel === 'object' ? JSON.parse(JSON.stringify(o.sel)) : null;
     s.moenter = Math.floor(num(o.moenter, R.startMoenter, 0, 9999999));
@@ -69,19 +94,35 @@
     if (o.lager && typeof o.lager === 'object') for (var k in CROPS) { var n = Math.floor(num(o.lager[k], 0, 0, 99999)); if (n > 0) s.lager[k] = n; }
     s.plots.forEach(function (p, i) {
       var q = Array.isArray(o.plots) ? o.plots[i] : null; if (!q || typeof q !== 'object') return;
+      p.open = !!q.open || i < KG.FIELD.start;
       p.soil = num(q.soil, R.jordStart, R.jordMin, 1);
       p.last = CROPS[q.last] ? q.last : null; p.boost = !!q.boost;
-      if (CROPS[q.crop] && CROPS[q.crop].sted === 'mark' && num(q.readyAt, 0) > 0) {
+      if (p.open && CROPS[q.crop] && CROPS[q.crop].sted === 'mark' && num(q.readyAt, 0) > 0) {
         p.crop = q.crop; p.sownAt = num(q.sownAt, now); p.readyAt = num(q.readyAt, now);
         if (p.readyAt < p.sownAt) p.readyAt = p.sownAt;
         p.bonus = !!q.bonus; p.traet = !!q.traet; p.lusAt = num(q.lusAt, 0, 0); p.sick = !!q.sick;
       }
     });
     s.strips.forEach(function (t, i) {
-      var q = Array.isArray(o.strips) ? o.strips[i] : null; if (!q || typeof q !== 'object' || !(num(q.endAt, 0) > 0)) return;
+      var q = Array.isArray(o.strips) ? o.strips[i] : null; if (!q || typeof q !== 'object') return;
+      t.open = !!q.open || i === 0;
+      if (!t.open || !(num(q.endAt, 0) > 0)) return;
       t.sownAt = num(q.sownAt, now); t.bloomAt = num(q.bloomAt, now); t.endAt = num(q.endAt, now); t.taget = Math.floor(num(q.taget, 0, 0));
     });
-    s.ejer = Array.isArray(o.ejer) ? o.ejer.filter(function (id, i, a) { return KG.ITEM[id] && a.indexOf(id) === i; }) : [];
+    s.trees.forEach(function (t, i) {
+      var q = Array.isArray(o.trees) ? o.trees[i] : null; if (!q || typeof q !== 'object' || !TREES[q.sort]) return;
+      t.sort = q.sort; t.plantet = num(q.plantet, now); t.readyAt = num(q.readyAt, now); t.gen = Math.floor(num(q.gen, 0, 0, 99999));
+    });
+    if (o.dyr && typeof o.dyr === 'object') for (var d in KG.DYR) {
+      var f = o.dyr[d]; if (!f || typeof f !== 'object') continue;
+      s.dyr[d].n = Math.floor(num(f.n, 0, 0, KG.DYR[d].max)); s.dyr[d].fedAt = num(f.fedAt, 0, 0); s.dyr[d].readyAt = num(f.readyAt, 0, 0);
+    }
+    if (o.ved && typeof o.ved === 'object') { s.ved.log = num(o.ved.log, now); s.ved.hotel = num(o.ved.hotel, now); }
+    if (o.power && typeof o.power === 'object') for (var pw in s.power) s.power[pw] = Math.floor(num(o.power[pw], 0, 0, 999));
+    if (Array.isArray(o.afgr)) s.afgr = KG.CROP_ORDER.filter(function (id) { return o.afgr.indexOf(id) >= 0 || KG.CROP_START.indexOf(id) >= 0; });
+    if (o.opg && typeof o.opg === 'object') { s.opg.i = Math.floor(num(o.opg.i, 0, 0, KG.OPGAVER.length)); s.opg.base = num(o.opg.base, 0, 0); }
+    if (o.tael && typeof o.tael === 'object') for (var tk in o.tael) { var tv = Math.floor(num(o.tael[tk], 0, 0, 1e9)); if (tv > 0) s.tael[str(tk, 30)] = tv; }
+    s.ejer = Array.isArray(o.ejer) ? o.ejer.filter(function (id, i, a) { return KG.ITEM[id] && KG.ITEM[id].type !== 'power' && a.indexOf(id) === i; }) : [];
     if (o.omraader && typeof o.omraader === 'object') KG.AREAS.forEach(function (a) { if (o.omraader[a.id] && !a.senere) s.omraader[a.id] = true; });
     s.omraader.marken = true;
     if (o.kort && typeof o.kort === 'object') for (var id in o.kort) s.kort[str(id, 40)] = o.kort[id] ? 1 : 0;
@@ -97,5 +138,5 @@
     return s;
   }
 
-  KG.STATE = { VERSION: VERSION, TUT_DONE: TUT_DONE, fresh: fresh, migrate: migrate, newPlot: newPlot, newStrip: newStrip };
+  KG.STATE = { VERSION: VERSION, TUT_DONE: TUT_DONE, fresh: fresh, migrate: migrate, newPlot: newPlot, newStrip: newStrip, newTree: newTree, newFlok: newFlok };
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

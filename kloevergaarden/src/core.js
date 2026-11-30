@@ -8,8 +8,10 @@
 (() => {
   'use strict';
   const KG = window.KG = window.KG || {};
-  KG.VERSION = '0.3';
-  const W = 1920, H = 1080;
+  KG.VERSION = '0.4';
+  /* W er designbredden. Skærme, der ikke er brede, tegnes i 1920x1080 og centreres.
+     LW er hele den logiske bredde, som følger telefonens format (op til WMAX). */
+  const W = 1920, H = 1080, WMAX = 2400;
   const stage = document.getElementById('stage'), cv = document.getElementById('c'), ctx = cv.getContext('2d');
   const qs = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
   /* ældre browsere mangler roundRect */
@@ -115,11 +117,13 @@
   /* ---------- lærred og skalering ----------
      Liggende: 1920x1080 med letterbox. Stående telefon: en skærm, der beder om at vende telefonen. */
   const isTouch = (() => { try { return matchMedia('(pointer:coarse)').matches; } catch (e) { return false; } })();
-  let scale = 1, k = 1, portrait = false, LW = W, LH = H;
+  let scale = 1, k = 1, portrait = false, LW = W, LH = H, OX = 0;
   function fit() {
     const vw = innerWidth, vh = innerHeight;
     portrait = isTouch && vh > vw * 1.05;
-    LW = portrait ? H : W; LH = portrait ? W : H;
+    /* liggende: bredden følger skærmen, så der ikke er sorte kanter i siderne */
+    LW = portrait ? H : clamp(Math.round(H * vw / Math.max(1, vh) / 2) * 2, W, WMAX); LH = portrait ? W : H;
+    OX = portrait ? 0 : (LW - W) / 2;
     scale = Math.min(vw / LW, vh / LH);
     stage.style.width = Math.floor(LW * scale) + 'px'; stage.style.height = Math.floor(LH * scale) + 'px';
     const nk = clamp(scale * (window.devicePixelRatio || 1), 0.25, 2);
@@ -265,11 +269,13 @@
   /* ---------- trykzoner ----------
      KG.Z(x, y, w, h, fn, navn) under tegning. Den sidst tegnede zone vinder. Navnet bruges af testrobotten. */
   let zones = [];
-  KG.Z = (x, y, w, h, fn, name) => { zones.push({ x, y, w, h, fn, name: name || '' }); };
+  /* curOX: hvor meget det, der tegnes lige nu, er skubbet mod højre (0 på brede skærme) */
+  KG.curOX = 0;
+  KG.Z = (x, y, w, h, fn, name) => { zones.push({ x, y, w, h, fn, name: name || '', ox: KG.curOX }); };
   KG.ZC = (x, y, r, fn, name) => KG.Z(x - r, y - r, r * 2, r * 2, fn, name);
   KG.zones = () => zones;
   KG.ptr = null;                                         // sat af engine/input.js: {x, y} mens en finger er nede
-  KG.down = (x, y, w, h) => { const p = KG.ptr; return !!p && !p.moved && p.x >= x && p.x < x + w && p.y >= y && p.y < y + h; };
+  KG.down = (x, y, w, h) => { const p = KG.ptr; if (!p || p.moved) return false; const px = p.x - KG.curOX; return px >= x && px < x + w && p.y >= y && p.y < y + h; };
 
   /* ---------- skærme og lag ----------
      KG.screen('navn', {enter(arg), leave(), update(dt), draw(ctx, t), key(k, e), swipe(dir), tapFree(x, y)})
@@ -318,15 +324,20 @@
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     zones = [];
     if (portrait) { drawRotate(ctx, time); return; }
-    const S = screens[scr]; if (S) { ctx.save(); S.draw(ctx, time); ctx.restore(); }
-    for (const l of layers) { zones = []; ctx.save(); l.draw(ctx, time); ctx.restore(); }
+    const S = screens[scr];
+    if (S) { KG.curOX = S.wide ? 0 : OX; ctx.save(); ctx.translate(KG.curOX, 0); S.draw(ctx, time); ctx.restore(); }
+    for (const l of layers) { zones = []; KG.curOX = l.wide ? 0 : OX; ctx.save(); ctx.translate(KG.curOX, 0); l.draw(ctx, time); ctx.restore(); }
+    KG.curOX = 0;
     if (KG.topDraw) { ctx.save(); KG.topDraw(ctx, time); ctx.restore(); }
-    if (fade > 0) { ctx.fillStyle = 'rgba(28,60,30,' + Math.min(1, fade) + ')'; ctx.fillRect(0, 0, W, H); }
+    if (fade > 0) { ctx.fillStyle = 'rgba(28,60,30,' + Math.min(1, fade) + ')'; ctx.fillRect(0, 0, LW, LH); }
   }
   KG.tap = (x, y) => {
     if (fadeDir || portrait) return false;
-    for (let i = zones.length - 1; i >= 0; i--) { const z = zones[i]; if (x >= z.x && x < z.x + z.w && y >= z.y && y < z.y + z.h) { z.fn(x, y); return true; } }
-    const S = KG.cur(); if (S.tapFree) { S.tapFree(x, y); return true; }
+    for (let i = zones.length - 1; i >= 0; i--) {
+      const z = zones[i], lx = x - z.ox;
+      if (lx >= z.x && lx < z.x + z.w && y >= z.y && y < z.y + z.h) { KG.curOX = z.ox; try { z.fn(lx, y); } finally { KG.curOX = 0; } return true; }
+    }
+    const S = KG.cur(); if (S.tapFree) { const ox = S.wide ? 0 : OX; KG.curOX = ox; try { S.tapFree(x - ox, y); } finally { KG.curOX = 0; } return true; }
     return false;
   };
 
@@ -339,6 +350,8 @@
   Object.assign(KG, { W, H, cv, ctx, clamp, lerp, ease, rng, isTouch, fit, tick, render, screens });
   Object.defineProperties(KG, {
     scr: { get: () => scr }, time: { get: () => time }, fading: { get: () => !!fadeDir }, portrait: { get: () => portrait },
-    k: { get: () => k }, layers: { get: () => layers }, pending: { get: () => pending }
+    k: { get: () => k }, layers: { get: () => layers }, pending: { get: () => pending },
+    /* LW: hele bredden. OX: hvor meget de centrerede skærme er skubbet. EL og ER: venstre og højre kant i de centrerede skærmes koordinater */
+    LW: { get: () => LW }, LH: { get: () => LH }, OX: { get: () => OX }, EL: { get: () => -OX }, ER: { get: () => W + OX }
   });
 })();

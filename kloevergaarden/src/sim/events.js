@@ -10,7 +10,8 @@
   'use strict';
   var SIM = KG.SIM = KG.SIM || {};
   SIM.lusRisiko = function (st, plotId, now) {
-    var R = KG.REGLER; return R.lusRisiko * (SIM.blomsterNaer(st, plotId, now) ? R.lusBlomster : 1);
+    var R = KG.REGLER, p = st.plots[plotId], c = p && KG.CROPS[p.crop], base = c && c.lus != null ? c.lus : R.lusRisiko;
+    return base * (SIM.blomsterNaer(st, plotId, now) ? R.lusBlomster : 1);
   };
   SIM.rollLus = function (st, p, now) {
     if (SIM.inTut(st) || p.crop === 'kloever') return false;

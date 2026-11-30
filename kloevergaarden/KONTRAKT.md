@@ -167,3 +167,9 @@ Brug kun fakta, der står som tjekket i `spillene-overblik.md` under Kløvergår
   * Motoren bruger kun de navne, der står i tabellen ovenfor, plus det, `KG.PARTS.tabIcon` og `optionPreview` selv peger på. Tøj i butikken vises med `farmer` og det look, som `KG.PARTS` giver for valget med `shop: id`.
   * Motoren læser `KG.ART.ladeSpot` (hvor fødderne står på podiet i `lade.jpg`), hvis den findes. Skiltenes pladser på kortet står i `src/data/areas.js` og passer med `KG.ART.mapSpots`.
   * Afgrøden `korn` hedder Hvede i spillets tekster.
+
+## Ændring 30/11 (v0.4, bredformat)
+
+* Lærredet er ikke længere fast 1920x1080. Højden er 1080, og bredden følger skærmen fra 1920 til 2400 (`KG.LW`). Skærme med `wide: true` (gården) tegnes i hele bredden. De andre skærme og alle lag tegnes i 1920x1080 og centreres. `KG.EL` og `KG.ER` er venstre og højre kant i deres koordinater. Baggrunde spejles ud i siderne.
+* Nye sprites i `art.js`: `crop` med `jordbaer`, varer `jordbaer`, `regnsky`, `kasse` og `bog`, ikoner `gave` og `opgave`, og `coop` (hønsehus).
+* Afgrøderne på en mark tegnes samlet som ét billede pr. mark (`R.plotItems` og `drawCrops` i `render.js`). De svajer ikke længere.

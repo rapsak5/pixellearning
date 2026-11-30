@@ -61,11 +61,11 @@
       });
       KG.counters(ctx, 0.016);
       ui.sign(ctx, 960, 78, 'Gårdskortet', 46, { rope: true });
-      KG.btn(ctx, 1548, 84, 56, 'star', () => KG.go('design', { from: 'kort' }), 'figur');
-      KG.btn(ctx, 1690, 84, 56, 'book', () => KG.open(KG.LAG.bog()), 'bog');
-      KG.soundBtn(ctx, 1832, 84, 56);
-      KG.btn(ctx, 92, 986, 60, 'home', () => KG.go('start'), 'hjem');
-      KG.btn(ctx, 1832, 986, 66, 'shop', () => KG.open(KG.LAG.butik()), 'butik', { gold: true });
+      KG.btn(ctx, KG.ER - 372, 84, 56, 'star', () => KG.go('design', { from: 'kort' }), 'figur');
+      KG.btn(ctx, KG.ER - 230, 84, 56, 'book', () => KG.open(KG.LAG.bog()), 'bog');
+      KG.soundBtn(ctx, KG.ER - 88, 84, 56);
+      KG.btn(ctx, KG.EL + 92, 986, 60, 'home', () => KG.go('start'), 'hjem');
+      KG.btn(ctx, KG.ER - 88, 986, 66, 'shop', () => KG.open(KG.LAG.butik()), 'butik', { gold: true });
       if (K.first && !KG.top() && t - K.t0 < 12) ui.hand(ctx, KG.AREA.marken.kort.x + 30, KG.AREA.marken.kort.y + 50, 1, t);
       KG.FX.draw(ctx);
     },

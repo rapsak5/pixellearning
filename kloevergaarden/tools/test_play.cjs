@@ -2,9 +2,9 @@
 /* Kløvergården: en robot spiller spillet med rigtige tryk i en hovedløs Chrome i
    mobilstørrelse på tværs (844x390, isMobile, hasTouch).
 
-   Startskærm -> figurbygger (terning, valg, navn på skærmtastaturet) -> alle seks trin i
-   øvebanen (robotten følger peg-hånden) -> gårdskortet -> Marken. Derefter med ?fart:
-   så, vent, høst og sælg, og swipe mellem områderne.
+   Startskærm -> figurbygger (terning, valg, navn på skærmtastaturet) -> alle syv trin i
+   øvebanen (robotten følger peg-hånden, også ind i Frugthaven) -> gårdskortet -> Marken.
+   Derefter med ?fart: så, vent, høst og sælg, køb en mark, opgaven, og swipe mellem områderne.
 
    Kør:  NODE_PATH=/opt/npm-tools/node_modules node tools/test_play.cjs
          UDEN_GRAFIK=1 ...   kører på placeholderen (grafikkens filer serveres ikke)
@@ -75,6 +75,8 @@ const { setup } = require('./testlib.cjs');
       if (key === '5ros') notes.halv = await G(page, 'st.lager.korn');
       if (key === '3ros') notes.moenter3 = await G(page, 'st.moenter');
       if (key === '6kort') notes.blade6 = await G(page, 'st.blade');
+      if (key === '7pluk') notes.regn = await G(page, 'st.power.regnsky');
+      if (key === '7slut') notes.aebler = await G(page, 'st.lager.aeble || 0');
     }
     if (key !== snap.tut.step + snap.tut.sub) continue;
     if (snap.layer === 'vidste') {
@@ -91,28 +93,29 @@ const { setup } = require('./testlib.cjs');
     const p = snap.target;
     if (p) await tapAt(page, p[0], p[1], 260); else await sleep(200);
   }
-  const order = ['1tap', '1menu', '2vent', '3hoest', '3bod', '3saelg', '3ros', '4tap', '4menu', '4vent', '4hoest', '4ros', '5tap', '5menu', '5vent', '5hoest', '5ros', '6tap', '6menu', '6vent', '6blad', '6kort', '6slut'];
+  const order = ['1tap', '1menu', '2vent', '3hoest', '3bod', '3saelg', '3ros', '4tap', '4menu', '4vent', '4hoest', '4ros', '5tap', '5menu', '5vent', '5hoest', '5ros', '6tap', '6menu', '6vent', '6blad', '6kort', '6slut', '7gave', '7plant', '7menu', '7regn', '7brug', '7pluk', '7slut'];
   const missing = order.filter((k) => !seen.includes(k));
-  check('øvebanen går gennem alle seks trin i rækkefølge', missing.length === 0 && JSON.stringify(seen.filter((k, i) => seen.indexOf(k) === i)) === JSON.stringify(order), missing.length ? 'mangler ' + missing.join(' ') : seen.length + ' skift');
-  check('trin 3: salget gav mønter', notes.moenter3 > 18, `${notes.moenter3} mønter`);
+  check('øvebanen går gennem alle syv trin i rækkefølge', missing.length === 0 && JSON.stringify(seen.filter((k, i) => seen.indexOf(k) === i)) === JSON.stringify(order), missing.length ? 'mangler ' + missing.join(' ') : seen.length + ' skift');
+  check('trin 3: salget gav mønter', notes.moenter3 > 150, `${notes.moenter3} mønter`);
   check('trin 4: hvede efter kløver gav ekstra høst (5 i stedet for 4)', notes.bonus === 5, `${notes.bonus}`);
   check('trin 5: ormemåleren faldt, og jorden blev træt', notes.soil5 < 0.4 && soilBefore5 > 0.6, `${soilBefore5 && soilBefore5.toFixed(2)} til ${notes.soil5 && notes.soil5.toFixed(2)}`);
   check('trin 5: træt jord gav halv høst (2)', notes.halv === 7, `lager ${notes.halv}`);
   check('trin 6: første kløverblad fra blomsterstriben', notes.blade6 === 1, `${notes.blade6}`);
+  check('trin 7: Frugthaven i gave, regnskyen blev brugt, og æblerne plukket', notes.regn === 0 && notes.aebler > 0, `${notes.aebler} æbler`);
   check('trin 6: første Vidste du-kort blev vist og besvaret rigtigt', !!notes.card && notes.cardRight === 'right', notes.card);
   check('efter øvebanen åbner gårdskortet', await waitScr(page, 'kort', 10000));
-  check('øvebanen er gemt som klaret, med kløverblade og kort i bogen', await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('kloevergaarden_v1')); return s.tut === 7 && s.blade >= 2 && Object.keys(s.kort).length === 1 && s.m2 > 0 && s.navn === 'Kaj'; }));
+  check('øvebanen er gemt som klaret, med kløverblade, kort i bogen, Frugthaven og gaver', await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('kloevergaarden_v1')); return s.tut === 8 && s.blade >= 2 && Object.keys(s.kort).length === 1 && s.m2 > 0 && s.navn === 'Kaj' && s.omraader.frugthaven && s.power.regnsky === 2 && s.power.kasse === 1 && s.trees[0].sort === 'aeble'; }));
   const said = await G(page, 'k.said');
   check('Ottos replikker blev sendt til oplæsning', said.some((s) => /Ormen Otto/.test(s)) && said.some((s) => /Hvede to år i træk/.test(s)) && said.some((s) => /kløverblad/i.test(s)), `${said.length} replikker`);
   check('ingen tankestreger i det, der blev læst op', !said.some((s) => /[—–]| - /.test(s)));
   await sleep(700); await shot(page, tag + '20_kort');
   const zk = await G(page, 'k.zones()');
   check('kortet viser Marken, Frugthaven, Skovkanten og søen', ['omr_marken', 'omr_frugthaven', 'omr_skovkanten', 'omr_soeen'].every((z) => zk.includes(z)));
-  await tap(page, 'omr_frugthaven');
-  check('Frugthaven er låst og viser prisen', (await waitLayer(page, 'omraade')) && (await G(page, '!st.omraader.frugthaven')));
-  await sleep(300); await shot(page, tag + '21_frugthaven_laast');
+  await tap(page, 'omr_skovkanten');
+  check('Skovkanten er låst og viser prisen', (await waitLayer(page, 'omraade')) && (await G(page, '!st.omraader.skovkanten')));
+  await sleep(300); await shot(page, tag + '21_skovkanten_laast');
   await tap(page, 'laas_op');
-  check('uden råd kan Frugthaven ikke låses op', (await G(page, '!st.omraader.frugthaven')));
+  check('uden råd kan Skovkanten ikke låses op', (await G(page, '!st.omraader.skovkanten')));
   await tap(page, 'luk');
   await tap(page, 'omr_marken');
   check('tryk på Marken åbner Marken uden øvebane', (await waitScr(page, 'gaard')) && (await G(page, 'k.tut === null')));
@@ -120,8 +123,8 @@ const { setup } = require('./testlib.cjs');
   await page.close();
 
   // ---------- 3: rigtigt spil med ?fart: så, vent, høst, sælg ----------
-  page = await T.newPage('?' + jul + '&fart=40', { context: page.browserContext() });
-  check('gemmet hentes: navn, mønter og øvebane', await G(page, 'st.navn === "Kaj" && st.tut === 7 && st.figur === true'));
+  page = await T.newPage('?' + jul + '&fart=10', { context: page.browserContext() });
+  check('gemmet hentes: navn, mønter og øvebane', await G(page, 'st.navn === "Kaj" && st.tut === 8 && st.figur === true'));
   await tap(page, 'spil');
   check('kommer man tilbage, går afspilknappen direkte til gården', await waitScr(page, 'gaard'));
   await sleep(400);
@@ -130,21 +133,24 @@ const { setup } = require('./testlib.cjs');
   await tap(page, 'plot1');
   check('tryk på en tom mark åbner så-menuen', await waitLayer(page, 'saa'));
   await sleep(300); await shot(page, tag + '30_saa_menu');
-  check('menuen viser alle fire afgrøder', ['saa_kloever', 'saa_korn', 'saa_kartoffel', 'saa_kaal'].every((z) => true) && (await G(page, 'k.zones()')).filter((z) => z.startsWith('saa_')).length === 4);
+  check('menuen viser alle fem afgrøder', (await G(page, 'k.zones()')).filter((z) => z.startsWith('saa_')).length === 5);
+  await tap(page, 'saa_kaal', 300);
+  check('kål er låst, til en opgave låser den op', await G(page, 'st.plots[1].crop === null'));
   await tap(page, 'saa_kloever');
-  check('kløver er sået, og frøene er betalt', await G(page, `st.plots[1].crop === 'kloever' && st.moenter === ${m0} - 2`));
+  check('kløver er sået, og frøene er betalt', await G(page, `st.plots[1].crop === 'kloever' && st.moenter === ${m0} - 5`));
   await tap(page, 'plot2'); await waitLayer(page, 'saa'); await tap(page, 'saa_korn');
   check('hvede er sået på en anden mark', await G(page, "st.plots[2].crop === 'korn'"));
   await sleep(300); await shot(page, tag + '31_vokser');
   await tap(page, 'plot2');
   check('tryk på en mark, der gror, viser markens status', await waitLayer(page, 'mark'));
   await sleep(250); await shot(page, tag + '32_status'); await tap(page, 'luk');
-  check('kløveren bliver klar efter et minut i spillets tid (med ?fart=40)', await waitFor(page, "k.pt('klar1') !== null", 6000));
+  check('kløveren bliver klar efter et halvt minut i spillets tid (med ?fart=10)', await waitFor(page, "k.pt('klar1') !== null", 8000));
   await shot(page, tag + '33_klar');
   await tap(page, 'klar1');
-  check('tryk på høstboblen høster til lageret', await G(page, 'st.lager.kloever === 2 && st.plots[1].crop === null'));
+  check('tryk på høstboblen høster til lageret', await G(page, 'st.lager.kloever >= 4 && st.plots[1].crop === null'), await G(page, 'JSON.stringify(st.lager)'));
   await sleep(500); await T.answerCard(page);
-  check('hveden bliver klar efter tre minutter i spillets tid', await waitFor(page, "st.plots[2].crop === 'korn' && k.now() >= st.plots[2].readyAt", 9000));
+  check('hveden bliver klar efter 45 sekunder i spillets tid', await waitFor(page, "st.plots[2].crop === 'korn' && k.now() >= st.plots[2].readyAt", 9000));
+  await sleep(300); await T.settle(page);
   await tap(page, 'plot2');
   check('tryk på selve marken høster også', await G(page, 'st.lager.korn >= 2 && st.plots[2].crop === null'), `lager ${await G(page, 'JSON.stringify(st.lager)')}`);
   const before = await G(page, 'st.moenter'), val = await G(page, 'window.KG.SIM.stockValue(st)');
@@ -154,7 +160,19 @@ const { setup } = require('./testlib.cjs');
   await tap(page, 'saelg_alt', 300);
   check('salget giver mønter og tømmer lageret', await G(page, `st.moenter === ${before} + ${val} && Object.keys(st.lager).length === 0`), `+${val} mønter`);
   await sleep(1500); await shot(page, tag + '35_solgt');
-  // blomsterstriben fra øvebanen blomstrer stadig: mariehøns og kløverblade
+  // køb en mark mere: opgave 1
+  await T.settle(page);
+  check('opgaven øverst til venstre: køb en mark mere', (await G(page, 'k.zones()')).includes('opgave') && (await G(page, 'st.opg.i')) === 0);
+  await page.evaluate(() => { window.KG.st.moenter += 200; });
+  await tap(page, 'koebmark4');
+  check('plusset på en lukket mark åbner køb', await waitLayer(page, 'koebmark'));
+  await sleep(250); await shot(page, tag + '35b_koeb_mark');
+  await tap(page, 'koeb'); await T.settle(page);
+  check('marken er købt og kan sås', await G(page, 'st.plots[4].open === true && window.KG.SIM.openPlots(st) === 5'));
+  check('opgaven er klaret og kan hentes', await waitFor(page, "k.zones().includes('opgave_hent')", 3000));
+  const mo = await G(page, 'st.moenter');
+  await tap(page, 'opgave_hent'); await T.settle(page);
+  check('gaven fra opgaven er givet, og næste opgave er i gang', await G(page, `st.moenter === ${mo} + 100 && st.opg.i === 1`));
   await tap(page, 'butik');
   check('butikken åbner', await waitLayer(page, 'butik'));
   await sleep(300); await shot(page, tag + '36_butik'); await tap(page, 'luk');
@@ -163,6 +181,13 @@ const { setup } = require('./testlib.cjs');
   await swipe(page, 1300, 620, -700);
   check('swipe til siden flytter ét område', await waitFor(page, 'k.area === 1 && !k.sliding', 3000));
   await sleep(400); await shot(page, tag + '37_frugthaven');
+  check('i Frugthaven står træet fra øvebanen', await G(page, "st.trees[0].sort === 'aeble' && (k.zones().includes('trae_tap0') || k.zones().includes('pluk0'))"));
+  await tap(page, 'plant1');
+  check('plusset på en tom plads åbner træerne', await waitLayer(page, 'trae'));
+  await sleep(250); await shot(page, tag + '37b_trae_menu');
+  await tap(page, 'sort_aeble2');
+  check('et gult æbletræ er plantet: nu er der to sorter', await G(page, "st.trees[1].sort === 'aeble2' && window.KG.SIM.treeSorts(st) === 2"));
+  await T.settle(page);
   await swipe(page, 1500, 620, -1200, 0, 16);
   check('ét langt swipe flytter kun ét område', await waitFor(page, 'k.area === 2 && !k.sliding', 3000));
   await sleep(400); await shot(page, tag + '38_skovkanten');
@@ -175,7 +200,7 @@ const { setup } = require('./testlib.cjs');
   if (T.cards.length) console.log('Vidste du-kort undervejs: ' + T.cards.join(', '));
   await tap(page, 'omr_marken'); await waitScr(page, 'gaard'); await sleep(600);
   const ms = await page.evaluate(() => { const t0 = performance.now(); for (let i = 0; i < 40; i++) window.KG.render(); return (performance.now() - t0) / 40; });
-  check('Marken tegnes hurtigt nok (under 12 ms pr. billede i softwaretegning)', ms < 12, `${ms.toFixed(1)} ms`);
+  check('Marken tegnes hurtigt nok (under 16 ms pr. billede i softwaretegning)', ms < 16, `${ms.toFixed(1)} ms`);
   const fb = await G(page, 'k.fallbacks'), ci = await G(page, 'k.cache()');
   console.log(`billedcache: ${ci.n} billeder, ${(ci.px / 1e6).toFixed(1)} mio. pixels (loft ${ci.maxN} billeder og ${ci.maxPx / 1e6} mio. pixels)`);
   check('billedcachen holder sig under loftet', ci.n <= ci.maxN && ci.px <= ci.maxPx);

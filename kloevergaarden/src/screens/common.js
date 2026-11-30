@@ -63,8 +63,9 @@
     const want = { moenter: st.moenter - FX.hold.moenter, blade: st.blade - FX.hold.blade };
     for (const k in want) { if (shown[k] == null) shown[k] = want[k]; const d = want[k] - shown[k]; shown[k] = Math.abs(d) < 1 ? want[k] : shown[k] + d * Math.min(1, (dt || 0.016) * 9); }
     const b1 = FX.bump.coin * 6, b2 = FX.bump.kloeverblad * 6;
-    ui.counter(ctx, 36, 30 - b1, 'coin', KG.fmt(shown.moenter), 250);
-    ui.counter(ctx, 36, 114 - b2, 'kloever', KG.fmt(shown.blade), 250);
+    const x = 36 - KG.curOX;                           // altid ude ved venstre kant
+    ui.counter(ctx, x, 30 - b1, 'coin', KG.fmt(shown.moenter), 250);
+    ui.counter(ctx, x, 114 - b2, 'kloever', KG.fmt(shown.blade), 250);
   };
   KG.countersReset = () => { shown.moenter = shown.blade = null; };
 
@@ -121,7 +122,7 @@
   };
 
   /* mørkt slør bag et lag. Tryk udenfor lukker, hvis fn er sat */
-  KG.dim = (ctx, a, fn) => { ctx.fillStyle = 'rgba(30,45,20,' + (a == null ? 0.5 : a) + ')'; ctx.fillRect(0, 0, KG.W, KG.H); KG.Z(0, 0, KG.W, KG.H, fn || (() => {}), 'udenfor'); };
+  KG.dim = (ctx, a, fn) => { const x0 = -KG.curOX; ctx.fillStyle = 'rgba(30,45,20,' + (a == null ? 0.5 : a) + ')'; ctx.fillRect(x0, 0, KG.LW, KG.H); KG.Z(x0, 0, KG.LW, KG.H, fn || (() => {}), 'udenfor'); };
   /* et lag glider ind: 0 til 1 */
   KG.slideIn = (layer, t) => KG.ease(Math.min(1, (t - layer.t0) / 0.18));
 })();

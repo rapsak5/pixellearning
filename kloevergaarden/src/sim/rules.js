@@ -17,9 +17,14 @@
   SIM.has = has;
 
   /* ---------- marker ---------- */
+  var tael = function (st, key, n) { st.tael[key] = (st.tael[key] || 0) + (n == null ? 1 : n); };
+  SIM.tael = tael;
+  SIM.cropOpen = function (st, cropId) { return st.afgr.indexOf(cropId) >= 0; };
   SIM.canSow = function (st, plotId, cropId) {
     var p = st.plots[plotId], c = KG.CROPS[cropId];
     if (!p || !c || c.sted !== 'mark') return { ok: false, why: 'ukendt' };
+    if (!p.open) return { ok: false, why: 'laast' };
+    if (!SIM.inTut(st) && !SIM.cropOpen(st, cropId)) return { ok: false, why: 'afgroede' };
     if (p.crop) return { ok: false, why: 'optaget' };
     if (!SIM.inTut(st) && st.moenter < c.froe) return { ok: false, why: 'raad' };
     return { ok: true };
@@ -41,23 +46,28 @@
     p.traet = p.soil < R.traet;
     p.sick = false; p.lusAt = 0;
     if (SIM.rollLus) SIM.rollLus(st, p, now);
+    tael(st, 'saa_' + cropId);
     return { ok: true, same: same, traet: p.traet, bonus: p.bonus, soil: p.soil };
   };
   /* forventet udbytte for det, der står på marken lige nu */
-  SIM.yieldOf = function (st, p) {
+  /* jordbær: bier fra bistadet eller en stribe i blomst tæt på giver fuld høst */
+  SIM.bestoevet = function (st, plotId, now) { return has(st, 'bistade') || SIM.blomsterNaer(st, plotId, now); };
+  SIM.yieldOf = function (st, p, now) {
     var R = KG.REGLER, c = KG.CROPS[p.crop], m = 1;
     if (p.bonus) m *= R.kloeverBonus;
     if (p.traet) m *= R.traetHoest;
     if (p.sick) m *= R.lusHoest;
+    if (c.bestoev && !SIM.bestoevet(st, p.id, now == null ? st.last : now)) m *= R.bestoevUden;
     return Math.max(1, Math.round(c.udbytte * m));
   };
   SIM.harvest = function (st, plotId, now) {
     var p = st.plots[plotId]; if (!p || !p.crop) return { ok: false, why: 'tom' };
     if (now < p.readyAt) return { ok: false, why: 'vokser' };
-    var R = KG.REGLER, id = p.crop, n = SIM.yieldOf(st, p);
-    var res = { ok: true, crop: id, n: n, normal: KG.CROPS[id].udbytte, bonus: p.bonus, traet: p.traet, sick: p.sick, kompost: false };
+    var R = KG.REGLER, id = p.crop, n = SIM.yieldOf(st, p, now);
+    var res = { ok: true, crop: id, n: n, normal: KG.CROPS[id].udbytte, bonus: p.bonus, traet: p.traet, sick: p.sick, kompost: false,
+      uBier: !!KG.CROPS[id].bestoev && !SIM.bestoevet(st, plotId, now) };
     st.lager[id] = (st.lager[id] || 0) + n;
-    st.stat.hoest++;
+    st.stat.hoest++; tael(st, 'hoest_' + id, n);
     if (id === 'kloever') { p.soil = clamp(p.soil + R.kloeverJord, R.jordMin, 1); p.boost = true; }
     p.last = id; p.crop = null; p.sownAt = p.readyAt = 0; p.bonus = p.traet = p.sick = false; p.lusAt = 0;
     if (has(st, 'kompost')) {
@@ -69,7 +79,7 @@
   };
   SIM.compost = function (st, plotId) {
     var R = KG.REGLER, p = st.plots[plotId];
-    if (!p || !has(st, 'kompost') || st.kompost < 1) return { ok: false, why: 'ingen' };
+    if (!p || !p.open || st.kompost < 1) return { ok: false, why: 'ingen' };
     if (p.soil >= 1) return { ok: false, why: 'fuld' };
     st.kompost--; p.soil = clamp(p.soil + R.kompostJord, R.jordMin, 1);
     if (p.crop && p.traet && p.soil >= R.traet) p.traet = false;
@@ -77,7 +87,7 @@
   };
 
   /* ---------- blomsterstriber ---------- */
-  SIM.stripOpen = function (st, stripId) { var d = KG.FIELD.strips[stripId]; return !!d && (!d.shop || has(st, d.shop)); };
+  SIM.stripOpen = function (st, stripId) { var s = st.strips[stripId]; return !!s && !!s.open; };
   SIM.sowStrip = function (st, stripId, now) {
     var s = st.strips[stripId], c = KG.CROPS.blomst, R = KG.REGLER;
     if (!s || !SIM.stripOpen(st, stripId)) return { ok: false, why: 'laast' };
@@ -85,7 +95,7 @@
     if (!SIM.inTut(st) && st.moenter < c.froe) return { ok: false, why: 'raad' };
     st.moenter -= Math.min(st.moenter, c.froe);
     s.sownAt = now; s.bloomAt = now + SIM.dur(st, 'blomst'); s.endAt = s.bloomAt + R.blomstTid * 1000; s.taget = 0;
-    st.m2 += R.stribeM2;
+    st.m2 += R.stribeM2; tael(st, 'saa_blomst');
     return { ok: true, m2: R.stribeM2 };
   };
   SIM.claimStrip = function (st, stripId, now) {
@@ -119,15 +129,39 @@
     return { ok: n > 0, moenter: v, n: n };
   };
 
+  /* ---------- flere marker og striber ---------- */
+  SIM.openPlots = function (st) { var n = 0; st.plots.forEach(function (p) { if (p.open) n++; }); return n; };
+  SIM.plotPrice = function (st) { var i = SIM.openPlots(st) - KG.FIELD.start; return KG.REGLER.markPris[i] || null; };
+  SIM.buyPlot = function (st, plotId) {
+    var p = st.plots[plotId]; if (!p) return { ok: false, why: 'ukendt' };
+    if (p.open) return { ok: false, why: 'ejer' };
+    var pris = SIM.plotPrice(st); if (!pris) return { ok: false, why: 'ukendt' };
+    if (!SIM.afford(st, pris)) return { ok: false, why: 'raad' };
+    pay(st, pris); p.open = true; p.soil = KG.REGLER.jordStart;
+    return { ok: true, n: SIM.openPlots(st) };
+  };
+  SIM.stripPrice = function (st, stripId) { return KG.REGLER.stribePris[stripId] || null; };
+  SIM.buyStrip = function (st, stripId) {
+    var s = st.strips[stripId], pris = SIM.stripPrice(st, stripId); if (!s || !pris) return { ok: false, why: 'ukendt' };
+    if (s.open) return { ok: false, why: 'ejer' };
+    if (!SIM.afford(st, pris)) return { ok: false, why: 'raad' };
+    pay(st, pris); s.open = true;
+    return { ok: true };
+  };
+
   /* ---------- butik og områder ---------- */
   SIM.afford = function (st, pris) { return st.moenter >= (pris.moenter || 0) && st.blade >= (pris.blade || 0); };
   function pay(st, pris) { st.moenter -= pris.moenter || 0; st.blade -= pris.blade || 0; }
+  SIM.pay = pay;
   SIM.buy = function (st, itemId) {
     var it = KG.ITEM[itemId]; if (!it) return { ok: false, why: 'ukendt' };
-    if (has(st, itemId)) return { ok: false, why: 'ejer' };
+    if (it.type !== 'power' && has(st, itemId)) return { ok: false, why: 'ejer' };
     if (!SIM.afford(st, it.pris)) return { ok: false, why: 'raad' };
-    pay(st, it.pris); st.ejer.push(itemId);
-    if (itemId === 'kompost') st.kompost = 1;          // den første skovlfuld følger med
+    pay(st, it.pris);
+    if (it.type === 'power') { st.power[itemId] = (st.power[itemId] || 0) + 1; return { ok: true, item: it, power: true }; }
+    st.ejer.push(itemId);
+    if (itemId === 'kompost') st.kompost = Math.max(st.kompost, 1);          // den første skovlfuld følger med
+    if (itemId === 'hotel') st.ved.hotel = st.last;
     return { ok: true, item: it };
   };
   SIM.buyArea = function (st, areaId) {

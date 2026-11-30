@@ -21,7 +21,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 function serve() {
   return new Promise((resolve) => {
     const srv = http.createServer((req, res) => {
-      const url = decodeURIComponent(req.url.split('?')[0]);
+      const url = decodeURIComponent(req.url.split('?')[0]).replace(/^\/kloevergaarden\//, '/');
       let p = path.join(ROOT, url);
       if (p.endsWith(path.sep) || (fs.existsSync(p) && fs.statSync(p).isDirectory())) p = path.join(p, 'index.html');
       if (!p.startsWith(ROOT) || !fs.existsSync(p) || (NOART && ARTFILES.test(url))) { res.writeHead(404); res.end('404'); return; }
@@ -59,8 +59,8 @@ async function setup() {
     await sleep(350);
     return page;
   }
-  /* logiske koordinater (1920x1080) -> skærmkoordinater */
-  const toClient = (page, x, y) => page.evaluate((lx, ly) => { const r = document.getElementById('c').getBoundingClientRect(); const P = window.__kg.portrait; return { x: r.left + lx / (P ? 1080 : 1920) * r.width, y: r.top + ly / (P ? 1920 : 1080) * r.height }; }, x, y);
+  /* logiske koordinater (hele bredden LW x LH) -> skærmkoordinater */
+  const toClient = (page, x, y) => page.evaluate((lx, ly) => { const r = document.getElementById('c').getBoundingClientRect(); const k = window.__kg; return { x: r.left + lx / k.LW * r.width, y: r.top + ly / k.LH * r.height }; }, x, y);
   const tapAt = async (page, x, y, wait = 350) => { const p = await toClient(page, x, y); await page.touchscreen.tap(p.x, p.y); await sleep(wait); };
   /* tryk på en navngiven zone eller et mærke. Venter kort på, at den dukker op */
   /* et Vidste du-kort kan dukke op når som helst. Robotten svarer rigtigt og går videre */

@@ -22,6 +22,9 @@
   function shift(st, ms) {
     st.plots.forEach(function (p) { if (p.crop) { p.sownAt += ms; p.readyAt += ms; if (p.lusAt) p.lusAt += ms; } });
     st.strips.forEach(function (s) { if (s.endAt) { s.sownAt += ms; s.bloomAt += ms; s.endAt += ms; } });
+    (st.trees || []).forEach(function (t) { if (t.sort) { t.plantet += ms; t.readyAt += ms; } });
+    for (var d in st.dyr || {}) { var f = st.dyr[d]; if (f.readyAt) { f.fedAt += ms; f.readyAt += ms; } }
+    if (st.ved) { st.ved.log += ms; st.ved.hotel += ms; }
   }
 
   /* Flyt tilstanden frem til nu. Returnerer en liste af det, der skete. */

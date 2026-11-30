@@ -1,36 +1,57 @@
 /* ============================================================
    KLØVERGÅRDEN · data/areas.js
-   Områderne på gårdskortet og markernes plads på Marken.
+   Områderne på gårdskortet og pladserne i hvert område.
    Kortets koordinater er logiske pixels (1920x1080) og passer til
-   baggrunden 'kort'. Markernes koordinater er kortfliser (iso).
+   baggrunden 'kort'. Pladserne er kortfliser (iso).
+   v0.4 (30/11): Marken har 16 marker og tre blomsterstriber.
+   Frugthaven åbner i øvebanen. Skovkanten er billigere og spilbar.
    ============================================================ */
 (function (KG) {
   'use strict';
   KG.AREAS = [
     { id: 'marken',     nr: 1, navn: 'Marken',     aaben: true,  kort: { x: 610,  y: 470 },
       siger: 'Marken. Her sår og høster du.' },
-    { id: 'frugthaven', nr: 2, navn: 'Frugthaven', pris: { moenter: 1500, blade: 15 }, kort: { x: 1555, y: 495 }, trigger: 'aabn_frugthaven', spilbar: false,
-      siger: 'Frugthaven. Her kommer æbletræer og bier.', snart: 'Vi planter stadig træerne. Kig forbi igen.' },
-    { id: 'skovkanten', nr: 3, navn: 'Skovkanten', pris: { moenter: 4000, blade: 45 }, kort: { x: 1132, y: 742 }, trigger: 'aabn_skovkanten', spilbar: false,
-      siger: 'Skovkanten. Her kommer køer og høns.', snart: 'Vi bygger stadig hegnet. Kig forbi igen.' },
+    { id: 'frugthaven', nr: 2, navn: 'Frugthaven', pris: { moenter: 0 }, kort: { x: 1555, y: 495 }, trigger: 'aabn_frugthaven',
+      siger: 'Frugthaven. Her plukker du æbler.' },
+    { id: 'skovkanten', nr: 3, navn: 'Skovkanten', pris: { moenter: 2500, blade: 5 }, kort: { x: 1132, y: 742 }, trigger: 'aabn_skovkanten',
+      siger: 'Skovkanten. Her bor høns og køer.' },
     { id: 'soeen',      nr: 0, navn: 'Søen',       pris: { moenter: 2500 }, taage: true, senere: true, kort: { x: 570, y: 760 },
       siger: 'Søen ligger i tåge. Den åbner senere.' }
   ];
   KG.AREA = {};
   KG.AREAS.forEach(function (a) { KG.AREA[a.id] = a; });
 
-  /* Marken: fire marker på 2 x 2 fliser og en blomsterstribe foran.
-     En ekstra stribe bagved kan købes i butikken. */
+  /* Marken: 4 x 4 marker på 1,8 x 1,8 fliser med en blomsterstribe gennem midten.
+     De fire midterste er åbne fra start (id 0 til 3). Resten købes en ad gangen. */
+  var S = 1.8, STEP = 2.05, ROWS = [0, 2.05, 5.15, 7.2], ORDER = [[1, 1], [2, 1], [1, 2], [2, 2], [0, 1], [3, 1], [0, 2], [3, 2], [1, 0], [2, 0], [1, 3], [2, 3], [0, 0], [3, 0], [0, 3], [3, 3]];
+  var W = 4 * STEP - 0.25;
   KG.FIELD = {
-    plots: [
-      { id: 0, gx: 0,   gy: 0,   w: 2, d: 2 },
-      { id: 1, gx: 2.3, gy: 0,   w: 2, d: 2 },
-      { id: 2, gx: 0,   gy: 2.3, w: 2, d: 2 },
-      { id: 3, gx: 2.3, gy: 2.3, w: 2, d: 2 }
-    ],
+    start: 4,
+    plots: ORDER.map(function (q, i) { return { id: i, gx: q[0] * STEP, gy: ROWS[q[1]], w: S, d: S }; }),
     strips: [
-      { id: 0, gx: 0, gy: 4.6,  w: 4.3, d: 0.9 },
-      { id: 1, gx: 0, gy: -1.2, w: 4.3, d: 0.9, shop: 'stribe2' }
-    ]
+      { id: 0, gx: 0, gy: 4.1,   w: W, d: 0.8 },
+      { id: 1, gx: 0, gy: 9.25,  w: W, d: 0.8 },
+      { id: 2, gx: 0, gy: -1.05, w: W, d: 0.8 }
+    ],
+    /* midten af det hele på kortet (fliser) */
+    midt: [W / 2, 4.5]
+  };
+
+  /* Frugthaven: otte træer i en firkant med bistadet i midten, så bierne har kort vej */
+  /* rækkefølgen: forrest først, så det første træ (øvebanen) står tæt på landmanden og ikke bag skiltet */
+  var SL = [[1, 2], [2, 1], [0, 2], [2, 0], [2, 2], [0, 1], [1, 0], [0, 0]];
+  KG.ORCHARD = {
+    slots: SL.map(function (q, i) { return { id: i, gx: q[0] * 2.7, gy: q[1] * 2.7 }; }),
+    bistade: [2.7, 2.7],
+    midt: [2.7, 2.9]
+  };
+
+  /* Skovkanten: hønsegård til venstre, kofold til højre, dødt ved og insekthotel foran */
+  KG.WOODS = {
+    hoens: { gx: 0, gy: 0.2, hus: [0.9, 0.9], w: 3.6, d: 3.4 },
+    koeer: { gx: 4.6, gy: -0.4, w: 5.0, d: 4.6 },
+    ved:   [0.6, 6.0],
+    hotel: [8.6, 5.8],
+    midt:  [4.6, 3.0]
   };
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));
