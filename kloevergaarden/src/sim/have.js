@@ -287,6 +287,7 @@
     if (v.moenter) st.moenter += v.moenter;
     if (v.blade) st.blade += v.blade;
     if (v.power) for (var k in v.power) st.power[k] = (st.power[k] || 0) + v.power[k];
+    if (v.pynt) { if (st.ejer.indexOf(v.pynt) < 0) st.ejer.push(v.pynt); else st.moenter += KG.ITEM[v.pynt].pris.moenter || 0; }
     st.jul.aabnet.push(d);
     return { ok: true, d: d, gave: v };
   };
@@ -305,5 +306,5 @@
   xp('sowStrip', X.saaStribe); xp('claimStrip', X.stribe); xp('buyPlot', X.mark); xp('buyStrip', X.nyStribe);
   xp('plant', X.plant); xp('plantBusk', X.busk); xp('pick', X.pluk); xp('pickBusk', X.pluk_busk);
   xp('buyDyr', X.dyr); xp('feed', X.fodr); xp('collect', X.saml); xp('claimVed', X.ved); xp('cure', X.mariehoens);
-  xp('opgHent', X.opgave); xp('lever', function (r) { return r.xpBonus; }); xp('hentDagsgave', X.dagsgave);
+  xp('opgHent', X.opgave); xp('lever', function (r) { return r.xpBonus; }); xp('hentDagsgave', X.dagsgave); xp('buy', function (r) { return r.item && r.item.type === 'pynt' ? X.pynt : 0; });
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

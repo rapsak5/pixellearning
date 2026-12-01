@@ -37,8 +37,10 @@
   const CAM = G.cam = { marken: { z: 1, cx: null, cy: null, tz: null }, frugthaven: { z: 1, cx: null, cy: null, tz: null }, skovkanten: { z: 1, cx: null, cy: null, tz: null } };
   const TUTCAM = { z: 1, get cx() { return KG.LW / 2; }, get cy() { return KG.H / 2; } };
   function clampCam(c) { const hw = KG.LW / (2 * c.z), hh = KG.H / (2 * c.z); c.cx = KG.clamp(c.cx, hw, KG.LW - hw); c.cy = KG.clamp(c.cy, hh, KG.H - hh); }
+  const OVCAM = { z: 1, get cx() { return KG.LW / 2; }, get cy() { return KG.H / 2; } };
   function cam(id) {
     if (tut()) return TUTCAM;
+    if (G.ovDraw) return OVCAM;
     const c = CAM[id]; if (c.cx == null) { c.cx = KG.LW / 2; c.cy = KG.H / 2; }
     clampCam(c); return c;
   }
@@ -77,7 +79,8 @@
     lus: 'Bladlus! Tryk på marken, så kommer mariehønsene fra blomsterne og spiser dem. Det giver ekstra høst.',
     kloever: 'Se den lille kløver i græsset. Tryk på den, hvis du vil have et spørgsmål.',
     frugthaven: 'Her planter du æbletræer og bærbuske. To æblesorter giver flere æbler.',
-    skovkanten: 'Her bor høns og køer. Giv dem mad, så giver de æg og mælk.'
+    skovkanten: 'Her bor høns og køer. Giv dem mad, så giver de æg og mælk.',
+    hele: 'Knib fingrene sammen, eller tryk på minus, så ser du hele gården på én gang.'
   };
   G.tips = []; G.tipNu = null;
   KG.tip = (id) => {
@@ -357,6 +360,11 @@
     ctx.fillStyle = 'rgba(255,250,220,.16)'; ctx.fill();
     ctx.setLineDash([16, 12]); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,250,225,.75)'; ctx.stroke(); ctx.restore();
   }
+  /* pynt, man har købt, står på sin faste plads. Juletræet kun i december */
+  function pyntItems(items, omr, snow) {
+    const st = KG.st;
+    for (const it of KG.PYNT) if (it.omraade === omr && SIM.has(st, it.id) && (!it.jul || KG.XMAS)) items.push({ n: it.art.name, p: Object.assign({}, it.art.params, { snow }), gx: it.sted[0], gy: it.sted[1], k: it.id === 'juletrae' ? 1.1 : 1 });
+  }
   function drawMarken(ctx, t, live) {
     setIso('marken');
     const st = KG.st, now = KG.now(), F = KG.FIELD, items = [], snow = KG.XMAS;
@@ -381,6 +389,7 @@
     if (SIM.has(st, 'kompost')) items.push({ n: 'compost', p: {}, gx: 10.6, gy: 7.6 });
     if (SIM.has(st, 'bistade')) { items.push({ n: 'beehive', p: {}, gx: -1.4, gy: 9.4 }); R.flyers(items, 'bee', 2, -1.2, 9.6, 0.5, t * 1.2, 31); }
     if (snow) items.push({ n: 'snowman', p: {}, gx: 10.6, gy: -0.6 });
+    pyntItems(items, 'marken', snow);
     farmerItem(items, t);
     R.scene(ctx, items);
     if (!live) return;
@@ -445,6 +454,7 @@
       items.push({ n: 'berrybush', p: { kind: bu.sort, stage: v.stage, snow, seed: s.id }, gx: s.gx, gy: s.gy, k: 1.25 });
     });
     if (SIM.has(st, 'bistade')) { items.push({ n: 'beehive', p: {}, gx: O.bistade[0], gy: O.bistade[1] }); if (open) R.flyers(items, 'bee', 5, O.bistade[0], O.bistade[1], 2.6, t, 3); }
+    if (open) pyntItems(items, 'frugthaven', snow);
     else if (open && SIM.treeSorts(st) >= 2) R.flyers(items, 'bee', 1, O.bistade[0], O.bistade[1], 2.4, t, 3);
     if (open) farmerItem(items, t);
     R.scene(ctx, items);
@@ -500,6 +510,7 @@
     { const g = atScreen(0.66, 700); R.plotItems(items, { gx: g[0] - 0.8, gy: g[1] - 0.8, w: 1.6, d: 1.6 }, 0.8, 'blomst', 3, false, t, 43); }
     { const g = atScreen(-0.7, 760); items.push({ n: 'pond', p: { w: 2, d: 1.5 }, gx: g[0] - 1, gy: g[1] - 0.75, flat: true }); }
     if (SIM.has(st, 'hotel')) items.push({ n: 'insect_hotel', p: {}, gx: W.hotel[0], gy: W.hotel[1] });
+    if (st.omraader.skovkanten) pyntItems(items, 'skovkanten', snow);
     if (open) { R.flyers(items, 'butterfly', 2, 3.5, 6, 2.4, t, 5); farmerItem(items, t); }
     R.scene(ctx, items);
     if (!live) return;
@@ -538,6 +549,52 @@
   const DRAW = { marken: drawMarken, frugthaven: drawFrugthaven, skovkanten: drawSkovkanten };
   const HOME = { marken: [1.0, 10.7], frugthaven: [8.6, 5.4], skovkanten: [4.0, 6.6] };
   const drawArea = (ctx, t, i, live) => { DRAW[LIST[i]](ctx, t, live); if (live) drawKloevere(ctx, t, LIST[i]); };
+
+  /* ---------- hele gården (v0.7) ----------
+     Zoomer man ud fra zoom 1, ser man Marken, Frugthaven og Skovkanten side om side som én gård.
+     Tryk på et område, så zoomer gården ind på det. */
+  G.over = false; G.ov = 0; G.knib = 1;
+  const areaLaast = (id) => id !== 'marken' && !KG.st.omraader[id];
+  const areaNiveau = (id) => { for (let L = 1; L < 60; L++) if (KG.NIVEAU[L] && KG.NIVEAU[L].omraade === id) return L; return 0; };
+  G.overview = (on, to) => {
+    if (tut()) return;
+    if (on) { if (G.over || G.slide) return; G.over = true; G.knib = 1; CAM[areaId()].tz = null; KG.sfx.tap(); KG.say('Hele gården. Tryk på et område.'); return; }
+    if (!G.over) return;
+    G.over = false; G.knib = 1;
+    if (to != null && to !== G.area) { G.area = to; const h = HOME[areaId()]; G.farmer.gx = G.farmer.tx = h[0]; G.farmer.gy = G.farmer.ty = h[1]; }
+    const c = CAM[areaId()]; c.z = 1; c.tz = null; c.cx = KG.LW / 2; c.cy = KG.H / 2;
+    KG.sfx.tap(); KG.say(KG.AREA[areaId()].navn);
+  };
+  function ovTiles(e) {
+    const LW = KG.LW, H = KG.H, k1 = 0.305, w = LW * k1, h = H * k1, g = LW * 0.018, x0 = (LW - (3 * w + 2 * g)) / 2, y0 = (H - h) / 2 + 20, k = 1 + (k1 - 1) * e;
+    return LIST.map((id, j) => ({ id, j, k, w: LW * k, h: H * k, x: (j - G.area) * LW * (1 - e) + (x0 + j * (w + g)) * e, y: y0 * e }));
+  }
+  G.ovTiles = () => ovTiles(1);
+  function drawOverview(ctx, t) {
+    const e = KG.ease(Math.min(1, G.ov)), st = KG.st, LW = KG.LW;
+    ctx.save(); R.ground(ctx); ctx.fillStyle = 'rgba(40,62,30,' + (0.45 * e) + ')'; ctx.fillRect(-KG.curOX, 0, LW, KG.H); ctx.restore();
+    { const T0 = ovTiles(1); ctx.save(); ctx.globalAlpha = e; ctx.strokeStyle = '#c9a46a'; ctx.lineWidth = 34; ctx.lineCap = 'round'; ctx.setLineDash([]);
+      ctx.beginPath(); ctx.moveTo(T0[0].x + T0[0].w * 0.5, T0[0].y + T0[0].h * 0.78); ctx.lineTo(T0[2].x + T0[2].w * 0.5, T0[2].y + T0[2].h * 0.78); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,240,200,.35)'; ctx.lineWidth = 6; ctx.setLineDash([26, 22]); ctx.stroke(); ctx.restore(); }
+    for (const T of ovTiles(e)) {
+      ctx.save(); ctx.translate(T.x, T.y); ctx.scale(T.k, T.k);
+      ctx.beginPath(); ctx.roundRect(0, 0, LW, KG.H, 60 * e); ctx.clip();
+      R.ground(ctx); G.ovDraw = true; try { drawArea(ctx, t, T.j, false); } finally { G.ovDraw = false; }
+      ctx.restore();
+      if (e > 0.3) {
+        ctx.save(); ctx.globalAlpha = Math.min(1, (e - 0.3) / 0.5);
+        ctx.strokeStyle = '#fff6e0'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(T.x, T.y, T.w, T.h, 60 * e * T.k); ctx.stroke();
+        if (areaLaast(T.id)) {
+          ctx.fillStyle = 'rgba(30,30,30,.45)'; ctx.beginPath(); ctx.roundRect(T.x, T.y, T.w, T.h, 60 * e * T.k); ctx.fill();
+          KG.putFit(ctx, 'icon', { kind: 'lock' }, T.x + T.w / 2, T.y + T.h / 2 - 20, 110, 110);
+          const L = areaNiveau(T.id); if (L) ui.text(ctx, T.x + T.w / 2, T.y + T.h / 2 + 70, 'Niveau ' + L, 40, { fill: '#fff', stroke: '#3a2a1a', sw: 6, weight: 700 });
+        }
+        ui.sign(ctx, T.x + T.w / 2, T.y + T.h + 70, KG.AREA[T.id].navn, 40, { rope: false });
+        ctx.restore();
+        if (G.over && e >= 0.99) KG.Z(T.x, T.y, T.w, T.h + 110, () => G.overview(false, T.j), 'hele_' + T.id);
+      }
+    }
+  }
 
   /* ---------- spørgsmål: små kløvere i græsset ----------
      Vidste du-kortene popper ikke op af sig selv. De ligger som små kløvere med et spørgsmålstegn,
@@ -614,6 +671,7 @@
       if (G.slide && G.slide.hand) { /* fingeren holder gården */ }
       else if (G.slide && G.slide.back) { G.slide.t -= dt / 0.3; if (G.slide.t <= 0) G.slide = null; }
       else if (G.slide) { G.slide.t += dt / (G.slide.fra ? 0.3 * (1 - G.slide.fra) + 0.05 : 0.42); if (G.slide.t >= 1) { G.area = G.slide.to; G.slide = null; const h = HOME[areaId()]; G.farmer.gx = G.farmer.tx = h[0]; G.farmer.gy = G.farmer.ty = h[1]; if (tut()) KG.TUT.on('area', areaId()); } }
+      G.ov = Math.max(0, Math.min(1, G.ov + (G.over ? 1 : -1) * dt / 0.45));
       if (G.bump) { G.bump *= Math.pow(0.001, dt); if (Math.abs(G.bump) < 0.004) G.bump = 0; }
       G.dirty += dt; if (G.dirty > 6) { G.dirty = 0; KG.save(); }
       /* knapperne zoomer blødt mod et mål */
@@ -624,20 +682,32 @@
       if (!tut()) {
         KG.tip('gave'); KG.tip('niveau');
         if (st.niveau >= 2) KG.tip('stribe');
+        if (st.niveau >= 3) KG.tip('hele');
         if (KG.cardQueue.length) KG.tip('kloever');
         if (!G.slide && (areaId() === 'frugthaven' || areaId() === 'skovkanten') && st.omraader[areaId()]) KG.tip(areaId());
       }
       if (G.tipNu) { G.tipNu.t += dt; if (G.tipNu.t >= G.tipNu.dur) G.tipNu = null; }
-      else if (G.tips.length && !KG.top() && !KG.fading && !G.slide) { const x = G.tips.shift(); st.sete['tip_' + x.id] = 1; G.tipNu = Object.assign(x, { t: 0, dur: Math.max(6, x.text.split(' ').length * 0.42) }); KG.say(x.text); }
+      else if (G.tips.length && !KG.top() && !KG.fading && !G.slide && !G.ov) { const x = G.tips.shift(); st.sete['tip_' + x.id] = 1; G.tipNu = Object.assign(x, { t: 0, dur: Math.max(6, x.text.split(' ').length * 0.42) }); KG.say(x.text); }
       /* nyt niveau: vis det, når der er ro */
-      if (st._nye && st._nye.length && !KG.top() && !KG.fading && !FX.busy && !G.slide) KG.open(KG.LAG.niveau(st._nye.shift()));
+      if (st._nye && st._nye.length && !KG.top() && !KG.fading && !FX.busy && !G.slide && !G.ov) KG.open(KG.LAG.niveau(st._nye.shift()));
       /* Ottos daglige gave: vises, når man kommer ind på gården, og når der er ro */
-      else if (!tut() && !KG.top() && !KG.fading && !G.slide && (G.gaveTjek = (G.gaveTjek || 0) - dt) <= 0) { G.gaveTjek = 5; if (SIM.dagsgaveNu(st, KG.now())) KG.open(KG.LAG.dagsgave()); }
+      else if (!tut() && !KG.top() && !KG.fading && !G.slide && !G.ov && (G.gaveTjek = (G.gaveTjek || 0) - dt) <= 0) { G.gaveTjek = 5; if (SIM.dagsgaveNu(st, KG.now())) KG.open(KG.LAG.dagsgave()); }
     },
     draw(ctx, t) {
       G.marks = {};
-      R.groundCam(ctx, cam(areaId()));
       const st = KG.st, inTut = tut(), LW = KG.LW;
+      if (G.ov > 0) {
+        drawOverview(ctx, t);
+        R.snow(ctx, t);
+        KG.counters(ctx, 0.016);
+        ui.sign(ctx, LW / 2, 78, 'Hele gården', 46, { rope: true });
+        KG.soundBtn(ctx, POS.sound[0], POS.sound[1], 56);
+        KG.btn(ctx, POS.pause[0], POS.pause[1], 56, 'pause', () => KG.open(KG.LAG.pause()), 'pause');
+        if (G.over) KG.btn(ctx, LW - 76, 300, 46, 'zoomind', () => G.overview(false), 'zoom_ind');
+        FX.draw(ctx);
+        return;
+      }
+      R.groundCam(ctx, cam(areaId()));
       if (G.slide) {
         const sl = G.slide, e = sl.drag ? sl.t : KG.ease(sl.t), off = e * LW * sl.dir;
         ctx.save(); ctx.translate(-off, 0); drawArea(ctx, t, sl.from, false); ctx.restore();
@@ -695,7 +765,7 @@
         /* zoom: lup med plus og minus */
         const c = cam(areaId()), zt = c.tz != null ? c.tz : c.z;
         KG.btn(ctx, LW - 76, 300, 46, 'zoomind', () => G.zoomTo(zt * 1.4), 'zoom_ind', { disabled: zt >= ZMAX - 0.01, quiet: false });
-        KG.btn(ctx, LW - 76, 410, 46, 'zoomud', () => G.zoomTo(zt / 1.4), 'zoom_ud', { disabled: zt <= ZMIN + 0.01 });
+        KG.btn(ctx, LW - 76, 410, 46, 'zoomud', () => (zt <= ZMIN + 0.01 ? G.overview(true) : G.zoomTo(zt / 1.4)), 'zoom_ud');
       }
       if (!G.slide && (!inTut || KG.TUT.allow('go', 1) || KG.TUT.allow('go', -1))) {
         if (G.area > 0 && (!inTut || KG.TUT.allow('go', -1))) KG.btn(ctx, 76, 600, 50, 'back', () => G.go(-1), 'venstre');
@@ -708,7 +778,7 @@
       FX.draw(ctx);
     },
     tapFree(x, y) {
-      if (G.slide) return;
+      if (G.slide || G.ov) return;
       const st = KG.st, id = areaId();
       if (id === 'marken') {
         setIso('marken');
@@ -724,10 +794,10 @@
       setIso(id);
       const f = ISO.iso(G.farmer.gx, G.farmer.gy); if (Math.abs(x - f[0]) < 70 && y > f[1] - 200 && y < f[1] + 20) { G.farmer.wave = 1.4; G.farmer.hop = 1; KG.sfx.tap(); KG.say('Hej!'); }
     },
-    swipe(dir) { G.go(dir); },
+    swipe(dir) { if (!G.ov) G.go(dir); },
     /* træk for at høste: pres på en moden mark */
     press(x, y) {
-      if (tut() || G.slide) return false;
+      if (tut() || G.slide || G.ov) return false;
       const id = G.plotAt(x, y); if (id < 0) return false;
       const st = KG.st, p = st.plots[id];
       if (p.open && p.crop && KG.now() >= p.readyAt) { G.dragStart('hoest'); return true; }
@@ -737,7 +807,7 @@
     toolEnd() { G.dragEnd(); },
     /* zoom og scroll */
     /* gården er ét sammenhængende kort: ved zoom 1 følger den fingeren fra område til område (v0.7) */
-    canDrag() { return !tut() && (!G.slide || G.slide.hand) && !G.drag; },
+    canDrag() { return !tut() && (!G.slide || G.slide.hand) && !G.drag && !G.ov; },
     dragEnd() {
       const sl = G.slide; if (!sl || !sl.hand) return;
       sl.hand = false;
@@ -749,15 +819,18 @@
       if (c.z > 1.01 && !G.slide) { c.tz = null; c.cx -= dx / c.z; c.cy -= dy / c.z; clampCam(c); return; }
       /* zoom 1: træk hen til nabo-området. Ingen nabo: gården giver lidt efter og fjedrer tilbage */
       let sl = G.slide;
-      if (!sl) { if (Math.abs(dx) < 1) return; const dir = dx < 0 ? 1 : -1, to = G.area + dir; sl = G.slide = { from: G.area, to: Math.max(0, Math.min(LIST.length - 1, to)), t: 0, dir, hand: true, drag: true, ok: to >= 0 && to < LIST.length }; }
+      if (!sl) { if (Math.abs(dx) < 1 || performance.now() - (G.knibAt || 0) < 400) return; const dir = dx < 0 ? 1 : -1, to = G.area + dir; sl = G.slide = { from: G.area, to: Math.max(0, Math.min(LIST.length - 1, to)), t: 0, dir, hand: true, drag: true, ok: to >= 0 && to < LIST.length }; }
       if (!sl.hand) return;
       sl.t = Math.max(0, Math.min(1, sl.t - dx * sl.dir / KG.LW));
       if (!sl.ok) { sl.t = Math.min(sl.t, 0.08); }
       if (sl.t <= 0 && !sl.ok) { G.slide = null; }
     },
-    pinch(f, x, y) { if (tut() || G.slide) return; CAM[areaId()].tz = null; G.zoomAt(x, y, f); },
-    wheel(dy, x, y) { if (tut() || G.slide) return; CAM[areaId()].tz = null; G.zoomAt(x, y, Math.exp(-dy * 0.0015)); },
+    /* zoom ud forbi 1: hele gården. Zoom ind på hele gården: området under fingrene */
+    pinch(f, x, y) { G.knibZoom(f, x, y); },
+    wheel(dy, x, y) { G.knibZoom(Math.exp(-dy * 0.0015), x, y); },
     key(k) {
+      if (G.over) { if (k === '+' || k === '=' || k === 'Escape') { G.overview(false); return; } if (k === 'ArrowLeft' || k === 'ArrowRight') { G.area = KG.clamp(G.area + (k === 'ArrowLeft' ? -1 : 1), 0, LIST.length - 1); return; } if (k === 'Enter') { G.overview(false); return; } return false; }
+      if (k === '-' && !tut() && CAM[areaId()].z <= ZMIN + 0.01 && CAM[areaId()].tz == null) { G.overview(true); return; }
       if (k === 'ArrowLeft') G.go(-1); else if (k === 'ArrowRight') G.go(1);
       else if (k === 'Escape' || k === 'p') KG.open(KG.LAG.pause());
       else if (k >= '1' && k <= '4' && areaId() === 'marken') G.tapPlot(+k - 1);
@@ -767,6 +840,19 @@
       else return false;
     }
   });
+  G.knibZoom = (f, x, y) => {
+    G.knibAt = performance.now();        // to fingre: midtpunktet må ikke trække gården hen til nabo-området
+    if (tut() || G.slide) return;
+    if (G.over) {
+      G.knib *= f;
+      if (G.knib > 1.25 && G.ov >= 1) { const T = G.ovTiles().find((q) => x >= q.x && x <= q.x + q.w) || G.ovTiles()[G.area]; G.overview(false, T.j); }
+      return;
+    }
+    if (G.ov > 0) return;
+    const c = CAM[areaId()]; c.tz = null;
+    if (c.z <= ZMIN + 0.001 && f < 1) { G.knib *= f; if (G.knib < 0.8) G.overview(true); return; }
+    G.knib = 1; G.zoomAt(x, y, f);
+  };
   /* handlingerne regner i hele skærmens koordinater, også når de kaldes fra et centreret lag */
   ['harvest', 'sow', 'sowStrip', 'claim', 'cure', 'compost', 'plant', 'pick', 'plantBusk', 'pickBusk', 'collect', 'feed', 'claimVed', 'usePower', 'opgHent'].forEach((k) => {
     const fn = G[k]; G[k] = function () { const o = KG.curOX; KG.curOX = 0; try { return fn.apply(null, arguments); } finally { KG.curOX = o; } };

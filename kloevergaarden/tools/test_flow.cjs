@@ -132,7 +132,7 @@ const { setup } = require('./testlib.cjs');
   await swipe(page, 1100, 560, 500, 0);
   check('zoomet ind: træk med en finger scroller og skifter ikke område', (await G(page, 'k.area')) === 0 && Math.abs((await page.evaluate(() => window.KG.G.cam.marken.cx)) - cx0) > 100);
   await sleep(250); await shot(page, tag + '15d_zoom');
-  for (let i = 0; i < 4; i++) await tap(page, 'zoom_ud', 150);
+  for (let i = 0; i < 6 && (await page.evaluate(() => { const c = window.KG.G.cam.marken; return (c.tz != null ? c.tz : c.z) > 1.01; })); i++) await tap(page, 'zoom_ud', 150);
   await sleep(700);
   check('lupknappen zoomer helt ud igen', Math.abs((await page.evaluate(() => window.KG.G.cam.marken.z)) - 1) < 0.02);
   const cdp = await page.target().createCDPSession();
@@ -348,6 +348,29 @@ const { setup } = require('./testlib.cjs');
   await swipe(page, 1500, 640, -900, 0, 16);
   check('et langt træk flytter gården hen til næste område', await waitFor(page, 'k.area === 1 && !k.sliding', 3000));
   await sleep(300); await shot(page, tag + '73_frugthaven_efter_traek');
+  // hele gården: minus ved zoom 1 viser alle tre områder, tryk på et zoomer ind på det
+  await tap(page, 'zoom_ud'); check('minus ved zoom 1 viser hele gården', await waitFor(page, 'window.KG.G.over && window.KG.G.ov >= 1', 2000));
+  const hz = await G(page, 'k.zones()');
+  check('hele gården har alle tre områder som knapper', ['hele_marken', 'hele_frugthaven', 'hele_skovkanten'].every((n) => hz.includes(n)), hz.join(' '));
+  await sleep(200); await shot(page, tag + '74_hele_gaarden');
+  await tap(page, 'hele_marken'); check('tryk på et område zoomer ind på det', await waitFor(page, 'k.area === 0 && window.KG.G.ov === 0', 2000));
+  {
+    const cdp2 = await page.target().createCDPSession();
+    const a1 = await T.toClient(page, 700, 560), a2 = await T.toClient(page, 1500, 560), b1 = await T.toClient(page, 1000, 560), b2 = await T.toClient(page, 1200, 560);
+    await cdp2.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: a1.x, y: a1.y, id: 1 }, { x: a2.x, y: a2.y, id: 2 }] });
+    for (let i = 1; i <= 8; i++) { await cdp2.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: a1.x + (b1.x - a1.x) * i / 8, y: a1.y, id: 1 }, { x: a2.x + (b2.x - a2.x) * i / 8, y: a2.y, id: 2 }] }); await sleep(20); }
+    await cdp2.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await sleep(600);
+    check('knib sammen ved zoom 1 viser hele gården', await G(page, 'window.KG.G.over === true'));
+    await page.keyboard.press('Escape'); await sleep(600);
+  }
+  // pynt: butikkens anden fane
+  await page.evaluate(() => { window.KG.st.moenter = 5000; });
+  await tap(page, 'butik'); await waitLayer(page, 'butik');
+  await tap(page, 'fane_pynt'); await tap(page, 'vare_krukker');
+  const xp0 = await G(page, 'st.xp');
+  await tap(page, 'koeb'); check('pynt kan købes for mønter og giver erfaring', await G(page, `st.ejer.includes('krukker') && st.xp > ${xp0}`));
+  await sleep(250); await shot(page, tag + '75_pynt');
+  await tap(page, 'luk');
 
   // ---------- tekster ----------
   const texts = (await G(page, 'k.texts()')).concat(await G(page, 'k.said'));

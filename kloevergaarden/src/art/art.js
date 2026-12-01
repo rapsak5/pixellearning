@@ -1827,6 +1827,49 @@
     return b.done({ box: [-32, -32, 32, 32], pad: 2 });
   }
 
+
+  /* pynt til gården (v0.7): kind krukker, skraemsel, fuglebad, baenk */
+  function sPynt(p) {
+    var k = p.kind || 'krukker', b = new B('pynt' + stab(p)), snow = !!p.snow, i;
+    if (k === 'krukker') {
+      b.shadow(2, 1, 30, 7, 0.3);
+      [[-16, 0, 1, '#e0402a'], [14, 2, 0.85, '#f2c450'], [-1, 6, 0.95, '#c060d0']].forEach(function (q) {
+        var x = q[0], y = q[1], s = q[2], fl = q[3];
+        for (i = 0; i < 5; i++) { var a = -1.2 + i * 0.6; b.line([[x, y - 18 * s], [x + Math.sin(a) * 9 * s, y - (28 + (i % 2) * 6) * s]], '#4a9a34', 1.6); }
+        for (i = 0; i < 4; i++) { var cx = x + (i - 1.5) * 5 * s, cy = y - (30 + (i % 2) * 5) * s; [0, 1, 2, 3, 4].forEach(function (j) { var a2 = j / 5 * Math.PI * 2; b.circle(cx + Math.cos(a2) * 2.6 * s, cy + Math.sin(a2) * 2.6 * s, 2.2 * s, fl); }); b.circle(cx, cy, 1.5 * s, '#ffe07a'); }
+        b.path(b.P().M(x - 10 * s, y - 18 * s).L(x + 10 * s, y - 18 * s).L(x + 7 * s, y).L(x - 7 * s, y).Z(), b.lin(['#e0885a', '#a8502a'], 0, 0, 1, 0));
+        b.rect(x - 11.5 * s, y - 21 * s, 23 * s, 5 * s, 1.5, '#c86a3a');
+        if (snow) b.ell(x, y - 21 * s, 11 * s, 2.4 * s, '#fff');
+      });
+    } else if (k === 'skraemsel') {
+      b.shadow(1, 1, 16, 5, 0.3);
+      b.rect(-2, -62, 4, 62, 1, '#7a4a24');
+      b.rect(-26, -46, 52, 4, 1.5, '#7a4a24');
+      for (i = 0; i < 4; i++) { b.line([[-26, -44], [-31 - i, -38 + i * 3]], '#e8c050', 1.6); b.line([[26, -44], [31 + i, -38 + i * 3]], '#e8c050', 1.6); }
+      b.path(b.P().M(-14, -50).L(14, -50).L(17, -20).L(-17, -20).Z(), b.lin(['#d84a3a', '#a83028'], 0, 0, 1, 0));
+      b.line([[-14, -40], [14, -40]], '#f2d2c0', 1.2); b.line([[-15, -30], [15, -30]], '#f2d2c0', 1.2); b.line([[-4, -50], [-4, -20]], '#f2d2c0', 1.2); b.line([[6, -50], [6, -20]], '#f2d2c0', 1.2);
+      b.path(b.P().M(-14, -50).L(-24, -47).L(-24, -43).L(-14, -44).Z(), '#c03a30'); b.path(b.P().M(14, -50).L(24, -47).L(24, -43).L(14, -44).Z(), '#c03a30');
+      b.circle(0, -60, 9, b.rad([[0, '#f6e2b0'], [1, '#d8b070']], 0.4, 0.35, 0.7));
+      b.circle(-3, -61, 1.2, '#3a2010'); b.circle(3, -61, 1.2, '#3a2010'); b.curve([[-3, -56], [0, -54], [3, -56]], '#7a4a24', 1);
+      b.ell(0, -67, 16, 3.2, snow ? '#fff' : '#e8c050'); b.path(b.P().M(-8, -67).Q(-7, -78, 0, -78).Q(7, -78, 8, -67).Z(), snow ? '#f4f8fc' : '#f0cc5a'); b.rect(-8, -70, 16, 2.4, 0, '#d84a3a');
+    } else if (k === 'fuglebad') {
+      b.shadow(1, 1, 18, 6, 0.3);
+      b.path(b.P().M(-5, -26).L(5, -26).L(8, 0).L(-8, 0).Z(), b.lin(['#d8d2c4', '#9a9484'], 0, 0, 1, 0));
+      b.ell(0, -28, 20, 6, '#b8b2a4'); b.ell(0, -30, 18, 5, snow ? '#e8f0f8' : '#7cc8ea'); if (!snow) b.ell(-5, -31, 6, 1.2, '#fff', { op: 0.6 });
+      b.ell(9, -36, 5, 3.6, '#7a5a3a'); b.circle(13, -40, 3, '#7a5a3a'); b.path(b.P().M(15.5, -40.5).L(19, -39.5).L(15.5, -38.8).Z(), '#f0a030'); b.circle(13.6, -41, 0.7, '#111'); b.ell(8, -35, 3, 2, '#e8c890');
+      b.path(b.P().M(4, -36).L(-1, -38).L(5, -34).Z(), '#5a3a22');
+    } else if (k === 'baenk') {
+      b.shadow(2, 1, 30, 6, 0.3);
+      [-20, 18].forEach(function (x) { b.rect(x, -16, 4, 16, 1, '#6a3f22'); });
+      b.path(b.P().M(-26, -18).L(26, -18).L(28, -14).L(-24, -14).Z(), b.lin(['#c8945a', '#9a6838']));
+      b.rect(-26, -21, 52, 4, 1.5, '#b07a44');
+      [-22, 20].forEach(function (x) { b.rect(x, -40, 4, 22, 1, '#6a3f22'); });
+      b.rect(-25, -38, 52, 5, 1.5, '#b88450'); b.rect(-25, -30, 52, 5, 1.5, '#a87440');
+      if (snow) { b.rect(-26, -23, 52, 3, 1.5, '#fff'); b.rect(-25, -40, 52, 2.6, 1.3, '#fff'); }
+    }
+    return b.done({ flip: !!p.flip });
+  }
+
   /* ---------- opslag ---------- */
   var SPR = {
     plot: sPlot, crop: sCrop, tree: sTree, pine: sPine, bush: sBush, rose: sRose,
@@ -1835,7 +1878,7 @@
     cow: sCow, hen: sHen, bee: sBee, butterfly: sButterfly, ladybug: sLadybug,
     farmer: sFarmer, farmer_head: sFarmerHead, boots: sBoots, shirt: sShirt, overalls: sOveralls,
     otto: sOtto, icon: sIcon, item: sItem, tab: sTab,
-    fence: sFence, coop: sCoop, berrybush: sBerrybush, vine: sVine, birdhouse: sBirdhouse, pond: sPond
+    fence: sFence, coop: sCoop, berrybush: sBerrybush, vine: sVine, birdhouse: sBirdhouse, pond: sPond, pynt: sPynt
   };
   ART.names = Object.keys(SPR);
   var cache = {};

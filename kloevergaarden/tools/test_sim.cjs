@@ -224,6 +224,20 @@ console.log('--- julekalender ---');
   check('en låge giver sin gave og kan ikke åbnes igen', r.ok && s.moenter === m0 + 100 && SIM.aabnLaage(s, dec5, 1).why === 'aaben');
   check('låger, man har sprunget over, kan stadig åbnes', SIM.aabnLaage(s, dec5, 3).ok && s.jul.aabnet.length === 2);
   check('låge 24 er den store', KG.JULGAVER[23].moenter === 1000 && KG.JULGAVER.length === 24);
+  const dec24 = new Date(2026, 11, 24, 12).getTime();
+  check('låge 12 giver blomsterkrukker og låge 24 juletræet', SIM.aabnLaage(s, dec24, 12).ok && SIM.has(s, 'krukker') && SIM.aabnLaage(s, dec24, 24).ok && SIM.has(s, 'juletrae'));
+  const s2 = done(T0); s2.moenter = 5000; SIM.buy(s2, 'krukker'); const m2 = s2.moenter; SIM.aabnLaage(s2, dec24, 12);
+  check('har man pynten i forvejen, giver lågen mønterne i stedet', s2.moenter === m2 + KG.ITEM.krukker.pris.moenter && s2.ejer.filter((x) => x === 'krukker').length === 1);
+}
+console.log('--- pynt ---');
+{
+  const s = done(T0); s.moenter = 5000; const xp0 = s.xp;
+  const r = SIM.buy(s, 'skraemsel');
+  check('pynt købes for mønter og giver erfaring', r.ok && SIM.has(s, 'skraemsel') && s.moenter === 5000 - KG.ITEM.skraemsel.pris.moenter && s.xp === xp0 + KG.XP.pynt);
+  check('pynt kan kun købes én gang', SIM.buy(s, 'skraemsel').why === 'ejer');
+  check('hver ting i pynten har et område og en plads', KG.PYNT.length >= 5 && KG.PYNT.every((i) => KG.AREA[i.omraade] && i.sted.length === 2 && i.pris.moenter > 0));
+  const b0 = s.xp; SIM.buy(s, 'kompost');
+  check('ting, der ikke er pynt, giver ingen ekstra erfaring', s.xp === b0);
 }
 console.log('--- Ottos daglige gave ---');
 {

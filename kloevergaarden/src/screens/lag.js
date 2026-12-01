@@ -456,15 +456,21 @@
   };
   LAG.butik = () => {
     const L = {
-      name: 'butik', pick: null,
-      enter() { KG.say('Butikken. Her køber du ting til gården for mønter og kløverblade.'); KG.trigger('butik'); },
+      name: 'butik', pick: null, fane: 'ting',
+      enter() { KG.say('Butikken. Her køber du ting og pynt til gården for mønter og kløverblade.'); KG.trigger('butik'); },
       draw(ctx, t) {
-        const st = KG.st, s = KG.slideIn(L, t), items = KG.SHOP, n = items.length;
+        const st = KG.st, s = KG.slideIn(L, t);
+        const items = L.fane === 'pynt' ? KG.PYNT.filter((i) => !i.jul || KG.XMAS || SIM.has(st, i.id)) : KG.SHOP.filter((i) => i.type !== 'pynt'), n = items.length;
         const pw = 1760, ph = 880, px = (KG.W - pw) / 2, py = 110 + (1 - s) * 60;
         KG.dim(ctx, 0.45 * s, () => KG.close(L)); ctx.globalAlpha = s;
         ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
         closeBtn(ctx, px + pw - 30, py + 30, L);
         title(ctx, KG.W / 2, py + 76, 'Butikken', 62);
+        /* to faner: ting og pynt */
+        [['ting', 'Ting'], ['pynt', 'Pynt']].forEach((f, i) => {
+          const on = L.fane === f[0], fx = px + 60 + i * 250, fy = py + 30;
+          KG.pillBtn(ctx, fx, fy, 230, 84, f[1], () => { L.fane = f[0]; L.pick = null; KG.say(f[0] === 'pynt' ? 'Pynt til gården. Hver ting får sin egen plads.' : 'Ting til gården.'); }, 'fane_' + f[0], { gold: on, size: 40 });
+        });
         const cw = 224, gap = 14, x0 = (KG.W - (n * cw + (n - 1) * gap)) / 2, cy = py + 140, ch = 430;
         items.forEach((it, i) => {
           const x = x0 + i * (cw + gap), power = it.type === 'power', own = !power && SIM.has(st, it.id);
@@ -700,8 +706,8 @@
   };
 
   /* ---------- Ottos daglige gave (ingen stribe) ---------- */
-  const gaveArt = (v) => (v.power ? { name: 'item', params: { kind: Object.keys(v.power)[0] } } : v.blade && !v.moenter ? { name: 'item', params: { kind: 'kloeverblad' } } : { name: 'item', params: { kind: 'coin' } });
-  const gaveTxt = (v) => { const p = []; if (v.moenter) p.push(KG.fmt(v.moenter) + ' mønter'); if (v.blade) p.push(v.blade + ' kløverblad' + (v.blade > 1 ? 'e' : '')); if (v.power) for (const k in v.power) p.push(v.power[k] + ' ' + KG.POWER[k].navn.toLowerCase()); return p.join(', '); };
+  const gaveArt = (v) => (v.pynt ? KG.ITEM[v.pynt].art : v.power ? { name: 'item', params: { kind: Object.keys(v.power)[0] } } : v.blade && !v.moenter ? { name: 'item', params: { kind: 'kloeverblad' } } : { name: 'item', params: { kind: 'coin' } });
+  const gaveTxt = (v) => { const p = []; if (v.moenter) p.push(KG.fmt(v.moenter) + ' mønter'); if (v.blade) p.push(v.blade + ' kløverblad' + (v.blade > 1 ? 'e' : '')); if (v.power) for (const k in v.power) p.push(v.power[k] + ' ' + KG.POWER[k].navn.toLowerCase()); if (v.pynt) p.unshift(KG.ITEM[v.pynt].navn.toLowerCase() + ' til gården'); return p.join(', '); };
   LAG.dagsgave = () => {
     const g = SIM.dagsgaveNu(KG.st, KG.now());
     const L = {
@@ -796,6 +802,7 @@
         KG.sfx.rigtigt();
         if (r.gave.moenter) FX.fly('coin', KG.W / 2, 560, Math.min(10, Math.ceil(r.gave.moenter / 50)), r.gave.moenter);
         if (r.gave.blade) FX.fly('kloeverblad', KG.W / 2, 560, Math.min(8, r.gave.blade), r.gave.blade);
+        if (r.gave.pynt) KG.say('Låge ' + d + '. Du fik ' + gaveTxt(r.gave) + '. Se den på gården.'); else
         KG.say('Låge ' + d + '. Du fik ' + gaveTxt(r.gave) + '.'); KG.save();
       },
       draw(ctx, t) {
@@ -809,7 +816,7 @@
         list.forEach((l, i) => {
           const x = x0 + (i % 8) * (cw + gx), y = y0 + Math.floor(i / 8) * (chh + gy);
           ui.card(ctx, x, y, cw, chh, { selected: l.kan, green: l.aaben });
-          if (l.aaben) { const v = KG.JULGAVER[l.d - 1]; KG.putFit(ctx, 'item', { kind: v.power ? Object.keys(v.power)[0] : v.blade && !v.moenter ? 'kloeverblad' : 'coin' }, x + cw / 2, y + 70, 80, 80, { alpha: 0.55 }); }
+          if (l.aaben) { const ga = gaveArt(KG.JULGAVER[l.d - 1]); KG.putFit(ctx, ga.name, ga.params, x + cw / 2, y + 70, 80, 80, { alpha: 0.55 }); }
           else if (l.kan) KG.putFit(ctx, 'icon', { kind: 'gave' }, x + cw / 2, y + 70 + Math.sin(t * 4 + i) * 4, 90, 90);
           ui.text(ctx, x + cw / 2, y + chh - 32, String(l.d), l.d === 24 ? 44 : 38, { fill: l.kan ? COL.ink : COL.soft, weight: 700 });
           KG.Z(x, y, cw, chh, () => L.aabn(l.d), 'laage_' + l.d);

@@ -152,7 +152,7 @@
      Alt man gør, giver erfaring. Hvert niveau kan låse en afgrøde, et område eller flere marker op. */
   KG.XP = {
     saa: 1, saaStribe: 1, stribe: 2, mark: 5, nyStribe: 4, plant: 3, busk: 3, pluk: 3, pluk_busk: 3,
-    dyr: 3, fodr: 1, saml: 4, ved: 2, mariehoens: 2, kort: 5, opgave: 8, dagsgave: 2,
+    dyr: 3, fodr: 1, saml: 4, ved: 2, mariehoens: 2, kort: 5, opgave: 8, dagsgave: 2, pynt: 6,
     hoest: { kloever: 1, korn: 2, kartoffel: 3, kaal: 5, jordbaer: 8 }
   };
   /* samlet erfaring for at nå niveau 1, 2, 3 ... Efter tabellen koster hvert niveau NIVEAU_STEP mere.
@@ -193,5 +193,7 @@
     var rund = [{ moenter: 100 }, { blade: 1 }, { moenter: 150 }, { power: { regnsky: 1 } }, { moenter: 200 }, { blade: 2 }];
     for (var d = 1; d <= 23; d++) KG.JULGAVER.push(d % 7 === 0 ? { power: { kasse: 1 }, blade: 2 } : rund[(d - 1) % rund.length]);
     KG.JULGAVER.push({ moenter: 1000, blade: 10, power: { regnsky: 2, kasse: 1, bog: 1 } });
+    KG.JULGAVER[11] = { pynt: 'krukker', blade: 1 };   // låge 12: blomsterkrukker
+    KG.JULGAVER[23].pynt = 'juletrae';                  // låge 24: juletræet
   })();
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));
