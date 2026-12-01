@@ -72,8 +72,15 @@ async function setup() {
     const q = await page.evaluate(() => window.__kg.pt('kort_videre')); if (q) await tapAt(page, q[0], q[1], 450);
     return true;
   };
-  /* vent til effekter er landet, og svar på de kort, der venter */
-  const settle = async (page) => { for (let i = 0; i < 30; i++) { await sleep(150); if (await answerCard(page)) continue; const busy = await page.evaluate(() => window.KG.FX.busy || window.KG.cardQueue.length > 0 || window.KG.fading); if (!busy) return; } };
+  /* vent til effekter er landet. Kortene popper ikke op: robotten trykker på de små kløvere og svarer */
+  const settle = async (page) => {
+    for (let i = 0; i < 30; i++) {
+      await sleep(150); if (await answerCard(page)) continue;
+      const k = await page.evaluate(() => (window.KG.cardQueue.length && !window.KG.top() && !window.KG.fading ? window.__kg.pt('kloever0') : null));
+      if (k) { await tapAt(page, k[0], k[1], 500); continue; }
+      const busy = await page.evaluate(() => window.KG.FX.busy || window.KG.fading); if (!busy) return;
+    }
+  };
   const tap = async (page, name, wait = 350) => {
     let p = null;
     if (!/^(svar|kort_videre|laes)/.test(name)) for (let i = 0; i < 4; i++) { await sleep(60); if (!(await answerCard(page))) break; }

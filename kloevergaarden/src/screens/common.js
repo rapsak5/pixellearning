@@ -102,7 +102,7 @@
   KG.optionOpen = (opt) => !opt || !opt.shop || KG.SIM.has(KG.st, opt.shop);
 
   /* ---------- Vidste du-kort ----------
-     KG.trigger(id) lægger de kort, der hører til hændelsen, i kø. Kortet vises, når der ikke er andet oppe. */
+     KG.trigger(id) lægger de kort, der hører til hændelsen, i kø. Kortene popper ikke op: de ligger som små kløvere på gården (gaard.js, drawKloevere), og man trykker på dem, når man har lyst. */
   const queue = [];
   const cards = () => (Array.isArray(KG.CARDS) && KG.CARDS.length ? KG.CARDS : KG.PH_CARDS);
   KG.cards = cards;
@@ -113,13 +113,6 @@
   };
   KG.requeue = () => { queue.length = 0; const st = KG.st; for (const c of cards()) if (st.sete[c.trigger] && KG.cardOK(c) && !(c.id in st.kort)) queue.push(c.id); };
   KG.cardQueue = queue;
-  KG.cardPump = () => {
-    if (!queue.length || KG.top() || KG.fading || KG.scr !== 'gaard') return;
-    if (KG.TUT && KG.TUT.active() && !KG.TUT.cardOK()) return;
-    if (KG.FX.busy) return;
-    const id = queue.shift(), c = cards().find((x) => x.id === id);
-    if (c) KG.open(KG.LAG.kort(c));
-  };
 
   /* mørkt slør bag et lag. Tryk udenfor lukker, hvis fn er sat */
   KG.dim = (ctx, a, fn) => { const x0 = -KG.curOX; ctx.fillStyle = 'rgba(30,45,20,' + (a == null ? 0.5 : a) + ')'; ctx.fillRect(x0, 0, KG.LW, KG.H); KG.Z(x0, 0, KG.LW, KG.H, fn || (() => {}), 'udenfor'); };

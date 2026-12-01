@@ -14,32 +14,42 @@
   const title = (ctx, x, y, s, size) => ui.text(ctx, x, y, s, size || 60, { fill: COL.ink, weight: 700 });
   const art = (ctx, a, cx, cy, w, h, o) => (a && a.name ? KG.putFit(ctx, a.name, a.params || {}, cx, cy, w, h, o) : false);
 
-  /* ---------- så-menuen: vælg afgrøde og sort, med billeder, pris og info ---------- */
-  const sortInfo = (st, id) => { const c = KG.CROPS[id], so = SIM.valgtSort(st, id); return so ? c.navn + '. ' + c.info + ' ' + so.navn + ': ' + so.info : c.navn + '. ' + c.info; };
+  /* ---------- så-menuen: vælg afgrøde, og derefter sort, med billeder, pris og info ---------- */
+  /* hvornår låses en afgrøde op? Kort tekst til kortet og en sætning til oplæsning */
+  const unlockTxt = (st, id) => {
+    const u = SIM.cropUnlock(st, id); if (!u) return { kort: 'Låst', say: KG.CROPS[id].navn + ' er låst.' };
+    const navn = KG.CROPS[id].navn;
+    if (u.nu) return { kort: 'Næste gave fra Otto', say: navn + ' får du, når du har klaret opgaven: ' + u.o.tekst + '.', u };
+    return { kort: 'Om ' + u.om + ' opgaver', say: navn + ' får du om ' + u.om + ' opgaver fra Otto. Den sidste er: ' + u.o.tekst + '.', u };
+  };
+  const sortUdb = (id, so) => Math.max(1, Math.round(KG.CROPS[id].udbytte * (so && so.udbytte || 1)));
   LAG.saa = (target) => {
     const isStrip = target.type === 'strip';
     const L = {
-      name: 'saa', target, alle: false, info: null,
+      name: 'saa', target, valg: null, info: null,
       enter() { KG.say(isStrip ? 'Blomsterstriben. Tryk for at så blomster.' : 'Hvad vil du så?'); },
       pick(id) {
-        const st = KG.st, c = KG.CROPS[id], open = tut() || isStrip || SIM.cropOpen(st, id), froe = SIM.froeOf(id, SIM.valgtSort(st, id));
-        const can = open && (tut() || st.moenter >= froe) && (!tut() || KG.TUT.allow('crop', id));
-        if (!open) { KG.sfx.laast(); KG.say(c.navn + ' låses op med en opgave.'); return; }
+        const st = KG.st, c = KG.CROPS[id], open = tut() || isStrip || SIM.cropOpen(st, id);
+        const can = open && (tut() || st.moenter >= minFroe(id)) && (!tut() || KG.TUT.allow('crop', id));
+        if (!open) { KG.sfx.laast(); L.info = id; KG.say(unlockTxt(st, id).say); return; }
         if (!can) { KG.sfx.laast(); KG.say(tut() ? KG.TUT.hint() : 'Du har ikke mønter nok til ' + c.navn.toLowerCase() + '.'); return; }
-        if (L.alle && !isStrip) {
-          const r = KG.G.sow(target.id, id); if (!r.ok) return;
-          const n = KG.G.sowAll(id) + 1; KG.say(n > 1 ? c.navn + ' på ' + n + ' marker.' : c.navn + '.');
-          KG.close(L); return;
-        }
-        const r = isStrip ? KG.G.sowStrip(target.id) : KG.G.sow(target.id, id);
-        if (r.ok) KG.close(L);
+        /* i øvebanen og i blomsterstriben sås der med det samme. Ellers vælger man sort bagefter */
+        if (tut() || isStrip || !KG.SORTER[id]) { const r = isStrip ? KG.G.sowStrip(target.id) : KG.G.sow(target.id, id); if (r.ok) KG.close(L); return; }
+        L.valg = id; L.info = null; L.t0 = KG.time; KG.say(c.navn + '. Vælg en sort.');
       },
-      showInfo(id) { L.info = id; KG.say(isStrip ? KG.CROPS.blomst.navn + '. ' + KG.CROPS.blomst.info : sortInfo(KG.st, id)); },
-      draw(ctx, t) {
+      pickSort(so) {
+        const st = KG.st, id = L.valg;
+        if (st.moenter < SIM.froeOf(id, so)) { KG.sfx.laast(); KG.say('Du har ikke mønter nok til ' + so.navn.toLowerCase() + '.'); return; }
+        st.valg[id] = so.id;
+        const r = KG.G.sow(target.id, id); if (r.ok) KG.close(L);
+      },
+      back() { L.valg = null; L.info = null; KG.say('Hvad vil du så?'); },
+      showInfo(id) { L.info = id; KG.say(isStrip ? KG.CROPS.blomst.navn + '. ' + KG.CROPS.blomst.info : KG.CROPS[id].navn + '. ' + KG.CROPS[id].info); },
+      draw(ctx, t) { if (L.valg) L.drawSort(ctx, t); else L.drawCrops(ctx, t); },
+      drawCrops(ctx, t) {
         const st = KG.st, s = KG.slideIn(L, t), ids = isStrip ? ['blomst'] : KG.CROP_ORDER, n = ids.length;
         const cw = n > 4 ? 280 : 300, gap = n > 4 ? 24 : 34, pw = Math.max(980, n * cw + (n - 1) * gap + 120), px = (KG.W - pw) / 2, ch = isStrip ? 400 : 450;
-        const empty = isStrip ? 0 : st.plots.filter((p) => p.open && !p.crop).length, showAlle = !tut() && !isStrip && empty >= 2;
-        const ph = 150 + ch + 110 + (showAlle ? 100 : 0), py = Math.max(16, (KG.H - ph) / 2 - 10) + (1 - s) * 60;
+        const ph = 150 + ch + 110, py = Math.max(16, (KG.H - ph) / 2 - 10) + (1 - s) * 60;
         KG.dim(ctx, 0.45 * s, tut() ? null : () => KG.close(L));
         ctx.globalAlpha = s;
         ui.panel(ctx, px, py, pw, ph, {});
@@ -49,42 +59,48 @@
         if (!tut()) closeBtn(ctx, px + pw - 30, py + 30, L);
         const x0 = (KG.W - (n * cw + (n - 1) * gap)) / 2, cy = py + 140;
         ids.forEach((id, i) => {
-          const c = KG.CROPS[id], x = x0 + i * (cw + gap), p = isStrip ? null : st.plots[target.id], so = isStrip ? null : SIM.valgtSort(st, id);
-          const open = tut() || isStrip || SIM.cropOpen(st, id), froe = isStrip ? c.froe : SIM.froeOf(id, so);
+          const c = KG.CROPS[id], x = x0 + i * (cw + gap), p = isStrip ? null : st.plots[target.id], L2 = isStrip ? null : KG.SORTER[id];
+          const open = tut() || isStrip || SIM.cropOpen(st, id), froe = isStrip ? c.froe : minFroe(id);
           const can = open && (tut() || st.moenter >= froe) && (!tut() || KG.TUT.allow('crop', id));
           const same = p && p.last === id && id !== 'kloever', boost = p && p.boost && id !== 'kloever';
-          ctx.save(); if (!can) ctx.globalAlpha *= open ? 0.45 : 0.35;
+          ctx.save(); if (!can) ctx.globalAlpha *= open ? 0.45 : 0.55;
           ui.card(ctx, x, cy, cw, ch, { selected: L.info === id, green: open && (boost || id === 'kloever') });
-          KG.putFit(ctx, 'item', { kind: so && so.vare ? so.vare : id }, x + cw / 2, cy + 100, 150, 150);
+          KG.putFit(ctx, 'item', { kind: id }, x + cw / 2, cy + 100, 150, 150, open ? null : { alpha: 0.55 });
           ui.text(ctx, x + cw / 2, cy + 206, c.navn, 42, { fill: COL.ink, weight: 600 });
-          const ty = isStrip ? cy + 268 : cy + 326;
-          KG.price(ctx, x + cw / 2, ty, { moenter: froe }, 38, { plain: can });
-          ui.timer(ctx, x + cw / 2, ty + 58, KG.durLabel(SIM.dur(st, id, so && so.id)));
+          if (open) {
+            const ty = isStrip ? cy + 268 : cy + 280;
+            KG.price(ctx, x + cw / 2, ty, { moenter: froe }, 38, { plain: can });
+            ui.timer(ctx, x + cw / 2, ty + 58, KG.durLabel(minDur(st, id)));
+            if (L2 && !tut()) ui.text(ctx, x + cw / 2, cy + ch - 40, L2.length + ' sorter', 30, { fill: COL.soft, weight: 600 });
+          }
           ctx.restore();
-          if (!open) ui.lock(ctx, x + cw / 2, cy + 100, 54);
-          else if (same) { ui.warn(ctx, x + cw - 34, cy + 36, 30); KG.putFit(ctx, 'item', { kind: 'regnorm' }, x + 46, cy + 40, 56, 56, { alpha: 0.9 }); }
+          if (!open) {
+            /* låst: hvornår kommer den? */
+            const ut = unlockTxt(st, id);
+            ui.lock(ctx, x + cw / 2, cy + 100, 54);
+            ui.pill(ctx, x + 16, cy + 252, cw - 32, 70, { gold: !!(ut.u && ut.u.nu) });
+            ui.text(ctx, x + cw / 2, cy + 289, ut.kort, ut.kort.length > 16 ? 26 : 30, { fill: COL.ink, weight: 700 });
+            if (ut.u) {
+              KG.lines(ctx, x + cw / 2, cy + 370, ut.u.o.tekst, 26, cw - 40, { fill: COL.soft, weight: 600, lh: 1.1 });
+              if (ut.u.nu && ut.u.q && ut.u.q.n > 1) {
+                const bw = cw - 80, bx = x + 40, by = cy + ch - 30;
+                ctx.fillStyle = 'rgba(90,52,24,.25)'; ctx.beginPath(); ctx.roundRect(bx, by - 7, bw, 14, 7); ctx.fill();
+                ctx.fillStyle = '#6cc94f'; ctx.beginPath(); ctx.roundRect(bx, by - 7, Math.max(14, bw * ut.u.q.have / ut.u.q.n), 14, 7); ctx.fill();
+              }
+            }
+          } else if (same) { ui.warn(ctx, x + cw - 34, cy + 36, 30); KG.putFit(ctx, 'item', { kind: 'regnorm' }, x + 46, cy + 40, 56, 56, { alpha: 0.9 }); }
           else if (boost) KG.putFit(ctx, 'icon', { kind: 'star' }, x + cw - 40, cy + 40, 64, 64);
           else if (c.bestoev) KG.putFit(ctx, 'bee', {}, x + cw - 44, cy + 44, 60, 50);
+          if (open && L2 && !tut() && L2.some((so) => !st.sorter[so.id])) ui.badge(ctx, x + cw - 44, cy + 150, 'Ny', 20);
           KG.Z(x, cy, cw, ch, () => L.pick(id), 'saa_' + id);
-          /* sorten: pile til at skifte og en ny-mærkat, hvis den ikke er prøvet */
-          if (so && open && !tut()) {
-            const sy = cy + 262;
-            ui.pill(ctx, x + 14, sy - 30, cw - 28, 60, { gold: false });
-            ui.text(ctx, x + cw / 2, sy + 1, so.navn, so.navn.length > 12 ? 26 : 30, { fill: COL.ink, weight: 600 });
-            KG.btn(ctx, x + 36, sy, 22, 'back', () => { SIM.vaelgSort(st, id, -1); L.info = id; KG.say(SIM.valgtSort(st, id).navn + '. ' + SIM.valgtSort(st, id).info); }, 'sortv_' + id, { pad: 14 });
-            KG.btn(ctx, x + cw - 36, sy, 22, 'next', () => { SIM.vaelgSort(st, id, 1); L.info = id; KG.say(SIM.valgtSort(st, id).navn + '. ' + SIM.valgtSort(st, id).info); }, 'sorth_' + id, { pad: 14 });
-            if (!st.sorter[so.id]) ui.badge(ctx, x + cw / 2 + 60, sy - 40, 'Ny', 18);
-          }
           if (!tut()) KG.btn(ctx, x + 34, cy + 34, 24, 'info', () => L.showInfo(id), 'info_' + id, { pad: 12 });
         });
         /* infolinjen under kortene */
         const iy = cy + ch + 56;
         if (!tut()) {
-          if (L.info) KG.lines(ctx, KG.W / 2, iy, isStrip ? KG.CROPS.blomst.info : sortInfo(st, L.info), 32, pw - 120, { fill: COL.ink, weight: 500, lh: 1.15 });
-          else ui.text(ctx, KG.W / 2, iy, 'Tryk på i for at høre om afgrøden. Pilene skifter sort.', 32, { fill: COL.soft, weight: 500 });
-        }
-        if (showAlle) {
-          KG.pillBtn(ctx, KG.W / 2 - 260, py + ph - 108, 520, 82, L.alle ? 'På alle ' + empty + ' tomme' : 'Kun denne mark', () => { L.alle = !L.alle; KG.say(L.alle ? 'Du sår på alle tomme marker.' : 'Du sår kun på denne mark.'); }, 'alle', { gold: L.alle, size: 34, art: { name: 'icon', params: { kind: 'seed' } } });
+          if (L.info && (isStrip || SIM.cropOpen(st, L.info))) KG.lines(ctx, KG.W / 2, iy, KG.CROPS[L.info].info, 32, pw - 120, { fill: COL.ink, weight: 500, lh: 1.15 });
+          else if (L.info) KG.lines(ctx, KG.W / 2, iy, unlockTxt(st, L.info).say, 32, pw - 120, { fill: COL.ink, weight: 500, lh: 1.15 });
+          else ui.text(ctx, KG.W / 2, iy, 'Tryk på i for at høre om afgrøden.', 32, { fill: COL.soft, weight: 500 });
         }
         if (!isStrip && !tut() && st.kompost > 0) {
           const p = st.plots[target.id], ok = p.soil < 1;
@@ -92,10 +108,49 @@
         }
         ctx.globalAlpha = 1;
       },
-      key(k) { if (k === 'Escape' && !tut()) KG.close(L); else if (k >= '1' && k <= '5') { const id = (isStrip ? ['blomst'] : KG.CROP_ORDER)[+k - 1]; if (id) L.pick(id); } }
+      /* trin 2: vælg sort. To store kort side om side */
+      drawSort(ctx, t) {
+        const st = KG.st, id = L.valg, c = KG.CROPS[id], sorts = KG.SORTER[id], n = sorts.length, cur = SIM.valgtSort(st, id);
+        const cw = 560, gap = 50, ch = 560, pw = n * cw + (n - 1) * gap + 140, ph = 150 + ch + 60, px = (KG.W - pw) / 2, py = Math.max(16, (KG.H - ph) / 2 - 10);
+        const s = Math.min(1, (KG.time - (L.t0 || 0)) * 6);
+        KG.dim(ctx, 0.45, () => KG.close(L));
+        ui.panel(ctx, px, py, pw, ph, {});
+        KG.Z(px, py, pw, ph, () => {}, 'panel');
+        KG.btn(ctx, px + 50, py + 70, 40, 'back', () => L.back(), 'sort_tilbage');
+        KG.putFit(ctx, 'item', { kind: id }, px + 160, py + 70, 90, 90);
+        title(ctx, KG.W / 2, py + 74, c.navn + ': vælg sort', 56);
+        closeBtn(ctx, px + pw - 30, py + 30, L);
+        const x0 = (KG.W - (n * cw + (n - 1) * gap)) / 2, cy = py + 140 + (1 - s) * 40;
+        ctx.save(); ctx.globalAlpha = s;
+        sorts.forEach((so, i) => {
+          const x = x0 + i * (cw + gap), froe = SIM.froeOf(id, so), can = st.moenter >= froe, vare = so.vare || id, udb = sortUdb(id, so), ny = !st.sorter[so.id];
+          ctx.save(); if (!can) ctx.globalAlpha *= 0.45;
+          ui.card(ctx, x, cy, cw, ch, { selected: so === cur, green: false });
+          KG.putFit(ctx, 'item', { kind: vare }, x + cw / 2, cy + 105, 160, 160);
+          ui.text(ctx, x + cw / 2, cy + 220, so.navn, 46, { fill: COL.ink, weight: 700 });
+          /* tid, høst og pris som billeder */
+          ui.timer(ctx, x + cw / 2 - 130, cy + 290, KG.durLabel(SIM.dur(st, id, so.id)));
+          KG.putFit(ctx, 'item', { kind: vare }, x + cw / 2 + 70, cy + 290, 54, 54);
+          ui.text(ctx, x + cw / 2 + 106, cy + 293, 'x ' + udb, 36, { fill: COL.ink, anchor: 'left', weight: 700 });
+          KG.price(ctx, x + cw / 2, cy + 360, { moenter: froe }, 38, { plain: can });
+          KG.lines(ctx, x + cw / 2, cy + 455, so.info, 30, cw - 70, { fill: COL.soft, weight: 500, lh: 1.15 });
+          ctx.restore();
+          if (ny) { ui.badge(ctx, x + cw - 60, cy + 44, 'Ny', 22); KG.putFit(ctx, 'item', { kind: 'kloeverblad' }, x + cw - 60, cy + 104, 50, 50); ui.text(ctx, x + cw - 60, cy + 140, '+' + KG.REGLER.nySort, 24, { fill: COL.ink, weight: 700 }); }
+          KG.Z(x, cy, cw, ch, () => L.pickSort(so), 'sort_' + so.id);
+          KG.btn(ctx, x + 40, cy + 40, 26, 'info', () => KG.say(so.navn + '. ' + so.info + (ny ? ' Første høst giver et kløverblad.' : '')), 'info_' + so.id, { pad: 12 });
+        });
+        ctx.restore();
+      },
+      key(k) {
+        if (k === 'Escape' && !tut()) { if (L.valg) L.back(); else KG.close(L); }
+        else if (L.valg) { const so = KG.SORTER[L.valg][+k - 1]; if (so) L.pickSort(so); }
+        else if (k >= '1' && k <= '5') { const id = (isStrip ? ['blomst'] : KG.CROP_ORDER)[+k - 1]; if (id) L.pick(id); }
+      }
     };
     return L;
   };
+  const minFroe = (id) => { const L = KG.SORTER[id]; return L ? Math.min.apply(null, L.map((so) => SIM.froeOf(id, so))) : KG.CROPS[id].froe; };
+  const minDur = (st, id) => { const L = KG.SORTER[id]; return L ? Math.min.apply(null, L.map((so) => SIM.dur(st, id, so.id))) : SIM.dur(st, id); };
 
   /* ---------- markens status, mens noget vokser ---------- */
   LAG.mark = (id) => {

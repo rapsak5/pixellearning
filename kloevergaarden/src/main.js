@@ -6,7 +6,6 @@
 (() => {
   'use strict';
   const KG = window.KG;
-  KG.frameHooks.push(() => KG.cardPump());
   KG.topDraw = (ctx, t) => { if (KG.scr === 'gaard' && KG.TUT && KG.TUT.active()) KG.TUT.drawTop(ctx, t); };
   KG.onWake = () => { KG.SIM.tick(KG.st, KG.now()); };
   KG.boot();

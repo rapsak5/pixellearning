@@ -200,6 +200,15 @@
     var m = o.maal, n = m.n || 1, v = SIM.opgTal(st, m) - (REL[m.type] ? st.opg.base : 0);
     return { o: o, have: Math.max(0, Math.min(n, v)), n: n, done: v >= n };
   };
+  /* hvornår låses en afgrøde op? Finder opgaven, der giver den.
+     om: antal opgaver til og med den (1 = det er den, man er i gang med) */
+  SIM.cropUnlock = function (st, cropId) {
+    for (var i = 0; i < KG.OPGAVER.length; i++) {
+      var o = KG.OPGAVER[i];
+      if (o.gave && o.gave.afgroede === cropId) return { i: i, o: o, om: Math.max(1, i - st.opg.i + 1), nu: i === st.opg.i, q: i === st.opg.i ? SIM.opgNu(st) : null };
+    }
+    return null;
+  };
   SIM.opgStart = function (st) {
     var o = KG.OPGAVER[st.opg.i];
     st.opg.base = o && REL[o.maal.type] ? SIM.opgTal(st, o.maal) : 0;

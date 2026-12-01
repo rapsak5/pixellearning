@@ -38,7 +38,7 @@
     '6menu': 'Tryk på blomsterne.',
     '6vent': 'Blomster lokker bier og mariehøns til.',
     '6blad': 'Et kløverblad! Tryk og tag det.',
-    '6kort': 'Her er dit første kort.',
+    '6kort': 'Se den lille kløver. Tryk på den, hvis du vil have et spørgsmål.',
     '6slut': 'Sådan passer man en økologisk gård. Nu får du en gave!',
     '7gave': 'Du får Frugthaven i gave. Tryk på pilen.',
     '7plant': 'Tryk på plusset og plant et æbletræ.',
@@ -103,6 +103,7 @@
   };
   T.next = () => {
     if (T.sub === 'ros') { T.wait = 0; set(T.step + 1, 'tap'); }
+    else if (T.sub === 'kort') set(6, 'slut');
     else if (T.sub === 'slut' && T.step === 6) { const st = KG.st; st.omraader.frugthaven = true; st.power.regnsky = Math.max(1, st.power.regnsky); KG.sfx.aaben(); KG.save(); set(7, 'gave'); }
     else if (T.sub === 'slut') T.finish();
   };
@@ -138,7 +139,7 @@
     if (KG.voiceOK()) KG.sayBtn(ctx, bx + bw + 64, by + bh / 2, 44, T.line, 'otto_laes');
     /* syv prikker: hvor langt er vi */
     for (let i = 1; i <= 7; i++) { ctx.fillStyle = i < T.step ? '#6cc94f' : i === T.step ? '#ffc93c' : 'rgba(255,246,224,.6)'; ctx.strokeStyle = '#5a3418'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(bx + 40 + (i - 1) * 38, by - 26, i === T.step ? 15 : 11, 0, 7); ctx.fill(); ctx.stroke(); }
-    if (T.sub === 'ros' || T.sub === 'slut') KG.btn(ctx, bx + bw - 20, by + bh - 10, 54, 'next', () => T.next(), 'tut_videre', { gold: true });
+    if (T.sub === 'ros' || T.sub === 'slut' || T.sub === 'kort') KG.btn(ctx, bx + bw - 20, by + bh - 10, 54, 'next', () => T.next(), 'tut_videre', { gold: true });
     /* lille knap til voksne */
     KG.pillBtn(ctx, KG.LW - 320, 1000, 284, 62, 'Spring over', () => T.skip(), 'spring_over', { gold: false, size: 30 });
   };
@@ -161,6 +162,7 @@
     if (sub === 'bod') return zonePt('saelg');
     if (sub === 'blad') return zonePt('blad0');
     if (sub === 'ros' || sub === 'slut') return zonePt('tut_videre');
+    if (sub === 'kort') return zonePt('kloever0');
     return null;
   };
   T.drawTop = (ctx, t) => { const p = T.target(); if (p) ui.hand(ctx, p[0] + 10, p[1] + 20, 1, t); };

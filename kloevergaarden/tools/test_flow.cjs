@@ -101,21 +101,26 @@ const { setup } = require('./testlib.cjs');
   await sleep(250); await shot(page, tag + '15_saa_traet_jord');
   await tap(page, 'kompost');
   check('kompost løfter den trætte mark', await G(page, 'Math.abs(st.plots[0].soil - 0.5) < 0.001 && st.kompost === 0'));
-  await tap(page, 'saa_korn');
+  await tap(page, 'saa_korn'); await tap(page, 'sort_vaarhvede');
   check('samme afgrøde igen trækker jorden ned', await G(page, "st.plots[0].crop === 'korn' && Math.abs(st.plots[0].soil - 0.2) < 0.001 && st.plots[0].traet === true"));
-  // regnskyen gør alt på Marken klar, og høst alt høster det hele
-  await tap(page, 'plot1'); await waitLayer(page, 'saa');
-  check('så-menuen kan så på alle tomme marker', (await G(page, 'k.zones()')).includes('alle'));
-  await tap(page, 'alle'); await tap(page, 'saa_kloever');
-  check('kløver er sået på de tre tomme marker med ét tryk', await G(page, "[1, 2, 3].every((i) => st.plots[i].crop === 'kloever')"));
+  // regnskyen gør alt på Marken klar. Der er ingen så alt og høst alt: man passer hver mark
+  for (const i of [1, 2, 3]) {
+    await tap(page, 'plot' + i); await waitLayer(page, 'saa');
+    if (i === 1) check('så-menuen har ingen knap til at så på alle marker', !(await G(page, 'k.zones()')).includes('alle'));
+    await tap(page, 'saa_kloever'); await waitFor(page, "window.KG.top() && window.KG.top().valg === 'kloever'", 2000);
+    if (i === 1) { await sleep(250); await shot(page, tag + '15a_vaelg_sort'); check('tryk på kløver åbner et valg mellem sorterne', (await G(page, 'k.zones()')).includes('sort_hvidkloever') && (await G(page, 'k.zones()')).includes('sort_roedkloever')); }
+    await tap(page, 'sort_hvidkloever');
+  }
+  check('kløver er sået på de tre tomme marker, én ad gangen', await G(page, "[1, 2, 3].every((i) => st.plots[i].crop === 'kloever' && st.plots[i].sort === 'hvidkloever')"));
   await T.settle(page);
   await tap(page, 'gave'); check('gaveknappen åbner gaverne', await waitLayer(page, 'power'));
   await sleep(250); await shot(page, tag + '15b_gaver');
   await tap(page, 'brug_regnsky'); await sleep(400);
   check('regnskyen gør alt på Marken klar', await G(page, 'st.power.regnsky === 1 && st.plots.filter((p) => p.crop && k.now() >= p.readyAt).length === 4'));
   await sleep(1200); await shot(page, tag + '15c_regnsky');
-  await tap(page, 'hoest_alt'); await sleep(300);
-  check('Høst alt høster alle marker, der er klar', await G(page, 'st.plots.every((p) => !p.crop)'), await G(page, 'JSON.stringify(st.lager)'));
+  check('der er ingen Høst alt knap', !(await G(page, 'k.zones()')).includes('hoest_alt'));
+  for (const i of [0, 1, 2, 3]) await tap(page, 'klar' + i, 300);
+  check('hver mark høstes for sig', await G(page, 'st.plots.every((p) => !p.crop)'), await G(page, 'JSON.stringify(st.lager)'));
   // zoom og scroll: hjul, træk med én finger, knib med to fingre, knapper
   await T.settle(page);
   const mid = await T.toClient(page, 1100, 560);
@@ -140,11 +145,30 @@ const { setup } = require('./testlib.cjs');
   await tap(page, 'plot1'); await waitLayer(page, 'saa');
   await tap(page, 'info_korn');
   check('i-knappen læser om afgrøden og sorten', /mel og brød/.test(await G(page, 'k.lastSay')) && (await G(page, 'k.layer')) === 'saa');
-  await tap(page, 'sorth_korn');
-  check('pilen skifter sort til spelt', await G(page, "st.valg.korn === 'spelt'"));
-  await sleep(250); await shot(page, tag + '15e_sorter');
-  await tap(page, 'saa_korn');
+  const laast = await page.evaluate(() => window.KG.CROP_ORDER.find((c) => !window.KG.SIM.cropOpen(window.KG.st, c)));
+  if (laast) {
+    await tap(page, 'saa_' + laast, 300);
+    check('en låst afgrøde siger, hvornår den kommer, og menuen bliver', /får du/.test(await G(page, 'k.lastSay')) && (await G(page, 'k.layer')) === 'saa' && !(await G(page, 'window.KG.top().valg')), await G(page, 'k.lastSay'));
+    await sleep(250); await shot(page, tag + '15e_laast');
+  }
+  await tap(page, 'saa_korn'); await waitFor(page, "window.KG.top() && window.KG.top().valg === 'korn'", 2000);
+  await tap(page, 'sort_tilbage');
+  check('tilbage fra sortsvalget viser afgrøderne igen', (await G(page, 'k.zones()')).includes('saa_kartoffel'));
+  await tap(page, 'saa_korn'); await waitFor(page, "window.KG.top() && window.KG.top().valg === 'korn'", 2000);
+  await tap(page, 'info_spelt');
+  check('i-knappen på sorten læser om spelt', /gammel hvedeart/.test(await G(page, 'k.lastSay')));
+  await sleep(250); await shot(page, tag + '15f_sorter');
+  await tap(page, 'sort_spelt');
   check('der sås den valgte sort', await G(page, "st.plots[1].crop === 'korn' && st.plots[1].sort === 'spelt'"));
+  // spørgsmål popper ikke op: de ligger som små kløvere
+  await page.evaluate(() => { window.KG.trigger('traet_jord'); window.KG.trigger('foerste_salg'); });
+  await sleep(600);
+  if (await G(page, 'window.KG.cardQueue.length > 0')) {
+    check('et nyt spørgsmål popper ikke op, men ligger som en lille kløver', (await G(page, 'k.layer')) === '' && (await G(page, "k.pt('kloever0') !== null")));
+    await sleep(200); await shot(page, tag + '15g_kloever');
+    await tap(page, 'kloever0');
+    check('tryk på kløveren åbner spørgsmålet', await waitLayer(page, 'vidste'));
+  }
   await T.settle(page);
   await T.settle(page);
   check('træt jord udløser et Vidste du-kort (hvis der er et)', true, T.cards.join(', '));

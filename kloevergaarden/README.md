@@ -11,13 +11,14 @@ Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 1. Bredformat: den logiske bredde følger telefonen (1920 til 2400 x 1080). Gården fylder hele bredden. Startskærm, figurbygger, kort og menuer står i midten, og baggrunden spejles ud i siderne, så der ikke er sorte kanter.
 2. Startskærm A med profilkort, figurbygger med navn og gårdnavn.
 3. Øvebanen med Ormen Otto i syv trin. Trin 7: Otto giver Frugthaven i gave, man planter et æbletræ, bruger en regnsky og plukker æbler. Bagefter en kurv med gaver (2 regnskyer, 1 kartoffelkasse, 1 Ottos bog).
-4. Marken: 16 marker (4 fra start, resten købes med plus) og tre blomsterstriber (én fra start). Så på én eller alle tomme marker. Høst alt.
+4. Marken: 16 marker (4 fra start, resten købes med plus) og tre blomsterstriber (én fra start). Hver mark sås og høstes for sig (ingen så alt og høst alt fra v0.6: pasningen og udvidelserne er grunden til at komme tilbage). Låste afgrøder viser, hvor mange opgaver der er til, og hvilken opgave der låser dem op.
 5. Frugthaven: otte træer rundt om bistadet, to sorter. Bestøvning vises med tre bier.
 6. Skovkanten: høns spiser hvede og giver æg, køer spiser kløver og giver mælk og gødning. Dødt ved og insekthotel giver kløverblade.
 7. Ottos opgaver øverst til venstre: 27 opgaver i træk med gaver (mønter, kløverblade, powerups og nye afgrøder).
 8. Gaver (powerups): regnsky (alt i området bliver klar), kartoffelkasse (ti kartofler), Ottos bog (et nyt Vidste du-kort).
 9. Zoom og scroll (v0.5): knib med to fingre, hjul eller lupknapperne zoomer (1 til 2,4 gange). Er der zoomet ind, scroller én finger. Ved zoom 1 skifter swipe område som før. Hvert område husker sin zoom. Øvebanen står altid på zoom 1.
-10. Sorter (v0.5): hver afgrøde på Marken har to sorter (pilene på kortet i så-menuen). Første høst af en ny sort giver et kløverblad. Mange sorter på Marken på én gang giver færre bladlus (mangfoldighed, vist med blomster øverst til venstre).
+11. Spørgsmål (v0.6): Vidste du-kortene popper ikke op. De ligger som små kløvere med spørgsmålstegn i græsset (højst tre), og man trykker på dem, når man har lyst. Ottos bog åbner et kort med det samme, fordi man selv har valgt den. I øvebanen peger hånden på kløveren, og pilen springer over.
+10. Sorter (v0.5): hver afgrøde på Marken har to sorter (tryk på afgrøden i så-menuen, og vælg så sort på to store kort med tid, høst, pris og info). Første høst af en ny sort giver et kløverblad. Mange sorter på Marken på én gang giver færre bladlus (mangfoldighed, vist med blomster øverst til venstre).
 11. Info (v0.5): i-knappen på hvert kort læser om afgrøden og sorten, fx at kløver gør træt jord stærk igen, og at kartofler giver mere mad pr. kvadratmeter end korn.
 12. Bærbuske (v0.5): seks pladser i Frugthaven til ribs, solbær, stikkelsbær og hindbær. Bistadet giver fuld høst.
 13. Gårdbutikken sælger én vare eller alt. Butikken sælger ting, tøj og powerups for mønter og kløverblade. Intet koster kroner.
