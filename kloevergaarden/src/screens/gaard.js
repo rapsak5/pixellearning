@@ -86,10 +86,10 @@
   };
   function drawTip(ctx, t) {
     const T = G.tipNu; if (!T) return;
-    const a = Math.min(1, T.t * 4, (T.dur - T.t) * 3), lines = KG.wrap(ctx, T.text, 38, 640), bw = 720, bh = 50 + lines.length * 48, bx = 330, by = 1040 - bh - 70;
+    const a = Math.min(1, T.t * 4, (T.dur - T.t) * 3), lines = KG.wrap(ctx, T.text, 38, 640), bw = 720, bh = 50 + lines.length * 48, bx = 520, by = 1040 - bh - 70;
     ctx.save(); ctx.globalAlpha = Math.max(0, a);
-    KG.putH(ctx, 'otto', { hat: KG.XMAS ? 'nisse' : 'straa' }, 230, 1000 + Math.sin(t * 2.4) * 5, 220, { rot: Math.sin(t * 1.7) * 0.03 });
-    ui.bubble(ctx, bx, by, bw, bh, lines, { tail: [300, by + bh - 50], size: 38 });
+    KG.putH(ctx, 'otto', { hat: KG.XMAS ? 'nisse' : 'straa' }, 420, 1000 + Math.sin(t * 2.4) * 5, 220, { rot: Math.sin(t * 1.7) * 0.03 });
+    ui.bubble(ctx, bx, by, bw, bh, lines, { tail: [490, by + bh - 50], size: 38 });
     ctx.restore();
     KG.Z(bx, by, bw, bh, () => { KG.sfx.tap(); T.t = Math.max(T.t, T.dur - 0.35); }, 'tip_luk');
   }
@@ -169,6 +169,40 @@
     const r = SIM.compost(KG.st, id); if (!r.ok) { KG.sfx.laast(); return r; }
     const c = center(KG.FIELD.plots[id]); KG.sfx.saa(); FX.text(c[0], c[1] - 130, 'Kompost. Jorden får det bedre', { size: 36, fill: '#e9d2a8', dur: 2 }); KG.save(); return r;
   };
+  /* ---------- træk for at så og høste (v0.7, som i Hay Day og Township) ----------
+     Pres på en moden mark og træk: seglen høster alle modne marker, fingeren passerer.
+     Træk et frø ud af så-menuen: det sår alle tomme marker, fingeren passerer. */
+  G.plotAt = (x, y) => {
+    if (areaId() !== 'marken' || G.slide) return -1;
+    setIso('marken');
+    const F = KG.FIELD, ps = F.plots.slice().sort((a, b) => (b.gx + b.gy + b.d) - (a.gx + a.gy + a.d));
+    for (const d of ps) if (ISO.hit(x, y, d.gx, d.gy, d.w, d.d, 0.06)) return d.id;
+    return -1;
+  };
+  G.drag = null;
+  G.dragStart = (mode, o) => { G.drag = Object.assign({ mode, n: 0, x: 0, y: 0, sagt: false }, o || {}); };
+  G.dragMove = (x, y) => {
+    const d = G.drag; if (!d) return;
+    d.x = x; d.y = y; d.moved = true;
+    const id = G.plotAt(x, y); if (id < 0) return;
+    const st = KG.st, p = st.plots[id]; if (!p.open) return;
+    if (d.mode === 'hoest') { if (p.crop && KG.now() >= p.readyAt) { const r = G.harvest(id); if (r && r.ok) d.n++; } }
+    else if (d.mode === 'saa' && !p.crop) {
+      if (d.sort) st.valg[d.crop] = d.sort;
+      const r = SIM.canSow(st, id, d.crop);
+      if (r.ok) { if (G.sow(id, d.crop).ok) d.n++; }
+      else if (r.why === 'raad' && !d.sagt) { d.sagt = true; KG.say('Du har ikke mønter nok til flere.'); }
+    }
+  };
+  G.dragEnd = () => { const d = G.drag; G.drag = null; if (d && d.n) KG.save(); };
+  function drawDrag(ctx, t) {
+    const d = G.drag; if (!d || !d.moved) return;
+    ctx.save(); ctx.translate(d.x + 40, d.y - 70); ctx.rotate(Math.sin(t * 10) * 0.12);
+    if (d.mode === 'hoest') KG.putFit(ctx, 'icon', { kind: 'harvest' }, 0, 0, 120, 120);
+    else KG.putFit(ctx, 'item', { kind: d.crop }, 0, 0, 110, 110);
+    ctx.restore();
+  }
+
   G.tapPlot = (id) => {
     const st = KG.st, p = st.plots[id];
     if (!p.open) { if (tut()) { KG.sfx.laast(); return; } KG.sfx.tap(); KG.open(KG.LAG.koebMark('plot', id)); return; }
@@ -343,7 +377,6 @@
       R.plotItems(items, d, 0.8, v.on ? 'blomst' : null, v.stage, false, t, d.id + 7);
       if (v.bloom) { R.flyers(items, 'bee', SIM.has(st, 'bistade') ? 3 : 2, d.gx + d.w / 2, d.gy + d.d / 2, 2.2, t, d.id * 5 + 1); R.flyers(items, 'butterfly', 2, d.gx + d.w / 2, d.gy + d.d / 2, 2.6, t * 0.7, d.id * 9 + 2); }
     });
-    items.push({ n: 'stall', p: {}, gx: 10.2, gy: 2.6 });
     items.push({ n: 'haybale', p: {}, gx: 10.4, gy: 5.4 }, { n: 'haybale', p: {}, gx: 10.9, gy: 5.7 });
     if (SIM.has(st, 'kompost')) items.push({ n: 'compost', p: {}, gx: 10.6, gy: 7.6 });
     if (SIM.has(st, 'bistade')) { items.push({ n: 'beehive', p: {}, gx: -1.4, gy: 9.4 }); R.flyers(items, 'bee', 2, -1.2, 9.6, 0.5, t * 1.2, 31); }
@@ -578,7 +611,9 @@
       if (f.hop > 0) f.hop = Math.max(0, f.hop - dt * 2.4);
       if (f.wave > 0) f.wave -= dt;
       if (G.rain > 0) G.rain -= dt;
-      if (G.slide) { G.slide.t += dt / 0.42; if (G.slide.t >= 1) { G.area = G.slide.to; G.slide = null; const h = HOME[areaId()]; G.farmer.gx = G.farmer.tx = h[0]; G.farmer.gy = G.farmer.ty = h[1]; if (tut()) KG.TUT.on('area', areaId()); } }
+      if (G.slide && G.slide.hand) { /* fingeren holder gården */ }
+      else if (G.slide && G.slide.back) { G.slide.t -= dt / 0.3; if (G.slide.t <= 0) G.slide = null; }
+      else if (G.slide) { G.slide.t += dt / (G.slide.fra ? 0.3 * (1 - G.slide.fra) + 0.05 : 0.42); if (G.slide.t >= 1) { G.area = G.slide.to; G.slide = null; const h = HOME[areaId()]; G.farmer.gx = G.farmer.tx = h[0]; G.farmer.gy = G.farmer.ty = h[1]; if (tut()) KG.TUT.on('area', areaId()); } }
       if (G.bump) { G.bump *= Math.pow(0.001, dt); if (Math.abs(G.bump) < 0.004) G.bump = 0; }
       G.dirty += dt; if (G.dirty > 6) { G.dirty = 0; KG.save(); }
       /* knapperne zoomer blødt mod et mål */
@@ -604,9 +639,9 @@
       R.groundCam(ctx, cam(areaId()));
       const st = KG.st, inTut = tut(), LW = KG.LW;
       if (G.slide) {
-        const e = KG.ease(G.slide.t), off = e * LW * G.slide.dir;
-        ctx.save(); ctx.translate(-off, 0); drawArea(ctx, t, G.slide.from, false); ctx.restore();
-        ctx.save(); ctx.translate(LW * G.slide.dir - off, 0); drawArea(ctx, t, G.slide.to, false); ctx.restore();
+        const sl = G.slide, e = sl.drag ? sl.t : KG.ease(sl.t), off = e * LW * sl.dir;
+        ctx.save(); ctx.translate(-off, 0); drawArea(ctx, t, sl.from, false); ctx.restore();
+        if (sl.ok !== false) { ctx.save(); ctx.translate(LW * sl.dir - off, 0); drawArea(ctx, t, sl.to, false); ctx.restore(); }
       } else { ctx.save(); ctx.translate(-G.bump * 300, 0); drawArea(ctx, t, G.area, true); ctx.restore(); }
       R.snow(ctx, t);
       if (G.rain > 0) rain(ctx, t);
@@ -623,10 +658,24 @@
         ctx.fillStyle = '#7fb6ff'; ctx.beginPath(); ctx.roundRect(hx + 86, hy + 26, Math.max(18, 190 * nf.frac), 18, 9); ctx.fill();
         KG.Z(hx, hy, 300, 70, () => { KG.sfx.tap(); const nx = KG.NIVEAU[nf.niveau + 1]; KG.say('Niveau ' + nf.niveau + '. Alt, du gør på gården, giver erfaring.' + (nx && nx.afgroede ? ' På næste niveau får du ' + KG.CROPS[nx.afgroede].navn.toLowerCase() + '.' : '')); }, 'niveau');
       }
-      const area = KG.AREA[LIST[G.slide ? G.slide.to : G.area]], here = !G.slide ? areaId() : null;
+      const vis = G.slide ? (G.slide.t > 0.5 && G.slide.ok !== false ? G.slide.to : G.slide.from) : G.area, area = KG.AREA[LIST[vis]], here = !G.slide ? areaId() : null;
       ui.sign(ctx, LW / 2, 78, area.navn, 46, { rope: true });
       KG.soundBtn(ctx, POS.sound[0], POS.sound[1], 56);
       KG.btn(ctx, POS.pause[0], POS.pause[1], 56, 'pause', () => KG.open(KG.LAG.pause()), 'pause');
+      if (!inTut) {
+        /* julekalender i december, og en lyskæde med en pære pr. åbnet låge */
+        const jl = SIM.julLaager(st, KG.now());
+        if (jl) {
+          const nk = jl.filter((l) => l.kan).length;
+          KG.btn(ctx, POS.gave[0] + 150, POS.gave[1], 58, 'gave', () => KG.open(KG.LAG.jul()), 'jul', { gold: nk > 0, badge: nk || 0 });
+          const n = st.jul.aabnet.length;
+          if (n) { ctx.save(); ctx.strokeStyle = '#3d5a2a'; ctx.lineWidth = 4; ctx.beginPath(); for (let i = 0; i <= 24; i++) { const x = 650 + i * (LW - 1300) / 24, y = 14 + Math.sin(i * 1.3) * 6 + (i % 2) * 10; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke();
+            const cols = ['#ff5a4a', '#ffd34d', '#59c3ff', '#7be07b'];
+            for (let i = 0; i < 24; i++) { const x = 650 + (i + 0.5) * (LW - 1300) / 24, y = 26 + Math.sin(i * 1.3) * 6 + (i % 2) * 6, on = i < n; ctx.fillStyle = on ? cols[i % 4] : 'rgba(255,255,255,.25)'; if (on) { ctx.shadowColor = cols[i % 4]; ctx.shadowBlur = 14 + Math.sin(t * 3 + i) * 6; } ctx.beginPath(); ctx.ellipse(x, y, 8, 11, 0, 0, 7); ctx.fill(); ctx.shadowBlur = 0; }
+            ctx.restore(); }
+        }
+      }
+      if (!inTut) { SIM.bestTjek(st); const nk = st.best.filter(SIM.bestKlar).length; KG.btn(ctx, POS.sell[0], POS.sell[1], 66, 'opgave', () => KG.open(KG.LAG.bestil()), 'bestil', { gold: nk > 0, badge: nk || 0 }); }
       const pw = KG.POWER_ORDER.reduce((a, k) => a + (st.power[k] || 0), 0);
       if (!inTut || KG.TUT.show('gave')) KG.btn(ctx, POS.gave[0], POS.gave[1], 62, 'gave', () => KG.open(KG.LAG.power()), 'gave', { gold: pw > 0, badge: pw || 0 });
       if (!inTut) {
@@ -652,7 +701,8 @@
         if (G.area > 0 && (!inTut || KG.TUT.allow('go', -1))) KG.btn(ctx, 76, 600, 50, 'back', () => G.go(-1), 'venstre');
         if (G.area < LIST.length - 1 && (!inTut || KG.TUT.allow('go', 1))) KG.btn(ctx, LW - 76, 600, 50, 'next', () => G.go(1), 'hoejre');
       }
-      if (!inTut) for (let i = 0; i < LIST.length; i++) { ctx.fillStyle = i === (G.slide ? G.slide.to : G.area) ? '#fff6e0' : 'rgba(255,246,224,.45)'; ctx.beginPath(); ctx.arc(LW / 2 + (i - 1) * 44, 1046, i === G.area ? 13 : 9, 0, 7); ctx.fill(); }
+      if (!inTut) for (let i = 0; i < LIST.length; i++) { ctx.fillStyle = i === vis ? '#fff6e0' : 'rgba(255,246,224,.45)'; ctx.beginPath(); ctx.arc(LW / 2 + (i - 1) * 44, 1046, i === G.area ? 13 : 9, 0, 7); ctx.fill(); }
+      drawDrag(ctx, t);
       if (KG.TUT && inTut) KG.TUT.draw(ctx, t);
       else drawTip(ctx, t);
       FX.draw(ctx);
@@ -675,9 +725,36 @@
       const f = ISO.iso(G.farmer.gx, G.farmer.gy); if (Math.abs(x - f[0]) < 70 && y > f[1] - 200 && y < f[1] + 20) { G.farmer.wave = 1.4; G.farmer.hop = 1; KG.sfx.tap(); KG.say('Hej!'); }
     },
     swipe(dir) { G.go(dir); },
+    /* træk for at høste: pres på en moden mark */
+    press(x, y) {
+      if (tut() || G.slide) return false;
+      const id = G.plotAt(x, y); if (id < 0) return false;
+      const st = KG.st, p = st.plots[id];
+      if (p.open && p.crop && KG.now() >= p.readyAt) { G.dragStart('hoest'); return true; }
+      return false;
+    },
+    toolMove(x, y) { G.dragMove(x, y); },
+    toolEnd() { G.dragEnd(); },
     /* zoom og scroll */
-    canDrag() { return !tut() && !G.slide && cam(areaId()).z > 1.01; },
-    drag(dx, dy) { const c = cam(areaId()); if (c === TUTCAM) return; c.tz = null; c.cx -= dx / c.z; c.cy -= dy / c.z; clampCam(c); },
+    /* gården er ét sammenhængende kort: ved zoom 1 følger den fingeren fra område til område (v0.7) */
+    canDrag() { return !tut() && (!G.slide || G.slide.hand) && !G.drag; },
+    dragEnd() {
+      const sl = G.slide; if (!sl || !sl.hand) return;
+      sl.hand = false;
+      if (!sl.ok || sl.t < 0.18) { sl.back = true; if (!sl.ok) G.bump = 0; }
+      else { sl.fra = sl.t; KG.sfx.tap(); KG.say(KG.AREA[LIST[sl.to]].navn); }
+    },
+    drag(dx, dy) {
+      const c = cam(areaId()); if (c === TUTCAM) return;
+      if (c.z > 1.01 && !G.slide) { c.tz = null; c.cx -= dx / c.z; c.cy -= dy / c.z; clampCam(c); return; }
+      /* zoom 1: træk hen til nabo-området. Ingen nabo: gården giver lidt efter og fjedrer tilbage */
+      let sl = G.slide;
+      if (!sl) { if (Math.abs(dx) < 1) return; const dir = dx < 0 ? 1 : -1, to = G.area + dir; sl = G.slide = { from: G.area, to: Math.max(0, Math.min(LIST.length - 1, to)), t: 0, dir, hand: true, drag: true, ok: to >= 0 && to < LIST.length }; }
+      if (!sl.hand) return;
+      sl.t = Math.max(0, Math.min(1, sl.t - dx * sl.dir / KG.LW));
+      if (!sl.ok) { sl.t = Math.min(sl.t, 0.08); }
+      if (sl.t <= 0 && !sl.ok) { G.slide = null; }
+    },
     pinch(f, x, y) { if (tut() || G.slide) return; CAM[areaId()].tz = null; G.zoomAt(x, y, f); },
     wheel(dy, x, y) { if (tut() || G.slide) return; CAM[areaId()].tz = null; G.zoomAt(x, y, Math.exp(-dy * 0.0015)); },
     key(k) {

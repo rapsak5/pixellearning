@@ -306,6 +306,49 @@ const { setup } = require('./testlib.cjs');
   await tap(page, 'klar'); check('og kan stadig spilles', await waitScr(page, 'gaard'));
   await sleep(500);
 
+  await page.close();
+
+  // ---------- F: v0.7: træk for at så og høste, bestillinger, julekalender, ét kort ----------
+  page = await T.newPage('?jul=0', { save: base({ moenter: 2000, plots: [plot(), plot(), plot(), plot()] }) });
+  await toFarm(page); await sleep(500);
+  const plotC = async (i) => page.evaluate((n) => window.KG.G.plotPt(n), i);
+  const dragPath = async (pts) => {
+    const c = []; for (const q of pts) c.push(await T.toClient(page, q[0], q[1]));
+    await page.touchscreen.touchStart(c[0].x, c[0].y); await sleep(30);
+    for (let i = 1; i < c.length; i++) for (let k = 1; k <= 8; k++) { await page.touchscreen.touchMove(c[i - 1].x + (c[i].x - c[i - 1].x) * k / 8, c[i - 1].y + (c[i].y - c[i - 1].y) * k / 8); await sleep(12); }
+    await page.touchscreen.touchEnd(); await sleep(300);
+  };
+  await tap(page, 'plot0'); await waitLayer(page, 'saa');
+  await tap(page, 'saa_kloever'); await waitFor(page, "window.KG.top() && window.KG.top().valg === 'kloever'", 2000);
+  const sk = await G(page, "(() => { const z = k.zones().length; const zz = window.KG.zones().find((x) => x.name === 'sort_hvidkloever'); return [zz.x + zz.w / 2 + zz.ox, zz.y + zz.h / 2]; })()");
+  await dragPath([sk, await plotC(1), await plotC(2), await plotC(3)]);
+  check('et frø trukket ud af menuen sår alle tomme marker, fingeren passerer', await G(page, "[0, 1, 2, 3].every((i) => st.plots[i].crop === 'kloever') && k.layer === ''"), await G(page, 'JSON.stringify(st.plots.slice(0, 4).map((p) => p.crop))'));
+  await page.evaluate(() => { window.KG.st.plots.slice(0, 4).forEach((p) => { p.readyAt = window.KG.now() - 1; p.lusAt = 0; }); });
+  await sleep(300); await shot(page, tag + '70_klar_til_seglen');
+  const t0 = await G(page, 'st.tael.hoest_kloever || 0');
+  await dragPath([await plotC(0), await plotC(1), await plotC(2), await plotC(3)]);
+  check('seglen høster alle modne marker, fingeren passerer', await G(page, `[0, 1, 2, 3].every((i) => !st.plots[i].crop) && st.tael.hoest_kloever >= ${t0} + 16`));
+  await T.settle(page);
+  await tap(page, 'bestil'); check('tavlen med bestillinger åbner', await waitLayer(page, 'bestil'));
+  await page.evaluate(() => { const st = window.KG.st, b = st.best[0]; for (const k in b.varer) b.har[k] = b.varer[k]; });
+  await sleep(250); await shot(page, tag + '71_bestillinger');
+  const m1 = await G(page, 'st.moenter');
+  await tap(page, 'lever_0'); check('en fuld seddel kan leveres for mønter', await G(page, `st.moenter > ${m1} && st.tael.lever === 1`));
+  await tap(page, 'luk');
+  if (new Date().getMonth() === 11) {
+    await tap(page, 'jul'); check('julekalenderen åbner i december', await waitLayer(page, 'jul'));
+    await sleep(250); await shot(page, tag + '72_julekalender');
+    await tap(page, 'laage_1'); check('låge 1 kan åbnes', await G(page, 'st.jul.aabnet.includes(1)'));
+    await tap(page, 'luk');
+  }
+  await T.settle(page);
+  const mid2 = 1100;
+  await swipe(page, mid2, 640, -300, 0, 12);
+  check('et kort træk følger fingeren, men gården fjedrer tilbage', await waitFor(page, 'k.area === 0 && !k.sliding', 3000));
+  await swipe(page, 1500, 640, -900, 0, 16);
+  check('et langt træk flytter gården hen til næste område', await waitFor(page, 'k.area === 1 && !k.sliding', 3000));
+  await sleep(300); await shot(page, tag + '73_frugthaven_efter_traek');
+
   // ---------- tekster ----------
   const texts = (await G(page, 'k.texts()')).concat(await G(page, 'k.said'));
   const bad = texts.filter((t) => /[—–]| - /.test(t));

@@ -8,6 +8,10 @@
    flytter en finger i stedet billedet med drag(dx, dy).
    To fingre: pinch(faktor, x, y) og drag med midtpunktet.
    Hjul: wheel(dy, x, y).
+   Redskab (v0.7, træk for at så og høste som i Hay Day): har det øverste lag
+   eller skærmen press(x, y), og svarer den sand, følger redskabet fingeren:
+   toolMove(x, y) mens den flytter sig, toolEnd(x, y, flyttet) til sidst.
+   Flyttes fingeren ikke, er det et almindeligt tryk.
    ============================================================ */
 (() => {
   'use strict';
@@ -25,7 +29,9 @@
       pinch = two();
       if (ptr) { ptr.moved = true; ptr.swiped = true; }       // to fingre er aldrig et tryk eller et swipe
     } else if (pts.size === 1) {
-      ptr = KG.ptr = { id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y, lx: p.x, ly: p.y, moved: false, swiped: false, dragging: false };
+      ptr = KG.ptr = { id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y, lx: p.x, ly: p.y, moved: false, swiped: false, dragging: false, tool: null };
+      const top = KG.top(), S = KG.cur(), T = top ? (top.press ? top : null) : (S.press ? S : null);
+      if (T && !KG.fading && !KG.portrait && T.press(p.x, p.y)) ptr.tool = T;
     }
     e.preventDefault();
   }, { passive: false });
@@ -43,6 +49,7 @@
     const dx = p.x - ptr.x0, dy = p.y - ptr.y0;
     ptr.x = p.x; ptr.y = p.y;
     if (Math.hypot(dx, dy) > SLOP) ptr.moved = true;
+    if (ptr.tool) { if (ptr.moved && ptr.tool.toolMove) ptr.tool.toolMove(p.x, p.y); e.preventDefault(); return; }
     if (!ptr.swiped && S.canDrag && S.canDrag() && !KG.top()) {
       /* zoomet ind: fingeren flytter billedet */
       if (ptr.moved) { ptr.dragging = true; S.drag(p.x - ptr.lx, p.y - ptr.ly); }
@@ -55,10 +62,12 @@
     if (pts.size < 2) pinch = null;
     if (!ptr || e.pointerId !== ptr.id) return;
     const p = ptr; ptr = KG.ptr = null;
+    if (p.tool && p.tool.toolEnd) p.tool.toolEnd(p.x, p.y, p.moved);
+    if (p.dragging) { const S = KG.cur(); if (S.dragEnd) S.dragEnd(); }
     if (!p.swiped && !p.moved) KG.tap(p.x0, p.y0);
   };
   addEventListener('pointerup', up);
-  addEventListener('pointercancel', (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (ptr && e.pointerId === ptr.id) ptr = KG.ptr = null; });
+  addEventListener('pointercancel', (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (ptr && e.pointerId === ptr.id) { if (ptr.tool && ptr.tool.toolEnd) ptr.tool.toolEnd(ptr.x, ptr.y, ptr.moved); ptr = KG.ptr = null; } });
   addEventListener('wheel', (e) => {
     const S = KG.cur(); if (!S.wheel || KG.fading || KG.portrait) return;
     const p = KG.logical(e); S.wheel(e.deltaY * (e.deltaMode === 1 ? 30 : 1), p.x, p.y); e.preventDefault();

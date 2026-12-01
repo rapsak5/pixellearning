@@ -36,6 +36,8 @@ function act(s, now, log, lang) {
   for (const id in s.dyr) if (SIM.flokView(s, id, now).state === 'klar') { SIM.collect(s, id, now); return 'saml ' + id; }
   for (let i = 0; i < s.strips.length; i++) if (SIM.stripBlade(s, s.strips[i], now) > 0) { SIM.claimStrip(s, i, now); return 'blad'; }
   for (const k of ['log', 'hotel']) if (SIM.vedBlade(s, k, now) > 0) { SIM.claimVed(s, k, now); return 'ved'; }
+  /* 2b lever fulde bestillinger */
+  SIM.bestTjek(s); for (let i = 0; i < s.best.length; i++) if (SIM.bestKlar(s.best[i])) { SIM.lever(s, i); return 'lever'; }
   /* 3 fodr: foderet koster mønter, så kun når der er rigeligt */
   for (const id in s.dyr) { const v = SIM.flokView(s, id, now); if (v.state === 'sulten' && s.moenter > 3 * SIM.foderPris(s, id)) { SIM.feed(s, id, now); return 'fodr ' + id; } }
   /* 4 (der er ingen gårdbutik: alt sælges direkte ved høst) */

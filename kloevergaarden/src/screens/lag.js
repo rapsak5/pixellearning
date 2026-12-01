@@ -42,6 +42,31 @@
         const r = KG.G.sow(target.id, id); if (r.ok) KG.close(L);
       },
       back() { L.valg = null; L.info = null; KG.say('Hvad vil du så?'); },
+      /* træk et frø ud af menuen og hen over markerne (sortskortet eller afgrødens kort) */
+      press(x, y) {
+        if (tut() || isStrip) return false;
+        const st = KG.st, zs = KG.zones();
+        for (let i = zs.length - 1; i >= 0; i--) {
+          const z = zs[i], lx = x - (z.ox || 0); if (lx < z.x || lx >= z.x + z.w || y < z.y || y >= z.y + z.h) continue;
+          let crop = null, so = null;
+          if (L.valg && z.name.startsWith('sort_') && KG.SORT[z.name.slice(5)]) { so = KG.SORT[z.name.slice(5)]; crop = so.crop; }
+          else if (!L.valg && z.name.startsWith('saa_')) { crop = z.name.slice(4); so = SIM.valgtSort(st, crop); }
+          if (!crop || !KG.SORTER[crop] || !SIM.cropOpen(st, crop) || st.moenter < SIM.froeOf(crop, so)) return false;
+          L.trak = { crop, so, i: false }; return true;
+        }
+        return false;
+      },
+      toolMove(x, y) {
+        const d = L.trak; if (!d) return;
+        if (!d.i) {
+          d.i = true; const st = KG.st; st.valg[d.crop] = d.so.id;
+          KG.G.dragStart('saa', { crop: d.crop, sort: d.so.id });
+          if (KG.G.sow(target.id, d.crop).ok) KG.G.drag.n++;
+          KG.close(L);
+        }
+        KG.G.dragMove(x, y);
+      },
+      toolEnd() { if (L.trak && L.trak.i) KG.G.dragEnd(); L.trak = null; },
       showInfo(id) { L.info = id; KG.say(isStrip ? KG.CROPS.blomst.navn + '. ' + KG.CROPS.blomst.info : KG.CROPS[id].navn + '. ' + KG.CROPS[id].info); },
       draw(ctx, t) { if (L.valg) L.drawSort(ctx, t); else L.drawCrops(ctx, t); },
       drawCrops(ctx, t) {
@@ -97,7 +122,7 @@
         if (!tut()) {
           if (L.info && (isStrip || SIM.cropOpen(st, L.info))) KG.lines(ctx, KG.W / 2, iy, KG.CROPS[L.info].info, 32, pw - 120, { fill: COL.ink, weight: 500, lh: 1.15 });
           else if (L.info) KG.lines(ctx, KG.W / 2, iy, unlockTxt(st, L.info).say, 32, pw - 120, { fill: COL.ink, weight: 500, lh: 1.15 });
-          else ui.text(ctx, KG.W / 2, iy, 'Tryk på i for at høre om afgrøden.', 32, { fill: COL.soft, weight: 500 });
+          else ui.text(ctx, KG.W / 2, iy, 'Tryk på i for at høre om afgrøden. Træk et frø hen over markerne for at så flere.', 32, { fill: COL.soft, weight: 500 });
         }
         if (!isStrip && !tut() && st.kompost > 0) {
           const p = st.plots[target.id], ok = p.soil < 1;
@@ -674,7 +699,7 @@
     return L;
   };
 
-  /* ---------- Ottos daglige gave med stribe ---------- */
+  /* ---------- Ottos daglige gave (ingen stribe) ---------- */
   const gaveArt = (v) => (v.power ? { name: 'item', params: { kind: Object.keys(v.power)[0] } } : v.blade && !v.moenter ? { name: 'item', params: { kind: 'kloeverblad' } } : { name: 'item', params: { kind: 'coin' } });
   const gaveTxt = (v) => { const p = []; if (v.moenter) p.push(KG.fmt(v.moenter) + ' mønter'); if (v.blade) p.push(v.blade + ' kløverblad' + (v.blade > 1 ? 'e' : '')); if (v.power) for (const k in v.power) p.push(v.power[k] + ' ' + KG.POWER[k].navn.toLowerCase()); return p.join(', '); };
   LAG.dagsgave = () => {
@@ -684,7 +709,7 @@
       enter() {
         if (!g) { KG.close(L); return; }
         KG.sfx.blad();
-        KG.say('Ottos gave til dig. Dag ' + g.dag + ' af 14.' + (g.dag === 14 ? ' Fjorten dage i træk! Her er den store gave.' : ' Kommer du fjorten dage i træk, får du en stor gave.'));
+        KG.say('Ottos gave til dig. Tak, fordi du kigger forbi gården.');
       },
       tag() {
         if (L.taget) { KG.close(L); return; }
@@ -700,25 +725,100 @@
         KG.dim(ctx, 0.55 * s, () => L.tag()); ctx.globalAlpha = s;
         ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
         ui.ribbon(ctx, KG.W / 2, py + 6, 'Ottos gave', 50);
-        /* striben: 14 bokse, dagene man har fået, dagen i dag og den store gave */
-        const bw = 92, gap = 10, x0 = (KG.W - (14 * bw + 13 * gap)) / 2, by = py + 120;
-        for (let i = 1; i <= 14; i++) {
-          const x = x0 + (i - 1) * (bw + gap), done = i < g.dag || (L.taget && i === g.dag), nu = i === g.dag, v = KG.DAGSGAVER[i - 1];
-          ui.card(ctx, x, by, bw, 120, { selected: nu, green: done });
-          KG.putFit(ctx, i === 14 ? 'icon' : 'item', i === 14 ? { kind: 'gave' } : gaveArt(v).params, x + bw / 2, by + 52, i === 14 || v.stor ? 72 : 54, i === 14 || v.stor ? 72 : 54, { alpha: done ? 0.45 : 1 });
-          ui.text(ctx, x + bw / 2, by + 104, String(i), 24, { fill: COL.soft, weight: 700 });
-          if (done) KG.putFit(ctx, 'icon', { kind: 'check' }, x + bw - 20, by + 18, 36, 36);
-        }
         /* dagens gave stort */
-        const v = g.gave, cy = by + 300;
+        const v = g.gave, cy = py + 330;
         KG.putFit(ctx, g.dag === 14 ? 'icon' : gaveArt(v).name, g.dag === 14 ? { kind: 'gave' } : gaveArt(v).params, KG.W / 2, cy, 200 * (1 + Math.sin(t * 3) * 0.03), 200);
-        KG.lines(ctx, KG.W / 2, cy + 150, (g.dag === 14 ? 'Den store gave: ' : 'Dag ' + g.dag + ': ') + gaveTxt(v), 40, pw - 200, { fill: COL.ink, weight: 700 });
-        ui.text(ctx, KG.W / 2, cy + 215, g.dag === 14 ? 'Fjorten dage i træk!' : 'Fjorten dage i træk giver en stor gave', 32, { fill: COL.soft, weight: 600 });
+        KG.lines(ctx, KG.W / 2, cy + 170, gaveTxt(v), 44, pw - 200, { fill: COL.ink, weight: 700 });
+        ui.text(ctx, KG.W / 2, cy + 240, 'Én gave hver dag, du kigger forbi', 32, { fill: COL.soft, weight: 600 });
         KG.pillBtn(ctx, KG.W / 2 - 230, py + ph - 130, 460, 100, L.taget ? 'Videre' : 'Tag gaven', () => L.tag(), L.taget ? 'dagsgave_videre' : 'dagsgave_tag', { gold: true, size: 46, art: { name: 'icon', params: { kind: L.taget ? 'next' : 'gave' } } });
         ctx.globalAlpha = 1;
         FX.draw(ctx);
       },
       key(k) { if (k === 'Escape' || k === 'Enter') L.tag(); }
+    };
+    return L;
+  };
+
+  /* ---------- bestillinger: sedler, der fyldes, når man høster ---------- */
+  LAG.bestil = () => {
+    const L = {
+      name: 'bestil',
+      enter() { SIM.bestTjek(KG.st); const n = KG.st.best.filter(SIM.bestKlar).length; KG.say('Bestillinger. Det, du høster, tæller med på sedlerne.' + (n ? ' En seddel er fuld. Tryk på lever.' : '')); },
+      lever(i) {
+        const st = KG.st, r = SIM.lever(st, i); if (!r.ok) { KG.sfx.laast(); KG.say('Sedlen er ikke fuld endnu.'); return; }
+        KG.sfx.koeb(); FX.fly('coin', KG.W / 2, 600, Math.min(10, Math.ceil(r.moenter / 30)), r.moenter);
+        FX.text(KG.W / 2, 520, '+' + KG.fmt(r.moenter), { icon: 'coin', fill: '#ffe27a', size: 60 });
+        KG.say('Leveret! Du fik ' + KG.fmt(r.moenter) + ' mønter.'); KG.save();
+      },
+      draw(ctx, t) {
+        const st = KG.st, s = KG.slideIn(L, t), list = SIM.bestTjek(st), n = list.length;
+        const cw = 400, gap = 36, pw = Math.max(1000, n * cw + (n - 1) * gap + 120), ph = 760, px = (KG.W - pw) / 2, py = 150 + (1 - s) * 60;
+        KG.dim(ctx, 0.5 * s, () => KG.close(L)); ctx.globalAlpha = s;
+        ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
+        closeBtn(ctx, px + pw - 30, py + 30, L);
+        KG.putFit(ctx, 'icon', { kind: 'opgave' }, px + 110, py + 80, 90, 90);
+        title(ctx, KG.W / 2, py + 84, 'Bestillinger', 62);
+        const x0 = (KG.W - (n * cw + (n - 1) * gap)) / 2, cy = py + 160, ch = 520;
+        list.forEach((b, i) => {
+          const x = x0 + i * (cw + gap), klar = SIM.bestKlar(b), ks = Object.keys(b.varer);
+          ui.card(ctx, x, cy, cw, ch, { selected: klar, green: klar });
+          ks.forEach((v, j) => {
+            const y = cy + 90 + j * 140, har = Math.min(b.har[v] || 0, b.varer[v]);
+            KG.putFit(ctx, 'item', { kind: v }, x + 100, y, 110, 110);
+            ui.text(ctx, x + 175, y - 18, KG.CROPS[v].navn, 32, { fill: COL.ink, anchor: 'left', weight: 600 });
+            ui.text(ctx, x + 175, y + 26, har + ' af ' + b.varer[v], 38, { fill: har >= b.varer[v] ? COL.green : COL.ink, anchor: 'left', weight: 700 });
+            if (har >= b.varer[v]) KG.putFit(ctx, 'icon', { kind: 'check' }, x + cw - 50, y, 50, 50);
+          });
+          /* belønningen */
+          const ry = cy + ch - 170;
+          KG.price(ctx, x + cw / 2 - 50, ry, { moenter: b.moenter }, 40, { plain: true });
+          KG.putFit(ctx, 'icon', { kind: 'star' }, x + cw / 2 + 80, ry, 46, 46); ui.text(ctx, x + cw / 2 + 110, ry + 2, '+' + b.xp, 32, { fill: COL.ink, anchor: 'left', weight: 700 });
+          if (klar) KG.pillBtn(ctx, x + 40, cy + ch - 110, cw - 80, 86, 'Lever', () => L.lever(i), 'lever_' + i, { gold: true, size: 42, art: { name: 'icon', params: { kind: 'check' } } });
+          else KG.btn(ctx, x + cw - 44, cy + 44, 26, 'back', () => { SIM.skiftBest(st, i); KG.sfx.tap(); KG.say('Ny seddel.'); KG.save(); }, 'skift_' + i, { pad: 12 });
+        });
+        ui.text(ctx, KG.W / 2, py + ph - 50, 'Det, du høster, tæller med på sedlerne. Pilen giver en ny seddel.', 30, { fill: COL.soft, weight: 500 });
+        ctx.globalAlpha = 1;
+        FX.draw(ctx);
+      },
+      key(k) { if (k === 'Escape') KG.close(L); }
+    };
+    return L;
+  };
+
+  /* ---------- julekalender: 24 låger ---------- */
+  LAG.jul = () => {
+    const L = {
+      name: 'jul',
+      enter() { const n = (SIM.julLaager(KG.st, KG.now()) || []).filter((l) => l.kan).length; KG.say('Julekalenderen.' + (n ? ' Tryk på en gylden låge.' : ' Kom igen i morgen.')); },
+      aabn(d) {
+        const r = SIM.aabnLaage(KG.st, KG.now(), d);
+        if (!r.ok) { KG.sfx.laast(); KG.say(r.why === 'aaben' ? 'Den låge er åbnet.' : 'Den låge må først åbnes den ' + d + '. december.'); return; }
+        KG.sfx.rigtigt();
+        if (r.gave.moenter) FX.fly('coin', KG.W / 2, 560, Math.min(10, Math.ceil(r.gave.moenter / 50)), r.gave.moenter);
+        if (r.gave.blade) FX.fly('kloeverblad', KG.W / 2, 560, Math.min(8, r.gave.blade), r.gave.blade);
+        KG.say('Låge ' + d + '. Du fik ' + gaveTxt(r.gave) + '.'); KG.save();
+      },
+      draw(ctx, t) {
+        const st = KG.st, s = KG.slideIn(L, t), list = SIM.julLaager(st, KG.now()) || [];
+        const pw = 1500, ph = 820, px = (KG.W - pw) / 2, py = 130 + (1 - s) * 60;
+        KG.dim(ctx, 0.5 * s, () => KG.close(L)); ctx.globalAlpha = s;
+        ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
+        closeBtn(ctx, px + pw - 30, py + 30, L);
+        ui.ribbon(ctx, KG.W / 2, py + 6, 'Julekalender', 50);
+        const cw = 150, chh = 170, gx = 22, gy = 22, x0 = (KG.W - (8 * cw + 7 * gx)) / 2, y0 = py + 120;
+        list.forEach((l, i) => {
+          const x = x0 + (i % 8) * (cw + gx), y = y0 + Math.floor(i / 8) * (chh + gy);
+          ui.card(ctx, x, y, cw, chh, { selected: l.kan, green: l.aaben });
+          if (l.aaben) { const v = KG.JULGAVER[l.d - 1]; KG.putFit(ctx, 'item', { kind: v.power ? Object.keys(v.power)[0] : v.blade && !v.moenter ? 'kloeverblad' : 'coin' }, x + cw / 2, y + 70, 80, 80, { alpha: 0.55 }); }
+          else if (l.kan) KG.putFit(ctx, 'icon', { kind: 'gave' }, x + cw / 2, y + 70 + Math.sin(t * 4 + i) * 4, 90, 90);
+          ui.text(ctx, x + cw / 2, y + chh - 32, String(l.d), l.d === 24 ? 44 : 38, { fill: l.kan ? COL.ink : COL.soft, weight: 700 });
+          KG.Z(x, y, cw, chh, () => L.aabn(l.d), 'laage_' + l.d);
+        });
+        ui.text(ctx, KG.W / 2, py + ph - 46, 'En låge om dagen. Låger, du har sprunget over, kan stadig åbnes.', 30, { fill: COL.soft, weight: 500 });
+        ctx.globalAlpha = 1;
+        FX.draw(ctx);
+      },
+      key(k) { if (k === 'Escape') KG.close(L); }
     };
     return L;
   };

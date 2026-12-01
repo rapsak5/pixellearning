@@ -161,6 +161,7 @@
   SIM.earn = function (st, vare, n) {
     var v = n * KG.CROPS[vare].pris;
     st.moenter += v; st.stat.solgt += n; st.stat.tjent += v;
+    if (SIM.bestFyld) SIM.bestFyld(st, vare, n);
     return v;
   };
 

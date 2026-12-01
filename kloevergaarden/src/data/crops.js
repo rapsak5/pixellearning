@@ -176,12 +176,22 @@
     14: { marker: 16 }
   };
 
-  /* Ottos daglige gave (v0.7). Én gave pr. dag. Kommer man 14 dage i træk, er den 14. gave stor.
-     Misser man en dag, starter striben forfra (Kaspers ønske 1/12). Dag 15 er dag 1 igen. */
+  /* Ottos daglige gave (v0.7). Én gave pr. dag, man kigger forbi. Ingen stribe, der kan brydes
+     (Kaspers beslutning 1/12 kl. 19.36: undgå streaks for nu). Gaverne skifter efter, hvor mange dage
+     man har været på gården i alt, og hver 14. dag er gaven stor. */
   KG.DAGSGAVER = [
     { moenter: 50 }, { blade: 1 }, { moenter: 100 }, { power: { regnsky: 1 } }, { moenter: 150 }, { blade: 2 },
     { power: { kasse: 1 }, blade: 3, stor: 'lille' },
     { moenter: 200 }, { blade: 2 }, { power: { regnsky: 1 } }, { moenter: 250 }, { blade: 3 }, { power: { bog: 1 } },
     { moenter: 1000, blade: 10, power: { regnsky: 2, kasse: 1, bog: 1 }, stor: 'stor' }
   ];
+
+  /* Julekalender (v0.7): 24 låger i december. Man kan åbne alle låger til og med dagens dato,
+     så man mister intet ved at springe en dag over. Hver låge tænder en pære mere i lyskæden. */
+  KG.JULGAVER = [];
+  (function () {
+    var rund = [{ moenter: 100 }, { blade: 1 }, { moenter: 150 }, { power: { regnsky: 1 } }, { moenter: 200 }, { blade: 2 }];
+    for (var d = 1; d <= 23; d++) KG.JULGAVER.push(d % 7 === 0 ? { power: { kasse: 1 }, blade: 2 } : rund[(d - 1) % rund.length]);
+    KG.JULGAVER.push({ moenter: 1000, blade: 10, power: { regnsky: 2, kasse: 1, bog: 1 } });
+  })();
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

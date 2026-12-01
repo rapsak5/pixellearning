@@ -13,7 +13,7 @@
        omraade  et område er åbent  ·  ting  man ejer en ting fra butikken
        dyr      antal dyr af en slags  ·  fodr  antal fodringer
        kort     antal Vidste du-kort i bogen  ·  striber  antal åbne blomsterstriber
-       afproev  antal sorter, man har høstet mindst én gang  ·  busk  antal bærbuske  ·  buskarter  antal slags bærbuske
+       afproev  antal sorter, man har høstet mindst én gang  ·  lever  antal leverede bestillinger  ·  busk  antal bærbuske  ·  buskarter  antal slags bærbuske
      gave       moenter, blade og power {id: n}. Afgrøder låses op med niveauer (KG.NIVEAU)
    Teksten læses op. Hold den kort.
    ============================================================ */
@@ -29,6 +29,7 @@
     { id: 'o7',  tekst: 'Pluk æbler tre gange',      maal: { type: 'pluk', n: 3 },                  gave: { moenter: 120, power: { regnsky: 1 } } },
     { id: 'o8',  tekst: 'Få en blomsterstribe mere', maal: { type: 'striber', n: 2 },             gave: { blade: 2, power: { bog: 1 } } },
     { id: 'o8b', tekst: 'Afprøv tre forskellige sorter', maal: { type: 'afproev', n: 3 },          gave: { blade: 2 } },
+    { id: 'o8c', tekst: 'Lever tre bestillinger',   maal: { type: 'lever', n: 3 },                gave: { moenter: 150, blade: 1 } },
     { id: 'o9',  tekst: 'Så kål',                    maal: { type: 'saa', id: 'kaal', n: 1 },       gave: { moenter: 200 } },
     { id: 'o10', tekst: 'Få fire æbletræer',         maal: { type: 'trae', n: 4 },                  gave: { moenter: 250 } },
     { id: 'o10b', tekst: 'Plant en bærbusk',         maal: { type: 'busk', n: 1 },                  gave: { moenter: 100 } },

@@ -6,22 +6,26 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
-## Hvad man kan (v0.4, 30/11)
+## Hvad man kan (v0.7, 1/12)
 
-1. Bredformat: den logiske bredde følger telefonen (1920 til 2400 x 1080). Gården fylder hele bredden. Startskærm, figurbygger, kort og menuer står i midten, og baggrunden spejles ud i siderne, så der ikke er sorte kanter.
-2. Startskærm A med profilkort, figurbygger med navn og gårdnavn.
-3. Øvebanen med Ormen Otto i syv trin. Trin 7: Otto giver Frugthaven i gave, man planter et æbletræ, bruger en regnsky og plukker æbler. Bagefter en kurv med gaver (2 regnskyer, 1 kartoffelkasse, 1 Ottos bog).
-4. Marken: 16 marker (4 fra start, resten købes med plus) og tre blomsterstriber (én fra start). Hver mark sås og høstes for sig (ingen så alt og høst alt fra v0.6: pasningen og udvidelserne er grunden til at komme tilbage). Låste afgrøder viser, hvor mange opgaver der er til, og hvilken opgave der låser dem op.
-5. Frugthaven: otte træer rundt om bistadet, to sorter. Bestøvning vises med tre bier.
-6. Skovkanten: høns spiser hvede og giver æg, køer spiser kløver og giver mælk og gødning. Dødt ved og insekthotel giver kløverblade.
-7. Ottos opgaver øverst til venstre: 27 opgaver i træk med gaver (mønter, kløverblade, powerups og nye afgrøder).
-8. Gaver (powerups): regnsky (alt i området bliver klar), kartoffelkasse (ti kartofler), Ottos bog (et nyt Vidste du-kort).
-9. Zoom og scroll (v0.5): knib med to fingre, hjul eller lupknapperne zoomer (1 til 2,4 gange). Er der zoomet ind, scroller én finger. Ved zoom 1 skifter swipe område som før. Hvert område husker sin zoom. Øvebanen står altid på zoom 1.
-11. Spørgsmål (v0.6): Vidste du-kortene popper ikke op. De ligger som små kløvere med spørgsmålstegn i græsset (højst tre), og man trykker på dem, når man har lyst. Ottos bog åbner et kort med det samme, fordi man selv har valgt den. I øvebanen peger hånden på kløveren, og pilen springer over.
-10. Sorter (v0.5): hver afgrøde på Marken har to sorter (tryk på afgrøden i så-menuen, og vælg så sort på to store kort med tid, høst, pris og info). Første høst af en ny sort giver et kløverblad. Mange sorter på Marken på én gang giver færre bladlus (mangfoldighed, vist med blomster øverst til venstre).
-11. Info (v0.5): i-knappen på hvert kort læser om afgrøden og sorten, fx at kløver gør træt jord stærk igen, og at kartofler giver mere mad pr. kvadratmeter end korn.
-12. Bærbuske (v0.5): seks pladser i Frugthaven til ribs, solbær, stikkelsbær og hindbær. Bistadet giver fuld høst.
-13. Gårdbutikken sælger én vare eller alt. Butikken sælger ting, tøj og powerups for mønter og kløverblade. Intet koster kroner.
+v0.7 følger genrens konsensus (Hay Day, Township), valgt af Kasper 1/12 ud fra researchen "Kløvergården: hvad gør de andre gårdspil?".
+
+1. Bredformat: den logiske bredde følger telefonen (1920 til 2400 x 1080). Gården fylder hele bredden.
+2. Startskærm med profilkort, figurbygger med navn og gårdnavn.
+3. Øvebanen med Ormen Otto i tre trin: så kløver og høst den (mønterne flyver op med det samme), så hvede efter kløver og se ekstra høst, og få Frugthaven og en kurv med gaver. Resten forklarer Otto som små tip nederst, første gang man møder noget nyt (KG.tip i screens/gaard.js).
+4. Salg direkte: der er ingen gårdbutik og intet lager. Alt sælges i det øjeblik, det høstes (SIM.earn). Dyrenes foder købes for mønter, når de fodres.
+5. Niveauer: alt, man gør, giver erfaring (KG.XP). Bjælken øverst viser niveauet. Kartofler på niveau 2, kål på 4, Skovkanten på 5, jordbær på 7, og antallet af marker følger niveauet (KG.NIVEAU). Et nyt niveau vises på en skærm med det, der er låst op, og et kløverblad.
+6. Træk for at så og høste: træk et frø ud af så-menuen hen over tomme marker, eller pres på en moden mark og træk seglen hen over de andre modne. Et tryk virker som før.
+7. Bestillinger: knappen med sedlen nederst til højre. 2 til 4 sedler (efter niveau) med varer. Det, man høster, tæller automatisk med. En fuld seddel leveres for bonusmønter og erfaring. Pilen giver en ny seddel.
+8. Ingen tab, mens man er væk: bladlus kommer kun, mens man spiller. Mariehøns fra blomsterne spiser dem og giver 25 % ekstra høst. Træt jord er der stadig, fordi det er spillets vigtigste læring.
+9. Ottos daglige gave: én gave første gang hver dag. Ingen stribe, der kan brydes (Kaspers beslutning). Den 14. dag, man har kigget forbi, er gaven stor.
+10. Julekalender i december: 24 låger med gaver. Låger, man har sprunget over, kan stadig åbnes. Hver åbnet låge tænder en pære i lyskæden øverst.
+11. Ét sammenhængende kort: ved zoom 1 følger gården fingeren hen til nabo-området og glider på plads, når man slipper. Et kort træk fjedrer tilbage. Pilene og piletasterne virker stadig.
+12. Zoom og scroll: knib med to fingre, hjul eller lupknapperne (1 til 2,4 gange). Zoomet ind scroller én finger inden for området.
+13. Sorter og info: tryk på en afgrøde i så-menuen og vælg sort på to store kort. Første høst af en ny sort giver et kløverblad. Mange sorter på Marken giver færre bladlus. i-knappen læser om afgrøden.
+14. Frugthaven med æbletræer og bærbuske, Skovkanten med høns, køer, dødt ved og insekthotel.
+15. Ottos opgaver øverst til venstre (33 i alt) og gaver (regnsky, kartoffelkasse, Ottos bog).
+16. Spørgsmål ligger som små kløvere i græsset og åbnes, når man har lyst.
 
 ## Reglerne (src/sim og src/data)
 

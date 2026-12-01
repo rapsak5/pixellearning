@@ -168,7 +168,7 @@
   };
 
   /* ---------- Ottos opgaver ---------- */
-  var REL = { hoest: 1, saa: 1, saelg: 1, pluk: 1, fodr: 1 };
+  var REL = { hoest: 1, saa: 1, saelg: 1, pluk: 1, fodr: 1, lever: 1 };
   SIM.opgTal = function (st, m) {
     switch (m.type) {
       case 'marker': return SIM.openPlots(st);
@@ -185,6 +185,7 @@
       case 'kort': return Object.keys(st.kort).length;
       case 'striber': return st.strips.filter(function (x) { return x.open; }).length;
       case 'afproev': return Object.keys(st.sorter).length;
+      case 'lever': return st.tael.lever || 0;
       case 'busk': return SIM.buskCount(st);
       case 'buskarter': return SIM.buskArter(st);
       default: return 0;
@@ -212,16 +213,54 @@
     return { ok: true, o: q.o, gave: g };
   };
 
+  /* ---------- bestillinger (v0.7): sedler, der fyldes, når man høster ----------
+     Høsten sælges stadig med det samme. Det, man høster, tæller desuden med på sedlerne,
+     og en fuld seddel giver en bonus i mønter og erfaring, når man leverer den. */
+  SIM.bestPladser = function (st) { return st.niveau >= 6 ? 4 : st.niveau >= 3 ? 3 : 2; };
+  /* de varer, man kan skaffe lige nu */
+  SIM.bestVarer = function (st) {
+    var v = st.afgr.filter(function (c) { return KG.CROPS[c].sted === 'mark'; });
+    if (SIM.treeCount(st)) v.push('aeble');
+    st.buske.forEach(function (b) { if (b.sort && v.indexOf(b.sort) < 0) v.push(b.sort); });
+    if (st.dyr.hoens.n) v.push('aeg');
+    if (st.dyr.koeer.n) v.push('maelk');
+    return v;
+  };
+  SIM.bestNy = function (st) {
+    var vs = SIM.bestVarer(st), varer = {}, n = vs.length > 2 && SIM.rand(st) < 0.5 ? 2 : 1, vaerdi = 0, i = 0;
+    while (Object.keys(varer).length < n && i++ < 20) {
+      var vare = vs[Math.floor(SIM.rand(st) * vs.length)]; if (varer[vare]) continue;
+      var c = KG.CROPS[vare], max = Math.max(4, Math.round(30 / Math.max(3, c.pris)) + st.niveau);
+      varer[vare] = 3 + Math.floor(SIM.rand(st) * (max - 2)); vaerdi += varer[vare] * c.pris;
+    }
+    var antal = 0; for (var k in varer) antal += varer[k];
+    return { varer: varer, har: {}, moenter: Math.round(vaerdi * 0.5 + 20), xp: 3 + Math.round(antal / 2) };
+  };
+  SIM.bestTjek = function (st) { while (st.best.length < SIM.bestPladser(st)) st.best.push(SIM.bestNy(st)); return st.best; };
+  SIM.bestKlar = function (b) { for (var k in b.varer) if ((b.har[k] || 0) < b.varer[k]) return false; return true; };
+  SIM.bestFyld = function (st, vare, n) {
+    if (SIM.inTut(st)) return;
+    SIM.bestTjek(st);
+    st.best.forEach(function (b) { if (n > 0 && b.varer[vare]) { var m = Math.min(n, b.varer[vare] - (b.har[vare] || 0)); if (m > 0) { b.har[vare] = (b.har[vare] || 0) + m; n -= m; } } });
+  };
+  SIM.lever = function (st, i) {
+    var b = st.best[i]; if (!b) return { ok: false, why: 'ukendt' };
+    if (!SIM.bestKlar(b)) return { ok: false, why: 'mangler' };
+    st.moenter += b.moenter; st.stat.tjent += b.moenter; tael(st, 'lever');
+    st.best[i] = SIM.bestNy(st);
+    return { ok: true, moenter: b.moenter, xpBonus: b.xp, best: b };
+  };
+  SIM.skiftBest = function (st, i) { if (!st.best[i]) return { ok: false }; st.best[i] = SIM.bestNy(st); return { ok: true }; };
+
   /* ---------- Ottos daglige gave ---------- */
   var dagNoegle = function (t) { var d = new Date(t); return String(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()); };
   SIM.dagNoegle = dagNoegle;
-  /* er der en gave i dag? Giver hvilken dag i striben den bliver (1 til 14) */
+  /* er der en gave i dag? dage = antal dage, man har hentet en gave i alt (ingen stribe) */
   SIM.dagsgaveNu = function (st, now) {
     if (SIM.inTut(st)) return null;
-    var i = dagNoegle(now); if (st.dag.sidst === i) return null;
-    var igaar = dagNoegle(now - 86400000), stribe = st.dag.sidst === igaar ? st.dag.stribe + 1 : 1;
-    var dag = ((stribe - 1) % KG.DAGSGAVER.length) + 1;
-    return { stribe: stribe, dag: dag, gave: KG.DAGSGAVER[dag - 1], brudt: stribe === 1 && st.dag.stribe > 1 };
+    if (st.dag.sidst === dagNoegle(now)) return null;
+    var dage = st.dag.stribe + 1, dag = ((dage - 1) % KG.DAGSGAVER.length) + 1;
+    return { dage: dage, dag: dag, gave: KG.DAGSGAVER[dag - 1] };
   };
   SIM.hentDagsgave = function (st, now) {
     var g = SIM.dagsgaveNu(st, now); if (!g) return { ok: false, why: 'hentet' };
@@ -229,8 +268,27 @@
     if (v.moenter) st.moenter += v.moenter;
     if (v.blade) st.blade += v.blade;
     if (v.power) for (var k in v.power) st.power[k] = (st.power[k] || 0) + v.power[k];
-    st.dag.sidst = dagNoegle(now); st.dag.stribe = g.stribe;
-    return { ok: true, stribe: g.stribe, dag: g.dag, gave: v };
+    st.dag.sidst = dagNoegle(now); st.dag.stribe = g.dage;
+    return { ok: true, dage: g.dage, dag: g.dag, gave: v };
+  };
+
+  /* ---------- julekalender ---------- */
+  SIM.julDag = function (now) { var d = new Date(now); return d.getMonth() === 11 ? Math.min(24, d.getDate()) : 0; };
+  SIM.julLaager = function (st, now) {
+    var i = SIM.julDag(now), aar = new Date(now).getFullYear(); if (!i) return null;
+    if (st.jul.aar !== aar) { st.jul.aar = aar; st.jul.aabnet = []; }
+    var out = []; for (var d = 1; d <= 24; d++) out.push({ d: d, aaben: st.jul.aabnet.indexOf(d) >= 0, kan: d <= i && st.jul.aabnet.indexOf(d) < 0 });
+    return out;
+  };
+  SIM.aabnLaage = function (st, now, d) {
+    var L = SIM.julLaager(st, now); if (!L || SIM.inTut(st)) return { ok: false, why: 'ikke_jul' };
+    var l = L[d - 1]; if (!l || !l.kan) return { ok: false, why: l && l.aaben ? 'aaben' : 'laast' };
+    var v = KG.JULGAVER[d - 1];
+    if (v.moenter) st.moenter += v.moenter;
+    if (v.blade) st.blade += v.blade;
+    if (v.power) for (var k in v.power) st.power[k] = (st.power[k] || 0) + v.power[k];
+    st.jul.aabnet.push(d);
+    return { ok: true, d: d, gave: v };
   };
 
   /* ---------- erfaring: alt, der lykkes, giver erfaring (KG.XP) ---------- */
@@ -247,5 +305,5 @@
   xp('sowStrip', X.saaStribe); xp('claimStrip', X.stribe); xp('buyPlot', X.mark); xp('buyStrip', X.nyStribe);
   xp('plant', X.plant); xp('plantBusk', X.busk); xp('pick', X.pluk); xp('pickBusk', X.pluk_busk);
   xp('buyDyr', X.dyr); xp('feed', X.fodr); xp('collect', X.saml); xp('claimVed', X.ved); xp('cure', X.mariehoens);
-  xp('opgHent', X.opgave); xp('hentDagsgave', X.dagsgave);
+  xp('opgHent', X.opgave); xp('lever', function (r) { return r.xpBonus; }); xp('hentDagsgave', X.dagsgave);
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

@@ -33,6 +33,8 @@
       afgr: KG.CROP_START.slice(),
       xp: 0, niveau: 1,
       dag: { sidst: '', stribe: 0 },
+      best: [],
+      jul: { aar: 0, aabnet: [] },
       opg: { i: 0, base: 0 },
       tael: {},
       ejer: [],
@@ -138,6 +140,11 @@
     s.ejer = Array.isArray(o.ejer) ? o.ejer.filter(function (id, i, a) { return KG.ITEM[id] && KG.ITEM[id].type !== 'power' && a.indexOf(id) === i; }) : [];
     if (o.omraader && typeof o.omraader === 'object') KG.AREAS.forEach(function (a) { if (o.omraader[a.id] && !a.senere) s.omraader[a.id] = true; });
     s.omraader.marken = true;
+    if (Array.isArray(o.best)) s.best = o.best.slice(0, 4).filter(function (b) { return b && typeof b === 'object' && b.varer && typeof b.varer === 'object'; }).map(function (b) {
+      var v = {}, h = {}; for (var k in b.varer) if (CROPS[k] && CROPS[k].pris) { v[k] = Math.floor(num(b.varer[k], 1, 1, 99)); h[k] = Math.floor(num(b.har && b.har[k], 0, 0, v[k])); }
+      return { varer: v, har: h, moenter: Math.floor(num(b.moenter, 20, 0, 99999)), xp: Math.floor(num(b.xp, 3, 0, 999)) };
+    }).filter(function (b) { return Object.keys(b.varer).length; });
+    if (o.jul && typeof o.jul === 'object') { s.jul.aar = Math.floor(num(o.jul.aar, 0, 0, 9999)); s.jul.aabnet = Array.isArray(o.jul.aabnet) ? o.jul.aabnet.map(function (d) { return Math.floor(num(d, 0, 1, 24)); }).filter(function (d, i, a) { return d >= 1 && a.indexOf(d) === i; }) : []; }
     if (o.dag && typeof o.dag === 'object') { s.dag.sidst = str(o.dag.sidst, 12); s.dag.stribe = Math.floor(num(o.dag.stribe, 0, 0, 99999)); }
     /* erfaring (v0.7). Gamle gem får mindst det niveau, de allerede har låst op til */
     s.xp = Math.floor(num(o.xp, 0, 0, 1e9));
@@ -148,6 +155,8 @@
     s.xp = Math.max(s.xp, KG.NIVEAU_XP[minL - 1] || 0);
     var T = KG.NIVEAU_XP, xf = function (L) { return L <= T.length ? T[L - 1] : T[T.length - 1] + (L - T.length) * KG.NIVEAU_STEP; };
     s.niveau = 1; while (s.xp >= xf(s.niveau + 1)) s.niveau++;
+    for (var Lv = 1; Lv <= s.niveau; Lv++) { var nu = KG.NIVEAU[Lv]; if (nu && nu.afgroede && s.afgr.indexOf(nu.afgroede) < 0) s.afgr.push(nu.afgroede); }
+    s.afgr = KG.CROP_ORDER.filter(function (id) { return s.afgr.indexOf(id) >= 0; });
     if (o.kort && typeof o.kort === 'object') for (var id in o.kort) s.kort[str(id, 40)] = o.kort[id] ? 1 : 0;
     if (o.sete && typeof o.sete === 'object') for (var t2 in o.sete) s.sete[str(t2, 40)] = 1;
     s.m2 = Math.floor(num(o.m2, 0, 0, 99999999));

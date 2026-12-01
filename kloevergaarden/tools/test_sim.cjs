@@ -14,7 +14,7 @@ let failed = 0, count = 0;
 const check = (name, ok, extra = '') => { count++; console.log(`${ok ? 'ok  ' : 'FEJL'} ${name} ${extra}`); if (!ok) failed++; };
 const near = (a, b) => Math.abs(a - b) < 1e-9;
 const MIN = 60000, HOUR = 3600000, DAY = 24 * HOUR;
-const done = (now) => { const s = B.fresh(now); s.niveau = 30; s.xp = KG.SIM.xpFor(30); return s; };   // højt niveau, så niveauer ikke blander sig
+const done = (now) => { const s = B.fresh(now); s.niveau = 30; s.xp = KG.SIM.xpFor(30); s.afgr = KG.STATE.migrate(JSON.parse(JSON.stringify(s)), now).afgr; return s; };   // højt niveau, så niveauer ikke blander sig
 const ny = (now) => B.fresh(now);
 const grow = (s, plot, crop, now) => { const r = SIM.sow(s, plot, crop, now); s.plots[plot].lusAt = 0; const h = SIM.harvest(s, plot, s.plots[plot].readyAt); return { sow: r, h, t: now + SIM.dur(s, crop) }; };
 
@@ -168,7 +168,7 @@ console.log('--- powerups og opgaver ---');
   q.tael.hoest_korn += 10;
   const g = SIM.opgHent(q);
   check('opgaven giver gaven og erfaring', g.ok && g.xp === KG.XP.opgave);
-  check('alle opgaver har en gyldig type', KG.OPGAVER.every((o) => SIM.opgTal(done(T0), o.maal) >= 0 && ['marker', 'hoest', 'saa', 'saelg', 'trae', 'sorter', 'pluk', 'omraade', 'ting', 'dyr', 'fodr', 'kort', 'striber', 'afproev', 'busk', 'buskarter'].includes(o.maal.type)));
+  check('alle opgaver har en gyldig type', KG.OPGAVER.every((o) => SIM.opgTal(done(T0), o.maal) >= 0 && ['marker', 'hoest', 'saa', 'saelg', 'trae', 'sorter', 'pluk', 'omraade', 'ting', 'dyr', 'fodr', 'kort', 'striber', 'afproev', 'busk', 'buskarter', 'lever'].includes(o.maal.type)));
   check('ingen tankestreger i opgaverne', !KG.OPGAVER.some((o) => /[—–]| - /.test(o.tekst)));
 }
 console.log('--- niveauer og erfaring ---');
@@ -201,18 +201,40 @@ console.log('--- ingen tab mens man er væk ---');
   s.strips[0].open = true; SIM.sowStrip(s, 0, T0); const bloom = s.strips[0].bloomAt;
   check('mariehøns giver 25 % ekstra høst', (() => { const t = bloom + 1000; SIM.tick(s, t); const c = SIM.cure(s, 1, t); const h = SIM.harvest(s, 1, s.plots[1].readyAt + t); return c.ok && h.n === Math.round(C.korn.udbytte * R.mariehoensBonus * (s.plots[1].traet ? R.traetHoest : 1)); })());
 }
+console.log('--- bestillinger ---');
+{
+  const s = ny(T0); s.tut = KG.STATE.TUT_DONE; s.moenter = 999;
+  SIM.bestTjek(s);
+  check('på niveau 1 er der to bestillinger med varer, man kan dyrke', s.best.length === 2 && s.best.every((b) => Object.keys(b.varer).every((v) => ['kloever', 'korn'].includes(v))));
+  const b = s.best[0], vare = Object.keys(b.varer)[0], need = b.varer[vare];
+  SIM.earn(s, vare, need - 1);
+  check('høsten tæller med på sedlen', s.best[0].har[vare] === need - 1 && !SIM.bestKlar(s.best[0]));
+  check('en seddel, der ikke er fuld, kan ikke leveres', SIM.lever(s, 0).why === 'mangler');
+  for (const k in b.varer) SIM.earn(s, k, b.varer[k]);
+  const m0 = s.moenter, x0 = s.xp, r = SIM.lever(s, 0);
+  check('en fuld seddel giver bonus i mønter og erfaring og en ny seddel', r.ok && s.moenter === m0 + b.moenter && s.xp === x0 + b.xp && s.best[0] !== b && s.tael.lever === 1);
+  check('en seddel kan skiftes ud', SIM.skiftBest(s, 1).ok && s.best.length === 2);
+}
+console.log('--- julekalender ---');
+{
+  const s = done(T0), dec5 = new Date(2026, 11, 5, 12).getTime(), nov = new Date(2026, 10, 20, 12).getTime();
+  check('ingen julekalender uden for december', SIM.julLaager(s, nov) === null);
+  check('den 5. december kan låge 1 til 5 åbnes, ikke 6', SIM.julLaager(s, dec5).filter((l) => l.kan).length === 5 && SIM.aabnLaage(s, dec5, 6).why === 'laast');
+  const m0 = s.moenter, r = SIM.aabnLaage(s, dec5, 1);
+  check('en låge giver sin gave og kan ikke åbnes igen', r.ok && s.moenter === m0 + 100 && SIM.aabnLaage(s, dec5, 1).why === 'aaben');
+  check('låger, man har sprunget over, kan stadig åbnes', SIM.aabnLaage(s, dec5, 3).ok && s.jul.aabnet.length === 2);
+  check('låge 24 er den store', KG.JULGAVER[23].moenter === 1000 && KG.JULGAVER.length === 24);
+}
 console.log('--- Ottos daglige gave ---');
 {
   const s = done(T0), D = 86400000;
   const g1 = SIM.hentDagsgave(s, T0);
-  check('første dag giver dag 1 i striben', g1.ok && g1.dag === 1 && s.dag.stribe === 1);
+  check('første dag giver den første gave', g1.ok && g1.dag === 1 && s.dag.stribe === 1);
   check('samme dag kan gaven ikke hentes igen', SIM.hentDagsgave(s, T0 + 1000).why === 'hentet' && SIM.dagsgaveNu(s, T0 + 1000) === null);
-  for (let d = 1; d < 13; d++) SIM.hentDagsgave(s, T0 + d * D);
-  const b0 = s.blade, m0 = s.moenter, r0 = s.power.regnsky;
-  const g14 = SIM.hentDagsgave(s, T0 + 13 * D);
-  check('14 dage i træk giver den store gave', g14.ok && g14.dag === 14 && s.moenter === m0 + 1000 && s.blade >= b0 + 10 && s.power.regnsky === r0 + 2);
-  check('dag 15 er dag 1 igen', SIM.dagsgaveNu(s, T0 + 14 * D).dag === 1 && SIM.dagsgaveNu(s, T0 + 14 * D).stribe === 15);
-  check('misser man en dag, starter striben forfra', (() => { const g = SIM.dagsgaveNu(s, T0 + 15 * D); return g.dag === 1 && g.stribe === 1 && g.brudt; })());
+  check('ingen stribe: misser man dage, mister man intet', SIM.dagsgaveNu(s, T0 + 5 * D).dag === 2);
+  for (let d = 1; d < 13; d++) SIM.hentDagsgave(s, T0 + d * 3 * D);
+  const m0 = s.moenter, g14 = SIM.hentDagsgave(s, T0 + 50 * D);
+  check('den 14. dag, man kigger forbi, er gaven stor', g14.ok && g14.dag === 14 && s.moenter === m0 + 1000);
   check('ingen gave i øvebanen', SIM.dagsgaveNu(KG.STATE.fresh(T0), T0) === null);
 }
 console.log('--- tid og gem ---');
