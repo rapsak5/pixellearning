@@ -64,10 +64,18 @@ async function setup() {
   const tapAt = async (page, x, y, wait = 350) => { const p = await toClient(page, x, y); await page.touchscreen.tap(p.x, p.y); await sleep(wait); };
   /* tryk på en navngiven zone eller et mærke. Venter kort på, at den dukker op */
   /* et Vidste du-kort kan dukke op når som helst. Robotten svarer rigtigt og går videre */
-  const cards = [];
+  const cards = [], skipped = [];
   const answerCard = async (page) => {
     const c = await page.evaluate(() => { const l = window.KG.top(); return l && l.name === 'vidste' ? { id: l.card.id, rigtig: l.card.rigtig, phase: l.phase, trigger: l.card.trigger } : null; });
-    if (!c) return false;
+    if (!c) {
+      /* Ottos daglige gave og nyt niveau: tag gaven og gå videre, så testen kan fortsætte */
+      const lay = await page.evaluate(() => { const l = window.KG.top(); return l ? l.name : ''; });
+      if (lay === 'dagsgave' || lay === 'niveau') {
+        for (const n of ['dagsgave_tag', 'dagsgave_videre', 'niveau_videre']) { const q = await page.evaluate((x) => window.__kg.pt(x), n); if (q) { await tapAt(page, q[0], q[1], 450); if (n === 'dagsgave_tag') { const q2 = await page.evaluate(() => window.__kg.pt('dagsgave_videre')); if (q2) await tapAt(page, q2[0], q2[1], 450); } break; } }
+        skipped.push(lay); return true;
+      }
+      return false;
+    }
     if (c.phase === 'ask') { const p = await page.evaluate((n) => window.__kg.pt(n), 'svar' + c.rigtig); if (p) await tapAt(page, p[0], p[1], 500); cards.push(c.id + ' (' + c.trigger + ')'); }
     const q = await page.evaluate(() => window.__kg.pt('kort_videre')); if (q) await tapAt(page, q[0], q[1], 450);
     return true;
@@ -84,6 +92,7 @@ async function setup() {
   const tap = async (page, name, wait = 350) => {
     let p = null;
     if (!/^(svar|kort_videre|laes)/.test(name)) for (let i = 0; i < 4; i++) { await sleep(60); if (!(await answerCard(page))) break; }
+    await page.evaluate(() => { if (window.KG && window.KG.G && window.KG.G.tipNu) window.KG.G.tipNu = null; });   // Ottos tip lukkes, så de ikke dækker
     for (let i = 0; i < 40 && !p; i++) { p = await page.evaluate((n) => (window.__kg.fading ? null : window.__kg.pt(n)), name); if (!p) await sleep(100); }
     if (!p) { console.log(`     (fandt ikke zonen ${name}. Zoner: ${(await page.evaluate(() => window.__kg.zones())).join(' ')})`); return false; }
     await tapAt(page, p[0], p[1], wait); return true;
@@ -105,6 +114,6 @@ async function setup() {
     await browser.close(); srv.close();
     return info;
   }
-  return { cards, answerCard, settle, base, browser, errors, check, newPage, toClient, tapAt, tap, swipe, waitScr, waitLayer, waitFor, G, shot, finish, sleep, SHOTS, NOART, get failed() { return failed; }, fail() { failed++; } };
+  return { cards, skipped, answerCard, settle, base, browser, errors, check, newPage, toClient, tapAt, tap, swipe, waitScr, waitLayer, waitFor, G, shot, finish, sleep, SHOTS, NOART, get failed() { return failed; }, fail() { failed++; } };
 }
 module.exports = { setup, sleep, ROOT, SHOTS, NOART };

@@ -36,15 +36,9 @@ function act(s, now, log, lang) {
   for (const id in s.dyr) if (SIM.flokView(s, id, now).state === 'klar') { SIM.collect(s, id, now); return 'saml ' + id; }
   for (let i = 0; i < s.strips.length; i++) if (SIM.stripBlade(s, s.strips[i], now) > 0) { SIM.claimStrip(s, i, now); return 'blad'; }
   for (const k of ['log', 'hotel']) if (SIM.vedBlade(s, k, now) > 0) { SIM.claimVed(s, k, now); return 'ved'; }
-  /* 3 fodr (med eget foder) */
-  for (const id in s.dyr) { const v = SIM.flokView(s, id, now); if (v.state === 'sulten' && (v.have >= v.need || s.moenter > 3 * SIM.foderPris(s, id))) { SIM.feed(s, id, now, true); return 'fodr ' + id; } }
-  /* 4 sælg, men gem foder til dyrene */
-  const keep = { korn: s.dyr.hoens.n * KG.DYR.hoens.aed * 2, kloever: s.dyr.koeer.n * KG.DYR.koeer.aed * 2 };
-  let val = 0; for (const k in s.lager) val += Math.max(0, s.lager[k] - (keep[k] || 0)) * C[k].pris;
-  if (val >= 100 || (val > 0 && s.moenter < 50)) {
-    for (const k of Object.keys(s.lager)) { const n = s.lager[k] - (keep[k] || 0); if (n > 0) { s.lager[k] -= n; if (!s.lager[k]) delete s.lager[k]; s.moenter += n * C[k].pris; s.stat.tjent += n * C[k].pris; s.stat.solgt += n; } }
-    return 'sælg ' + val;
-  }
+  /* 3 fodr: foderet koster mønter, så kun når der er rigeligt */
+  for (const id in s.dyr) { const v = SIM.flokView(s, id, now); if (v.state === 'sulten' && s.moenter > 3 * SIM.foderPris(s, id)) { SIM.feed(s, id, now); return 'fodr ' + id; } }
+  /* 4 (der er ingen gårdbutik: alt sælges direkte ved høst) */
   /* 5 kompost på træt jord */
   if (s.kompost > 0) for (const p of s.plots) if (p.open && !p.crop && p.soil < 0.45) { SIM.compost(s, p.id); return 'kompost'; }
   /* 6 så */

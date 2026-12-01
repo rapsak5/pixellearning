@@ -6,7 +6,7 @@
      oeve    væksttid i øvebanen (sekunder i stedet for minutter)
      froe    frøpris i mønter
      udbytte antal varer pr. høst
-     pris    mønter pr. vare i gårdbutikken
+     pris    mønter pr. vare. Sælges direkte, når den høstes
      sted    'mark', 'stribe' eller 'vare' (kan ikke sås, kommer fra træer og dyr)
      lus     risiko for bladlus pr. såning (ellers REGLER.lusRisiko)
      bestoev giver kun fuld høst, når bier eller blomster er tæt på
@@ -91,7 +91,7 @@
   KG.TREE_PRIS = [150, 250, 400, 600, 850, 1200, { moenter: 1700, blade: 2 }, { moenter: 2300, blade: 3 }];
   KG.TREE_ORDER = ['aeble', 'aeble2'];
 
-  /* Dyrene i Skovkanten. De spiser af lageret og giver varer bagefter */
+  /* Dyrene i Skovkanten. Foderet købes for mønter, og æg og mælk sælges direkte */
   KG.DYR = {
     hoens: { id: 'hoens', navn: 'Høns', en: 'en høne', max: 6, pris: [250, 400, 600, 850, 1200, 1600], foder: 'korn', aed: 1, tid: 180, giver: 'aeg', antal: 2,
       siger: 'Hønsene spiser hvede og lægger æg.' },
@@ -103,7 +103,7 @@
      De giver fart eller en lille gave. De ændrer ikke på reglerne */
   KG.POWER = {
     regnsky: { id: 'regnsky', navn: 'Regnsky', siger: 'Regnskyen. Alt, der vokser her, bliver klar med det samme.' },
-    kasse:   { id: 'kasse',   navn: 'Kartoffelkasse', siger: 'En kasse med ti kartofler. De ryger direkte på lageret.', kartofler: 10 },
+    kasse:   { id: 'kasse',   navn: 'Kartoffelkasse', siger: 'En kasse med ti kartofler. De bliver solgt med det samme.', kartofler: 10 },
     bog:     { id: 'bog',     navn: 'Ottos bog', siger: 'Ottos bog. Den giver dig et nyt Vidste du kort med det samme.' }
   };
   KG.POWER_ORDER = ['regnsky', 'kasse', 'bog'];
@@ -125,6 +125,8 @@
     lusRisiko: 0.2,        // risiko for bladlus pr. såning (ikke kløver)
     lusBlomster: 0.5,      // blomster inden for to felter halverer risikoen
     lusHoest: 0.5,         // bladlus halverer høsten, hvis de ikke bliver spist
+    lusVaek: 20,           // har man været væk mere end 20 sek., kommer bladlusene ikke (ingen tab mens man er væk)
+    mariehoensBonus: 1.25, // mariehøns, der har spist bladlusene, giver 25 % ekstra høst
     bestoevUden: 0.5,      // jordbær uden bier og blomster: halv høst
     blomstAfstand: 2.5,    // felter fra stribe til mark
     blomstTid: 3600,       // så længe blomstrer striben (sekunder)
@@ -145,4 +147,41 @@
     buskUdenBier: 0.7,     // bærbuske uden bistade giver 70 %
     vaekMax: 8 * 3600      // højst 8 timers produktion venter
   };
+
+  /* Erfaring og niveauer (v0.7, genrens standard som i Hay Day og Township).
+     Alt man gør, giver erfaring. Hvert niveau kan låse en afgrøde, et område eller flere marker op. */
+  KG.XP = {
+    saa: 1, saaStribe: 1, stribe: 2, mark: 5, nyStribe: 4, plant: 3, busk: 3, pluk: 3, pluk_busk: 3,
+    dyr: 3, fodr: 1, saml: 4, ved: 2, mariehoens: 2, kort: 5, opgave: 8, dagsgave: 2,
+    hoest: { kloever: 1, korn: 2, kartoffel: 3, kaal: 5, jordbaer: 8 }
+  };
+  /* samlet erfaring for at nå niveau 1, 2, 3 ... Efter tabellen koster hvert niveau NIVEAU_STEP mere.
+     Afstemt med robotten (tools/bot.cjs): kartofler efter cirka 1 min, kål efter 9, Skovkanten 15, jordbær 25 */
+  KG.NIVEAU_XP = [0, 20, 110, 260, 500, 690, 910, 1200, 1500, 2050, 2600, 3300, 4100, 5000, 6000];
+  KG.NIVEAU_STEP = 1100;
+  /* det, der låses op på hvert niveau. marker = så mange marker må man have i alt */
+  KG.NIVEAU = {
+    1: { marker: 5 },
+    2: { afgroede: 'kartoffel', marker: 6 },
+    3: { marker: 7 },
+    4: { afgroede: 'kaal' },
+    5: { marker: 8, omraade: 'skovkanten' },
+    6: { marker: 9 },
+    7: { afgroede: 'jordbaer', marker: 10 },
+    9: { marker: 11 },
+    10: { marker: 12 },
+    11: { marker: 13 },
+    12: { marker: 14 },
+    13: { marker: 15 },
+    14: { marker: 16 }
+  };
+
+  /* Ottos daglige gave (v0.7). Én gave pr. dag. Kommer man 14 dage i træk, er den 14. gave stor.
+     Misser man en dag, starter striben forfra (Kaspers ønske 1/12). Dag 15 er dag 1 igen. */
+  KG.DAGSGAVER = [
+    { moenter: 50 }, { blade: 1 }, { moenter: 100 }, { power: { regnsky: 1 } }, { moenter: 150 }, { blade: 2 },
+    { power: { kasse: 1 }, blade: 3, stor: 'lille' },
+    { moenter: 200 }, { blade: 2 }, { power: { regnsky: 1 } }, { moenter: 250 }, { blade: 3 }, { power: { bog: 1 } },
+    { moenter: 1000, blade: 10, power: { regnsky: 2, kasse: 1, bog: 1 }, stor: 'stor' }
+  ];
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

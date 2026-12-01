@@ -40,6 +40,8 @@
     st.last = now;
     st.plots.forEach(function (p) {
       if (p.crop && p.lusAt && !p.sick && now >= p.lusAt) {
+        /* bladlus kommer kun, mens man spiller: aldrig i en afgrøde, der er klar, og aldrig mens man var væk */
+        if (gap > KG.REGLER.lusVaek * 1000 || now >= p.readyAt) { p.lusAt = 0; return; }
         p.sick = true; st.stat.lus++; ev.push({ type: 'lus', plot: p.id });
       }
     });

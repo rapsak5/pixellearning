@@ -20,6 +20,27 @@
   var tael = function (st, key, n) { st.tael[key] = (st.tael[key] || 0) + (n == null ? 1 : n); };
   SIM.tael = tael;
   SIM.cropOpen = function (st, cropId) { return st.afgr.indexOf(cropId) >= 0; };
+
+  /* ---------- erfaring og niveauer ---------- */
+  SIM.xpFor = function (L) { var T = KG.NIVEAU_XP; return L <= T.length ? T[L - 1] : T[T.length - 1] + (L - T.length) * KG.NIVEAU_STEP; };
+  SIM.niveauInfo = function (st) { var a = SIM.xpFor(st.niveau), b = SIM.xpFor(st.niveau + 1); return { niveau: st.niveau, xp: st.xp, fra: a, til: b, frac: Math.max(0, Math.min(1, (st.xp - a) / Math.max(1, b - a))) }; };
+  SIM.maxMarker = function (st) { var m = KG.FIELD.start; for (var L = 1; L <= st.niveau; L++) if (KG.NIVEAU[L] && KG.NIVEAU[L].marker) m = KG.NIVEAU[L].marker; return m; };
+  /* på hvilket niveau låses en afgrøde, et område eller den næste mark op? */
+  SIM.niveauFor = function (key, val) { for (var L = 1; L < 99; L++) { var n = KG.NIVEAU[L]; if (!n) { if (L > 40) break; continue; } if (key === 'marker' ? n.marker >= val : n[key] === val) return L; } return 0; };
+  SIM.cropUnlock = function (st, cropId) { var L = SIM.niveauFor('afgroede', cropId); return L ? { niveau: L, om: Math.max(0, L - st.niveau) } : null; };
+  /* læg erfaring til. Nye niveauer lægges i st._nye, så skærmen kan vise dem (gemmes ikke) */
+  SIM.addXP = function (st, n) {
+    if (!n || SIM.inTut(st)) return 0;
+    st.xp += n; var ups = 0;
+    while (st.xp >= SIM.xpFor(st.niveau + 1)) {
+      st.niveau++; ups++;
+      var u = KG.NIVEAU[st.niveau] || {};
+      if (u.afgroede && st.afgr.indexOf(u.afgroede) < 0) st.afgr.push(u.afgroede);
+      st.blade += 1;
+      (st._nye = st._nye || []).push(st.niveau);
+    }
+    return ups;
+  };
   /* sorter: den valgte sort for en afgrøde, prisen på frø og varen, som høsten bliver til */
   SIM.valgtSort = function (st, cropId) { var L = KG.SORTER[cropId]; if (!L) return null; var id = st.valg[cropId]; return KG.SORT[id] && KG.SORT[id].crop === cropId ? KG.SORT[id] : L[0]; };
   SIM.froeOf = function (cropId, sort) { return Math.round(KG.CROPS[cropId].froe * (sort && sort.froe || 1)); };
@@ -57,7 +78,7 @@
     p.crop = cropId; p.sort = sort.id; p.sownAt = now; p.readyAt = now + SIM.dur(st, cropId, sort.id);
     p.bonus = !!p.boost && cropId !== 'kloever'; if (cropId !== 'kloever') p.boost = false;
     p.traet = p.soil < R.traet;
-    p.sick = false; p.lusAt = 0;
+    p.sick = false; p.mh = false; p.lusAt = 0;
     if (SIM.rollLus) SIM.rollLus(st, p, now);
     tael(st, 'saa_' + cropId);
     return { ok: true, same: same, traet: p.traet, bonus: p.bonus, soil: p.soil };
@@ -72,6 +93,7 @@
     if (p.bonus) m *= R.kloeverBonus;
     if (p.traet) m *= R.traetHoest;
     if (p.sick) m *= R.lusHoest;
+    if (p.mh) m *= R.mariehoensBonus;
     if (c.bestoev && !SIM.bestoevet(st, p.id, t)) m *= R.bestoevUden;
     return Math.max(1, Math.round(c.udbytte * m));
   };
@@ -81,11 +103,11 @@
     var R = KG.REGLER, id = p.crop, so = KG.SORT[p.sort] || KG.SORTER[id][0], n = SIM.yieldOf(st, p, now), vare = SIM.vareOf(id, so);
     var res = { ok: true, crop: id, vare: vare, sort: so.id, n: n, normal: KG.CROPS[id].udbytte, bonus: p.bonus, traet: p.traet, sick: p.sick, kompost: false,
       uBier: !!KG.CROPS[id].bestoev && !SIM.bestoevet(st, plotId, now) };
-    st.lager[vare] = (st.lager[vare] || 0) + n;
+    res.moenter = SIM.earn(st, vare, n);
     st.stat.hoest++; tael(st, 'hoest_' + id, n);
     if (id === 'kloever') { p.soil = clamp(p.soil + R.kloeverJord * (so.jord || 1), R.jordMin, 1); p.boost = true; }
     res.nySort = SIM.nySort(st, so.id);
-    p.last = id; p.crop = null; p.sort = null; p.sownAt = p.readyAt = 0; p.bonus = p.traet = p.sick = false; p.lusAt = 0;
+    p.last = id; p.crop = null; p.sort = null; p.sownAt = p.readyAt = 0; p.bonus = p.traet = p.sick = p.mh = false; p.lusAt = 0;
     if (has(st, 'kompost')) {
       st.kompostTael++;
       if (st.kompostTael >= R.kompostHver) { st.kompostTael = 0; if (st.kompost < R.kompostMax) { st.kompost++; res.kompost = true; } }
@@ -135,23 +157,23 @@
     return false;
   };
 
-  /* ---------- gårdbutikken: sælg lageret ---------- */
-  SIM.stockValue = function (st) { var v = 0; for (var k in st.lager) v += st.lager[k] * KG.CROPS[k].pris; return v; };
-  SIM.stockCount = function (st) { var n = 0; for (var k in st.lager) n += st.lager[k]; return n; };
-  SIM.sell = function (st, only) {
-    var v = 0, n = 0;
-    for (var k in st.lager) { if (only && k !== only) continue; v += st.lager[k] * KG.CROPS[k].pris; n += st.lager[k]; delete st.lager[k]; }
+  /* ---------- salg direkte: alt sælges i samme øjeblik, det høstes (Kaspers beslutning 1/12) ---------- */
+  SIM.earn = function (st, vare, n) {
+    var v = n * KG.CROPS[vare].pris;
     st.moenter += v; st.stat.solgt += n; st.stat.tjent += v;
-    return { ok: n > 0, moenter: v, n: n };
+    return v;
   };
 
   /* ---------- flere marker og striber ---------- */
   SIM.openPlots = function (st) { var n = 0; st.plots.forEach(function (p) { if (p.open) n++; }); return n; };
   SIM.plotPrice = function (st) { var i = SIM.openPlots(st) - KG.FIELD.start; return KG.REGLER.markPris[i] || null; };
+  /* næste mark kræver et niveau: 0 = den kan købes nu */
+  SIM.plotNiveau = function (st) { var n = SIM.openPlots(st); return n < SIM.maxMarker(st) ? 0 : SIM.niveauFor('marker', n + 1); };
   SIM.buyPlot = function (st, plotId) {
     var p = st.plots[plotId]; if (!p) return { ok: false, why: 'ukendt' };
     if (p.open) return { ok: false, why: 'ejer' };
     var pris = SIM.plotPrice(st); if (!pris) return { ok: false, why: 'ukendt' };
+    if (SIM.plotNiveau(st)) return { ok: false, why: 'niveau', niveau: SIM.plotNiveau(st) };
     if (!SIM.afford(st, pris)) return { ok: false, why: 'raad' };
     pay(st, pris); p.open = true; p.soil = KG.REGLER.jordStart;
     return { ok: true, n: SIM.openPlots(st) };
@@ -184,6 +206,7 @@
     var a = KG.AREA[areaId]; if (!a || a.aaben) return { ok: false, why: 'ukendt' };
     if (st.omraader[areaId]) return { ok: false, why: 'ejer' };
     if (a.senere) return { ok: false, why: 'senere' };
+    var nv = SIM.niveauFor('omraade', areaId); if (nv && st.niveau < nv) return { ok: false, why: 'niveau', niveau: nv };
     if (!SIM.afford(st, a.pris)) return { ok: false, why: 'raad' };
     pay(st, a.pris); st.omraader[areaId] = true;
     return { ok: true, area: a };

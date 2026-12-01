@@ -11,6 +11,7 @@
    ============================================================ */
 (function (KG) {
   'use strict';
+  var SIM_NV = function (key, val) { for (var L = 1; L < 60; L++) { var n = KG.NIVEAU[L]; if (n && (key === 'marker' ? n.marker >= val : n[key] === val)) return L; } return 1; };
   var VERSION = 3;
   var TUT_DONE = 8;   // tut: 0 ikke startet, 1 til 7 trin i øvebanen, 8 færdig
 
@@ -30,6 +31,8 @@
       ved: { log: now, hotel: now },
       power: { regnsky: 0, kasse: 0, bog: 0 },
       afgr: KG.CROP_START.slice(),
+      xp: 0, niveau: 1,
+      dag: { sidst: '', stribe: 0 },
       opg: { i: 0, base: 0 },
       tael: {},
       ejer: [],
@@ -47,7 +50,7 @@
   }
   function newPlot(id, open) {
     return { id: id, open: !!open, soil: KG.REGLER.jordStart, last: null, boost: false,
-      crop: null, sort: null, sownAt: 0, readyAt: 0, bonus: false, traet: false, lusAt: 0, sick: false };
+      crop: null, sort: null, sownAt: 0, readyAt: 0, bonus: false, traet: false, lusAt: 0, sick: false, mh: false };
   }
   function newStrip(id, open) {
     return { id: id, open: !!open, sownAt: 0, bloomAt: 0, endAt: 0, taget: 0 };
@@ -93,7 +96,8 @@
     s.sel = o.sel && typeof o.sel === 'object' ? JSON.parse(JSON.stringify(o.sel)) : null;
     s.moenter = Math.floor(num(o.moenter, R.startMoenter, 0, 9999999));
     s.blade = Math.floor(num(o.blade, 0, 0, 999999));
-    if (o.lager && typeof o.lager === 'object') for (var k in CROPS) { var n = Math.floor(num(o.lager[k], 0, 0, 99999)); if (n > 0) s.lager[k] = n; }
+    /* fra v0.7 er der intet lager: gamle varer sælges, når gemmet hentes */
+    if (o.lager && typeof o.lager === 'object') for (var k in CROPS) { var n = Math.floor(num(o.lager[k], 0, 0, 99999)); if (n > 0 && CROPS[k].pris) s.moenter += n * CROPS[k].pris; }
     s.plots.forEach(function (p, i) {
       var q = Array.isArray(o.plots) ? o.plots[i] : null; if (!q || typeof q !== 'object') return;
       p.open = !!q.open || i < KG.FIELD.start;
@@ -103,7 +107,7 @@
         p.crop = q.crop; p.sownAt = num(q.sownAt, now); p.readyAt = num(q.readyAt, now);
         p.sort = KG.SORT[q.sort] && KG.SORT[q.sort].crop === q.crop ? q.sort : KG.SORTER[q.crop][0].id;
         if (p.readyAt < p.sownAt) p.readyAt = p.sownAt;
-        p.bonus = !!q.bonus; p.traet = !!q.traet; p.lusAt = num(q.lusAt, 0, 0); p.sick = !!q.sick;
+        p.bonus = !!q.bonus; p.traet = !!q.traet; p.lusAt = num(q.lusAt, 0, 0); p.sick = !!q.sick; p.mh = !!q.mh;
       }
     });
     s.strips.forEach(function (t, i) {
@@ -134,6 +138,16 @@
     s.ejer = Array.isArray(o.ejer) ? o.ejer.filter(function (id, i, a) { return KG.ITEM[id] && KG.ITEM[id].type !== 'power' && a.indexOf(id) === i; }) : [];
     if (o.omraader && typeof o.omraader === 'object') KG.AREAS.forEach(function (a) { if (o.omraader[a.id] && !a.senere) s.omraader[a.id] = true; });
     s.omraader.marken = true;
+    if (o.dag && typeof o.dag === 'object') { s.dag.sidst = str(o.dag.sidst, 12); s.dag.stribe = Math.floor(num(o.dag.stribe, 0, 0, 99999)); }
+    /* erfaring (v0.7). Gamle gem får mindst det niveau, de allerede har låst op til */
+    s.xp = Math.floor(num(o.xp, 0, 0, 1e9));
+    var minL = 1, nOpen = s.plots.filter(function (p) { return p.open; }).length;
+    s.afgr.forEach(function (c) { var L = SIM_NV('afgroede', c); if (L > minL) minL = L; });
+    if (nOpen > KG.FIELD.start) { var Lm = SIM_NV('marker', nOpen); if (Lm > minL) minL = Lm; }
+    if (s.omraader.skovkanten) minL = Math.max(minL, SIM_NV('omraade', 'skovkanten'));
+    s.xp = Math.max(s.xp, KG.NIVEAU_XP[minL - 1] || 0);
+    var T = KG.NIVEAU_XP, xf = function (L) { return L <= T.length ? T[L - 1] : T[T.length - 1] + (L - T.length) * KG.NIVEAU_STEP; };
+    s.niveau = 1; while (s.xp >= xf(s.niveau + 1)) s.niveau++;
     if (o.kort && typeof o.kort === 'object') for (var id in o.kort) s.kort[str(id, 40)] = o.kort[id] ? 1 : 0;
     if (o.sete && typeof o.sete === 'object') for (var t2 in o.sete) s.sete[str(t2, 40)] = 1;
     s.m2 = Math.floor(num(o.m2, 0, 0, 99999999));

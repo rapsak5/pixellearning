@@ -6,7 +6,7 @@
    Æbler:   et træ vokser først op og giver så æbler igen og igen.
             Én sort alene giver lidt. To sorter giver mere. To sorter
             og et bistade giver fuld høst.
-   Dyr:     høns spiser hvede, køer spiser kløver fra lageret.
+   Dyr:     foderet købes for mønter, når dyrene fodres. Æg og mælk sælges direkte.
             Bagefter giver de æg, mælk og gødning til jorden.
    Dødt ved og insekthotel giver kløverblade over tid.
    ============================================================ */
@@ -55,10 +55,10 @@
     var t = st.trees[slot]; if (!t || !t.sort) return { ok: false, why: 'tom' };
     if (now < t.readyAt) return { ok: false, why: 'vokser' };
     var d = KG.TREES[t.sort], n = SIM.pickYield(st, t), pol = SIM.pollination(st);
-    st.lager.aeble = (st.lager.aeble || 0) + n;
+    var v = SIM.earn(st, 'aeble', n);
     t.readyAt = now + d.frugt * 1000; t.gen++;
     tael(st, 'pluk'); tael(st, 'hoest_aeble', n); st.stat.hoest++;
-    return { ok: true, n: n, pol: pol, sorter: SIM.treeSorts(st), nySort: SIM.nySort(st, t.sort) };
+    return { ok: true, n: n, moenter: v, pol: pol, sorter: SIM.treeSorts(st), nySort: SIM.nySort(st, t.sort) };
   };
 
   /* ---------- bærbuske ---------- */
@@ -87,10 +87,10 @@
     var t = st.buske[slot]; if (!t || !t.sort) return { ok: false, why: 'tom' };
     if (now < t.readyAt) return { ok: false, why: 'vokser' };
     var d = KG.BUSKE[t.sort], n = SIM.buskYield(st, t);
-    st.lager[t.sort] = (st.lager[t.sort] || 0) + n;
+    var v = SIM.earn(st, t.sort, n);
     t.readyAt = now + d.frugt * 1000; t.gen++;
     tael(st, 'pluk_busk'); tael(st, 'hoest_' + t.sort, n); st.stat.hoest++;
-    return { ok: true, n: n, vare: t.sort, bier: has(st, 'bistade'), nySort: SIM.nySort(st, t.sort) };
+    return { ok: true, n: n, moenter: v, vare: t.sort, bier: has(st, 'bistade'), nySort: SIM.nySort(st, t.sort) };
   };
 
   /* ---------- Skovkanten ---------- */
@@ -104,25 +104,20 @@
     return { ok: true, n: f.n };
   };
   SIM.foderNeed = function (st, id) { return KG.DYR[id].aed * st.dyr[id].n; };
-  /* foder, man ikke selv har, kan købes for to gange gårdbutikkens pris */
-  SIM.foderPris = function (st, id) { var D = KG.DYR[id], miss = Math.max(0, SIM.foderNeed(st, id) - (st.lager[D.foder] || 0)); return miss * KG.CROPS[D.foder].pris * 2; };
+  /* foderet købes for mønter, når dyrene skal fodres (der er intet lager) */
+  SIM.foderPris = function (st, id) { var D = KG.DYR[id]; return SIM.foderNeed(st, id) * KG.CROPS[D.foder].pris; };
   SIM.flokView = function (st, id, now) {
     var f = st.dyr[id];
     if (!f.n) return { n: 0, state: 'tom' };
-    if (!f.readyAt) return { n: f.n, state: 'sulten', have: st.lager[KG.DYR[id].foder] || 0, need: SIM.foderNeed(st, id) };
+    if (!f.readyAt) return { n: f.n, state: 'sulten', pris: SIM.foderPris(st, id), kan: st.moenter >= SIM.foderPris(st, id) };
     if (now >= f.readyAt) return { n: f.n, state: 'klar' };
     return { n: f.n, state: 'spiser', left: f.readyAt - now, frac: Math.max(0, Math.min(1, (now - f.fedAt) / Math.max(1, f.readyAt - f.fedAt))) };
   };
   SIM.feed = function (st, id, now, buy) {
     var D = KG.DYR[id], f = st.dyr[id]; if (!D || !f || !f.n) return { ok: false, why: 'tom' };
     if (f.readyAt) return { ok: false, why: 'maet' };
-    var need = SIM.foderNeed(st, id), have = st.lager[D.foder] || 0;
-    if (have < need) {
-      if (!buy) return { ok: false, why: 'foder', mangler: need - have, pris: SIM.foderPris(st, id) };
-      var pris = SIM.foderPris(st, id); if (st.moenter < pris) return { ok: false, why: 'raad', pris: pris };
-      st.moenter -= pris; need = have;
-    }
-    st.lager[D.foder] = have - need; if (!st.lager[D.foder]) delete st.lager[D.foder];
+    var pris = SIM.foderPris(st, id); if (st.moenter < pris) return { ok: false, why: 'raad', pris: pris };
+    st.moenter -= pris;
     f.fedAt = now; f.readyAt = now + D.tid * 1000;
     tael(st, 'fodr_' + id);
     return { ok: true };
@@ -130,10 +125,10 @@
   SIM.collect = function (st, id, now) {
     var D = KG.DYR[id], f = st.dyr[id]; if (!f || !f.readyAt || now < f.readyAt) return { ok: false, why: 'ikke_klar' };
     var n = D.antal * f.n, g = 0;
-    st.lager[D.giver] = (st.lager[D.giver] || 0) + n; tael(st, 'hoest_' + D.giver, n);
+    var v = SIM.earn(st, D.giver, n); tael(st, 'hoest_' + D.giver, n);
     if (D.goedning) { var before = st.kompost; st.kompost = Math.min(KG.REGLER.kompostMax, st.kompost + D.goedning * f.n); g = st.kompost - before; }
     f.fedAt = 0; f.readyAt = 0;
-    return { ok: true, vare: D.giver, n: n, goedning: g };
+    return { ok: true, vare: D.giver, n: n, moenter: v, goedning: g };
   };
   /* dødt ved (altid i Skovkanten) og insekthotel (fra butikken) */
   SIM.vedOpen = function (st, key) { return !!st.omraader.skovkanten && (key === 'log' || has(st, 'hotel')); };
@@ -150,7 +145,7 @@
   };
 
   /* ---------- powerups ---------- */
-  SIM.usePower = function (st, id, area, now) {
+  SIM.usePower = function (st, id, area, now) { var kv = 0;
     if (!(st.power[id] > 0)) return { ok: false, why: 'ingen' };
     var n = 0;
     if (id === 'regnsky') {
@@ -164,12 +159,12 @@
       }
       if (!n) return { ok: false, why: 'intet' };
     } else if (id === 'kasse') {
-      n = KG.POWER.kasse.kartofler; st.lager.kartoffel = (st.lager.kartoffel || 0) + n;
+      n = KG.POWER.kasse.kartofler; kv = SIM.earn(st, 'kartoffel', n);
     } else if (id === 'bog') {
       n = 1;
     } else return { ok: false, why: 'ukendt' };
     st.power[id]--;
-    return { ok: true, id: id, n: n };
+    return { ok: true, id: id, n: n, moenter: kv || 0 };
   };
 
   /* ---------- Ottos opgaver ---------- */
@@ -202,13 +197,6 @@
   };
   /* hvornår låses en afgrøde op? Finder opgaven, der giver den.
      om: antal opgaver til og med den (1 = det er den, man er i gang med) */
-  SIM.cropUnlock = function (st, cropId) {
-    for (var i = 0; i < KG.OPGAVER.length; i++) {
-      var o = KG.OPGAVER[i];
-      if (o.gave && o.gave.afgroede === cropId) return { i: i, o: o, om: Math.max(1, i - st.opg.i + 1), nu: i === st.opg.i, q: i === st.opg.i ? SIM.opgNu(st) : null };
-    }
-    return null;
-  };
   SIM.opgStart = function (st) {
     var o = KG.OPGAVER[st.opg.i];
     st.opg.base = o && REL[o.maal.type] ? SIM.opgTal(st, o.maal) : 0;
@@ -223,4 +211,41 @@
     st.opg.i++; SIM.opgStart(st);
     return { ok: true, o: q.o, gave: g };
   };
+
+  /* ---------- Ottos daglige gave ---------- */
+  var dagNoegle = function (t) { var d = new Date(t); return String(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()); };
+  SIM.dagNoegle = dagNoegle;
+  /* er der en gave i dag? Giver hvilken dag i striben den bliver (1 til 14) */
+  SIM.dagsgaveNu = function (st, now) {
+    if (SIM.inTut(st)) return null;
+    var i = dagNoegle(now); if (st.dag.sidst === i) return null;
+    var igaar = dagNoegle(now - 86400000), stribe = st.dag.sidst === igaar ? st.dag.stribe + 1 : 1;
+    var dag = ((stribe - 1) % KG.DAGSGAVER.length) + 1;
+    return { stribe: stribe, dag: dag, gave: KG.DAGSGAVER[dag - 1], brudt: stribe === 1 && st.dag.stribe > 1 };
+  };
+  SIM.hentDagsgave = function (st, now) {
+    var g = SIM.dagsgaveNu(st, now); if (!g) return { ok: false, why: 'hentet' };
+    var v = g.gave;
+    if (v.moenter) st.moenter += v.moenter;
+    if (v.blade) st.blade += v.blade;
+    if (v.power) for (var k in v.power) st.power[k] = (st.power[k] || 0) + v.power[k];
+    st.dag.sidst = dagNoegle(now); st.dag.stribe = g.stribe;
+    return { ok: true, stribe: g.stribe, dag: g.dag, gave: v };
+  };
+
+  /* ---------- erfaring: alt, der lykkes, giver erfaring (KG.XP) ---------- */
+  function xp(name, amount) {
+    var f = SIM[name]; if (typeof f !== 'function') return;
+    SIM[name] = function (st) {
+      var r = f.apply(this, arguments);
+      if (r && r.ok) { r.xp = typeof amount === 'function' ? amount(r, arguments) : amount; r.nyt = SIM.addXP(st, r.xp); }
+      return r;
+    };
+  }
+  var X = KG.XP;
+  xp('sow', X.saa); xp('harvest', function (r) { return X.hoest[r.crop] || 1; });
+  xp('sowStrip', X.saaStribe); xp('claimStrip', X.stribe); xp('buyPlot', X.mark); xp('buyStrip', X.nyStribe);
+  xp('plant', X.plant); xp('plantBusk', X.busk); xp('pick', X.pluk); xp('pickBusk', X.pluk_busk);
+  xp('buyDyr', X.dyr); xp('feed', X.fodr); xp('collect', X.saml); xp('claimVed', X.ved); xp('cure', X.mariehoens);
+  xp('opgHent', X.opgave); xp('hentDagsgave', X.dagsgave);
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

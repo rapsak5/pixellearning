@@ -18,7 +18,7 @@
     { id: 'regnsky',  type: 'power',  navn: 'Regnsky', pris: { blade: 3 }, art: { name: 'item', params: { kind: 'regnsky' } },
       tekst: 'Alt i et område bliver klar med det samme.', siger: 'Regnsky. Alt, der vokser i et område, bliver klar med det samme.' },
     { id: 'kasse',    type: 'power',  navn: 'Kartoffelkasse', pris: { blade: 2 }, art: { name: 'item', params: { kind: 'kasse' } },
-      tekst: 'Ti kartofler direkte på lageret.', siger: 'Kartoffelkasse. Ti kartofler direkte på lageret.' },
+      tekst: 'Ti kartofler, der sælges med det samme.', siger: 'Kartoffelkasse. Ti kartofler, der sælges med det samme.' },
     { id: 'regntoej', type: 'outfit', navn: 'Regntøj', pris: { moenter: 750 }, art: { name: 'item', params: { kind: 'regntoej' } },
       tekst: 'Gult regntøj til din landmand.', siger: 'Regntøj til din landmand.' },
     { id: 'biavler',  type: 'outfit', navn: 'Biavlerdragt', pris: { blade: 10 }, art: { name: 'item', params: { kind: 'biavler' } },

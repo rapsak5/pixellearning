@@ -25,7 +25,7 @@
   SIM.cure = function (st, plotId, now) {
     var p = st.plots[plotId]; if (!p || !p.sick) return { ok: false, why: 'rask' };
     if (!SIM.blomsterNaer(st, plotId, now)) return { ok: false, why: 'blomster' };
-    p.sick = false; p.lusAt = 0; st.stat.reddet++;
+    p.sick = false; p.mh = true; p.lusAt = 0; st.stat.reddet++;
     return { ok: true };
   };
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));
