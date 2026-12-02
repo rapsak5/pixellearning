@@ -134,14 +134,15 @@ const { setup } = require('./testlib.cjs');
   await sleep(250); await shot(page, tag + '15d_zoom');
   for (let i = 0; i < 6 && (await page.evaluate(() => { const c = window.KG.G.cam.marken; return (c.tz != null ? c.tz : c.z) > 1.01; })); i++) await tap(page, 'zoom_ud', 150);
   await sleep(700);
-  check('lupknappen zoomer helt ud igen', Math.abs((await page.evaluate(() => window.KG.G.cam.marken.z)) - 1) < 0.02);
+  check('lupknappen zoomer ud igen', (await page.evaluate(() => window.KG.G.cam.marken.z)) < 1.02);
+  await page.evaluate(() => window.KG.G.zoomTo(1)); await sleep(600);
   const cdp = await page.target().createCDPSession();
   const a1 = await T.toClient(page, 1000, 560), a2 = await T.toClient(page, 1200, 560), b1 = await T.toClient(page, 800, 560), b2 = await T.toClient(page, 1400, 560);
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: a1.x, y: a1.y, id: 1 }, { x: a2.x, y: a2.y, id: 2 }] });
   for (let i = 1; i <= 8; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: a1.x + (b1.x - a1.x) * i / 8, y: a1.y, id: 1 }, { x: a2.x + (b2.x - a2.x) * i / 8, y: a2.y, id: 2 }] }); await sleep(20); }
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await sleep(300);
   check('to fingre, der knibes fra hinanden, zoomer ind uden at trykke', (await page.evaluate(() => window.KG.G.cam.marken.z)) > 2 && (await G(page, 'k.layer')) === '', (await page.evaluate(() => window.KG.G.cam.marken.z)).toFixed(2));
-  await page.keyboard.press('-'); await page.keyboard.press('-'); await page.keyboard.press('-'); await sleep(800);
+  await page.evaluate(() => window.KG.G.zoomTo(1)); await sleep(800);
   // sorter og info i så-menuen
   await tap(page, 'plot1'); await waitLayer(page, 'saa');
   await tap(page, 'info_korn');
@@ -342,27 +343,37 @@ const { setup } = require('./testlib.cjs');
     await tap(page, 'luk');
   }
   await T.settle(page);
-  const mid2 = 1100;
-  await swipe(page, mid2, 640, -300, 0, 12);
-  check('et kort træk følger fingeren, men gården fjedrer tilbage', await waitFor(page, 'k.area === 0 && !k.sliding', 3000));
-  await swipe(page, 1500, 640, -900, 0, 16);
-  check('et langt træk flytter gården hen til næste område', await waitFor(page, 'k.area === 1 && !k.sliding', 3000));
-  await sleep(300); await shot(page, tag + '73_frugthaven_efter_traek');
-  // hele gården: minus ved zoom 1 viser alle tre områder, tryk på et zoomer ind på det
-  await tap(page, 'zoom_ud'); check('minus ved zoom 1 viser hele gården', await waitFor(page, 'window.KG.G.over && window.KG.G.ov >= 1', 2000));
+  // v0.8: gården er ét stort kort
+  const cxA = await page.evaluate(() => window.KG.G.wcam().cx);
+  await swipe(page, 1300, 640, -500, 0, 30);
+  await waitFor(page, '!k.sliding', 4000);
+  const cxB = await page.evaluate(() => window.KG.G.wcam().cx);
+  check('ét kort: gården følger fingeren og standser, hvor man slipper', cxB - cxA > 400, (cxB - cxA).toFixed(0));
+  await tap(page, 'prik1'); check('prikken nederst flyver hen til Frugthaven', await waitFor(page, 'k.area === 1 && !k.sliding', 3000));
+  await sleep(300); await shot(page, tag + '73_frugthaven_paa_kortet');
+  await page.evaluate(() => { window.KG.G.wcam().cx = 1920; });
+  await sleep(300);
   const hz = await G(page, 'k.zones()');
-  check('hele gården har alle tre områder som knapper', ['hele_marken', 'hele_frugthaven', 'hele_skovkanten'].every((n) => hz.includes(n)), hz.join(' '));
-  await sleep(200); await shot(page, tag + '74_hele_gaarden');
-  await tap(page, 'hele_marken'); check('tryk på et område zoomer ind på det', await waitFor(page, 'k.area === 0 && window.KG.G.ov === 0', 2000));
+  check('mellem to områder virker tryk i begge', hz.some((n) => /^koebmark|^klar|^lus/.test(n)) && hz.some((n) => /^plant|^trae_tap/.test(n)), hz.filter((n) => /koebmark|plant/.test(n)).slice(0, 4).join(' '));
+  await shot(page, tag + '73b_graensen');
+  for (let i = 0; i < 6; i++) await tap(page, 'zoom_ud', 120);
+  await sleep(900);
+  check('zoomet helt ud ses det meste af gården på én gang', await G(page, 'window.KG.G.wcam().z < 0.5 && window.KG.G.visible().length === 3'));
+  await sleep(1500); await shot(page, tag + '74_hele_gaarden');
   {
     const cdp2 = await page.target().createCDPSession();
-    const a1 = await T.toClient(page, 700, 560), a2 = await T.toClient(page, 1500, 560), b1 = await T.toClient(page, 1000, 560), b2 = await T.toClient(page, 1200, 560);
+    const a1 = await T.toClient(page, 800, 560), a2 = await T.toClient(page, 1100, 560), b1 = await T.toClient(page, 500, 560), b2 = await T.toClient(page, 1400, 560);
     await cdp2.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: a1.x, y: a1.y, id: 1 }, { x: a2.x, y: a2.y, id: 2 }] });
     for (let i = 1; i <= 8; i++) { await cdp2.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: a1.x + (b1.x - a1.x) * i / 8, y: a1.y, id: 1 }, { x: a2.x + (b2.x - a2.x) * i / 8, y: a2.y, id: 2 }] }); await sleep(20); }
     await cdp2.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await sleep(600);
-    check('knib sammen ved zoom 1 viser hele gården', await G(page, 'window.KG.G.over === true'));
-    await page.keyboard.press('Escape'); await sleep(600);
+    check('knib fra hinanden zoomer ind igen', await G(page, 'window.KG.G.wcam().z > 1.2'));
   }
+  await page.evaluate(() => window.KG.G.flyTo(0, 1)); await waitFor(page, 'k.area === 0 && !k.sliding', 3000); await sleep(300);
+  /* tryk på græsset: landmanden går derhen */
+  await page.evaluate(() => { window.KG.st.sete.tip_hele = 1; });
+  const f0 = await page.evaluate(() => [window.KG.G.farmer.tx, window.KG.G.farmer.ty]);
+  await T.tapAt(page, 300, 900); await sleep(200);
+  check('tryk på græsset: landmanden går derhen', await page.evaluate((f) => Math.hypot(window.KG.G.farmer.tx - f[0], window.KG.G.farmer.ty - f[1]) > 0.5, f0));
   // pynt: butikkens anden fane
   await page.evaluate(() => { window.KG.st.moenter = 5000; });
   await tap(page, 'butik'); await waitLayer(page, 'butik');

@@ -16,7 +16,7 @@
     get layer() { const l = KG.top(); return l ? l.name : ''; }, get portrait() { return KG.portrait; },
     get tut() { return KG.TUT.active() ? { step: KG.TUT.step, sub: KG.TUT.sub, line: KG.TUT.line } : null; },
     get fallbacks() { return KG.fallbacks; }, get said() { return KG.said; }, get lastSay() { return KG.lastSay; },
-    get area() { return KG.G.area; }, get sliding() { return !!KG.G.slide; },
+    get area() { return KG.G.area; }, get sliding() { return !!(KG.G.fly || KG.G.fling || KG.G.holder); },
     get LW() { return KG.LW; }, get LH() { return KG.LH; }, get OX() { return KG.OX; },
     now: () => KG.now(), skip: (ms) => KG.skip(ms), cache: () => KG.cacheInfo(),
     /* midten af en navngiven trykzone eller et mærke på Marken, i logiske koordinater */

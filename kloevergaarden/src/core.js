@@ -8,7 +8,7 @@
 (() => {
   'use strict';
   const KG = window.KG = window.KG || {};
-  KG.VERSION = '0.7';
+  KG.VERSION = '0.8';
   /* W er designbredden. Skærme, der ikke er brede, tegnes i 1920x1080 og centreres.
      LW er hele den logiske bredde, som følger telefonens format (op til WMAX). */
   const W = 1920, H = 1080, WMAX = 2400;
@@ -172,6 +172,9 @@
      pixelfaktor), så det står skarpt. Returnerer null, mens billedet indlæses.
      Cachen er en LRU med loft over antal billeder og samlet antal pixels. */
   const cache = new Map();
+  /* det seneste færdige billede af hver sprite (uanset skala): tegnes strakt, mens den nye skala indlæses,
+     så intet blinker væk, når man zoomer (v0.8) */
+  const lastOk = new Map();
   let cachePx = 0, useTick = 0, pending = 0;
   const MAX_N = 700, MAX_PX = 36e6;
   function evict() {
@@ -180,7 +183,7 @@
     for (const [key, e] of list) {
       if (cache.size <= MAX_N * 0.8 && cachePx <= MAX_PX * 0.8) break;
       if (e.used >= useTick - 1) break;                 // rør ikke det, der lige er tegnet
-      cachePx -= e.px || 0; cache.delete(key);
+      cachePx -= e.px || 0; cache.delete(key); { const lk = e.name + '|' + pkey(e.params); if (lastOk.get(lk) === e) lastOk.delete(lk); }
     }
   }
   function rasterize(e, sp, px, usedPH) {
@@ -196,7 +199,7 @@
       done(); pending--;
       c.lw = sp.w * e.scale; c.lh = sp.h * e.scale; c.lax = (sp.ax || 0) * e.scale; c.lay = (sp.ay || 0) * e.scale;
       c.naturalWidth = w; c.naturalHeight = h; c.complete = true;
-      e.img = c; e.state = 'ok'; e.px = w * h; cachePx += e.px; evict();
+      e.img = c; e.state = 'ok'; e.px = w * h; cachePx += e.px; lastOk.set(e.name + '|' + pkey(e.params), e); evict();
     };
     im.onerror = () => {
       done();
@@ -229,7 +232,8 @@
   const quant = (sc) => Math.pow(2, Math.round(Math.log2(sc) * 8) / 8);
   KG.quant = quant;
   KG.put = (c, name, params, x, y, sc, opt) => {
-    const q = quant(sc), f = sc / q, im = KG.img(name, params, q); if (!im) return false;
+    let q = quant(sc), f = sc / q, im = KG.img(name, params, q);
+    if (!im) { const o = lastOk.get(name + '|' + pkey(params)); if (!o || !o.img || o.state !== 'ok') return false; im = o.img; q = o.scale; f = sc / q; }
     if (opt && (opt.alpha != null || opt.flip || opt.rot || opt.sx != null || opt.sy != null)) {
       c.save(); if (opt.alpha != null) c.globalAlpha *= opt.alpha;
       c.translate(x, y); if (opt.rot) c.rotate(opt.rot); c.scale((opt.flip ? -1 : 1) * (opt.sx == null ? 1 : opt.sx) * f, (opt.sy == null ? 1 : opt.sy) * f);
