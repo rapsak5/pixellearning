@@ -166,8 +166,9 @@ const { setup } = require('./testlib.cjs');
   await sleep(300); await shot(page, tag + '36_butik'); await tap(page, 'luk');
   // swipe mellem områder
   await T.settle(page);
-  await swipe(page, 1500, 620, -1100, 0, 30);
-  check('træk til siden: gården følger fingeren hen til Frugthaven', await waitFor(page, 'k.area >= 1 && !k.sliding', 4000));
+  const cx0 = await page.evaluate(() => window.KG.G.wcam().cx);
+  await swipe(page, 1500, 620, -1100, 0, 30); await waitFor(page, '!k.sliding', 4000);
+  check('træk til siden: gården følger fingeren', (await page.evaluate(() => window.KG.G.wcam().cx)) - cx0 > 900);
   await tap(page, 'prik1'); await waitFor(page, 'k.area === 1 && !k.sliding', 3000);
   await sleep(400); await shot(page, tag + '37_frugthaven');
   check('Frugthaven er åben og tom efter øvebanen', await G(page, "st.omraader.frugthaven && !st.trees[0].sort && k.zones().includes('plant0')"));
@@ -183,13 +184,15 @@ const { setup } = require('./testlib.cjs');
   check('prikken nederst flyver hen til Skovkanten', await waitFor(page, 'k.area === 2 && !k.sliding', 3000));
   await sleep(400); await shot(page, tag + '38_skovkanten');
   await swipe(page, 300, 620, 1400, 0, 30); await waitFor(page, '!k.sliding', 4000);
-  await swipe(page, 300, 620, 1400, 0, 30);
-  check('træk tilbage ender på Marken', await waitFor(page, 'k.area === 0 && !k.sliding', 4000));
+  check('træk mod højre fra Skovkanten ender ved Gården', await waitFor(page, 'k.area === 3 && !k.sliding', 4000));
+  await tap(page, 'prik0');
+  check('det lille kort flyver tilbage til Marken', await waitFor(page, 'k.area === 0 && !k.sliding', 4000));
   await tap(page, 'kort');
   check('kortknappen fører til gårdskortet', await waitScr(page, 'kort'));
 
   if (T.cards.length) console.log('Vidste du-kort undervejs: ' + T.cards.join(', '));
   await tap(page, 'omr_marken'); await waitScr(page, 'gaard'); await sleep(600);
+  await page.evaluate(() => { for (let i = 0; i < 3; i++) window.KG.render(); }); await sleep(1200);   // første billeder laver sprites
   const ms = await page.evaluate(() => { const t0 = performance.now(); for (let i = 0; i < 40; i++) window.KG.render(); return (performance.now() - t0) / 40; });
   check('Marken tegnes hurtigt nok (under 16 ms pr. billede i softwaretegning)', ms < 16, `${ms.toFixed(1)} ms`);
   const fb = await G(page, 'k.fallbacks'), ci = await G(page, 'k.cache()');

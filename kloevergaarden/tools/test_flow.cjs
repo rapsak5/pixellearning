@@ -236,14 +236,21 @@ const { setup } = require('./testlib.cjs');
   await tap(page, 'klar0'); check('kålen høstes og sælges direkte', await G(page, 'st.tael.hoest_kaal >= 5 && !st.plots[0].crop && Object.keys(st.lager).length === 0'));
   await T.settle(page);
   await swipe(page, 300, 300, 0, 500);
-  check('et lodret swipe skifter ikke område', await G(page, 'k.area === 0 && !k.sliding'));
+  check('et lodret træk flytter kortet op og ned', await waitFor(page, '!k.sliding', 4000) && (await page.evaluate(() => window.KG.G.wcam().cy)) < (await page.evaluate(() => window.KG.G.rect('marken')[1] + window.KG.H / 2 - 300)));
+  await tap(page, 'prik0'); await waitFor(page, 'k.area === 0 && !k.sliding', 3000);
   await page.keyboard.press('ArrowRight'); check('tastatur: højrepil skifter område', await waitFor(page, 'k.area === 1 && !k.sliding', 3000));
   await T.settle(page);
-  await page.keyboard.press('ArrowRight'); await waitFor(page, 'k.area === 2 && !k.sliding', 3000);
+  await page.keyboard.press('ArrowUp'); await waitFor(page, 'k.area === 2 && !k.sliding', 3000);
   await sleep(300); await shot(page, tag + '32_skovkanten_laast');
   await tap(page, 'laas'); check('et låst område viser pris og lås', await waitLayer(page, 'omraade')); await tap(page, 'luk');
-  await tap(page, 'venstre'); await waitFor(page, 'k.area === 1 && !k.sliding', 3000); await tap(page, 'venstre');
-  check('pileknappen går tilbage til Marken', await waitFor(page, 'k.area === 0 && !k.sliding', 3000));
+  await page.keyboard.press('ArrowDown'); await waitFor(page, 'k.area === 1 && !k.sliding', 3000); await page.keyboard.press('ArrowLeft');
+  check('piletasterne går tilbage til Marken', await waitFor(page, 'k.area === 0 && !k.sliding', 3000));
+  await tap(page, 'prik3'); check('det lille kort nederst flyver op til Gården', await waitFor(page, 'k.area === 3 && !k.sliding', 3000));
+  await sleep(300); await shot(page, tag + '33_gaarden');
+  await tap(page, 'soe'); check('tryk på søen: ænderne rapper', /Rap rap/.test(await G(page, 'k.lastSay')));
+  await tap(page, 'lade'); check('laden åbner butikken', await waitLayer(page, 'butik')); await tap(page, 'luk');
+  await tap(page, 'stuehus'); check('stuehuset åbner bogen', await waitLayer(page, 'bog')); await tap(page, 'luk');
+  await tap(page, 'prik0'); await waitFor(page, 'k.area === 0 && !k.sliding', 3000);
   await page.close();
 
   // ---------- D: køb Skovkanten, en høne og foder ----------
@@ -268,7 +275,7 @@ const { setup } = require('./testlib.cjs');
   check('æggene samles og sælges direkte', await G(page, 'st.tael.hoest_aeg === 2 && !st.lager.aeg'));
   // bærbuske i Frugthaven
   await T.settle(page);
-  await tap(page, 'venstre'); await waitFor(page, 'k.area === 1 && !k.sliding', 3000); await T.settle(page);
+  await tap(page, 'prik1'); await waitFor(page, 'k.area === 1 && !k.sliding', 3000); await T.settle(page);
   await tap(page, 'buskplads0'); check('plusset ved hækken åbner bærbuskene', await waitLayer(page, 'busk'));
   await tap(page, 'info_solbaer'); check('i-knappen læser om solbær uden at plante', /C-vitamin/.test(await G(page, 'k.lastSay')) && (await G(page, 'k.layer')) === 'busk');
   await page.evaluate(() => { window.KG.st.moenter = 400; });
@@ -351,14 +358,14 @@ const { setup } = require('./testlib.cjs');
   check('ét kort: gården følger fingeren og standser, hvor man slipper', cxB - cxA > 400, (cxB - cxA).toFixed(0));
   await tap(page, 'prik1'); check('prikken nederst flyver hen til Frugthaven', await waitFor(page, 'k.area === 1 && !k.sliding', 3000));
   await sleep(300); await shot(page, tag + '73_frugthaven_paa_kortet');
-  await page.evaluate(() => { window.KG.G.wcam().cx = 1920; });
+  await page.evaluate(() => { const c = window.KG.G.wcam(), r = window.KG.G.rect('frugthaven'); c.cx = r[0] - 100; c.cy = r[1] + window.KG.H / 2; });
   await sleep(300);
   const hz = await G(page, 'k.zones()');
   check('mellem to områder virker tryk i begge', hz.some((n) => /^koebmark|^klar|^lus/.test(n)) && hz.some((n) => /^plant|^trae_tap/.test(n)), hz.filter((n) => /koebmark|plant/.test(n)).slice(0, 4).join(' '));
   await shot(page, tag + '73b_graensen');
-  for (let i = 0; i < 6; i++) await tap(page, 'zoom_ud', 120);
+  for (let i = 0; i < 8; i++) await tap(page, 'zoom_ud', 120);
   await sleep(900);
-  check('zoomet helt ud ses det meste af gården på én gang', await G(page, 'window.KG.G.wcam().z < 0.5 && window.KG.G.visible().length === 3'));
+  check('zoomet helt ud ses det meste af gården på én gang', await G(page, 'window.KG.G.wcam().z < 0.5 && window.KG.G.visible().length === 4'));
   await sleep(1500); await shot(page, tag + '74_hele_gaarden');
   {
     const cdp2 = await page.target().createCDPSession();
@@ -366,7 +373,7 @@ const { setup } = require('./testlib.cjs');
     await cdp2.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: a1.x, y: a1.y, id: 1 }, { x: a2.x, y: a2.y, id: 2 }] });
     for (let i = 1; i <= 8; i++) { await cdp2.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: a1.x + (b1.x - a1.x) * i / 8, y: a1.y, id: 1 }, { x: a2.x + (b2.x - a2.x) * i / 8, y: a2.y, id: 2 }] }); await sleep(20); }
     await cdp2.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await sleep(600);
-    check('knib fra hinanden zoomer ind igen', await G(page, 'window.KG.G.wcam().z > 1.2'));
+    check('knib fra hinanden zoomer ind igen', await G(page, 'window.KG.G.wcam().z > 0.5'));
   }
   await page.evaluate(() => window.KG.G.flyTo(0, 1)); await waitFor(page, 'k.area === 0 && !k.sliding', 3000); await sleep(300);
   /* tryk på græsset: landmanden går derhen */

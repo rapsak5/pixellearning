@@ -1870,6 +1870,22 @@
     return b.done({ flip: !!p.flip });
   }
 
+
+  /* and til den lille sø (v0.9): gråand, hannen med grønt hoved */
+  function sDuck(p) {
+    var b = new B('duck' + stab(p)), hun = (p.seed || 0) % 3 === 2;
+    b.ell(0, 2, 22, 5, '#3a8ec4', { op: 0.5 });
+    b.path(b.P().M(-20, -4).Q(-22, -18, -4, -18).L(12, -16).Q(20, -14, 18, -4).Q(10, 4, -12, 3).Q(-19, 2, -20, -4).Z(), hun ? b.lin(['#b88a5a', '#8a6038']) : b.lin(['#d8d2c8', '#a8a29a']));
+    b.path(b.P().M(-20, -6).L(-28, -12).L(-22, -2).Z(), hun ? '#7a5030' : '#2a2a2a');
+    b.path(b.P().M(-8, -14).Q(2, -20, 10, -12).Q(2, -8, -8, -10).Z(), hun ? '#9a7048' : '#8a6a52');
+    if (!hun) b.rect(-2, -12, 8, 3, 1.5, '#3060c0');
+    b.rect(10, -28, 5, 14, 2.5, hun ? '#a07850' : '#f4f4f0');
+    b.circle(14, -32, 8, hun ? '#a07850' : b.lin(['#2a8a4a', '#145a2c']));
+    b.path(b.P().M(20, -34).Q(30, -33, 30, -30).Q(26, -28, 20, -29).Z(), '#f0b030');
+    b.circle(16, -34, 1.6, '#111');
+    return b.done({ flip: !!p.flip });
+  }
+
   /* ---------- opslag ---------- */
   var SPR = {
     plot: sPlot, crop: sCrop, tree: sTree, pine: sPine, bush: sBush, rose: sRose,
@@ -1878,7 +1894,7 @@
     cow: sCow, hen: sHen, bee: sBee, butterfly: sButterfly, ladybug: sLadybug,
     farmer: sFarmer, farmer_head: sFarmerHead, boots: sBoots, shirt: sShirt, overalls: sOveralls,
     otto: sOtto, icon: sIcon, item: sItem, tab: sTab,
-    fence: sFence, coop: sCoop, berrybush: sBerrybush, vine: sVine, birdhouse: sBirdhouse, pond: sPond, pynt: sPynt
+    fence: sFence, coop: sCoop, berrybush: sBerrybush, vine: sVine, birdhouse: sBirdhouse, pond: sPond, pynt: sPynt, duck: sDuck
   };
   ART.names = Object.keys(SPR);
   var cache = {};

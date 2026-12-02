@@ -6,7 +6,7 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
-## Hvad man kan (v0.8, 2/12)
+## Hvad man kan (v0.9, 2/12)
 
 v0.7 følger genrens konsensus (Hay Day, Township), valgt af Kasper 1/12 ud fra researchen "Kløvergården: hvad gør de andre gårdspil?".
 
@@ -20,7 +20,7 @@ v0.7 følger genrens konsensus (Hay Day, Township), valgt af Kasper 1/12 ud fra 
 8. Ingen tab, mens man er væk: bladlus kommer kun, mens man spiller. Mariehøns fra blomsterne spiser dem og giver 25 % ekstra høst. Træt jord er der stadig, fordi det er spillets vigtigste læring.
 9. Ottos daglige gave: én gave første gang hver dag. Ingen stribe, der kan brydes (Kaspers beslutning). Den 14. dag, man har kigget forbi, er gaven stor.
 10. Julekalender i december: 24 låger med gaver. Låger, man har sprunget over, kan stadig åbnes. Hver åbnet låge tænder en pære i lyskæden øverst.
-11. Ét stort kort (v0.8): Marken, Frugthaven og Skovkanten ligger side om side med skov imellem. Én finger trækker frit rundt, og et kast glider videre og bremser. Knib, hjul eller lupknapper zoomer fra 0,45 (næsten hele gården, med skov over og under og skilte med områdernes navne) til 2,4. Alle tryk virker i alle områder, man kan se. Tryk på græsset, så går landmanden derhen. Prikkerne nederst og pilene flyver hen til et område. Et låst område ses i tåge med lås og pris. Billeder, der er ved at blive tegnet i en ny størrelse, vises strakt i den gamle imens, så intet blinker væk ved zoom (KG.put i core.js).
+11. Ét kvadratisk kort (v0.9): Gården (stuehus, rød lade og en lille sø med ænder) og Skovkanten øverst, Marken og Frugthaven nederst, med eng og grusstier imellem og kun lidt skov. Én finger trækker frit i alle retninger, og et kast glider videre. Knib, hjul eller lupknapper zoomer fra hele kortet til 2,4. Zoomet langt ud er kortet til at se på, og et tryk på et område flyver derhen. Det lille kort nederst i midten viser de fire områder og flyver hen til det, man trykker på. Piletasterne går til nabo-området. Stuehuset åbner bogen, laden butikken, og søen får ænderne til at rappe. Tryk på græsset, så går landmanden derhen. Billeder, der er ved at blive tegnet i en ny størrelse, vises strakt i den gamle imens (KG.put i core.js).
 12. Zoom og scroll: knib med to fingre, hjul eller lupknapperne (1 til 2,4 gange). Zoomet ind scroller én finger inden for området.
 13. Sorter og info: tryk på en afgrøde i så-menuen og vælg sort på to store kort. Første høst af en ny sort giver et kløverblad. Mange sorter på Marken giver færre bladlus. i-knappen læser om afgrøden.
 14. Frugthaven med æbletræer og bærbuske, Skovkanten med høns, køer, dødt ved og insekthotel.
