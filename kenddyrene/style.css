@@ -131,6 +131,7 @@ h1{margin:0;font-weight:700;font-size:clamp(34px,9vmin,84px);line-height:1;color
 .valg.scene .dyr.fundet{opacity:.55}
 .valg.scene .dyr.fundet::after{content:"";position:absolute;right:2%;top:2%;width:26%;height:26%;min-width:20px;min-height:20px;background:url(assets/04_buttons/korrekt.svg) center/contain no-repeat}
 .valg.scene .navn{bottom:auto;top:100%;z-index:6}
+.valg.scene .navn.op{top:auto;bottom:100%}
 #spil.scene .bund{min-height:0;order:-1;margin-top:clamp(4px,1vmin,10px)}
 #spil.scene .top{order:-2}
 #spil.scene .blade{padding:4px 12px;gap:clamp(3px,1vmin,8px)}

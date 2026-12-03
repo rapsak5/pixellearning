@@ -13,16 +13,17 @@
   function pulje(disk) { return KD.DYR.filter(function (d) { return d.disketter.indexOf(disk) > -1; }); }
 
   // ---------- indstillinger (gemmes kun paa enheden) ----------
-  var ind = { lyd: 1, antal: 0, auto: 1 };   // antal 0 = sceneniveauet (hele scenen)
-  try { var g = JSON.parse(localStorage.getItem(GEM) || '{}'); ['lyd', 'antal', 'auto'].forEach(function (k) { if (typeof g[k] === 'number') ind[k] = g[k]; }); } catch (e) {}
-  if ([0, 3, 4, 6].indexOf(ind.antal) < 0) ind.antal = 0;
+  // antal: dyr pr. opgave. finale: til slut staar alle diskettens dyr i scenen, og man finder rundens dyr igen.
+  var ind = { lyd: 1, antal: 3, auto: 1, finale: 1 };
+  try { var g = JSON.parse(localStorage.getItem(GEM) || '{}'); ['lyd', 'antal', 'auto', 'finale'].forEach(function (k) { if (typeof g[k] === 'number') ind[k] = g[k]; }); } catch (e) {}
+  if ([3, 4, 6].indexOf(ind.antal) < 0) ind.antal = 3;
   function gem() { try { localStorage.setItem(GEM, JSON.stringify(ind)); } catch (e) {} }
   KD.lyd.sluk(!ind.lyd);
 
   // ---------- tilstand ----------
   // status: START, HOME, PROMPT, WAIT, WRONG, CORRECT, NEXT, SUMMARY, LEARN
   var S = KD.S = { status: 'START', tilstand: 'find', diskette: null, spurgt: [], nr: 0, rigtige: 0, maal: null, valg: [], pladser: [],
-    levested: null, forsoeg: 0, q: 0, tale: 0, pause: false, timer: null, scene: false, runde: RUNDE };
+    levested: null, forsoeg: 0, q: 0, tale: 0, pause: false, timer: null, scene: false, finale: false, finaleListe: null, runde: RUNDE };
   KD.ind = ind;
 
   function nyQ() { S.q++; clearTimeout(S.timer); }
@@ -78,7 +79,7 @@
 
   function visHjem(velkomst) {
     nyQ(); KD.lyd.stop();
-    S.status = 'HOME'; S.diskette = null; S.scene = false;
+    S.status = 'HOME'; S.diskette = null; S.scene = false; S.finale = false;
     vis('hjem'); baggrund('blomsterengen'); maerke(null);
     Array.prototype.forEach.call(document.querySelectorAll('.diskette'), function (b) { b.classList.remove('valgt'); });
     tal(velkomst ? [KD.replik('welcome'), KD.replik('choose_category')] : [KD.replik('choose_category')]);
@@ -99,16 +100,8 @@
     $('skiftbillede').src = KD.ASSETS + '04_buttons/laer.svg';
     $('skift').setAttribute('aria-label', 'Lær dyrene at kende');
     $('blade').hidden = false;
-    var sc = ind.antal === 0 ? KD.SCENER[S.diskette] : null;
-    S.scene = !!sc; S.runde = RUNDE;
-    $('spil').classList.toggle('scene', S.scene);
-    if (S.scene) {
-      S.valg = sc.dyr.map(function (r) { return r[0]; });
-      S.pladser = sc.dyr.map(function (r) { return { x: r[1], y: r[2], vend: !!r[3] }; });
-      S.levested = sc.baggrund; S.runde = S.valg.length;
-      tegnBlade();        // bladene fylder i hoejden, saa de skal vaere der, foer scenen maales
-      tegnScene();
-    }
+    S.scene = false; S.finale = false; S.finaleListe = null; S.runde = RUNDE;
+    $('spil').classList.remove('scene');
     nyOpgave(foer);
   }
 
@@ -139,9 +132,28 @@
     sigOpgave(foer);
   }
 
-  // ---------- sceneniveau ----------
+  // ---------- finalen: alle diskettens dyr i en naturscene ----------
+  // Rundens dyr spoerges igen. Er der faerre end tre af dem i scenen, fyldes op med andre dyr fra scenen.
+  function startFinale() {
+    var sc = KD.SCENER[S.diskette];
+    nyQ();
+    S.scene = true; S.finale = true;
+    $('spil').classList.add('scene');
+    S.valg = sc.dyr.map(function (r) { return r[0]; });
+    S.pladser = sc.dyr.map(function (r) { return { x: r[1], y: r[2], vend: !!r[3] }; });
+    S.levested = sc.baggrund;
+    var liste = S.spurgt.filter(function (id) { return S.valg.indexOf(id) > -1; });
+    bland(S.valg).forEach(function (id) { if (liste.length < Math.min(3, S.valg.length) && liste.indexOf(id) < 0) liste.push(id); });
+    S.finaleListe = bland(liste);
+    S.spurgt = []; S.nr = 0; S.rigtige = 0; S.runde = S.finaleListe.length;
+    tegnBlade();        // bladene fylder i hoejden, saa de skal vaere der, foer scenen maales
+    tegnScene();
+    $('live').textContent = 'Nu er alle dyrene samlet.';
+    nySceneOpgave([KD.replik('finale')]);
+  }
+
   function nySceneOpgave(foer) {
-    var rest = S.valg.filter(function (id) { return S.spurgt.indexOf(id) < 0; });
+    var rest = (S.finaleListe || S.valg).filter(function (id) { return S.spurgt.indexOf(id) < 0; });
     if (!rest.length) return slut();
     S.maal = bland(rest)[0]; S.forsoeg = 0;
     var v = $('valg');
@@ -153,6 +165,7 @@
     });
     $('tavletekst').textContent = 'Find ' + dyr(S.maal).bestemt;
     tegnBlade();
+    laegScene();        // tavlen kan have faaet en linje mere, saa scenen maales igen med det samme
     S.status = 'PROMPT';
     KD.lyd.hentFrem([KD.rigtigt(dyr(S.maal))]);
     sigOpgave(foer);
@@ -228,6 +241,7 @@
       Array.prototype.forEach.call($('valg').children, function (b) { b.classList.remove('vink'); });
       knap.classList.add('rigtig');
       knap.insertAdjacentHTML('beforeend', '<span class="navn">' + maal.navn + '</span>');
+      if (S.scene && knap.offsetTop + knap.offsetHeight / 2 > $('valg').clientHeight / 2) knap.lastChild.classList.add('op');   // navnet over dyret, saa det ikke skaeres af
       maerke('rigtigt', knap); tegnBlade();
       $('live').textContent = 'Rigtigt. Det er ' + maal.ubestemt + '.';
       var klip = [KD.rigtigt(maal)];
@@ -252,6 +266,7 @@
   }
 
   function slut() {
+    if (!S.finale && ind.finale && S.tilstand === 'find' && KD.SCENER[S.diskette]) return startFinale();
     nyQ();
     S.status = 'SUMMARY';
     maerke(null); $('slut').hidden = false;
@@ -261,7 +276,7 @@
   // ---------- laer dyrene at kende ----------
   function visLaer() {
     nyQ(); KD.lyd.stop();
-    S.scene = false; $('spil').classList.remove('scene');
+    S.scene = false; S.finale = false; $('spil').classList.remove('scene');
     S.tilstand = 'laer'; S.status = 'LEARN';
     baggrund(null); maerke(null);
     $('naeste').hidden = true; $('blade').hidden = true;
@@ -327,5 +342,5 @@
   }
 
   bygHjem(); bind(); baggrund(null);
-  KD.dyr = dyr; KD.pulje = pulje; KD.laegScene = laegScene;
+  KD.dyr = dyr; KD.pulje = pulje; KD.laegScene = laegScene; KD.startFinale = startFinale;
 })();

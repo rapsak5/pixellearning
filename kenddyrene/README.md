@@ -1,4 +1,4 @@
-# Kend Dyrene (prototype v0.2)
+# Kend Dyrene (prototype v0.3)
 
 Et lyttespil for børn på cirka 2 til 5 år. Barnet vælger en diskette, hører "Find rødhalsen" og trykker på dyret. Bygget 3. december 2026 ud fra `Kend_Dyrene_Claude_overleveringsrapport.md` og grafikpakken `Kend_Dyrene_88_assets_prototype.zip` (ChatGPT).
 
@@ -29,11 +29,11 @@ Spillet kan også åbnes direkte fra en statisk vært (GitHub Pages). Alle stier
 
 1. Start: ét tryk låser lyden op.
 2. Hjem: fem disketter (Fugle, Pattedyr, Smådyr, Vanddyr, Alle dyr). Dyrelyde, Bogstaver og Tal står nederst som "kommer senere".
-3. Sceneniveauet (standard fra v0.2): alle dyrene på disketten står samlet i én naturscene, og stemmen spørger efter dem ét ad gangen, til alle er fundet. Et fundet dyr får et flueben og kan ikke vælges igen. Fugle: haven med 10 fugle. Pattedyr: bøgeskoven med 7 (sælen er ikke med i en skov). Smådyr: blomsterengen med 7. Vanddyr: søen med 3 (sælen er ikke med i en sø). Alle dyr: bøgeskoven med 12.
-   Find dyret med 3, 4 eller 6 dyr (vælges under tandhjulet): tre dyr som standard. Tavlen øverst læser opgaven op igen. Forkert svar: "Det var ikke helt rigtigt. Prøv igen", samme dyr på samme pladser. Efter to forkerte vinker det rigtige dyr. Rigtigt svar: navnet kommer frem, og stemmen siger "Ja, det er rigtigt! Det er en rødhals."
-4. Fem opgaver er en runde. Bladene nederst viser, hvor langt man er.
-5. Bogen øverst til højre: Lær dyrene at kende. Tryk på et dyr, se portrættet og hør navnet.
-6. Tandhjulet på hjemskærmen (til en voksen): lyd til og fra, niveau (Scene, 3, 4 eller 6 dyr pr. opgave), og om næste opgave kommer af sig selv. Gemmes kun på enheden.
+3. Find dyret: tre dyr pr. opgave (standard igen fra v0.3). Tavlen øverst læser opgaven op igen. Forkert svar: "Det var ikke helt rigtigt. Prøv igen", samme dyr på samme pladser. Efter to forkerte vinker det rigtige dyr. Rigtigt svar: navnet kommer frem, og stemmen siger "Ja, det er rigtigt! Det er en rødhals."
+4. Fem opgaver er en runde. Bladene viser, hvor langt man er.
+5. Finalen (fra v0.3): til slut står alle diskettens dyr samlet i én naturscene ("Nu er alle dyrene samlet. Kan du finde dem igen?"), og barnet finder rundens dyr igen. Er der færre end tre af dem i scenen, fyldes op med andre dyr fra scenen. Et fundet dyr får et flueben og kan ikke vælges igen. Fugle: haven (10). Pattedyr: bøgeskoven (7, uden sælen). Smådyr: blomsterengen (7). Vanddyr: søen (3, uden sælen). Alle dyr: bøgeskoven (12).
+6. Bogen øverst til højre: Lær dyrene at kende. Tryk på et dyr, se portrættet og hør navnet.
+7. Tandhjulet på hjemskærmen (til en voksen): lyd til og fra, 3, 4 eller 6 dyr pr. opgave, finale til eller fra, og om næste opgave kommer af sig selv. Gemmes kun på enheden.
 
 ## Regler i motoren
 
@@ -54,7 +54,7 @@ Isabella fra ElevenLabs (voice_id gIfqD5jrnhkFu8ENVbXC, model eleven_v4), mono m
 NODE_PATH=/opt/npm-tools/node_modules node tools/test_flow.cjs
 ```
 
-270 tjek i hovedløs Chrome, alle grønne 3/12 (147 fra v0.1 plus sceneniveauet: alle dyr står i scenen, forkert svar bevarer mål og pladser, fundne dyr kan ikke vælges igen, hvert dyr spørges én gang, og seks skærmformater uden at dyr dækker hinanden): alle 88 PNG og 30 SVG findes, 25 arter med to billeder hver, start, diskettevalg, forkert svar bevarer mål, valg og pladser, hint efter to forkerte, hurtige tryk tæller én gang, runde på fem, spil igen, hjem afbryder, placeringen varierer, levested passer til alle dyr på alle fem disketter, indstillinger, Lær, alle replikker har lyd, rigtige lydfiler spiller til ende, manglende lydfil stopper ikke spillet, og seks skærmformater (telefon og tablet, på tværs og på højkant) med 3, 4 og 6 dyr.
+291 tjek i hovedløs Chrome, alle grønne 3/12 (v0.3: runden har tre dyr, finalen viser alle diskettens dyr, rundens dyr spørges igen, forkert svar bevarer mål og pladser, fundne dyr kan ikke vælges igen, spil igen, finale slået fra, og seks skærmformater uden at dyr dækker hinanden): alle 88 PNG og 30 SVG findes, 25 arter med to billeder hver, start, diskettevalg, forkert svar bevarer mål, valg og pladser, hint efter to forkerte, hurtige tryk tæller én gang, runde på fem, spil igen, hjem afbryder, placeringen varierer, levested passer til alle dyr på alle fem disketter, indstillinger, Lær, alle replikker har lyd, rigtige lydfiler spiller til ende, manglende lydfil stopper ikke spillet, og seks skærmformater (telefon og tablet, på tværs og på højkant) med 3, 4 og 6 dyr.
 
 ## Ikke testet
 

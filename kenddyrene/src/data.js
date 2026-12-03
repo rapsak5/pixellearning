@@ -68,7 +68,7 @@ KD.LEVESTEDER = {
   // naturen_om_natten.png er 175 x 48 og bruges ikke, foer der er en rigtig baggrund
 };
 
-// Sceneniveauet: alle dyrene paa en diskette samlet i en naturscene.
+// Finalen: alle dyrene paa en diskette samlet i en naturscene. Kommer efter rundens opgaver med 3, 4 eller 6 dyr.
 // [id, x, y, vend]: x og y er i procent af scenen (y er der, hvor dyret staar). vend = dyret kigger mod venstre.
 // Pladserne passer til baggrundsbilledet. Kommer der nye baggrunde, skal pladserne ses efter.
 KD.SCENER = {
@@ -96,6 +96,7 @@ KD.REPLIK = {
   choose_category: ['Hvilke dyr vil du finde?', 'voice/system/choose_category.mp3'],
   round_complete: ['Flot klaret! Vil du finde flere dyr?', 'voice/system/round_complete.mp3'],
   learn: ['Tryk på et dyr.', 'voice/system/learn.mp3'],
+  finale: ['Nu er alle dyrene samlet. Kan du finde dem igen?', 'voice/system/finale.mp3'],
   wrong_01: ['Det var ikke helt rigtigt. Prøv igen.', 'voice/feedback/wrong_01.mp3'],
   wrong_02: ['Prøv at lytte en gang til.', 'voice/feedback/wrong_02.mp3'],
   hint: ['Kan du se dyret her?', 'voice/feedback/hint.mp3']

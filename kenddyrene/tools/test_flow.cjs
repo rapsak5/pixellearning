@@ -25,7 +25,7 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   tjek('30 SVG findes', svg.length === 30 && svg.every(p => fs.existsSync(path.join(ROD, 'assets', p))), String(svg.length));
 
   const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
-  async function side(w, h, antal = 3) {
+  async function side(w, h, antal = 3, finale = 0) {
     const pg = await b.newPage({ viewport: { width: w, height: h } });
     await pg.emulateMedia({ reducedMotion: 'reduce' });
     pg.kons = [];
@@ -33,7 +33,7 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
     pg.on('pageerror', e => pg.kons.push(String(e)));
     pg.on('response', r => { if (r.status() >= 400) pg.kons.push(r.status() + ' ' + r.url()); });
     await pg.goto(URL); await vent(150);
-    if (antal !== null) await pg.evaluate(a => { KD.ind.antal = a; }, antal);
+    if (antal !== null) await pg.evaluate(([a, f]) => { KD.ind.antal = a; KD.ind.finale = f; }, [antal, finale]);
     return pg;
   }
   const S = pg => pg.evaluate(() => JSON.parse(JSON.stringify(KD.S)));
@@ -202,9 +202,9 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
       await pg.close();
     }
   }
-  // ---- 11. sceneniveauet ----
+  // ---- 11. finalen: alle diskettens dyr i en naturscene ----
   pg = await side(844, 390, null);
-  tjek('scenen er standardniveau', await pg.evaluate(() => KD.ind.antal === 0));
+  tjek('tre dyr og finale er standard', await pg.evaluate(() => KD.ind.antal === 3 && KD.ind.finale === 1));
   const scener = await pg.evaluate(() => KD.SCENER);
   for (const disk of Object.keys(scener)) {
     const ids = scener[disk].dyr.map(r => r[0]);
@@ -213,26 +213,38 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   }
   await pg.click('#startknap'); await vent(40);
   for (const disk of Object.keys(scener)) {
-    const n = scener[disk].dyr.length;
-    await pg.click('.diskette[data-disk="' + disk + '"]'); await vent(40);
+    const n = scener[disk].dyr.length, ids = scener[disk].dyr.map(r => r[0]);
+    await pg.click('.diskette[data-disk="' + disk + '"]'); await vent(30);
+    // rundens opgaver med tre dyr
+    const runde = []; let tre = true;
+    for (let i = 0; i < 6; i++) {
+      await ventPaa(pg, () => KD.S.finale || KD.S.status === 'WAIT');
+      const t = await S(pg); if (t.finale) break;
+      if (t.valg.length !== Math.min(3, data.dyr.filter(d => d.disk.includes(disk)).length) || t.scene) tre = false;
+      runde.push(t.maal); await trykDyr(pg, t.maal);
+      await ventPaa(pg, () => KD.S.status !== 'CORRECT');
+    }
+    await ventPaa(pg, () => KD.S.finale && KD.S.status === 'WAIT');
     let t = await S(pg);
-    tjek('scene ' + disk + ': alle dyr staar i scenen', t.scene && t.valg.length === n && await pg.evaluate(() => document.querySelectorAll('.valg.scene .dyr').length) === n);
-    // forkert svar foerst
-    await ventPaa(pg, () => KD.S.status === 'WAIT');
+    tjek('finale ' + disk + ': rundens opgaver har tre dyr og ingen scene', tre && runde.length >= 3);
+    tjek('finale ' + disk + ': alle diskettens dyr staar i scenen', t.scene && t.finale && t.valg.length === n && await pg.evaluate(() => document.querySelectorAll('.valg.scene .dyr').length) === n);
+    const forvent = runde.filter(id => ids.includes(id));
+    tjek('finale ' + disk + ': rundens dyr spoerges igen', forvent.every(id => t.finaleListe.includes(id)) && t.finaleListe.every(id => ids.includes(id)) && t.finaleListe.length >= Math.min(3, n) && new Set(t.finaleListe).size === t.finaleListe.length, JSON.stringify({ runde, liste: t.finaleListe }));
+    tjek('finale ' + disk + ': fundne dyr fra runden er ikke markeret paa forhaand', await pg.evaluate(() => !document.querySelector('.valg.scene .dyr.fundet')));
+    // forkert svar
     const f = t.valg.find(x => x !== t.maal);
     await trykDyr(pg, f); await ventPaa(pg, () => KD.S.status === 'WAIT');
     let t2 = await S(pg);
-    tjek('scene ' + disk + ': forkert bevarer maal og pladser', t2.maal === t.maal && JSON.stringify(t2.pladser) === JSON.stringify(t.pladser) && t2.rigtige === 0);
+    tjek('finale ' + disk + ': forkert bevarer maal og pladser', t2.maal === t.maal && JSON.stringify(t2.pladser) === JSON.stringify(t.pladser) && t2.rigtige === 0);
     const set = new Set(); let godt = true;
-    for (let i = 0; i < n; i++) {
+    for (let i = 0; i < t.finaleListe.length; i++) {
       await ventPaa(pg, () => KD.S.status === 'WAIT' || KD.S.status === 'PROMPT');
-      t = await S(pg);
-      if (set.has(t.maal)) godt = false; set.add(t.maal);
-      if (i > 0) {   // et dyr, der allerede er fundet, kan ikke vaelges
-        const fundet = t.spurgt[0];
+      const u = await S(pg);
+      if (set.has(u.maal) || !t.finaleListe.includes(u.maal)) godt = false; set.add(u.maal);
+      if (i > 0) {
+        const fundet = u.spurgt[0];
         await trykDyr(pg, fundet);
         if ((await S(pg)).status === 'WRONG') godt = false;
-        if (!(await pg.evaluate(id => document.querySelector('.dyr[data-dyr="' + id + '"]').classList.contains('fundet'), fundet))) godt = false;
       }
       await pg.evaluate(() => { const k = document.querySelector('.dyr[data-dyr="' + KD.S.maal + '"]'); k.click(); k.click(); });
       if ((await S(pg)).rigtige !== i + 1) godt = false;
@@ -240,16 +252,27 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
     }
     await ventPaa(pg, () => KD.S.status === 'SUMMARY');
     t = await S(pg);
-    tjek('scene ' + disk + ': hvert dyr spoerges een gang, og runden slutter', godt && t.status === 'SUMMARY' && t.rigtige === n && set.size === n, JSON.stringify({ godt, st: t.status, r: t.rigtige }));
-    await pg.click('#sluthjem'); await vent(30);
+    tjek('finale ' + disk + ': hvert dyr een gang, derefter slutskaerm', godt && t.status === 'SUMMARY' && t.rigtige === t.finaleListe.length && await pg.isVisible('#slut'), JSON.stringify({ godt, st: t.status }));
+    await pg.click('#igen'); await vent(40);
+    t = await S(pg);
+    tjek('finale ' + disk + ': spil igen giver tre dyr', !t.scene && !t.finale && t.valg.length === Math.min(3, data.dyr.filter(d => d.disk.includes(disk)).length));
+    await pg.click('#hjemknap'); await vent(30);
   }
-  tjek('scene: ingen fejl i konsollen', pg.kons.length === 0, pg.kons.join(' | '));
+  // uden finale
+  await pg.evaluate(() => { KD.ind.finale = 0; });
+  await pg.click('.diskette[data-disk="fugle"]'); await vent(30);
+  for (let i = 0; i < 5; i++) { await ventPaa(pg, () => KD.S.status === 'WAIT'); await trykDyr(pg, (await S(pg)).maal); await ventPaa(pg, () => KD.S.status !== 'CORRECT'); }
+  await ventPaa(pg, () => KD.S.status === 'SUMMARY');
+  tjek('finale slaaet fra: slutskaerm efter fem', (await S(pg)).status === 'SUMMARY' && !(await S(pg)).finale);
+  await pg.click('#sluthjem'); await vent(30);
+  tjek('finale: ingen fejl i konsollen', pg.kons.length === 0, pg.kons.join(' | '));
   await pg.close();
   for (const [w, h] of [[844, 390], [667, 375], [1180, 820], [1024, 768], [390, 844], [820, 1180]]) {
-    pg = await side(w, h, 0);
+    pg = await side(w, h, 3, 1);
     await pg.click('#startknap'); await vent(40);
     for (const disk of Object.keys(scener)) {
-      await pg.click('.diskette[data-disk="' + disk + '"]'); await vent(60);
+      await pg.click('.diskette[data-disk="' + disk + '"]'); await vent(30);
+      await pg.evaluate(() => KD.startFinale()); await vent(60);
       const m = await pg.evaluate(() => {
         const r = e => e.getBoundingClientRect(), st = r(document.querySelector('.valg'));
         const dyr = [...document.querySelectorAll('.valg.scene .dyr')].map(e => r(e));
@@ -259,12 +282,12 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
         for (let i = 0; i < dyr.length; i++) for (let j = i + 1; j < dyr.length; j++) { const a = dyr[i], b = dyr[j]; const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (ox > 0 && oy > 0) overlap = Math.max(overlap, ox * oy / Math.min(a.width * a.height, b.width * b.height)); }
         return { inde, mindst, overlap, rul: document.documentElement.scrollHeight > innerHeight + 1 };
       });
-      tjek(`scene ${disk} ${w}x${h}: dyr inden for scenen`, m.inde && !m.rul, JSON.stringify(m));
-      tjek(`scene ${disk} ${w}x${h}: dyr mindst 64 px`, m.mindst >= 64, String(m.mindst));
-      tjek(`scene ${disk} ${w}x${h}: dyr daekker ikke hinanden`, m.overlap < 0.25, m.overlap.toFixed(2));
+      tjek(`finale ${disk} ${w}x${h}: dyr inden for scenen`, m.inde && !m.rul, JSON.stringify(m));
+      tjek(`finale ${disk} ${w}x${h}: dyr mindst 64 px`, m.mindst >= 64, String(m.mindst));
+      tjek(`finale ${disk} ${w}x${h}: dyr daekker ikke hinanden`, m.overlap < 0.25, m.overlap.toFixed(2));
       await pg.click('#hjemknap'); await vent(20);
     }
-    tjek(`scene ${w}x${h}: ingen fejl`, pg.kons.length === 0, pg.kons.join(' | '));
+    tjek(`finale ${w}x${h}: ingen fejl`, pg.kons.length === 0, pg.kons.join(' | '));
     await pg.close();
   }
   await b.close(); srv.close();

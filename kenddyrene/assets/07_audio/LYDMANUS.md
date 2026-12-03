@@ -7,6 +7,7 @@ Ingen har lyttet filerne igennem endnu. Retter du en fil, saa behold filnavnet.
 * **voice/system/choose_category.mp3** Hvilke dyr vil du finde?
 * **voice/system/round_complete.mp3** Flot klaret! Vil du finde flere dyr?
 * **voice/system/learn.mp3** Tryk på et dyr.
+* **voice/system/finale.mp3** Nu er alle dyrene samlet. Kan du finde dem igen?
 * **voice/feedback/wrong_01.mp3** Det var ikke helt rigtigt. Prøv igen.
 * **voice/feedback/wrong_02.mp3** Prøv at lytte en gang til.
 * **voice/feedback/hint.mp3** Kan du se dyret her?
