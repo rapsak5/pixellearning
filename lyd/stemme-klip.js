@@ -31,5 +31,9 @@ window.STEMME_KLIP = [
 [
 "pl008.mp3",
 "Kommer snart."
+],
+[
+"pl009.mp3",
+"Kend Dyrene"
 ]
 ];
