@@ -11,7 +11,7 @@ Et lyttespil for børn på cirka 2 til 5 år. Barnet vælger en diskette, hører
 * Artsregisteret `KD.ARTER` har alle 37 planlagte arter. `KD.DYR` er dem, spillet bruger: en art kommer selv med, når begge dens billeder står i `assets/grafik.js`.
 * Stenhumlen er sat på pause (`afventer` i `data.js`), fordi v0.1-tegningen har forkerte farver. Den kommer selv tilbage, når en ny tegning er leveret.
 * Husskadens portræt og alle baggrunde er stadig fra v0.1 (fallback).
-* Lyd: krondyr og skovmus har endnu ingen lydfiler med Isabella. De vises i opgaverne, i finalen og i Lær, men spillet spørger ikke efter dem, før `voice/questions/find_<id>.mp3` findes.
+* Lyd: krondyr og skovmus har lydfiler med Isabella (lavet 3/12 kl. 20.45, 6 filer). Regel: en art uden `voice/questions/find_<id>.mp3` vises i opgaverne, i finalen og i Lær, men spillet spørger ikke efter den.
 * PNG er masterfiler. Spillet viser WebP med alfa fra `assets/optimized/animals/` (helfigur 768 px, portræt 1024 px), 3,6 MB mod 49 MB. Fejler en WebP, bruges PNG'en.
 * v0.2-tegningerne har selv den cremefarvede kant, så de får kun en blød skygge. De gamle får stadig kanten i CSS.
 
@@ -44,7 +44,7 @@ Spillet kan også åbnes direkte fra en statisk vært (GitHub Pages). Alle stier
 * `src/lyd.js`: én lyd ad gangen. Færdige lydfiler først, ellers enhedens danske stemme som nødløsning, ellers stille.
 * `src/spil.js`: skærme og spillogik (én fælles motor for alle disketter).
 * `assets/`: grafikpakken med de oprindelige stier og filnavne (`02_animals` til `06_feedback`, `manifest.json`), `fonts/` (Fredoka, OFL) og `07_audio/`.
-* `assets/07_audio/voice/`: 87 lydfiler med Isabella. `LYDMANUS.md` har teksten til hver fil. `lydfiler.js` siger, hvilke filer der findes.
+* `assets/07_audio/voice/`: 94 lydfiler med Isabella. `LYDMANUS.md` har teksten til hver fil. `lydfiler.js` siger, hvilke filer der findes.
 * `tools/`: `test_flow.cjs` (robot), `lydliste.cjs` (laver `lydfiler.js` og `LYDMANUS.md`), `billeder.py` (skærmbilleder til pixellearning.dk).
 
 ## Sådan spiller man

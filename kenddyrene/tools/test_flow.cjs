@@ -170,7 +170,7 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
 
   // ---- 8b. Isabellas lydfiler ----
   const lyd = await pg.evaluate(() => { const alle = []; Object.keys(KD.REPLIK).forEach(k => alle.push(KD.replik(k))); KD.DISKETTER.filter(k => k.aktiv).forEach(k => alle.push(KD.disknavn(k))); KD.ARTER.filter(d => d.grafik).forEach(d => alle.push(KD.spoerg(d), KD.rigtigt(d), KD.navn(d))); return { alle: alle.map(r => r.klip), har: Object.keys(KD.LYDFILER) }; });
-  const UDEN_LYD = ['krondyr', 'skovmus'];   // venter paa Isabella. Fjern herfra, naar filerne er lavet.
+  const UDEN_LYD = [];   // arter, der venter paa Isabella. Tilfoej id her, hvis en ny art kommer uden lyd.
   const mangler = lyd.alle.filter(k => !lyd.har.includes(k));
   tjek('alle replikker har en lydfil (undtagen kendte)', mangler.every(k => UDEN_LYD.some(id => k.endsWith('_' + id + '.mp3') || k.endsWith('/' + id + '.mp3'))), mangler.join(','));
   tjek('lydfilerne findes', lyd.har.every(k => fs.existsSync(path.join(ROD, 'assets/07_audio', k))));
@@ -322,7 +322,9 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
     await ventPaa(pg, () => KD.S.status === 'SUMMARY'); await pg.click('#igen'); await vent(40);
   }
   tjek('krondyr og skovmus vises i opgaverne', await pg.evaluate(() => KD.pulje('pattedyr').some(d => d.id === 'krondyr') && KD.pulje('pattedyr').some(d => d.id === 'skovmus')));
-  tjek('dyr uden Isabella-lyd spoerges der ikke efter', !maalene.has('krondyr') && !maalene.has('skovmus') && maalene.size >= 5, [...maalene].join(','));
+  tjek('krondyr og skovmus kan spoerges efter (har Isabella-lyd)', await pg.evaluate(() => KD.kanSpoerges(KD.dyr('krondyr')) && KD.kanSpoerges(KD.dyr('skovmus'))));
+  tjek('dyr uden Isabella-lyd spoerges der ikke efter', await pg.evaluate(() => { const g = KD.LYDFILER; KD.LYDFILER = Object.assign({}, g); delete KD.LYDFILER['voice/questions/find_krondyr.mp3']; const r = !KD.kanSpoerges(KD.dyr('krondyr')) && KD.kanSpoerges(KD.dyr('raev')); KD.LYDFILER = g; return r; }));
+  tjek('mange maal i pattedyr', maalene.size >= 5, [...maalene].join(','));
   const bil = await pg.evaluate(async () => {
     const imgs = [...document.querySelectorAll('.valg .dyr img')];
     await Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));

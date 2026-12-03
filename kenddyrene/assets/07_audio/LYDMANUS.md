@@ -41,8 +41,8 @@ Ingen har lyttet filerne igennem endnu. Retter du en fil, saa behold filnavnet.
 * **voice/questions/find_vinbjergsnegl.mp3** Find vinbjergsneglen.
 * **voice/questions/find_butsnudet_froe.mp3** Find den butsnudede frø.
 * **voice/questions/find_snog.mp3** Find snogen.
-* **voice/questions/find_krondyr.mp3** Find krondyret. (MANGLER)
-* **voice/questions/find_skovmus.mp3** Find skovmusen. (MANGLER)
+* **voice/questions/find_krondyr.mp3** Find krondyret.
+* **voice/questions/find_skovmus.mp3** Find skovmusen.
 * **voice/correct/correct_fasan.mp3** Ja, det er rigtigt! Det er en fasan.
 * **voice/correct/correct_ringdue.mp3** Ja, det er rigtigt! Det er en ringdue.
 * **voice/correct/correct_solsort.mp3** Ja, det er rigtigt! Det er en solsort.
@@ -68,8 +68,8 @@ Ingen har lyttet filerne igennem endnu. Retter du en fil, saa behold filnavnet.
 * **voice/correct/correct_vinbjergsnegl.mp3** Ja, det er rigtigt! Det er en vinbjergsnegl.
 * **voice/correct/correct_butsnudet_froe.mp3** Ja, det er rigtigt! Det er en butsnudet frø.
 * **voice/correct/correct_snog.mp3** Ja, det er rigtigt! Det er en snog.
-* **voice/correct/correct_krondyr.mp3** Ja, det er rigtigt! Det er et krondyr. (MANGLER)
-* **voice/correct/correct_skovmus.mp3** Ja, det er rigtigt! Det er en skovmus. (MANGLER)
+* **voice/correct/correct_krondyr.mp3** Ja, det er rigtigt! Det er et krondyr.
+* **voice/correct/correct_skovmus.mp3** Ja, det er rigtigt! Det er en skovmus.
 * **voice/names/fasan.mp3** Fasan.
 * **voice/names/ringdue.mp3** Ringdue.
 * **voice/names/solsort.mp3** Solsort.
@@ -95,5 +95,5 @@ Ingen har lyttet filerne igennem endnu. Retter du en fil, saa behold filnavnet.
 * **voice/names/vinbjergsnegl.mp3** Vinbjergsnegl.
 * **voice/names/butsnudet_froe.mp3** Butsnudet frø.
 * **voice/names/snog.mp3** Snog.
-* **voice/names/krondyr.mp3** Krondyr. (MANGLER)
-* **voice/names/skovmus.mp3** Skovmus. (MANGLER)
+* **voice/names/krondyr.mp3** Krondyr.
+* **voice/names/skovmus.mp3** Skovmus.
