@@ -1,0 +1,644 @@
+[
+ {
+  "id": "tf001",
+  "fil": "tf001.mp3",
+  "tekst": "Luna.",
+  "hvor": "feer[0].say"
+ },
+ {
+  "id": "tf002",
+  "fil": "tf002.mp3",
+  "tekst": "Stella.",
+  "hvor": "feer[1].say"
+ },
+ {
+  "id": "tf003",
+  "fil": "tf003.mp3",
+  "tekst": "Mynte.",
+  "hvor": "feer[2].say"
+ },
+ {
+  "id": "tf004",
+  "fil": "tf004.mp3",
+  "tekst": "Solvej.",
+  "hvor": "feer[3].say"
+ },
+ {
+  "id": "tf005",
+  "fil": "tf005.mp3",
+  "tekst": "Klar?",
+  "hvor": "say.klar"
+ },
+ {
+  "id": "tf006",
+  "fil": "tf006.mp3",
+  "tekst": "Prøv igen. Du kan godt!",
+  "hvor": "say.proevIgen"
+ },
+ {
+  "id": "tf007",
+  "fil": "tf007.mp3",
+  "tekst": "Børstemåleren er fuld! Tryk, så børster feen bakterierne væk.",
+  "hvor": "say.maalerFuld"
+ },
+ {
+  "id": "tf008",
+  "fil": "tf008.mp3",
+  "tekst": "Tanden er fri!",
+  "hvor": "say.tandFri"
+ },
+ {
+  "id": "tf009",
+  "fil": "tf009.mp3",
+  "tekst": "Vælg din tandfe. Tryk på den, du bedst kan lide.",
+  "hvor": "say.vaelgFe"
+ },
+ {
+  "id": "tf010",
+  "fil": "tf010.mp3",
+  "tekst": "Den bane er låst endnu. Klar banen før, så åbner den.",
+  "hvor": "say.laast"
+ },
+ {
+  "id": "tf011",
+  "fil": "tf011.mp3",
+  "tekst": "Vælg en bane.",
+  "hvor": "say.vaelgBane"
+ },
+ {
+  "id": "tf012",
+  "fil": "tf012.mp3",
+  "tekst": "Tryk på den første bane. Så flyver vi.",
+  "hvor": "say.foersteBane"
+ },
+ {
+  "id": "tf013",
+  "fil": "tf013.mp3",
+  "tekst": "Alle tænder er kommet hjem! Du kan flyve banerne igen og samle flere stjerner.",
+  "hvor": "say.altKlaret"
+ },
+ {
+  "id": "tf014",
+  "fil": "tf014.mp3",
+  "tekst": "Alle mælketænderne er kommet hjem til Tandslottet. Tak for hjælpen!",
+  "hvor": "say.slut"
+ },
+ {
+  "id": "tf015",
+  "fil": "tf015.mp3",
+  "tekst": "Bane klaret!",
+  "hvor": "say.klaret"
+ },
+ {
+  "id": "tf016",
+  "fil": "tf016.mp3",
+  "tekst": "Du fik én stjerne.",
+  "hvor": "say.stjerner[0]"
+ },
+ {
+  "id": "tf017",
+  "fil": "tf017.mp3",
+  "tekst": "Du fik to stjerner.",
+  "hvor": "say.stjerner[1]"
+ },
+ {
+  "id": "tf018",
+  "fil": "tf018.mp3",
+  "tekst": "Du fik tre stjerner.",
+  "hvor": "say.stjerner[2]"
+ },
+ {
+  "id": "tf019",
+  "fil": "tf019.mp3",
+  "tekst": "Vidste du?",
+  "hvor": "say.vidsteDu"
+ },
+ {
+  "id": "tf020",
+  "fil": "tf020.mp3",
+  "tekst": "Vil du starte forfra med en ny tandfe? Så bliver dine stjerner og klistermærker slettet. Hold fingeren på den røde knap. Eller tryk tilbage.",
+  "hvor": "say.nySpiller"
+ },
+ {
+  "id": "tf021",
+  "fil": "tf021.mp3",
+  "tekst": "Her er dit tandalbum. Du får et klistermærke for hver bane. Tryk på et mærke og hør mere.",
+  "hvor": "say.album"
+ },
+ {
+  "id": "tf022",
+  "fil": "tf022.mp3",
+  "tekst": "Det mærke har du ikke endnu. Klar banen, så får du det.",
+  "hvor": "say.albumTom"
+ },
+ {
+  "id": "tf023",
+  "fil": "tf023.mp3",
+  "tekst": "Det mærke får du, når du har børstet tænder sammen med børsteuret.",
+  "hvor": "say.albumUrTom"
+ },
+ {
+  "id": "tf024",
+  "fil": "tf024.mp3",
+  "tekst": "Det mærke fik du, fordi du børstede tænder med børsteuret. Flot!",
+  "hvor": "say.albumUr"
+ },
+ {
+  "id": "tf025",
+  "fil": "tf025.mp3",
+  "tekst": "Hej! Hjælp tandfeen med at samle mælketænderne.",
+  "hvor": "oeve.intro.say"
+ },
+ {
+  "id": "tf026",
+  "fil": "tf026.mp3",
+  "tekst": "Stryg op eller ned for at flyve.",
+  "hvor": "oeve.move.sayTouch"
+ },
+ {
+  "id": "tf027",
+  "fil": "tf027.mp3",
+  "tekst": "Brug pil op og pil ned for at flyve.",
+  "hvor": "oeve.move.sayKey"
+ },
+ {
+  "id": "tf028",
+  "fil": "tf028.mp3",
+  "tekst": "Flyv ind i mælketænderne og saml dem.",
+  "hvor": "oeve.tand.say"
+ },
+ {
+  "id": "tf029",
+  "fil": "tf029.mp3",
+  "tekst": "Pas på! Bakterier og slik koster et hjerte. Flyv udenom.",
+  "hvor": "oeve.fare.say"
+ },
+ {
+  "id": "tf030",
+  "fil": "tf030.mp3",
+  "tekst": "Saml tandbørster og tandpasta, til børstemåleren er fuld.",
+  "hvor": "oeve.maaler.say"
+ },
+ {
+  "id": "tf031",
+  "fil": "tf031.mp3",
+  "tekst": "Nu er børstemåleren fuld! Tryk, så børster feen bakterierne væk.",
+  "hvor": "oeve.boerst.say"
+ },
+ {
+  "id": "tf032",
+  "fil": "tf032.mp3",
+  "tekst": "Flyv ind i quizboblen.",
+  "hvor": "oeve.quiz.say"
+ },
+ {
+  "id": "tf033",
+  "fil": "tf033.mp3",
+  "tekst": "Godt klaret! Nu kan du flyve selv.",
+  "hvor": "oeve.slut.say"
+ },
+ {
+  "id": "tf034",
+  "fil": "tf034.mp3",
+  "tekst": "Nu børster vi tænder. Først tandpasta. Tryk én gang. Kun en lille klat, så stor som din lillefingernegl.",
+  "hvor": "leg.pasta.say"
+ },
+ {
+  "id": "tf035",
+  "fil": "tf035.mp3",
+  "tekst": "Stryg frem og tilbage. Børst oppe i venstre side.",
+  "hvor": "leg.kvarter[0].say"
+ },
+ {
+  "id": "tf036",
+  "fil": "tf036.mp3",
+  "tekst": "Flot! Nu oppe i højre side.",
+  "hvor": "leg.kvarter[1].say"
+ },
+ {
+  "id": "tf037",
+  "fil": "tf037.mp3",
+  "tekst": "Sådan! Nu nede i venstre side.",
+  "hvor": "leg.kvarter[2].say"
+ },
+ {
+  "id": "tf038",
+  "fil": "tf038.mp3",
+  "tekst": "Næsten færdig. Nu nede i højre side.",
+  "hvor": "leg.kvarter[3].say"
+ },
+ {
+  "id": "tf039",
+  "fil": "tf039.mp3",
+  "tekst": "Flot! Tænderne er rene og blanke. Du får et klistermærke.",
+  "hvor": "leg.slut.say"
+ },
+ {
+  "id": "tf040",
+  "fil": "tf040.mp3",
+  "tekst": "Find din tandbørste og en lille klat tandpasta. Få en voksen til at hjælpe. Tryk på den store knap, så børster vi sammen.",
+  "hvor": "ur.klar.say"
+ },
+ {
+  "id": "tf041",
+  "fil": "tf041.mp3",
+  "tekst": "Nu børster vi oppe i venstre side.",
+  "hvor": "ur.kvarter[0].say"
+ },
+ {
+  "id": "tf042",
+  "fil": "tf042.mp3",
+  "tekst": "Nu børster vi oppe i højre side.",
+  "hvor": "ur.kvarter[1].say"
+ },
+ {
+  "id": "tf043",
+  "fil": "tf043.mp3",
+  "tekst": "Nu børster vi nede i venstre side.",
+  "hvor": "ur.kvarter[2].say"
+ },
+ {
+  "id": "tf044",
+  "fil": "tf044.mp3",
+  "tekst": "Til sidst børster vi nede i højre side.",
+  "hvor": "ur.kvarter[3].say"
+ },
+ {
+  "id": "tf045",
+  "fil": "tf045.mp3",
+  "tekst": "Flot! Nu er tænderne rene. Spyt tandpastaen ud.",
+  "hvor": "ur.slut.say"
+ },
+ {
+  "id": "tf046",
+  "fil": "tf046.mp3",
+  "tekst": "Den første mælketand kommer tit, når en baby er cirka et halvt år.",
+  "hvor": "baner.bad.didSay"
+ },
+ {
+  "id": "tf047",
+  "fil": "tf047.mp3",
+  "tekst": "Quizboblen! Hvad børster vi tænder med? En ske eller en tandbørste? Tryk på et billede.",
+  "hvor": "baner.bad.quiz.say"
+ },
+ {
+  "id": "tf048",
+  "fil": "tf048.mp3",
+  "tekst": "Rigtigt! Vi børster med en tandbørste og tandpasta med fluor. Du får et ekstra hjerte.",
+  "hvor": "baner.bad.quiz.sayOk"
+ },
+ {
+  "id": "tf049",
+  "fil": "tf049.mp3",
+  "tekst": "Ikke helt. Vi børster med en tandbørste og tandpasta med fluor.",
+  "hvor": "baner.bad.quiz.sayNo"
+ },
+ {
+  "id": "tf050",
+  "fil": "tf050.mp3",
+  "tekst": "Alle sover. Flyv stille og saml mælketænderne.",
+  "hvor": "baner.vaerelse.say"
+ },
+ {
+  "id": "tf051",
+  "fil": "tf051.mp3",
+  "tekst": "Saml så mange mælketænder, du kan. Flyv udenom bakterier og bolsjer.",
+  "hvor": "baner.vaerelse.mission.say"
+ },
+ {
+  "id": "tf052",
+  "fil": "tf052.mp3",
+  "tekst": "Mælketænderne begynder at falde ud, når du er cirka seks år.",
+  "hvor": "baner.vaerelse.didSay"
+ },
+ {
+  "id": "tf053",
+  "fil": "tf053.mp3",
+  "tekst": "Quizboblen! Hvem skal hjælpe dig med at børste tænder? En voksen eller bamsen? Tryk på et billede.",
+  "hvor": "baner.vaerelse.quiz.say"
+ },
+ {
+  "id": "tf054",
+  "fil": "tf054.mp3",
+  "tekst": "Rigtigt! En voksen hjælper dig med at børste, til du er cirka ti år. Du får et ekstra hjerte.",
+  "hvor": "baner.vaerelse.quiz.sayOk"
+ },
+ {
+  "id": "tf055",
+  "fil": "tf055.mp3",
+  "tekst": "Ikke helt. Bamsen er sød, men det er en voksen, der hjælper dig med at børste.",
+  "hvor": "baner.vaerelse.quiz.sayNo"
+ },
+ {
+  "id": "tf056",
+  "fil": "tf056.mp3",
+  "tekst": "Nu flyver vi ud over tagene.",
+  "hvor": "baner.tage.say"
+ },
+ {
+  "id": "tf057",
+  "fil": "tf057.mp3",
+  "tekst": "Saml tandbørster og tandpasta. Når måleren er fuld, trykker du og børster bakterierne væk.",
+  "hvor": "baner.tage.mission.say"
+ },
+ {
+  "id": "tf058",
+  "fil": "tf058.mp3",
+  "tekst": "Emaljen yderst på tænderne er det hårdeste i hele kroppen.",
+  "hvor": "baner.tage.didSay"
+ },
+ {
+  "id": "tf059",
+  "fil": "tf059.mp3",
+  "tekst": "Quizboblen! Hvor mange mælketænder har børn? Tyve eller ti? Tryk på et billede.",
+  "hvor": "baner.tage.quiz.say"
+ },
+ {
+  "id": "tf060",
+  "fil": "tf060.mp3",
+  "tekst": "Rigtigt! Børn har tyve mælketænder. Ti foroven og ti forneden. Du får et ekstra hjerte.",
+  "hvor": "baner.tage.quiz.sayOk"
+ },
+ {
+  "id": "tf061",
+  "fil": "tf061.mp3",
+  "tekst": "Ikke helt. Børn har tyve mælketænder. Ti foroven og ti forneden.",
+  "hvor": "baner.tage.quiz.sayNo"
+ },
+ {
+  "id": "tf062",
+  "fil": "tf062.mp3",
+  "tekst": "Byen sover. Flyv stille gennem gaden.",
+  "hvor": "baner.gaden.say"
+ },
+ {
+  "id": "tf063",
+  "fil": "tf063.mp3",
+  "tekst": "Saml mælketænderne. Pas på slikkepinde og sodavandsbobler.",
+  "hvor": "baner.gaden.mission.say"
+ },
+ {
+  "id": "tf064",
+  "fil": "tf064.mp3",
+  "tekst": "Børst tænder i cirka to minutter. Børsteuret hjælper dig.",
+  "hvor": "baner.gaden.didSay"
+ },
+ {
+  "id": "tf065",
+  "fil": "tf065.mp3",
+  "tekst": "Quizboblen! Hvornår børster vi tænder? Kun om morgenen, eller både morgen og aften? Tryk på et billede.",
+  "hvor": "baner.gaden.quiz.say"
+ },
+ {
+  "id": "tf066",
+  "fil": "tf066.mp3",
+  "tekst": "Rigtigt! Vi børster tænder både morgen og aften. Du får et ekstra hjerte.",
+  "hvor": "baner.gaden.quiz.sayOk"
+ },
+ {
+  "id": "tf067",
+  "fil": "tf067.mp3",
+  "tekst": "Ikke helt. Vi børster tænder både morgen og aften.",
+  "hvor": "baner.gaden.quiz.sayNo"
+ },
+ {
+  "id": "tf068",
+  "fil": "tf068.mp3",
+  "tekst": "Nogle tænder sidder fast i klistret slik. Flyv ind i dem og gør dem fri.",
+  "hvor": "baner.parken.say"
+ },
+ {
+  "id": "tf069",
+  "fil": "tf069.mp3",
+  "tekst": "Flyv ind i de klistrede tænder. Så gør feen dem fri.",
+  "hvor": "baner.parken.mission.say"
+ },
+ {
+  "id": "tf070",
+  "fil": "tf070.mp3",
+  "tekst": "Elefantens lange stødtænder er faktisk to store fortænder.",
+  "hvor": "baner.parken.didSay"
+ },
+ {
+  "id": "tf071",
+  "fil": "tf071.mp3",
+  "tekst": "Quizboblen! Hvad kan bakterierne bedst lide? Gulerod, vand eller slik? Tryk på et billede.",
+  "hvor": "baner.parken.quiz.say"
+ },
+ {
+  "id": "tf072",
+  "fil": "tf072.mp3",
+  "tekst": "Rigtigt! Bakterierne elsker sukker. De laver syre af det, og syren kan lave huller i tænderne. Du får et ekstra hjerte.",
+  "hvor": "baner.parken.quiz.sayOk"
+ },
+ {
+  "id": "tf073",
+  "fil": "tf073.mp3",
+  "tekst": "Ikke helt. Bakterierne elsker sukker. De laver syre af det, og syren kan lave huller i tænderne.",
+  "hvor": "baner.parken.quiz.sayNo"
+ },
+ {
+  "id": "tf074",
+  "fil": "tf074.mp3",
+  "tekst": "Vi er ved havnen. Saml mælketænderne.",
+  "hvor": "baner.havnen.say"
+ },
+ {
+  "id": "tf075",
+  "fil": "tf075.mp3",
+  "tekst": "Saml mælketænderne. Pas på bobler og bakterier.",
+  "hvor": "baner.havnen.mission.say"
+ },
+ {
+  "id": "tf076",
+  "fil": "tf076.mp3",
+  "tekst": "Kæmpebakterien! Saml tandbørster og tandpasta, så bliver den mindre og mindre.",
+  "hvor": "baner.havnen.boss.say"
+ },
+ {
+  "id": "tf077",
+  "fil": "tf077.mp3",
+  "tekst": "Kæmpebakterien er børstet væk! Sikke rent.",
+  "hvor": "baner.havnen.boss.winSay"
+ },
+ {
+  "id": "tf078",
+  "fil": "tf078.mp3",
+  "tekst": "Fluor i tandpastaen gør emaljen stærkere, så der kommer færre huller.",
+  "hvor": "baner.havnen.didSay"
+ },
+ {
+  "id": "tf079",
+  "fil": "tf079.mp3",
+  "tekst": "Quizboblen! Hvilket dyr har en lang tand, der ligner et horn? Mågen, krabben eller narhvalen? Tryk på et billede.",
+  "hvor": "baner.havnen.quiz.say"
+ },
+ {
+  "id": "tf080",
+  "fil": "tf080.mp3",
+  "tekst": "Rigtigt! Narhvalens lange stødtand er en rigtig tand. Du får et ekstra hjerte.",
+  "hvor": "baner.havnen.quiz.sayOk"
+ },
+ {
+  "id": "tf081",
+  "fil": "tf081.mp3",
+  "tekst": "Ikke helt. Det er narhvalen. Dens lange stødtand er en rigtig tand.",
+  "hvor": "baner.havnen.quiz.sayNo"
+ },
+ {
+  "id": "tf082",
+  "fil": "tf082.mp3",
+  "tekst": "Velkommen til Slikskoven. Her er der klistret slik overalt.",
+  "hvor": "baner.slikskov.say"
+ },
+ {
+  "id": "tf083",
+  "fil": "tf083.mp3",
+  "tekst": "Flyv ind i de klistrede tænder og gør dem fri. Pas på slikkepinde og karameller.",
+  "hvor": "baner.slikskov.mission.say"
+ },
+ {
+  "id": "tf084",
+  "fil": "tf084.mp3",
+  "tekst": "Slik og kiks sidder længe på tænderne. Så har bakterierne god tid.",
+  "hvor": "baner.slikskov.didSay"
+ },
+ {
+  "id": "tf085",
+  "fil": "tf085.mp3",
+  "tekst": "Quizboblen! Hvor meget tandpasta skal der på børsten? En lille klat eller en kæmpe klat? Tryk på et billede.",
+  "hvor": "baner.slikskov.quiz.say"
+ },
+ {
+  "id": "tf086",
+  "fil": "tf086.mp3",
+  "tekst": "Rigtigt! En lille klat er nok. Så stor som din lillefingernegl. Du får et ekstra hjerte.",
+  "hvor": "baner.slikskov.quiz.sayOk"
+ },
+ {
+  "id": "tf087",
+  "fil": "tf087.mp3",
+  "tekst": "Ikke helt. En lille klat er nok. Så stor som din lillefingernegl.",
+  "hvor": "baner.slikskov.quiz.sayNo"
+ },
+ {
+  "id": "tf088",
+  "fil": "tf088.mp3",
+  "tekst": "Sodavandssøen bobler. Hold øje med de store bobler.",
+  "hvor": "baner.sodavand.say"
+ },
+ {
+  "id": "tf089",
+  "fil": "tf089.mp3",
+  "tekst": "Saml tandbørster og tandpasta. Tryk, når måleren er fuld, og børst boblerne væk.",
+  "hvor": "baner.sodavand.mission.say"
+ },
+ {
+  "id": "tf090",
+  "fil": "tf090.mp3",
+  "tekst": "Sodavand har både sukker og syre. Begge dele er hårde ved tænderne.",
+  "hvor": "baner.sodavand.didSay"
+ },
+ {
+  "id": "tf091",
+  "fil": "tf091.mp3",
+  "tekst": "Quizboblen! Hvad er bedst, når du er tørstig? Sodavand eller vand? Tryk på et billede.",
+  "hvor": "baner.sodavand.quiz.say"
+ },
+ {
+  "id": "tf092",
+  "fil": "tf092.mp3",
+  "tekst": "Rigtigt! Vand er det bedste, når du er tørstig. Du får et ekstra hjerte.",
+  "hvor": "baner.sodavand.quiz.sayOk"
+ },
+ {
+  "id": "tf093",
+  "fil": "tf093.mp3",
+  "tekst": "Ikke helt. Vand er det bedste, når du er tørstig.",
+  "hvor": "baner.sodavand.quiz.sayNo"
+ },
+ {
+  "id": "tf094",
+  "fil": "tf094.mp3",
+  "tekst": "Der er Tandslottet! Nu skal tænderne hjem.",
+  "hvor": "baner.slot.say"
+ },
+ {
+  "id": "tf095",
+  "fil": "tf095.mp3",
+  "tekst": "Saml de sidste mælketænder på vejen til slottet.",
+  "hvor": "baner.slot.mission.say"
+ },
+ {
+  "id": "tf096",
+  "fil": "tf096.mp3",
+  "tekst": "Porten er låst! Saml de gyldne nøgler.",
+  "hvor": "baner.slot.boss.say"
+ },
+ {
+  "id": "tf097",
+  "fil": "tf097.mp3",
+  "tekst": "Porten er åben! Nu er alle tænderne hjemme.",
+  "hvor": "baner.slot.boss.winSay"
+ },
+ {
+  "id": "tf098",
+  "fil": "tf098.mp3",
+  "tekst": "En voksen har toogtredive tænder. Det er tolv flere end et barn.",
+  "hvor": "baner.slot.didSay"
+ },
+ {
+  "id": "tf099",
+  "fil": "tf099.mp3",
+  "tekst": "Quizboblen! Hvad kommer der, når en mælketand falder ud? Et bolsje, en ny tand eller en boble? Tryk på et billede.",
+  "hvor": "baner.slot.quiz.say"
+ },
+ {
+  "id": "tf100",
+  "fil": "tf100.mp3",
+  "tekst": "Rigtigt! Der vokser en ny, stor tand frem. Du får et ekstra hjerte.",
+  "hvor": "baner.slot.quiz.sayOk"
+ },
+ {
+  "id": "tf101",
+  "fil": "tf101.mp3",
+  "tekst": "Ikke helt. Der vokser en ny, stor tand frem.",
+  "hvor": "baner.slot.quiz.sayNo"
+ },
+ {
+  "id": "tf102",
+  "fil": "tf102.mp3",
+  "tekst": "Først børster vi tænder sammen med tandfeen.",
+  "hvor": "laas.boerstSay"
+ },
+ {
+  "id": "tf103",
+  "fil": "tf103.mp3",
+  "tekst": "Godt børstet! Nu må du spille.",
+  "hvor": "laas.spilSay"
+ },
+ {
+  "id": "tf104",
+  "fil": "tf104.mp3",
+  "tekst": "Nu er tiden gået. Flyv banen færdig.",
+  "hvor": "laas.tidSay"
+ },
+ {
+  "id": "tf105",
+  "fil": "tf105.mp3",
+  "tekst": "Tandfeen sover nu. Når solen kommer frem, er hun vågen igen.",
+  "hvor": "laas.soverSay"
+ },
+ {
+  "id": "tf106",
+  "fil": "tf106.mp3",
+  "tekst": "Tandfeen er vågen! Kom og børst tænder.",
+  "hvor": "laas.vaagenSay"
+ },
+ {
+  "id": "tf107",
+  "fil": "tf107.mp3",
+  "tekst": "Det her er til en voksen.",
+  "hvor": "laas.voksenSay"
+ }
+]

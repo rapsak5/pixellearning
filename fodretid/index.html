@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Fodretid i Zoo | PixelLearning</title>
+<meta name="description" content="Du er dyrepasser og kører foder ud til dyrene. Se i boblen, hvad dyret vil have. For børn på 3 til 7 år. Spil direkte i browseren. Ingen app, intet login.">
+<meta property="og:site_name" content="PixelLearning">
+<meta property="og:locale" content="da_DK">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spil Fodretid i Zoo">
+<meta property="og:description" content="Du er dyrepasser og kører foder ud til dyrene. Se i boblen, hvad dyret vil have. For børn på 3 til 7 år. Spil direkte i browseren. Ingen app, intet login.">
+<meta property="og:url" content="https://pixellearning.dk/fodretid/">
+<meta property="og:image" content="https://pixellearning.dk/img/del/fodretid-spil-nu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Startskærmen i Fodretid i Zoo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spil Fodretid i Zoo">
+<meta name="twitter:description" content="Du er dyrepasser og kører foder ud til dyrene. Se i boblen, hvad dyret vil have. For børn på 3 til 7 år. Spil direkte i browseren. Ingen app, intet login.">
+<meta name="twitter:image" content="https://pixellearning.dk/img/del/fodretid-spil-nu.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<link rel="icon" href="../favicon-32.png">
+<style>
+html,body{margin:0;height:100%;background:#0b1026;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%)}
+canvas{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="640" height="360" aria-label="Fodretid i Zoo. Pixelspil med startskærm, valg af dyrepasser, kort over haven og ni baner."></canvas></div>
+<!-- Spillet er delt i almindelige script-filer uden build-trin. Rækkefølgen er vigtig. Se README.md og KONTRAKT.md -->
+<script src="kunde.js"></script>
+<script src="src/stemme.js"></script>
+<script src="src/stemme-klip.js"></script>
+<script src="src/core.js"></script>
+<script src="src/pladsholder.js"></script>
+<script src="src/art.js"></script>
+<script src="src/art2.js"></script>
+<script src="src/worlds/w1.js"></script>
+<script src="src/worlds/w2.js"></script>
+<script src="src/worlds/w3.js"></script>
+<script src="src/indhold.js"></script>
+<script src="src/patterns.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/tutorial.js"></script>
+<script src="src/screens.js"></script>
+<script>OD.boot()</script>
+</body>
+</html>
