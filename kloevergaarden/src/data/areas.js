@@ -23,18 +23,19 @@
 
   /* Marken: 4 x 4 marker på 1,8 x 1,8 fliser med en blomsterstribe gennem midten.
      De fire midterste er åbne fra start (id 0 til 3). Resten købes en ad gangen. */
-  var S = 1.8, STEP = 2.05, ROWS = [0, 2.05, 5.15, 7.2], ORDER = [[1, 1], [2, 1], [1, 2], [2, 2], [0, 1], [3, 1], [0, 2], [3, 2], [1, 0], [2, 0], [1, 3], [2, 3], [0, 0], [3, 0], [0, 3], [3, 3]];
+  /* v0.10: mere luft mellem markerne (0,45 flise), og Marken er forstørret 1,5 gange på kortet */
+  var S = 1.8, STEP = 2.25, ROWS = [0, 2.25, 5.55, 7.8], ORDER = [[1, 1], [2, 1], [1, 2], [2, 2], [0, 1], [3, 1], [0, 2], [3, 2], [1, 0], [2, 0], [1, 3], [2, 3], [0, 0], [3, 0], [0, 3], [3, 3]];
   var W = 4 * STEP - 0.25;
   KG.FIELD = {
     start: 4,
     plots: ORDER.map(function (q, i) { return { id: i, gx: q[0] * STEP, gy: ROWS[q[1]], w: S, d: S }; }),
     strips: [
-      { id: 0, gx: 0, gy: 4.1,   w: W, d: 0.8 },
-      { id: 1, gx: 0, gy: 9.25,  w: W, d: 0.8 },
-      { id: 2, gx: 0, gy: -1.05, w: W, d: 0.8 }
+      { id: 0, gx: 0, gy: 4.45,  w: W, d: 0.8 },
+      { id: 1, gx: 0, gy: 9.95,  w: W, d: 0.8 },
+      { id: 2, gx: 0, gy: -1.15, w: W, d: 0.8 }
     ],
     /* midten af det hele på kortet (fliser) */
-    midt: [W / 2, 4.5]
+    midt: [W / 2, 4.9]
   };
 
   /* Frugthaven: otte træer i en firkant med bistadet i midten, så bierne har kort vej */

@@ -24,15 +24,15 @@
     { id: 'biavler',  type: 'outfit', navn: 'Biavlerdragt', pris: { blade: 10 }, art: { name: 'item', params: { kind: 'biavler' } },
       tekst: 'Hvid dragt med slør.', siger: 'Biavlerdragt til din landmand.' },
     /* pynt (v0.7): giver mønterne et formål og gør gården til ens egen. Hver ting har sin plads på gården */
-    { id: 'krukker', type: 'pynt', navn: 'Blomsterkrukker', kort: 'Krukker', omraade: 'marken', sted: [10.9, 2.4], pris: { moenter: 300 }, art: { name: 'pynt', params: { kind: 'krukker' } },
+    { id: 'krukker', type: 'pynt', navn: 'Blomsterkrukker', kort: 'Krukker', omraade: 'marken', sted: [11.7, 2.6], pris: { moenter: 300 }, art: { name: 'pynt', params: { kind: 'krukker' } },
       tekst: 'Blomster ved marken. Bier og sommerfugle kigger forbi.', siger: 'Blomsterkrukker. Bier og sommerfugle kigger forbi.' },
-    { id: 'skraemsel', type: 'pynt', navn: 'Fugleskræmsel', omraade: 'marken', sted: [7.8, -1.2], pris: { moenter: 600 }, art: { name: 'pynt', params: { kind: 'skraemsel' } },
+    { id: 'skraemsel', type: 'pynt', navn: 'Fugleskræmsel', omraade: 'marken', sted: [8.6, -1.5], pris: { moenter: 600 }, art: { name: 'pynt', params: { kind: 'skraemsel' } },
       tekst: 'Står vagt ved marken, så fuglene lader frøene være.', siger: 'Fugleskræmsel. Den står vagt, så fuglene lader frøene være.' },
     { id: 'fuglebad', type: 'pynt', navn: 'Fuglebad', omraade: 'frugthaven', sted: [-1.2, 5.6], pris: { moenter: 900 }, art: { name: 'pynt', params: { kind: 'fuglebad' } },
       tekst: 'Fuglene drikker og bader. Mange fugle spiser larver.', siger: 'Fuglebad. Fuglene drikker og bader her. Mange fugle spiser larver.' },
     { id: 'baenk', type: 'pynt', navn: 'Bænk', omraade: 'skovkanten', sted: [3.4, 7.4], pris: { moenter: 1200 }, art: { name: 'pynt', params: { kind: 'baenk' } },
       tekst: 'Sæt dig og lyt til fuglene i skovkanten.', siger: 'Bænk. Sæt dig og lyt til fuglene.' },
-    { id: 'juletrae', type: 'pynt', jul: true, navn: 'Juletræ', omraade: 'marken', sted: [-2.2, 2.6], pris: { moenter: 800 }, art: { name: 'pine', params: { lights: true, seed: 3 } },
+    { id: 'juletrae', type: 'pynt', jul: true, navn: 'Juletræ', omraade: 'marken', sted: [-2.3, 2.9], pris: { moenter: 800 }, art: { name: 'pine', params: { lights: true, seed: 3 } },
       tekst: 'Et juletræ med lys. Står på gården i december.', siger: 'Juletræ med lys. Det står på gården i december.' }
   ];
   KG.ITEM = {};

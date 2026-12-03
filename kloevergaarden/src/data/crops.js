@@ -128,7 +128,7 @@
     lusVaek: 20,           // har man været væk mere end 20 sek., kommer bladlusene ikke (ingen tab mens man er væk)
     mariehoensBonus: 1.25, // mariehøns, der har spist bladlusene, giver 25 % ekstra høst
     bestoevUden: 0.5,      // jordbær uden bier og blomster: halv høst
-    blomstAfstand: 2.5,    // felter fra stribe til mark
+    blomstAfstand: 2.8,    // felter fra stribe til mark (v0.10: mere luft mellem markerne)
     blomstTid: 3600,       // så længe blomstrer striben (sekunder)
     bladHver: 600,         // sekunder mellem kløverblade fra en stribe i blomst
     bladMax: 3,            // så mange kløverblade kan vente på striben

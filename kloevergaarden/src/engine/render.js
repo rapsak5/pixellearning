@@ -68,6 +68,17 @@
   /* jorden på brede skærme: billedet i midten af hele bredden */
   R.ground = (ctx) => R.bg(ctx, KG.XMAS ? 'jord_sne' : 'jord');
   /* jorden med gårdens kamera: c = {z, cx, cy} (midten af det, man ser, i hele skærmens koordinater ved zoom 1) */
+  /* én flise græs med kameraet c, men kun den del, der kan ses (v0.10: et forstørret billede, der mest ligger
+     uden for skærmen, var langsomt at tegne i softwaretegning) */
+  R.groundTile = (ctx, c) => {
+    const name = KG.XMAS ? 'jord_sne' : 'jord', im = KG.bg(name), key = name === 'jord_sne' ? name : 'jord';
+    const src = composite(im || fallbackBg[key] || (fallbackBg[key] = paint(key)), im ? name : 'ph_' + key);
+    const X0 = KG.LW / 2 - c.cx * c.z, Y0 = KG.H / 2 - c.cy * c.z, W = KG.LW * c.z, H = KG.H * c.z;
+    const x0 = Math.max(0, X0), y0 = Math.max(0, Y0), x1 = Math.min(KG.LW, X0 + W), y1 = Math.min(KG.H, Y0 + H);
+    if (x1 <= x0 || y1 <= y0) return;
+    const sx = src.width / W, sy = src.height / H;
+    ctx.drawImage(src, (x0 - X0) * sx, (y0 - Y0) * sy, (x1 - x0) * sx, (y1 - y0) * sy, x0, y0, x1 - x0, y1 - y0);
+  };
   R.groundCam = (ctx, c) => { ctx.save(); ctx.translate(KG.LW / 2 - c.cx * c.z, KG.H / 2 - c.cy * c.z); ctx.scale(c.z, c.z); R.ground(ctx); ctx.restore(); };
 
   /* ---------- ting på kortet ----------
@@ -77,9 +88,13 @@
     const K = ISO.K;
     for (const it of items) it._d = (it.flat ? -1000 : 0) + ISO.depth(it.gx, it.gy) + (it.bias || 0);
     items.sort((a, b) => a._d - b._d);
+    /* v0.10: ting langt uden for skærmen tegnes ikke (områderne er større end skærmen) */
+    const mx = 170 * K, top = -30 * K, bot = KG.H + 280 * K;
     for (const it of items) {
-      if (it.n === '__crops') { drawCrops(ctx, it); continue; }
+      if (it.n === '__crops') { const c = ISO.iso(it.gx, it.gy); if (c[0] > -mx * 1.5 && c[0] < KG.LW + mx * 1.5 && c[1] > top - 60 * K && c[1] < bot) drawCrops(ctx, it); continue; }
       const p = ISO.iso(it.gx, it.gy, it.z || 0);
+      if (!it.flat && (p[0] < -mx || p[0] > KG.LW + mx || p[1] < top || p[1] > bot)) continue;
+      if (it.flat && (p[0] < -mx * 3 || p[0] > KG.LW + mx * 3 || p[1] < -mx * 2 || p[1] > KG.H + mx)) continue;
       const opt = (it.alpha != null || it.flip || it.rot || it.sx != null || it.sy != null) ? it : null;
       KG.put(ctx, it.n, it.p, p[0], p[1], K * (it.k || 1), opt);
     }
@@ -126,7 +141,8 @@
     for (let i = 0; i < n; i++) {
       const ph = i * 2.4 + seed, sp = 0.5 + (i % 3) * 0.14;
       const a = t * sp + ph, x = gx + Math.cos(a) * rad * (0.6 + 0.4 * Math.sin(a * 0.7 + ph)), y = gy + Math.sin(a * 1.3) * rad * 0.6;
-      out.push({ n: kind, p: { flip: Math.sin(a) > 0 }, gx: x, gy: y, z: 34 + Math.sin(t * 3 + ph) * 7 + (kind === 'butterfly' ? Math.sin(t * 9 + ph) * 3 : 0), bias: 0.6 });
+      /* v0.10: bier og sommerfugle er mindre, så de ikke fylder skærmen, når man er tæt på */
+      out.push({ n: kind, p: { flip: Math.sin(a) > 0 }, gx: x, gy: y, z: 34 + Math.sin(t * 3 + ph) * 7 + (kind === 'butterfly' ? Math.sin(t * 9 + ph) * 3 : 0), bias: 0.6, k: kind === 'bee' ? 0.55 : 0.75 });
     }
   };
 

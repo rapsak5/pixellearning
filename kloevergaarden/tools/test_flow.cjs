@@ -236,7 +236,7 @@ const { setup } = require('./testlib.cjs');
   await tap(page, 'klar0'); check('kålen høstes og sælges direkte', await G(page, 'st.tael.hoest_kaal >= 5 && !st.plots[0].crop && Object.keys(st.lager).length === 0'));
   await T.settle(page);
   await swipe(page, 300, 300, 0, 500);
-  check('et lodret træk flytter kortet op og ned', await waitFor(page, '!k.sliding', 4000) && (await page.evaluate(() => window.KG.G.wcam().cy)) < (await page.evaluate(() => window.KG.G.rect('marken')[1] + window.KG.H / 2 - 300)));
+  check('et lodret træk flytter kortet op og ned', await waitFor(page, '!k.sliding', 4000) && (await page.evaluate(() => window.KG.G.wcam().cy)) < (await page.evaluate(() => window.KG.G.rect('marken')[1] + window.KG.G.rect('marken')[3] / 2 - 300)));
   await tap(page, 'prik0'); await waitFor(page, 'k.area === 0 && !k.sliding', 3000);
   await page.keyboard.press('ArrowRight'); check('tastatur: højrepil skifter område', await waitFor(page, 'k.area === 1 && !k.sliding', 3000));
   await T.settle(page);
@@ -379,7 +379,8 @@ const { setup } = require('./testlib.cjs');
   /* tryk på græsset: landmanden går derhen */
   await page.evaluate(() => { window.KG.st.sete.tip_hele = 1; });
   const f0 = await page.evaluate(() => [window.KG.G.farmer.tx, window.KG.G.farmer.ty]);
-  await T.tapAt(page, 300, 900); await sleep(200);
+  const gp = await page.evaluate(() => { window.KG.G.setIso('marken'); return window.KG.ISO.iso(10.4, 1.2); });
+  await T.tapAt(page, gp[0], gp[1]); await sleep(200);
   check('tryk på græsset: landmanden går derhen', await page.evaluate((f) => Math.hypot(window.KG.G.farmer.tx - f[0], window.KG.G.farmer.ty - f[1]) > 0.5, f0));
   // pynt: butikkens anden fane
   await page.evaluate(() => { window.KG.st.moenter = 5000; });
