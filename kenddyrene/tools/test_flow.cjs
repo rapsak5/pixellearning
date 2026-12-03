@@ -1,0 +1,207 @@
+// Kend Dyrene: robot, der tester filer, flow, hurtige tryk og skaermformater i hovedloes Chrome.
+// Koer: NODE_PATH=/opt/npm-tools/node_modules node tools/test_flow.cjs
+const http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const ROD = path.resolve(__dirname, '..');
+const TYPER = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
+let ok = 0, fejl = 0;
+function tjek(navn, godt, info) { if (godt) ok++; else { fejl++; console.log('FEJL  ' + navn + (info ? '  ' + info : '')); } }
+const vent = ms => new Promise(r => setTimeout(r, ms));
+
+(async () => {
+  const srv = http.createServer((q, s) => {
+    const f = path.join(ROD, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'index.html');
+    if (!f.startsWith(ROD) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { s.writeHead(404); return s.end(); }
+    s.writeHead(200, { 'Content-Type': TYPER[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s);
+  }).listen(0);
+  const URL = 'http://127.0.0.1:' + srv.address().port + '/index.html?test=1';
+
+  // ---- 1. filer ----
+  const man = JSON.parse(fs.readFileSync(path.join(ROD, 'assets/manifest.json'), 'utf8'));
+  const png = man.assets.map(a => a.path);
+  tjek('88 PNG i manifestet', png.length === 88, String(png.length));
+  tjek('alle PNG findes', png.every(p => fs.existsSync(path.join(ROD, 'assets', p))));
+  const svg = man.assets.filter(a => a.vector_path).map(a => a.vector_path);
+  tjek('30 SVG findes', svg.length === 30 && svg.every(p => fs.existsSync(path.join(ROD, 'assets', p))), String(svg.length));
+
+  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  async function side(w, h) {
+    const pg = await b.newPage({ viewport: { width: w, height: h } });
+    await pg.emulateMedia({ reducedMotion: 'reduce' });
+    pg.kons = [];
+    pg.on('console', m => { if (m.type() === 'error') pg.kons.push(m.text()); });
+    pg.on('pageerror', e => pg.kons.push(String(e)));
+    pg.on('response', r => { if (r.status() >= 400) pg.kons.push(r.status() + ' ' + r.url()); });
+    await pg.goto(URL); await vent(150);
+    return pg;
+  }
+  const S = pg => pg.evaluate(() => JSON.parse(JSON.stringify(KD.S)));
+  const trykDyr = (pg, id) => pg.evaluate(id => document.querySelector('.dyr[data-dyr="' + id + '"]').click(), id);
+  async function ventPaa(pg, f, ms = 3000) { const t = Date.now(); while (Date.now() - t < ms) { if (await pg.evaluate(f)) return true; await vent(20); } return false; }
+
+  // ---- 2. data ----
+  let pg = await side(844, 390);
+  const data = await pg.evaluate(() => ({ dyr: KD.DYR.map(d => ({ id: d.id, hel: d.hel, por: d.portraet, lev: d.levesteder, disk: d.disketter })), sted: Object.keys(KD.LEVESTEDER) }));
+  tjek('25 arter', data.dyr.length === 25);
+  tjek('unikke id', new Set(data.dyr.map(d => d.id)).size === 25);
+  tjek('to billeder pr. art', data.dyr.every(d => png.includes(d.hel) && png.includes(d.por)));
+  tjek('levesteder har baggrund', data.dyr.every(d => d.lev.length && d.lev.every(l => data.sted.includes(l) && png.includes('03_backgrounds/' + l + '.png'))));
+
+  // ---- 3. start og hjem ----
+  tjek('starter med startknap', (await S(pg)).status === 'START');
+  await pg.click('#startknap'); await vent(60);
+  tjek('hjem efter start', (await S(pg)).status === 'HOME');
+  tjek('fem aktive disketter', await pg.evaluate(() => document.querySelectorAll('.diskette').length) === 5);
+  tjek('bogstaver og tal er ikke knapper', await pg.evaluate(() => !document.querySelector('.diskette[data-disk="bogstaver"],.diskette[data-disk="tal"],.diskette[data-disk="dyrelyde"]')));
+
+  // ---- 4. find dyret ----
+  await pg.click('.diskette[data-disk="fugle"]'); await vent(40);
+  let s = await S(pg);
+  tjek('tre valg som standard', s.valg.length === 3);
+  tjek('valg er unikke', new Set(s.valg).size === s.valg.length);
+  tjek('maalet er der een gang', s.valg.filter(x => x === s.maal).length === 1);
+  tjek('ingen navne paa dyrene', await pg.evaluate(() => !document.querySelector('.valg .navn')));
+  tjek('tavlen viser opgaven', (await pg.textContent('#tavletekst')).startsWith('Find '));
+  await ventPaa(pg, () => KD.S.status === 'WAIT');
+  // forkert svar
+  const forkert = s.valg.find(x => x !== s.maal);
+  await trykDyr(pg, forkert);
+  tjek('forkert giver WRONG', (await S(pg)).status === 'WRONG');
+  await ventPaa(pg, () => KD.S.status === 'WAIT');
+  let s2 = await S(pg);
+  tjek('forkert bevarer maal', s2.maal === s.maal);
+  tjek('forkert bevarer valg og pladser', JSON.stringify(s2.valg) === JSON.stringify(s.valg) && JSON.stringify(s2.pladser) === JSON.stringify(s.pladser));
+  tjek('forkert taeller ikke', s2.rigtige === 0 && s2.nr === 0);
+  const forkert2 = s.valg.filter(x => x !== s.maal)[1];
+  await trykDyr(pg, forkert2);
+  await ventPaa(pg, () => KD.S.status === 'WAIT');
+  tjek('hint efter to forkerte', await pg.evaluate(() => document.querySelector('.dyr[data-dyr="' + KD.S.maal + '"]').classList.contains('vink')));
+  // hurtige tryk paa det rigtige
+  await pg.evaluate(() => { const k = document.querySelector('.dyr[data-dyr="' + KD.S.maal + '"]'); k.click(); k.click(); k.click(); });
+  tjek('rigtigt taeller kun een gang', (await S(pg)).rigtige === 1);
+  tjek('navnet vises efter rigtigt svar', await pg.evaluate(() => !!document.querySelector('.dyr.rigtig .navn')));
+  // resten af runden
+  const pladser = new Set();
+  for (let i = 0; i < 4; i++) {
+    await ventPaa(pg, () => KD.S.status === 'WAIT' && KD.S.rigtige === (window.__n = window.__n || 1));
+    const t = await S(pg); pladser.add(t.valg.indexOf(t.maal));
+    tjek('nyt maal hver gang (' + i + ')', t.spurgt.indexOf(t.maal) < 0);
+    await trykDyr(pg, t.maal);
+    await pg.evaluate(() => { window.__n++; });
+  }
+  await ventPaa(pg, () => KD.S.status === 'SUMMARY');
+  s = await S(pg);
+  tjek('runden slutter efter fem', s.status === 'SUMMARY' && s.rigtige === 5 && new Set(s.spurgt).size === 5);
+  tjek('slutskaerm vises', await pg.isVisible('#slut'));
+  await pg.click('#igen'); await vent(40);
+  s = await S(pg);
+  tjek('spil igen starter ny runde', (s.status === 'PROMPT' || s.status === 'WAIT') && s.rigtige === 0);
+  // hjem midt i en opgave: gamle tilbagekald maa ikke aendre noget
+  await trykDyr(pg, s.maal);
+  await pg.click('#hjemknap'); await vent(300);
+  s = await S(pg);
+  tjek('hjem afbryder', s.status === 'HOME' && await pg.isVisible('#hjem') && !(await pg.isVisible('#spil')));
+
+  // ---- 5. placeringen varierer ----
+  const idx = new Set();
+  for (let i = 0; i < 12; i++) {
+    await pg.click('.diskette[data-disk="alle_dyr"]'); await vent(15);
+    const t = await S(pg); idx.add(t.valg.indexOf(t.maal));
+    await pg.click('#hjemknap'); await vent(15);
+  }
+  tjek('det rigtige dyr staar ikke samme sted', idx.size > 1, [...idx].join(','));
+
+  // ---- 6. levesteder ----
+  for (const disk of ['fugle', 'pattedyr', 'smaadyr', 'vanddyr', 'alle_dyr']) {
+    let godt = true, info = '';
+    for (let i = 0; i < 25; i++) {
+      await pg.click('.diskette[data-disk="' + disk + '"]'); await vent(8);
+      const t = await S(pg);
+      if (t.levested) for (const id of t.valg) { const d = data.dyr.find(x => x.id === id); if (!d.lev.includes(t.levested)) { godt = false; info = id + ' i ' + t.levested; } }
+      for (const id of t.valg) if (!data.dyr.find(x => x.id === id).disk.includes(disk)) { godt = false; info = id + ' ikke paa ' + disk; }
+      if (new Set(t.valg).size !== t.valg.length || !t.valg.includes(t.maal)) { godt = false; info = 'valg'; }
+      await pg.click('#hjemknap'); await vent(8);
+    }
+    tjek('levested passer til alle dyr: ' + disk, godt, info);
+  }
+
+  // ---- 7. indstillinger ----
+  await pg.click('#aabn-indst'); await vent(30);
+  await pg.click('.valgknapper[data-ind="antal"] button[data-v="6"]');
+  await pg.click('.valgknapper[data-ind="auto"] button[data-v="0"]');
+  await pg.click('#lukindst'); await vent(30);
+  await pg.click('.diskette[data-disk="alle_dyr"]'); await vent(40);
+  s = await S(pg);
+  tjek('seks valg efter indstilling', s.valg.length === 6 && new Set(s.valg).size === 6);
+  await trykDyr(pg, s.maal);
+  tjek('naeste-knap naar automatisk er slaaet fra', await ventPaa(pg, () => KD.S.status === 'NEXT') && await pg.isVisible('#naeste'));
+  await pg.click('#naeste'); await vent(40);
+  tjek('naeste giver ny opgave', (await S(pg)).nr === 1 && ['PROMPT', 'WAIT'].includes((await S(pg)).status));
+  tjek('indstillinger gemmes', await pg.evaluate(() => JSON.parse(localStorage.getItem('kenddyrene_v1')).antal === 6));
+  // vanddyr har kun fire dyr
+  await pg.click('#hjemknap'); await vent(20);
+  await pg.click('.diskette[data-disk="vanddyr"]'); await vent(40);
+  tjek('faerre dyr end oensket giver ikke fejl', (await S(pg)).valg.length === 4);
+
+  // ---- 8. laer dyrene ----
+  await pg.click('#skift'); await vent(40);
+  tjek('laer viser alle dyr paa disketten', await pg.evaluate(() => document.querySelectorAll('.valg.laer .dyr').length) === 4);
+  await pg.evaluate(() => document.querySelector('.valg.laer .dyr').click()); await vent(40);
+  tjek('laer viser kort med navn', await pg.isVisible('#kort') && (await pg.textContent('#kortnavn')).length > 2);
+  await pg.click('#kortknap'); await vent(20);
+  await pg.click('#skift'); await vent(40);
+  tjek('tilbage til find', (await S(pg)).tilstand === 'find');
+
+  // ---- 8b. Isabellas lydfiler ----
+  const lyd = await pg.evaluate(() => { const alle = []; Object.keys(KD.REPLIK).forEach(k => alle.push(KD.replik(k))); KD.DISKETTER.filter(k => k.aktiv).forEach(k => alle.push(KD.disknavn(k))); KD.DYR.forEach(d => alle.push(KD.spoerg(d), KD.rigtigt(d), KD.navn(d))); return { alle: alle.map(r => r.klip), har: Object.keys(KD.LYDFILER) }; });
+  tjek('alle replikker har en lydfil', lyd.alle.every(k => lyd.har.includes(k) && fs.existsSync(path.join(ROD, 'assets/07_audio', k))), lyd.alle.filter(k => !lyd.har.includes(k)).join(','));
+  tjek('ingen lydfil er ubrugt', lyd.har.every(k => lyd.alle.includes(k)));
+  await pg.click('#hjemknap'); await vent(20);
+  await pg.evaluate(() => { KD.TEST = false; KD.lyd.afspillet = 0; });
+  await pg.click('.diskette[data-disk="fugle"]');
+  tjek('rigtige lydfiler spiller til ende (diskette og opgave)', await ventPaa(pg, () => KD.S.status === 'WAIT' && KD.lyd.afspillet >= 2, 9000), String(await pg.evaluate(() => KD.lyd.afspillet)));
+  await pg.evaluate(() => { KD.TEST = true; });
+
+  // ---- 9. manglende lydfil stopper ikke spillet ----
+  await pg.click('#hjemknap'); await vent(20);
+  await pg.evaluate(() => { KD.TEST = false; KD.LYDFILER = {}; KD.DYR.forEach(d => { KD.LYDFILER['voice/questions/find_' + d.id + '.mp3'] = 1; }); });
+  await pg.click('.diskette[data-disk="fugle"]');
+  tjek('manglende lydfil: spillet venter paa svar', await ventPaa(pg, () => KD.S.status === 'WAIT', 9000));
+  s = await S(pg); await trykDyr(pg, s.maal);
+  tjek('manglende lydfil: svar virker', (await S(pg)).rigtige === 1);
+  pg.kons = pg.kons.filter(x => !/find_.*\.mp3|404 \(/.test(x));
+  tjek('ingen fejl i konsollen', pg.kons.length === 0, pg.kons.join(' | '));
+  await pg.close();
+
+  // ---- 10. skaermformater ----
+  for (const [w, h] of [[844, 390], [667, 375], [1180, 820], [390, 844], [360, 640], [820, 1180]]) {
+    for (const antal of [3, 4, 6]) {
+      pg = await side(w, h);
+      await pg.evaluate(a => { KD.ind.antal = a; }, antal);
+      await pg.click('#startknap'); await vent(40);
+      const hjem = await pg.evaluate(() => { const r = [...document.querySelectorAll('.diskette')].map(e => e.getBoundingClientRect()); return r.every(x => x.left >= 0 && x.top >= 0 && x.right <= innerWidth + 1 && x.bottom <= innerHeight + 1 && x.width >= 56); });
+      if (antal === 3) tjek(`hjem ${w}x${h}: disketter paa skaermen`, hjem);
+      await pg.click('.diskette[data-disk="alle_dyr"]'); await vent(60);
+      const m = await pg.evaluate(() => {
+        const r = e => e.getBoundingClientRect();
+        const top = r(document.querySelector('.top')), bund = r(document.querySelector('.bund'));
+        const dyr = [...document.querySelectorAll('.dyr')].map(e => r(e));
+        const inde = dyr.every(x => x.left >= -1 && x.right <= innerWidth + 1 && x.top >= top.bottom - 14 && x.bottom <= bund.top + 14);
+        const stor = Math.min(...dyr.map(x => Math.min(x.width, x.height)));
+        let overlap = 0;
+        for (let i = 0; i < dyr.length; i++) for (let j = i + 1; j < dyr.length; j++) { const a = dyr[i], b = dyr[j]; const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (ox > 0 && oy > 0) overlap = Math.max(overlap, ox * oy / (a.width * a.height)); }
+        const knap = Math.min(...[...document.querySelectorAll('#spil .rund:not([hidden])')].map(e => r(e).width));
+        return { inde, stor, overlap, knap, n: dyr.length, rul: document.documentElement.scrollHeight > innerHeight + 1 };
+      });
+      tjek(`spil ${w}x${h} med ${antal}: dyr inden for feltet`, m.inde && m.n === antal && !m.rul, JSON.stringify(m));
+      tjek(`spil ${w}x${h} med ${antal}: dyr mindst 64 px`, m.stor >= 64, String(Math.round(m.stor)));
+      tjek(`spil ${w}x${h} med ${antal}: ingen stoerre overlap`, m.overlap < 0.12, m.overlap.toFixed(2));
+      tjek(`spil ${w}x${h} med ${antal}: knapper mindst 56 px`, m.knap >= 56, String(m.knap));
+      tjek(`spil ${w}x${h} med ${antal}: ingen fejl`, pg.kons.length === 0, pg.kons.join(' | '));
+      await pg.close();
+    }
+  }
+  await b.close(); srv.close();
+  console.log(`${ok} af ${ok + fejl} tjek groenne`);
+  process.exit(fejl ? 1 : 0);
+})();

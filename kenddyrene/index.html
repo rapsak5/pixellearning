@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#658B46">
+<title>Kend Dyrene</title>
+<link rel="icon" href="assets/05_floppy_disks/fugle.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" data-skaerm="hjem">
+  <div id="bg" aria-hidden="true"></div>
+
+  <!-- Hjem: vaelg en diskette -->
+  <main id="hjem" class="skaerm">
+    <header class="titel">
+      <h1>Kend Dyrene</h1>
+      <p class="under">De danske dyr</p>
+    </header>
+    <div id="disketter" class="disketter" role="list"></div>
+    <div id="senere" class="senere" aria-label="Kommer senere"></div>
+    <button class="rund lille hjoerne-h" id="aabn-indst" aria-label="Indstillinger for voksne"><img src="assets/04_buttons/indstillinger.svg" alt=""></button>
+  </main>
+
+  <!-- Spil: find dyret og laer dyrene -->
+  <main id="spil" class="skaerm" hidden>
+    <div class="top">
+      <button class="rund" id="hjemknap" aria-label="Hjem"><img src="assets/04_buttons/hjem.svg" alt=""></button>
+      <button class="tavle" id="tavle" aria-label="Hør opgaven igen">
+        <img src="assets/04_buttons/lyt.svg" alt="">
+        <span id="tavletekst"></span>
+      </button>
+      <button class="rund" id="skift" aria-label="Lær dyrene at kende"><img id="skiftbillede" src="assets/04_buttons/laer.svg" alt=""></button>
+    </div>
+    <div id="valg" class="valg"></div>
+    <div class="bund">
+      <div id="blade" class="blade" aria-hidden="true"></div>
+      <button class="rund" id="naeste" aria-label="Næste" hidden><img src="assets/04_buttons/naeste.svg" alt=""></button>
+    </div>
+    <img id="maerke" class="maerke" alt="" hidden>
+  </main>
+
+  <!-- Start: et rigtigt tryk laaser lyden op -->
+  <div id="start" class="lag">
+    <div class="startkort">
+      <h1>Kend Dyrene</h1>
+      <p class="under">De danske dyr</p>
+      <button class="rund kaempe" id="startknap" aria-label="Start"><img src="assets/04_buttons/start.svg" alt=""></button>
+    </div>
+  </div>
+
+  <!-- Laer: et dyr vist stort -->
+  <div id="kort" class="lag" hidden>
+    <button class="dyrekort" id="kortknap" aria-label="Luk">
+      <img id="kortbillede" alt="">
+      <span id="kortnavn"></span>
+    </button>
+  </div>
+
+  <!-- Runden er slut -->
+  <div id="slut" class="lag" hidden>
+    <div class="slutkort">
+      <img src="assets/06_feedback/super.svg" alt="Super!">
+      <div class="raekke">
+        <button class="rund stor" id="igen" aria-label="Spil igen"><img src="assets/04_buttons/gentag.svg" alt=""></button>
+        <button class="rund stor" id="sluthjem" aria-label="Hjem"><img src="assets/04_buttons/hjem.svg" alt=""></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Indstillinger: til en voksen -->
+  <div id="indst" class="lag" hidden>
+    <div class="panel" role="dialog" aria-label="Indstillinger">
+      <h2>Til en voksen</h2>
+      <div class="linje"><span>Lyd</span><div class="valgknapper" data-ind="lyd"><button data-v="1">Til</button><button data-v="0">Fra</button></div></div>
+      <div class="linje"><span>Dyr pr. opgave</span><div class="valgknapper" data-ind="antal"><button data-v="3">3</button><button data-v="4">4</button><button data-v="6">6</button></div></div>
+      <div class="linje"><span>Næste opgave</span><div class="valgknapper" data-ind="auto"><button data-v="1">Af sig selv</button><button data-v="0">Med knap</button></div></div>
+      <p class="note" id="lydstatus"></p>
+      <p class="note">Prototype. Tegningerne er foreløbige og ikke fagligt gennemgået.</p>
+      <button class="luk" id="lukindst">Luk</button>
+    </div>
+  </div>
+
+  <div id="live" class="skjult" aria-live="polite"></div>
+</div>
+<script src="src/data.js"></script>
+<script src="assets/07_audio/lydfiler.js"></script>
+<script src="src/lyd.js"></script>
+<script src="src/spil.js"></script>
+</body>
+</html>
