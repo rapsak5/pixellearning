@@ -35,7 +35,7 @@
     { id: 'o10b', tekst: 'Plant en bærbusk',         maal: { type: 'busk', n: 1 },                  gave: { moenter: 100 } },
     { id: 'o11', tekst: 'Køb et bistade',            maal: { type: 'ting', id: 'bistade' },         gave: { moenter: 200, blade: 2 } },
     { id: 'o12', tekst: 'Få otte marker',            maal: { type: 'marker', n: 8 },                gave: { moenter: 300, power: { kasse: 1 } } },
-    { id: 'o13', tekst: 'Lås Skovkanten op',         maal: { type: 'omraade', id: 'skovkanten' },   gave: { moenter: 150, power: { regnsky: 1 } } },
+    { id: 'o13', tekst: 'Få en høne',                maal: { type: 'dyr', id: 'hoens', n: 1 },      gave: { moenter: 150, power: { regnsky: 1 } } },
     { id: 'o14', tekst: 'Få to høns',                maal: { type: 'dyr', id: 'hoens', n: 2 },      gave: { moenter: 200 } },
     { id: 'o15', tekst: 'Giv hønsene mad to gange',  maal: { type: 'fodr', id: 'hoens', n: 2 },     gave: { blade: 2 } },
     { id: 'o16', tekst: 'Så jordbær',                maal: { type: 'saa', id: 'jordbaer', n: 1 },   gave: { moenter: 300 } },

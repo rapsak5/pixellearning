@@ -675,7 +675,7 @@
   LAG.niveau = (lv) => {
     const u = KG.NIVEAU[lv] || {}, ting = [];
     if (u.afgroede) ting.push({ art: { name: 'item', params: { kind: u.afgroede } }, txt: KG.CROPS[u.afgroede].navn, say: 'Nu kan du dyrke ' + KG.CROPS[u.afgroede].navn.toLowerCase() + '.' });
-    if (u.omraade) ting.push({ art: { name: 'cow', params: {} }, txt: KG.AREA[u.omraade].navn, say: KG.AREA[u.omraade].navn + ' kan låses op.' });
+    if (u.dyr) ting.push({ art: { name: u.dyr === 'koeer' ? 'cow' : 'hen', params: {} }, txt: KG.DYR[u.dyr].navn, say: 'Nu kan du få ' + KG.DYR[u.dyr].navn.toLowerCase() + '.' });
     if (u.marker) ting.push({ art: { name: 'plot', params: { w: 1.6, d: 1.6, soil: 0.8 } }, txt: u.marker + ' marker', say: 'Du kan få ' + u.marker + ' marker.' });
     ting.push({ art: { name: 'item', params: { kind: 'kloeverblad' } }, txt: '+1', say: '' });
     const L = {

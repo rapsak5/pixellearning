@@ -93,9 +93,9 @@
 
   /* Dyrene i Skovkanten. Foderet købes for mønter, og æg og mælk sælges direkte */
   KG.DYR = {
-    hoens: { id: 'hoens', navn: 'Høns', en: 'en høne', max: 6, pris: [250, 400, 600, 850, 1200, 1600], foder: 'korn', aed: 1, tid: 180, giver: 'aeg', antal: 2,
+    hoens: { id: 'hoens', navn: 'Høns', en: 'en høne', niveau: 1, max: 6, pris: [250, 400, 600, 850, 1200, 1600], foder: 'korn', aed: 1, tid: 180, giver: 'aeg', antal: 2,
       siger: 'Hønsene spiser hvede og lægger æg.' },
-    koeer: { id: 'koeer', navn: 'Køer', en: 'en ko', max: 4, pris: [1000, 1600, { moenter: 2400, blade: 2 }, { moenter: 3500, blade: 3 }], foder: 'kloever', aed: 3, tid: 420, giver: 'maelk', antal: 3, goedning: 1,
+    koeer: { id: 'koeer', navn: 'Køer', en: 'en ko', niveau: 5, max: 4, pris: [1000, 1600, { moenter: 2400, blade: 2 }, { moenter: 3500, blade: 3 }], foder: 'kloever', aed: 3, tid: 420, giver: 'maelk', antal: 3, goedning: 1,
       siger: 'Køerne spiser kløver på marken. De giver mælk og gødning til jorden.' }
   };
 
@@ -165,7 +165,7 @@
     2: { afgroede: 'kartoffel', marker: 6 },
     3: { marker: 7 },
     4: { afgroede: 'kaal' },
-    5: { marker: 8, omraade: 'skovkanten' },
+    5: { marker: 8, dyr: 'koeer' },
     6: { marker: 9 },
     7: { afgroede: 'jordbaer', marker: 10 },
     9: { marker: 11 },

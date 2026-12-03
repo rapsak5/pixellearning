@@ -38,7 +38,7 @@
       opg: { i: 0, base: 0 },
       tael: {},
       ejer: [],
-      omraader: { marken: true },
+      omraader: { marken: true, skovkanten: true },
       kort: {},
       sete: {},
       m2: 0,
@@ -139,7 +139,7 @@
     if (o.tael && typeof o.tael === 'object') for (var tk in o.tael) { var tv = Math.floor(num(o.tael[tk], 0, 0, 1e9)); if (tv > 0) s.tael[str(tk, 30)] = tv; }
     s.ejer = Array.isArray(o.ejer) ? o.ejer.filter(function (id, i, a) { return KG.ITEM[id] && KG.ITEM[id].type !== 'power' && a.indexOf(id) === i; }) : [];
     if (o.omraader && typeof o.omraader === 'object') KG.AREAS.forEach(function (a) { if (o.omraader[a.id] && !a.senere) s.omraader[a.id] = true; });
-    s.omraader.marken = true;
+    s.omraader.marken = true; s.omraader.skovkanten = true;   // v0.11: dyrene er åbne fra start
     if (Array.isArray(o.best)) s.best = o.best.slice(0, 4).filter(function (b) { return b && typeof b === 'object' && b.varer && typeof b.varer === 'object'; }).map(function (b) {
       var v = {}, h = {}; for (var k in b.varer) if (CROPS[k] && CROPS[k].pris) { v[k] = Math.floor(num(b.varer[k], 1, 1, 99)); h[k] = Math.floor(num(b.har && b.har[k], 0, 0, v[k])); }
       return { varer: v, har: h, moenter: Math.floor(num(b.moenter, 20, 0, 99999)), xp: Math.floor(num(b.xp, 3, 0, 999)) };
@@ -151,7 +151,7 @@
     var minL = 1, nOpen = s.plots.filter(function (p) { return p.open; }).length;
     s.afgr.forEach(function (c) { var L = SIM_NV('afgroede', c); if (L > minL) minL = L; });
     if (nOpen > KG.FIELD.start) { var Lm = SIM_NV('marker', nOpen); if (Lm > minL) minL = Lm; }
-    if (s.omraader.skovkanten) minL = Math.max(minL, SIM_NV('omraade', 'skovkanten'));
+    if (s.dyr && s.dyr.koeer && s.dyr.koeer.n > 0) minL = Math.max(minL, SIM_NV('dyr', 'koeer'));
     s.xp = Math.max(s.xp, KG.NIVEAU_XP[minL - 1] || 0);
     var T = KG.NIVEAU_XP, xf = function (L) { return L <= T.length ? T[L - 1] : T[T.length - 1] + (L - T.length) * KG.NIVEAU_STEP; };
     s.niveau = 1; while (s.xp >= xf(s.niveau + 1)) s.niveau++;

@@ -10,7 +10,7 @@
   /* nødbaggrund, når 'kort' mangler */
   function fallbackMap(ctx, t) {
     ISO.setup(1020, 330, 120);
-    const items = [], snow = KG.XMAS;
+    const items = [], snow = KG.SNE;
     [[-6, -4], [-2.5, -5.6], [1.5, -6], [5, -5.4], [8.6, -3.6], [10, 0], [-7.5, 0.5], [10.4, 4.4], [-7, 5.6], [6.5, 8.6]].forEach((s, i) => items.push({ n: 'tree', p: { kind: i % 2 ? 'skov' : 'skov2', seed: i, snow, fruit: false, blossom: false }, gx: s[0], gy: s[1] }));
     items.push({ n: 'house', p: { snow, lit: snow }, gx: 0.2, gy: -1.6 }, { n: 'barn', p: { snow, lit: false }, gx: 3.6, gy: -0.6 });
     R.plotItems(items, { gx: -4.2, gy: -0.6, w: 1.5, d: 1.5 }, 0.8, 'korn', 3, false, t, 1);

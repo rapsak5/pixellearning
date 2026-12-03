@@ -134,10 +134,9 @@ console.log('--- bærbuske ---');
 console.log('--- Skovkanten ---');
 {
   const s = done(T0); s.moenter = 9999;
-  check('dyr kan ikke købes, før Skovkanten er åben', SIM.buyDyr(s, 'hoens').why === 'laast');
-  s.blade = 10; check('Skovkanten koster mønter og kløverblade', SIM.buyArea(s, 'skovkanten').ok && s.blade === 10 - KG.AREA.skovkanten.pris.blade);
+  check('dyrene er åbne fra start (v0.11)', s.omraader.skovkanten === true && KG.STATE.fresh(T0).omraader.skovkanten === true);
   SIM.buyDyr(s, 'hoens'); SIM.buyDyr(s, 'hoens');
-  check('to høns er købt, og den anden er dyrere', s.dyr.hoens.n === 2 && s.moenter === 9999 - KG.AREA.skovkanten.pris.moenter - 250 - 400);
+  check('to høns er købt, og den anden er dyrere', s.dyr.hoens.n === 2 && s.moenter === 9999 - 250 - 400);
   const m0 = s.moenter;
   check('foderet købes for mønter: én hvede pr. høne', SIM.foderPris(s, 'hoens') === 2 * C.korn.pris && SIM.feed(s, 'hoens', T0).ok && s.moenter === m0 - 2 * C.korn.pris && s.tael.fodr_hoens === 1);
   check('de kan ikke fodres igen, mens de er mætte', SIM.feed(s, 'hoens', T0 + 1000).why === 'maet');
@@ -185,7 +184,7 @@ console.log('--- niveauer og erfaring ---');
   const p = ny(T0); p.moenter = 99999;
   SIM.buyPlot(p, 4);
   check('på niveau 1 kan man have 5 marker, den 6. kræver niveau 2', SIM.openPlots(p) === 5 && SIM.plotNiveau(p) === 2 && SIM.buyPlot(p, 5).why === 'niveau');
-  p.blade = 99; check('Skovkanten kræver niveau 5', SIM.buyArea(p, 'skovkanten').why === 'niveau');
+  p.blade = 99; check('høns kan fås på niveau 1, køer kræver niveau 5', SIM.buyDyr(p, 'hoens').ok && SIM.buyDyr(p, 'koeer').why === 'niveau');
   check('øvebanen giver ikke erfaring', (() => { const t = KG.STATE.fresh(T0); return SIM.addXP(t, 50) === 0 && t.xp === 0; })());
 }
 console.log('--- ingen tab mens man er væk ---');

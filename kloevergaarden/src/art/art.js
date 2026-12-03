@@ -1112,6 +1112,14 @@
   }
 
   /* ---------- dyr ---------- */
+
+  /* nissehue til dyrene i december (v0.11): rød top med hvid kant og kvast. (x, y) er midten af kanten */
+  function nisseHue(b, x, y, s, lean) {
+    var l = lean || -1;
+    b.path(b.P().M(x - 9 * s, y).Q(x - 6 * s, y - 13 * s, x + l * 4 * s, y - 20 * s).Q(x + l * 12 * s, y - 22 * s, x + l * 15 * s, y - 14 * s).Q(x + 4 * s, y - 10 * s, x + 9 * s, y).Z(), b.lin(['#e8383a', '#b81e24']), { s: '#7a1416', w: 0.8 });
+    b.rect(x - 10 * s, y - 2.5 * s, 20 * s, 5 * s, 2.5 * s, '#fbf7ef', { s: '#c8c0b4', w: 0.6 });
+    b.circle(x + l * 15 * s, y - 14 * s, 3.2 * s, '#fbf7ef', { s: '#c8c0b4', w: 0.6 });
+  }
   function sCow(p) {
     var b = new B('cow' + stab(p)), r = rng('cow' + (p.seed || 0)), col = p.col || 'sort';
     var spot = col === 'brun' ? '#8a4a22' : '#2a2422', base = col === 'jersey' ? '#c99a62' : '#ffffff';
@@ -1148,6 +1156,7 @@
     b.ell(-26, -30, 1.2, 1.6, '#a04a5a'); b.ell(-20, -30, 1.2, 1.6, '#a04a5a');
     b.circle(-26, -39.5, 2, '#1e1612'); b.circle(-18, -39.5, 2, '#1e1612');
     b.circle(-26.6, -40.2, 0.7, '#fff'); b.circle(-18.6, -40.2, 0.7, '#fff');
+    if (p.nisse) nisseHue(b, -22, -47, 0.9, 1);
     return b.done({ flip: !!p.flip });
   }
   function sHen(p) {
@@ -1163,6 +1172,7 @@
     b.path(b.P().M(-13, -19).L(-17, -17.5).L(-13, -16).Z(), '#f0b030');
     b.ell(-12, -14, 1.4, 2.2, '#e0343a');
     b.circle(-9, -20, 1.1, '#1e1612'); b.circle(-9.3, -20.4, 0.4, '#fff');
+    if (p.nisse) nisseHue(b, -8, -24, 0.5, 1);
     return b.done({ flip: !!p.flip });
   }
   function sBee(p) {
@@ -1883,6 +1893,24 @@
     b.circle(14, -32, 8, hun ? '#a07850' : b.lin(['#2a8a4a', '#145a2c']));
     b.path(b.P().M(20, -34).Q(30, -33, 30, -30).Q(26, -28, 20, -29).Z(), '#f0b030');
     b.circle(16, -34, 1.6, '#111');
+    if (p.nisse) nisseHue(b, 13, -39, 0.6, -1);
+    return b.done({ flip: !!p.flip });
+  }
+
+
+  /* gårdnissen, der løber rundt på gården i december (v0.11). p.step 0..3 giver gang */
+  function sNisse(p) {
+    var b = new B('nisse' + stab(p)), st = (p.step || 0) % 4, ben = [0, 3, 0, -3][st], ol = '#3a2418';
+    b.shadow(0, 1, 12, 3.5, 0.3);
+    b.rect(-6 + ben * 0.6, -12, 5, 11, 2, '#3a5a8a', { s: ol, w: 0.8 }); b.rect(1 - ben * 0.6, -12, 5, 11, 2, '#3a5a8a', { s: ol, w: 0.8 });
+    b.ell(-3.5 + ben * 0.6, -1, 4.5, 2.4, '#4a2a18'); b.ell(3.5 - ben * 0.6, -1, 4.5, 2.4, '#4a2a18');
+    b.path(b.P().M(-10, -11).Q(-11, -30, 0, -31).Q(11, -30, 10, -11).Z(), b.lin(['#7a8a96', '#5a6874']), { s: ol, w: 0.9 });
+    b.rect(-10, -14, 20, 3, 1.5, '#4a2a18');
+    b.circle(0, -37, 8, '#f6d2b4', { s: ol, w: 0.8 });
+    b.path(b.P().M(-7, -35).Q(-6, -24, 0, -22).Q(6, -24, 7, -35).Q(0, -31, -7, -35).Z(), '#fbf7ef', { s: '#c8c0b4', w: 0.6 });
+    b.circle(-2.6, -38.5, 1, '#1e1612'); b.circle(2.6, -38.5, 1, '#1e1612'); b.circle(0, -35.6, 1.8, '#f0a090');
+    b.ell(-5, -33, 2, 1.2, '#f4a0a0', { op: 0.6 }); b.ell(5, -33, 2, 1.2, '#f4a0a0', { op: 0.6 });
+    nisseHue(b, 0, -43, 1.0, 1);
     return b.done({ flip: !!p.flip });
   }
 
@@ -1894,7 +1922,7 @@
     cow: sCow, hen: sHen, bee: sBee, butterfly: sButterfly, ladybug: sLadybug,
     farmer: sFarmer, farmer_head: sFarmerHead, boots: sBoots, shirt: sShirt, overalls: sOveralls,
     otto: sOtto, icon: sIcon, item: sItem, tab: sTab,
-    fence: sFence, coop: sCoop, berrybush: sBerrybush, vine: sVine, birdhouse: sBirdhouse, pond: sPond, pynt: sPynt, duck: sDuck
+    fence: sFence, coop: sCoop, berrybush: sBerrybush, vine: sVine, birdhouse: sBirdhouse, pond: sPond, pynt: sPynt, duck: sDuck, nisse: sNisse
   };
   ART.names = Object.keys(SPR);
   var cache = {};
@@ -1922,7 +1950,7 @@
   ART.bg = function (name) {
     if (!name) return null;
     var n = name;
-    if (KG.XMAS) {
+    if (KG.SNE) {
       if (BG[n + '_jul']) n = n + '_jul';
       else if (n === 'jord') n = 'jord_sne';
     }

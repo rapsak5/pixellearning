@@ -66,12 +66,12 @@
     return !!im;
   };
   /* jorden på brede skærme: billedet i midten af hele bredden */
-  R.ground = (ctx) => R.bg(ctx, KG.XMAS ? 'jord_sne' : 'jord');
+  R.ground = (ctx) => R.bg(ctx, KG.SNE ? 'jord_sne' : 'jord');
   /* jorden med gårdens kamera: c = {z, cx, cy} (midten af det, man ser, i hele skærmens koordinater ved zoom 1) */
   /* én flise græs med kameraet c, men kun den del, der kan ses (v0.10: et forstørret billede, der mest ligger
      uden for skærmen, var langsomt at tegne i softwaretegning) */
   R.groundTile = (ctx, c) => {
-    const name = KG.XMAS ? 'jord_sne' : 'jord', im = KG.bg(name), key = name === 'jord_sne' ? name : 'jord';
+    const name = KG.SNE ? 'jord_sne' : 'jord', im = KG.bg(name), key = name === 'jord_sne' ? name : 'jord';
     const src = composite(im || fallbackBg[key] || (fallbackBg[key] = paint(key)), im ? name : 'ph_' + key);
     const X0 = KG.LW / 2 - c.cx * c.z, Y0 = KG.H / 2 - c.cy * c.z, W = KG.LW * c.z, H = KG.H * c.z;
     const x0 = Math.max(0, X0), y0 = Math.max(0, Y0), x1 = Math.min(KG.LW, X0 + W), y1 = Math.min(KG.H, Y0 + H);
@@ -89,7 +89,7 @@
     for (const it of items) it._d = (it.flat ? -1000 : 0) + ISO.depth(it.gx, it.gy) + (it.bias || 0);
     items.sort((a, b) => a._d - b._d);
     /* v0.10: ting langt uden for skærmen tegnes ikke (områderne er større end skærmen) */
-    const mx = 170 * K, top = -30 * K, bot = KG.H + 280 * K;
+    const mx = 90 * K, top = -20 * K, bot = KG.H + 200 * K;
     for (const it of items) {
       if (it.n === '__crops') { const c = ISO.iso(it.gx, it.gy); if (c[0] > -mx * 1.5 && c[0] < KG.LW + mx * 1.5 && c[1] > top - 60 * K && c[1] < bot) drawCrops(ctx, it); continue; }
       const p = ISO.iso(it.gx, it.gy, it.z || 0);
@@ -148,7 +148,7 @@
 
   /* ---------- sne i juleudgaven ---------- */
   R.snow = (ctx, t) => {
-    if (!KG.XMAS) return;
+    if (!KG.SNE) return;
     ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.translate(-KG.curOX, 0);
     const LW = KG.LW, n = Math.round(70 * LW / KG.W);
     for (let i = 0; i < n; i++) {

@@ -13,7 +13,8 @@
       siger: 'Marken. Her sår og høster du.' },
     { id: 'frugthaven', nr: 2, navn: 'Frugthaven', pris: { moenter: 0 }, kort: { x: 1555, y: 495 }, trigger: 'aabn_frugthaven',
       siger: 'Frugthaven. Her plukker du æbler.' },
-    { id: 'skovkanten', nr: 3, navn: 'Skovkanten', pris: { moenter: 2500, blade: 5 }, kort: { x: 1132, y: 742 }, trigger: 'aabn_skovkanten',
+    /* v0.11: dyrene er åbne fra start (høns), køerne kommer på niveau 5 */
+    { id: 'skovkanten', nr: 3, navn: 'Skovkanten', aaben: true, kort: { x: 1132, y: 742 },
       siger: 'Skovkanten. Her bor høns og køer.' },
     { id: 'soeen',      nr: 0, navn: 'Søen',       pris: { moenter: 2500 }, taage: true, senere: true, kort: { x: 570, y: 760 },
       siger: 'Søen ligger i tåge. Den åbner senere.' }

@@ -8,7 +8,7 @@
 (() => {
   'use strict';
   const KG = window.KG = window.KG || {};
-  KG.VERSION = '0.10';
+  KG.VERSION = '0.11';
   /* W er designbredden. Skærme, der ikke er brede, tegnes i 1920x1080 og centreres.
      LW er hele den logiske bredde, som følger telefonens format (op til WMAX). */
   const W = 1920, H = 1080, WMAX = 2400;
@@ -30,6 +30,8 @@
   /* ---------- juleudgave ----------
      Sandt i december. Kan tvinges med ?jul=1 og ?jul=0. */
   KG.XMAS = qs.get('jul') === '1' ? true : qs.get('jul') === '0' ? false : new Date().getMonth() === 11;
+  /* v0.11: julen er nissehuer, nisse, julekalender og juletræ, men ingen sne (Kaspers ønske 3/12). ?sne=1 viser sne */
+  KG.SNE = qs.get('sne') === '1';
 
   /* ---------- tid ----------
      KG.now() er spillets ur i millisekunder. ?fart=N lader uret gå N gange hurtigere (til test).

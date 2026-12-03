@@ -97,7 +97,7 @@
   SIM.dyrPris = function (st, id) { var D = KG.DYR[id], f = st.dyr[id]; if (f.n >= D.max) return null; var p = D.pris[f.n]; return typeof p === 'number' ? { moenter: p } : p; };
   SIM.buyDyr = function (st, id) {
     var D = KG.DYR[id], f = st.dyr[id]; if (!D || !f) return { ok: false, why: 'ukendt' };
-    if (!st.omraader.skovkanten) return { ok: false, why: 'laast' };
+    if (st.niveau < (D.niveau || 1)) return { ok: false, why: 'niveau', niveau: D.niveau };
     var pris = SIM.dyrPris(st, id); if (!pris) return { ok: false, why: 'fuld' };
     if (!SIM.afford(st, pris)) return { ok: false, why: 'raad' };
     SIM.pay(st, pris); f.n++;

@@ -17,7 +17,7 @@
   /* nødbaggrund, når start_a mangler: en lille gård tegnet med kortets ting */
   function fallbackFarm(ctx, t) {
     ISO.setup(1250, 330, 150);
-    const items = [], snow = KG.XMAS;
+    const items = [], snow = KG.SNE;
     [[-4.5, -3], [-2, -4.4], [1, -4.8], [4.4, -4.6], [7.6, -3.4], [8.6, 0], [-5.5, 0.5], [9, 3.4]].forEach((s, i) => items.push({ n: 'tree', p: { kind: i % 2 ? 'skov' : 'skov2', seed: i, snow, fruit: false, blossom: false }, gx: s[0], gy: s[1] }));
     items.push({ n: 'house', p: { snow, lit: snow }, gx: 1.2, gy: -2.6 }, { n: 'barn', p: { snow, lit: false }, gx: 5.2, gy: -2.4 });
     R.plotItems(items, { gx: -0.4, gy: 0.6, w: 2, d: 2 }, 0.8, 'korn', 3, false, t, 1);

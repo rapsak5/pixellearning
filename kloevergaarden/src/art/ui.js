@@ -81,11 +81,17 @@
   var UI = {};
 
   /* ---------- tekst ---------- */
-  UI.measure = function (ctx, s, size, weight) {
+  UI.measure = function (ctx, s, size, weight, exact) {
+    if (!exact && size < 46) size = Math.min(46, size * (UI.big || 1));
     ctx.save(); ctx.font = font(size, weight); var w = ctx.measureText(String(s)).width; ctx.restore(); return w;
   };
+  /* v0.11: små tekster gøres større, så de kan læses på en telefon (Kaspers ønske 3/12).
+     Under 46 ganges med 1,3, dog højst op til 46. Med o.fit = bredde krympes teksten, så den passer */
+  UI.big = 1.3;
   UI.text = function (ctx, x, y, s, size, o) {
     o = o || {}; s = String(s);
+    if (!o.exact && size < 46) size = Math.min(46, size * UI.big);
+    if (o.fit) { ctx.save(); ctx.font = font(size, o.weight || 600); const w = ctx.measureText(s).width; ctx.restore(); if (w > o.fit) size *= o.fit / w; }
     ctx.save();
     ctx.font = font(size, o.weight || 600);
     ctx.textBaseline = 'middle';
