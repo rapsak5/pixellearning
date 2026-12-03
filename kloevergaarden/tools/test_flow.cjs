@@ -250,8 +250,16 @@ const { setup } = require('./testlib.cjs');
   await tap(page, 'soe'); check('tryk på søen: ænderne rapper', /Rap rap/.test(await G(page, 'k.lastSay')));
   await tap(page, 'lade'); check('laden åbner lageret', await waitLayer(page, 'lade'));
   await sleep(250); await shot(page, tag + '34_laden');
-  await tap(page, 'saa_op_korn'); check('laden: pilen gemmer en hvede mere til at så', await G(page, 'st.res.korn.saa === 3'));
-  await tap(page, 'saa_ned_korn'); await tap(page, 'saa_ned_korn'); check('og den anden pil gemmer færre', await G(page, 'st.res.korn.saa === 1'));
+  await tap(page, 'vare_korn'); check('tryk på hveden deler den i tre kasser', await waitFor(page, "k.zones().includes('boks_saa') && k.zones().includes('boks_saelg')", 3000));
+  await sleep(450); await shot(page, tag + '34b_laden_kasser');
+  await tap(page, 'boks_saa'); check('laden: tryk på frøposen gemmer en hvede mere til at så', await G(page, 'st.res.korn.saa === 3'));
+  { const a = await page.evaluate(() => window.__kg.pt('boks_saa')), b = await page.evaluate(() => window.__kg.pt('boks_saelg'));
+    await swipe(page, a[0], a[1], b[0] - a[0], b[1] - a[1] - 120, 14); await sleep(600);
+    check('træk et stykke fra frøposen over i mønten', await G(page, 'st.res.korn.saa === 2'));
+    await swipe(page, a[0], a[1], b[0] - a[0], b[1] - a[1] - 120, 14); await sleep(600);
+    check('og et til, så der kun er én gemt til at så', await G(page, 'st.res.korn.saa === 1')); }
+  await sleep(200); await shot(page, tag + '34c_laden_trukket');
+  await tap(page, 'tilbage'); check('tilbage til alle varer', await waitFor(page, "k.zones().includes('saelg_alt')", 3000));
   { const m = await G(page, 'st.moenter'), ov = await G(page, 'window.KG.SIM.overskudI(st)');
     await tap(page, 'saelg_alt'); check('sælg alt sælger overskuddet, og såsæden bliver liggende', await G(page, `st.moenter === ${m} + ${ov} && st.lager.korn === 1`)); }
   await tap(page, 'til_butik'); check('fra laden kommer man til butikken', await waitLayer(page, 'butik')); await tap(page, 'luk');
@@ -356,6 +364,7 @@ const { setup } = require('./testlib.cjs');
   await page.evaluate(() => { const st = window.KG.st, b = st.best[0]; for (const k in b.varer) b.har[k] = b.varer[k]; });
   await sleep(250); await shot(page, tag + '71_bestillinger');
   const m1 = await G(page, 'st.moenter');
+  check('bestillinger: hver vare har et stort billede at trykke på', (await G(page, 'k.zones()')).some((z) => /^bestvare_0_/.test(z)));
   await tap(page, 'lever_0'); check('en fuld seddel kan leveres for mønter', await G(page, `st.moenter > ${m1} && st.tael.lever === 1`));
   await tap(page, 'luk');
   if (new Date().getMonth() === 11) {
