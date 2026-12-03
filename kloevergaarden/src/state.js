@@ -21,7 +21,8 @@
       v: VERSION, lagerV12: 1,
       navn: '', gaard: '', figur: false, sel: null,
       moenter: R.startMoenter, blade: 0,
-      lager: {},
+      lager: JSON.parse(JSON.stringify(R.lagerStart || {})),
+      res: newRes(),
       plots: F.plots.map(function (p) { return newPlot(p.id, p.id < F.start); }),
       strips: F.strips.map(function (s) { return newStrip(s.id, s.id === 0); }),
       trees: KG.ORCHARD.slots.map(function (t) { return newTree(t.id); }),
@@ -62,6 +63,8 @@
   }
   function newTree(id) { return { id: id, sort: null, plantet: 0, readyAt: 0, gen: 0 }; }
   function newFlok() { return { n: 0, fedAt: 0, readyAt: 0 }; }
+  /* fra start gemmes lidt såsæd af det, der kan sås igen (v0.13) */
+  function newRes() { var r = {}; for (var k in KG.CROPS) if (KG.CROPS[k].saeg) r[k] = { saa: (KG.REGLER.resSaa || 0) * KG.CROPS[k].saeg, foder: 0 }; return r; }
   function newDyr() { var d = {}; for (var k in KG.DYR) d[k] = newFlok(); return d; }
   function newByg() { var b = {}; for (var k in KG.BYG || {}) b[k] = { lvl: KG.BYG[k].start || 0, doneAt: 0 }; return b; }
   var num = function (v, d, lo, hi) { v = Number(v); if (!isFinite(v)) v = d; if (lo != null) v = Math.max(lo, v); if (hi != null) v = Math.min(hi, v); return v; };
@@ -113,9 +116,13 @@
       var pq = o.prod[pk], B = KG.BYG[pk]; if (!B || !B.opskrift || !pq || typeof pq !== 'object' || !(num(pq.readyAt, 0) > 0) || !B.opskrift[pq.r | 0]) continue;
       s.prod[pk] = { r: pq.r | 0, startAt: num(pq.startAt, now), readyAt: num(pq.readyAt, now) };
     }
-    if (o.gem && typeof o.gem === 'object') for (var gk in o.gem) if (CROPS[gk] && CROPS[gk].pris && o.gem[gk]) s.gem[gk] = 1;
+    if (o.res && typeof o.res === 'object') for (var rk in o.res) {
+      var rq = o.res[rk]; if (!CROPS[rk] || !rq || typeof rq !== 'object') continue;
+      s.res[rk] = { saa: Math.floor(num(rq.saa, 0, 0, 99)), foder: Math.floor(num(rq.foder, 0, 0, 99)) };
+    }
     if (o.lager && typeof o.lager === 'object') {
       var plads = KG.BYG.silo.lvl[Math.max(1, s.byg.silo.lvl) - 1].plads, brugt = 0;
+      if ((o.v | 0) >= 3 && o.lagerV12) s.lager = {};   // et gemt lager erstatter startlageret
       for (var k in CROPS) {
         var n = Math.floor(num(o.lager[k], 0, 0, 99999)); if (!(n > 0) || !CROPS[k].pris) continue;
         var keep = (o.v | 0) >= 3 && o.lagerV12 ? Math.min(n, plads - brugt) : 0;
@@ -193,5 +200,5 @@
     return s;
   }
 
-  KG.STATE = { newDyr: newDyr, newByg: newByg, VERSION: VERSION, TUT_DONE: TUT_DONE, fresh: fresh, migrate: migrate, newPlot: newPlot, newStrip: newStrip, newTree: newTree, newFlok: newFlok };
+  KG.STATE = { newRes: newRes, newDyr: newDyr, newByg: newByg, VERSION: VERSION, TUT_DONE: TUT_DONE, fresh: fresh, migrate: migrate, newPlot: newPlot, newStrip: newStrip, newTree: newTree, newFlok: newFlok };
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

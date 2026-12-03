@@ -233,7 +233,7 @@ const { setup } = require('./testlib.cjs');
   check('mariehøns fra blomsterstriben spiser bladlusene', await G(page, 'st.plots[3].sick === false && st.stat.reddet === 1'));
   await T.settle(page);
   await tap(page, 'blad0'); check('tryk på boblen giver kløverbladet', await G(page, 'st.blade >= 21'));
-  await tap(page, 'klar0'); check('kålen høstes og sælges direkte', await G(page, 'st.tael.hoest_kaal >= 5 && !st.plots[0].crop && Object.keys(st.lager).length === 0'));
+  await tap(page, 'klar0'); check('kålen høstes og lægges i laden', await G(page, 'st.tael.hoest_kaal >= 5 && !st.plots[0].crop && st.lager.kaal >= 5'));
   await T.settle(page);
   await swipe(page, 300, 300, 0, 500);
   check('et lodret træk flytter kortet op og ned', await waitFor(page, '!k.sliding', 4000) && (await page.evaluate(() => window.KG.G.wcam().cy)) < (await page.evaluate(() => window.KG.G.rect('marken')[1] + window.KG.G.rect('marken')[3] / 2 - 300)));
@@ -250,8 +250,10 @@ const { setup } = require('./testlib.cjs');
   await tap(page, 'soe'); check('tryk på søen: ænderne rapper', /Rap rap/.test(await G(page, 'k.lastSay')));
   await tap(page, 'lade'); check('laden åbner lageret', await waitLayer(page, 'lade'));
   await sleep(250); await shot(page, tag + '34_laden');
-  await tap(page, 'gem_korn'); check('laden: hveden kan sættes til at blive gemt', await G(page, 'st.gem.korn === 1'));
-  await tap(page, 'saelgaltid_korn'); check('og til at blive solgt igen', await G(page, '!st.gem.korn'));
+  await tap(page, 'saa_op_korn'); check('laden: pilen gemmer en hvede mere til at så', await G(page, 'st.res.korn.saa === 3'));
+  await tap(page, 'saa_ned_korn'); await tap(page, 'saa_ned_korn'); check('og den anden pil gemmer færre', await G(page, 'st.res.korn.saa === 1'));
+  { const m = await G(page, 'st.moenter'), ov = await G(page, 'window.KG.SIM.overskudI(st)');
+    await tap(page, 'saelg_alt'); check('sælg alt sælger overskuddet, og såsæden bliver liggende', await G(page, `st.moenter === ${m} + ${ov} && st.lager.korn === 1`)); }
   await tap(page, 'til_butik'); check('fra laden kommer man til butikken', await waitLayer(page, 'butik')); await tap(page, 'luk');
   await tap(page, 'silo'); check('siloen åbner også laden', await waitLayer(page, 'lade')); await tap(page, 'luk');
   await tap(page, 'vaerksted'); check('værkstedet åbner', await waitLayer(page, 'vaerksted'));
@@ -282,10 +284,10 @@ const { setup } = require('./testlib.cjs');
   check('en høne er købt', await G(page, 'st.dyr.hoens.n === 1 && st.moenter === 250'));
   await sleep(250); await shot(page, tag + '44_hoens');
   await tap(page, 'giv_mad');
-  check('foderet købes for mønter, og hønen spiser', await G(page, 'st.dyr.hoens.readyAt > 0 && st.moenter === 250 - window.KG.SIM.foderPris(st, "hoens")'));
+  check('hønen spiser hvede fra laden, så foderet er gratis', await G(page, 'st.dyr.hoens.readyAt > 0 && st.moenter === 250 && st.lager.korn === 3 && st.res.korn.foder === 2'));
   await page.evaluate(() => { window.KG.st.dyr.hoens.readyAt = window.KG.now() - 1; });
   await sleep(300); await tap(page, 'saml_hoens');
-  check('æggene samles og sælges direkte', await G(page, 'st.tael.hoest_aeg === 2 && !st.lager.aeg'));
+  check('æggene samles og lægges i laden', await G(page, 'st.tael.hoest_aeg === 2 && st.lager.aeg === 2'));
   // bærbuske i Frugthaven
   await T.settle(page);
   await tap(page, 'prik1'); await waitFor(page, 'k.area === 1 && !k.sliding', 3000); await T.settle(page);
@@ -302,7 +304,7 @@ const { setup } = require('./testlib.cjs');
 
   // ---------- E: gammelt gem, ødelagt gem, juleflag ----------
   page = await T.newPage('?jul=1', { save: { v: 1, name: 'Karl', farm: 'Engen', coins: 77, clover: 4, stock: { korn: 2 }, plots: [{ crop: 'korn', t0: now - 10 * MIN, t1: now - 7 * MIN, soil: 0.7, prev: 'kloever' }], owned: ['kompost', 'findes_ikke'], areas: {}, cards: {}, tutorial: true, m2: 16 } });
-  check('gammelt gem (version 1) flyttes med', await G(page, "st.v === 3 && st.navn === 'Karl' && st.gaard === 'Engen' && st.moenter === 77 + 2 * window.KG.CROPS.korn.pris && st.blade === 4 && !st.lager.korn && st.plots.length === 16 && st.plots[0].crop === 'korn' && st.ejer.join() === 'kompost' && st.tut === 8 && st.m2 === 16"));
+  check('gammelt gem (version 1) flyttes med', await G(page, "st.v === 3 && st.navn === 'Karl' && st.gaard === 'Engen' && st.moenter === 77 + 2 * window.KG.CROPS.korn.pris && st.blade === 4 && st.lager.korn === window.KG.REGLER.lagerStart.korn && st.plots.length === 16 && st.plots[0].crop === 'korn' && st.ejer.join() === 'kompost' && st.tut === 8 && st.m2 === 16"));
   check('juleflaget er slået til med ?jul=1', (await G(page, 'k.xmas')) === true);
   await sleep(400); await shot(page, tag + '50_jul_start');
   check('det gamle gem kan spilles videre', (await toFarm(page)) && (await G(page, 'k.tut === null')));

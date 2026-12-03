@@ -54,13 +54,24 @@
   SIM.mangfoldFaktor = function (st) { var R = KG.REGLER; return Math.max(R.mangfoldMin, 1 - R.mangfold * Math.max(0, SIM.mangfold(st) - 1)); };
   /* første høst af en sort giver kløverblade (ikke i øvebanen) */
   SIM.nySort = function (st, id) { if (SIM.inTut(st) || st.sorter[id]) return 0; st.sorter[id] = 1; st.blade += KG.REGLER.nySort; return KG.REGLER.nySort; };
+  /* v0.13: hvede, kløver og kartofler kan sås med egen høst fra laden (saeg = antal pr. mark).
+     Ellers købes såsæd, og det er dyrt */
+  SIM.saaVare = function (st, cropId) { return SIM.vareOf(cropId, SIM.valgtSort(st, cropId)); };
+  SIM.saaFraLade = function (st, cropId) {
+    var c = KG.CROPS[cropId]; if (SIM.inTut(st) || !c || !c.saeg) return false;
+    return ((st.lager || {})[SIM.saaVare(st, cropId)] || 0) >= c.saeg;
+  };
+  SIM.saaPris = function (st, cropId) {
+    var c = KG.CROPS[cropId], p = SIM.froeOf(cropId, SIM.valgtSort(st, cropId));
+    return SIM.inTut(st) || !c.saeg ? p : Math.round(p * KG.REGLER.froeKoeb);
+  };
   SIM.canSow = function (st, plotId, cropId) {
     var p = st.plots[plotId], c = KG.CROPS[cropId];
     if (!p || !c || c.sted !== 'mark') return { ok: false, why: 'ukendt' };
     if (!p.open) return { ok: false, why: 'laast' };
     if (!SIM.inTut(st) && !SIM.cropOpen(st, cropId)) return { ok: false, why: 'afgroede' };
     if (p.crop) return { ok: false, why: 'optaget' };
-    if (!SIM.inTut(st) && st.moenter < SIM.froeOf(cropId, SIM.valgtSort(st, cropId))) return { ok: false, why: 'raad' };
+    if (!SIM.inTut(st) && !SIM.saaFraLade(st, cropId) && st.moenter < SIM.saaPris(st, cropId)) return { ok: false, why: 'raad' };
     return { ok: true };
   };
   /* hvad sker der med jorden, hvis man sår cropId her? Bruges af menuen til at vise en advarsel */
@@ -73,7 +84,9 @@
     var chk = SIM.canSow(st, plotId, cropId); if (!chk.ok) return chk;
     var R = KG.REGLER, p = st.plots[plotId], sort = SIM.valgtSort(st, cropId);
     var same = p.last === cropId && cropId !== 'kloever';
-    st.moenter -= Math.min(st.moenter, SIM.froeOf(cropId, sort));          // i øvebanen giver Otto frøene, hvis pungen er tom
+    var egen = SIM.saaFraLade(st, cropId);
+    if (egen) { var sv = SIM.saaVare(st, cropId); st.lager[sv] -= KG.CROPS[cropId].saeg; if (st.lager[sv] <= 0) delete st.lager[sv]; }
+    else st.moenter -= Math.min(st.moenter, SIM.saaPris(st, cropId));          // i øvebanen giver Otto frøene, hvis pungen er tom
     p.soil = SIM.soilAfterSow(st, plotId, cropId);
     p.crop = cropId; p.sort = sort.id; p.sownAt = now; p.readyAt = now + SIM.dur(st, cropId, sort.id);
     p.bonus = !!p.boost && cropId !== 'kloever'; if (cropId !== 'kloever') p.boost = false;
@@ -81,7 +94,7 @@
     p.sick = false; p.mh = false; p.lusAt = 0;
     if (SIM.rollLus) SIM.rollLus(st, p, now);
     tael(st, 'saa_' + cropId);
-    return { ok: true, same: same, traet: p.traet, bonus: p.bonus, soil: p.soil };
+    return { ok: true, same: same, traet: p.traet, bonus: p.bonus, soil: p.soil, egen: egen };
   };
   /* forventet udbytte for det, der står på marken lige nu */
   /* jordbær: bier fra bistadet eller en stribe i blomst tæt på giver fuld høst */

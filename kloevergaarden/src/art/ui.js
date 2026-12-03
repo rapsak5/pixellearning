@@ -269,16 +269,21 @@
   };
 
   /* ---------- høstboble (midten af cirklen, spidsen peger ned til y+58) ---------- */
-  UI.ready = function (ctx, x, y, kind) {
-    blit(ctx, 'ready', x, y, -52, -52, 104, 124, function (g) {
-      softShadow(g, 0, 62, 22, 7, 0.3);
-      g.beginPath(); g.moveTo(-17, 30); g.quadraticCurveTo(-4, 44, 0, 58); g.quadraticCurveTo(4, 44, 17, 30); g.closePath();
-      g.fillStyle = '#fffaf0'; g.fill(); g.lineWidth = 4.5; g.lineJoin = 'round'; g.strokeStyle = '#6b4220'; g.stroke();
-      circ(g, 0, 0, 40); g.fillStyle = vgrad(g, -40, 40, [[0, '#ffffff'], [1, '#f6ead2']]); g.fill(); g.stroke();
-      g.beginPath(); g.moveTo(-14, 33); g.lineTo(14, 33); g.lineTo(0, 50); g.closePath(); g.fillStyle = '#f8eed8'; g.fill();
-      g.lineWidth = 2.5; g.strokeStyle = 'rgba(255,255,255,.95)'; circ(g, 0, 0, 34); g.stroke();
+  /* v0.13: større og tydeligere boble (som i de store gårdspil): hvid, blød skygge, kort hale,
+     stort billede. o.icon tegner et ikon i stedet for en vare, o.gold giver en gul kant */
+  UI.ready = function (ctx, x, y, kind, o) {
+    o = o || {}; var gold = !!o.gold, R = 64;
+    blit(ctx, 'ready3|' + gold, x, y, -R - 14, -R - 14, R * 2 + 28, R * 2 + 52, function (g) {
+      softShadow(g, 0, R + 30, 28, 8, 0.28);
+      g.save(); g.shadowColor = 'rgba(40,24,8,.35)'; g.shadowBlur = 12; g.shadowOffsetY = 6;
+      g.beginPath(); g.moveTo(-22, R - 16); g.quadraticCurveTo(-5, R + 4, 0, R + 24); g.quadraticCurveTo(5, R + 4, 22, R - 16); g.closePath(); g.fillStyle = '#ffffff'; g.fill();
+      circ(g, 0, 0, R); g.fill(); g.restore();
+      g.lineWidth = gold ? 7 : 4; g.lineJoin = 'round'; g.strokeStyle = gold ? '#e8a810' : '#8a6a4a';
+      var a0 = Math.asin(22 / R);
+      g.beginPath(); g.arc(0, 0, R, Math.PI / 2 + a0, Math.PI * 2.5 - a0); g.quadraticCurveTo(5, R + 4, 0, R + 24); g.quadraticCurveTo(-5, R + 4, -22, Math.cos(a0) * R); g.stroke();
+      g.fillStyle = vgrad(g, -R, R, [[0, 'rgba(255,255,255,0)'], [1, 'rgba(230,220,200,.35)']]); circ(g, 0, 0, R - 3); g.fill();
     });
-    itemAt(ctx, kind, x, y, 56);
+    if (o.icon) iconAt(ctx, o.icon, x, y, 84); else itemAt(ctx, kind, x, y, 96);
   };
 
   /* ---------- advarsel (midten) ---------- */

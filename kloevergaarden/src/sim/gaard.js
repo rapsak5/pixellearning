@@ -23,14 +23,9 @@
     for (var id in KG.BYG) {
       var b = st.byg[id]; if (!b || !b.doneAt || now < b.doneAt) continue;
       b.lvl++; b.doneAt = 0; ev.push({ type: 'bygget', id: id, lvl: b.lvl });
-      gemInd(st, id);
     }
     return ev;
   };
-  /* et nyt hus gemmer selv de varer, det skal bruge */
-  function gemInd(st, id) {
-    (KG.BYG[id].opskrift || []).forEach(function (o) { for (var v in o.ind) st.gem[v] = 1; });
-  }
   SIM.bygLvl = function (st, id, now) {
     var b = st.byg[id]; if (!b) return 0;
     return b.lvl + (b.doneAt && now != null && now >= b.doneAt ? 1 : 0);
@@ -91,42 +86,74 @@
   SIM.har = function (st, vare) { return st.lager[vare] || 0; };
   function tag(st, vare, n) { st.lager[vare] = (st.lager[vare] || 0) - n; if (st.lager[vare] <= 0) delete st.lager[vare]; }
   function laeg(st, vare, n) { if (n > 0) st.lager[vare] = (st.lager[vare] || 0) + n; }
-  /* sidst gemte antal: så skærmen kan vise "+3 i laden" */
-  SIM.sidstGemt = 0;
+  /* v0.13: al høst går i laden (undtagen i øvebanen, hvor den sælges som før).
+     Er laden fuld, sælges resten med det samme. sidstGemt og sidstSolgt bruges af skærmen */
+  SIM.sidstGemt = 0; SIM.sidstSolgt = 0;
   var earn0 = SIM.earn;
-  SIM.earn = function (st, vare, n) {
-    var g = 0;
-    if (st.gem && st.gem[vare] && !SIM.inTut(st)) { g = Math.min(n, SIM.fri(st)); laeg(st, vare, g); }
-    SIM.sidstGemt = g;
-    return n - g > 0 ? earn0(st, vare, n - g) : 0;
+  /* salg uden at fylde bestillinger (de leveres fra laden) */
+  SIM.salg = function (st, vare, n) {
+    var v = n * KG.CROPS[vare].pris; if (n <= 0) return 0;
+    st.moenter += v; st.stat.solgt += n; st.stat.tjent += v;
+    return v;
   };
-  SIM.setGem = function (st, vare, on) { if (!KG.CROPS[vare] || !KG.CROPS[vare].pris) return { ok: false }; if (on) st.gem[vare] = 1; else delete st.gem[vare]; return { ok: true, gem: !!on }; };
+  SIM.earn = function (st, vare, n) {
+    if (SIM.inTut(st)) { SIM.sidstGemt = 0; SIM.sidstSolgt = 0; return earn0(st, vare, n); }
+    var g = Math.min(n, SIM.fri(st)); laeg(st, vare, g);
+    SIM.sidstGemt = g; SIM.sidstSolgt = n - g;
+    return SIM.salg(st, vare, n - g);
+  };
+  /* gemt til såning og til foder. Resten er overskud, der kan sælges */
+  SIM.res = function (st, vare) { var r = st.res[vare] || {}; return { saa: r.saa || 0, foder: r.foder || 0 }; };
+  SIM.setRes = function (st, vare, hvad, n) {
+    if (!KG.CROPS[vare] || (hvad !== 'saa' && hvad !== 'foder')) return { ok: false };
+    var r = st.res[vare] = st.res[vare] || {}; r[hvad] = Math.max(0, Math.min(99, Math.round(n)));
+    return { ok: true, n: r[hvad] };
+  };
+  SIM.overskud = function (st, vare) { var r = SIM.res(st, vare); return Math.max(0, SIM.har(st, vare) - r.saa - r.foder); };
+  /* hvem spiser varen? */
+  SIM.foderTil = function (vare) { return Object.keys(KG.DYR).filter(function (d) { return KG.DYR[d].foder === vare; }); };
+  SIM.foderBehov = function (st, vare) { var n = 0; SIM.foderTil(vare).forEach(function (d) { n += SIM.foderNeed(st, d); }); return n; };
+  /* nyt dyr: der gemmes foder til to fodringer, hvis man ikke selv har valgt mere */
+  SIM.foderResTjek = function (st, vare) { var r = SIM.res(st, vare), b = SIM.foderBehov(st, vare) * 2; if (r.foder < b) SIM.setRes(st, vare, 'foder', b); };
   SIM.saelg = function (st, vare, n) {
-    var har = SIM.har(st, vare); n = Math.min(n == null ? har : n, har); if (n <= 0) return { ok: false, why: 'tom' };
+    var har = SIM.har(st, vare); n = Math.min(n == null ? SIM.overskud(st, vare) : n, har); if (n <= 0) return { ok: false, why: 'tom' };
     tag(st, vare, n);
-    var v = earn0(st, vare, n);
+    var v = SIM.salg(st, vare, n); tael(st, 'salg', n);
     return { ok: true, vare: vare, n: n, moenter: v };
   };
+  /* sælg alt overskud på én gang */
+  SIM.saelgOverskud = function (st) {
+    var m = 0, n = 0;
+    Object.keys(st.lager).forEach(function (k) { var r = SIM.saelg(st, k); if (r.ok) { m += r.moenter; n += r.n; } });
+    return n ? { ok: true, n: n, moenter: m } : { ok: false, why: 'tom' };
+  };
+  SIM.overskudI = function (st) { var m = 0; for (var k in st.lager) m += SIM.overskud(st, k) * KG.CROPS[k].pris; return m; };
   /* de varer, laden kender: alt, man kan gemme lige nu, og alt, der ligger der */
   SIM.ladeVarer = function (st) {
     var v = SIM.bestVarer(st).slice();
     for (var k in st.lager) if (v.indexOf(k) < 0) v.push(k);
-    for (var g in st.gem) if (v.indexOf(g) < 0) v.push(g);
     var ord = Object.keys(KG.CROPS);
     return v.filter(function (k) { return KG.CROPS[k] && KG.CROPS[k].pris; }).sort(function (a, b) { return ord.indexOf(a) - ord.indexOf(b); });
   };
-  /* en seddel kan fyldes fra laden */
-  SIM.bestFraLager = function (st, i) {
-    var b = st.best[i]; if (!b) return { ok: false, why: 'ukendt' };
-    var n = 0;
-    for (var k in b.varer) { var m = Math.min(b.varer[k] - (b.har[k] || 0), SIM.har(st, k)); if (m > 0) { tag(st, k, m); b.har[k] = (b.har[k] || 0) + m; n += m; } }
-    return n ? { ok: true, n: n } : { ok: false, why: 'tom' };
+  /* bestillinger leveres fra laden: en seddel er klar, når laden har det, der mangler */
+  SIM.bestHar = function (st, b, k) { return Math.min(b.varer[k], (b.har[k] || 0) + (st ? SIM.har(st, k) : 0)); };
+  SIM.bestKlar = function (b, st) {
+    if (!st || typeof st !== 'object') st = null;
+    for (var k in b.varer) if (SIM.bestHar(st, b, k) < b.varer[k]) return false;
+    return true;
   };
-  SIM.kanFraLager = function (st, b) { for (var k in b.varer) if ((b.har[k] || 0) < b.varer[k] && SIM.har(st, k)) return true; return false; };
+  var lever0 = SIM.lever;
+  SIM.lever = function (st, i) {
+    var b = st.best[i]; if (!b) return { ok: false, why: 'ukendt' };
+    if (!SIM.bestKlar(b, st)) return { ok: false, why: 'mangler' };
+    for (var k in b.varer) { var m = b.varer[k] - (b.har[k] || 0); if (m > 0) { tag(st, k, m); b.har[k] = b.varer[k]; } }
+    return lever0(st, i);
+  };
 
   /* ---------- foder fra laden ---------- */
   SIM.foderMangler = function (st, id) { return Math.max(0, SIM.foderNeed(st, id) - SIM.har(st, KG.DYR[id].foder)); };
-  SIM.foderPris = function (st, id) { return SIM.foderMangler(st, id) * KG.CROPS[KG.DYR[id].foder].pris; };
+  /* købt foder er dyrt: tre gange salgsprisen */
+  SIM.foderPris = function (st, id) { return SIM.foderMangler(st, id) * KG.CROPS[KG.DYR[id].foder].pris * KG.REGLER.foderKoeb; };
   var feed0 = SIM.feed;
   SIM.feed = function (st, id, now, buy) {
     var D = KG.DYR[id], f = st.dyr[id]; if (!D || !f || !f.n) return { ok: false, why: 'tom' };

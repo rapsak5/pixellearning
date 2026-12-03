@@ -15,15 +15,22 @@
 (function (KG) {
   'use strict';
   KG.CROPS = {
-    kloever:   { id: 'kloever',   navn: 'Kløver',    tid: 30,   oeve: 4, froe: 5,  udbytte: 4,  pris: 3,  sted: 'mark', siger: 'Kløver. Den giver jorden ny kraft.',
+    kloever:   { id: 'kloever',   navn: 'Kløver',    tid: 30,   oeve: 4, froe: 5,  saeg: 1, udbytte: 4,  pris: 3,  sted: 'mark', siger: 'Kløver. Den giver jorden ny kraft.',
       info: 'Kløver henter kvælstof fra luften. Den gør træt jord stærk igen.' },
-    korn:      { id: 'korn',      navn: 'Hvede',     tid: 45,   oeve: 5, froe: 10, udbytte: 4,  pris: 8,  sted: 'mark', siger: 'Hvede.',
+    korn:      { id: 'korn',      navn: 'Hvede',     tid: 45,   oeve: 5, froe: 10, saeg: 1, udbytte: 4,  pris: 8,  sted: 'mark', siger: 'Hvede.',
       info: 'Hvede bliver til mel og brød. Skift afgrøde bagefter, så jorden ikke bliver træt.' },
-    kartoffel: { id: 'kartoffel', navn: 'Kartofler', tid: 90,   oeve: 6, froe: 20, udbytte: 5,  pris: 14, sted: 'mark', siger: 'Kartofler.',
+    kartoffel: { id: 'kartoffel', navn: 'Kartofler', tid: 1200, oeve: 6, froe: 20, saeg: 1, udbytte: 6,  pris: 14, sted: 'mark', siger: 'Kartofler.',
       info: 'Kartofler giver mere mad pr. kvadratmeter end korn.' },
-    kaal:      { id: 'kaal',      navn: 'Kål',       tid: 300,  oeve: 7, froe: 50, udbytte: 6,  pris: 40, sted: 'mark', lus: 0.5, siger: 'Kål. Bladlus elsker kål, så så blomster tæt på.',
+    /* v0.13: flere grøntsager, og de store tager timer */
+    gulerod:   { id: 'gulerod',   navn: 'Gulerødder', tid: 3600, oeve: 7, froe: 30, udbytte: 8,  pris: 25, sted: 'mark', siger: 'Gulerødder.',
+      info: 'Gulerødder vokser nede i jorden. Det grønne top er blade.' },
+    loeg:      { id: 'loeg',      navn: 'Løg',       tid: 7200, oeve: 7, froe: 40, udbytte: 8,  pris: 40, sted: 'mark', siger: 'Løg.',
+      info: 'Løg vokser langsomt og kan gemmes længe, når de er tørret.' },
+    kaal:      { id: 'kaal',      navn: 'Kål',       tid: 10800, oeve: 7, froe: 50, udbytte: 6, pris: 70, sted: 'mark', lus: 0.5, siger: 'Kål. Bladlus elsker kål, så så blomster tæt på.',
       info: 'Kål er fuld af vitaminer. Bladlus elsker kål, så så blomster tæt på.' },
-    jordbaer:  { id: 'jordbaer',  navn: 'Jordbær',   tid: 900,  oeve: 8, froe: 80, udbytte: 10, pris: 45, sted: 'mark', bestoev: true, siger: 'Jordbær. De giver flest bær, når bierne kommer forbi.',
+    tomat:     { id: 'tomat',     navn: 'Tomater',   tid: 14400, oeve: 8, froe: 80, udbytte: 10, pris: 55, sted: 'mark', siger: 'Tomater. De elsker varme.',
+      info: 'Tomater elsker sol og varme. De bliver røde, når de er modne.' },
+    jordbaer:  { id: 'jordbaer',  navn: 'Jordbær',   tid: 21600, oeve: 8, froe: 80, udbytte: 10, pris: 70, sted: 'mark', bestoev: true, siger: 'Jordbær. De giver flest bær, når bierne kommer forbi.',
       info: 'Bier gør jordbærrene større og flottere. Hold bier eller blomster tæt på.' },
     blomst:    { id: 'blomst',    navn: 'Blomster',  tid: 60,   oeve: 4, froe: 15, udbytte: 0,  pris: 0,  sted: 'stribe', siger: 'Blomster til bier og mariehøns.',
       info: 'Blomster giver mad til bier og husly til mariehøns, som spiser bladlus.' },
@@ -67,6 +74,18 @@
       { id: 'hvidkaal', navn: 'Hvidkål', info: 'Store, faste hoveder.' },
       { id: 'groenkaal', navn: 'Grønkål', udbytte: 0.8, jul: 1.6, info: 'Tåler frost. Den laver sukker som en slags frostvæske. Giver ekstra i december.' }
     ],
+    gulerod: [
+      { id: 'nantes', navn: 'Orange gulerod', info: 'Den almindelige, søde gulerod.' },
+      { id: 'lillagulerod', navn: 'Lilla gulerod', tid: 1.3, udbytte: 1.3, info: 'Gulerødder kan også være lilla. Tager længere tid og giver flere.' }
+    ],
+    loeg: [
+      { id: 'guleloeg', navn: 'Gule løg', info: 'Almindelige løg. De kan gemmes længe.' },
+      { id: 'roedloeg', navn: 'Rødløg', tid: 0.8, udbytte: 0.8, info: 'Mildere og røde. Lidt hurtigere, men færre.' }
+    ],
+    tomat: [
+      { id: 'cherrytomat', navn: 'Cherrytomater', tid: 0.75, udbytte: 0.8, info: 'Små, søde tomater. Hurtigere, men færre.' },
+      { id: 'boeftomat', navn: 'Bøftomater', tid: 1.4, udbytte: 1.5, info: 'Store tomater. Tager længere tid og giver flere.' }
+    ],
     jordbaer: [
       { id: 'tidligjordbaer', navn: 'Tidlig sort', tid: 0.7, udbytte: 0.8, info: 'Modner tidligt. Hurtig, men færre bær.' },
       { id: 'senjordbaer', navn: 'Sen sort', tid: 1.4, udbytte: 1.4, info: 'Modner sent. Tager længere tid og giver flere bær.' }
@@ -74,6 +93,9 @@
   };
   KG.SORT = {};
   Object.keys(KG.SORTER).forEach(function (c) { KG.SORTER[c].forEach(function (s) { s.crop = c; KG.SORT[s.id] = s; }); });
+  /* varer, der kommer fra en sort og kan sås igen (spelt) */
+  KG.SORTER_VARE = {};
+  Object.keys(KG.SORT).forEach(function (id) { var s = KG.SORT[id]; if (s.vare && KG.CROPS[s.crop].saeg) KG.SORTER_VARE[s.vare] = s.crop; });
 
   /* Bærbuske i Frugthaven. Prisen stiger med antallet af buske (BUSK_PRIS) */
   KG.BUSKE = {
@@ -85,7 +107,7 @@
   KG.BUSK_ORDER = ['ribs', 'solbaer', 'stikkelsbaer', 'hindbaer'];
   KG.BUSK_PRIS = [150, 250, 400, 600, 850, 1200];
 
-  KG.CROP_ORDER = ['kloever', 'korn', 'kartoffel', 'kaal', 'jordbaer'];
+  KG.CROP_ORDER = ['kloever', 'korn', 'kartoffel', 'gulerod', 'loeg', 'kaal', 'tomat', 'jordbaer'];
   /* de afgrøder, man har fra start. Resten låses op med opgaver */
   KG.CROP_START = ['kloever', 'korn'];
 
@@ -118,7 +140,7 @@
      De giver fart eller en lille gave. De ændrer ikke på reglerne */
   KG.POWER = {
     regnsky: { id: 'regnsky', navn: 'Regnsky', siger: 'Regnskyen. Alt, der vokser her, bliver klar med det samme.' },
-    kasse:   { id: 'kasse',   navn: 'Kartoffelkasse', siger: 'En kasse med ti kartofler. De bliver solgt med det samme.', kartofler: 10 },
+    kasse:   { id: 'kasse',   navn: 'Kartoffelkasse', siger: 'En kasse med ti kartofler. De kommer i laden.', kartofler: 10 },
     bog:     { id: 'bog',     navn: 'Ottos bog', siger: 'Ottos bog. Den giver dig et nyt Vidste du kort med det samme.' }
   };
   KG.POWER_ORDER = ['regnsky', 'kasse', 'bog'];
@@ -160,7 +182,12 @@
     mangfold: 0.12,        // hver sort ud over den første på marken giver 12 % færre bladlus
     mangfoldMin: 0.5,      // men højst det halve
     buskUdenBier: 0.7,     // bærbuske uden bistade giver 70 %
-    vaekMax: 8 * 3600      // højst 8 timers produktion venter
+    vaekMax: 8 * 3600,     // højst 8 timers produktion venter
+    /* v0.13: høsten går i laden. Egen såsæd og eget foder er langt billigere end købt */
+    froeKoeb: 2.5,         // købt såsæd til kløver, hvede og kartofler koster 2,5 gange så meget (ikke i øvebanen)
+    foderKoeb: 3,          // købt foder koster 3 gange varens salgspris
+    resSaa: 2,             // så mange sæt såsæd gemmes fra start
+    lagerStart: { kloever: 4, korn: 4 }
   };
 
   /* Erfaring og niveauer (v0.7, genrens standard som i Hay Day og Township).
@@ -168,7 +195,7 @@
   KG.XP = {
     saa: 1, saaStribe: 1, stribe: 2, mark: 5, nyStribe: 4, plant: 3, busk: 3, pluk: 3, pluk_busk: 3,
     dyr: 3, fodr: 1, saml: 4, ved: 2, mariehoens: 2, kort: 5, opgave: 8, dagsgave: 2, pynt: 6, byg: 10, start: 2, hent: 6, saelg: 0,
-    hoest: { kloever: 1, korn: 2, kartoffel: 3, kaal: 5, jordbaer: 8 }
+    hoest: { kloever: 1, korn: 2, kartoffel: 3, gulerod: 5, loeg: 7, kaal: 8, tomat: 10, jordbaer: 12 }
   };
   /* samlet erfaring for at nå niveau 1, 2, 3 ... Efter tabellen koster hvert niveau NIVEAU_STEP mere.
      Afstemt med robotten (tools/bot.cjs): kartofler efter cirka 1 min, kål efter 9, Skovkanten 15, jordbær 25 */
@@ -178,10 +205,10 @@
   KG.NIVEAU = {
     1: { marker: 5 },
     2: { afgroede: 'kartoffel', marker: 6, byg: ['fuglekasser'] },
-    3: { marker: 7, dyr: 'faar', byg: ['moelle', 'mosteri', 'faelder'] },
+    3: { afgroede: 'gulerod', marker: 7, dyr: 'faar', byg: ['moelle', 'mosteri', 'faelder'] },
     4: { afgroede: 'kaal', dyr: 'loebeaender', byg: ['bageri', 'insektnet'] },
-    5: { marker: 8, dyr: 'koeer' },
-    6: { marker: 9, byg: ['mejeri'] },
+    5: { afgroede: 'loeg', marker: 8, dyr: 'koeer' },
+    6: { afgroede: 'tomat', marker: 9, byg: ['mejeri'] },
     7: { afgroede: 'jordbaer', marker: 10, dyr: 'grise' },
     9: { marker: 11 },
     10: { marker: 12 },

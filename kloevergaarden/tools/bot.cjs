@@ -37,10 +37,11 @@ function act(s, now, log, lang) {
   for (let i = 0; i < s.strips.length; i++) if (SIM.stripBlade(s, s.strips[i], now) > 0) { SIM.claimStrip(s, i, now); return 'blad'; }
   for (const k of ['log', 'hotel']) if (SIM.vedBlade(s, k, now) > 0) { SIM.claimVed(s, k, now); return 'ved'; }
   /* 2b lever fulde bestillinger */
-  SIM.bestTjek(s); for (let i = 0; i < s.best.length; i++) if (SIM.bestKlar(s.best[i])) { SIM.lever(s, i); return 'lever'; }
+  SIM.bestTjek(s); for (let i = 0; i < s.best.length; i++) if (SIM.bestKlar(s.best[i], s)) { SIM.lever(s, i); return 'lever'; }
   /* 3 fodr: foderet koster mønter, så kun når der er rigeligt */
   for (const id in s.dyr) { const v = SIM.flokView(s, id, now); if (v.state === 'sulten' && s.moenter > 3 * SIM.foderPris(s, id)) { SIM.feed(s, id, now); return 'fodr ' + id; } }
-  /* 4 (der er ingen gårdbutik: alt sælges direkte ved høst) */
+  /* 4 høsten ligger i laden: sælg overskuddet (såsæd og foder bliver liggende) */
+  if (SIM.overskudI(s) > 0) { SIM.saelgOverskud(s); return 'sælg'; }
   /* 5 kompost på træt jord */
   if (s.kompost > 0) for (const p of s.plots) if (p.open && !p.crop && p.soil < 0.45) { SIM.compost(s, p.id); return 'kompost'; }
   /* 6 så */
@@ -52,7 +53,7 @@ function act(s, now, log, lang) {
     else if (p.soil < 0.5 && p.last !== 'kloever') crop = 'kloever';
     else if (lang) {
       /* man går igen: så det, der giver mest pr. høst */
-      const opts = KG.CROP_ORDER.filter((c) => SIM.cropOpen(s, c) && c !== p.last && s.moenter >= C[c].froe);
+      const opts = KG.CROP_ORDER.filter((c) => SIM.cropOpen(s, c) && c !== p.last && SIM.canSow(s, p.id, c).ok);
       crop = opts.sort((a, b) => (C[b].udbytte * C[b].pris - C[b].froe) - (C[a].udbytte * C[a].pris - C[a].froe))[0];
     } else {
       /* kort afgrøde, mens man er der. Skift, så jorden ikke bliver træt */
@@ -61,7 +62,7 @@ function act(s, now, log, lang) {
     }
     /* prøv den sort, man ikke har prøvet endnu */
     if (crop && KG.SORTER[crop]) { const alt = KG.SORTER[crop].find((so) => !s.sorter[so.id]); s.valg[crop] = alt && !lang ? alt.id : KG.SORTER[crop][0].id; }
-    if (crop && s.moenter >= SIM.froeOf(crop, SIM.valgtSort(s, crop))) { SIM.sow(s, p.id, crop, now); return 'så ' + crop; }
+    if (crop && SIM.canSow(s, p.id, crop).ok) { SIM.sow(s, p.id, crop, now); return 'så ' + crop; }
   }
   for (let i = 0; i < s.strips.length; i++) if (s.strips[i].open && !s.strips[i].endAt && s.moenter >= C.blomst.froe + 50) { SIM.sowStrip(s, i, now); return 'blomster'; }
   /* 7 køb */
@@ -74,7 +75,7 @@ function act(s, now, log, lang) {
   for (const it of ['kompost', 'bistade', 'hotel']) if (!SIM.has(s, it) && (it !== 'hotel' || s.omraader.skovkanten)) buys.push([it, KG.ITEM[it].pris, () => SIM.buy(s, it)]);
   for (let i = 1; i < s.strips.length; i++) if (!s.strips[i].open) { buys.push(['stribe', SIM.stripPrice(s, i), () => SIM.buyStrip(s, i)]); break; }
   if (!s.omraader.skovkanten) buys.push(['skovkanten', KG.AREA.skovkanten.pris, () => SIM.buyArea(s, 'skovkanten')]);
-  else for (const id of ['hoens', 'koeer']) { const p = SIM.dyrPris(s, id); if (p) buys.push([id, p, () => SIM.buyDyr(s, id)]); }
+  else for (const id of ['hoens', 'koeer']) { const p = SIM.dyrPris(s, id); if (p) buys.push([id, p, () => { const r = SIM.buyDyr(s, id); SIM.foderResTjek(s, KG.DYR[id].foder); return r; }]); }
   /* opgaven først, ellers det billigste */
   const qt = q && q.o.maal;
   const score = (b) => {

@@ -48,7 +48,7 @@
     set(1, 'tap');
   };
   /* Otto giver Frugthaven og en kurv med gaver. Sker også, hvis øvebanen springes over */
-  const gaver = () => { const st = KG.st; st.omraader.frugthaven = true; if (!st.sete.tutgave) { st.sete.tutgave = 1; st.power.regnsky += 2; st.power.kasse += 1; st.power.bog += 1; } };
+  const gaver = () => { const st = KG.st; st.omraader.frugthaven = true; if (!st.sete.tutgave) { st.sete.tutgave = 1; st.power.regnsky += 2; st.power.kasse += 1; st.power.bog += 1; const L0 = KG.REGLER.lagerStart || {}; for (const k in L0) st.lager[k] = (st.lager[k] || 0) + L0[k]; } };
   T.finish = () => {
     const st = KG.st; T.running = false; gaver(); st.tut = DONE; st.last = KG.now(); SIM.opgStart(st);
     KG.trigger('oevebane6');                                       // det første spørgsmål venter som en lille kløver

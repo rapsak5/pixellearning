@@ -791,6 +791,43 @@
       if (sick) for (i = 0; i < 6; i++) b.circle(-8 + r() * 16, -10 + r() * 8, 0.9 + r(), '#5a4a22', { op: 0.6 });
       return b.done();
     }
+    /* v0.13: gulerødder, løg og tomater */
+    if (crop === 'gulerod') {
+      var gl = sick ? '#a8a65a' : '#4fae3c', gd = sick ? '#80783e' : '#2e7a28';
+      for (i = 0; i < 5; i++) {
+        var gx = -8 + i * 4 + (r() - 0.5) * 2, gh = (big ? 16 : 11) + r() * 4;
+        if (big && !sick) { b.path(b.P().M(gx - 2.4, 0.5).L(gx + 2.4, 0.5).L(gx + 0.8, 3.5).L(gx - 0.8, 3.5).Z(), '#f08a24', { s: '#a8521a', w: 0.5 }); b.ell(gx, 0.4, 2.5, 1, '#f6a040'); }
+        for (var f2 = -1; f2 <= 1; f2++) {
+          var tx2 = gx + f2 * 3.5, ty2 = -gh + Math.abs(f2) * 3;
+          b.line([[gx, 0], [tx2, ty2]], gd, 0.8);
+          for (var q2 = 0; q2 < 4; q2++) { var tt = 0.35 + q2 * 0.18; leafShape(b, gx + (tx2 - gx) * tt, ty2 * tt, 3.2, 1.2, f2 * 50 - 90 + (q2 % 2 ? 40 : -40), gl); }
+        }
+      }
+      return b.done();
+    }
+    if (crop === 'loeg') {
+      var lg = sick ? '#a8a65a' : '#6ab84e', ld = sick ? '#80783e' : '#3f8a34';
+      for (i = 0; i < 4; i++) {
+        var lx = -7 + i * 4.7 + (r() - 0.5) * 1.5, lh = (big ? 14 : 12) + r() * 3;
+        if (big) b.ell(lx, -1.5, 3.4, 3, sick ? '#b8a070' : b.rad([[0, '#f6dca0'], [0.7, '#d8a85a'], [1, '#a8782e']], 0.4, 0.3, 0.8), { s: '#8a5a1e', w: 0.5 });
+        [-14, 6, 18].forEach(function (ang) { var ex2 = lx + Math.sin(ang * D2R) * lh, ey2 = (big ? -3 : 0) - Math.cos(ang * D2R) * lh; b.path(b.P().M(lx, big ? -3 : 0).Q(lx + (ex2 - lx) * 0.4, ey2 * 0.6, ex2, ey2), 'none', { s: big ? ld : lg, w: 1.6 }); });
+      }
+      return b.done();
+    }
+    if (crop === 'tomat') {
+      var tg = sick ? '#a8a65a' : '#4c9a38', td = sick ? '#80783e' : '#2e6a24';
+      b.line([[-6, 1], [-6, -26]], '#a8783e', 1.6); b.line([[6, 1], [6, -26]], '#a8783e', 1.6);
+      for (i = 0; i < 2; i++) {
+        var sx2 = i ? 6 : -6;
+        b.path(b.P().M(sx2, 0).Q(sx2 - 3, -10, sx2 + 1, -22), 'none', { s: td, w: 1.3 });
+        for (var lv = 0; lv < 5; lv++) leafShape(b, sx2 + (lv % 2 ? 1.5 : -1.5), -4 - lv * 4.2, 5.5, 2.6, lv % 2 ? -20 : -160, b.lin([shade(tg, 0.2), td]));
+        if (st >= 2 && !sick) [[-2.2, -9], [2.2, -15], [-1.5, -20]].forEach(function (q, j) {
+          var red = big && j !== 2; b.circle(sx2 + q[0], q[1], 2.6, red ? b.rad([[0, '#ff7a5a'], [0.7, '#e0302a'], [1, '#a8181a']], 0.35, 0.3, 0.8) : (big ? '#f0a030' : '#8ccf5a'), { s: red ? '#7a1010' : '#4a7a2a', w: 0.4 });
+          b.circle(sx2 + q[0] - 0.8, q[1] - 0.9, 0.6, '#ffffff', { op: 0.5 });
+        });
+      }
+      return b.done();
+    }
     if (crop === 'blomst') {
       var stems = big ? 8 : 6, cols = ['#e23b3b', '#4a7fe0', '#ffffff', '#ffd23a', '#b48ae6', '#e23b3b', '#4a7fe0', '#ffffff'];
       for (i = 0; i < stems; i++) {
@@ -1707,6 +1744,29 @@
           b.circle(q[0] - 4, q[1] - 2, 0.9, '#8a5a2a'); b.circle(q[0] + 3, q[1] + 2, 0.9, '#8a5a2a');
         });
         break;
+      case 'gulerod':
+        [[-8, 0, -14], [8, 2, 14]].forEach(function (q) {
+          b.push({ x: q[0], y: q[1], rot: q[2] });
+          b.path(b.P().M(-6, -12).Q(-7, 6, 0, 26).Q(7, 6, 6, -12).Q(0, -15, -6, -12).Z(), b.lin(['#ffa848', '#e87418'], 0, 0, 1, 0), { s: '#a84e12', w: 1.2 });
+          [-4, 3, 9].forEach(function (yy) { b.line([[-4, yy], [-1, yy + 1]], '#b85a18', 1); });
+          [-3, 0, 3].forEach(function (xx) { b.path(b.P().M(xx * 0.5, -13).Q(xx * 2, -24, xx * 3.5, -32), 'none', { s: '#3f9a30', w: 2.2 }); });
+          b.pop();
+        });
+        break;
+      case 'loeg':
+        [[-8, 4, '#d8a24a'], [8, 6, '#a8304a']].forEach(function (q) {
+          b.path(b.P().M(q[0], q[1] - 20).Q(q[0] - 15, q[1] - 6, q[0] - 11, q[1] + 8).Q(q[0], q[1] + 16, q[0] + 11, q[1] + 8).Q(q[0] + 15, q[1] - 6, q[0], q[1] - 20).Z(), b.rad([[0, shade(q[2], 0.45)], [0.7, q[2]], [1, shade(q[2], -0.3)]], 0.4, 0.3, 0.8), { s: shade(q[2], -0.5), w: 1.2 });
+          b.path(b.P().M(q[0] - 4, q[1] - 12).Q(q[0] - 7, q[1], q[0] - 3, q[1] + 10), 'none', { s: shade(q[2], -0.25), w: 1 });
+          b.path(b.P().M(q[0], q[1] - 20).Q(q[0] + 2, q[1] - 26, q[0] - 1, q[1] - 30), 'none', { s: '#8a6a2a', w: 1.8 });
+        });
+        break;
+      case 'tomat':
+        [[-9, 6, 12], [9, 8, 11], [0, -6, 12]].forEach(function (q) {
+          b.circle(q[0], q[1], q[2], b.rad([[0, '#ff8a6a'], [0.65, '#e0302a'], [1, '#a01818']], 0.38, 0.32, 0.8), { s: '#701010', w: 1.2 });
+          b.circle(q[0] - q[2] * 0.35, q[1] - q[2] * 0.35, q[2] * 0.22, '#ffffff', { op: 0.45 });
+          for (var m2 = 0; m2 < 5; m2++) { var ma2 = (m2 * 72 - 90) * D2R; leafShape(b, q[0], q[1] - q[2] + 1, 6, 2.2, m2 * 72 - 90, '#3e9a2e'); }
+        });
+        break;
       case 'kaal':
         for (i = 0; i < 6; i++) leafShape(b, 0, 4, 24, 11, -180 + i * 36, b.lin(['#9ad4b4', '#4a8a72']), { s: '#3a6a5a', w: 1 });
         b.circle(0, -2, 16, b.rad([[0, '#d8f4e4'], [0.6, '#9ad0b4'], [1, '#4a8a72']], 0.4, 0.35, 0.75), { s: '#3a6a5a', w: 1.2 });
@@ -1974,8 +2034,15 @@
     if (o.win !== false) { var w0 = 0.3, w1 = 0.6, wy = h * 0.35, wh = h * 0.32; b.poly([[L[0] * w0, L[1] * w0 - wy], [L[0] * w1, L[1] * w1 - wy], [L[0] * w1, L[1] * w1 - wy - wh], [L[0] * w0, L[1] * w0 - wy - wh]], o.win || '#bfe4f6', { s: ol, w: 0.9 }); }
     return { F1: F1, L1: L1, R1: R1, M1: M1, M2: M2 };
   }
+  /* slidt: farverne trækkes mod gråbrun */
+  function slid(c, f) { return mix(c, '#8a8070', f); }
+  /* ukrudt og en løs planke foran et slidt hus */
+  function ruinPynt(b, w) {
+    b.poly([[-w * 0.5, 6], [w * 0.2, -2], [w * 0.22, 1], [-w * 0.48, 9]], '#8a6a4a', { s: '#4a3420', w: 0.8 });
+    [-w * 0.6, -w * 0.1, w * 0.45].forEach(function (x, i) { for (var j = 0; j < 4; j++) b.path(b.P().M(x + j * 2, 2).Q(x + j * 2 + (j - 1.5) * 2, -5, x + j * 2 + (j - 1.5) * 3.5, -9 - (i % 2) * 2), 'none', { s: j % 2 ? '#6a8a3a' : '#7a9a44', w: 1.2 }); });
+  }
   function sBygning(p) {
-    var k = p.kind || 'vaerksted', b = new B('byg' + stab(p)), q;
+    var k = p.kind || 'vaerksted', b = new B('byg' + stab(p)), q, ruin = !!p.ruin;
     if (k === 'silo') {
       b.shadow(0, 2, 26, 8, 0.3);
       b.path(b.P().M(-18, 0).L(-18, -62).Q(-18, -84, 0, -86).Q(18, -84, 18, -62).L(18, 0).Q(0, 8, -18, 0).Z(), b.lin(['#d8e0e4', '#a8b4bc', '#8a96a0'], 0, 0, 1, 0), { s: '#4a5660', w: 1.3 });
@@ -1984,9 +2051,19 @@
       b.rect(8, -60, 3, 58, 1, '#5a6670'); for (i = 0; i < 8; i++) b.line([[6, -6 - i * 7], [13, -6 - i * 7]], '#5a6670', 1);
     } else if (k === 'moelle') {
       b.shadow(0, 2, 30, 9, 0.3);
-      b.path(b.P().M(-20, 0).L(-13, -58).L(13, -58).L(20, 0).Q(0, 6, -20, 0).Z(), b.lin(['#f4ead8', '#d8c8a8'], 0, 0, 1, 0), { s: '#5a3a20', w: 1.3 });
-      b.path(b.P().M(-16, -58).Q(0, -78, 16, -58).Z(), b.lin(['#8a5a34', '#5a3a20']), { s: '#3a2414', w: 1.2 });
-      b.path(b.P().M(-5, 0).L(-5, -14).Q(0, -19, 5, -14).L(5, 0).Z(), '#5a3a20'); b.circle(0, -36, 4, '#bfe4f6', { s: '#5a3a20', w: 0.9 });
+      b.path(b.P().M(-20, 0).L(-13, -58).L(13, -58).L(20, 0).Q(0, 6, -20, 0).Z(), b.lin(ruin ? ['#c8bca4', '#a89a80'] : ['#f4ead8', '#d8c8a8'], 0, 0, 1, 0), { s: '#5a3a20', w: 1.3 });
+      b.path(b.P().M(-16, -58).Q(0, -78, 16, -58).Z(), b.lin(ruin ? ['#6a5a4a', '#4a3a2a'] : ['#8a5a34', '#5a3a20']), { s: '#3a2414', w: 1.2 });
+      b.path(b.P().M(-5, 0).L(-5, -14).Q(0, -19, 5, -14).L(5, 0).Z(), '#5a3a20'); b.circle(0, -36, 4, ruin ? '#3a3028' : '#bfe4f6', { s: '#5a3a20', w: 0.9 });
+      if (ruin) {
+        /* revner, plader foran døren og to knækkede vinger */
+        b.path(b.P().M(-10, -40).L(-6, -32).L(-9, -24), 'none', { s: '#6a5a4a', w: 1 }); b.path(b.P().M(9, -20).L(5, -12).L(8, -6), 'none', { s: '#6a5a4a', w: 1 });
+        b.poly([[-8, -66], [-2, -70], [-1, -64]], '#2a2018');
+        b.line([[-7, -12], [7, -4]], '#8a6a4a', 2.4); b.line([[-7, -4], [7, -12]], '#8a6a4a', 2.4);
+        b.line([[0, -60], [24, -76]], '#5a3a20', 2.2); b.poly([[6, -64], [22, -75], [26, -69], [10, -58]], '#d8cfc0', { s: '#8a7a6a', w: 0.8 });
+        b.line([[0, -60], [-8, -38]], '#5a3a20', 2.2); b.poly([[-2, -54], [-8, -40], [-14, -42], [-7, -56]], '#cfc6b6', { s: '#8a7a6a', w: 0.8 });
+        b.circle(0, -60, 3.6, '#3a2414'); ruinPynt(b, 30);
+        return b.done({ flip: !!p.flip });
+      }
       var rot = ((p.rot || 0) % 6) * 15;
       for (i = 0; i < 4; i++) {
         var a = (rot + i * 90) * Math.PI / 180, cx = 0, cy = -60, ex = cx + Math.cos(a) * 40, ey = cy + Math.sin(a) * 40, nx = -Math.sin(a), ny = Math.cos(a);
@@ -2015,15 +2092,39 @@
         bageri:    { wall: '#f2d48a', roof: '#c8483a', wl: 32, wr: 28, h: 28, rh: 16 },
         mejeri:    { wall: '#f6f4ec', roof: '#3a7ad8', wl: 34, wr: 30, h: 28, rh: 16 }
       }[k] || { wall: '#c8945a', roof: '#7a5a3a', wl: 30, wr: 26, h: 24, rh: 14 };
+      if (ruin) {
+        q = isoHus(b, C.wl, C.wr, C.h, C.rh, { wall: slid(C.wall, 0.55), roof: slid(C.roof, 0.6), win: '#3a3028', door: '#3a2a1e' });
+        /* huller i taget, brædder for vinduet og en revne */
+        var M = function (a2, c2, t2) { return [a2[0] + (c2[0] - a2[0]) * t2, a2[1] + (c2[1] - a2[1]) * t2]; };
+        var h1 = M(q.F1, q.M2, 0.35), h2 = M(q.L1, q.M1, 0.55);
+        b.poly([[h1[0] - 5, h1[1]], [h1[0] + 2, h1[1] - 4], [h1[0] + 6, h1[1] + 1], [h1[0] - 1, h1[1] + 4]], '#2a2018');
+        b.poly([[h2[0] - 4, h2[1] + 1], [h2[0] + 3, h2[1] - 3], [h2[0] + 5, h2[1] + 2], [h2[0] - 2, h2[1] + 4]], '#2a2018');
+        var wx = -C.wl * 0.45, wy = C.wl * 0.225 - C.h * 0.5;
+        b.line([[wx - 7, wy - 3], [wx + 7, wy - 6]], '#a8845a', 2.2); b.line([[wx - 7, wy + 3], [wx + 7, wy]], '#a8845a', 2.2);
+        b.path(b.P().M(C.wr * 0.75, -C.wr * 0.37 - C.h * 0.9).L(C.wr * 0.7, -C.wr * 0.35 - C.h * 0.6).L(C.wr * 0.78, -C.wr * 0.39 - C.h * 0.35), 'none', { s: '#4a3a2a', w: 0.9 });
+        ruinPynt(b, C.wl);
+        return b.done({ flip: !!p.flip });
+      }
       q = isoHus(b, C.wl, C.wr, C.h, C.rh, { wall: C.wall, roof: C.roof });
-      var ex = (q.L1[0] + q.F1[0]) / 2 + 2, ey = (q.L1[1] + q.F1[1]) / 2 + C.h * 0.62;
       if (k === 'bageri') { b.rect(-18, -C.h - 26, 7, 16, 1, '#8a5a3a', { s: '#4a2c18', w: 0.9 }); b.circle(-14, -C.h - 32, 4, '#ffffff', { op: 0.6 }); }
-      /* skilt på væggen med det, huset laver */
-      b.circle(ex - 2, ey - C.h * 0.62 - 8, 9, '#fff6e0', { s: '#5a3a20', w: 1 });
-      if (k === 'mosteri') { b.circle(ex - 2, ey - C.h * 0.62 - 7, 5, '#d8382e'); b.line([[ex - 2, ey - C.h * 0.62 - 12], [ex - 1, ey - C.h * 0.62 - 15]], '#5a3a14', 1.2); }
-      else if (k === 'bageri') { b.ell(ex - 2, ey - C.h * 0.62 - 8, 6, 3.6, '#d8903a', { s: '#6a3a14', w: 0.8 }); }
-      else if (k === 'mejeri') { b.rect(ex - 5, ey - C.h * 0.62 - 14, 6, 11, 1.5, '#ffffff', { s: '#5a6a78', w: 0.9 }); b.rect(ex - 5, ey - C.h * 0.62 - 9, 6, 3, 0, '#5ab0ff'); }
-      else { b.line([[ex - 7, ey - C.h * 0.62 - 3], [ex + 3, ey - C.h * 0.62 - 13]], '#5a3a20', 2); b.rect(ex - 1, ey - C.h * 0.62 - 15, 7, 4, 1, '#8a96a0'); }
+      /* skilt over døren med det, huset laver (v0.13: flyttet ned på væggen) */
+      var ex = C.wr * 0.47, ey = -C.wr * 0.235 - Math.min(C.h * 0.72, 22) - 8;
+      b.ell(ex, ey, 10, 9, '#fff6e0', { s: '#5a3a20', w: 1.1 });
+      if (k === 'mosteri') { b.circle(ex, ey + 1, 5.4, '#d8382e', { s: '#8a1a14', w: 0.6 }); b.line([[ex, ey - 4], [ex + 1, ey - 7]], '#5a3a14', 1.2); leafShape(b, ex + 1, ey - 5, 4, 1.8, -20, '#4a9a30'); }
+      else if (k === 'bageri') { b.ell(ex, ey + 1, 7, 4.2, '#d8903a', { s: '#6a3a14', w: 0.8 }); [-3, 0, 3].forEach(function (d) { b.line([[ex + d - 1, ey - 1], [ex + d + 1, ey + 2]], '#f8d8a0', 1); }); }
+      else if (k === 'mejeri') { b.rect(ex - 3.5, ey - 6, 7, 12, 1.5, '#ffffff', { s: '#5a6a78', w: 0.9 }); b.rect(ex - 3.5, ey - 1, 7, 3.5, 0, '#5ab0ff'); }
+      else {
+        /* værkstedet: en hammer og en sav over kors */
+        b.push({ x: ex, y: ey, rot: 40 });
+        b.rect(-1, -6, 2, 12, 0.8, '#a8743a', { s: '#5a3a20', w: 0.5 }); b.rect(-4.5, -7.5, 9, 3.2, 0.8, '#8a96a0', { s: '#3a4048', w: 0.5 });
+        b.pop();
+        b.push({ x: ex, y: ey, rot: -40 });
+        b.path(b.P().M(-1.5, -7).L(2.5, -7).L(2.5, 5).L(-1.5, 7).Z(), '#c8d0d8', { s: '#5a6470', w: 0.5 }); b.rect(-2, 5, 5, 3.5, 1, '#a8743a', { s: '#5a3a20', w: 0.5 });
+        b.pop();
+        /* ved og en huggeblok foran */
+        b.ell(-C.wl * 0.25, 6, 5, 2.2, '#8a5a34', { s: '#4a2c18', w: 0.6 }); b.rect(-C.wl * 0.25 - 5, -2, 10, 8, 1.5, '#a8743a', { s: '#4a2c18', w: 0.6 }); b.ell(-C.wl * 0.25, -2, 5, 2.2, '#d8b07a', { s: '#4a2c18', w: 0.6 });
+        [[-C.wl * 0.6, 8], [-C.wl * 0.6 + 6, 9], [-C.wl * 0.6 + 3, 5]].forEach(function (q2) { b.ell(q2[0], q2[1], 3.4, 2.6, '#c8945a', { s: '#5a3a20', w: 0.6 }); b.ell(q2[0], q2[1], 1.6, 1.2, '#e8c890'); });
+      }
     }
     return b.done({ flip: !!p.flip });
   }
