@@ -3,7 +3,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROD = path.resolve(__dirname, '..');
-const TYPER = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
+const TYPER = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
 let ok = 0, fejl = 0;
 function tjek(navn, godt, info) { if (godt) ok++; else { fejl++; console.log('FEJL  ' + navn + (info ? '  ' + info : '')); } }
 const vent = ms => new Promise(r => setTimeout(r, ms));
@@ -19,7 +19,15 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   // ---- 1. filer ----
   const man = JSON.parse(fs.readFileSync(path.join(ROD, 'assets/manifest.json'), 'utf8'));
   const png = man.assets.map(a => a.path);
-  tjek('88 PNG i manifestet', png.length === 88, String(png.length));
+  tjek('92 PNG i manifestet (88 fra v0.1 + krondyr og skovmus)', png.length === 92, String(png.length));
+  const v2 = man.assets.filter(a => a.quality === 'production_candidate');
+  tjek('29 v0.2-tegninger i manifestet', v2.length === 29, String(v2.length));
+  tjek('v0.2-tegninger har WebP til spillet', v2.every(a => a.runtime && fs.existsSync(path.join(ROD, 'assets', a.runtime))));
+  // Mangellisten er en produktionsliste: v0.1-filer paa listen (husskadens portraet, baggrundene) bliver som fallback, resten findes ikke
+  const mgl = man.v02_delta.missing_required_paths, gl = mgl.filter(p => png.includes(p));
+  tjek('39 manglende v0.2-filer paa listen', mgl.length === 39, String(mgl.length));
+  tjek('manglende filer med v0.1-fallback er ikke v0.2', gl.length > 0 && gl.every(p => man.assets.find(a => a.path === p).quality !== 'production_candidate'), gl.join(','));
+  tjek('manglende filer uden fallback findes ikke', mgl.filter(p => !png.includes(p)).every(p => !fs.existsSync(path.join(ROD, 'assets', p))));
   tjek('alle PNG findes', png.every(p => fs.existsSync(path.join(ROD, 'assets', p))));
   const svg = man.assets.filter(a => a.vector_path).map(a => a.vector_path);
   tjek('30 SVG findes', svg.length === 30 && svg.every(p => fs.existsSync(path.join(ROD, 'assets', p))), String(svg.length));
@@ -43,8 +51,15 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   // ---- 2. data ----
   let pg = await side(844, 390);
   const data = await pg.evaluate(() => ({ dyr: KD.DYR.map(d => ({ id: d.id, hel: d.hel, por: d.portraet, lev: d.levesteder, disk: d.disketter })), sted: Object.keys(KD.LEVESTEDER) }));
-  tjek('25 arter', data.dyr.length === 25);
-  tjek('unikke id', new Set(data.dyr.map(d => d.id)).size === 25);
+  const reg = await pg.evaluate(() => KD.ARTER.map(d => ({ id: d.id, aktiv: d.aktiv, grafik: d.grafik, afventer: !!d.afventer })));
+  tjek('37 arter i registret', reg.length === 37, String(reg.length));
+  tjek('26 aktive arter', data.dyr.length === 26, String(data.dyr.length));
+  tjek('unikke id', new Set(reg.map(d => d.id)).size === 37);
+  tjek('krondyr og skovmus er aktive', ['krondyr', 'skovmus'].every(id => data.dyr.some(d => d.id === id)));
+  tjek('planlagte arter uden billeder er ikke aktive', reg.filter(d => !d.grafik).map(d => d.id).sort().join() === 'blishoene,fiskehejre,gedde,groen_loevgraeshoppe,isfugl,knopsvane,korsedderkop,lille_vandsalamander,odder,regnorm');
+  tjek('stenhumlen venter paa ny tegning', reg.find(d => d.id === 'stenhumle').afventer && !reg.find(d => d.id === 'stenhumle').aktiv);
+  tjek('scenerne har kun aktive dyr', await pg.evaluate(() => Object.keys(KD.SCENER).every(k => KD.SCENER[k].dyr.every(p => KD.DYR.some(d => d.id === p[0])))));
+  tjek('pattedyrscenen har 9 dyr', await pg.evaluate(() => KD.SCENER.pattedyr.dyr.length) === 9);
   tjek('to billeder pr. art', data.dyr.every(d => png.includes(d.hel) && png.includes(d.por)));
   tjek('levesteder har baggrund', data.dyr.every(d => d.lev.length && d.lev.every(l => data.sted.includes(l) && png.includes('03_backgrounds/' + l + '.png'))));
 
@@ -154,8 +169,11 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   tjek('tilbage til find', (await S(pg)).tilstand === 'find');
 
   // ---- 8b. Isabellas lydfiler ----
-  const lyd = await pg.evaluate(() => { const alle = []; Object.keys(KD.REPLIK).forEach(k => alle.push(KD.replik(k))); KD.DISKETTER.filter(k => k.aktiv).forEach(k => alle.push(KD.disknavn(k))); KD.DYR.forEach(d => alle.push(KD.spoerg(d), KD.rigtigt(d), KD.navn(d))); return { alle: alle.map(r => r.klip), har: Object.keys(KD.LYDFILER) }; });
-  tjek('alle replikker har en lydfil', lyd.alle.every(k => lyd.har.includes(k) && fs.existsSync(path.join(ROD, 'assets/07_audio', k))), lyd.alle.filter(k => !lyd.har.includes(k)).join(','));
+  const lyd = await pg.evaluate(() => { const alle = []; Object.keys(KD.REPLIK).forEach(k => alle.push(KD.replik(k))); KD.DISKETTER.filter(k => k.aktiv).forEach(k => alle.push(KD.disknavn(k))); KD.ARTER.filter(d => d.grafik).forEach(d => alle.push(KD.spoerg(d), KD.rigtigt(d), KD.navn(d))); return { alle: alle.map(r => r.klip), har: Object.keys(KD.LYDFILER) }; });
+  const UDEN_LYD = ['krondyr', 'skovmus'];   // venter paa Isabella. Fjern herfra, naar filerne er lavet.
+  const mangler = lyd.alle.filter(k => !lyd.har.includes(k));
+  tjek('alle replikker har en lydfil (undtagen kendte)', mangler.every(k => UDEN_LYD.some(id => k.endsWith('_' + id + '.mp3') || k.endsWith('/' + id + '.mp3'))), mangler.join(','));
+  tjek('lydfilerne findes', lyd.har.every(k => fs.existsSync(path.join(ROD, 'assets/07_audio', k))));
   tjek('ingen lydfil er ubrugt', lyd.har.every(k => lyd.alle.includes(k)));
   await pg.click('#hjemknap'); await vent(20);
   await pg.evaluate(() => { KD.TEST = false; KD.lyd.afspillet = 0; });
@@ -290,6 +308,43 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
     tjek(`finale ${w}x${h}: ingen fejl`, pg.kons.length === 0, pg.kons.join(' | '));
     await pg.close();
   }
+  // ---- 12. v0.2-grafikken ----
+  pg = await side(844, 390, 6, 0);
+  await pg.click('#startknap'); await vent(40);
+  await pg.click('.diskette[data-disk="pattedyr"]'); await vent(60);
+  const maalene = new Set();
+  for (let r = 0; r < 4; r++) {
+    for (let i = 0; i < 5; i++) {
+      if (!await ventPaa(pg, () => KD.S.status === 'WAIT' || KD.S.status === 'SUMMARY')) break;
+      const t = await S(pg); if (t.status === 'SUMMARY') break;
+      maalene.add(t.maal); await trykDyr(pg, t.maal); await ventPaa(pg, () => KD.S.status !== 'CORRECT');
+    }
+    await ventPaa(pg, () => KD.S.status === 'SUMMARY'); await pg.click('#igen'); await vent(40);
+  }
+  tjek('krondyr og skovmus vises i opgaverne', await pg.evaluate(() => KD.pulje('pattedyr').some(d => d.id === 'krondyr') && KD.pulje('pattedyr').some(d => d.id === 'skovmus')));
+  tjek('dyr uden Isabella-lyd spoerges der ikke efter', !maalene.has('krondyr') && !maalene.has('skovmus') && maalene.size >= 5, [...maalene].join(','));
+  const bil = await pg.evaluate(async () => {
+    const imgs = [...document.querySelectorAll('.valg .dyr img')];
+    await Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    return imgs.map(i => ({ src: i.getAttribute('src'), ny: i.classList.contains('ny'), filter: getComputedStyle(i).filter, w: i.naturalWidth, fit: getComputedStyle(i).objectFit }));
+  });
+  tjek('nye tegninger hentes som WebP', bil.filter(x => x.ny).every(x => x.src.endsWith('.webp') && x.w > 0), JSON.stringify(bil.map(x => x.src)));
+  tjek('nye tegninger faar ingen ekstra creme-kant', bil.filter(x => x.ny).every(x => (x.filter.match(/drop-shadow/g) || []).length === 1));
+  tjek('billeder skaleres med contain', bil.every(x => x.fit === 'contain'));
+  await pg.evaluate(() => { KD.S.status = 'WAIT'; }); await pg.click('#skift'); await vent(60);
+  await pg.click('.dyr[data-dyr="krondyr"]'); await vent(200);
+  const kort = await pg.evaluate(() => { const k = document.getElementById('kortbillede'); return { src: k.getAttribute('src'), w: k.naturalWidth, ny: k.className }; });
+  tjek('Laer: krondyrets portraet vises', /krondyr_portraet\.webp$/.test(kort.src) && kort.w > 0 && kort.ny === 'ny', JSON.stringify(kort));
+  await pg.click('#kortknap'); await vent(30);
+  await pg.click('.dyr[data-dyr="fasan"]').catch(() => {});
+  await pg.click('#hjemknap'); await vent(30);
+  await pg.click('.diskette[data-disk="fugle"]'); await vent(30);
+  await pg.evaluate(() => { KD.S.status = 'WAIT'; }); await pg.click('#skift'); await vent(60);
+  await pg.click('.dyr[data-dyr="fasan"]'); await vent(200);
+  const fasan = await pg.evaluate(() => { const k = document.getElementById('kortbillede'); return { src: k.getAttribute('src'), w: k.naturalWidth }; });
+  tjek('referencearten fasan bruger stadig v0.1-billedet', /fasan_portraet\.png$/.test(fasan.src) && fasan.w > 0, JSON.stringify(fasan));
+  tjek('v0.2-grafik: ingen fejl', pg.kons.length === 0, pg.kons.join(' | '));
+  await pg.close();
   await b.close(); srv.close();
   console.log(`${ok} af ${ok + fejl} tjek groenne`);
   process.exit(fejl ? 1 : 0);

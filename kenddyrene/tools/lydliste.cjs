@@ -3,13 +3,15 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROD = path.resolve(__dirname, '..'), LYD = path.join(ROD, 'assets/07_audio');
 const ctx = { window: {} }; ctx.window.KD = {}; ctx.KD = ctx.window.KD;
+vm.runInNewContext(fs.readFileSync(path.join(ROD, 'assets/grafik.js'), 'utf8').replace('window.KD = window.KD || {};', ''), ctx);
 vm.runInNewContext(fs.readFileSync(path.join(ROD, 'src/data.js'), 'utf8').replace('window.KD = window.KD || {};', ''), ctx);
 const KD = ctx.KD, alle = [];
 Object.keys(KD.REPLIK).forEach(k => alle.push(KD.replik(k)));
 KD.DISKETTER.filter(k => k.aktiv).forEach(k => alle.push(KD.disknavn(k)));
-KD.DYR.forEach(d => alle.push(KD.spoerg(d)));
-KD.DYR.forEach(d => alle.push(KD.rigtigt(d)));
-KD.DYR.forEach(d => alle.push(KD.navn(d)));
+const ARTER = KD.ARTER.filter(d => d.grafik);   // ogsaa arter, der venter paa en ny tegning (stenhumlen)
+ARTER.forEach(d => alle.push(KD.spoerg(d)));
+ARTER.forEach(d => alle.push(KD.rigtigt(d)));
+ARTER.forEach(d => alle.push(KD.navn(d)));
 const findes = {}, mangler = [];
 alle.forEach(r => { if (fs.existsSync(path.join(LYD, r.klip))) findes[r.klip] = 1; else mangler.push(r.klip); });
 fs.writeFileSync(path.join(LYD, 'lydfiler.js'), '// Lydfiler, der findes under 07_audio/. Laves af tools/lydliste.cjs.\nwindow.KD = window.KD || {}; KD.LYDFILER = ' + JSON.stringify(findes, null, 0) + ';\n');

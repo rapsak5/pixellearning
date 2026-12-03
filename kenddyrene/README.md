@@ -1,8 +1,30 @@
-# Kend Dyrene (prototype v0.3)
+# Kend Dyrene (prototype v0.4)
 
 Et lyttespil for børn på cirka 2 til 5 år. Barnet vælger en diskette, hører "Find rødhalsen" og trykker på dyret. Bygget 3. december 2026 ud fra `Kend_Dyrene_Claude_overleveringsrapport.md` og grafikpakken `Kend_Dyrene_88_assets_prototype.zip` (ChatGPT).
 
-**Det er en prototype.** Tegningerne er foreløbige (48 af 58 billeder er i lav opløsning), ingen dyr er fagligt gennemgået, og ingen har lyttet lydfilerne igennem.
+**Det er en prototype.** Ingen dyr er fagligt gennemgået, og ingen har lyttet lydfilerne igennem.
+
+## v0.4: ny grafik fra ChatGPT (batch 6, 3/12 2026)
+
+* `Kend_Dyrene_assets_v0.2_partial_batch6.zip` er flettet ind: 29 tegninger i høj opløsning (25 erstattet, 4 nye). Alle er `production_candidate`, ikke fagligt godkendte.
+* Nye arter med grafik: krondyr og skovmus. Pattedyrscenen har nu 9 dyr.
+* Artsregisteret `KD.ARTER` har alle 37 planlagte arter. `KD.DYR` er dem, spillet bruger: en art kommer selv med, når begge dens billeder står i `assets/grafik.js`.
+* Stenhumlen er sat på pause (`afventer` i `data.js`), fordi v0.1-tegningen har forkerte farver. Den kommer selv tilbage, når en ny tegning er leveret.
+* Husskadens portræt og alle baggrunde er stadig fra v0.1 (fallback).
+* Lyd: krondyr og skovmus har endnu ingen lydfiler med Isabella. De vises i opgaverne, i finalen og i Lær, men spillet spørger ikke efter dem, før `voice/questions/find_<id>.mp3` findes.
+* PNG er masterfiler. Spillet viser WebP med alfa fra `assets/optimized/animals/` (helfigur 768 px, portræt 1024 px), 3,6 MB mod 49 MB. Fejler en WebP, bruges PNG'en.
+* v0.2-tegningerne har selv den cremefarvede kant, så de får kun en blød skygge. De gamle får stadig kanten i CSS.
+
+### Næste grafikbatch
+
+```
+unzip ny_batch.zip -d /tmp/batch
+python3 tools/grafik.py /tmp/batch     # kopierer PNG, fletter manifestet, laver WebP og assets/grafik.js
+node tools/lydliste.cjs                # siger, hvilke lydfiler de nye arter mangler
+NODE_PATH=/opt/npm-tools/node_modules node tools/test_flow.cjs
+```
+
+Nye arter skal have en plads i `KD.SCENER`, før de står i finalen (pladser for planlagte arter kan skrives ind i forvejen). Fjern arten fra `UDEN_LYD` i `test_flow.cjs`, når dens lydfiler er lavet.
 
 ## Start
 

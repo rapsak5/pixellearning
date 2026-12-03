@@ -10,6 +10,19 @@
   function dyr(id) { for (var i = 0; i < KD.DYR.length; i++) if (KD.DYR[i].id === id) return KD.DYR[i]; return null; }
   function bland(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function tilf(a, b) { return a + Math.random() * (b - a); }
+  // <img> til et dyr: WebP til visning, PNG som reserve. Nye tegninger har selv deres cremefarvede kant.
+  function img(sti, ekstra) {
+    var g = KD.GRAFIK && KD.GRAFIK[sti], ny = KD.nyGrafik(sti);
+    return '<img src="' + KD.billede(sti) + '"' + (g && g.run ? ' data-png="' + KD.ASSETS + sti + '" onerror="if(this.dataset.png){this.src=this.dataset.png;this.removeAttribute(\'data-png\')}"' : '') +
+      ' class="' + (ny ? 'ny' : 'gl') + '" alt=""' + (ekstra || '') + '>';
+  }
+  // Et dyr kan spoerges efter, naar Isabella har sagt spoergsmaalet ("Find krondyret"). Dyr uden lyd (fx nye arter)
+  // vises stadig i opgaverne, i finalen og i Laer, men er aldrig det dyr, barnet skal finde.
+  function kanSpoerges(d) {
+    if (!KD.lyd.harIsabella()) return true;
+    return !!KD.LYDFILER[KD.spoerg(d).klip];
+  }
+  KD.kanSpoerges = kanSpoerges;
   function pulje(disk) { return KD.DYR.filter(function (d) { return d.disketter.indexOf(disk) > -1; }); }
 
   // ---------- indstillinger (gemmes kun paa enheden) ----------
@@ -90,6 +103,7 @@
     var k = KD.DISKETTER.filter(function (x) { return x.id === id && x.aktiv; })[0];
     if (!k) return;
     S.diskette = id; S.tilstand = 'find';
+    pulje(id).forEach(function (d) { var b = new Image(); b.src = KD.billede(d.hel); });   // hent diskettens dyr i forvejen
     startRunde([KD.disknavn(k)]);
   }
 
@@ -110,7 +124,7 @@
     if (S.scene) return nySceneOpgave(foer);
     var p = pulje(S.diskette);
     var n = Math.min(ind.antal, p.length);
-    var rest = p.filter(function (d) { return S.spurgt.indexOf(d.id) < 0; });
+    var rest = p.filter(function (d) { return S.spurgt.indexOf(d.id) < 0 && kanSpoerges(d); });
     if (S.nr >= S.runde || !rest.length || n < 2) return slut();
     var maal = bland(rest)[0];
     // Find et levested, hvor baade maaldyret og nok andre dyr hoerer hjemme. Ellers neutral baggrund.
@@ -143,7 +157,8 @@
     S.pladser = sc.dyr.map(function (r) { return { x: r[1], y: r[2], vend: !!r[3] }; });
     S.levested = sc.baggrund;
     var liste = S.spurgt.filter(function (id) { return S.valg.indexOf(id) > -1; });
-    bland(S.valg).forEach(function (id) { if (liste.length < Math.min(3, S.valg.length) && liste.indexOf(id) < 0) liste.push(id); });
+    var kan = S.valg.filter(function (id) { return kanSpoerges(dyr(id)); });
+    bland(kan).forEach(function (id) { if (liste.length < Math.min(3, kan.length) && liste.indexOf(id) < 0) liste.push(id); });
     S.finaleListe = bland(liste);
     S.spurgt = []; S.nr = 0; S.rigtige = 0; S.runde = S.finaleListe.length;
     tegnBlade();        // bladene fylder i hoejden, saa de skal vaere der, foer scenen maales
@@ -177,14 +192,14 @@
     v.className = 'valg scene'; delete v.dataset.n; v.scrollTop = 0;
     v.innerHTML = S.valg.map(function (id, i) {
       var d = dyr(id);
-      return '<button class="dyr' + (S.pladser[i].vend ? ' vend' : '') + '" data-dyr="' + id + '" aria-label="' + d.navn + '"><img src="' + KD.ASSETS + d.hel + '" alt=""></button>';
+      return '<button class="dyr' + (S.pladser[i].vend ? ' vend' : '') + '" data-dyr="' + id + '" aria-label="' + d.navn + '">' + img(d.hel) + '</button>';
     }).join('');
     Array.prototype.forEach.call(v.children, function (b) { b.addEventListener('click', function () { tryk(b.dataset.dyr, b); }); });
     laegScene();
   }
 
   // Regner pladser og stoerrelser ud i pixels. Paa tvaers bruges scenens egne pladser, paa hoejkant et gitter.
-  var FAKTOR = { stor: 1.3, mellem: 1, lille: 0.84, mini: 0.74 };
+  var FAKTOR = { kaempe: 1.5, stor: 1.3, mellem: 1, lille: 0.84, mini: 0.74 };
   function laegScene() {
     var v = $('valg');
     if (!S.scene || !v.classList.contains('scene')) return;
@@ -214,7 +229,7 @@
     v.innerHTML = S.valg.map(function (id, i) {
       var d = dyr(id), pl = S.pladser[i];
       return '<button class="dyr" data-dyr="' + id + '" aria-label="' + d.navn + '" style="--dx:' + pl.dx.toFixed(1) + '%;--dy:' + pl.dy.toFixed(1) + '%;--rot:' + pl.rot.toFixed(1) + 'deg">' +
-        '<img src="' + KD.ASSETS + d.hel + '" alt=""></button>';
+        img(d.hel) + '</button>';
     }).join('');
     Array.prototype.forEach.call(v.children, function (b) { b.addEventListener('click', function () { tryk(b.dataset.dyr, b); }); });
     tegnBlade();
@@ -286,7 +301,7 @@
     var v = $('valg');
     v.className = 'valg laer'; delete v.dataset.n; v.scrollTop = 0;
     v.innerHTML = pulje(S.diskette).map(function (d) {
-      return '<button class="dyr" data-dyr="' + d.id + '" aria-label="' + d.navn + '"><img src="' + KD.ASSETS + d.hel + '" alt="" loading="lazy"></button>';
+      return '<button class="dyr" data-dyr="' + d.id + '" aria-label="' + d.navn + '">' + img(d.hel, ' loading="lazy"') + '</button>';
     }).join('');
     Array.prototype.forEach.call(v.children, function (b) { b.addEventListener('click', function () { visKort(b.dataset.dyr); }); });
     tal([KD.replik('learn')]);
@@ -294,7 +309,10 @@
 
   function visKort(id) {
     var d = dyr(id);
-    $('kortbillede').src = KD.ASSETS + d.portraet;
+    var kb = $('kortbillede'), g = KD.GRAFIK && KD.GRAFIK[d.portraet];
+    kb.onerror = g && g.run ? function () { kb.onerror = null; kb.src = KD.ASSETS + d.portraet; } : null;
+    kb.src = KD.billede(d.portraet);
+    kb.className = KD.nyGrafik(d.portraet) ? 'ny' : 'gl';
     $('kortbillede').alt = d.navn;
     $('kortnavn').textContent = d.navn;
     $('kort').hidden = false;

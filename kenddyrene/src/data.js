@@ -1,5 +1,8 @@
 // Kend Dyrene: indhold. En ny art kraever to billeder og en post her. Motoren skal ikke aendres.
 // Levesteder og latinske navne er IKKE fagligt gennemgaaet endnu (zoologi: false).
+// Fra v0.4: KD.ARTER er hele artsregisteret (ogsaa planlagte arter). KD.DYR er de arter, spillet bruger:
+// en art er med, naar begge dens billeder staar i assets/grafik.js (laves af tools/grafik.py ud fra manifest.json).
+// En ny grafikbatch: kopier filerne ind med tools/grafik.py, og arten kommer selv med. Motoren skal ikke aendres.
 window.KD = window.KD || {};
 
 KD.ASSETS = 'assets/';
@@ -8,12 +11,18 @@ KD.LYDMAPPE = 'assets/07_audio/';
 // id, navn, bestemt form, ubestemt form, latinsk navn, mappe under 02_animals, disketter, levesteder
 // Stoerrelse i scenerne. Smaa dyr er forstoerret, saa en boernefinger kan ramme dem.
 var KD_STR = {
+  krondyr: 'kaempe', skovmus: 'lille', odder: 'stor', knopsvane: 'stor', fiskehejre: 'stor', gedde: 'stor',
+  isfugl: 'lille', korsedderkop: 'mini', groen_loevgraeshoppe: 'mini', regnorm: 'mini', lille_vandsalamander: 'lille',
   raadyr: 'stor', raev: 'stor', graevling: 'stor', spaettet_sael: 'stor', fasan: 'stor',
   solsort: 'lille', roedhals: 'lille', musvit: 'lille', blaamejse: 'lille', graaspurv: 'lille', stor_flagspaette: 'lille', butsnudet_froe: 'lille',
   syvplettet_mariehoene: 'mini', honningbi: 'mini', stenhumle: 'mini', dagpaafugleoeje: 'mini', vinbjergsnegl: 'mini'
 };
 
-KD.DYR = [
+// Arter med en kendt fejl i den gamle tegning: med igen, naar en ny produktionskandidat er leveret.
+var KD_NYE = ['krondyr', 'skovmus', 'odder', 'knopsvane', 'blishoene', 'fiskehejre', 'isfugl', 'korsedderkop', 'groen_loevgraeshoppe', 'regnorm', 'lille_vandsalamander', 'gedde'];
+var KD_AFVENTER = { stenhumle: 'v0.1-tegningen har gule baand og ligner en anden humleart' };
+
+KD.ARTER = [
   ['fasan', 'Fasan', 'fasanen', 'en fasan', 'Phasianus colchicus', 'birds', ['fugle'], ['marken', 'blomsterengen']],
   ['ringdue', 'Ringdue', 'ringduen', 'en ringdue', 'Columba palumbus', 'birds', ['fugle'], ['boegeskoven', 'haven', 'marken']],
   ['solsort', 'Solsort', 'solsorten', 'en solsort', 'Turdus merula', 'birds', ['fugle'], ['haven', 'boegeskoven']],
@@ -38,7 +47,20 @@ KD.DYR = [
   ['dagpaafugleoeje', 'Dagpåfugleøje', 'dagpåfugleøjet', 'et dagpåfugleøje', 'Aglais io', 'insects', ['smaadyr'], ['haven', 'blomsterengen']],
   ['vinbjergsnegl', 'Vinbjergsnegl', 'vinbjergsneglen', 'en vinbjergsnegl', 'Helix pomatia', 'insects', ['smaadyr'], ['haven', 'boegeskoven']],
   ['butsnudet_froe', 'Butsnudet frø', 'den butsnudede frø', 'en butsnudet frø', 'Rana temporaria', 'amphibians_reptiles', ['smaadyr', 'vanddyr'], ['soeen', 'haven']],
-  ['snog', 'Snog', 'snogen', 'en snog', 'Natrix natrix', 'amphibians_reptiles', ['smaadyr', 'vanddyr'], ['soeen', 'heden']]
+  ['snog', 'Snog', 'snogen', 'en snog', 'Natrix natrix', 'amphibians_reptiles', ['smaadyr', 'vanddyr'], ['soeen', 'heden']],
+  // Nye arter i v0.2. Krondyr og skovmus har grafik (batch 6). De andre kommer med, naar billederne er leveret.
+  ['krondyr', 'Krondyr', 'krondyret', 'et krondyr', 'Cervus elaphus', 'mammals', ['pattedyr'], ['boegeskoven', 'heden']],
+  ['skovmus', 'Skovmus', 'skovmusen', 'en skovmus', 'Apodemus sylvaticus', 'mammals', ['pattedyr'], ['boegeskoven', 'haven']],
+  ['odder', 'Odder', 'odderen', 'en odder', 'Lutra lutra', 'mammals', ['pattedyr', 'vanddyr'], ['soeen']],
+  ['knopsvane', 'Knopsvane', 'knopsvanen', 'en knopsvane', 'Cygnus olor', 'birds', ['fugle', 'vanddyr'], ['soeen']],
+  ['blishoene', 'Blishøne', 'blishønen', 'en blishøne', 'Fulica atra', 'birds', ['fugle', 'vanddyr'], ['soeen']],
+  ['fiskehejre', 'Fiskehejre', 'fiskehejren', 'en fiskehejre', 'Ardea cinerea', 'birds', ['fugle', 'vanddyr'], ['soeen']],
+  ['isfugl', 'Isfugl', 'isfuglen', 'en isfugl', 'Alcedo atthis', 'birds', ['fugle', 'vanddyr'], ['soeen']],
+  ['korsedderkop', 'Korsedderkop', 'korsedderkoppen', 'en korsedderkop', 'Araneus diadematus', 'insects', ['smaadyr'], ['haven', 'blomsterengen']],
+  ['groen_loevgraeshoppe', 'Grøn løvgræshoppe', 'den grønne løvgræshoppe', 'en grøn løvgræshoppe', 'Tettigonia viridissima', 'insects', ['smaadyr'], ['blomsterengen', 'haven']],
+  ['regnorm', 'Regnorm', 'regnormen', 'en regnorm', 'Lumbricus terrestris', 'insects', ['smaadyr'], ['haven', 'blomsterengen']],
+  ['lille_vandsalamander', 'Lille vandsalamander', 'den lille vandsalamander', 'en lille vandsalamander', 'Lissotriton vulgaris', 'amphibians_reptiles', ['smaadyr', 'vanddyr'], ['soeen', 'haven']],
+  ['gedde', 'Gedde', 'gedden', 'en gedde', 'Esox lucius', 'fish', ['vanddyr'], ['soeen']]
 ].map(function (r) {
   return {
     id: r[0], navn: r[1], bestemt: r[2], ubestemt: r[3], latin: r[4], mappe: r[5],
@@ -47,9 +69,24 @@ KD.DYR = [
     portraet: '02_animals/' + r[5] + '/' + r[0] + '_portraet.png',
     str: KD_STR[r[0]] || 'mellem',   // stoerrelse i scenen: stor, mellem, lille eller mini
     dyrelyd: null,          // kun aegte optagelser med licens paa plads
-    zoologi: false
+    zoologi: false,
+    afventer: KD_AFVENTER[r[0]] || null,
+    planlagt: KD_NYE.indexOf(r[0]) > -1   // ny art i v0.2-planen
   };
 });
+
+// Billeder: kvalitet og runtime-fil (WebP) fra assets/grafik.js. PNG'en er masterfilen.
+KD.GRAFIK = KD.GRAFIK || null;
+KD.findesBillede = function (sti) { return KD.GRAFIK ? !!KD.GRAFIK[sti] : true; };
+KD.kvalitet = function (sti) { return KD.GRAFIK && KD.GRAFIK[sti] ? KD.GRAFIK[sti].q : ''; };
+KD.billede = function (sti) { var g = KD.GRAFIK && KD.GRAFIK[sti]; return KD.ASSETS + (g && g.run ? g.run : sti); };
+KD.nyGrafik = function (sti) { return KD.kvalitet(sti) === 'production_candidate'; };
+KD.ARTER.forEach(function (d) {
+  d.grafik = KD.findesBillede(d.hel) && KD.findesBillede(d.portraet) && !(KD.GRAFIK === null && d.planlagt);
+  if (d.afventer && KD.nyGrafik(d.hel) && KD.nyGrafik(d.portraet)) d.afventer = null;   // ny tegning er kommet
+  d.aktiv = d.grafik && !d.afventer;
+});
+KD.DYR = KD.ARTER.filter(function (d) { return d.aktiv; });
 
 KD.DISKETTER = [
   { id: 'fugle', navn: 'Fugle', aktiv: true },
@@ -77,8 +114,8 @@ KD.SCENER = {
     ['roedhals', 12, 62], ['graaspurv', 26, 66], ['husskade', 87, 60, 1],
     ['fasan', 17, 99], ['solsort', 41, 98], ['graaand', 68, 99, 1]] },
   pattedyr: { baggrund: 'boegeskoven', dyr: [
-    ['egern', 12, 60], ['hare', 31, 72], ['raadyr', 51, 80], ['raev', 85, 97, 1],
-    ['graevling', 15, 99], ['muldvarp', 38, 99], ['pindsvin', 64, 99, 1]] },
+    ['egern', 12, 60], ['hare', 31, 72], ['raadyr', 50, 75], ['krondyr', 71, 71], ['raev', 87, 97, 1],
+    ['graevling', 15, 99], ['muldvarp', 35, 99], ['skovmus', 52, 99], ['pindsvin', 66, 99, 1]] },
   smaadyr: { baggrund: 'blomsterengen', dyr: [
     ['dagpaafugleoeje', 30, 38], ['honningbi', 56, 32], ['stenhumle', 79, 50, 1], ['syvplettet_mariehoene', 14, 70],
     ['vinbjergsnegl', 38, 98], ['butsnudet_froe', 62, 98, 1], ['snog', 86, 99, 1]] },
@@ -89,6 +126,11 @@ KD.SCENER = {
     ['roedhals', 29, 68], ['raadyr', 50, 80], ['hare', 69, 74, 1],
     ['graevling', 15, 99], ['solsort', 37, 99], ['pindsvin', 58, 99], ['vinbjergsnegl', 73, 99, 1], ['raev', 88, 98, 1]] }
 };
+
+// Kun aktive dyr kommer i scenerne. Planlagte dyr kan staa her i forvejen og kommer med, naar grafikken er der.
+Object.keys(KD.SCENER).forEach(function (k) {
+  KD.SCENER[k].dyr = KD.SCENER[k].dyr.filter(function (p) { return KD.DYR.some(function (d) { return d.id === p[0]; }); });
+});
 
 // Replikker: tekst (til skaerm og nodstemme) og lydfil under 07_audio/
 KD.REPLIK = {
