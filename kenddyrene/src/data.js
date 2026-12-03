@@ -6,6 +6,13 @@ KD.ASSETS = 'assets/';
 KD.LYDMAPPE = 'assets/07_audio/';
 
 // id, navn, bestemt form, ubestemt form, latinsk navn, mappe under 02_animals, disketter, levesteder
+// Stoerrelse i scenerne. Smaa dyr er forstoerret, saa en boernefinger kan ramme dem.
+var KD_STR = {
+  raadyr: 'stor', raev: 'stor', graevling: 'stor', spaettet_sael: 'stor', fasan: 'stor',
+  solsort: 'lille', roedhals: 'lille', musvit: 'lille', blaamejse: 'lille', graaspurv: 'lille', stor_flagspaette: 'lille', butsnudet_froe: 'lille',
+  syvplettet_mariehoene: 'mini', honningbi: 'mini', stenhumle: 'mini', dagpaafugleoeje: 'mini', vinbjergsnegl: 'mini'
+};
+
 KD.DYR = [
   ['fasan', 'Fasan', 'fasanen', 'en fasan', 'Phasianus colchicus', 'birds', ['fugle'], ['marken', 'blomsterengen']],
   ['ringdue', 'Ringdue', 'ringduen', 'en ringdue', 'Columba palumbus', 'birds', ['fugle'], ['boegeskoven', 'haven', 'marken']],
@@ -38,6 +45,7 @@ KD.DYR = [
     disketter: r[6].concat(['alle_dyr']), levesteder: r[7],
     hel: '02_animals/' + r[5] + '/' + r[0] + '_helfigur.png',
     portraet: '02_animals/' + r[5] + '/' + r[0] + '_portraet.png',
+    str: KD_STR[r[0]] || 'mellem',   // stoerrelse i scenen: stor, mellem, lille eller mini
     dyrelyd: null,          // kun aegte optagelser med licens paa plads
     zoologi: false
   };
@@ -58,6 +66,28 @@ KD.LEVESTEDER = {
   boegeskoven: 'Bøgeskoven', blomsterengen: 'Blomsterengen', marken: 'Marken', haven: 'Haven',
   soeen: 'Søen', kysten: 'Kysten', heden: 'Heden'
   // naturen_om_natten.png er 175 x 48 og bruges ikke, foer der er en rigtig baggrund
+};
+
+// Sceneniveauet: alle dyrene paa en diskette samlet i en naturscene.
+// [id, x, y, vend]: x og y er i procent af scenen (y er der, hvor dyret staar). vend = dyret kigger mod venstre.
+// Pladserne passer til baggrundsbilledet. Kommer der nye baggrunde, skal pladserne ses efter.
+KD.SCENER = {
+  fugle: { baggrund: 'haven', dyr: [
+    ['ringdue', 34, 34], ['musvit', 49, 24], ['blaamejse', 67, 30, 1], ['stor_flagspaette', 47, 66],
+    ['roedhals', 12, 62], ['graaspurv', 26, 66], ['husskade', 87, 60, 1],
+    ['fasan', 17, 99], ['solsort', 41, 98], ['graaand', 68, 99, 1]] },
+  pattedyr: { baggrund: 'boegeskoven', dyr: [
+    ['egern', 12, 60], ['hare', 31, 72], ['raadyr', 51, 80], ['raev', 85, 97, 1],
+    ['graevling', 15, 99], ['muldvarp', 38, 99], ['pindsvin', 64, 99, 1]] },
+  smaadyr: { baggrund: 'blomsterengen', dyr: [
+    ['dagpaafugleoeje', 30, 38], ['honningbi', 56, 32], ['stenhumle', 79, 50, 1], ['syvplettet_mariehoene', 14, 70],
+    ['vinbjergsnegl', 38, 98], ['butsnudet_froe', 62, 98, 1], ['snog', 86, 99, 1]] },
+  vanddyr: { baggrund: 'soeen', dyr: [
+    ['snog', 18, 92], ['butsnudet_froe', 44, 97], ['graaand', 72, 82, 1]] },
+  alle_dyr: { baggrund: 'boegeskoven', dyr: [
+    ['ringdue', 30, 30], ['musvit', 61, 26, 1], ['egern', 10, 62], ['stor_flagspaette', 84, 54, 1],
+    ['roedhals', 29, 68], ['raadyr', 50, 80], ['hare', 69, 74, 1],
+    ['graevling', 15, 99], ['solsort', 37, 99], ['pindsvin', 58, 99], ['vinbjergsnegl', 73, 99, 1], ['raev', 88, 98, 1]] }
 };
 
 // Replikker: tekst (til skaerm og nodstemme) og lydfil under 07_audio/
