@@ -28,6 +28,8 @@ v0.7 følger genrens konsensus (Hay Day, Township), valgt af Kasper 1/12 ud fra 
 15. Ottos opgaver øverst til venstre (33 i alt) og gaver (regnsky, kartoffelkasse, Ottos bog).
 16. Spørgsmål ligger som små kløvere i græsset og åbnes, når man har lyst.
 17. Pynt for mønter: butikken har to faner, Ting og Pynt. Blomsterkrukker, fugleskræmsel, fuglebad, bænk og i december et juletræ. Hver ting har sin faste plads på gården og giver erfaring. Låge 12 og 24 i julekalenderen giver krukker og juletræ.
+18. Sømløst kort (v0.11): ingen stier, skilte eller låste områder. Dyrefolden er åben fra start (høns på niveau 1, køer på niveau 5). Ingen sne, kun nissehuer på landmanden og dyrene og en lille nisse, der løber rundt i december (`?sne=1` giver sneen tilbage). Kløverne i græsset er større og ligger for sig selv. Tekst under 46 er 1,3 gange større (`UI.big`).
+19. Laden og forædling (v0.12): for hver vare vælger man i laden: gem eller sælg med det samme. Det gemte er foder til dyrene og varer til husene, og laden kan sælge og levere til bestillinger. Siloen sætter pladsen (40, 80, 160, 300). Huse, der tager timer: mølle (hvede til mel, 4 t), bageri (mel og æg til brød, 4 t), mosteri (æbler til most, 8 t), mejeri (mælk til smør 2 t eller ost 12 t). Værkstedet på Gården bygger ét middel ad gangen: fuglekasser (tre trin, færre bladlus), feromonfælder (flere æbler) og insektnet (mere kål). Nye dyr: får (niveau 3, uld efter 8 t), løbeænder (niveau 4, æg og færre snegle i kål og jordbær), grise (niveau 7, gødning). Byggeri og forædling går videre, mens man er væk. Kløverblade gør dem færdige: ét pr. påbegyndt time.
 
 ## Reglerne (src/sim og src/data)
 
@@ -47,7 +49,9 @@ v0.7 følger genrens konsensus (Hay Day, Township), valgt af Kasper 1/12 ud fra 
 | Sorter | hvidkløver/rødkløver (langsommere, løfter jorden 60 % mere), vårhvede/spelt (75 % høst, sælges som spelt til 13), nye/vinterkartofler (0,7 tid og 0,8 høst mod 1,5 tid og 1,6 høst), hvidkål/grønkål (1,6 gange høst i december), tidlig/sen jordbær |
 | Mangfoldighed | hver sort ud over den første, der vokser på Marken, giver 12 % færre bladlus, højst det halve |
 | Bærbuske | vokser 4 til 5 min, bær hvert 3. til 4. min, 8 til 9 bær. Uden bistade 70 %. Pris 150 stigende til 1.200 |
-| Væk fra spillet | højst 8 timers produktion venter |
+| Væk fra spillet | højst 8 timers produktion venter. Byggeri og forædling går videre uden loft |
+| Forædling (v0.12) | mel 35, brød 110, most 70, smør 85, ost 300, uld 150. Se `src/data/gaard.js` |
+| Økologiske hjælpere | fuglekasser 0,85, 0,7 og 0,55 gange bladlus. Feromonfælder 1,25 gange æbler. Insektnet 1,25 gange kål. Løbeænder 5 % mere kål og jordbær pr. and, højst 30 % |
 
 Balancen er målt med robotten i `tools/bot.cjs` (se Test).
 
@@ -63,8 +67,9 @@ Balancen er målt med robotten i `tools/bot.cjs` (se Test).
 | `src/data/areas.js` | Områder, priser, pladser på kortet, markernes, træernes og dyrenes plads |
 | `src/data/shop.js` | Butikkens varer. Kun mønter og kløverblade |
 | `src/data/opgaver.js` | Ottos opgaver i rækkefølge |
+| `src/data/gaard.js` | Silo, værkstedets midler og husene med opskrifter (v0.12) |
 | `src/state.js` | Tilstanden, versionsnummer og flytning af gamle gem |
-| `src/sim/time.js`, `rules.js`, `events.js`, `have.js` | Tid, regler, hændelser, Frugthaven, Skovkanten, powerups og opgaver. Ren logik |
+| `src/sim/time.js`, `rules.js`, `events.js`, `have.js`, `gaard.js` | Tid, regler, hændelser, Frugthaven, Skovkanten, powerups, opgaver, laden, byggeri og forædling. Ren logik |
 | `src/engine/iso.js`, `render.js`, `input.js` | Isometrisk kort (2:1), tegning og effekter, tap, swipe, mus og tastatur |
 | `src/screens/*.js` | Indlæsning, start, figurbygger, kort, gård og lagene (menu, salg, butik, kort, bog, pause) |
 | `src/tutorial.js` | Øvebanen med Ormen Otto |
@@ -95,6 +100,8 @@ Kræver `puppeteer-core` og en Chrome (`CHROME=/sti`, standard `/usr/bin/google-
 
 ## Ikke bygget endnu
 
+* Lydfiler med Isabella til de nye replikker i v0.11 og v0.12 (laden, husene, værkstedet, de nye dyr). De er stille, indtil filerne er lavet.
+* Robotten i `tools/bot.cjs` bruger endnu ikke laden og husene, så balancen for forædling er kun regnet, ikke spillet igennem.
 * Lydfiler med Isabella til de nye replikker i v0.4 (opgaver, trin 7, Frugthaven, Skovkanten, gaver). De er stille, indtil filerne er lavet. `tools/test_stemme.cjs` viser, hvilke der mangler.
 * Server: ingen fælles tæller og ingen topscorer.
 * Søen. Vinmarken i Frugthaven er kun pynt.

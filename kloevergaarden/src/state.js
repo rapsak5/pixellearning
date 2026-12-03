@@ -18,7 +18,7 @@
   function fresh(now) {
     var R = KG.REGLER, F = KG.FIELD;
     return {
-      v: VERSION,
+      v: VERSION, lagerV12: 1,
       navn: '', gaard: '', figur: false, sel: null,
       moenter: R.startMoenter, blade: 0,
       lager: {},
@@ -27,7 +27,10 @@
       trees: KG.ORCHARD.slots.map(function (t) { return newTree(t.id); }),
       buske: KG.ORCHARD.buske.map(function (t) { return newTree(t.id); }),
       valg: {}, sorter: {},
-      dyr: { hoens: newFlok(), koeer: newFlok() },
+      dyr: newDyr(),
+      gem: {},
+      byg: newByg(),
+      prod: {},
       ved: { log: now, hotel: now },
       power: { regnsky: 0, kasse: 0, bog: 0 },
       afgr: KG.CROP_START.slice(),
@@ -59,6 +62,8 @@
   }
   function newTree(id) { return { id: id, sort: null, plantet: 0, readyAt: 0, gen: 0 }; }
   function newFlok() { return { n: 0, fedAt: 0, readyAt: 0 }; }
+  function newDyr() { var d = {}; for (var k in KG.DYR) d[k] = newFlok(); return d; }
+  function newByg() { var b = {}; for (var k in KG.BYG || {}) b[k] = { lvl: KG.BYG[k].start || 0, doneAt: 0 }; return b; }
   var num = function (v, d, lo, hi) { v = Number(v); if (!isFinite(v)) v = d; if (lo != null) v = Math.max(lo, v); if (hi != null) v = Math.min(hi, v); return v; };
   var str = function (v, max) { return typeof v === 'string' ? v.replace(/[^A-Za-zÆØÅæøå0-9 ._]/g, '').slice(0, max) : ''; };
 
@@ -98,8 +103,26 @@
     s.sel = o.sel && typeof o.sel === 'object' ? JSON.parse(JSON.stringify(o.sel)) : null;
     s.moenter = Math.floor(num(o.moenter, R.startMoenter, 0, 9999999));
     s.blade = Math.floor(num(o.blade, 0, 0, 999999));
-    /* fra v0.7 er der intet lager: gamle varer sælges, når gemmet hentes */
-    if (o.lager && typeof o.lager === 'object') for (var k in CROPS) { var n = Math.floor(num(o.lager[k], 0, 0, 99999)); if (n > 0 && CROPS[k].pris) s.moenter += n * CROPS[k].pris; }
+    /* v0.12: laden er tilbage. Varer i laden bliver liggende, og det, der er for meget, sælges */
+    if (o.byg && typeof o.byg === 'object') for (var bk in s.byg) {
+      var bq = o.byg[bk]; if (!bq || typeof bq !== 'object') continue;
+      s.byg[bk].lvl = Math.floor(num(bq.lvl, s.byg[bk].lvl, KG.BYG[bk].start || 0, KG.BYG[bk].lvl.length));
+      s.byg[bk].doneAt = s.byg[bk].lvl < KG.BYG[bk].lvl.length ? num(bq.doneAt, 0, 0) : 0;
+    }
+    if (o.prod && typeof o.prod === 'object') for (var pk in o.prod) {
+      var pq = o.prod[pk], B = KG.BYG[pk]; if (!B || !B.opskrift || !pq || typeof pq !== 'object' || !(num(pq.readyAt, 0) > 0) || !B.opskrift[pq.r | 0]) continue;
+      s.prod[pk] = { r: pq.r | 0, startAt: num(pq.startAt, now), readyAt: num(pq.readyAt, now) };
+    }
+    if (o.gem && typeof o.gem === 'object') for (var gk in o.gem) if (CROPS[gk] && CROPS[gk].pris && o.gem[gk]) s.gem[gk] = 1;
+    if (o.lager && typeof o.lager === 'object') {
+      var plads = KG.BYG.silo.lvl[Math.max(1, s.byg.silo.lvl) - 1].plads, brugt = 0;
+      for (var k in CROPS) {
+        var n = Math.floor(num(o.lager[k], 0, 0, 99999)); if (!(n > 0) || !CROPS[k].pris) continue;
+        var keep = (o.v | 0) >= 3 && o.lagerV12 ? Math.min(n, plads - brugt) : 0;
+        if (keep > 0) { s.lager[k] = keep; brugt += keep; }
+        if (n - keep > 0) s.moenter += (n - keep) * CROPS[k].pris;
+      }
+    }
     s.plots.forEach(function (p, i) {
       var q = Array.isArray(o.plots) ? o.plots[i] : null; if (!q || typeof q !== 'object') return;
       p.open = !!q.open || i < KG.FIELD.start;
@@ -151,7 +174,7 @@
     var minL = 1, nOpen = s.plots.filter(function (p) { return p.open; }).length;
     s.afgr.forEach(function (c) { var L = SIM_NV('afgroede', c); if (L > minL) minL = L; });
     if (nOpen > KG.FIELD.start) { var Lm = SIM_NV('marker', nOpen); if (Lm > minL) minL = Lm; }
-    if (s.dyr && s.dyr.koeer && s.dyr.koeer.n > 0) minL = Math.max(minL, SIM_NV('dyr', 'koeer'));
+    for (var dk in KG.DYR) if (s.dyr[dk] && s.dyr[dk].n > 0) minL = Math.max(minL, SIM_NV('dyr', dk));
     s.xp = Math.max(s.xp, KG.NIVEAU_XP[minL - 1] || 0);
     var T = KG.NIVEAU_XP, xf = function (L) { return L <= T.length ? T[L - 1] : T[T.length - 1] + (L - T.length) * KG.NIVEAU_STEP; };
     s.niveau = 1; while (s.xp >= xf(s.niveau + 1)) s.niveau++;
@@ -170,5 +193,5 @@
     return s;
   }
 
-  KG.STATE = { VERSION: VERSION, TUT_DONE: TUT_DONE, fresh: fresh, migrate: migrate, newPlot: newPlot, newStrip: newStrip, newTree: newTree, newFlok: newFlok };
+  KG.STATE = { newDyr: newDyr, newByg: newByg, VERSION: VERSION, TUT_DONE: TUT_DONE, fresh: fresh, migrate: migrate, newPlot: newPlot, newStrip: newStrip, newTree: newTree, newFlok: newFlok };
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

@@ -8,7 +8,7 @@
 */
 const path = require('path');
 const SRC = path.resolve(__dirname, '..', 'src');
-for (const f of ['data/crops.js', 'data/areas.js', 'data/shop.js', 'data/opgaver.js', 'state.js', 'sim/time.js', 'sim/rules.js', 'sim/events.js', 'sim/have.js']) require(path.join(SRC, f));
+for (const f of ['data/crops.js', 'data/areas.js', 'data/shop.js', 'data/opgaver.js', 'data/gaard.js', 'state.js', 'sim/time.js', 'sim/rules.js', 'sim/events.js', 'sim/have.js', 'sim/gaard.js']) require(path.join(SRC, f));
 const KG = globalThis.KG, SIM = KG.SIM, R = KG.REGLER, C = KG.CROPS;
 const T0 = Date.UTC(2026, 10, 30, 6, 0, 0);
 

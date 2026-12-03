@@ -51,11 +51,18 @@
   };
 
   /* Skovkanten: hønsegård til venstre, kofold til højre, dødt ved og insekthotel foran */
+  /* v0.12: hvor husene og dyrene står (områdets egne koordinater). Gårdens huse sættes i gaard.js */
+  KG.BYG_PLADS = { moelle: ['marken', 11.3, 2.0], mosteri: ['frugthaven', -4.4, 1.6], mejeri: ['skovkanten', -2.4, 0.8] };
+  KG.ANDER = { gx: 10.6, gy: 4.8, w: 2.2, d: 3.8, hus: [11.8, 9.4] };
+  KG.FUGLEKASSER = [['frugthaven', 5.0, -1.4], ['marken', -1.6, -1.2], ['frugthaven', -1.4, 8.6], ['marken', 12.2, 11.0], ['skovkanten', 11.0, 2.4], ['frugthaven', 9.6, 6.2]];
   KG.WOODS = {
     hoens: { gx: 0, gy: 0.2, hus: [0.9, 0.9], w: 3.6, d: 3.4 },
     koeer: { gx: 4.6, gy: -0.4, w: 5.0, d: 4.6 },
-    ved:   [0.6, 6.0],
-    hotel: [8.6, 5.8],
+    /* v0.12: grisestien og fårefolden under de andre */
+    grise: { gx: 1.0, gy: 4.7, w: 2.8, d: 2.3 },
+    faar:  { gx: 5.4, gy: 5.1, w: 3.4, d: 2.5 },
+    ved:   [-1.4, 6.6],
+    hotel: [10.6, 6.6],
     midt:  [4.6, 3.0]
   };
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

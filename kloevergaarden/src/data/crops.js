@@ -35,7 +35,14 @@
     stikkelsbaer: { id: 'stikkelsbaer', navn: 'Stikkelsbær', pris: 7, sted: 'vare' },
     hindbaer:  { id: 'hindbaer',  navn: 'Hindbær',   pris: 9,  sted: 'vare' },
     aeg:       { id: 'aeg',       navn: 'Æg',        pris: 15, sted: 'vare' },
-    maelk:     { id: 'maelk',     navn: 'Mælk',      pris: 30, sted: 'vare' }
+    maelk:     { id: 'maelk',     navn: 'Mælk',      pris: 30, sted: 'vare' },
+    /* v0.12: forædlede varer fra møllen, bageriet, mosteriet og mejeriet, og uld fra fårene */
+    mel:       { id: 'mel',       navn: 'Mel',       pris: 35, sted: 'vare' },
+    broed:     { id: 'broed',     navn: 'Brød',      pris: 110, sted: 'vare' },
+    most:      { id: 'most',      navn: 'Æblemost',  pris: 70, sted: 'vare' },
+    smoer:     { id: 'smoer',     navn: 'Smør',      pris: 85, sted: 'vare' },
+    ost:       { id: 'ost',       navn: 'Ost',       pris: 300, sted: 'vare' },
+    uld:       { id: 'uld',       navn: 'Uld',       pris: 150, sted: 'vare' }
   };
 
   /* Sorter: hver afgrøde på marken har to sorter med hver sine fordele.
@@ -96,8 +103,16 @@
     hoens: { id: 'hoens', navn: 'Høns', en: 'en høne', niveau: 1, max: 6, pris: [250, 400, 600, 850, 1200, 1600], foder: 'korn', aed: 1, tid: 180, giver: 'aeg', antal: 2,
       siger: 'Hønsene spiser hvede og lægger æg.' },
     koeer: { id: 'koeer', navn: 'Køer', en: 'en ko', niveau: 5, max: 4, pris: [1000, 1600, { moenter: 2400, blade: 2 }, { moenter: 3500, blade: 3 }], foder: 'kloever', aed: 3, tid: 420, giver: 'maelk', antal: 3, goedning: 1,
-      siger: 'Køerne spiser kløver på marken. De giver mælk og gødning til jorden.' }
+      siger: 'Køerne spiser kløver på marken. De giver mælk og gødning til jorden.' },
+    /* v0.12: flere dyr på senere niveauer */
+    faar: { id: 'faar', navn: 'Får', en: 'et får', niveau: 3, max: 4, pris: [500, 800, 1200, 1700], foder: 'kloever', aed: 2, tid: 8 * 3600, giver: 'uld', antal: 1,
+      siger: 'Fårene spiser kløver. Når ulden er lang, bliver de klippet.' },
+    loebeaender: { id: 'loebeaender', navn: 'Løbeænder', en: 'en løbeand', niveau: 4, max: 6, pris: [300, 450, 650, 900, 1200, 1600], foder: 'korn', aed: 1, tid: 600, giver: 'aeg', antal: 1, snegle: 0.05,
+      siger: 'Løbeænderne går mellem rækkerne og spiser snegle. Så får kål og jordbær lov at gro. De lægger også æg.' },
+    grise: { id: 'grise', navn: 'Grise', en: 'en gris', niveau: 7, max: 3, pris: [1500, 2200, 3000], foder: 'kartoffel', aed: 3, tid: 3 * 3600, giver: null, antal: 0, goedning: 2,
+      siger: 'Grisene spiser kartofler og roder i jorden. De giver gødning til markerne.' }
   };
+  KG.DYR_ORDER = ['hoens', 'loebeaender', 'faar', 'koeer', 'grise'];
 
   /* Powerups. Gives af Otto og opgaverne og kan købes for kløverblade i butikken.
      De giver fart eller en lille gave. De ændrer ikke på reglerne */
@@ -152,7 +167,7 @@
      Alt man gør, giver erfaring. Hvert niveau kan låse en afgrøde, et område eller flere marker op. */
   KG.XP = {
     saa: 1, saaStribe: 1, stribe: 2, mark: 5, nyStribe: 4, plant: 3, busk: 3, pluk: 3, pluk_busk: 3,
-    dyr: 3, fodr: 1, saml: 4, ved: 2, mariehoens: 2, kort: 5, opgave: 8, dagsgave: 2, pynt: 6,
+    dyr: 3, fodr: 1, saml: 4, ved: 2, mariehoens: 2, kort: 5, opgave: 8, dagsgave: 2, pynt: 6, byg: 10, start: 2, hent: 6, saelg: 0,
     hoest: { kloever: 1, korn: 2, kartoffel: 3, kaal: 5, jordbaer: 8 }
   };
   /* samlet erfaring for at nå niveau 1, 2, 3 ... Efter tabellen koster hvert niveau NIVEAU_STEP mere.
@@ -162,12 +177,12 @@
   /* det, der låses op på hvert niveau. marker = så mange marker må man have i alt */
   KG.NIVEAU = {
     1: { marker: 5 },
-    2: { afgroede: 'kartoffel', marker: 6 },
-    3: { marker: 7 },
-    4: { afgroede: 'kaal' },
+    2: { afgroede: 'kartoffel', marker: 6, byg: ['fuglekasser'] },
+    3: { marker: 7, dyr: 'faar', byg: ['moelle', 'mosteri', 'faelder'] },
+    4: { afgroede: 'kaal', dyr: 'loebeaender', byg: ['bageri', 'insektnet'] },
     5: { marker: 8, dyr: 'koeer' },
-    6: { marker: 9 },
-    7: { afgroede: 'jordbaer', marker: 10 },
+    6: { marker: 9, byg: ['mejeri'] },
+    7: { afgroede: 'jordbaer', marker: 10, dyr: 'grise' },
     9: { marker: 11 },
     10: { marker: 12 },
     11: { marker: 13 },

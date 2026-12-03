@@ -22,19 +22,25 @@
     return SIM.inTut(st) ? c.oeve * 1000 : Math.round(c.tid * (so && so.tid || 1)) * 1000;
   };
 
-  function shift(st, ms) {
+  function shift(st, ms, ur) {
     st.plots.forEach(function (p) { if (p.crop) { p.sownAt += ms; p.readyAt += ms; if (p.lusAt) p.lusAt += ms; } });
     st.strips.forEach(function (s) { if (s.endAt) { s.sownAt += ms; s.bloomAt += ms; s.endAt += ms; } });
     (st.trees || []).concat(st.buske || []).forEach(function (t) { if (t.sort) { t.plantet += ms; t.readyAt += ms; } });
     for (var d in st.dyr || {}) { var f = st.dyr[d]; if (f.readyAt) { f.fedAt += ms; f.readyAt += ms; } }
     if (st.ved) { st.ved.log += ms; st.ved.hotel += ms; }
+    /* byggeri og forædling går videre, mens man er væk (man skal kunne komme igen næste dag).
+       Kun hvis uret er stillet tilbage, flyttes de med */
+    if (ur) {
+      for (var b in st.byg || {}) if (st.byg[b].doneAt) st.byg[b].doneAt += ms;
+      for (var q in st.prod || {}) { var p = st.prod[q]; if (p.readyAt) { p.startAt += ms; p.readyAt += ms; } }
+    }
   }
 
   /* Flyt tilstanden frem til nu. Returnerer en liste af det, der skete. */
   SIM.tick = function (st, now) {
     var R = KG.REGLER, ev = [];
     var gap = now - st.last;
-    if (gap < 0) { shift(st, gap); gap = 0; }                       // uret er stillet tilbage: lad intet gå tabt
+    if (gap < 0) { shift(st, gap, true); gap = 0; }                       // uret er stillet tilbage: lad intet gå tabt
     var max = R.vaekMax * 1000;
     if (gap > max) { shift(st, gap - max); ev.push({ type: 'vaek', timer: gap / 3600000 }); }   // højst 8 timers produktion venter
     st.last = now;
@@ -50,6 +56,7 @@
         s.sownAt = s.bloomAt = s.endAt = 0; s.taget = 0; ev.push({ type: 'visnet', strip: s.id });
       }
     });
+    if (SIM.bygTjek) ev = ev.concat(SIM.bygTjek(st, now));
     return ev;
   };
 

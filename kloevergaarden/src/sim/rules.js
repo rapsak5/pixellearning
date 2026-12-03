@@ -95,6 +95,7 @@
     if (p.sick) m *= R.lusHoest;
     if (p.mh) m *= R.mariehoensBonus;
     if (c.bestoev && !SIM.bestoevet(st, p.id, t)) m *= R.bestoevUden;
+    if (SIM.markFaktor) m *= SIM.markFaktor(st, p.crop, t);
     return Math.max(1, Math.round(c.udbytte * m));
   };
   SIM.harvest = function (st, plotId, now) {

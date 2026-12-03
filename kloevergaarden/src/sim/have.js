@@ -50,7 +50,7 @@
     var stage = ready ? 3 : t.gen ? 2 : frac < 0.5 ? 0 : 1;
     return { sort: t.sort, ready: ready, stage: stage, left: Math.max(0, t.readyAt - now), frac: frac, blossom: !ready && t.gen > 0 && frac < 0.45, gen: t.gen };
   };
-  SIM.pickYield = function (st, t) { return Math.max(1, Math.round(KG.TREES[t.sort].udbytte * SIM.pollination(st))); };
+  SIM.pickYield = function (st, t) { return Math.max(1, Math.round(KG.TREES[t.sort].udbytte * SIM.pollination(st) * (SIM.aebleFaktor ? SIM.aebleFaktor(st, st.last) : 1))); };
   SIM.pick = function (st, slot, now) {
     var t = st.trees[slot]; if (!t || !t.sort) return { ok: false, why: 'tom' };
     if (now < t.readyAt) return { ok: false, why: 'vokser' };
@@ -125,10 +125,10 @@
   SIM.collect = function (st, id, now) {
     var D = KG.DYR[id], f = st.dyr[id]; if (!f || !f.readyAt || now < f.readyAt) return { ok: false, why: 'ikke_klar' };
     var n = D.antal * f.n, g = 0;
-    var v = SIM.earn(st, D.giver, n); tael(st, 'hoest_' + D.giver, n);
+    var v = 0; if (D.giver && n) { v = SIM.earn(st, D.giver, n); tael(st, 'hoest_' + D.giver, n); }
     if (D.goedning) { var before = st.kompost; st.kompost = Math.min(KG.REGLER.kompostMax, st.kompost + D.goedning * f.n); g = st.kompost - before; }
     f.fedAt = 0; f.readyAt = 0;
-    return { ok: true, vare: D.giver, n: n, moenter: v, goedning: g };
+    return { ok: true, vare: D.giver, n: n, moenter: v, goedning: g, gemt: D.giver ? SIM.sidstGemt || 0 : 0 };
   };
   /* dødt ved (altid i Skovkanten) og insekthotel (fra butikken) */
   SIM.vedOpen = function (st, key) { return !!st.omraader.skovkanten && (key === 'log' || has(st, 'hotel')); };

@@ -11,7 +11,7 @@
   var SIM = KG.SIM = KG.SIM || {};
   SIM.lusRisiko = function (st, plotId, now) {
     var R = KG.REGLER, p = st.plots[plotId], c = p && KG.CROPS[p.crop], base = c && c.lus != null ? c.lus : R.lusRisiko;
-    return base * (SIM.blomsterNaer(st, plotId, now) ? R.lusBlomster : 1) * SIM.mangfoldFaktor(st);
+    return base * (SIM.blomsterNaer(st, plotId, now) ? R.lusBlomster : 1) * SIM.mangfoldFaktor(st) * (SIM.lusFaktor ? SIM.lusFaktor(st, now) : 1);
   };
   SIM.rollLus = function (st, p, now) {
     if (SIM.inTut(st) || p.crop === 'kloever') return false;
