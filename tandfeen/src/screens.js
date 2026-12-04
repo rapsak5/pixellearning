@@ -97,6 +97,7 @@ OD.screen('title',{
   }
   urKnap(t);
   soundBtn(W-56,10);
+  if(OD.titelEkstra)OD.titelEkstra(t);   /* det fælles tal fra scores.js. Tom uden server */
   if(conf.open)drawConfirm(t)},
  key(k){if(conf.open){if(k==='Escape')closeNew();return}if(k==='Enter'||k===' ')go(hasPlayer()?'map':'select');else if(k==='b'||k==='B')go('ur')}
 });

@@ -2,7 +2,7 @@
 
 Pixelspil til mobilen for børn på 3 til 7 år. Tandfeen flyver gennem natten, samler mælketænder og børster bakterier væk. Efter hver bane børster barnet tænder i en lille børsteleg, og fra startskærmen kan man åbne et børsteur til to minutters rigtig tandbørstning derhjemme.
 
-Ren canvas, intet build-trin, ingen server. Skal ligge på `pixellearning.dk/tandfeen/`. Bygget på Odder-motoren v1.1.
+Ren canvas og intet build-trin. Serveren til den fælles topscorerliste er valgfri (se afsnittet Server). Skal ligge på `pixellearning.dk/tandfeen/`. Bygget på Odder-motoren v1.1.
 
 Status v1.1 (3/12 2026): forældrelås tilføjet. v1.0 (3/12 2026): hele spillet er bygget. Motor, regler og test af Fable, grafik, replikker, quiz og Vidste du af Opus efter `KONTRAKT.md`. 101 replikker læses op af Isabella (`lyd/`, se `lyd/LYDMANUS.md`). Testet i hovedløs Chrome: robotten klarer alle 9 baner med 27 af 27 stjerner, en passiv spiller gennemfører alle 9, test_flow 89 tjek og test_stemme er grønne. Ikke testet: rigtige telefoner, iPhone og Safari, børn.
 
@@ -36,6 +36,51 @@ En blød lås til hjemmebrug. Fra som standard, så spillet virker frit i ventev
 * Kobler sig på motoren med to kroge i `core.js`: `OD.gate(skærm, fra)` kan stoppe et skærmskift, og `OD.onTick(dt)` holder øje med tiden.
 * 6 nye replikker med Isabella (tf102 til tf107).
 
+## Server (fælles topscorerliste og det fælles tal)
+
+Valgfri. Uden `scores` i `kunde.js` laver spillet ingen netværkskald og er præcis som før. Med `scores` sat starter spillet et løb på serveren, når en bane starter, afslutter det ved resultatskærmen og viser det fælles tal (alle mælketænder, alle børn har samlet) som ikon og tal på startskærmen. Tallet vises kun, når serveren har svaret. Netværksfejl stopper aldrig spillet, og et resultat, der ikke kunne sendes, sendes næste gang. Der er ingen topliste-skærm i spillet endnu.
+
+Koden ligger i `server/` (Cloudflare Worker med D1): `worker.js`, `wrangler.toml` og `schema.sql`. Klienten er `src/scores.js`.
+
+| Endepunkt | Indhold |
+| --- | --- |
+| `POST /run/start` | `{pid, level}` giver `{ok, run}` |
+| `POST /run/finish` | `{pid, run, score, taender, stars, name, fig}` giver `{ok, best, score, total, name}` |
+| `GET /top?level=<bane>&n=10&me=<pid>` | Topliste for en bane. Uden `level`: samlet liste |
+| `GET /total` | `{total}`: alle mælketænder, alle børn har samlet |
+| `GET /` | `{ok, name, db}`. `db` er `false`, hvis `schema.sql` ikke er kørt |
+
+Point kommer kun ind gennem et løb, som serveren selv har startet og taget tid på. Serveren afviser løb, der er hurtigere end 80% af banens varighed (minus 4 sek.), og løb med flere point eller flere mælketænder end banen kan give. Grænserne står i `LIMITS` i `worker.js` og regnes ud med `node tools/limits.mjs`. Ændres banerne i `src/levels.js`, skal `limits.mjs` køres igen og `LIMITS` rettes.
+
+Navne er valgfrie (2 til 12 tegn), filtreres for grimme ord på dansk og engelsk og læses aldrig op. Spillet sender kun det navn, barnet allerede har skrevet. Et navn, der ikke kan bruges, gemmes ikke, men løbet tæller stadig. Det eneste andet, der sendes, er et tilfældigt id lavet på telefonen, banen, point, antal, stjerner og den valgte figur. Id'et og resultater, der venter på at blive sendt, gemmes i browseren under `tandfeen_scores`, og Ny spiller giver et nyt id. IP-adressen gemmes ikke (den bruges kun som en kort nøgle, der skifter hver dag, til at bremse spam). Med secret `ADMIN_TOKEN` kan en spiller skjules fra listen (`POST /admin/hide`), se toppen af `worker.js`.
+
+Grænser pr. bane (`max` point, `antal` mælketænder, `sek` varighed, mindste tid for et godkendt løb):
+
+| Bane | max | antal | sek | mindst |
+| --- | --- | --- | --- | --- |
+| bad (øvebane, sat i hånden) | 3000 | 40 | 45 | 32 |
+| vaerelse | 4100 | 66 | 130 | 100 |
+| tage | 2500 | 17 | 122 | 94 |
+| gaden | 4700 | 70 | 131 | 101 |
+| parken | 7000 | 60 | 128 | 98 |
+| havnen | 5300 | 80 | 111 | 85 |
+| slikskov | 8000 | 59 | 125 | 96 |
+| sodavand | 3300 | 17 | 124 | 95 |
+| slot | 6900 | 96 | 126 | 97 |
+
+Robotten ligger under alle grænser (fx bane 2: 129 sek., 53 tænder, 3150 point).
+
+Sådan sættes serveren op (Kasper):
+
+1. Cloudflare > Storage & Databases > D1 > Create. Navn: `tandfeen-scores`. Kopiér databasens id.
+2. Åbn databasen > Console, og kør indholdet af `server/schema.sql`.
+3. Sæt id'et ind som `database_id` i `server/wrangler.toml` (pladsholderen `UDFYLD-DATABASE-ID`), og push.
+4. Cloudflare > Workers & Pages > Create > Continue with GitHub > `rapsak5/pixellearning`. Projektnavn: `tandfeen-scores` (samme som `name` i `wrangler.toml`). Under Advanced settings sættes Path til `/tandfeen/server`. Byggenøglen "julefrokost-scores build token" kan genbruges.
+5. Åbn workerens adresse i browseren. Den skal svare `{"ok":true,"name":"tandfeen-scores","db":true}`.
+6. Skriv adressen i `kunde.js`: `scores: 'https://tandfeen-scores.<konto>.workers.dev'`, og push.
+
+Test uden Cloudflare: `node tools/test_server.mjs` kører `worker.js` mod en D1-attrap i Node (46 tjek: start, afslut, for hurtigt, for mange point, grimt navn, CORS, toplister, det fælles tal, admin og spam).
+
 ## Filer
 
 | Fil | Indhold |
@@ -54,6 +99,9 @@ En blød lås til hjemmebrug. Fra som standard, så spillet virker frit i ventev
 | `src/screens.js` | Startskærm, vælg fe, kort, album, slutskærm og testkrogene `window.__tand` |
 | `src/art.js`, `src/art2.js`, `src/worlds/w1.js` til `w3.js` | Den rigtige grafik (Opus). Tomme indtil videre |
 | `src/stemme.js`, `src/stemme-klip.js`, `lyd/` | Oplæsning med Isabellas lydfiler |
+| `src/laas.js` | Forældrelåsen |
+| `src/scores.js` | Den fælles topscorerliste og det fælles tal. Gør intet uden `scores` i `kunde.js` |
+| `server/` | Cloudflare Worker med D1 til topscorerlisten (se afsnittet Server) |
 | `KONTRAKT.md` | Aftalen mellem motor og grafik/indhold |
 | `SPOERGSMAAL.md` | Spørgsmål til kunden og til motoren |
 
@@ -83,11 +131,13 @@ NODE_PATH=/opt/npm-tools/node_modules node tools/test_play.cjs
 NODE_PATH=/opt/npm-tools/node_modules node tools/test_flow.cjs
 NODE_PATH=/opt/npm-tools/node_modules node tools/test_stemme.cjs
 NODE_PATH=/opt/npm-tools/node_modules node tools/test_laas.cjs
+node tools/test_server.mjs
 node tools/replikker.cjs
 ```
 
 * `test_play.cjs`: en robot spiller alle ni baner og børstelegen hurtigere end realtid. Kræver mindst 2 stjerner pr. bane, banetid 85 til 160 sek. og børsteleg under 30 sek. `ONLY=2,5` vælger baner, `BOT=none` er en passiv spiller, der heller ikke rører børstelegen (intet må gå i stå), `VERBOSE=1`, `JUL=1`.
-* `test_flow.cjs`: 89 tjek med rigtige berøringer på tværs og på højkant: startskærm, vælg fe, tastatur, kort, øvebane, ét swipe én højde, pause, quiz, BØRST, børsteleg, album, prøv igen, slutskærm, jul, profilkort med hold for ny spiller, børsteur med `?fart=30` og kundefilen.
+* `test_server.mjs`: serveren mod en D1-attrap i Node, 46 tjek (se afsnittet Server).
+* `test_flow.cjs`: 103 tjek (de sidste 13 er den fælles topscorerliste mod en attrap af serveren: uden `scores` ingen netværkskald, med `scores` sendes start og afslut, det fælles tal vises, og en server, der ikke svarer, stopper intet) med rigtige berøringer på tværs og på højkant: startskærm, vælg fe, tastatur, kort, øvebane, ét swipe én højde, pause, quiz, BØRST, børsteleg, album, prøv igen, slutskærm, jul, profilkort med hold for ny spiller, børsteur med `?fart=30` og kundefilen.
 * `test_stemme.cjs`: alle replikker har lydfil, alle filer bruges, og en fil kan spilles. Fejler, indtil lydfilerne er lavet.
 * `test_laas.cjs`: 54 tjek af forældrelåsen med rigtige berøringer: fra som standard, hold og regnestykke, vælg pinkode, lås til, start med børsteuret, børsteuret åbner, timeglas, tiden løber ud på kortet og midt i en bane, Tandfeen sover, uret stillet tilbage, intervallet udløber, pinkoden låser op, glemt kode, Ny spiller sletter ikke låsen, lås fra. Uret skrues frem med `__tand.laas.skru(ms)`.
 * `replikker.cjs`: skriver alle unikke oplæsningslinjer til `tools/replikker.json` (lige nu 100) og advarer om tal og tankestreger.

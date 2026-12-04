@@ -42,6 +42,7 @@ function newGame(li){const L=OD.LEVELS[li],Th=THEMES[L.theme]||DEFAULT,W0=OD.WOR
   if(L.boss){const kk={key:'key',brush:'brush',tand:'tand',trap:'trap'}[L.boss.need];g.tot[kk]+=L.boss.goal}
   g.cp=snap(0,150);g.cpI=0;
   say(SAY.klar+(L.say?' '+L.say:''))}
+ if(OD.onBaneStart)OD.onBaneStart(g);   /* krog til den fælles topscorerliste (scores.js). Tom uden server */
  return g}
 function snap(x,dist){let si=0;while(si<g.spawns.length&&g.spawns[si].x<=x)si++;
  return{x,dist,si,n:g.spawns.length,taender:g.taender,glimt:g.glimt,freed:g.freed,keys:g.keys,brushes:g.brushes,swept:g.swept,score:g.score,meter:g.meter,tries:0,boss:g.boss?g.boss.hp:-1}}
@@ -100,7 +101,7 @@ function closeQuiz(){g.quiz=null;if(g.tut)g.tut.onQuizClose()}
 function endLevel(){if(g.legSent)return;g.legSent=true;if(LEG_ON&&OD.startLeg)OD.startLeg(g.li,()=>go('play',finish));else finish()}
 /* stjerner: 1 for at gennemføre, 1 for missionen, 1 for at miste højst ét hjerte */
 function finish(){if(!g||g.result)return;const m=mission(),crit=[true,g.tut?true:m.ok,g.lost<=1],stars=crit.filter(Boolean).length;g.result={stars,crit,t:0,m};g.legSent=true;
- st.prog[g.li]=Math.max(st.prog[g.li]|0,stars);st.taender+=g.taender;st.boerstet+=g.swept;save();sfx.win();
+ st.prog[g.li]=Math.max(st.prog[g.li]|0,stars);st.taender+=g.taender;st.boerstet+=g.swept;save();sfx.win();if(OD.onBaneSlut)OD.onBaneSlut(g);
  say(SAY.klaret+' '+SAY.stjerner[stars-1]+(g.L.didSay?' '+SAY.vidsteDu+' '+g.L.didSay:''))}
 const playing=()=>OD.scr==='play'&&g&&!g.paused&&!g.quiz&&!g.result;
 function backToMap(){st.sel=Math.min(8,g?g.li:0);go('map')}

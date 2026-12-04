@@ -40,6 +40,7 @@ function newGame(li){const L=OD.LEVELS[li],Th=OD.THEMES[L.theme||L.id]||OD.plads
  else{g.built=OD.buildLevel(L);g.spawns=g.built.spawns;g.si=0;g.endX=g.built.endX;Object.assign(g.tot,g.built.tot);
   g.cp=snap(0,0);g.cpI=0;
   say(TX().say.klar+' '+(g.B.say||''))}
+ if(OD.onBaneStart)OD.onBaneStart(g);   /* krog til den fælles topscorerliste (scores.js). Tom uden server */
  return g}
 function snap(x,dist){return{x,dist,fed:g.fed,poter:g.poter,score:g.score,carry:g.carry,fedIds:Object.assign({},g.fedIds),ai:g.ai,tries:0}}
 
@@ -97,7 +98,7 @@ function closeQuiz(){g.quiz=null;if(g.tut)g.tut.onQuizClose()}
 function finish(){const m=mission(),crit=[true,m.ok,g.lost<=1],stars=crit.filter(Boolean).length;
  const nye=Object.keys(g.fedIds).filter(id=>!(st.dyr[id]>0));
  g.result={stars,crit,t:0,m,nye};
- st.prog[g.li]=Math.max(st.prog[g.li]|0,stars);st.poter+=g.poter;st.fodret+=g.fed;for(const id in g.fedIds)st.dyr[id]=(st.dyr[id]|0)+g.fedIds[id];save();sfx.win();
+ st.prog[g.li]=Math.max(st.prog[g.li]|0,stars);st.poter+=g.poter;st.fodret+=g.fed;for(const id in g.fedIds)st.dyr[id]=(st.dyr[id]|0)+g.fedIds[id];save();sfx.win();if(OD.onBaneSlut)OD.onBaneSlut(g);
  const Sy=TX().say;say(Sy.stjerner[stars]+(nye.length?' '+Sy.nytMaerke:'')+(g.B.sayDid?' '+Sy.vidste+' '+g.B.sayDid:''))}
 const playing=()=>OD.scr==='play'&&g&&!g.paused&&!g.quiz&&!g.result;
 function backToMap(){st.sel=Math.min(8,g?g.li:0);go('map')}

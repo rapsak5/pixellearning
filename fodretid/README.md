@@ -32,6 +32,8 @@ Status v1.0 (3/12 2026): hele spillet er bygget. Motor, regler og test af Fable,
 | `src/engine.js` | Fable | Baneafvikleren: ting, regler, klokke, checkpoints, HUD, quiz, resultat |
 | `src/tutorial.js` | Fable | Øvebanens script i trin |
 | `src/screens.js` | Fable | Startskærm med profilkort, vælg din dyrepasser, kort, dyrebog, slutskærm og testkrogene `window.__zoo` |
+| `src/scores.js` | Fable | Den fælles topscorerliste og det fælles tal. Gør intet uden `scores` i `kunde.js` |
+| `server/` | Fable | Cloudflare Worker med D1 til topscorerlisten (se afsnittet Server) |
 | `src/stemme.js`, `src/stemme-klip.js`, `lyd/` | lyd | Oplæsning med færdige lydfiler. `stemme-klip.js` er tom, indtil lyden er lavet |
 | `tools/` | Fable | Test og `replikker.cjs` |
 
@@ -67,6 +69,51 @@ Trin: intro, skift sti, hent foder, fodr, vælg mellem to kasser, kør uden om p
 
 `OD.XMAS` er sandt i december og kan tvinges med `?jul=1` og `?jul=0`. Flaget giver sne på alle skærme, nissehue på dyrepasseren og en lille nissehue på de dyr, der har et hue-anker.
 
+## Server (fælles topscorerliste og det fælles tal)
+
+Valgfri. Uden `scores` i `kunde.js` laver spillet ingen netværkskald og er præcis som før. Med `scores` sat starter spillet et løb på serveren, når en bane starter, afslutter det ved resultatskærmen og viser det fælles tal (alle dyr, alle børn har fodret) som ikon og tal på startskærmen. Tallet vises kun, når serveren har svaret. Netværksfejl stopper aldrig spillet, og et resultat, der ikke kunne sendes, sendes næste gang. Der er ingen topliste-skærm i spillet endnu.
+
+Koden ligger i `server/` (Cloudflare Worker med D1): `worker.js`, `wrangler.toml` og `schema.sql`. Klienten er `src/scores.js`.
+
+| Endepunkt | Indhold |
+| --- | --- |
+| `POST /run/start` | `{pid, level}` giver `{ok, run}` |
+| `POST /run/finish` | `{pid, run, score, dyr, stars, name, fig}` giver `{ok, best, score, total, name}` |
+| `GET /top?level=<bane>&n=10&me=<pid>` | Topliste for en bane. Uden `level`: samlet liste |
+| `GET /total` | `{total}`: alle dyr, alle børn har fodret |
+| `GET /` | `{ok, name, db}`. `db` er `false`, hvis `schema.sql` ikke er kørt |
+
+Point kommer kun ind gennem et løb, som serveren selv har startet og taget tid på. Serveren afviser løb, der er hurtigere end 80% af banens varighed (minus 4 sek.), og løb med flere point eller flere dyr end banen kan give. Grænserne står i `LIMITS` i `worker.js` og regnes ud med `node tools/limits.mjs`. Ændres banerne i `src/levels.js`, skal `limits.mjs` køres igen og `LIMITS` rettes.
+
+Børn skriver ingen navne i dette spil, så der sendes intet navn. Serveren kan tage et valgfrit navn (2 til 12 tegn, filtreret for grimme ord), hvis spillet får navne senere. Det eneste andet, der sendes, er et tilfældigt id lavet på telefonen, banen, point, antal, stjerner og den valgte figur. Id'et og resultater, der venter på at blive sendt, gemmes i browseren under `fodretid_scores`, og Ny spiller giver et nyt id. IP-adressen gemmes ikke (den bruges kun som en kort nøgle, der skifter hver dag, til at bremse spam). Med secret `ADMIN_TOKEN` kan en spiller skjules fra listen (`POST /admin/hide`), se toppen af `worker.js`.
+
+Grænser pr. bane (`max` point, `antal` dyr, `sek` varighed, mindste tid for et godkendt løb):
+
+| Bane | max | antal | sek | mindst |
+| --- | --- | --- | --- | --- |
+| asien1 (øvebane, sat i hånden) | 1000 | 6 | 45 | 32 |
+| asien2 | 1800 | 12 | 124 | 95 |
+| asien3 | 1900 | 13 | 131 | 101 |
+| savanne1 | 2000 | 13 | 133 | 102 |
+| savanne2 | 2000 | 14 | 142 | 110 |
+| savanne3 | 1900 | 14 | 146 | 113 |
+| arktis1 | 2000 | 14 | 141 | 109 |
+| arktis2 | 1800 | 14 | 149 | 115 |
+| arktis3 | 2200 | 15 | 144 | 111 |
+
+Robotten ligger på eller under alle grænser (fx bane 2: 122 sek. og 12 af 12 dyr).
+
+Sådan sættes serveren op (Kasper):
+
+1. Cloudflare > Storage & Databases > D1 > Create. Navn: `fodretid-scores`. Kopiér databasens id.
+2. Åbn databasen > Console, og kør indholdet af `server/schema.sql`.
+3. Sæt id'et ind som `database_id` i `server/wrangler.toml` (pladsholderen `UDFYLD-DATABASE-ID`), og push.
+4. Cloudflare > Workers & Pages > Create > Continue with GitHub > `rapsak5/pixellearning`. Projektnavn: `fodretid-scores` (samme som `name` i `wrangler.toml`). Under Advanced settings sættes Path til `/fodretid/server`. Byggenøglen "julefrokost-scores build token" kan genbruges.
+5. Åbn workerens adresse i browseren. Den skal svare `{"ok":true,"name":"fodretid-scores","db":true}`.
+6. Skriv adressen i `kunde.js`: `scores: 'https://fodretid-scores.<konto>.workers.dev'`, og push.
+
+Test uden Cloudflare: `node tools/test_server.mjs` kører `worker.js` mod en D1-attrap i Node (46 tjek: start, afslut, for hurtigt, for mange point, grimt navn, CORS, toplister, det fælles tal, admin og spam).
+
 ## Gem
 
 `localStorage`, nøgle `fodretid_v1`: `passer` (figur 0 til 3), `valgt`, `prog` (bedste stjerner pr. bane), `dyr` (antal gange hvert dyr er fodret, bruges af dyrebogen), `poter`, `fodret`, `mute`, `ended`.
@@ -90,10 +137,12 @@ cd fodretid
 NODE_PATH=/opt/npm-tools/node_modules node tools/test_play.cjs
 NODE_PATH=/opt/npm-tools/node_modules node tools/test_flow.cjs
 NODE_PATH=/opt/npm-tools/node_modules node tools/test_stemme.cjs
+node tools/test_server.mjs
 ```
 
+* `test_server.mjs`: serveren mod en D1-attrap i Node, 46 tjek (se afsnittet Server).
 * `test_play.cjs`: en robot spiller alle ni baner hurtigere end realtid. Den henter det foder, det næste dyr vil have, undgår lokkekasser og farer og ringer med klokken. Krav: banen gennemføres, robotten får tre stjerner, banen varer 85 til 155 sekunder (øvebanen mindst 45), `tjekBane` er tom, og alt, der blev sagt, er hele replikker fra `indhold.js`. `ONLY=2,5` vælger baner, `BOT=none` lader robotten være helt passiv, `VERBOSE=1` viser hvor hjerter og dyr blev mistet, `JUL=1` tvinger juleudgaven.
-* `test_flow.cjs`: rigtige berøringer på tværs og på højkant, alle regler, profilkort, juleflag, `kunde.js` og en kontrol af `indhold.js` (alle baner har indhold, alle spritenavne findes, vist tekst bruger kun tegn, skrifttypen har, to dyr i en bane får ikke samme foder).
+* `test_flow.cjs`: rigtige berøringer på tværs og på højkant, alle regler, profilkort, juleflag, `kunde.js`, den fælles topscorerliste mod en attrap af serveren (uden `scores` ingen netværkskald, med `scores` sendes start og afslut, det fælles tal vises, og en server, der ikke svarer, stopper intet) og en kontrol af `indhold.js` (alle baner har indhold, alle spritenavne findes, vist tekst bruger kun tegn, skrifttypen har, to dyr i en bane får ikke samme foder).
 * `test_stemme.cjs`: hver replik har en lydfil, alle filer findes, ingen er ubrugte, og en fil kan spilles. Fejler, indtil lyden er produceret.
 
 Testene starter selv en lille webserver med spillets mappe som rod og gemmer skærmbilleder i `tools/shots/` (eller `SHOTS=/sti`).

@@ -2,11 +2,12 @@
 /* Tester skærmene og reglerne med rigtige berøringer i en hovedløs Chrome i mobilstørrelse,
    på tværs og på højkant: startskærm, vælg dyrepasser, kort, øvebane, ét swipe = én sti, klokken,
    hent foder, fodr, nej tak, tom trillebør, fare, quiz, resultat, dyrebog, prøv igen, slutskærm,
-   profilkort (kort tryk på NY sletter intet, hold sletter), juleflag, kunde.js og indholdet i indhold.js.
+   profilkort (kort tryk på NY sletter intet, hold sletter), juleflag, kunde.js, indholdet i indhold.js
+   og den fælles topscorerliste (src/scores.js) mod en attrap af serveren.
 
    Kør:  NODE_PATH=/opt/npm-tools/node_modules node tools/test_flow.cjs
 */
-const { serve, launch, sleep, SHOTS, fs, path } = require('./server.cjs');
+const { serve, launch, scoresAttrap, sleep, SHOTS, fs, path } = require('./server.cjs');
 const STEMME = require('./stemme_hook.cjs'), stemmeLog = {};
 const REPL = require('./replikker.cjs').collect();
 let failed = 0;
@@ -20,7 +21,7 @@ const KEY = 'fodretid_v1';
   const srvL = await serve({ '/kunde.js': "window.KUNDE={navn:'Testhaven',logo:'tools/eksempel-logo.png',praesenterer:null,farver:{}};" });
   const base = `http://127.0.0.1:${srv.address().port}/`, baseK = `http://127.0.0.1:${srvK.address().port}/`, baseL = `http://127.0.0.1:${srvL.address().port}/`;
   const browser = await launch();
-  const errors = [], sagt = new Set();
+  const errors = [], sagt = new Set(), fremmede = [];   /* fremmede: kald til andre adresser end spillets egen */
   const newPage = async (query, vp = { width: 844, height: 390 }, oldSave, b0 = base) => {
     const ctx = await browser.createBrowserContext();
     const page = await ctx.newPage();
@@ -28,6 +29,7 @@ const KEY = 'fodretid_v1';
     if (oldSave) await page.evaluateOnNewDocument((k, s) => { localStorage.setItem(k, s); }, KEY, JSON.stringify(oldSave));
     page.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !/favicon|404/.test(m.text())) errors.push(m.type() + ': ' + m.text()); });
     page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+    page.on('request', (r) => { if (!r.url().startsWith(b0) && !/^(data|blob):/.test(r.url())) fremmede.push(r.url()); });
     page.on('requestfailed', (r) => { if (!/\/lyd\/|favicon/.test(r.url())) errors.push('request: ' + r.url()); });
     await STEMME.attach(page, stemmeLog);
     page.on('response', (r) => { if (r.status() >= 400 && !/favicon/.test(r.url())) errors.push('http ' + r.status() + ': ' + r.url()); });
@@ -292,6 +294,71 @@ const KEY = 'fodretid_v1';
   check('kunde: logo fra kunde.js indlæses og vises på skiltet over porten', await G(page, "!!OD.LOGO&&OD.LOGO.width>0&&OD.KUNDE.navn==='Testhaven'"));
   await shot(page, 'kunde_skilt');
   await closePage(page);
+
+  // ---------- E2: fælles topscorerliste (src/scores.js) ----------
+  /* tæller pixels i feltet til det fælles tal på startskærmen */
+  const talPixels = (page) => ev(page, () => { const d = window.OD.b.getImageData(12, 10, 150, 30).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] < 60 && d[i + 1] < 60 && d[i + 2] < 90) n++; return n; });
+  const venter = (fn, ms = 6000) => new Promise((res) => { const t0 = Date.now(); const k = () => { if (fn()) res(true); else if (Date.now() - t0 > ms) res(false); else setTimeout(k, 40); }; k(); });
+  const slutBane = (page, score, antal) => ev(page, (s, a, f) => { const O = window.OD; O.g.score = s; O.g[f] = a; O.finish(); return !!O.g.result; }, score, antal, 'fed');
+  const SAVE = { passer: 3, valgt: true, prog: { 0: 3 }, dyr: { rpanda: 2 }, poter: 12, fodret: 2, mute: true };
+  page = await newPage('?jul=0', undefined, SAVE);
+  const pix0 = await talPixels(page);
+  await ev(page, () => window.__zoo.start(1)); await waitScr(page, 'play');
+  check('uden scores: banen kan startes og afsluttes som før', await slutBane(page, 900, 9));
+  await sleep(300);
+  check('uden scores: ingen kroge, intet gemt og intet fælles tal', await ev(page, (k) => window.OD.SCORES_URL === '' && window.OD.scores.on === false && !window.OD.onBaneStart && !window.OD.onBaneSlut && !window.OD.titelEkstra && localStorage.getItem(k) === null, 'fodretid_scores'));
+  check('uden scores: ingen netværkskald ud af spillet i hele testen', fremmede.length === 0, fremmede.slice(0, 3).join(' '));
+  await closePage(page);
+
+  const att = await scoresAttrap('dyr');
+  const srvS = await serve({ '/kunde.js': `window.KUNDE={navn:null,logo:null,praesenterer:null,farver:{},scores:'${att.url}'};` });
+  const baseS = `http://127.0.0.1:${srvS.address().port}/`;
+  page = await newPage('?jul=0', undefined, SAVE, baseS);
+  await page.waitForFunction(() => window.OD.scores.total === 1234, { timeout: 5000 }).catch(() => {});
+  await sleep(200);
+  const pix1 = await talPixels(page);
+  check('med scores: det fælles tal hentes fra serveren og vises på startskærmen', (await ev(page, () => window.OD.scores.total)) === 1234 && att.log.some((l) => l.method === 'GET' && l.path === '/total') && pix1 > pix0 + 60, `pixels ${pix0} -> ${pix1}`);
+  await shot(page, 'scores_title');
+  await ev(page, () => window.__zoo.start(1)); await waitScr(page, 'play');
+  await venter(() => att.log.some((l) => l.path === '/run/start'));
+  const st1 = att.log.find((l) => l.path === '/run/start');
+  check('med scores: et løb startes, når banen starter', !!st1 && st1.method === 'POST' && st1.data.level === 'asien2' && /^[a-f0-9]{32}$/.test(st1.data.pid) && Object.keys(st1.data).sort().join() === 'level,pid', JSON.stringify(st1 && st1.data));
+  await slutBane(page, 1500, 12);
+  await venter(() => att.log.some((l) => l.path === '/run/finish'));
+  const fi1 = att.log.find((l) => l.path === '/run/finish');
+  check('med scores: løbet afsluttes ved resultatskærmen med point, antal og stjerner', !!fi1 && fi1.data.run === 'attrap-loeb-00000001' && fi1.data.pid === st1.data.pid && fi1.data.score === 1500 && fi1.data.dyr === 12 && fi1.data.stars >= 1 && fi1.data.stars <= 3 && fi1.data.stars === await ev(page, () => window.OD.g.result.stars), JSON.stringify(fi1 && fi1.data));
+  check('med scores: ingen navne og ingen andre oplysninger sendes', !!fi1 && Object.keys(fi1.data).sort().join() === 'dyr,fig,pid,run,score,stars' && fi1.data.fig === 3, fi1 ? Object.keys(fi1.data).sort().join() : '');
+  await page.waitForFunction(() => window.OD.scores.total === 1246 && window.OD.scores.vent === 0, { timeout: 5000 }).catch(() => {});
+  check('med scores: det fælles tal følger med, når løbet er godkendt', await ev(page, () => window.OD.scores.total === 1246 && window.OD.scores.vent === 0));
+  /* serveren falder ud midt i en bane: resultatet gemmes og sendes, næste gang spillet åbnes */
+  const fejl0 = errors.length;
+  await ev(page, () => window.OD.again()); await sleep(700); await waitScr(page, 'play');
+  await venter(() => att.log.filter((l) => l.path === '/run/start').length === 2);
+  att.ok = false;
+  await slutBane(page, 800, 5);
+  await venter(() => att.log.some((l) => l.path === '/run/finish' && !l.ok));
+  await sleep(300);
+  check('serveren svarer ikke ved mål: spillet viser resultatet, og løbet venter', await ev(page, (k) => !!window.OD.g.result && window.OD.scores.vent === 1 && JSON.parse(localStorage.getItem(k)).vent.length === 1, 'fodretid_scores'));
+  att.ok = true;
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForFunction(() => window.OD && window.OD.scores && window.OD.scores.vent === 0 && window.OD.scores.total === 1251, { timeout: 6000 }).catch(() => {});
+  check('det ventende løb sendes, når serveren svarer igen', att.total === 1251 && await ev(page, () => window.OD.scores.vent === 0 && window.OD.scores.total === 1251), String(att.total));
+  await closePage(page);
+  /* serveren er nede fra start: intet tal, ingen fejl i spillet */
+  att.ok = false;
+  page = await newPage('?jul=0', undefined, SAVE, baseS);
+  await sleep(900);
+  const pix2 = await talPixels(page);
+  check('serveren svarer ikke: intet tal på startskærmen', (await ev(page, () => window.OD.scores.total)) === null && Math.abs(pix2 - pix0) < 30, `pixels ${pix0} -> ${pix2}`);
+  await ev(page, () => window.__zoo.start(1)); await waitScr(page, 'play');
+  await venter(() => att.log.filter((l) => l.path === '/run/start' && !l.ok).length >= 1);
+  check('serveren svarer ikke: banen kan spilles og afsluttes, og intet venter', (await slutBane(page, 700, 4)) && await ev(page, () => window.OD.scores.vent === 0));
+  await sleep(300);
+  const nye = errors.slice(fejl0);
+  check('serveren svarer ikke: kun netværksfejl i konsollen, ingen fejl i spillet', nye.length > 0 && nye.every((e) => /500/.test(e) && !/pageerror/.test(e)), nye.filter((e) => !/500/.test(e)).join(' | '));
+  errors.length = fejl0;
+  await closePage(page);
+  att.srv.close(); srvS.close();
 
   // ---------- F: alt, der blev sagt, står i replikkerne ----------
   const tmp = await newPage('?jul=0');

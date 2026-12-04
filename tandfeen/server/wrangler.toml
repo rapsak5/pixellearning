@@ -1,0 +1,19 @@
+# Cloudflare Worker til topscorerlisten og det fælles tal i Tandfeen.
+# Deploy: Cloudflare > Workers & Pages > Create > Continue with GitHub > rapsak5/pixellearning,
+# projektnavn tandfeen-scores, Path (Advanced settings): /tandfeen/server. Se afsnittet Server i ../README.md.
+# Eller: npx wrangler deploy fra mappen tandfeen/server/.
+name = "tandfeen-scores"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://pixellearning.dk"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tandfeen-scores"
+database_id = "UDFYLD-DATABASE-ID"   # pladsholder: id'et fra D1-databasen tandfeen-scores
+
+# Secret sættes i dashboardet (Settings > Variables and Secrets), ikke her:
+#   ADMIN_TOKEN (mindst 16 tegn). Uden den er admin slået fra.

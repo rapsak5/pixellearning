@@ -87,6 +87,7 @@ OD.screen('title',{
   else{const pu=(t*2|0)%2;btn(254,200,132,104,{icon:'play',isc:6,r:28,fn:contGame});if(pu)rr(b,262,206,116,3,1,'rgba(255,255,255,.5)');hand(356,292+Math.abs(Math.sin(t*4))*-8,3)}
   T(OD.VERSION,W-10,348,{a:'r',c:'#ffffff',o:DARK});
   soundBtn(W-56,10);
+  if(OD.titelEkstra)OD.titelEkstra(t);   /* det fælles tal fra scores.js. Tom uden server */
   if(conf.open)drawConfirm(t)},
  key(k){if(conf.open){if(k==='Escape')closeNew();return}if(k==='Enter'||k===' ')contGame()}
 });

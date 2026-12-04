@@ -1,0 +1,19 @@
+# Cloudflare Worker til topscorerlisten og det fælles tal i Fodretid i Zoo.
+# Deploy: Cloudflare > Workers & Pages > Create > Continue with GitHub > rapsak5/pixellearning,
+# projektnavn fodretid-scores, Path (Advanced settings): /fodretid/server. Se afsnittet Server i ../README.md.
+# Eller: npx wrangler deploy fra mappen fodretid/server/.
+name = "fodretid-scores"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://pixellearning.dk"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fodretid-scores"
+database_id = "UDFYLD-DATABASE-ID"   # pladsholder: id'et fra D1-databasen fodretid-scores
+
+# Secret sættes i dashboardet (Settings > Variables and Secrets), ikke her:
+#   ADMIN_TOKEN (mindst 16 tegn). Uden den er admin slået fra.
