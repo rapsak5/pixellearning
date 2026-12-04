@@ -2,7 +2,7 @@
 
 Pixelspil til mobilen for børn på 3 til 7 år. Du er dyrepasser og skubber en trillebør gennem en zoologisk have, henter foder i kasser og giver det til det dyr, der vil have det. Ren canvas, ingen Phaser og intet build-trin. Kører statisk fra GitHub Pages på `pixellearning.dk/fodretid/`.
 
-Status v1.1 (4/12 2026): kundens logo og navn på skiltet over porten og server til fælles topscorerliste og fælles tal (valgfri, se Server). v1.0 (3/12 2026): hele spillet er bygget. Motor, regler og test af Fable, grafik, replikker, foderdata, quiz og Vidste du af Opus efter `KONTRAKT.md`. 126 replikker læses op af Isabella (`lyd/`, se `lyd/LYDMANUS.md`). Testet i hovedløs Chrome: robotten klarer alle 9 baner med 3 stjerner og fodrer alle dyr, en passiv spiller gennemfører alle 9, test_flow 78 tjek og test_stemme er grønne. Ikke testet: rigtige telefoner, iPhone og Safari, børn. Spillet er hvidmærket: intet zoo-navn og ingen kunde, før `kunde.js` udfyldes.
+Status v1.2 (4/12 2026): Kaspers ønske om mere fart og flere udfordringer. Cirka dobbelt fart, kortere tid til stiskift og flere farer fra bane 2. Nyt: krat, der skal køres uden om, og gæster, der går til side, når klokken ringer (20 point for hver fugl eller gæst, klokken flytter). Potemåleren: ti poter giver et ekstra hjerte (højst fem) og 100 point. Ni dyr pr. bane, banerne tager 80 til 95 sekunder med robotten. Fire nye replikker med Isabella (fz127 til fz130). v1.1 (4/12 2026): kundens logo og navn på skiltet over porten og server til fælles topscorerliste og fælles tal (valgfri, se Server). v1.0 (3/12 2026): hele spillet er bygget. Motor, regler og test af Fable, grafik, replikker, foderdata, quiz og Vidste du af Opus efter `KONTRAKT.md`. 126 replikker læses op af Isabella (`lyd/`, se `lyd/LYDMANUS.md`). Testet i hovedløs Chrome: robotten klarer alle 9 baner med 3 stjerner og fodrer alle dyr, en passiv spiller gennemfører alle 9, test_flow 78 tjek og test_stemme er grønne. Ikke testet: rigtige telefoner, iPhone og Safari, børn. Spillet er hvidmærket: intet zoo-navn og ingen kunde, før `kunde.js` udfyldes.
 
 ## Sådan spilles det
 
@@ -92,16 +92,16 @@ Grænser pr. bane (`max` point, `antal` dyr, `sek` varighed, mindste tid for et 
 | Bane | max | antal | sek | mindst |
 | --- | --- | --- | --- | --- |
 | asien1 (øvebane, sat i hånden) | 1000 | 6 | 45 | 32 |
-| asien2 | 1800 | 12 | 124 | 95 |
-| asien3 | 1900 | 13 | 131 | 101 |
-| savanne1 | 2000 | 13 | 133 | 102 |
-| savanne2 | 2000 | 14 | 142 | 110 |
-| savanne3 | 1900 | 14 | 146 | 113 |
-| arktis1 | 2000 | 14 | 141 | 109 |
-| arktis2 | 1800 | 14 | 149 | 115 |
-| arktis3 | 2200 | 15 | 144 | 111 |
+| asien2 | 2000 | 9 | 84 | 63 |
+| asien3 | 2100 | 9 | 96 | 73 |
+| savanne1 | 1900 | 9 | 93 | 70 |
+| savanne2 | 1900 | 9 | 94 | 71 |
+| savanne3 | 1900 | 9 | 86 | 65 |
+| arktis1 | 1900 | 9 | 93 | 70 |
+| arktis2 | 2100 | 9 | 91 | 69 |
+| arktis3 | 2000 | 9 | 95 | 72 |
 
-Robotten ligger på eller under alle grænser (fx bane 2: 122 sek. og 12 af 12 dyr).
+Robotten ligger på eller under alle grænser (fx bane 2: 82 sek. og 9 af 9 dyr).
 
 Sådan sættes serveren op (Kasper):
 
@@ -141,7 +141,7 @@ node tools/test_server.mjs
 ```
 
 * `test_server.mjs`: serveren mod en D1-attrap i Node, 46 tjek (se afsnittet Server).
-* `test_play.cjs`: en robot spiller alle ni baner hurtigere end realtid. Den henter det foder, det næste dyr vil have, undgår lokkekasser og farer og ringer med klokken. Krav: banen gennemføres, robotten får tre stjerner, banen varer 85 til 155 sekunder (øvebanen mindst 45), `tjekBane` er tom, og alt, der blev sagt, er hele replikker fra `indhold.js`. `ONLY=2,5` vælger baner, `BOT=none` lader robotten være helt passiv, `VERBOSE=1` viser hvor hjerter og dyr blev mistet, `JUL=1` tvinger juleudgaven.
+* `test_play.cjs`: en robot spiller alle ni baner hurtigere end realtid. Den henter det foder, det næste dyr vil have, undgår lokkekasser og farer og ringer med klokken. Krav: banen gennemføres, robotten får tre stjerner, banen varer 60 til 120 sekunder (øvebanen mindst 40), `tjekBane` er tom, og alt, der blev sagt, er hele replikker fra `indhold.js`. `ONLY=2,5` vælger baner, `BOT=none` lader robotten være helt passiv, `VERBOSE=1` viser hvor hjerter og dyr blev mistet, `JUL=1` tvinger juleudgaven.
 * `test_flow.cjs`: rigtige berøringer på tværs og på højkant, alle regler, profilkort, juleflag, `kunde.js`, den fælles topscorerliste mod en attrap af serveren (uden `scores` ingen netværkskald, med `scores` sendes start og afslut, det fælles tal vises, og en server, der ikke svarer, stopper intet) og en kontrol af `indhold.js` (alle baner har indhold, alle spritenavne findes, vist tekst bruger kun tegn, skrifttypen har, to dyr i en bane får ikke samme foder).
 * `test_stemme.cjs`: hver replik har en lydfil, alle filer findes, ingen er ubrugte, og en fil kan spilles. Fejler, indtil lyden er produceret.
 

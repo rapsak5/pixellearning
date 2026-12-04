@@ -30,7 +30,7 @@ OD.theme('arktis1',{
   {speed:.6,w:320,h:16,y:32,make(x){for(let i=0;i<320;i+=11)Z.rock(x,i+5,16,10+(i%4),5+(i%3),['#8a8a92','#aeaeb8','#5a5a66'])}}],
  ground:Z.ground({seed:71,grass:['#b8c0c4','#a8b0b6','#98a2a8'],gprik:['#c8d0d4','#7a848a','#d8dcdc'],tuft:['#7a848a','#c8d0d4'],path:STI_SAND,
   over(x){const r=rng(5);for(let i=0;i<18;i++){const sx=4+(r()*312|0),sy=[8,44,76,110,120][i%5];ell(x,sx,sy,2+r()*2,1.2,'#8a8a92');px(x,sx-1,sy-1,'#c8c8d0')}}}),
- sprites:{hegn:HEGN_STEN}
+ sprites:{hegn:HEGN_STEN,krat:'krat_sne'}
 });
 
 /* ---------- ISHAVET: isflager og isbjerge på havet ---------- */
@@ -40,7 +40,7 @@ OD.theme('arktis2',{
   {speed:.35,w:320,h:16,y:30,make(x){for(const[cx,w]of[[30,30],[130,44],[220,26],[290,22]]){rr(x,cx-w/2,8,w,5,2,'#ffffff');R(x,cx-w/2+1,12,w-2,2,'#a8d4ec');R(x,cx-w/2+3,9,w/3,1,'#e8f6ff')}}}],
  ground:Z.ground(Object.assign({seed:83,path:STI_SNE,
   over(x){for(const fx of[50,180,280]){ell(x,fx,8,10,3,'#ffffff');ell(x,fx+2,9,8,1.6,'#e0eef8')}}},SNE)),
- sprites:{hegn:HEGN_IS}
+ sprites:{hegn:HEGN_IS,krat:'krat_sne'}
 });
 
 /* ---------- ISBJØRNENS KYST: sne, isbjerge og nordlys over havet ---------- */
@@ -55,6 +55,6 @@ OD.theme('arktis3',{
   {speed:.6,w:320,h:16,y:32,make(x){for(let i=0;i<320;i+=18){ell(x,i+9,14,10,4,'#ffffff');ell(x,i+7,13,6,2,'#f4fbff');px(x,i+15,15,'#c8dcec')}}}],
  ground:Z.ground(Object.assign({seed:97,path:STI_SNE,
   over(x){for(const fx of[70,200]){ell(x,fx,118,12,3,'#ffffff');ell(x,fx+3,119,8,1.6,'#d8e8f4')}}},SNE)),
- sprites:{hegn:HEGN_IS}
+ sprites:{hegn:HEGN_IS,krat:'krat_sne'}
 });
 })();

@@ -1,6 +1,6 @@
 {
  "spil": "fodretid",
- "antal": 126,
+ "antal": 130,
  "linjer": [
   {
    "id": "fz001",
@@ -19,616 +19,636 @@
   },
   {
    "id": "fz004",
+   "hvor": "TXT.say.gaest",
+   "tekst": "Der er gæster på stien. Ring med klokken, så går de til side."
+  },
+  {
+   "id": "fz005",
+   "hvor": "TXT.say.krat",
+   "tekst": "Pas på buskene. Kør uden om."
+  },
+  {
+   "id": "fz006",
+   "hvor": "TXT.say.poter",
+   "tekst": "Saml de gyldne poter. Ti poter giver et ekstra hjerte."
+  },
+  {
+   "id": "fz007",
+   "hvor": "TXT.say.poteHjerte",
+   "tekst": "Ti poter! Du får et ekstra hjerte."
+  },
+  {
+   "id": "fz008",
    "hvor": "TXT.say.proevIgen",
    "tekst": "Prøv igen. Du kan godt!"
   },
   {
-   "id": "fz005",
+   "id": "fz009",
    "hvor": "TXT.say.stjerner[1]",
    "tekst": "Bane klaret! Du fik én stjerne."
   },
   {
-   "id": "fz006",
+   "id": "fz010",
    "hvor": "TXT.say.stjerner[2]",
    "tekst": "Bane klaret! Du fik to stjerner."
   },
   {
-   "id": "fz007",
+   "id": "fz011",
    "hvor": "TXT.say.stjerner[3]",
    "tekst": "Bane klaret! Du fik tre stjerner."
   },
   {
-   "id": "fz008",
+   "id": "fz012",
    "hvor": "TXT.say.vidste",
    "tekst": "Vidste du?"
   },
   {
-   "id": "fz009",
+   "id": "fz013",
    "hvor": "TXT.say.nytMaerke",
    "tekst": "Du fik et nyt klistermærke til dyrebogen."
   },
   {
-   "id": "fz010",
+   "id": "fz014",
    "hvor": "TXT.say.vaelg",
    "tekst": "Vælg din dyrepasser. Tryk på den, du bedst kan lide."
   },
   {
-   "id": "fz011",
+   "id": "fz015",
    "hvor": "TXT.say.laast",
    "tekst": "Den bane er låst. Klar banen før den først."
   },
   {
-   "id": "fz012",
+   "id": "fz016",
    "hvor": "TXT.say.kort",
    "tekst": "Vælg en bane."
   },
   {
-   "id": "fz013",
+   "id": "fz017",
    "hvor": "TXT.say.kortStart",
    "tekst": "Tryk på den første bane. Så starter vi."
   },
   {
-   "id": "fz014",
+   "id": "fz018",
    "hvor": "TXT.say.kortSlut",
    "tekst": "Alle dyrene er mætte! Du kan spille banerne igen og samle flere stjerner."
   },
   {
-   "id": "fz015",
+   "id": "fz019",
    "hvor": "TXT.say.slut",
    "tekst": "Alle dyrene er mætte! Tak for hjælpen."
   },
   {
-   "id": "fz016",
+   "id": "fz020",
    "hvor": "TXT.say.ny",
    "tekst": "Vil du starte forfra med en ny dyrepasser? Så bliver dine stjerner og klistermærker slettet. Hold fingeren på den røde knap. Eller tryk tilbage."
   },
   {
-   "id": "fz017",
+   "id": "fz021",
    "hvor": "TXT.say.bog",
    "tekst": "Dyrebogen! Her er de dyr, du har fodret. Tryk på et dyr."
   },
   {
-   "id": "fz018",
+   "id": "fz022",
    "hvor": "TXT.say.bogTom",
    "tekst": "Det dyr har du ikke fodret endnu."
   },
   {
-   "id": "fz019",
+   "id": "fz023",
    "hvor": "TXT.say.tut.intro",
    "tekst": "Klar? Hjælp dyrepasseren med at fodre dyrene."
   },
   {
-   "id": "fz020",
+   "id": "fz024",
    "hvor": "TXT.say.tut.move",
    "tekst": "Stryg op eller ned for at skifte sti."
   },
   {
-   "id": "fz021",
+   "id": "fz025",
    "hvor": "TXT.say.tut.moveKey",
    "tekst": "Brug pil op og pil ned for at skifte sti."
   },
   {
-   "id": "fz022",
+   "id": "fz026",
    "hvor": "TXT.say.tut.hent",
    "tekst": "Kør ind i kassen og hent bambus."
   },
   {
-   "id": "fz023",
+   "id": "fz027",
    "hvor": "TXT.say.tut.fodr",
    "tekst": "Kør hen til den røde panda og giv den bambus."
   },
   {
-   "id": "fz024",
+   "id": "fz028",
    "hvor": "TXT.say.tut.valg",
    "tekst": "Se i boblen. Tigeren vil have kød. Hent det rigtige foder."
   },
   {
-   "id": "fz025",
+   "id": "fz029",
    "hvor": "TXT.say.tut.fare",
    "tekst": "Pas på vandpytterne. Kør uden om."
   },
   {
-   "id": "fz026",
+   "id": "fz030",
    "hvor": "TXT.say.tut.klokke",
    "tekst": "Ænderne står på stien. Tryk på klokken."
   },
   {
-   "id": "fz027",
+   "id": "fz031",
    "hvor": "TXT.say.tut.klokkeKey",
    "tekst": "Ænderne står på stien. Tryk på mellemrum."
   },
   {
-   "id": "fz028",
+   "id": "fz032",
    "hvor": "TXT.say.tut.quiz",
    "tekst": "Kør ind i quizkassen."
   },
   {
-   "id": "fz029",
+   "id": "fz033",
    "hvor": "TXT.say.tut.slut",
    "tekst": "Godt klaret!"
   },
   {
-   "id": "fz030",
+   "id": "fz034",
    "hvor": "PASSERE[0].say",
    "tekst": "Alma."
   },
   {
-   "id": "fz031",
+   "id": "fz035",
    "hvor": "PASSERE[1].say",
    "tekst": "Oskar."
   },
   {
-   "id": "fz032",
+   "id": "fz036",
    "hvor": "PASSERE[2].say",
    "tekst": "Frida."
   },
   {
-   "id": "fz033",
+   "id": "fz037",
    "hvor": "PASSERE[3].say",
    "tekst": "Elias."
   },
   {
-   "id": "fz034",
+   "id": "fz038",
    "hvor": "FODER.bambus.say",
    "tekst": "Bambus."
   },
   {
-   "id": "fz035",
+   "id": "fz039",
    "hvor": "FODER.koed.say",
    "tekst": "Kød."
   },
   {
-   "id": "fz036",
+   "id": "fz040",
    "hvor": "FODER.hoe.say",
    "tekst": "Hø."
   },
   {
-   "id": "fz037",
+   "id": "fz041",
    "hvor": "FODER.blade.say",
    "tekst": "Blade."
   },
   {
-   "id": "fz038",
+   "id": "fz042",
    "hvor": "FODER.groent.say",
    "tekst": "Grøntsager."
   },
   {
-   "id": "fz039",
+   "id": "fz043",
    "hvor": "FODER.insekter.say",
    "tekst": "Insekter."
   },
   {
-   "id": "fz040",
+   "id": "fz044",
    "hvor": "FODER.sild.say",
    "tekst": "Små fisk."
   },
   {
-   "id": "fz041",
+   "id": "fz045",
    "hvor": "FODER.fisk.say",
    "tekst": "Sild."
   },
   {
-   "id": "fz042",
+   "id": "fz046",
    "hvor": "DYR.rpanda.mad[0].sayVil",
    "tekst": "Den røde panda vil have bambus."
   },
   {
-   "id": "fz043",
+   "id": "fz047",
    "hvor": "DYR.rpanda.mad[0].sayTak",
    "tekst": "Mums! Den røde panda spiser bambus."
   },
   {
-   "id": "fz044",
+   "id": "fz048",
    "hvor": "DYR.rpanda.mad[0].sayNej",
    "tekst": "Nej tak. Den røde panda vil have bambus."
   },
   {
-   "id": "fz045",
+   "id": "fz049",
    "hvor": "DYR.rpanda.sayBog",
    "tekst": "Rød panda. Den røde panda spiser mest bambus. Bambus er en slags græs."
   },
   {
-   "id": "fz046",
+   "id": "fz050",
    "hvor": "DYR.tiger.mad[0].sayVil",
    "tekst": "Tigeren vil have kød."
   },
   {
-   "id": "fz047",
+   "id": "fz051",
    "hvor": "DYR.tiger.mad[0].sayTak",
    "tekst": "Mums! Tigeren spiser kød."
   },
   {
-   "id": "fz048",
+   "id": "fz052",
    "hvor": "DYR.tiger.mad[0].sayNej",
    "tekst": "Nej tak. Tigeren vil have kød."
   },
   {
-   "id": "fz049",
+   "id": "fz053",
    "hvor": "DYR.tiger.sayBog",
    "tekst": "Tiger. Tigeren er et rovdyr. I zoo får den kød hver morgen."
   },
   {
-   "id": "fz050",
+   "id": "fz054",
    "hvor": "DYR.elefant.mad[0].sayVil",
    "tekst": "Elefanten vil have hø."
   },
   {
-   "id": "fz051",
+   "id": "fz055",
    "hvor": "DYR.elefant.mad[0].sayTak",
    "tekst": "Mums! Elefanten spiser hø."
   },
   {
-   "id": "fz052",
+   "id": "fz056",
    "hvor": "DYR.elefant.mad[0].sayNej",
    "tekst": "Nej tak. Elefanten vil have hø."
   },
   {
-   "id": "fz053",
+   "id": "fz057",
    "hvor": "DYR.elefant.sayBog",
    "tekst": "Elefant. Elefanten spiser hø, grene og blade og lidt frugt og grønt hver dag."
   },
   {
-   "id": "fz054",
+   "id": "fz058",
    "hvor": "DYR.giraf.mad[0].sayVil",
    "tekst": "Giraffen vil have blade."
   },
   {
-   "id": "fz055",
+   "id": "fz059",
    "hvor": "DYR.giraf.mad[0].sayTak",
    "tekst": "Mums! Giraffen spiser blade."
   },
   {
-   "id": "fz056",
+   "id": "fz060",
    "hvor": "DYR.giraf.mad[0].sayNej",
    "tekst": "Nej tak. Giraffen vil have blade."
   },
   {
-   "id": "fz057",
+   "id": "fz061",
    "hvor": "DYR.giraf.sayBog",
    "tekst": "Giraf. Giraffen spiser blade og grene. Om vinteren får den også hø."
   },
   {
-   "id": "fz058",
+   "id": "fz062",
    "hvor": "DYR.abe.mad[0].sayVil",
    "tekst": "Aben vil have insekter."
   },
   {
-   "id": "fz059",
+   "id": "fz063",
    "hvor": "DYR.abe.mad[0].sayTak",
    "tekst": "Mums! Aben spiser insekter."
   },
   {
-   "id": "fz060",
+   "id": "fz064",
    "hvor": "DYR.abe.mad[0].sayNej",
    "tekst": "Nej tak. Aben vil have insekter."
   },
   {
-   "id": "fz061",
+   "id": "fz065",
    "hvor": "DYR.abe.sayBog",
    "tekst": "Abe. Aber i zoo får mest grøntsager og blade. De kan også få insekter."
   },
   {
-   "id": "fz062",
+   "id": "fz066",
    "hvor": "DYR.flodhest.mad[0].sayVil",
    "tekst": "Flodhesten vil have grøntsager."
   },
   {
-   "id": "fz063",
+   "id": "fz067",
    "hvor": "DYR.flodhest.mad[0].sayTak",
    "tekst": "Mums! Flodhesten spiser grøntsager."
   },
   {
-   "id": "fz064",
+   "id": "fz068",
    "hvor": "DYR.flodhest.mad[0].sayNej",
    "tekst": "Nej tak. Flodhesten vil have grøntsager."
   },
   {
-   "id": "fz065",
+   "id": "fz069",
    "hvor": "DYR.flodhest.sayBog",
    "tekst": "Flodhest. Flodhesten spiser mest hø og græs. Den får også grøntsager."
   },
   {
-   "id": "fz066",
+   "id": "fz070",
    "hvor": "DYR.zebra.mad[0].sayVil",
    "tekst": "Zebraen vil have hø."
   },
   {
-   "id": "fz067",
+   "id": "fz071",
    "hvor": "DYR.zebra.mad[0].sayTak",
    "tekst": "Mums! Zebraen spiser hø."
   },
   {
-   "id": "fz068",
+   "id": "fz072",
    "hvor": "DYR.zebra.mad[0].sayNej",
    "tekst": "Nej tak. Zebraen vil have hø."
   },
   {
-   "id": "fz069",
+   "id": "fz073",
    "hvor": "DYR.zebra.sayBog",
    "tekst": "Zebra. Zebraen spiser mest græs. I zoo får den hø."
   },
   {
-   "id": "fz070",
+   "id": "fz074",
    "hvor": "DYR.pingvin.mad[0].sayVil",
    "tekst": "Pingvinen vil have små fisk."
   },
   {
-   "id": "fz071",
+   "id": "fz075",
    "hvor": "DYR.pingvin.mad[0].sayTak",
    "tekst": "Mums! Pingvinen spiser små fisk."
   },
   {
-   "id": "fz072",
+   "id": "fz076",
    "hvor": "DYR.pingvin.mad[0].sayNej",
    "tekst": "Nej tak. Pingvinen vil have små fisk."
   },
   {
-   "id": "fz073",
+   "id": "fz077",
    "hvor": "DYR.pingvin.sayBog",
    "tekst": "Pingvin. Pingvinen spiser små fisk. Den kan ikke flyve, men den svømmer."
   },
   {
-   "id": "fz074",
+   "id": "fz078",
    "hvor": "DYR.sael.mad[0].sayVil",
    "tekst": "Sælen vil have sild."
   },
   {
-   "id": "fz075",
+   "id": "fz079",
    "hvor": "DYR.sael.mad[0].sayTak",
    "tekst": "Mums! Sælen spiser sild."
   },
   {
-   "id": "fz076",
+   "id": "fz080",
    "hvor": "DYR.sael.mad[0].sayNej",
    "tekst": "Nej tak. Sælen vil have sild."
   },
   {
-   "id": "fz077",
+   "id": "fz081",
    "hvor": "DYR.sael.sayBog",
    "tekst": "Sæl. Sælen spiser fisk som sild og lodde. Knurhårene hjælper den i vandet."
   },
   {
-   "id": "fz078",
+   "id": "fz082",
    "hvor": "DYR.isbjoern.mad[0].sayVil",
    "tekst": "Isbjørnen vil have kød."
   },
   {
-   "id": "fz079",
+   "id": "fz083",
    "hvor": "DYR.isbjoern.mad[0].sayTak",
    "tekst": "Mums! Isbjørnen spiser kød."
   },
   {
-   "id": "fz080",
+   "id": "fz084",
    "hvor": "DYR.isbjoern.mad[0].sayNej",
    "tekst": "Nej tak. Isbjørnen vil have kød."
   },
   {
-   "id": "fz081",
+   "id": "fz085",
    "hvor": "DYR.isbjoern.sayBog",
    "tekst": "Isbjørn. Isbjørnen spiser kød og fisk. Under den lyse pels er huden sort."
   },
   {
-   "id": "fz082",
+   "id": "fz086",
    "hvor": "BANER.asien1.say",
    "tekst": "Hjælp dyrepasseren med at fodre dyrene."
   },
   {
-   "id": "fz083",
+   "id": "fz087",
    "hvor": "BANER.asien1.sayDid",
    "tekst": "Den røde panda har en lille ekstra tommelfinger. Så kan den holde fast i bambus."
   },
   {
-   "id": "fz084",
+   "id": "fz088",
    "hvor": "BANER.asien1.quiz.say",
    "tekst": "Quizkassen! Hvad spiser den røde panda mest? Kød, bambus eller fisk? Tryk på et billede."
   },
   {
-   "id": "fz085",
+   "id": "fz089",
    "hvor": "BANER.asien1.quiz.sayOk",
    "tekst": "Rigtigt! Den røde panda spiser mest bambus. Du får et ekstra hjerte."
   },
   {
-   "id": "fz086",
+   "id": "fz090",
    "hvor": "BANER.asien1.quiz.sayNo",
    "tekst": "Ikke helt. Den røde panda spiser mest bambus."
   },
   {
-   "id": "fz087",
+   "id": "fz091",
    "hvor": "BANER.asien2.say",
    "tekst": "Den røde panda og elefanten er sultne."
   },
   {
-   "id": "fz088",
+   "id": "fz092",
    "hvor": "BANER.asien2.sayDid",
    "tekst": "En elefant har fire store kindtænder. Hver af dem er så stor som en mursten."
   },
   {
-   "id": "fz089",
+   "id": "fz093",
    "hvor": "BANER.asien2.quiz.say",
    "tekst": "Quizkassen! Hvad tager elefanten maden med? Snablen, halen eller øret? Tryk på et billede."
   },
   {
-   "id": "fz090",
+   "id": "fz094",
    "hvor": "BANER.asien2.quiz.sayOk",
    "tekst": "Rigtigt! Elefanten tager maden med snablen. Du får et ekstra hjerte."
   },
   {
-   "id": "fz091",
+   "id": "fz095",
    "hvor": "BANER.asien2.quiz.sayNo",
    "tekst": "Ikke helt. Elefanten tager maden med snablen."
   },
   {
-   "id": "fz092",
+   "id": "fz096",
    "hvor": "BANER.asien3.say",
    "tekst": "Nu er der tre sultne dyr. Se godt efter i boblerne."
   },
   {
-   "id": "fz093",
+   "id": "fz097",
    "hvor": "BANER.asien3.sayDid",
    "tekst": "Nogle gange får tigeren en stor knogle at gnave i. Det holder tænderne skarpe."
   },
   {
-   "id": "fz094",
+   "id": "fz098",
    "hvor": "BANER.asien3.quiz.say",
    "tekst": "Quizkassen! Hvad får tigeren at spise? Hø, banan eller kød? Tryk på et billede."
   },
   {
-   "id": "fz095",
+   "id": "fz099",
    "hvor": "BANER.asien3.quiz.sayOk",
    "tekst": "Rigtigt! Tigeren får kød. Du får et ekstra hjerte."
   },
   {
-   "id": "fz096",
+   "id": "fz100",
    "hvor": "BANER.asien3.quiz.sayNo",
    "tekst": "Ikke helt. Tigeren er et rovdyr. Den får kød."
   },
   {
-   "id": "fz097",
+   "id": "fz101",
    "hvor": "BANER.savanne1.say",
    "tekst": "Velkommen til savannen. Giraffen og zebraen venter."
   },
   {
-   "id": "fz098",
+   "id": "fz102",
    "hvor": "BANER.savanne1.sayDid",
    "tekst": "Om vinteren er der få friske blade i Danmark. Så får giraffer også hø."
   },
   {
-   "id": "fz099",
+   "id": "fz103",
    "hvor": "BANER.savanne1.quiz.say",
    "tekst": "Quizkassen! Hvilken farve har giraffens tunge? Grøn, mørk lilla eller gul? Tryk på et billede."
   },
   {
-   "id": "fz100",
+   "id": "fz104",
    "hvor": "BANER.savanne1.quiz.sayOk",
    "tekst": "Rigtigt! Giraffens tunge er mørk lilla. Du får et ekstra hjerte."
   },
   {
-   "id": "fz101",
+   "id": "fz105",
    "hvor": "BANER.savanne1.quiz.sayNo",
    "tekst": "Ikke helt. Giraffens tunge er mørk lilla."
   },
   {
-   "id": "fz102",
+   "id": "fz106",
    "hvor": "BANER.savanne2.say",
    "tekst": "Ved vandhullet venter aben, flodhesten og giraffen."
   },
   {
-   "id": "fz103",
+   "id": "fz107",
    "hvor": "BANER.savanne2.sayDid",
    "tekst": "Flodhesten laver sin egen olie på huden. Den beskytter mod solen."
   },
   {
-   "id": "fz104",
+   "id": "fz108",
    "hvor": "BANER.savanne2.quiz.say",
    "tekst": "Quizkassen! Hvor er flodhesten om dagen? Oppe i et træ eller i vandet? Tryk på et billede."
   },
   {
-   "id": "fz105",
+   "id": "fz109",
    "hvor": "BANER.savanne2.quiz.sayOk",
    "tekst": "Rigtigt! Flodhesten er i vandet om dagen. Du får et ekstra hjerte."
   },
   {
-   "id": "fz106",
+   "id": "fz110",
    "hvor": "BANER.savanne2.quiz.sayNo",
    "tekst": "Ikke helt. Flodhesten er i vandet om dagen."
   },
   {
-   "id": "fz107",
+   "id": "fz111",
    "hvor": "BANER.savanne3.say",
    "tekst": "Nu er der fire sultne dyr. Hold øje med boblerne."
   },
   {
-   "id": "fz108",
+   "id": "fz112",
    "hvor": "BANER.savanne3.sayDid",
    "tekst": "Grevys zebra har omkring firs striber. De sidder også på manken og ørerne."
   },
   {
-   "id": "fz109",
+   "id": "fz113",
    "hvor": "BANER.savanne3.quiz.say",
    "tekst": "Quizkassen! Hvad spiser zebraen mest? Hø og græs, fisk eller kød? Tryk på et billede."
   },
   {
-   "id": "fz110",
+   "id": "fz114",
    "hvor": "BANER.savanne3.quiz.sayOk",
    "tekst": "Rigtigt! Zebraen spiser mest græs og hø. Du får et ekstra hjerte."
   },
   {
-   "id": "fz111",
+   "id": "fz115",
    "hvor": "BANER.savanne3.quiz.sayNo",
    "tekst": "Ikke helt. Zebraen spiser mest græs og hø."
   },
   {
-   "id": "fz112",
+   "id": "fz116",
    "hvor": "BANER.arktis1.say",
    "tekst": "Her er koldt. Pingvinen og sælen venter på fisk."
   },
   {
-   "id": "fz113",
+   "id": "fz117",
    "hvor": "BANER.arktis1.sayDid",
    "tekst": "Der bor ingen pingviner i Arktis. Pingviner og isbjørne mødes aldrig i naturen."
   },
   {
-   "id": "fz114",
+   "id": "fz118",
    "hvor": "BANER.arktis1.quiz.say",
    "tekst": "Quizkassen! Hvad spiser pingvinen? Bambus, hø eller fisk? Tryk på et billede."
   },
   {
-   "id": "fz115",
+   "id": "fz119",
    "hvor": "BANER.arktis1.quiz.sayOk",
    "tekst": "Rigtigt! Pingvinen spiser fisk. Du får et ekstra hjerte."
   },
   {
-   "id": "fz116",
+   "id": "fz120",
    "hvor": "BANER.arktis1.quiz.sayNo",
    "tekst": "Ikke helt. Pingvinen spiser fisk."
   },
   {
-   "id": "fz117",
+   "id": "fz121",
    "hvor": "BANER.arktis2.say",
    "tekst": "Sælen og isbjørnen er sultne."
   },
   {
-   "id": "fz118",
+   "id": "fz122",
    "hvor": "BANER.arktis2.sayDid",
    "tekst": "Sælen kan blive under vandet i op til en halv time."
   },
   {
-   "id": "fz119",
+   "id": "fz123",
    "hvor": "BANER.arktis2.quiz.say",
    "tekst": "Quizkassen! Hvad hjælper sælen med at finde vej i vandet? Knurhårene eller halen? Tryk på et billede."
   },
   {
-   "id": "fz120",
+   "id": "fz124",
    "hvor": "BANER.arktis2.quiz.sayOk",
    "tekst": "Rigtigt! Sælen finder vej med knurhårene. Du får et ekstra hjerte."
   },
   {
-   "id": "fz121",
+   "id": "fz125",
    "hvor": "BANER.arktis2.quiz.sayNo",
    "tekst": "Ikke helt. Sælen finder vej med knurhårene."
   },
   {
-   "id": "fz122",
+   "id": "fz126",
    "hvor": "BANER.arktis3.say",
    "tekst": "Sidste bane. Alle dyrene ved havet skal have mad."
   },
   {
-   "id": "fz123",
+   "id": "fz127",
    "hvor": "BANER.arktis3.sayDid",
    "tekst": "Isbjørnens pelshår er hule og fyldt med luft. Det hjælper med at holde på varmen."
   },
   {
-   "id": "fz124",
+   "id": "fz128",
    "hvor": "BANER.arktis3.quiz.say",
    "tekst": "Quizkassen! Hvilken farve har isbjørnens hud under pelsen? Hvid, sort eller lyserød? Tryk på et billede."
   },
   {
-   "id": "fz125",
+   "id": "fz129",
    "hvor": "BANER.arktis3.quiz.sayOk",
    "tekst": "Rigtigt! Isbjørnens hud er sort. Du får et ekstra hjerte."
   },
   {
-   "id": "fz126",
+   "id": "fz130",
    "hvor": "BANER.arktis3.quiz.sayNo",
    "tekst": "Ikke helt. Under den lyse pels er isbjørnens hud sort."
   }

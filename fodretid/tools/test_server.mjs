@@ -8,8 +8,8 @@ import worker from '../server/worker.js';
 const ORIGIN = 'https://pixellearning.dk';
 const FELT = 'dyr';   // det, der tælles i banen
 const BANE = 'asien2', BANE2 = 'asien3';   // to almindelige baner
-const OK = { score: 1500, antal: 12, sek: 122 };   // som robotten på BANE (tools/test_play.cjs): 12 dyr og 30 poter
-const FOR_MANGE = { score: 1900, antal: 13 };      // lige over LIMITS for BANE
+const OK = { score: 1500, antal: 9, sek: 82 };   // som robotten på BANE (tools/test_play.cjs) fra v1.2: 9 dyr og 30 poter
+const FOR_MANGE = { score: 2100, antal: 10 };      // lige over LIMITS for BANE
 const NAVNE = { grim: 1200, grim2: 1100, kort: 1000, lang: 900, uden: 800, lasse: 1400 }, GRIM_ANTAL = 8;   // point til spillerne i navnetesten (under OK.score)
 
 const db = new DatabaseSync(':memory:');
@@ -96,12 +96,12 @@ check('afviste løb tæller ikke i det fælles tal', r.data.total === OK.antal, 
   r = await call('POST', '/run/finish', { pid: 'spiller-maja-01', run: b.data.run, score: 500, [FELT]: 5, stars: 2 });
   check('det nyeste løb gælder', r.data.ok && r.data.score === OK.score + 500 && r.data.total === OK.antal + 5, JSON.stringify(r.data));
 }
-r = await play('spiller-maja-01', BANE, { score: 1000, antal: 10, stars: 1 });
-check('bedste point pr. bane gemmes, og alt tæller i det fælles tal', r.data.ok && r.data.best === OK.score && r.data.total === OK.antal + 15, JSON.stringify(r.data));
+r = await play('spiller-maja-01', BANE, { score: 1000, antal: 6, stars: 1 });
+check('bedste point pr. bane gemmes, og alt tæller i det fælles tal', r.data.ok && r.data.best === OK.score && r.data.total === OK.antal + 11, JSON.stringify(r.data));
 
 // navne
 r = await play('spiller-grim-01', BANE, { score: NAVNE.grim, antal: GRIM_ANTAL, name: 'FUCK' });
-check('grimt navn afvises, men løbet tæller', r.data.ok && r.data.name === false && r.data.total === OK.antal + 15 + GRIM_ANTAL, JSON.stringify(r.data));
+check('grimt navn afvises, men løbet tæller', r.data.ok && r.data.name === false && r.data.total === OK.antal + 11 + GRIM_ANTAL, JSON.stringify(r.data));
 r = await play('spiller-grim-02', BANE, { score: NAVNE.grim2, antal: 0, name: 'P1K' });
 check('grimt navn med tal i stedet for bogstaver afvises', r.data.ok && r.data.name === false);
 r = await play('spiller-kort-01', BANE, { score: NAVNE.kort, antal: 0, name: 'A' });
@@ -127,7 +127,7 @@ check('ingen pid sendes ud', !JSON.stringify(t).includes('spiller-'));
 r = await call('GET', '/top?level=findes-ikke');
 check('topliste for ukendt bane afvises', r.status === 400);
 r = await call('GET', '/total');
-check('det fælles tal er summen af alle godkendte løb', r.data.total === OK.antal + 15 + GRIM_ANTAL, String(r.data.total));
+check('det fælles tal er summen af alle godkendte løb', r.data.total === OK.antal + 11 + GRIM_ANTAL, String(r.data.total));
 
 // CORS og adgang
 r = await call('POST', '/run/start', { pid: 'spiller-maja-01', level: BANE }, { Origin: 'https://ond.example' });

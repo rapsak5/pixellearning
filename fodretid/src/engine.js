@@ -9,13 +9,15 @@
      Rigtigt foder til dyret: dyret spiser, point, trillebøren tømmes.
      Forkert foder: "Nej tak", ingen straf, man beholder foderet. Tom trillebør: intet sker.
      Farer koster et hjerte. Nul hjerter: PRØV IGEN fra sidste checkpoint. Aldrig game over.
-     Tap ringer med klokken: fugle foran flytter sig. Kort pause før næste ring.
+     Tap ringer med klokken: fugle foran flytter sig, og gæster går til side (+20 point hver). Kort pause før næste ring.
+     Krat står fast og skal køres uden om.
+     Poter fylder potemåleren. Ti poter giver et ekstra hjerte (højst fem) og 100 point.
    ============================================================ */
 (()=>{'use strict';
 const OD=window.OD;
 const {W,H,AW,AH,a,b,R,rr,mod,clamp,rng,draw,DARK,YEL,GOLD,GREEN,RED,T,P,frame,icon,ic,Z,btn,measure,wrap,st,save,sfx,say,sayIdle,voiceOK,nm,go,blit,OX,SPAWN_X,K}=OD;
 const S=n=>OD.S(n,g&&g.T);
-const LY=[78,110,142],PATH_Y=46,KX=OX-30,BELL_CD=2.5,BELL_R=190,FOOD_IN=[0,22];
+const LY=[78,110,142],PATH_Y=46,KX=OX-30,BELL_CD=1.3,BELL_R=190,FOOD_IN=[0,22];
 const TITLE_W={c:'#ffffff',o:'#151a3c',ow:3,sh:3,b:2};
 const TX=()=>OD.TXT;
 let g=null;
@@ -31,7 +33,7 @@ function themeCache(Th){if(Th._c)return Th._c;const c={};
 function newGame(li){const L=OD.LEVELS[li],Th=OD.THEMES[L.theme||L.id]||OD.pladsTema(L.w,L.n),W0=OD.VERDENER[L.w];
  OD.baneLister(L);
  g={li,L,B:OD.BANER[L.id]||{},T:Th,col:Th.col||W0.col,t:0,dist:0,spd:L.speed[0],lane:1,y:LY[1],hearts:3,blink:0,inv:0,
-  carry:null,carryT:9,fed:0,poter:0,score:0,objs:[],parts:[],floats:[],bellCd:0,ringT:0,walk:0,
+  carry:null,carryT:9,fed:0,poter:0,poteM:0,poteT:0,tips:[],tipT:0,tip:null,score:0,objs:[],parts:[],floats:[],bellCd:0,ringT:0,walk:0,
   quiz:null,result:null,retry:null,toast:'',toastT:0,lost:0,exitX:0,shake:0,
   rnd:rng((L.seed||1)*101+7),phase:'intro',phaseT:0,guideT:0,progress:0,easyN:0,ai:0,
   tot:{dyr:0,pote:0},fedIds:{},seen:{},saidFugl:false};
@@ -42,7 +44,7 @@ function newGame(li){const L=OD.LEVELS[li],Th=OD.THEMES[L.theme||L.id]||OD.plads
   say(TX().say.klar+' '+(g.B.say||''))}
  if(OD.onBaneStart)OD.onBaneStart(g);   /* krog til den fælles topscorerliste (scores.js). Tom uden server */
  return g}
-function snap(x,dist){return{x,dist,fed:g.fed,poter:g.poter,score:g.score,carry:g.carry,fedIds:Object.assign({},g.fedIds),ai:g.ai,tries:0}}
+function snap(x,dist){return{x,dist,fed:g.fed,poter:g.poter,poteM:g.poteM,score:g.score,carry:g.carry,fedIds:Object.assign({},g.fedIds),ai:g.ai,tries:0}}
 
 /* ---------- mission: dyr fodret ---------- */
 function mission(){const tot=Math.max(1,g.tot.dyr),goal=Math.max(1,Math.ceil(OD.MAAL*tot));
@@ -57,8 +59,8 @@ function floatTxt(x,y,s,c){g.floats.push({x,y,s,c:c||YEL,t:0})}
 function mkFood(f,lane,x){const s=S('kasse');return{k:'food',f,x,y:LY[lane],w:s.width,h:s.height,lane}}
 function mkAnimal(an,f,lane,x,src){const D=OD.DYR[an],s=S('a_'+an);const M=D.mad.find(m=>m.f===f)||D.mad[0];
  return{k:'animal',a:an,f:M.f,D,M,x,y:LY[lane],w:Math.max(24,s.width),h:s.height,lane,state:'vent',sT:0,src}}
-function mkHaz(type,lane,x,vx,from){const d=OD.HAZ[type]||{},s=S(d.spr||type);
- return{k:'haz',type,d,x,y:LY[from==null?lane:from],lane,w:s.width,h:s.height,ph:g.rnd()*6,vx:vx||0,bird:!!d.bird,bob:d.move==='bob',flat:!!d.flat,from:from==null?null:from,up:0}}
+function mkHaz(type,lane,x,vx,from){const d=OD.HAZ[type]||{},spr=d.vars?d.vars[g.rnd()*d.vars.length|0]:(d.spr||type),s=S(spr);
+ return{k:'haz',type,d,spr,side:!!d.side,x,y:LY[from==null?lane:from],lane,w:s.width,h:s.height,ph:g.rnd()*6,vx:vx||0,bird:!!d.bird,bob:d.move==='bob',flat:!!d.flat,from:from==null?null:from,up:0}}
 function mkPote(lane,x){return{k:'pote',x,y:LY[lane],w:9,h:9,lane,ph:x*.1}}
 function mkQuiz(lane,x,qid){return{k:'quiz',x,y:LY[lane],w:16,h:16,lane,qid}}
 function spawn(s){const x=SPAWN_X-(g.dist-s.at);let o=null;
@@ -66,12 +68,16 @@ function spawn(s){const x=SPAWN_X-(g.dist-s.at);let o=null;
  else if(s.k==='animal'){if(s.done)return;o=mkAnimal(s.a,s.f,s.lane,x,s)}
  else if(s.k==='haz'){if(g.cp.tries>=4||(g.cp.tries>=2&&(g.easyN++%2)))return;   /* hjælp: efter to forsøg samme sted udgår hver anden fare, efter fire udgår alle til næste checkpoint */
   o=mkHaz(s.type,s.lane,x,s.vx,s.from);
-  if(o.bird&&!g.saidFugl){g.saidFugl=true;g.fuglT=6;say(TX().say.fugl)}}
- else if(s.k==='pote')o=mkPote(s.lane,x);
+  if(o.side)tipOnce('gaest');else if(o.bird){if(!g.saidFugl){g.saidFugl=true;g.fuglT=6;say(TX().say.fugl)}}else if(o.type==='krat')tipOnce('krat')}
+ else if(s.k==='pote'){o=mkPote(s.lane,x);tipOnce('poter')}
  else if(s.k==='quiz'){if(g.quizDone)return;o=mkQuiz(s.lane,x,s.qid)}
  else if(s.k==='cp')o={k:'cp',x,wx:s.x,w:14,h:26};
  if(o)g.objs.push(o)}
 
+/* v1.2: korte billedinstruktioner første gang, noget nyt dukker op i en bane (gæster, krat, poter). Én ad gangen */
+const TIPS={gaest:()=>['gaest0','>','klokkeIkon'],krat:()=>['!'+((g.T.sprites&&g.T.sprites.krat)||'krat'),'heart'],poter:()=>['pote','pote','pote','>','heart']};
+function tipOnce(k){if(g.tut||g.seen['tip_'+k])return;g.seen['tip_'+k]=true;g.tips.push(k)}
+function runTips(dt){if(g.tipT>0){g.tipT-=dt;if(g.tipT<=0)g.tip=null;return}if(g.guideT>0||g.fuglT>0||!g.tips.length)return;g.tip=g.tips.shift();g.tipT=5.5;say(TX().say[g.tip])}
 /* man tager én kasse pr. række: de andre kasser i samme række lukker, så et hurtigt swipe bagefter ikke bytter foderet */
 function pickFood(o){if(o.taken)return;o.taken=true;o.takenT=0;for(const q of g.objs)if(q.k==='food'&&q!==o&&Math.abs(q.x-o.x)<8){q.taken=true;q.takenT=9;q.lukket=true}const was=g.carry;g.carry=o.f;g.carryT=0;sfx.pick();spark(OX+12,g.y-16,'#fff0a0',6);
  const F=OD.FODER[o.f];if(F&&was!==o.f)sayIdle(F.say);if(g.tut)g.tut.onPick(o)}
@@ -83,13 +89,13 @@ function hurt(o){if(g.inv>0)return;g.hearts--;g.lost++;g.inv=1.8;g.blink=1.8;g.s
 function clearHaz(){for(const h of g.objs)if(h.k==='haz'){if(h.flat)h.dead=true;else h.fly=true}}
 /* ingen hård game over: hjerterne fyldes, og man starter fra sidste checkpoint */
 function restore(){const c=g.cp;c.tries++;g.retry=null;g.hearts=3;g.objs=[];g.dist=c.dist;g.si=0;g.easyN=0;
- g.fed=c.fed;g.poter=c.poter;g.score=c.score;g.carry=c.carry;g.fedIds=Object.assign({},c.fedIds);g.inv=1.5;g.blink=1.5;g.ai=c.ai;
+ g.fed=c.fed;g.poter=c.poter;g.poteM=c.poteM|0;g.score=c.score;g.carry=c.carry;g.fedIds=Object.assign({},c.fedIds);g.inv=1.5;g.blink=1.5;g.ai=c.ai;
  for(const s of g.spawns)if(s.x>c.x){s.done=false;s.got=false}}
 
 function laneMove(d){if(!playing()||g.phase==='out'||g.retry)return;if(g.tut&&!g.tut.canMove())return;const n=clamp(g.lane+d,0,2);if(n!==g.lane){g.lane=n;if(g.tut)g.tut.onLane(n);sfx.move()}}
 /* klokken: fugle foran flytter sig. Virker altid, men holder en kort pause bagefter */
 function ring(){if(!playing()||g.retry||g.phase==='out'||g.bellCd>0)return false;if(g.tut&&!g.tut.canRing())return false;g.bellCd=BELL_CD;g.ringT=.7;sfx.bell();let n=0;
- for(const o of g.objs)if(o.k==='haz'&&o.bird&&!o.fly&&o.x+o.w>OX-10&&o.x<OX+BELL_R){o.fly=true;n++}
+ for(const o of g.objs)if(o.k==='haz'&&o.bird&&!o.fly&&o.x+o.w>OX-10&&o.x<OX+BELL_R){o.fly=true;n++;if(!g.tut){g.score+=20;floatTxt(o.x+o.w/2-6,o.y-o.h-6,'+20',GOLD)}}
  if(n)sfx.flap();if(g.tut)g.tut.onRing(n);return true}
 function openQuiz(){if(!g.B.quiz)return;g.quiz={pick:-1,done:false,t:0};g.quizDone=true;sfx.ui();say(g.B.quiz.say)}
 function answer(i){const q=g.quiz,Q=g.B.quiz;if(!q||q.done||i<0||i>=Q.a.length)return;q.pick=i;q.done=true;q.right=i===Q.ok;if(q.right){g.hearts=Math.min(5,g.hearts+1);g.score+=100;sfx.ok();say(Q.sayOk)}else{sfx.nej();say(Q.sayNo)}}
@@ -105,8 +111,11 @@ function backToMap(){st.sel=Math.min(8,g?g.li:0);go('map')}
 function again(){const li=g.li;go('play',()=>newGame(li))}
 function next(){if(g.li>=8){go('end');return}const li=g.li+1;st.sel=li;go('play',()=>newGame(li))}
 
+/* ti poter: et ekstra hjerte (højst fem) og 100 point. Måleren starter forfra */
+function poteFuld(){g.poteM=0;g.score+=100;floatTxt(OX-4,g.y-34,'+100',GOLD);spark(OX+12,g.y-16,GOLD,16);sfx.ok();
+ if(g.hearts<5){g.hearts++;g.heartT=1.2;praise(TX().vis.toast.hjerte)}else praise(TX().vis.toast.flot);say(TX().say.poteHjerte)}
 /* ---------- opdatering ---------- */
-function runLevel(dt){g.phaseT+=dt;if(g.guideT>0)g.guideT-=dt;
+function runLevel(dt){g.phaseT+=dt;if(g.guideT>0)g.guideT-=dt;if(g.phase==='run')runTips(dt);
  if(g.phase==='intro'){if(g.phaseT>3){g.phase='run';g.phaseT=0;g.guideT=7;say(TX().say.mission)}}
  if(g.phase==='out'){if(g.phaseT>.3)g.exitX+=dt*110;if(g.phaseT>2.4){finish();return false}return}
  while(g.si<g.spawns.length&&g.dist>=g.spawns[g.si].at){const s=g.spawns[g.si++];if(s.x>g.cp.x)spawn(s)}
@@ -115,7 +124,7 @@ function runLevel(dt){g.phaseT+=dt;if(g.guideT>0)g.guideT-=dt;
 
 function update(dt){
  if(!g)return;if(g.paused||g.quiz||g.result){if(g.quiz)g.quiz.t+=dt;if(g.result)g.result.t+=dt;return}
- g.t+=dt;if(g.inv>0)g.inv-=dt;if(g.blink>0)g.blink-=dt;if(g.toastT>0)g.toastT-=dt;if(g.shake>0)g.shake-=dt;if(g.bellCd>0)g.bellCd-=dt;if(g.ringT>0)g.ringT-=dt;if(g.fuglT>0)g.fuglT-=dt;g.carryT+=dt;
+ g.t+=dt;if(g.inv>0)g.inv-=dt;if(g.blink>0)g.blink-=dt;if(g.toastT>0)g.toastT-=dt;if(g.shake>0)g.shake-=dt;if(g.bellCd>0)g.bellCd-=dt;if(g.ringT>0)g.ringT-=dt;if(g.fuglT>0)g.fuglT-=dt;if(g.poteT>0)g.poteT-=dt;if(g.heartT>0)g.heartT-=dt;g.carryT+=dt;
  if(g.retry){g.retry.t+=dt;if(g.retry.t>1.6)restore();return}
  const target=g.tut?g.tut.speed():g.phase==='out'?90:OD.speedAt(g.L,g.dist,g.endX);
  g.spd+=(target-g.spd)*Math.min(1,dt*3);
@@ -124,6 +133,7 @@ function update(dt){
  if(g.tut){if(g.tut.update(dt)===false)return}else if(runLevel(dt)===false)return;
  const k0=OX-8,k1=OX+20;
  for(const o of g.objs){
+  if(o.fly&&o.side){o.x-=dx;o.ft=(o.ft||0)+dt;o.sy=(o.lane===0?-1:o.lane===2?1:(o.ph>3?1:-1))*Math.min(40,o.ft*90);if(o.ft>.6)o.dead=true;continue}   /* gæsten træder til side og forsvinder */
   if(o.fly){o.x+=dt*50;o.up+=dt*110;if(o.up>150)o.dead=true;continue}
   o.x-=dx+(o.vx||0)*dt;
   if(o.x+o.w<-30){o.dead=true;continue}
@@ -139,7 +149,7 @@ function update(dt){
   if(o.x-pd<k1&&o.x+o.w+pd>k0&&Math.abs(g.y-o.y)<10){
    if(o.k==='animal'){if(o.state!=='glad'&&g.carry){if(g.carry===o.f)feed(o);else nejTak(o)}}
    else if(o.k==='haz')hurt(o);
-   else if(o.k==='pote'){o.dead=true;g.poter++;g.score+=10;spark(o.x+4,o.y-8,GOLD,5);sfx.pote()}
+   else if(o.k==='pote'){o.dead=true;g.poter++;g.score+=10;spark(o.x+4,o.y-8,GOLD,5);sfx.pote();g.poteT=.4;if(!g.tut&&++g.poteM>=10)poteFuld()}
    else if(o.k==='quiz'){for(const q of g.objs)if(q.k==='quiz')q.dead=true;spark(o.x+8,o.y-8,YEL,10);openQuiz()}}
  }
  g.objs=g.objs.filter(o=>!o.dead);
@@ -175,10 +185,14 @@ function drawAnimal(o,t,isNext){const st8=o.state,base='a_'+o.a;let name=st8==='
 function drawObj(o,t){const x=Math.round(o.x);
  if(o.k==='food'){const s=S('kasse');if(o.lukket)a.globalAlpha=.55;drawFoodAt(a,o.f,x+s.width/2,o.y-s.height+5+(o.taken&&o.takenT<.3?-Math.round(o.takenT*20):0));a.drawImage(s,x,Math.round(o.y-s.height));a.globalAlpha=1;
   if(!o.taken&&g.wantF===o.f&&g.carry!==o.f&&(t*3|0)%2){R(a,x+s.width/2-1,o.y-s.height-18,2,4,YEL);R(a,x+s.width/2-2,o.y-s.height-14,4,1,YEL);R(a,x+s.width/2-1,o.y-s.height-13,2,1,YEL)}}
- else if(o.k==='haz'){const d=o.d,base=d.spr||o.type;let name=base;
+ else if(o.k==='haz'){const d=o.d,base=o.spr||d.spr||o.type;let name=base;
   if(o.fly)name=OD.has(base+'_flyv')?base+'_flyv':base+'_b';else if(!o.flat&&(t*6+o.ph|0)%2)name=base+'_b';if(!OD.has(name))name=base;
-  const s=S(name);let y=o.y-s.height;if(o.bob)y+=-9+Math.round(Math.sin(t*3+o.ph)*2);if(o.fly)y-=o.up;if(o.flat)y+=2;
-  a.drawImage(s,x,Math.round(y))}
+  if(o.side&&o.fly)name=base;
+  const s=S(name);let y=o.y-s.height;if(o.bob)y+=-9+Math.round(Math.sin(t*3+o.ph)*2);if(o.fly&&!o.side)y-=o.up;if(o.flat)y+=2;if(o.sy)y+=o.sy;
+  if(o.side&&o.fly)a.globalAlpha=Math.max(0,1-o.ft/.6);
+  a.drawImage(s,x,Math.round(y));
+  if(OD.XMAS&&o.side){const A=OD.ANKER[base]||{},h=S('xmasHatS');if(A.hue)a.drawImage(h,x+A.hue[0]-(h.width>>1),Math.round(y)+A.hue[1]-h.height+1)}
+  a.globalAlpha=1}
  else if(o.k==='pote'){const s=S('pote');a.drawImage(s,x,Math.round(o.y-s.height-5+Math.sin(t*3+o.ph)*1.5))}
  else if(o.k==='quiz'){const s=S('quiz');a.drawImage(s,x,Math.round(o.y-s.height-4+Math.sin(t*3)*2))}
  else if(o.k==='cp'){const s=S(o.hit?'skilt_ok':'skilt');a.drawImage(s,x,PATH_Y+4-s.height+14)}}
@@ -216,13 +230,16 @@ function drawOrder(){const nx=nextAnimal(),ok=nx&&g.carry===nx.f,x0=206,w=228;
   if(voiceOK()){ic('sound',x0+w-28,10,1,'#c8d2f0');Z(x0,0,w,42,()=>{const D=OD.DYR[nx.a],M=D&&D.mad.find(m=>m.f===nx.f);if(M)say(M.sayVil)})}}
  else b.drawImage(S('star'),x0+150,9,22,22)}
 function drawHUD(){const L=g.L,W0=OD.VERDENER[L.w];
- for(let i=0;i<Math.max(3,g.hearts);i++)b.drawImage(i<g.hearts?S('heart'):S('heartOff'),12+i*24,9,18,16);
+ for(let i=0;i<Math.max(3,g.hearts);i++){const pop=g.heartT>0&&i===g.hearts-1?Math.round(Math.sin(g.heartT*12)*3+3):0;b.drawImage(i<g.hearts?S('heart'):S('heartOff'),12+i*24-pop,9-pop,18+pop*2,16+pop*2)}
  drawOrder();
  T(String(g.score).padStart(5,'0'),W-42,10,{s:2,a:'r',o:DARK});
  frame(W-34,6,28,24,DARK,'#2c3a6c',8);R(b,W-25,12,3,12,'#fff');R(b,W-18,12,3,12,'#fff');Z(W-46,0,46,40,()=>{g.paused=true;sfx.ui()});
  /* dyr fodret: ikon, måler og tal */
  const m=mission();P(6,32,138,22,'rgba(18,26,56,.8)',8);sprFit(S('skaal'),9,34,18);bar(32,36,62,14,m.count/m.tot,m.ok?GREEN:g.col);T(m.count+'/'+m.tot,100,39,{c:m.ok?GREEN:'#fff'});
  if(g.tut)return;
+ /* potemåleren: ti prikker, og et hjerte for enden. Fuld måler giver et ekstra hjerte */
+ {const y=57,pu=g.poteT>0?1:0;P(6,y,138,20,'rgba(18,26,56,.8)',8);const ps=S('pote');b.drawImage(ps,10-pu,y+2-pu,ps.width*2+pu*2,ps.height*2+pu*2);
+  for(let i=0;i<10;i++)rr(b,32+i*8,y+7,6,6,2,i<g.poteM?GOLD:'#3e4a80');b.drawImage(S(g.hearts<5?'heart':'star'),114,y+3,18,g.hearts<5?16:18)}
  /* hvor langt man er, med checkpoints */
  const bx=450,bw=96;rr(b,bx-14,29,bw+18,13,6,'rgba(18,26,56,.8)');rr(b,bx,34,bw,4,2,'rgba(255,255,255,.3)');const pr=clamp(g.dist/g.endX,0,1);rr(b,bx,34,Math.max(2,Math.round(bw*pr)),4,2,YEL);
  for(const cx of g.built.cps)R(b,bx+Math.round(bw*cx/g.endX),33,2,6,'#fff');
@@ -243,7 +260,8 @@ function guideBox(tokens,txt,sayTxt){const GAP=12;let iw=-GAP;for(const tk of to
  if(voiceOK()&&sayTxt){const bx=px-50;rr(b,bx,py+11,44,34,11,'rgba(18,26,56,.92)');ic('sound',bx+8,py+16,2,'#fff');Z(bx-4,py+4,52,48,()=>say(sayTxt))}}
 function drawGuide(){if(g.phase!=='run')return;
  if(g.guideT>0){b.globalAlpha=clamp(Math.min(g.guideT*2,(7-g.guideT)*3),0,1);const d=g.L._dyr[0];guideBox(['f_'+d.f,'>','i_'+d.a,'heart'],TX().vis.mission,TX().say.mission);b.globalAlpha=1}
- else if(g.fuglT>0){b.globalAlpha=clamp(Math.min(g.fuglT*2,(6-g.fuglT)*3),0,1);const hz=Object.values(g.L.haz||{}).find(n=>(OD.HAZ[n]||{}).bird)||'and';guideBox([hz,'>','klokkeIkon'],TX().vis.fugl,TX().say.fugl);b.globalAlpha=1}}
+ else if(g.fuglT>0){b.globalAlpha=clamp(Math.min(g.fuglT*2,(6-g.fuglT)*3),0,1);const hz=Object.values(g.L.haz||{}).find(n=>{const d=OD.HAZ[n]||{};return d.bird&&!d.side})||'and';guideBox([hz,'>','klokkeIkon'],TX().vis.fugl,TX().say.fugl);b.globalAlpha=1}
+ else if(g.tip){b.globalAlpha=clamp(Math.min(g.tipT*2,(5.5-g.tipT)*3),0,1);guideBox(TIPS[g.tip](),TX().vis[g.tip],TX().say[g.tip]);b.globalAlpha=1}}
 function drawUI(t){const L=g.L;
  /* de tre stier */
  LY.forEach((ly,i)=>{const c=i===g.lane?YEL:'rgba(255,255,255,.85)';for(let k=0;k<6;k++)R(b,4+k,ly*2-22+k,1,12-k*2,c)});

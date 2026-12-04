@@ -10,7 +10,7 @@ const OD=window.OD;
 const {W,b,R,rr,measure,T,P,ic,Z,DARK,YEL,GREEN,sfx,say,voiceOK,isTouch,LY,OX,AW}=OD;
 const STEP=['intro','move','hent','fodr','valg','fare','klokke','quiz','slut'];
 const TITLE_W={c:'#ffffff',o:'#151a3c',ow:3,sh:3,b:2};
-const FART=44;
+const FART=60;
 
 OD.TUTORIALS.oeve=g=>{
  const L=g.L,d0=L._dyr[0],d1=L._dyr[1]||L._dyr[0],hz=L.haz||{},PYT=hz.x||'pyt',FUGL=hz.y||'and';

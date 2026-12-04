@@ -128,3 +128,7 @@ Stemme: Isabella (ElevenLabs, voice_id gIfqD5jrnhkFu8ENVbXC, model eleven_v4). 1
 * **fz124.mp3** Quizkassen! Hvilken farve har isbjørnens hud under pelsen? Hvid, sort eller lyserød? Tryk på et billede.
 * **fz125.mp3** Rigtigt! Isbjørnens hud er sort. Du får et ekstra hjerte.
 * **fz126.mp3** Ikke helt. Under den lyse pels er isbjørnens hud sort.
+* **fz127.mp3** Der er gæster på stien. Ring med klokken, så går de til side.
+* **fz128.mp3** Pas på buskene. Kør uden om.
+* **fz129.mp3** Saml de gyldne poter. Ti poter giver et ekstra hjerte.
+* **fz130.mp3** Ti poter! Du får et ekstra hjerte.

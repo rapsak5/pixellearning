@@ -29,21 +29,21 @@ const NAME_MIN = 2;
 const NAME_MAX = 12;
 
 // Regnet ud af tools/limits.mjs ud fra banerne i src/levels.js. Robotten (tools/test_play.cjs) ligger under alle grænser.
-// max:   højeste point banen kan give (alle dyr fodret, alle poter samlet, quiz rigtig) plus 10% luft.
+// max:   højeste point banen kan give (alle dyr fodret, alle poter samlet, fulde potemålere, alle fugle og gæster ringet væk, quiz rigtig) plus 10% luft.
 // antal: antal dyr i banen. Flere kan ikke fodres.
 // sek:   hvor mange sekunder banen tager. Et løb skal mindst tage 80% af det.
 // Øvebanen (asien1) er et script og er sat i hånden med god luft.
 const LIMITS = {
   asien1: { max: 1000, antal: 6, sek: 45 },
-  asien2: { max: 1800, antal: 12, sek: 124 },
-  asien3: { max: 1900, antal: 13, sek: 131 },
-  savanne1: { max: 2000, antal: 13, sek: 133 },
-  savanne2: { max: 2000, antal: 14, sek: 142 },
-  savanne3: { max: 1900, antal: 14, sek: 146 },
-  arktis1: { max: 2000, antal: 14, sek: 141 },
-  arktis2: { max: 1800, antal: 14, sek: 149 },
-  arktis3: { max: 2200, antal: 15, sek: 144 }
-};
+  asien2: { max: 2000, antal: 9, sek: 84 },
+  asien3: { max: 2100, antal: 9, sek: 96 },
+  savanne1: { max: 1900, antal: 9, sek: 93 },
+  savanne2: { max: 1900, antal: 9, sek: 94 },
+  savanne3: { max: 1900, antal: 9, sek: 86 },
+  arktis1: { max: 1900, antal: 9, sek: 93 },
+  arktis2: { max: 2100, antal: 9, sek: 91 },
+  arktis3: { max: 2000, antal: 9, sek: 95 }
+}
 const MIN_SHARE = 0.8;
 const RUN_TTL = 2 * 3600 * 1000;
 

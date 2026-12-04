@@ -234,3 +234,4 @@ Regler for replikkerne:
 
 * 3/12 2026: første udgave, skrevet før motoren.
 * 3/12 2026: rettet efter motoren blev bygget: størrelser gælder det færdige canvas med omrids, hegnet står bag dyret, quizkassen ligger på alle tre stier, dyrebogens tekst må være 2 linjer a 60 tegn, friområder på baggrundene er målt efter de færdige skærme, og listen over banernes dyr og farer er tilføjet.
+* 4/12 2026 (v1.2): nye farer `krat` (står fast, temaerne i Savannen og Arktis bruger `krat_sav` og `krat_sne`) og `gaest` (tre gæster `gaest0` til `gaest2` med gangbillede `_b`, går til side, når klokken ringer). Tegnet af Opus i `art.js`. Fire nye replikker i `OD.TXT.say`: `gaest`, `krat`, `poter` og `poteHjerte`.

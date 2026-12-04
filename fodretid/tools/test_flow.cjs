@@ -97,7 +97,7 @@ const KEY = 'fodretid_v1';
   await shot(page, 'tutorial_move');
   await tap(page, 300, 200, 120);
   const cd1 = await G(page, 'g.bellCd');
-  check('tap ringer med klokken', cd1 > 2);
+  check('tap ringer med klokken', cd1 > 1);
   await tap(page, 300, 200, 120);
   check('klokken holder en kort pause før næste ring', (await G(page, 'g.bellCd')) < cd1);
   check('tap flytter ikke dyrepasseren', (await G(page, 'g.lane')) === 2);
@@ -217,7 +217,7 @@ const KEY = 'fodretid_v1';
     const vis = (v, hvor) => { if (typeof v === 'string') glyph(v, hvor); else if (v && typeof v === 'object') for (const k in v) vis(v[k], hvor + '.' + k); }; vis(O.TXT.vis, 'TXT.vis');
     return { fejl, sek, ok3: new Set(O.LEVELS.map((L) => (O.BANER[L.id] || {}).quiz ? O.BANER[L.id].quiz.ok : -1)).size }; });
   check('indhold.js: alle baner, dyr, foder, quizzer og sprites hænger sammen', ind.fejl.length === 0, ind.fejl.length ? '\n     ' + ind.fejl.join('\n     ') : '');
-  check('alle byggede baner varer 1,5 til 2,5 minut', ind.sek.every((s) => s >= 85 && s <= 150), ind.sek.join(' '));
+  check('alle byggede baner varer 1 til 2 minutter (v1.2)', ind.sek.every((s) => s >= 60 && s <= 120), ind.sek.join(' '));
   check('det rigtige quizsvar står forskellige steder', ind.ok3 >= 2);
   const streg = REPL.linjer.filter((l) => /[–—]| - /.test(l.tekst));
   check('ingen tankestreger i replikkerne', streg.length === 0, streg.map((l) => l.hvor).join(', '));
@@ -293,6 +293,27 @@ const KEY = 'fodretid_v1';
   await page.waitForFunction(() => !!window.OD.LOGO, { timeout: 5000 }).catch(() => {});
   check('kunde: logo fra kunde.js indlæses og vises på skiltet over porten', await G(page, "!!OD.LOGO&&OD.LOGO.width>0&&OD.KUNDE.navn==='Testhaven'"));
   await shot(page, 'kunde_skilt');
+  await closePage(page);
+
+  // ---------- E1: v1.2 potemåler, krat og gæster ----------
+  page = await newPage('?jul=0', undefined, { passer: 1, valgt: true, prog: { 0: 3 }, dyr: {}, poter: 0, fodret: 0, mute: true });
+  await ev(page, () => window.__zoo.start(1)); await waitScr(page, 'play');
+  const v12 = await ev(page, () => { const O = window.OD, g = O.g; g.phase = 'run'; g.objs = []; g.hearts = 3; g.inv = 0;
+    const r = {}; for (let i = 0; i < 9; i++) g.objs.push(O.mkPote(g.lane, 92 + i * 0.01));
+    O.g.lane = g.lane; window.__zoo.step(1 / 60); r.ni = g.poteM === 9 && g.hearts === 3;
+    g.objs.push(O.mkPote(g.lane, 92)); window.__zoo.step(1 / 60); r.ti = g.poteM === 0 && g.hearts === 4 && g.poter === 10;
+    g.objs = []; g.bellCd = 0; const ga = O.mkHaz('gaest', 0, 140, 12, null); g.objs.push(ga); const sc = g.score; r.ring = O.ring() && ga.fly && g.score === sc + 20;
+    for (let i = 0; i < 60; i++) window.__zoo.step(1 / 60); r.vaek = !g.objs.includes(ga);
+    g.objs = []; g.inv = 0; const h0 = g.hearts; g.bellCd = 0; const kr = O.mkHaz('krat', g.lane, 100, 0, null); g.objs.push(kr); O.ring(); r.kratBlive = !kr.fly;
+    for (let i = 0; i < 30; i++) window.__zoo.step(1 / 60); r.kratSlag = g.hearts === h0 - 1;
+    r.spr = ['krat', 'krat_sav', 'krat_sne', 'gaest0', 'gaest1', 'gaest2', 'gaest0_b'].every((n) => O.has(n));
+    r.baner = O.LEVELS.slice(1).every((L) => { const hz = Object.values(L.haz); return hz.includes('krat') && hz.includes('gaest'); });
+    return r; });
+  check('v1.2: ni poter fylder måleren, den tiende giver et ekstra hjerte', v12.ni && v12.ti, JSON.stringify(v12));
+  check('v1.2: klokken får en gæst til at gå til side og giver 20 point', v12.ring && v12.vaek);
+  check('v1.2: krat flytter sig ikke for klokken og koster et hjerte', v12.kratBlive && v12.kratSlag);
+  check('v1.2: krat og gæster er tegnet og findes i alle baner efter øvebanen', v12.spr && v12.baner);
+  await shot(page, 'v12_hud');
   await closePage(page);
 
   // ---------- E2: fælles topscorerliste (src/scores.js) ----------

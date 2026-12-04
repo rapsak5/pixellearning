@@ -14,7 +14,7 @@
      a til d  dyr: banens dyr i rækkefølge
      p        pote (point)
      q        quizkasse (sættes på alle tre stier, så den ikke kan misses)
-     x y z    banens faretyper (level.haz.x, .y, .z)
+     x y z w  banens faretyper (level.haz.x, .y, .z, .w)
    Faste mønstre kan skrives i level.intro og level.outro, fx '..1..|.....|......a'.
    ============================================================ */
 (()=>{'use strict';
@@ -32,7 +32,10 @@ const HAZ=OD.HAZ={
  isplet:{flat:true},
  and:{bird:true,cross:true},
  perlehoene:{bird:true,vx:10},
- maage:{bird:true,vx:24,move:'bob'}
+ maage:{bird:true,vx:24,move:'bob'},
+ /* v1.2: krat står fast og skal køres uden om. Gæster går imod en og træder til side, når klokken ringer */
+ krat:{},
+ gaest:{bird:true,side:true,vx:12,vars:['gaest0','gaest1','gaest2']}
 };
 OD.defHazard=(name,def)=>{HAZ[name]=def};
 
@@ -44,7 +47,7 @@ function lists(L){if(L._dyr)return L;
 
 const speedAt=(L,dist,len)=>{const s=Array.isArray(L.speed)?L.speed:[L.speed,L.speed];return s[0]+(s[1]-s[0])*clamp(dist/(len||1),0,1)};
 const empty=()=>({c:['.','.','.']});
-const isHaz=ch=>ch==='x'||ch==='y'||ch==='z';
+const isHaz=ch=>ch==='x'||ch==='y'||ch==='z'||ch==='w';
 /* antal tomme kolonner, der giver tid til m stiskift ved banens topfart */
 const gap=(L,m)=>Math.ceil((m*(L.need||NEED)*L.speed[1]+PASS)/COL);
 
@@ -65,9 +68,10 @@ function opgave(L,wv,rnd,S){const out=[],push=n=>{for(let i=0;i<n;i++)out.push(e
  if(nv>1){const andre=L._foder.map((f,i)=>i).filter(i=>i!==fi);const lanes=[0,1,2].filter(l=>l!==lc);
   for(let i=0;i<nv-1&&andre.length;i++){const li=rnd()*lanes.length|0,ai=rnd()*andre.length|0;cc.c[lanes.splice(li,1)[0]]=String(andre.splice(ai,1)[0]+1)}}
  out.push(cc);
- /* fare mellem kasse og dyr */
+ /* fare mellem kasse og dyr, og fra v1.2 ekstra farer (ekstra: højst så mange, hver med samme chance) */
  if(rnd()<(wv.fare||0))fare();
- const mid=gap(L,2),medPote=rnd()<(wv.pote==null?.6:wv.pote);
+ for(let e=0;e<(wv.ekstra||0);e++)if(rnd()<(wv.fare||0))fare();
+ const mid=gap(L,2),medPote=rnd()<(wv.pote==null?.85:wv.pote);
  for(let i=0;i<mid;i++){const c=empty();if(medPote&&i>=mid-4&&i<mid-1)c.c[la]='p';out.push(c)}
  const ac=empty();ac.c[la]='abcd'[k];out.push(ac);push(3);
  return out}

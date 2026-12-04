@@ -126,11 +126,11 @@ function simulate(level, until, maxSec, mode) {
       await page.screenshot({ path: path.join(SHOTS, `play_${tag}_${until}.png`) });
       if (r.done) { if (until !== 'result') await page.screenshot({ path: path.join(SHOTS, `play_${tag}_result.png`) }); break; }
     }
-    /* krav: banen gennemføres. Med robot: alle dyr kan fodres (mindst målet), banen varer 1,5 til 2,5 minut, og byggeren har ingen fejl */
+    /* krav: banen gennemføres. Med robot: alle dyr kan fodres (mindst målet), banen varer 1 til 2 minutter (v1.2), og byggeren har ingen fejl */
     const why = [];
     if (!r.done) why.push('stoppede i ' + r.phase);
     if (r.fejl.length) why.push('banefejl: ' + r.fejl.join('; '));
-    if (MODE !== 'none' && r.done) { if (r.fed < r.goal) why.push(`kun ${r.fed} af ${r.tot} dyr fodret`); if (r.stars < 3) why.push('robotten fik ikke tre stjerner'); const lo = li === 0 ? 45 : 85; if (r.t < lo || r.t > 155) why.push(`banen varer ${Math.round(r.t)} sek. (skal være ${lo} til 155)`); }
+    if (MODE !== 'none' && r.done) { if (r.fed < r.goal) why.push(`kun ${r.fed} af ${r.tot} dyr fodret`); if (r.stars < 3) why.push('robotten fik ikke tre stjerner'); const lo = li === 0 ? 40 : 60; if (r.t < lo || r.t > 120) why.push(`banen varer ${Math.round(r.t)} sek. (skal være ${lo} til 120)`); }
     const ok = !why.length; if (!ok) failed++;
     console.log(`${ok ? 'ok  ' : 'FEJL'} bane ${li + 1} ${ids[li].padEnd(9)} tid ${String(Math.round(r.t)).padStart(3)}s  dyr fodret ${r.fed}/${r.tot} (mål ${r.goal})  nej tak ${r.nej}  hjerter mistet ${r.lost}  prøv igen ${r.tries}  klokke ${r.rings} (fugle ${r.scared})  poter ${r.poter}/${r.poteTot}  stjerner ${r.stars}  tegning ${r.ms.toFixed(1)}ms${ok ? '' : '  <- ' + why.join(', ')}`);
     if (process.env.VERBOSE) for (const e of r.events) console.log('       ' + e);

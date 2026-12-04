@@ -315,4 +315,48 @@ def('xmasHatS',draw(7,5,x=>{R(x,3,0,2,1,'#d82a2a');R(x,2,1,4,1,'#d82a2a');R(x,1,
 OD.drawSnow=(ctx,t,yMax=OD.AH,n=56)=>{const r=rng(1224);for(let i=0;i<n;i++){const x0=r()*OD.AW,s=6+r()*12,p=r()*6,y0=r()*yMax,big=r()<.25;
  const y=mod(y0+t*s,yMax),xx=mod(x0+Math.sin(t*.8+p)*4,OD.AW)|0;
  if(big){ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(xx,y|0,2,2);ctx.fillStyle='rgba(220,236,255,.8)';ctx.fillRect(xx+1,(y|0)+1,1,1)}else{ctx.fillStyle='#ffffff';ctx.fillRect(xx,y|0,1,1)}}};
+
+/* ============ v1.2: KRAT OG GÆSTER ============ */
+/* krat: en tæt busk, der står fast på stien. Tre udgaver: grøn (Asien), tør tornebusk (Savannen) og sne på (Arktis) */
+function krat(c){return draw(20,15,x=>{
+ ell(x,10,10,9.6,4.8,c.d);ell(x,6,7,5.4,4.6,c.m);ell(x,14,6.6,5.2,4.6,c.m);ell(x,10,4.6,4.6,4,c.m);
+ ell(x,5,6,2.6,2,c.l);ell(x,13,5,2.8,2,c.l);ell(x,9.5,3,2,1.4,c.l);
+ for(const[i,j]of[[3,9],[7,11],[12,10],[16,9],[10,7],[5,4],[15,3],[11,12]])px(x,i,j,c.dd);
+ for(const[i,j]of[[4,5],[8,2],[12,4],[16,6],[7,8]])px(x,i,j,c.hl);
+ if(c.bær)for(const[i,j]of[[6,9],[13,8],[10,5]])px(x,i,j,c.bær);
+ if(c.torn)for(const[i,j]of[[1,8],[19,7],[2,5],[18,11],[9,0]])px(x,i,j,c.torn);
+ if(c.sne){ell(x,10,2.6,5,1.6,'#ffffff');ell(x,5,5,3.4,1.4,'#ffffff');ell(x,14.6,4.4,3.4,1.4,'#f0f8ff');R(x,6,3,8,1,'#ffffff');px(x,3,6,'#d8ecff');px(x,17,6,'#d8ecff')}
+ R(x,1,14,18,1,c.dd)},c.ink)}
+def('krat',krat({d:'#2a6a2a',m:'#3a8a34',l:'#6ac04e',dd:'#1a4a1e',hl:'#9ae070',bær:'#e04a3a',ink:'#0e2410'}));
+def('krat_sav',krat({d:'#7a6a2a',m:'#9a8a34',l:'#c8b850',dd:'#5a4a1a',hl:'#e8d880',torn:'#5a3a1a',ink:'#2a2008'}));
+def('krat_sne',krat({d:'#2a5a4a',m:'#3a7060',l:'#5a9a80',dd:'#1a3a30',hl:'#8ac0a8',sne:true,ink:'#0e2420'}));
+
+/* gæster: går mod VENSTRE (imod dyrepasseren). Billede 0 og 1 er gangbilleder.
+   gaest0: barn med rød ballon. gaest1: voksen med is. gaest2: voksen med kamera og rygsæk */
+function person(x,v,f,top){const st=f?1:0,y0=top;
+ /* ben */
+ R(x,4-st,y0+v.h-5,2,5,v.ben);R(x,7+st,y0+v.h-5,2,5,v.ben);R(x,3-st,y0+v.h-1,3,1,v.sko);R(x,6+st,y0+v.h-1,3,1,v.sko);
+ /* krop */
+ rr(x,2,y0+9,9,v.h-14,2,v.jakke);R(x,2,y0+9,9,1,v.jakkeL);R(x,10,y0+10,1,v.h-16,v.jakkeD);
+ if(v.rygsaek){rr(x,9,y0+10,4,6,1,v.rygsaek);px(x,12,y0+11,'#ffffff')}
+ /* hoved set fra siden mod venstre */
+ ell(x,6.5,y0+4.6,3.6,4,v.hud);R(x,2,y0+5,2,2,v.hud);px(x,3,y0+4,'#101010');px(x,2,y0+7,'#c06050');R(x,7,y0+4,2,2,v.hudD);
+ /* hår og hat */
+ ell(x,7.4,y0+1.8,3.6,1.8,v.haar);R(x,8,y0+2,3,4,v.haar);
+ if(v.hat){R(x,2,y0+1,10,1,v.hatD);R(x,4,y0-1,7,2,v.hat);px(x,5,y0-1,v.hatL)}}
+function gaest(n,f){
+ const V=[
+  {h:20,hud:'#f4cba2',hudD:'#d9a47c',haar:'#e0a030',jakke:'#3a7ae0',jakkeL:'#7aaaf0',jakkeD:'#2a5aa8',ben:'#2a3a6a',sko:'#e04a3a'},
+  {h:24,hud:'#9a6038',hudD:'#74441f',haar:'#1e1410',jakke:'#e05a8a',jakkeL:'#f08ab0',jakkeD:'#a83a64',ben:'#3a3a4a',sko:'#2a2a2a',hat:'#f4c43a',hatD:'#b88a18',hatL:'#fff0a0'},
+  {h:24,hud:'#f8d8bc',hudD:'#e0b090',haar:'#8a8a90',jakke:'#f08a24',jakkeL:'#f8b060',jakkeD:'#b8601a',ben:'#4a5a3a',sko:'#5a3a22',rygsaek:'#3a8a4a'}][n];
+ const H=28;
+ return draw(13,H,x=>{const top=H-V.h;
+  if(n===0){/* ballonen og snoren */ell(x,4,4,3.6,4,'#e83a3a');px(x,3,2,'#ffb0a0');R(x,2,3,1,2,'#ff7a6a');px(x,4,8,'#a82020');R(x,4,9,1,top+3,'#ffffff');px(x,5,9+((f?1:0)),'#e0e0e0')}
+  person(x,V,f,top);
+  if(n===0)R(x,3,top+12,2,2,V.hud);
+  if(n===1){/* is i hånden */R(x,0,top+11,2,2,V.hud);R(x,0,top+8,2,3,'#d8a050');px(x,0,top+9,'#b07a30');ell(x,1,top+7,1.8,1.4,'#ffb0d0');px(x,0,top+6,'#ffffff')}
+  if(n===2){/* kamera på maven */rr(x,1,top+12,5,4,1,'#2a2a34');px(x,2,top+13,'#8ac0f0');R(x,4,top+11,1,1,'#2a2a34');R(x,5,top+9,1,3,'#2a2a34')}
+ },'#1a1a2e')}
+for(let n=0;n<3;n++){def('gaest'+n,gaest(n,0));def('gaest'+n+'_b',gaest(n,1))}
+OD.anker('gaest0',{hue:[8,9]});OD.anker('gaest1',{hue:[8,3]});OD.anker('gaest2',{hue:[8,5]});
 })();

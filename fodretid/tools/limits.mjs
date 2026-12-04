@@ -14,6 +14,7 @@ for (const f of ['indhold.js', 'patterns.js', 'levels.js']) vm.runInContext(src(
 const OD = window.OD;
 
 // Point (engine.js): et fodret dyr 100, en pote 10, rigtigt quizsvar 100.
+// Fra v1.2 også 20 for hver fugl eller gæst, klokken får til at flytte sig, og 100 for hver fuld potemåler (ti poter).
 const PT = { animal: 100, pote: 10 };
 // Øvebanen er et script (tutorial.js) og kan ikke regnes ud. Robotten: 63 sek. og 2 dyr. Sat med god luft.
 const OEVE = { max: 1000, antal: 6, sek: 45 };
@@ -24,7 +25,9 @@ for (const L of OD.LEVELS) {
   if (L.script) { out[L.id] = OEVE; continue; }
   const B = OD.buildLevel(L);
   let max = 100, antal = 0;
-  for (const s of B.spawns) { max += PT[s.k] || 0; if (s.k === 'animal') antal++; }
+  let poter = 0;
+  for (const s of B.spawns) { max += PT[s.k] || 0; if (s.k === 'animal') antal++; if (s.k === 'pote') poter++; if (s.k === 'haz' && (OD.HAZ[s.type] || {}).bird) max += 20; }
+  max += Math.floor(poter / 10) * 100;
   out[L.id] = { max: luft(max, 100), antal, sek: B.seconds + 3 + 2 };   // intro 3 sek. og udkørsel 2 sek.
 }
 console.log('const LIMITS = ' + JSON.stringify(out, null, 2).replace(/"(\w+)":/g, '$1:').replace(/\{\n\s+max: (\d+),\n\s+antal: (\d+),\n\s+sek: (\d+)\n\s+\}/g, '{ max: $1, antal: $2, sek: $3 }') + ';');

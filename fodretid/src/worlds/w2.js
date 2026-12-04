@@ -19,7 +19,7 @@ OD.theme('savanne1',{
   {speed:.3,w:320,h:44,y:4,make(x){for(const[bx,s]of[[20,14],[110,11],[205,15],[296,10]])Z.acacia(x,bx,44,s);Z.hut(x,160,44,22,34)}},
   {speed:.6,w:320,h:22,y:26,make(x){for(let i=0;i<320;i+=10){const h=4+(i*7)%5;for(let k=0;k<h;k++)px(x,i+(k%3),22-k,k%2?'#b89c4c':'#d8c470')}Z.rock(x,70,22,16,8,['#b8986a','#d8b888','#8a6a44']);Z.rock(x,250,22,12,6,['#b8986a','#d8b888','#8a6a44'])}}],
  ground:Z.ground(Object.assign({seed:41,path:STI,flowers:['#ffffff','#ffb84a']},GRAES)),
- sprites:{hegn:HEGN_REB}
+ sprites:{hegn:HEGN_REB,krat:'krat_sav'}
 });
 
 /* ---------- VANDHULLET: blankt vand med siv, klipper og en flodhest i det fjerne ---------- */
@@ -36,7 +36,7 @@ OD.theme('savanne2',{
   /* glimt i vandet */
   {speed:.28,draw(a,off,g,t){a.fillStyle='#ffffff';const ox=-Math.round(off%320);for(let k=0;k<2;k++)for(let i=0;i<5;i++){const xx=ox+k*320+100+i*22,on=((t*3+i)|0)%3===0;if(on)a.fillRect(xx,38+(i%2),2,1)}}}],
  ground:Z.ground(Object.assign({seed:53,path:STI,flowers:['#ffffff','#ffb84a'],over(x){for(const fx of[80,230]){ell(x,fx,118,10,3,'#c8b05c');px(x,fx,116,'#a8902e')}}},GRAES)),
- sprites:{hegn:HEGN_REB}
+ sprites:{hegn:HEGN_REB,krat:'krat_sav'}
 });
 
 /* ---------- DEN STORE SLETTE: eftermiddag, klippeøer, termitboer og et fladt bjerg ---------- */
@@ -50,6 +50,6 @@ OD.theme('savanne3',{
   {speed:.6,w:320,h:24,y:24,make(x){for(const tx of[30,180,270]){for(let j=0;j<12;j++){const w=Math.round(2+j*.6);R(x,tx-w,12+j,w*2,1,j%3?'#c08a58':'#a8744a')}px(x,tx,11,'#c08a58')}
    for(let i=0;i<320;i+=8){const h=3+(i*3)%5;for(let k=0;k<h;k++)px(x,i+(k%2),24-k,k%2?'#a8902e':'#d8c470')}}}],
  ground:Z.ground({seed:67,grass:['#dcc06a','#cca856','#bc9448'],gprik:['#ecd488','#a88a3a'],tuft:['#a8862e','#ecd47a'],path:STI,flowers:['#ffffff','#ff8a4a']}),
- sprites:{hegn:HEGN_REB}
+ sprites:{hegn:HEGN_REB,krat:'krat_sav'}
 });
 })();
