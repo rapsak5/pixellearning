@@ -4,7 +4,7 @@ Pixelspil til mobilen for børn på 3 til 7 år. Tandfeen flyver gennem natten, 
 
 Ren canvas og intet build-trin. Serveren til den fælles topscorerliste er valgfri (se afsnittet Server). Skal ligge på `pixellearning.dk/tandfeen/`. Bygget på Odder-motoren v1.1.
 
-Status v1.2 (4/12 2026): kundens banner på startskærmen og server til fælles topscorerliste og fælles tal (valgfri, se Server). v1.1 (3/12 2026): forældrelås tilføjet. v1.0 (3/12 2026): hele spillet er bygget. Motor, regler og test af Fable, grafik, replikker, quiz og Vidste du af Opus efter `KONTRAKT.md`. 101 replikker læses op af Isabella (`lyd/`, se `lyd/LYDMANUS.md`). Testet i hovedløs Chrome: robotten klarer alle 9 baner med 27 af 27 stjerner, en passiv spiller gennemfører alle 9, test_flow 89 tjek og test_stemme er grønne. Ikke testet: rigtige telefoner, iPhone og Safari, børn.
+Status v1.3 (4/12 2026): tempoet sat gevaldigt op. Farten er 74 til 132 pixels/sek (før 44 til 64), mindre luft mellem mønstrene, flere og svære bølger, nye svære mønstre (slalom, tunnel, regn af farer), farer der driver hurtigere, og bosserne skal have 8 i stedet for 6. Banerne tager 80 til 105 sek. Kaspers ønske: sværere, hurtigere og mere upbeat. v1.2 (4/12 2026): kundens banner på startskærmen og server til fælles topscorerliste og fælles tal (valgfri, se Server). v1.1 (3/12 2026): forældrelås tilføjet. v1.0 (3/12 2026): hele spillet er bygget. Motor, regler og test af Fable, grafik, replikker, quiz og Vidste du af Opus efter `KONTRAKT.md`. 101 replikker læses op af Isabella (`lyd/`, se `lyd/LYDMANUS.md`). Testet i hovedløs Chrome: robotten klarer alle 9 baner med 27 af 27 stjerner, en passiv spiller gennemfører alle 9, test_flow 89 tjek og test_stemme er grønne. Ikke testet: rigtige telefoner, iPhone og Safari, børn.
 
 ## Hvad er bygget
 
@@ -59,16 +59,16 @@ Grænser pr. bane (`max` point, `antal` mælketænder, `sek` varighed, mindste t
 | Bane | max | antal | sek | mindst |
 | --- | --- | --- | --- | --- |
 | bad (øvebane, sat i hånden) | 3000 | 40 | 45 | 32 |
-| vaerelse | 4100 | 66 | 130 | 100 |
-| tage | 2500 | 17 | 122 | 94 |
-| gaden | 4700 | 70 | 131 | 101 |
-| parken | 7000 | 60 | 128 | 98 |
-| havnen | 5300 | 80 | 111 | 85 |
-| slikskov | 8000 | 59 | 125 | 96 |
-| sodavand | 3300 | 17 | 124 | 95 |
-| slot | 6900 | 96 | 126 | 97 |
+| vaerelse | 7200 | 116 | 105 | 80 |
+| tage | 5000 | 36 | 100 | 76 |
+| gaden | 7200 | 105 | 93 | 70 |
+| parken | 10100 | 84 | 90 | 68 |
+| havnen | 7500 | 106 | 86 | 65 |
+| slikskov | 10400 | 109 | 94 | 71 |
+| sodavand | 5500 | 42 | 80 | 60 |
+| slot | 11900 | 172 | 101 | 77 |
 
-Robotten ligger under alle grænser (fx bane 2: 129 sek., 53 tænder, 3150 point).
+Robotten ligger under alle grænser (fx bane 2: 104 sek., 92 tænder, 5240 point).
 
 Sådan sættes serveren op (Kasper):
 
@@ -135,7 +135,7 @@ node tools/test_server.mjs
 node tools/replikker.cjs
 ```
 
-* `test_play.cjs`: en robot spiller alle ni baner og børstelegen hurtigere end realtid. Kræver mindst 2 stjerner pr. bane, banetid 85 til 160 sek. og børsteleg under 30 sek. `ONLY=2,5` vælger baner, `BOT=none` er en passiv spiller, der heller ikke rører børstelegen (intet må gå i stå), `VERBOSE=1`, `JUL=1`.
+* `test_play.cjs`: en robot spiller alle ni baner og børstelegen hurtigere end realtid. Kræver mindst 2 stjerner pr. bane, banetid 70 til 140 sek. og børsteleg under 30 sek. `ONLY=2,5` vælger baner, `BOT=none` er en passiv spiller, der heller ikke rører børstelegen (intet må gå i stå), `VERBOSE=1`, `JUL=1`.
 * `test_server.mjs`: serveren mod en D1-attrap i Node, 46 tjek (se afsnittet Server).
 * `test_flow.cjs`: 103 tjek (de sidste 13 er den fælles topscorerliste mod en attrap af serveren: uden `scores` ingen netværkskald, med `scores` sendes start og afslut, det fælles tal vises, og en server, der ikke svarer, stopper intet) med rigtige berøringer på tværs og på højkant: startskærm, vælg fe, tastatur, kort, øvebane, ét swipe én højde, pause, quiz, BØRST, børsteleg, album, prøv igen, slutskærm, jul, profilkort med hold for ny spiller, børsteur med `?fart=30` og kundefilen.
 * `test_stemme.cjs`: alle replikker har lydfil, alle filer bruges, og en fil kan spilles. Fejler, indtil lydfilerne er lavet.

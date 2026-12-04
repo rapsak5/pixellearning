@@ -23,7 +23,7 @@
 (()=>{'use strict';
 const OD=window.OD,{rng,clamp}=OD;
 const COL=16,START=380,OX=92,SPAWN_X=336,LEAD=SPAWN_X-OX,CPGAP=12;
-const NEED=.8;       /* sekunder til ét skift af højde: reaktion og flyvetur. Rigeligt til små børn */
+const NEED=.6;       /* sekunder til ét skift af højde: reaktion og flyvetur. v1.3: .6 (før .8) for et hurtigere spil */
 const BLOCK=40;      /* pixels en fare fylder omkring feen, mens den passerer */
 
 /* ---------- faretyper ----------
@@ -31,13 +31,13 @@ const BLOCK=40;      /* pixels en fare fylder omkring feen, mens den passerer */
    barrier: spærrer højder fra top eller bund (sprites <navn>Top1, Top2, Bot1, Bot2). */
 const HAZ=OD.HAZ={
  bakterie:{spr:'bakterie',move:'bob'},
- bakterie2:{spr:'bakterie2',vx:10},
+ bakterie2:{spr:'bakterie2',vx:22},
  bolsje:{spr:'bolsje'},
  slikkepind:{spr:'slikkepind'},
  karamel:{spr:'karamel'},
  vingummi:{spr:'vingummi',move:'bob'},
- boble:{spr:'boble',vx:6,move:'bob'},
- bobleStor:{spr:'bobleStor',vx:12},
+ boble:{spr:'boble',vx:14,move:'bob'},
+ bobleStor:{spr:'bobleStor',vx:26},
  stang:{barrier:'stang'}
 };
 OD.defHazard=(name,def)=>{HAZ[name]=def};
@@ -50,9 +50,11 @@ const POOLS=OD.POOLS={
  easy:['t.t.t|.....|.....','.....|t.t.t|.....','t....|..t..|....t','x....|..tt.|.....','..ss.|x....|.....','.....|..b..|.....',
        'b.s..|.....|y....','.....|.tt..|x....','b....|.....|..t.t','t.t..|.....|..b.s','..t..|.b...|.....','.....|x....|.ttt.'],
  med:['x....|.tt..|....y','x....|..t..|..ts.','N....|..b..|.ttt.','t.t.t|.....|x....','..tt.|y....|....b','x..b.|.....|y....',
-      'ttt..|.....|x.b..','x.t.t|.....|..s.s','.t.t.|x....|.....','b....|y....|..t..','.....|z.tt.|.....','y....|..a..|.....'],
+      'ttt..|.....|x.b..','x.t.t|.....|..s.s','.t.t.|x....|.....','b....|y....|..t..','.....|z.tt.|.....','y....|..a..|.....',
+      'x..t..x|.......|..t..t.','N...tt|...t..|......','t.x.t.|......|.y....'],
  hard:['x......|...tt..|......y','N.....|N..t..|..tt..','x...x..|..t....|tt.....','t.t.t.t|x......|.b.s.b.','N......|..tt...|......N',
-       'z..a...|.......|..ss..x','x..b..y|.......|..t....','y.....|..tt..|x.....','k..x..|...k..|z....k','x....y..|.....b..|..tt....']
+       'z..a...|.......|..ss..x','x..b..y|.......|..t....','y.....|..tt..|x.....','k..x..|...k..|z....k','x....y..|.....b..|..tt....',
+       'x...t...x|..t...t..|t...x...t','N...N...|..t...t.|.t...t..','x.x.x.x|.......|.t.t.t.','tt.x.tt|.......|y..tt..','N.....N.....|...tt.....tt|.ss...ss....']
 };
 
 const split=p=>{let s=p,noflip=false;if(s[0]==='!'){noflip=true;s=s.slice(1)}const rows=s.split('|');const n=Math.max(...rows.map(r=>r.length));return{rows:[0,1,2].map(i=>(rows[i]||'').padEnd(n,'.')),noflip}};

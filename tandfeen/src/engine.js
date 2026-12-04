@@ -113,7 +113,7 @@ function next(){if(g.li>=8){go('end');return}const li=g.li+1;st.sel=li;go('play'
 function bossStart(){const D=g.L.boss;g.phase='boss';g.phaseT=0;g.boss={hp:0,goal:D.goal,t:0,win:0,endX:0,flash:0,rnd:rng((g.L.seed||1)*31+5),pi:0};
  g.cp=snap(1e9,g.dist-40);g.cp.si=g.spawns.length;g.cp.boss=0;sfx.warn();praise(D.name);say(D.say||'')}
 function bossFeed(){const B=g.boss,D=g.L.boss;if(B.win||g.si<g.spawns.length)return;
- const Lb=Object.assign({},g.L,{haz:D.haz||g.L.haz,remap:D.remap||{},gap:D.gap==null?5:D.gap,speed:[g.L.speed[1],g.L.speed[1]]});
+ const Lb=Object.assign({},g.L,{haz:D.haz||g.L.haz,remap:D.remap||{},gap:D.gap==null?3:D.gap,speed:[g.L.speed[1],g.L.speed[1]]});
  const items=[];for(let i=0;i<3;i++)items.push(D.patterns[B.pi++%D.patterns.length]);
  const x0=Math.max(g.dist+LEAD+COL*2,B.endX);const r=OD.buildSection(Lb,items,x0,1,B.rnd,{boss:true});B.endX=r.endX;for(const s of r.spawns)g.spawns.push(s)}
 
@@ -131,10 +131,10 @@ function update(dt){
  g.t+=dt;if(g.inv>0)g.inv-=dt;if(g.blink>0)g.blink-=dt;if(g.toastT>0)g.toastT-=dt;if(g.shake>0)g.shake-=dt;
  if(g.retry){g.retry.t+=dt;if(g.retry.t>1.6)restore();return}
  const L=g.L;
- const target=g.tut?g.tut.speed():g.phase==='out'?120:OD.speedAt(L,g.dist,g.endX)*(g.brush>0?.6:1);
+ const target=g.tut?g.tut.speed():g.phase==='out'?120:OD.speedAt(L,g.dist,g.endX)*(g.brush>0?.75:1);
  g.spd+=(target-g.spd)*Math.min(1,dt*3);
  const dx=g.spd*dt;g.dist+=dx;
- g.y+=(LY[g.lane]-g.y)*Math.min(1,dt*12);
+ g.y+=(LY[g.lane]-g.y)*Math.min(1,dt*16);
  if(g.tut){if(g.tut.update(dt)===false)return}else{if(runLevel(dt)===false)return;if(!g.ready&&g.meter>=CAP&&g.brush<=0&&g.phase!=='out'){g.ready=true;sfx.ok();say(SAY.maalerFuld)}}
  if(g.brush>0){g.brush+=dt;g.meter=CAP*Math.max(0,1-g.brush/.8);if(g.brush>1.1){g.brush=0;g.meter=0;praise(TXT.boerstRos);if(g.tut)g.tut.onBrushEnd()}}
  const wave=g.brush>0?OX+g.brush*300:-1;

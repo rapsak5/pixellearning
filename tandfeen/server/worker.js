@@ -34,14 +34,14 @@ const NAME_MAX = 12;
 // Øvebanen (bad) er et script og er sat i hånden med god luft.
 const LIMITS = {
   bad: { max: 3000, antal: 40, sek: 45 },
-  vaerelse: { max: 4100, antal: 66, sek: 130 },
-  tage: { max: 2500, antal: 17, sek: 122 },
-  gaden: { max: 4700, antal: 70, sek: 131 },
-  parken: { max: 7000, antal: 60, sek: 128 },
-  havnen: { max: 5300, antal: 80, sek: 111 },
-  slikskov: { max: 8000, antal: 59, sek: 125 },
-  sodavand: { max: 3300, antal: 17, sek: 124 },
-  slot: { max: 6900, antal: 96, sek: 126 }
+  vaerelse: { max: 7200, antal: 116, sek: 105 },
+  tage: { max: 5000, antal: 36, sek: 100 },
+  gaden: { max: 7200, antal: 105, sek: 93 },
+  parken: { max: 10100, antal: 84, sek: 90 },
+  havnen: { max: 7500, antal: 106, sek: 86 },
+  slikskov: { max: 10400, antal: 109, sek: 94 },
+  sodavand: { max: 5500, antal: 42, sek: 80 },
+  slot: { max: 11900, antal: 172, sek: 101 }
 };
 const MIN_SHARE = 0.8;
 const RUN_TTL = 2 * 3600 * 1000;

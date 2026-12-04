@@ -8,8 +8,8 @@ import worker from '../server/worker.js';
 const ORIGIN = 'https://pixellearning.dk';
 const FELT = 'taender';   // det, der tælles i banen
 const BANE = 'vaerelse', BANE2 = 'tage';   // to almindelige baner
-const OK = { score: 3150, antal: 53, sek: 130 };   // robottens resultat på BANE (tools/test_play.cjs)
-const FOR_MANGE = { score: 4200, antal: 67 };      // lige over LIMITS for BANE
+const OK = { score: 5240, antal: 92, sek: 104 };   // robottens resultat på BANE (tools/test_play.cjs)
+const FOR_MANGE = { score: 7300, antal: 117 };      // lige over LIMITS for BANE
 const NAVNE = { grim: 2000, grim2: 1900, kort: 1800, lang: 1700, uden: 1600, lasse: 3000 }, GRIM_ANTAL = 20;   // point til spillerne i navnetesten (under OK.score)
 
 const db = new DatabaseSync(':memory:');

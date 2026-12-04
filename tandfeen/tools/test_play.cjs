@@ -131,7 +131,7 @@ function simulate(level, until, maxSec, mode) {
       if (r.done) { if (until !== 'result') await page.screenshot({ path: path.join(SHOTS, `play_${tag}_result.png`) }); break; }
     }
     let ok = r.done && r.legSeen && r.legT < (MODE === 'none' ? 90 : 30);
-    if (MODE !== 'none') { if (r.stars < 2) ok = false; if (r.t < (li === 0 ? 45 : 85) || r.t > 160) ok = false; }
+    if (MODE !== 'none') { if (r.stars < 2) ok = false; if (r.t < (li === 0 ? 40 : 70) || r.t > 140) ok = false; }
     if (!ok) failed++;
     sumStars += r.stars; sumLost += r.lost;
     console.log(`${ok ? 'ok  ' : 'FEJL'} bane ${li + 1} ${names[li].padEnd(14)} tid ${String(Math.round(r.t)).padStart(3)}s  hjerter mistet ${r.lost}  prøv igen ${r.tries}  tænder ${r.tand}/${r.tandTot}` +

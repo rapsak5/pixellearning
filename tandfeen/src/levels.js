@@ -23,10 +23,11 @@
      boss         {spr,pos:[x,y],need:'key'|'brush'|'tand'|'trap',goal,icon,patterns}
      script       'bad': den scriptede øvebane (src/tutorial.js)
 
-   SVÆRHEDSKURVE (3 til 7 år)
-     Bane 1 kører 44 pixels/sek og kan ikke tabes. Bane 2 og 3 har kun lette mønstre.
-     Verden 2 blander lette og mellemsvære. Verden 3 slutter med få svære.
-     Topfarten stiger fra 50 til 66. Hver bane varer cirka 1,5 til 2,5 minut.
+   SVÆRHEDSKURVE (v1.3, 4/12 2026: tempoet sat gevaldigt op)
+     Øvebanen kører 56 pixels/sek og kan ikke tabes. Bane 2 og 3 blander lette og mellemsvære.
+     Verden 2 er mellemsvær med svære bølger. Verden 3 er mest svære mønstre.
+     Farten stiger fra 74 til 132 pixels/sek (før 44 til 64). Mindre luft mellem mønstrene.
+     Hver bane varer cirka 1,5 til 2 minut.
    ============================================================ */
 (()=>{'use strict';
 const OD=window.OD,I=window.TF_INDHOLD;
@@ -35,57 +36,57 @@ OD.WORLDS=I.verdener.map((v,i)=>Object.assign({},v,WCOL[i]));
 
 OD.LEVELS=[
  /* ---------- VERDEN 1: HJEMME ---------- */
- {id:'bad',w:0,n:1,x:30,y:104,theme:'bad',script:'bad',seed:1,speed:[44,44]},
+ {id:'bad',w:0,n:1,x:30,y:104,theme:'bad',script:'bad',seed:1,speed:[56,56]},
 
- {id:'vaerelse',w:0,n:2,x:60,y:80,theme:'vaerelse',seed:2,speed:[44,50],gap:5,
+ {id:'vaerelse',w:0,n:2,x:60,y:80,theme:'vaerelse',seed:2,speed:[74,90],gap:3,
   mission:{type:'collect',goal:.6,icon:'ikonTand',guide:['tand','>','ikonTand','!bakterie','!bolsje']},
   haz:{x:'bakterie',y:'bolsje'},
   pools:{easy:['t.t.t|.....|.....','.....|ttt..|.....','..b..|.....|t.t..','b.t..|.....|..t.b']},
   intro:['.....|.ttt.|.....','t.t..|.....|.....','.....|..b..|x....'],
-  waves:[{n:9,pool:'easy'},{n:9,pool:'easy',quiz:true},{n:8,pool:'easy'}],outro:['.sss.|.....|.....']},
+  waves:[{n:12,pool:'easy'},{n:13,pool:'med',quiz:true},{n:12,pool:'easy'},{n:10,pool:'med'}],outro:['.sss.|.....|.....']},
 
- {id:'tage',w:0,n:3,x:90,y:104,theme:'tage',seed:3,speed:[46,52],gap:5,
+ {id:'tage',w:0,n:3,x:90,y:104,theme:'tage',seed:3,speed:[78,94],gap:3,
   mission:{type:'brush',goal:6,icon:'ikonBakterie',guide:['boerste','pasta','>','ikonBoerst','>','!bakterie']},
   haz:{x:'bakterie',y:'boble',z:'bolsje'},
   base:false,
   pools:{easy:['b....|..b..|.....','x.x..|.....|..b..','.....|b.b..|x....','x....|..b..|y....','..b..|.....|x.x..','t.t.t|.....|.....','y....|.b...|y....','.....|t.t.t|.....'],
          med:['x...y|..b..|x....','x.y..|.....|z.b..','t.b.t|.....|x...x','b....|.....|x.y..','z....|..b..|z....','.ttt.|.....|.....']},
   intro:['.....|.b.b.|.....','b....|.....|..x..','..b..|.....|.....'],
-  waves:[{n:8,pool:'easy'},{n:9,pool:'easy',quiz:true},{n:8,pool:'med'}],outro:['.sss.|.....|.....']},
+  waves:[{n:12,pool:'easy'},{n:13,pool:'med',quiz:true},{n:12,pool:'med'},{n:10,pool:'med'}],outro:['.sss.|.....|.....']},
 
  /* ---------- VERDEN 2: BYEN OM NATTEN ---------- */
- {id:'gaden',w:1,n:1,x:132,y:80,theme:'gaden',seed:4,speed:[48,56],
+ {id:'gaden',w:1,n:1,x:132,y:80,theme:'gaden',seed:4,speed:[84,102],gap:3,
   mission:{type:'collect',goal:.65,icon:'ikonTand',guide:['tand','>','ikonTand','!slikkepind','!boble']},
   haz:{x:'slikkepind',y:'bakterie2',z:'boble',N:'stang'},
   pools:{easy:['tt.tt|.....|.....','.....|ttt..|x....','b.t..|.....|..t.b'],med:['N....|..tt.|.....','x..tt|.....|tt..y','b....|..b..|x....']},
   intro:['.....|.ttt.|.....','tt...|.....|..x..'],
-  waves:[{n:8,pool:'easy'},{n:9,pool:'med',quiz:true},{n:8,pool:'easy'},{n:7,pool:'med'}],outro:['.sss.|.....|.....']},
+  waves:[{n:11,pool:'easy'},{n:12,pool:'med',quiz:true},{n:12,pool:'med'},{n:9,pool:'hard'}],outro:['.sss.|.....|.....']},
 
- {id:'parken',w:1,n:2,x:162,y:104,theme:'parken',seed:5,speed:[48,58],trap:true,
+ {id:'parken',w:1,n:2,x:162,y:104,theme:'parken',seed:5,speed:[88,106],gap:3,trap:true,
   mission:{type:'free',goal:.6,icon:'tandKlister',guide:['tandKlister','>','tandGlad','heart']},
   haz:{x:'bakterie',y:'karamel',z:'vingummi'},
   pools:{easy:['a....|.....|..tt.','.....|..a..|x....','..tt.|.....|..a..','b.a..|.....|....b'],med:['x..a.|.....|..tt.','.a...|x....|....y','a....|.....|y..a.']},
   intro:['.....|..a..|.....','.tt..|.....|..x..'],
-  waves:[{n:8,pool:'easy'},{n:9,pool:'med',quiz:true},{n:8,pool:'easy'},{n:7,pool:'med'}],outro:['.sss.|.....|.....']},
+  waves:[{n:11,pool:'easy'},{n:12,pool:'med',quiz:true},{n:12,pool:'med'},{n:9,pool:'hard'}],outro:['.sss.|.....|.....']},
 
- {id:'havnen',w:1,n:3,x:192,y:80,theme:'havnen',seed:6,speed:[50,58],
+ {id:'havnen',w:1,n:3,x:192,y:80,theme:'havnen',seed:6,speed:[92,110],gap:3,
   mission:{type:'collect',goal:.65,icon:'ikonTand',guide:['tand','>','ikonTand','!boble','!bakterie2']},
   haz:{x:'bakterie2',y:'boble',z:'bolsje'},
   pools:{easy:['t.t.t|.t.t.|.....','.....|ttt..|x....','b.t..|.....|..t.b'],med:['x..tt|..t..|tt..y','ttt..|.....|x.ttt']},
   intro:['.....|.ttt.|.....','tt...|.....|..x..'],
-  waves:[{n:8,pool:'easy'},{n:8,pool:'med',quiz:true},{n:7,pool:'med'}],outro:['.....|.sss.|.....'],
-  boss:{spr:'bossBakterie',pos:[240,58],need:'brush',goal:6,icon:'pasta',gap:5,
+  waves:[{n:11,pool:'med'},{n:12,pool:'med',quiz:true},{n:10,pool:'hard'}],outro:['.....|.sss.|.....'],
+  boss:{spr:'bossBakterie',pos:[240,58],need:'brush',goal:8,icon:'pasta',gap:3,
    patterns:['x....|..b..|.....','.....|x....|..b..','b....|.....|x....','..b..|.....|.....','x....|.....|..b..','.....|..b..|x....']}},
 
  /* ---------- VERDEN 3: FEERNES LAND ---------- */
- {id:'slikskov',w:2,n:1,x:236,y:104,theme:'slikskov',seed:7,speed:[50,60],trap:true,
+ {id:'slikskov',w:2,n:1,x:236,y:104,theme:'slikskov',seed:7,speed:[98,118],gap:3,trap:true,
   mission:{type:'free',goal:.6,icon:'tandKlister',guide:['tandKlister','>','tandGlad','!slikkepind','!karamel']},
   haz:{x:'slikkepind',y:'karamel',z:'vingummi',N:'stang'},
   pools:{easy:['a....|.....|..tt.','.....|..a..|x....','b.a..|.....|....b'],med:['x..a.|.....|..tt.','.....|x..a.|y....','N....|..a..|.tt..'],hard:['x...a..|.......|..tt..y','y..a...|.......|x...a..']},
   intro:['.....|..a..|.....','.tt..|.....|..x..'],
-  waves:[{n:8,pool:'easy'},{n:9,pool:'med',quiz:true},{n:8,pool:'med'},{n:6,pool:'hard'}],outro:['.sss.|.....|.....']},
+  waves:[{n:11,pool:'med'},{n:12,pool:'med',quiz:true},{n:11,pool:'hard'},{n:9,pool:'hard'}],outro:['.sss.|.....|.....']},
 
- {id:'sodavand',w:2,n:2,x:266,y:80,theme:'sodavand',seed:8,speed:[52,62],
+ {id:'sodavand',w:2,n:2,x:266,y:80,theme:'sodavand',seed:8,speed:[102,124],gap:3,
   mission:{type:'brush',goal:10,icon:'ikonBakterie',guide:['boerste','pasta','>','ikonBoerst','>','!boble']},
   haz:{x:'boble',y:'bobleStor',z:'bakterie2'},
   base:false,
@@ -93,15 +94,15 @@ OD.LEVELS=[
          med:['x...y|..b..|x....','x.y..|.....|z.b..','t.b.t|.....|x...x','b....|.....|x.y..','y....|..b..|z....','.ttt.|.....|.....','b...b|x....|.....','.....|y.x..|b...t'],
          hard:['x..b..y|.......|x..t..z','b...x.|......|z...b.','x.x.x.|......|..b.t.','y...y..|.......|..b...z','tt.tt|.....|.....']},
   intro:['.....|.b.b.|.....','b....|.....|..x..','..b..|.....|.....'],
-  waves:[{n:8,pool:'easy'},{n:9,pool:'med',quiz:true},{n:8,pool:'med'},{n:6,pool:'hard'}],outro:['.sss.|.....|.....']},
+  waves:[{n:11,pool:'med'},{n:12,pool:'med',quiz:true},{n:11,pool:'hard'},{n:9,pool:'hard'}],outro:['.sss.|.....|.....']},
 
- {id:'slot',w:2,n:3,x:296,y:54,theme:'slot',seed:9,speed:[52,64],key:'noegle',
+ {id:'slot',w:2,n:3,x:296,y:54,theme:'slot',seed:9,speed:[108,132],gap:3,key:'noegle',
   mission:{type:'collect',goal:.65,icon:'ikonTand',guide:['tand','>','ikonTand','!bakterie','!karamel']},
   haz:{x:'bakterie',y:'bobleStor',z:'karamel',N:'stang'},remap:{k:'t'},
   pools:{easy:['tt.tt|.....|.....','.....|ttt..|z....','b.t..|.....|..t.b'],med:['z..tt|..t..|tt..y','N....|..tt.|.ttt.'],hard:['x...t..|.......|..tt..y','tt..tt.|x......|..tt...']},
   intro:['.....|.ttt.|.....','tt...|.....|..z..'],
-  waves:[{n:8,pool:'easy'},{n:9,pool:'med',quiz:true},{n:7,pool:'med'},{n:5,pool:'hard'}],outro:['.sss.|.....|.....'],
-  boss:{spr:'bossPort',pos:[258,52],need:'key',goal:6,icon:'noegle',gap:5,remap:{},
+  waves:[{n:11,pool:'med'},{n:12,pool:'hard',quiz:true},{n:11,pool:'hard'},{n:9,pool:'hard'}],outro:['.sss.|.....|.....'],
+  boss:{spr:'bossPort',pos:[258,52],need:'key',goal:8,icon:'noegle',gap:3,remap:{},
    patterns:['x....|..k..|.....','.....|x....|..k..','k....|.....|x....','..k..|.....|.....','x....|.....|..k..','.....|..k..|y....']}}
 ];
 

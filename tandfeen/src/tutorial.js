@@ -52,7 +52,7 @@ OD.TUTORIALS.bad=g=>{
  return{
   STEP,setStep,get name(){return cur()},
   start(){g.step=0;g.stepT=0;say(O.intro.say)},
-  speed(){const s=cur();return s==='slut'?120:(g.ready?24:(g.brush>0?20:44))},
+  speed(){const s=cur();return s==='slut'?120:(g.ready?24:(g.brush>0?26:56))},
   canMove(){const s=cur();return s!=='intro'&&s!=='slut'},
   onLane(n){g.visited.add(n)},
   onTand(){if(cur()==='tand'){g.got++;if(g.got>=NEED_T){OD.praise(TXT.ros[1]);advance(1.2)}}},
