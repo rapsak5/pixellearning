@@ -14,8 +14,8 @@
   if (!har('figur_1')) return;
 
   var FIG = [];
-  for (var i = 1; i <= 8; i++) if (har('figur_' + i)) FIG.push({ id: 'f' + i, fil: 'figur_' + i, vinker: har('figur_' + i + '_vinker') && i !== 2 ? 'figur_' + i + '_vinker' : null });
-  /* figur_2_vinker er en anden person end figur_2, så figur 2 vinker ikke (står på listen til Gemini/ChatGPT) */
+  for (var i = 1; i <= 8; i++) if (har('figur_' + i)) FIG.push({ id: 'f' + i, fil: 'figur_' + i, vinker: har('figur_' + i + '_vinker') ? 'figur_' + i + '_vinker' : null });
+  /* 0.2b: figur_2_vinker er lavet om i Gemini 4/12, så den ligner figur_2 */
   if (har('figur_regntoej')) FIG.push({ id: 'regntoej', fil: 'figur_regntoej', shop: 'regntoej' });
   if (har('figur_biavler')) FIG.push({ id: 'biavler', fil: 'figur_biavler', shop: 'biavler' });
   var find = function (id) { for (var k = 0; k < FIG.length; k++) if (FIG[k].id === id) return FIG[k]; return null; };

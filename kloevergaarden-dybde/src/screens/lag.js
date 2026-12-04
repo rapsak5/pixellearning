@@ -766,6 +766,7 @@
   /* tyk bjælke med en pæn kant. Med segs (2 til 10) deles den i felter, ét pr. vare */
   const fatBar = (ctx, x, y, w, h, f, o) => {
     o = o || {}; f = Math.max(0, Math.min(1, f));
+    if (o.c0 !== '#ffb38a' && KG.UI.bjaelke && KG.UI.bjaelke(ctx, x, y, w, h, f)) return;
     ctx.save();
     ctx.fillStyle = '#a8784a'; ctx.beginPath(); ctx.roundRect(x, y + 4, w, h, h / 2); ctx.fill();
     ctx.fillStyle = '#efe2c8'; ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fill();
@@ -806,7 +807,10 @@
         const x0 = (KG.W - (n * cw + (n - 1) * gap)) / 2, cy = py + 160, ch = 650;
         list.forEach((b, i) => {
           const x = x0 + i * (cw + gap), klar = SIM.bestKlar(b, st), ks = Object.keys(b.varer);
-          ui.card(ctx, x, cy, cw, ch, { selected: klar, green: klar });
+          /* 0.2b: bestillingen står på Geminis seddel. En klar seddel bliver grøn som før */
+          { const se = KG.GRAFIK && KG.GRAFIK.filer.ui_seddel, si = se && se.bb ? Math.min(se.bb[2] - se.bb[0], se.bb[3] - se.bb[1]) * 0.14 : 0;
+            if (klar || !si || !KG.UI.slice(ctx, 'ui_seddel', x - 6, cy - 14, cw + 12, ch + 20, [si, si * 1.6, si, si], [40, 60, 40, 40])) ui.card(ctx, x, cy, cw, ch, { selected: klar, green: klar });
+            else KG.UI.bildAt(ctx, 'ui_naal', x + cw / 2, cy + 4, 70); }
           /* hele sedlen: én stor bjælke øverst */
           let sumH = 0, sumN = 0; ks.forEach((v) => { sumH += SIM.bestHar(st, b, v); sumN += b.varer[v]; });
           const fAlt = L.ease(i + '_alt', sumN ? sumH / sumN : 0, dt);
@@ -844,6 +848,7 @@
      ============================================================ */
   const DYR_ART = KG.DYR_ART = { hoens: 'hen', koeer: 'cow', faar: 'faar', grise: 'gris', loebeaender: 'loebeand' };
   const bar = (ctx, x, y, w, h, f, col) => {
+    if (!col && KG.UI.bjaelke && KG.UI.bjaelke(ctx, x - 4, y - 4, w + 8, h + 8, f)) return;
     ctx.save(); ctx.fillStyle = 'rgba(90,52,24,.18)'; ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fill();
     ctx.fillStyle = col || '#7cc04a'; ctx.beginPath(); ctx.roundRect(x, y, Math.max(h, w * Math.max(0, Math.min(1, f))), h, h / 2); ctx.fill(); ctx.restore();
   };

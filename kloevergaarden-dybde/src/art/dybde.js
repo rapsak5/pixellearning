@@ -149,11 +149,15 @@
         /* dybde 0.2: faste figurer fra ChatGPT (src/data/figurer.js). Hovedet viser hele figuren */
         var L = p.look || {};
         if (!L.fig) return null;
+        /* december: figur 1 har sin egen juleudgave med nissehue (Gemini 4/12) */
+        if (jul && L.fig === 'figur_1' && D.har('jul_figur_1')) L = { fig: 'jul_figur_1', vinker: 'jul_figur_1' };
         var ff = p.wave && L.vinker ? L.vinker : L.fig;
         return name === 'farmer'
           ? { filer: [ff, L.fig], egen: { w: 70, h: 135, ax: 35, ay: 131 }, fitH: 1, slags: 'staa', lille: true }
           : { filer: [L.fig], egen: { w: 60, h: 60, ax: 30, ay: 56 }, fitH: 1, slags: 'ikon' };
       }
+      case 'snowman': return { filer: ['snemand'], slags: 'ikon' };
+      case 'mushroom': return { filer: ['svamp'], slags: 'ikon' };
       case 'icon': {
         /* dybde 0.2: Geminis UI-ikoner (batch 14) inde i spillets runde knapper */
         var IC = {
@@ -161,9 +165,11 @@
           check: 'ui_check', close: 'ui_luk', dice: 'ui_terning', star: 'ikon_stjerne', lock: 'ui_laas', book: 'ui_bog',
           sell: 'ui_saelg', hammer: 'ui_hammer', lade: 'ui_lade', seed: 'ui_froe', harvest: 'ui_segl', hand: 'ui_haand',
           kloever: 'ikon_kloeverblad', kloeverblad: 'ikon_kloeverblad', coin: 'ikon_moent', zoomud: 'ui_zoom_ud',
-          info: 'ui_info', gave: 'ui_gave', opgave: 'ui_opgave', plus: 'ui_plus'
+          info: 'ui_info', gave: 'ui_gave', opgave: 'ui_opgave', plus: 'ui_plus',
+          /* 0.2b: nye filer fra Gemini 4/12 aften */
+          ur: 'ui_ur', zoomind: 'ui_zoom_ind', shop: 'ui_kurv', basket: 'ui_kurv', next: 'ui_pil', back: 'ui_pil'
         };
-        /* zoomind er tegnet med et kryds i Gemini-filen, så den gamle tegning bruges, til en ny fil er lavet */
+        if (p.kind === 'back' || p.kind === 'next') return { filer: ['ui_pil'], slags: 'ikon', f: 0.72, spejl: p.kind === 'back' };
         return IC[p.kind] ? { filer: [IC[p.kind]], slags: 'ikon', f: 0.82 } : null;
       }
       case 'item': {
@@ -238,13 +244,13 @@
       ay = bb[3] * s - (box.h - box.ay);
     }
     ax -= J(fil, 'dx'); ay -= J(fil, 'dy');
-    if (p.flip) ax = W * s - ax;                     // spejlet: ankeret spejles med (core.js spejler billedet)
+    if (p.flip || m.spejl) ax = W * s - ax;                     // spejlet: ankeret spejles med (core.js spejler billedet)
     D.brugt[fil] = 1;
     return {
       svg: (m.egen ? TOM : o).svg, w: W * s, h: H * s, ax: ax, ay: ay,
       png: D.url(fil), fil: fil, bb: bb, mw: W, mh: H,
       skygge: m.slags === 'staa' ? (m.lille ? 0.5 : 1) : m.slags === 'afgroede' ? 0.35 : 0,
-      flip: !!p.flip
+      flip: !!(p.flip || m.spejl)
     };
   }
 
