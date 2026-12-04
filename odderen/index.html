@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Odderen redder havet | PixelLearning</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Forslag til et pixelspil til mobilen: odderen rydder op i havet. Et spil fra PixelLearning.">
+<meta property="og:title" content="Odderen redder havet">
+<meta property="og:description" content="Forslag til et pixelspil til mobilen: odderen rydder op i havet. Tre verdener og ni baner fra Øresund til hajernes dyb.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pixellearning.dk/odderen/">
+<meta property="og:image" content="https://pixellearning.dk/odderen/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<style>
+html,body{margin:0;height:100%;background:#0b1026;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%)}
+canvas{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="640" height="360" aria-label="Odderen redder havet. Pixelspil med startskærm, valg af odder, verdenskort og ni baner."></canvas></div>
+<!-- Spillet er delt i almindelige script-filer uden build-trin. Rækkefølgen er vigtig. Se README.md -->
+<script src="src/stemme.js"></script>
+<script src="src/stemme-klip.js"></script>
+<script src="src/core.js"></script>
+<script src="src/art.js"></script>
+<script src="src/art2.js"></script>
+<script src="src/patterns.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/tutorial.js"></script>
+<script src="src/worlds/w1.js"></script>
+<script src="src/worlds/w2.js"></script>
+<script src="src/worlds/w3.js"></script>
+<script src="src/screens.js"></script>
+<script>OD.boot()</script>
+</body>
+</html>
