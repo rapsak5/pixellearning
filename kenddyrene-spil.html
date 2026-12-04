@@ -8,239 +8,421 @@
 <meta property="og:site_name" content="PixelLearning">
 <meta property="og:locale" content="da_DK">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kend Dyrene: sådan bliver spillet til">
-<meta property="og:description" content="Et lyttespil for børn på 2 til 5 år. Vælg en diskette, lyt til stemmen, og find dyret. Fasan, ræv, ko og 40 andre danske dyr med deres rigtige navne. Tre niveauer på hver diskette.">
+<meta property="og:title" content="Kend Dyrene: sådan blev spillet til">
+<meta property="og:description" content="Et lyttespil for børn på 2 til 5 år. Vælg en diskette, lyt til stemmen, og find dyret. 43 danske dyr med deres rigtige navne, tre niveauer og tre sprog. Spil direkte i browseren. Ingen app, intet login.">
 <meta property="og:url" content="https://pixellearning.dk/kenddyrene-spil">
 <meta property="og:image" content="https://pixellearning.dk/img/del/kenddyrene.jpg">
 <meta property="og:image:secure_url" content="https://pixellearning.dk/img/del/kenddyrene.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="En skærm fra Kend Dyrene: find rødhalsen">
+<meta property="og:image:alt" content="Kend Dyrene: ti fugle samlet i haven">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kend Dyrene: sådan bliver spillet til">
-<meta name="twitter:description" content="Et lyttespil for børn på 2 til 5 år. Vælg en diskette, lyt til stemmen, og find dyret. Fasan, ræv, ko og 40 andre danske dyr med deres rigtige navne. Tre niveauer på hver diskette.">
+<meta name="twitter:title" content="Kend Dyrene: sådan blev spillet til">
+<meta name="twitter:description" content="Et lyttespil for børn på 2 til 5 år. Vælg en diskette, lyt til stemmen, og find dyret. 43 danske dyr med deres rigtige navne, tre niveauer og tre sprog. Spil direkte i browseren. Ingen app, intet login.">
 <meta name="twitter:image" content="https://pixellearning.dk/img/del/kenddyrene.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- deling:slut -->
-<meta name="description" content="Et lyttespil for børn på 2 til 5 år. Vælg en diskette, lyt til stemmen, og find dyret. Fasan, ræv, ko og 40 andre danske dyr med deres rigtige navne. Tre niveauer på hver diskette.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 9 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23FFE9A8%27 d=%27M2 0h5v1h-5zM1 1h7v1h-7zM0 2h9v4h-9zM1 6h7v1h-7zM2 7h5v1h-5z%27/%3E%3Cpath fill=%27%23FFC83D%27 d=%27M1 4h7v2h-7zM2 6h5v1h-5z%27/%3E%3Cpath fill=%27%238A93B8%27 d=%27M2 8h5v1h-5zM2 10h5v1h-5z%27/%3E%3Cpath fill=%27%235A6390%27 d=%27M2 9h5v1h-5zM3 11h3v1h-3z%27/%3E%3C/svg%3E">
-<meta name="theme-color" content="#1C2357">
+<meta name="description" content="Et lyttespil for børn på 2 til 5 år. Vælg en diskette, lyt til stemmen, og find dyret. 43 danske dyr med deres rigtige navne, tre niveauer og tre sprog. Spil direkte i browseren. Ingen app, intet login.">
+<meta name="theme-color" content="#1F3D2B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/kend7-hjem.jpg">
 <style>
-:root{color-scheme:light;--navy:#1E2A5A;--navy2:#141D42;--navy3:#2B3A7A;--gold:#FFC83D;--gold2:#E0A100;--pale:#FFE9A8;--cream:#FFF6D6;--mist:#EEF1FA;--slate:#8A93B8;--slate2:#5A6390;--red:#E2475B}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+@font-face{font-family:Fredoka;font-weight:500;src:url(/kenddyrene/assets/fonts/fredoka-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fredoka;font-weight:600;src:url(/kenddyrene/assets/fonts/fredoka-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fredoka;font-weight:700;src:url(/kenddyrene/assets/fonts/fredoka-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--navy:#1E2A5A;--navy2:#141D42;--navy3:#2B3A7A;--gold:#FFC83D;--pale:#FFE9A8;
+--skov:#1F3D2B;--skov2:#132A1D;--blad:#4E8A3E;--blad2:#3C6E2F;--eng:#E9F1DC;--eng2:#D6E6C2;--himmel:#D8ECF7;--jord:#7A4E2D;--sol:#F2C14E;--creme:#FFF8E8;--rod:#C8553D;--tekst:#22301F}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--navy);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--tekst);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;font-weight:900;text-wrap:balance}
-h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:20px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.05;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,48px);margin-bottom:12px}
+h3{font-size:22px;font-weight:600}
 p{margin:0}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
-.px{font-family:Silkscreen,monospace}
-.nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:4px solid var(--navy2)}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(52px,7vw,96px) max(5vw,18px)}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:62ch;margin-bottom:30px;opacity:.9}
+.nav{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;border-bottom:4px solid var(--navy2)}
 .nav .wrap{display:flex;align-items:center;gap:12px 18px;padding:10px max(5vw,16px);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:23px;flex:none}
-.logo svg{width:22px;height:30px}
-.logo b{font-weight:900}.logo em{font-style:normal;font-weight:600;color:var(--gold)}
-.nav .back{margin-left:auto;font-weight:800;text-decoration:none;padding:9px 12px;border-radius:10px}
-.nav .back:hover{background:var(--navy3);color:var(--gold)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:10px 22px;border-radius:14px;border:3px solid var(--navy2);background:var(--gold);color:var(--navy);font-weight:900;font-size:17px;text-decoration:none;box-shadow:0 5px 0 var(--navy2);transition:transform .12s,box-shadow .12s;cursor:pointer}
-.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--navy2)}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--navy2)}
-.btn.ghost{background:transparent;color:#fff;border-color:#fff}
-.chip{display:inline-flex;align-items:center;gap:7px;font:700 13px/1 Silkscreen,monospace;padding:7px 10px;border-radius:8px;background:var(--navy3);color:#fff;white-space:nowrap}
-.chip.live{background:var(--gold);color:var(--navy)}
-.hero{background:var(--navy);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 48px;align-items:center}
-.hero h1{font-size:clamp(38px,5vw,64px);margin:14px 0}
-.hero .tag{color:var(--pale);font-weight:800}
-.hero .pitch{color:#DCE1F5;font-size:18px;margin:14px 0 22px;max-width:52ch}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.shot{border:8px solid var(--gold);border-radius:18px;overflow:hidden;background:var(--navy2);box-shadow:0 10px 0 var(--navy2)}
-.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated}
-.smooth{image-rendering:auto!important}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.fact{background:var(--cream);border:3px solid var(--navy);border-radius:16px;padding:16px;box-shadow:5px 5px 0 var(--navy)}
-.fact b{display:block;font:700 13px Silkscreen,monospace;color:var(--slate2);margin-bottom:6px}
-.fact span{font-weight:800;font-size:17px}
-.mist{background:var(--mist)}
-.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
-.world{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:18px}
-.world h3{font-size:22px;margin-bottom:10px}
-.world ol{margin:0;padding-left:1.4em;display:grid;gap:4px}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
-.gal figure{margin:0;display:grid;gap:8px}
-.gal button{padding:0;border:5px solid var(--navy);border-radius:14px;overflow:hidden;background:var(--navy);cursor:zoom-in;transition:transform .15s}
-.gal button:hover{transform:translateY(-4px) rotate(-.5deg)}
-.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated}
-.gal figcaption{font-size:15px;color:var(--slate2);font-weight:700}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.steps li{border-radius:16px;padding:16px;border:3px solid var(--navy);background:#fff;display:grid;gap:6px;align-content:start}
-.steps li.done{background:var(--cream)}
-.steps li.next{background:var(--gold)}
-.steps li.todo{border-style:dashed;color:var(--slate2)}
-.steps .d{font:700 13px Silkscreen,monospace}
-.steps strong{font-size:19px}
-.steps span{font-size:15px}
-.dark{background:var(--navy);color:#fff}
-.dark h2{color:#fff}
-.sounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
-.sounds button{min-height:64px;border-radius:14px;border:0;background:var(--navy3);color:#fff;font:800 16px Nunito,system-ui,sans-serif;display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;box-shadow:0 5px 0 var(--navy2);text-align:left}
-.sounds button:active,.sounds button.on{transform:translateY(4px);box-shadow:0 1px 0 var(--navy2);background:var(--gold);color:var(--navy)}
-.sounds svg{width:28px;height:28px;flex:none}
-.note{margin-top:14px;color:#C9D0EC;font-size:15px}
-.learn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
-.learn li{background:#fff;border:3px solid var(--navy);border-radius:14px;padding:14px 16px;font-weight:700}
-.learn small{display:block;color:var(--slate2);font-weight:600;margin-top:4px}
-.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
-.pbox{border:3px solid var(--navy);border-radius:18px;padding:20px;background:#fff;box-shadow:6px 6px 0 var(--navy)}
-.pbox.main{background:var(--cream);box-shadow:6px 6px 0 var(--gold)}
-.pbox b{font:700 13px Silkscreen,monospace;color:var(--slate2)}
-.pbox .amt{font-size:clamp(34px,4vw,48px);font-weight:900;line-height:1.05;margin:6px 0;white-space:nowrap}
+.logo svg{width:22px;height:30px}.logo b{font-weight:900}.logo em{font-style:normal;font-weight:600;color:var(--gold)}
+.nav nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{font-weight:800;text-decoration:none;padding:8px 11px;border-radius:10px;font-size:15px}
+.nav nav a:hover{background:var(--navy3);color:var(--gold)}
+@media(max-width:760px){.nav nav a.v{display:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:10px 24px;border-radius:999px;border:0;background:var(--sol);color:var(--skov2);font:700 18px Fredoka,Nunito,sans-serif;text-decoration:none;box-shadow:0 5px 0 #B98B1E;transition:transform .12s,box-shadow .12s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #B98B1E}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #B98B1E}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.btn svg{width:22px;height:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 14px/1 Fredoka,sans-serif;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}
+.chip.sol{background:var(--sol);color:var(--skov2)}
+/* takkede kanter mellem sektioner */
+.sec{position:relative;background:var(--bg);color:var(--fg,var(--tekst))}
+.sec::before{content:"";position:absolute;left:0;right:0;top:-15px;height:16px;background:var(--bg);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' shape-rendering='crispEdges'%3E%3Cpath d='M0 16V8h8V0h8v8h8v8z'/%3E%3C/svg%3E") 0 0/32px 16px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' shape-rendering='crispEdges'%3E%3Cpath d='M0 16V8h8V0h8v8h8v8z'/%3E%3C/svg%3E") 0 0/32px 16px repeat-x;z-index:1}
+.sec h2{display:flex;align-items:center;gap:14px;padding-right:110px}
+.sec h2 img{width:46px;height:46px;flex:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.2))}
+.hjoerne{position:absolute;right:max(4vw,12px);top:clamp(20px,3vw,40px);width:clamp(84px,10vw,130px);aspect-ratio:1;border:0;background:none;padding:0;cursor:pointer;transform:rotate(var(--rot));animation:bob 3.4s ease-in-out infinite;z-index:2}
+.hjoerne img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 4px rgba(0,0,0,.18))}
+.hjoerne:hover,.hjoerne.on{animation:wig .5s}
+@keyframes bob{50%{transform:rotate(var(--rot)) translateY(-6px)}}
+@keyframes wig{25%{transform:rotate(10deg) scale(1.1)}75%{transform:rotate(-10deg) scale(1.1)}}
+/* hero */
+.hero{--bg:linear-gradient(180deg,#24493A 0%,var(--skov) 70%);background:var(--bg);color:#fff;padding-top:clamp(36px,5vw,72px);overflow:hidden}
+.hero::before{display:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px 52px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,84px);margin:16px 0 6px;color:#fff;text-shadow:0 4px 0 var(--skov2)}
+.hero .tag{font:600 clamp(19px,2vw,24px) Fredoka,sans-serif;color:var(--sol)}
+.hero .pitch{color:#E3EEDD;font-size:18px;margin:16px 0 26px;max-width:46ch}
+.chips,.cta{display:flex;gap:10px;flex-wrap:wrap}
+.scene{position:relative;aspect-ratio:16/10}
+.tablet{position:absolute;inset:6% 4% 8% 4%;border-radius:28px;background:#0E1A12;padding:14px;box-shadow:0 22px 40px rgba(0,0,0,.45),inset 0 0 0 3px #2F4B39}
+.tablet img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.svaev{position:absolute;width:var(--w);left:var(--x);top:var(--y);filter:drop-shadow(0 8px 6px rgba(0,0,0,.35));animation:svaev 5s ease-in-out infinite;animation-delay:var(--d);cursor:pointer;border:0;background:none;padding:0}
+.svaev img{width:100%;transform:scaleX(var(--s,1))}
+@keyframes svaev{50%{transform:translateY(-10px) rotate(-2deg)}}
+.lytknap{display:inline-flex;align-items:center;gap:10px}
+/* tal */
+.tal{--bg:var(--eng)}
+.taltavle{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.t{background:#fff;border-radius:22px;padding:18px 14px;text-align:center;box-shadow:0 5px 0 var(--eng2)}
+.t b{display:block;font:700 clamp(34px,4vw,52px)/1 Fredoka,sans-serif;color:var(--blad2)}
+.t span{display:block;margin-top:6px;font-weight:800;font-size:15px;line-height:1.3}
+@media(max-width:980px){.taltavle{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.taltavle{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* demo */
+.demo{--bg:var(--himmel)}
+.spilramme{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px;align-items:stretch}
+.bane{position:relative;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:#cfe3b8 center/cover;box-shadow:0 10px 0 rgba(31,61,43,.25)}
+.bane::after{content:"";position:absolute;inset:0;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);z-index:0}
+.tavle{position:absolute;left:50%;top:5%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:12px;background:var(--creme);border-radius:999px;padding:8px 22px 8px 8px;font:600 clamp(17px,2.2vw,26px) Fredoka,sans-serif;color:var(--skov);box-shadow:0 4px 0 rgba(0,0,0,.15);border:0;cursor:pointer;white-space:nowrap}
+.tavle i{width:42px;height:42px;border-radius:50%;background:var(--blad);display:grid;place-items:center;flex:none}
+.tavle i svg{width:22px;height:22px}
+.valg{position:absolute;inset:22% 3% 6%;display:grid;grid-template-columns:repeat(3,1fr);gap:2%;align-items:center;z-index:1}
+.valg button{border:0;background:none;padding:0;cursor:pointer;transition:transform .2s,opacity .3s;position:relative;aspect-ratio:4/3;width:100%}
+.valg button img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+.valg button:hover{transform:scale(1.05)}
+.valg button.forkert{animation:ryst .4s}
+.valg button.slukket{opacity:.35;filter:grayscale(.6)}
+.valg button.rigtig::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,rgba(255,236,150,.9),rgba(255,236,150,0) 65%);z-index:-1}
+.valg button .navn{position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);background:var(--creme);border-radius:999px;padding:4px 14px;font:600 17px Fredoka,sans-serif;color:var(--skov);white-space:nowrap;opacity:0;transition:opacity .3s}
+.valg button.rigtig .navn{opacity:1}
+@keyframes ryst{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.start{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:rgba(31,61,43,.35);border:0;cursor:pointer}
+.start span{width:110px;height:110px;border-radius:50%;background:var(--blad);border:6px solid var(--creme);display:grid;place-items:center;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.start svg{width:46px;height:46px;margin-left:8px}
+.blade{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2;background:rgba(255,248,232,.7);padding:6px 10px;border-radius:999px}
+.blade i{width:20px;height:12px;border-radius:12px 2px;background:#C9DBB4}
+.blade i.ok{background:var(--blad)}
+.side{background:#fff;border-radius:26px;padding:22px;display:grid;gap:14px;align-content:start;box-shadow:0 10px 0 rgba(31,61,43,.12)}
+.side h3{font-size:20px}
+.sprogvalg{display:flex;gap:8px}
+.sprogvalg button{width:54px;height:54px;border-radius:50%;border:4px solid transparent;padding:0;background:none;cursor:pointer}
+.sprogvalg button img{width:100%;height:100%}
+.sprogvalg button[aria-pressed=true]{border-color:var(--blad)}
+.side ul{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:16px}
+/* trin */
+.trin{--bg:#fff}
+.film{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:t}
+.film figure{margin:0;display:grid;gap:12px;align-content:start}
+.film .ramme{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 8px 0 var(--eng2);background:var(--eng);cursor:zoom-in;border:0;padding:0}
+.film .ramme img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}
+.film .ramme:hover img{transform:scale(1.04)}
+.film figure::before{counter-increment:t;content:counter(t);font:700 22px Fredoka,sans-serif;width:44px;height:44px;border-radius:50%;background:var(--sol);color:var(--skov2);display:grid;place-items:center;margin-bottom:-34px;margin-left:-10px;position:relative;z-index:2;box-shadow:0 4px 0 #B98B1E}
+.film figcaption b{display:block;font:600 20px Fredoka,sans-serif;color:var(--skov)}
+.film figcaption{font-size:16px}
+@media(max-width:900px){.film{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.film{grid-template-columns:minmax(0,1fr)}}
+/* disketter */
+.disk{--bg:var(--skov);--fg:#fff}
+.disketter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.dk{background:rgba(255,255,255,.07);border-radius:22px;padding:16px 14px 18px;display:grid;gap:10px;justify-items:center;text-align:center;border:2px solid rgba(255,255,255,.1)}
+.dk>img{width:min(118px,80%);filter:drop-shadow(0 6px 0 rgba(0,0,0,.3));transition:transform .2s}
+.dk:hover>img{transform:rotate(-5deg) translateY(-4px)}
+.dk h3{font-size:19px}
+.dk small{color:#BFD3B6;font-weight:700}
+.dk .bobler{display:flex;justify-content:center}
+.dk .bobler span{width:44px;height:44px;border-radius:50%;background:var(--creme);border:3px solid var(--skov);margin-left:-10px;overflow:hidden;display:grid;place-items:center}
+.dk .bobler span:first-child{margin-left:0}
+.dk .bobler img{width:86%;height:86%;object-fit:contain}
+.stj{display:flex;gap:3px;justify-content:center}
+.stj i{width:18px;height:18px;background:var(--sol);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.stj i.tom{background:rgba(255,255,255,.22)}
+.dk.vej{border:2px dashed rgba(255,255,255,.35);background:none}
+.dk.vej>img{opacity:.55;filter:grayscale(.5)}
+.dk .maerke{font:600 13px Fredoka,sans-serif;background:var(--sol);color:var(--skov2);border-radius:999px;padding:4px 10px}
+@media(max-width:1000px){.disketter{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.disketter{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* dyrene */
+.dyr{--bg:var(--eng)}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filter button{border:0;border-radius:999px;padding:9px 16px;background:#fff;font:600 16px Fredoka,sans-serif;color:var(--skov);cursor:pointer;box-shadow:0 3px 0 var(--eng2)}
+.filter button[aria-pressed=true]{background:var(--blad);color:#fff;box-shadow:0 3px 0 var(--blad2)}
+.dyregitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.dyrekort{border:0;background:#fff;border-radius:20px;padding:12px 10px 10px;cursor:pointer;display:grid;gap:6px;justify-items:center;box-shadow:0 5px 0 var(--eng2);transition:transform .15s}
+.dyrekort:hover{transform:translateY(-4px) rotate(-1deg)}
+.dyrekort.on{background:var(--sol)}
+.dyrekort img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.dyrekort b{font:600 17px Fredoka,sans-serif;color:var(--skov)}
+.dyrekort small{font-style:italic;font-size:13px;opacity:.7;line-height:1.2}
+.dyrekort[hidden]{display:none}
+.note{margin-top:18px;font-size:15px;opacity:.75}
+/* boern */
+.boern{--bg:var(--creme)}
+.toside{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center}
+.regler{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.regler li{background:#fff;border-radius:20px;padding:16px;display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;box-shadow:0 5px 0 var(--eng2)}
+.regler li img{width:48px;height:48px}
+.regler b{display:block;font:600 18px Fredoka,sans-serif;color:var(--skov)}
+.regler span{font-size:15px;line-height:1.4}
+.telefon{width:min(300px,80%);margin:0 auto;border-radius:38px;background:#0E1A12;padding:12px;box-shadow:0 22px 40px rgba(0,0,0,.25);transform:rotate(3deg)}
+.telefon img{border-radius:28px}
+@media(max-width:900px){.toside{grid-template-columns:minmax(0,1fr)}.regler{grid-template-columns:minmax(0,1fr)}}
+/* sprog */
+.sprog{--bg:var(--blad);--fg:#fff}
+.sprogkort{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sk{background:rgba(255,255,255,.1);border-radius:24px;padding:20px;display:grid;gap:12px;border:2px solid rgba(255,255,255,.18)}
+.sk header{display:flex;align-items:center;gap:12px}
+.sk header img{width:54px;height:54px}
+.sk h3{font-size:24px}
+.sk small{display:block;color:#DDEBD3;font-weight:700}
+.sk .lyt{display:grid;gap:8px}
+.sk .lyt button{display:flex;align-items:center;gap:10px;border:0;border-radius:14px;padding:10px 14px;background:rgba(0,0,0,.18);color:#fff;font-weight:800;cursor:pointer;text-align:left}
+.sk .lyt button.on{background:var(--sol);color:var(--skov2)}
+.sk .lyt svg{width:22px;height:22px;flex:none}
+@media(max-width:860px){.sprogkort{grid-template-columns:minmax(0,1fr)}}
+/* til hvem */
+.hvem{--bg:#fff}
+.kunder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:34px}
+.ku{border-radius:22px;padding:20px;background:var(--eng);display:grid;gap:8px;align-content:start}
+.ku:nth-child(2){background:var(--himmel)}.ku:nth-child(3){background:#F7E8D6}.ku:nth-child(4){background:#FFF0C2}
+.ku b{font:600 20px Fredoka,sans-serif;color:var(--skov)}
+.ku span{font-size:15.5px;line-height:1.45}
+.hvid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:center;background:var(--skov);color:#fff;border-radius:28px;padding:clamp(20px,3vw,36px)}
+.hvid .mock{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+.hvid .mock img{width:100%}
+.hvid .mock .jl{position:absolute;left:3%;top:5%;width:22%;aspect-ratio:2/1;border:3px dashed var(--skov);border-radius:12px;background:rgba(255,248,232,.85);display:grid;place-items:center;font:600 clamp(11px,1.3vw,15px) Fredoka,sans-serif;color:var(--skov);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.hvid ul{margin:12px 0 0;padding-left:1.2em;display:grid;gap:6px}
+@media(max-width:900px){.kunder{grid-template-columns:repeat(2,minmax(0,1fr))}.hvid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.kunder{grid-template-columns:minmax(0,1fr)}}
+/* tilkoeb */
+.tilk{--bg:var(--himmel)}
+.tilkoeb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tk{background:#fff;border-radius:24px;padding:20px;display:grid;gap:10px;align-content:start;box-shadow:0 6px 0 rgba(31,61,43,.12)}
+.tk .top{display:flex;align-items:center;gap:12px}
+.tk .top img{width:64px}
+.tk h3{font-size:22px}
+.tk p{font-size:16px}
+.tk .arter{display:flex;flex-wrap:wrap;gap:6px}
+.tk .arter span{font-size:14px;font-weight:700;background:var(--eng);border-radius:999px;padding:3px 10px}
+@media(max-width:900px){.tilkoeb{grid-template-columns:minmax(0,1fr)}}
+/* proces */
+.proc{--bg:var(--eng)}
+.tidslinje{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;position:relative}
+.tidslinje::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:6px;border-radius:6px;background:var(--eng2)}
+.tidslinje li{position:relative;display:grid;gap:6px;justify-items:center;text-align:center}
+.tidslinje li i{width:50px;height:50px;border-radius:50%;background:var(--blad);color:#fff;display:grid;place-items:center;font:700 15px Fredoka,sans-serif;box-shadow:0 4px 0 var(--blad2);font-style:normal}
+.tidslinje li.nu i{background:var(--sol);color:var(--skov2);box-shadow:0 4px 0 #B98B1E}
+.tidslinje b{font:600 17px Fredoka,sans-serif;color:var(--skov)}
+.tidslinje span{font-size:14px;line-height:1.35}
+@media(max-width:900px){.tidslinje{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.tidslinje::before{display:none}}
+.roller{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rolle{background:#fff;border-radius:22px;padding:18px;box-shadow:0 5px 0 var(--eng2)}
+.rolle b{display:block;font:600 20px Fredoka,sans-serif;color:var(--skov);margin-bottom:4px}
+.rolle span{font-size:15.5px}
+@media(max-width:860px){.roller{grid-template-columns:minmax(0,1fr)}}
+.aerlig{margin-top:22px;background:var(--creme);border-left:8px solid var(--sol);border-radius:14px;padding:16px 18px;font-size:16px}
+/* pris */
+.pris{--bg:var(--navy);--fg:#fff}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.pbox{border-radius:24px;padding:22px;background:#fff;color:var(--navy);box-shadow:0 7px 0 var(--navy2);display:grid;gap:6px;align-content:start}
+.pbox.main{background:var(--gold)}
+.pbox b{font:700 13px Silkscreen,monospace;letter-spacing:.02em;color:var(--navy3)}
+.pbox .amt{font:700 clamp(36px,4vw,50px)/1.05 Fredoka,sans-serif;white-space:nowrap}
 .pbox .amt small{font-size:.42em}
 .pbox p{font-size:16px}
-.pbox.go{background:var(--navy);color:#fff;display:grid;gap:12px;align-content:center}
+.pbox.go{background:var(--navy3);color:#fff;align-content:center;gap:14px}
+.pbox.go .btn{justify-self:start}
+@media(max-width:900px){.price{grid-template-columns:minmax(0,1fr)}.hero .wrap{grid-template-columns:minmax(0,1fr)}.spilramme{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--navy2);color:#C9D0EC;padding:26px max(5vw,16px)}
 footer .wrap{display:flex;gap:14px 30px;flex-wrap:wrap;justify-content:space-between;align-items:center}
 footer a{font-weight:700;text-decoration:none;padding:6px}
 footer a:hover{color:var(--gold)}
 dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw)}
-dialog::backdrop{background:rgba(10,15,40,.85)}
-dialog img{border:6px solid var(--gold);border-radius:14px;image-rendering:pixelated;width:100%}
+dialog::backdrop{background:rgba(10,25,15,.85)}
+dialog img{border:6px solid var(--sol);border-radius:16px;width:100%}
 dialog p{color:#fff;font-weight:800;margin-top:10px;text-align:center}
-dialog button{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:var(--navy);font:900 22px Nunito,sans-serif;cursor:pointer}
-
-.sec{position:relative;background:var(--bg,#fff);color:var(--fg,var(--navy));padding-top:clamp(48px,6vw,84px)}
-.sec::before{content:"";position:absolute;left:0;right:0;top:-15px;height:16px;background:var(--bg,#fff);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' shape-rendering='crispEdges'%3E%3Cpath d='M0 16V8h8V0h8v8h8v8z'/%3E%3C/svg%3E") 0 0/32px 16px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' shape-rendering='crispEdges'%3E%3Cpath d='M0 16V8h8V0h8v8h8v8z'/%3E%3C/svg%3E") 0 0/32px 16px repeat-x;z-index:1}
-.sec h2{display:flex;align-items:center;gap:14px;padding-right:96px}
-.sec h2 .ic{width:46px;height:46px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--icbg,var(--g-main));color:var(--icfg,#fff);box-shadow:0 4px 0 rgba(0,0,0,.25)}
-.sec h2 .ic svg{width:26px;height:26px}
-.badge{position:absolute;right:max(4vw,14px);top:clamp(26px,3vw,44px);width:clamp(62px,7vw,84px);aspect-ratio:1;border-radius:50%;background:var(--g-acc);border:4px solid var(--g-dark);box-shadow:0 5px 0 var(--g-dark);display:grid;place-items:center;transform:rotate(var(--rot,-6deg));animation:bob 3.2s ease-in-out infinite;z-index:2;cursor:pointer}
-.badge svg{width:84%;height:84%}
-.badge:hover{animation:wig .4s}
-@keyframes bob{50%{transform:rotate(var(--rot,-6deg)) translateY(-5px)}}
-@keyframes wig{25%{transform:rotate(10deg) scale(1.08)}75%{transform:rotate(-10deg) scale(1.08)}}
-.s-hero{--bg:var(--g-dark);--fg:#fff}
-.s-facts{--bg:var(--g-light)}
-.s-worlds{--bg:var(--g-main);--fg:#fff;--icbg:var(--g-acc);--icfg:var(--g-accfg)}
-.s-mood{--bg:#fff}
-.s-proc{--bg:var(--g-soft);--icbg:var(--g-dark)}
-.s-lyd{--bg:var(--g-dark);--fg:#fff;--icbg:var(--g-acc);--icfg:var(--g-accfg)}
-.s-viden{--bg:var(--g-light);--icbg:var(--g-acc);--icfg:var(--g-accfg)}
-.s-pris{--bg:var(--navy);--fg:#fff;--icbg:var(--gold);--icfg:var(--navy)}
-.s-pris .badge{background:var(--gold);border-color:var(--navy2);box-shadow:0 5px 0 var(--navy2)}
-.s-hero{padding-top:clamp(36px,5vw,72px)}
-.s-hero::before{display:none}
-.s-hero .shot{border-color:var(--g-acc);box-shadow:0 10px 0 rgba(0,0,0,.35)}
-.s-hero .hhead{width:64px;height:64px;border-radius:50%;background:var(--g-acc);border:4px solid #fff;display:inline-grid;place-items:center;vertical-align:middle}
-.s-hero .hhead svg{width:84%;height:84%}
-.s-hero .btn{background:var(--g-acc);color:var(--g-accfg)}
-.s-hero .btn.ghost{background:transparent;color:#fff}
-.s-hero .chip{background:rgba(255,255,255,.14)}
-.s-hero .chip.live{background:var(--g-acc);color:var(--g-accfg)}
-.fact{background:#fff;border-color:var(--g-dark);box-shadow:5px 5px 0 var(--g-main)}
-.fact b{color:var(--g-main)}
-.s-worlds .world{color:var(--navy);border-color:var(--g-dark);box-shadow:5px 5px 0 var(--g-dark)}
-.s-worlds .world h3{color:var(--g-main)}
-.s-worlds .world:nth-child(2) h3{color:var(--g-dark)}
-.s-mood .gal button{border-color:var(--g-main)}
-.s-mood .gal figure:nth-child(3n+2) button{border-color:var(--g-acc)}
-.s-mood .gal figure:nth-child(3n) button{border-color:var(--g-dark)}
-.steps li{border-color:var(--g-dark)}
-.steps li.done{background:#fff}
-.steps li.next{background:var(--g-acc);color:var(--g-accfg)}
-.steps li.done .d::before{content:"¹3  ";color:var(--g-main)}
-.s-lyd .sounds button{background:rgba(255,255,255,.12);box-shadow:0 5px 0 rgba(0,0,0,.35)}
-.s-lyd .sounds button:nth-child(3n+1) svg{color:var(--g-acc)}
-.s-lyd .sounds button.on{background:var(--g-acc);color:var(--g-accfg)}
-.s-lyd .note{color:rgba(255,255,255,.75)}
-.s-viden .learn li{border-color:var(--g-dark);border-left:10px solid var(--g-main)}
-.s-viden .learn li:nth-child(even){border-left-color:var(--g-acc)}
-.s-pris .pbox{color:var(--navy)}
-.s-pris .pbox.go{background:var(--g-main);color:#fff;border-color:#fff;box-shadow:6px 6px 0 var(--gold)}
-footer{position:relative}
-@media(max-width:600px){.sec h2{padding-right:70px}.badge{width:56px;border-width:3px}}
-@media(prefers-reduced-motion:reduce){.badge{animation:none}}
-@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.price{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-:root{--g-dark:#1C2357;--g-main:#5865F2;--g-acc:#F06A9B;--g-light:#EEF0FF;--g-soft:#FFE3EE;--g-accfg:#1C2357}</style>
+dialog button{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--sol);color:var(--skov2);font:900 22px Nunito,sans-serif;cursor:pointer}
+.vis{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.vis.ind{opacity:1;transform:none}
+@media(max-width:600px){.sec h2{padding-right:84px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.vis{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-<header class="nav"><div class="wrap"><a class="logo" href="/" aria-label="PixelLearning, til forsiden"><svg viewBox="0 0 9 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FFE9A8" d="M2 0h5v1h-5zM1 1h7v1h-7zM0 2h9v4h-9zM1 6h7v1h-7zM2 7h5v1h-5z"/><path fill="#FFC83D" d="M1 4h7v2h-7zM2 6h5v1h-5z"/><path fill="#8A93B8" d="M2 8h5v1h-5zM2 10h5v1h-5z"/><path fill="#5A6390" d="M2 9h5v1h-5zM3 11h3v1h-3z"/></svg><span><b>Pixel</b><em>Learning</em></span></a><a class="back" href="/">Alle spil</a></div></header>
-<section class="hero band sec s-hero"><div class="wrap">
+<header class="nav"><div class="wrap"><a class="logo" href="/" aria-label="PixelLearning, til forsiden"><svg viewBox="0 0 9 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FFE9A8" d="M2 0h5v1h-5zM1 1h7v1h-7zM0 2h9v4h-9zM1 6h7v1h-7zM2 7h5v1h-5z"/><path fill="#FFC83D" d="M1 4h7v2h-7zM2 6h5v1h-5z"/><path fill="#8A93B8" d="M2 8h5v1h-5zM2 10h5v1h-5z"/><path fill="#5A6390" d="M2 9h5v1h-5zM3 11h3v1h-3z"/></svg><span><b>Pixel</b><em>Learning</em></span></a><nav><a class="v" href="#proev">Prøv</a><a class="v" href="#dyrene">Dyrene</a><a class="v" href="#hvem">Til hvem</a><a href="#pris">Pris</a><a href="/">Alle spil</a></nav></div></header>
+
+<section class="hero band sec"><div class="wrap">
 <div>
-<div class="chips"><span class="hhead" data-head></span><span class="chip live">Prototype klar</span><span class="chip">Til børn</span></div>
+<div class="chips"><span class="chip sol">Version 0.7</span><span class="chip">2 til 5 år</span><span class="chip">Dansk, English, Deutsch</span></div>
 <h1>Kend Dyrene</h1>
 <p class="tag">De danske dyr for de mindste</p>
-<p class="pitch">Et lyttespil for børn på 2 til 5 år. Vælg en diskette, lyt til stemmen, og find dyret. Fasan, ræv, ko og 40 andre danske dyr med deres rigtige navne. Tre niveauer på hver diskette.</p>
-<div class="cta"><a class="btn" href="/kenddyrene/">Spil Kend Dyrene</a><a class="btn ghost" href="#moodboards">Se skærmene</a></div>
+<p class="pitch">Et lyttespil, hvor barnet vælger en diskette, hører stemmen sige "Find ræven" og trykker på dyret. 43 danske dyr i malede tegninger, med deres rigtige navne. Intet skal læses.</p>
+<div class="cta"><a class="btn" href="/kenddyrene/"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg>Spil Kend Dyrene</a><button class="btn ghost lytknap" data-lyd="da:fasan"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Hør stemmen</button></div>
 </div>
-<div class="shot"><img src="/img/kend-start.jpg" alt="Find rødhalsen: tre fugle i haven" class="smooth" width="1280" height="720"></div>
+<div class="scene"><div class="tablet"><img src="/img/kend7-hjem.jpg" alt="Hjemskærmen i Kend Dyrene med otte disketter" width="1280" height="720"></div><button class="svaev" data-navn="raev" style="--x:-4%;--y:62%;--w:26%;--d:0s;--s:-1" aria-label="Hør ræv"><img src="/kenddyrene/assets/optimized/animals/mammals/raev_helfigur.webp" alt=""></button><button class="svaev" data-navn="pindsvin" style="--x:78%;--y:70%;--w:20%;--d:.8s;--s:1" aria-label="Hør pindsvin"><img src="/kenddyrene/assets/optimized/animals/mammals/pindsvin_helfigur.webp" alt=""></button><button class="svaev" data-navn="roedhals" style="--x:82%;--y:-2%;--w:15%;--d:1.6s;--s:1" aria-label="Hør rødhals"><img src="/kenddyrene/assets/02_animals/birds/roedhals_helfigur.png" alt=""></button><button class="svaev" data-navn="ko" style="--x:-6%;--y:-4%;--w:24%;--d:2.2s;--s:1" aria-label="Hør ko"><img src="/kenddyrene/assets/optimized/animals/farm/ko_helfigur.webp" alt=""></button><button class="svaev" data-navn="egern" style="--x:40%;--y:-10%;--w:13%;--d:1.1s;--s:1" aria-label="Hør egern"><img src="/kenddyrene/assets/optimized/animals/mammals/egern_helfigur.webp" alt=""></button></div>
 </div></section>
-<section class="band sec s-facts"><span class="badge" data-head style="--rot:-6deg" title="Hej!"></span><div class="wrap"><h2><span class="ic"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/></svg></span>Spillet kort</h2><div class="facts"><div class="fact"><b>Dyr</b><span>43 danske dyr på otte disketter, tre niveauer på hver</span></div><div class="fact"><b>Styring</b><span>Lyt og tryk. Intet skal læses</span></div><div class="fact"><b>Stemme</b><span>Alt læses op på dansk, engelsk eller tysk</span></div><div class="fact"><b>Fejl</b><span>Ingen tid og ingen straf. Prøv igen</span></div></div></div></section>
-<section class="band sec s-worlds"><span class="badge" data-head style="--rot:-7deg" title="Hej!"></span><div class="wrap"><h2><span class="ic"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/></svg></span>Disketter og dyr</h2><div class="worlds"><div class="world"><h3>Fugle</h3><ol><li>Fasan</li><li>Ringdue</li><li>Solsort</li><li>Rødhals</li><li>Musvit</li><li>Blåmejse</li><li>Gråspurv</li><li>Stor flagspætte</li><li>Husskade</li></ol></div><div class="world"><h3>Pattedyr</h3><ol><li>Rådyr</li><li>Ræv</li><li>Hare</li><li>Egern</li><li>Pindsvin</li><li>Grævling</li><li>Muldvarp</li></ol></div><div class="world"><h3>Kryb og kravl</h3><ol><li>Syvplettet mariehøne</li><li>Honningbi</li><li>Stenhumle</li><li>Dagpåfugleøje</li><li>Vinbjergsnegl</li><li>Korsedderkop</li><li>Regnorm</li></ol></div><div class="world"><h3>Bondegården</h3><ol><li>Ko</li><li>Gris</li><li>Høne</li><li>Hest</li><li>Får</li><li>Ged</li><li>Kylling</li></ol></div></div></div></section>
-<section class="band sec s-mood" id="moodboards"><span class="badge" data-head style="--rot:6deg" title="Hej!"></span><div class="wrap"><h2><span class="ic"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/></svg></span>Skærme fra prototypen</h2><div class="gal"><figure><button data-zoom="Vælg en diskette" aria-label="Vis større: Vælg en diskette"><img src="/img/kend-disketter.jpg" alt="Vælg en diskette" class="smooth" loading="lazy" width="1280" height="720"></button><figcaption>Vælg en diskette</figcaption></figure><figure><button data-zoom="Find rødhalsen" aria-label="Vis større: Find rødhalsen"><img src="/img/kend-start.jpg" alt="Find rødhalsen" class="smooth" loading="lazy" width="1280" height="720"></button><figcaption>Find rødhalsen</figcaption></figure><figure><button data-zoom="Rigtigt svar: navnet kommer frem" aria-label="Vis større: Rigtigt svar: navnet kommer frem"><img src="/img/kend-rigtigt.jpg" alt="Rigtigt svar: navnet kommer frem" class="smooth" loading="lazy" width="1280" height="720"></button><figcaption>Rigtigt svar: navnet kommer frem</figcaption></figure><figure><button data-zoom="Lær dyrene at kende" aria-label="Vis større: Lær dyrene at kende"><img src="/img/kend-laer.jpg" alt="Lær dyrene at kende" class="smooth" loading="lazy" width="1280" height="720"></button><figcaption>Lær dyrene at kende</figcaption></figure></div></div></section>
-<section class="band sec s-proc"><span class="badge" data-head style="--rot:-4deg" title="Hej!"></span><div class="wrap"><h2><span class="ic"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/></svg></span>Sådan blev det til</h2><ol class="steps"><li class="done"><span class="d">3. dec.</span><strong>Idé og moodboard</strong><span>Disketter i stedet for baner</span></li><li class="done"><span class="d">3. dec.</span><strong>Prototype</strong><span>Vælg diskette, find dyret, lær dyrene og oplæsning</span></li><li class="done"><span class="d">4. dec.</span><strong>Niveauer og stjerner</strong><span>Tre niveauer pr. diskette, dagens dyr og "Vidste du det?"</span></li><li class="next"><span class="d">Næste</span><strong>Flere disketter</strong><span>Ved havet, Rovfugle og flere dyr på alle disketter</span></li><li class="next"><span class="d">Løbende</span><strong>Tegninger</strong><span>Alle dyr tegnes i høj opløsning og gennemgås fagligt</span></li><li class="todo"><span class="d">Senere</span><strong>Dyrenes lyde</strong><span>Rigtige optagelser</span></li><li class="todo"><span class="d">Senere</span><strong>Live</strong><span></span></li></ol></div></section>
-<section class="band sec s-viden"><span class="badge" data-head style="--rot:5deg" title="Hej!"></span><div class="wrap"><h2><span class="ic"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/></svg></span>Viden i spillet</h2><ul class="learn"><li>Ringduen kaldes også skovdue og er den mest almindelige due i Danmark<small>Kilde: Bolius</small></li><li>Tegningerne og artslisten er ikke fagligt gennemgået endnu<small>Status 4. december 2026</small></li></ul></div></section>
-<section class="band sec s-pris"><span class="badge" data-head style="--rot:-9deg" title="Hej!"></span><div class="wrap"><h2><span class="ic"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/></svg></span>Et spil som dette til jer</h2><div class="price"><div class="pbox main"><b>Spillet</b><p class="amt">fra 15.000 <small>kr.</small></p><p>ekskl. moms, engangsbeløb. Moodboards, prototype, baner i jeres tema og juleudgave.</p></div><div class="pbox"><b>Årlig licens</b><p class="amt">1.999 <small>kr. om året</small></p><p>ekskl. moms. Drift, topscorerliste og små rettelser.</p></div><div class="pbox go"><b style="color:var(--pale)">Næste skridt</b><p>Først moodboards i jeres farver, så I kan se spillet, før noget bliver bygget.</p><a class="btn" href="/#kort">Kontakt Kasper</a></div></div></div></section>
-<footer><div class="wrap"><a class="logo" href="/"><svg viewBox="0 0 9 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FFE9A8" d="M2 0h5v1h-5zM1 1h7v1h-7zM0 2h9v4h-9zM1 6h7v1h-7zM2 7h5v1h-5z"/><path fill="#FFC83D" d="M1 4h7v2h-7zM2 6h5v1h-5z"/><path fill="#8A93B8" d="M2 8h5v1h-5zM2 10h5v1h-5z"/><path fill="#5A6390" d="M2 9h5v1h-5zM3 11h3v1h-3z"/></svg><span><b>Pixel</b><em>Learning</em></span></a><span>Skærmene er fra koncepter og moodboards. Navne og logoer på dem tilhører deres ejere.</span><a href="/">Alle spil</a></div></footer>
+
+<section class="tal band sec" aria-label="Spillet i tal"><div class="wrap"><div class="taltavle">
+<div class="t vis"><b data-tael="43">43</b><span>danske dyr tegnet</span></div>
+<div class="t vis"><b data-tael="112">112</b><span>arter planlagt</span></div>
+<div class="t vis"><b data-tael="8">8</b><span>disketter i spillet</span></div>
+<div class="t vis"><b>3</b><span>niveauer på hver diskette</span></div>
+<div class="t vis"><b>3</b><span>sprog med oplæsning</span></div>
+<div class="t vis"><b>0</b><span>ord barnet skal læse</span></div>
+</div></div></section>
+
+<section class="demo band sec" id="proev"><button class="hjoerne" data-navn="roedhals" style="--rot:6deg" aria-label="Hør rødhals"><img src="/kenddyrene/assets/02_animals/birds/roedhals_helfigur.png" alt="" loading="lazy"></button><div class="wrap">
+<h2><img src="/kenddyrene/assets/04_buttons/lyt.svg" alt="" width="46" height="46">Prøv det her</h2>
+<p class="lead">Sådan føles det for barnet. Skru op for lyden, tryk på startknappen, og find fuglen, stemmen beder om.</p>
+<div class="spilramme">
+<div class="bane" id="bane" style="background-image:url(/kenddyrene/assets/optimized/backgrounds/haven.webp)">
+<button class="tavle" id="tavle" hidden><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></i><span id="tavletekst"></span></button>
+<div class="valg" id="valg"></div>
+<div class="blade" id="blade" hidden><i></i><i></i><i></i><i></i><i></i></div>
+<button class="start" id="demostart" aria-label="Start prøven"><span><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg></span></button>
+</div>
+<div class="side">
+<h3>Vælg sprog</h3>
+<div class="sprogvalg" role="group" aria-label="Sprog"><button data-sprog="da" aria-pressed="true" aria-label="Dansk"><img src="/kenddyrene/assets/04_buttons/sprog_da.svg" alt=""></button><button data-sprog="en" aria-pressed="false" aria-label="English"><img src="/kenddyrene/assets/04_buttons/sprog_en.svg" alt=""></button><button data-sprog="de" aria-pressed="false" aria-label="Deutsch"><img src="/kenddyrene/assets/04_buttons/sprog_de.svg" alt=""></button></div>
+<h3>Det sker i spillet</h3>
+<ul><li>Stemmen siger opgaven. Tryk på tavlen for at høre den igen.</li><li>Forkert: dyret ryster, og man prøver igen.</li><li>Rigtigt: navnet kommer frem, og stemmen roser.</li><li>Fem dyr er en runde.</li></ul>
+<a class="btn" href="/kenddyrene/"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg>Hele spillet</a>
+</div>
+</div>
+</div></section>
+
+<section class="trin band sec"><button class="hjoerne" data-navn="pindsvin" style="--rot:-5deg" aria-label="Hør pindsvin"><img src="/kenddyrene/assets/optimized/animals/mammals/pindsvin_helfigur.webp" alt="" loading="lazy"></button><div class="wrap">
+<h2><img src="/kenddyrene/assets/04_buttons/start.svg" alt="" width="46" height="46">Sådan spiller man</h2>
+<p class="lead">Fire trin. Barnet kan gøre det hele selv, også før det kan læse.</p>
+<div class="film"><figure class="vis"><button class="ramme" data-zoom="Vælg en diskette" aria-label="Vis større: Vælg en diskette"><img src="/img/kend7-hjem.jpg" alt="Vælg en diskette" loading="lazy" width="1280" height="720"></button><figcaption><b>Vælg en diskette</b>Fugle, pattedyr, bondegården. Stjernerne viser, hvor langt barnet er nået.</figcaption></figure><figure class="vis"><button class="ramme" data-zoom="Vælg et niveau" aria-label="Vis større: Vælg et niveau"><img src="/img/kend7-niveau.jpg" alt="Vælg et niveau" loading="lazy" width="1280" height="720"></button><figcaption><b>Vælg et niveau</b>Niveau 1 har de kendteste dyr og to ad gangen. Niveau 3 har fire.</figcaption></figure><figure class="vis"><button class="ramme" data-zoom="Lyt og find" aria-label="Vis større: Lyt og find"><img src="/img/kend7-find.jpg" alt="Lyt og find" loading="lazy" width="1280" height="720"></button><figcaption><b>Lyt og find</b>Stemmen siger "Find koen". Barnet trykker. Forkert giver bare et nyt forsøg.</figcaption></figure><figure class="vis"><button class="ramme" data-zoom="Find dem alle igen" aria-label="Vis større: Find dem alle igen"><img src="/img/kend7-finale.jpg" alt="Find dem alle igen" loading="lazy" width="1280" height="720"></button><figcaption><b>Find dem alle igen</b>Til sidst står alle dyrene samlet i én scene, og barnet finder rundens dyr igen.</figcaption></figure></div>
+</div></section>
+
+<section class="disk band sec" id="disketter"><button class="hjoerne" data-navn="egern" style="--rot:7deg" aria-label="Hør egern"><img src="/kenddyrene/assets/optimized/animals/mammals/egern_helfigur.webp" alt="" loading="lazy"></button><div class="wrap">
+<h2><img src="/kenddyrene/assets/04_buttons/information.svg" alt="" width="46" height="46">Disketterne</h2>
+<p class="lead">Hver diskette er et tema med tre niveauer. Bobler viser niveau 1, stjernerne hvor mange niveauer der kan spilles i dag. Nye dyr kommer selv med, når deres tegning er klar.</p>
+<div class="disketter" id="disketter-gitter"></div>
+</div></section>
+
+<section class="dyr band sec" id="dyrene"><button class="hjoerne" data-navn="hare" style="--rot:-6deg" aria-label="Hør hare"><img src="/kenddyrene/assets/optimized/animals/mammals/hare_helfigur.webp" alt="" loading="lazy"></button><div class="wrap">
+<h2><img src="/kenddyrene/assets/04_buttons/laer.svg" alt="" width="46" height="46">Dyrene</h2>
+<p class="lead">Alle 43 dyr, der er tegnet i dag. Tryk på et dyr og hør navnet, som barnet hører det.</p>
+<div class="filter" id="filter" role="group" aria-label="Vis dyr fra"></div>
+<div class="dyregitter" id="dyregitter"></div>
+<p class="note">Tegningerne er lavet til spillet. Arter, navne og tegninger bliver gennemgået af fagfolk, før de bruges hos en kunde.</p>
+</div></section>
+
+<section class="boern band sec"><button class="hjoerne" data-navn="graevling" style="--rot:5deg" aria-label="Hør grævling"><img src="/kenddyrene/assets/optimized/animals/mammals/graevling_helfigur.webp" alt="" loading="lazy"></button><div class="wrap toside">
+<div>
+<h2><img src="/kenddyrene/assets/04_buttons/hjaelp.svg" alt="" width="46" height="46">Til børn, der ikke kan læse</h2>
+<p class="lead">Spillet er lavet til de mindste. Det betyder nogle faste regler.</p>
+<ul class="regler"><li class="vis"><img src="/kenddyrene/assets/04_buttons/lyt.svg" alt=""><div><b>Alt bliver sagt højt</b><span>Opgaven, navnet og rosen. Tryk på tavlen for at høre igen.</span></div></li><li class="vis"><img src="/kenddyrene/assets/04_buttons/find.svg" alt=""><div><b>Billeder i stedet for ord</b><span>Knapper er ikoner. Diskettens symbol fortæller, hvad den handler om.</span></div></li><li class="vis"><img src="/kenddyrene/assets/04_buttons/proev_igen.svg" alt=""><div><b>Ingen straf</b><span>Ingen tid, ingen point, ingen game over. Efter to forkerte vinker det rigtige dyr.</span></div></li><li class="vis"><img src="/kenddyrene/assets/04_buttons/laer.svg" alt=""><div><b>Lær før du spiller</b><span>Bogen viser alle dyrene. Tryk og hør navnet.</span></div></li><li class="vis"><img src="/kenddyrene/assets/04_buttons/beloenning.svg" alt=""><div><b>Stjerner og dagens dyr</b><span>Et klaret niveau giver en stjerne. Hver dag er der et nyt dyr med lidt fakta.</span></div></li><li class="vis"><img src="/kenddyrene/assets/04_buttons/indstillinger.svg" alt=""><div><b>Den voksne bestemmer</b><span>Lyd, antal dyr og om niveauerne skal låses op ét ad gangen.</span></div></li></ul>
+</div>
+<div class="telefon vis"><img src="/img/kend7-mobil.jpg" alt="Kend Dyrene på en telefon på højkant: find haren" width="540" height="1168" loading="lazy"></div>
+</div></section>
+
+<section class="sprog band sec"><button class="hjoerne" data-navn="musvit" style="--rot:-7deg" aria-label="Hør musvit"><img src="/kenddyrene/assets/optimized/animals/birds/musvit_helfigur.webp" alt="" loading="lazy"></button><div class="wrap">
+<h2><img src="/kenddyrene/assets/04_buttons/lyt.svg" alt="" width="46" height="46">Tre sprog, tre stemmer</h2>
+<p class="lead">Alle replikker er indtalt på dansk, engelsk og tysk med stemmer, der har sproget som modersmål. Barnet vælger med et flag. Efter seks stjerner foreslår spillet selv et nyt sprog.</p>
+<div class="sprogkort"><div class="sk vis"><header><img src="/kenddyrene/assets/04_buttons/sprog_da.svg" alt=""><div><h3>Dansk</h3><small>Stemme: Isabella</small></div></header><div class="lyt"><button data-lyd="da:raev"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Find ræven.</button><button data-lyd="da:pindsvin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Find pindsvinet.</button><button data-lyd="da:ko"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Find koen.</button><button data-lyd="da:roedhals"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Find rødhalsen.</button></div></div><div class="sk vis"><header><img src="/kenddyrene/assets/04_buttons/sprog_en.svg" alt=""><div><h3>English</h3><small>Stemme: Jane</small></div></header><div class="lyt"><button data-lyd="en:raev"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Find the fox.</button><button data-lyd="en:pindsvin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Find the hedgehog.</button><button data-lyd="en:ko"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Find the cow.</button><button data-lyd="en:roedhals"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Find the robin.</button></div></div><div class="sk vis"><header><img src="/kenddyrene/assets/04_buttons/sprog_de.svg" alt=""><div><h3>Deutsch</h3><small>Stemme: Irene</small></div></header><div class="lyt"><button data-lyd="de:raev"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Finde den Fuchs.</button><button data-lyd="de:pindsvin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Finde den Igel.</button><button data-lyd="de:ko"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Finde die Kuh.</button><button data-lyd="de:roedhals"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Finde das Rotkehlchen.</button></div></div></div>
+</div></section>
+
+<section class="hvem band sec" id="hvem"><button class="hjoerne" data-navn="ko" style="--rot:6deg" aria-label="Hør ko"><img src="/kenddyrene/assets/optimized/animals/farm/ko_helfigur.webp" alt="" loading="lazy"></button><div class="wrap">
+<h2><img src="/kenddyrene/assets/04_buttons/find.svg" alt="" width="46" height="46">Hvem er det til</h2>
+<p class="lead">Spillet kan bruges, som det er, eller få jeres navn, farver og dyr.</p>
+<div class="kunder"><div class="ku vis"><b>Naturorganisationer og naturskoler</b><span>Før turen: lær dyrene at kende. Efter turen: find dem igen. Et link eller en QR-kode på plakaten er nok.</span></div><div class="ku vis"><b>Akvarier og zoologiske haver</b><span>Disketterne Ved søen og Ved havet passer til dyrene bag glasset. Spillet kan bruges i køen og derhjemme.</span></div><div class="ku vis"><b>Forlag og bøger</b><span>En QR-kode i bogen åbner spillet. Bogens dyr bliver til en diskette, og stemmen siger navnene.</span></div><div class="ku vis"><b>Dagtilbud og biblioteker</b><span>Til de mindste på 2 til 5 år. Ingen login, ingen reklame og intet at installere.</span></div></div>
+<div class="hvid vis"><div class="mock"><img src="/img/kend7-hjem.jpg" alt="Hjemskærmen med disketterne" loading="lazy" width="1280" height="720"><span class="jl">Jeres logo</span></div>
+<div><h3 style="font-size:28px">Jeres udgave</h3><ul><li>Jeres navn og logo på startskærmen</li><li>Jeres farver på disketterne</li><li>Jeres dyr, scener og fakta</li><li>Eget link eller QR-kode, fx pixellearning.dk/jeresnavn</li><li>Kører i browseren uden app, login og reklame</li></ul></div></div>
+</div></section>
+
+<section class="tilk band sec"><button class="hjoerne" data-navn="graaand" style="--rot:-5deg" aria-label="Hør gråand"><img src="/kenddyrene/assets/optimized/animals/birds/graaand_helfigur.webp" alt="" loading="lazy"></button><div class="wrap">
+<h2><img src="/kenddyrene/assets/04_buttons/beloenning.svg" alt="" width="46" height="46">Nye disketter</h2>
+<p class="lead">Spillet er bygget, så en ny diskette er nye tegninger, ny lyd og en liste over dyr. Resten er klar.</p>
+<div class="tilkoeb"><div class="tk vis"><div class="top"><img src="/kenddyrene/assets/05_floppy_disks/havet.svg" alt=""><h3>Ved havet</h3></div><p>Dyrene under vandet langs de danske kyster.</p><div class="arter"><span>Torsk</span><span>Rødspætte</span><span>Sild</span><span>Ål</span><span>Blåmusling</span><span>Søstjerne</span><span>Strandkrabbe</span><span>Marsvin</span><span>Spættet sæl</span><span>Øregople</span></div></div><div class="tk vis"><div class="top"><img src="/kenddyrene/assets/05_floppy_disks/rovfugle.svg" alt=""><h3>Rovfugle</h3></div><p>De store fugle, børn kan se over marken og kysten.</p><div class="arter"><span>Havørn</span><span>Kongeørn</span><span>Musvåge</span><span>Tårnfalk</span><span>Rød glente</span><span>Spurvehøg</span><span>Fiskeørn</span><span>Vandrefalk</span></div></div><div class="tk vis"><div class="top"><img src="/kenddyrene/assets/05_floppy_disks/alle_dyr.svg" alt=""><h3>Jeres egen diskette</h3></div><p>Jeres dyr, jeres scene og jeres stemme. Fx dyrene i jeres akvarium eller i en bestemt skov.</p><div class="arter"><span>Jeres arter</span><span>Jeres baggrund</span><span>Jeres fakta</span></div></div></div>
+</div></section>
+
+<section class="proc band sec"><button class="hjoerne" data-navn="fasan" style="--rot:6deg" aria-label="Hør fasan"><img src="/kenddyrene/assets/02_animals/birds/fasan_helfigur.png" alt="" loading="lazy"></button><div class="wrap">
+<h2><img src="/kenddyrene/assets/04_buttons/naeste.svg" alt="" width="46" height="46">Sådan blev det til</h2>
+<p class="lead">Fra idé til spilbar udgave på to dage.</p>
+<ol class="tidslinje"><li class="vis"><i>3/12</i><b>Idé</b><span>Lyttespil med disketter</span></li><li class="vis"><i>3/12</i><b>Prototype</b><span>Find dyret og lær dyrene</span></li><li class="vis"><i>4/12</i><b>Nye tegninger</b><span>Malede dyr i høj opløsning</span></li><li class="vis"><i>4/12</i><b>Tre sprog</b><span>Dansk, engelsk og tysk</span></li><li class="vis"><i>4/12</i><b>Live</b><span>Spilbar på pixellearning.dk</span></li><li class="vis nu"><i>4/12</i><b>Version 0.7</b><span>Niveauer, stjerner og dagens dyr</span></li></ol>
+<div class="roller"><div class="rolle vis"><b>Kasper bestemmer</b><span>Idé, dyr, stemmer og hvad der er godt nok.</span></div><div class="rolle vis"><b>ChatGPT tegner</b><span>Alle dyr og baggrunde, ét billede ad gangen, med kvalitetstjek bagefter.</span></div><div class="rolle vis"><b>Claude bygger</b><span>Spillet, lyden med ElevenLabs, testrobotten og siden her.</span></div></div>
+<p class="aerlig vis">Ærligt talt: spillet er en prototype. Det er testet af en robot i browseren, ikke af børn, og ikke på alle telefoner. Tegningerne og navnene er ikke gennemgået af en biolog endnu.</p>
+</div></section>
+
+<section class="pris band sec" id="pris"><div class="wrap">
+<h2 style="padding-right:0"><img src="/kenddyrene/assets/04_buttons/beloenning.svg" alt="">Et spil som dette til jer</h2>
+<div class="price"><div class="pbox main vis"><b>SPILLET</b><p class="amt">fra 15.000 <small>kr.</small></p><p>ekskl. moms, engangsbeløb. Moodboards, prototype, jeres dyr og juleudgave.</p></div><div class="pbox vis"><b>ÅRLIG LICENS</b><p class="amt">1.999 <small>kr. om året</small></p><p>ekskl. moms. Drift, opdateringer og små rettelser.</p></div><div class="pbox go vis"><b style="color:var(--pale)">NÆSTE SKRIDT</b><p>Først moodboards i jeres farver, så I kan se spillet, før noget bliver bygget.</p><a class="btn" href="/#kort">Kontakt Kasper</a></div></div>
+</div></section>
+
+<footer><div class="wrap"><a class="logo" href="/"><svg viewBox="0 0 9 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FFE9A8" d="M2 0h5v1h-5zM1 1h7v1h-7zM0 2h9v4h-9zM1 6h7v1h-7zM2 7h5v1h-5z"/><path fill="#FFC83D" d="M1 4h7v2h-7zM2 6h5v1h-5z"/><path fill="#8A93B8" d="M2 8h5v1h-5zM2 10h5v1h-5z"/><path fill="#5A6390" d="M2 9h5v1h-5zM3 11h3v1h-3z"/></svg><span><b>Pixel</b><em>Learning</em></span></a><span>Tegningerne er lavet til Kend Dyrene. Stemmer fra ElevenLabs.</span><a href="/">Alle spil</a></div></footer>
 <dialog id="lb" aria-label="Billede i stor størrelse"><button aria-label="Luk">x</button><img src="" alt=""><p></p></dialog>
-<script>{const N='#1E2A5A';const S3=`stroke="${N}" stroke-width="3"`;
-const face=sk=>`<circle cx="50" cy="56" r="30" fill="${sk}" ${S3}/><path d="M64 30 a30 30 0 0 1 0 52 a36 36 0 0 0 0 -52z" fill="#000" opacity=".09"/>`;
-const ears=sk=>`<circle cx="21" cy="60" r="5.5" fill="${sk}" ${S3}/><circle cx="79" cy="60" r="5.5" fill="${sk}" ${S3}/>`;
-const eyes=(y=57)=>`<ellipse cx="40" cy="${y}" rx="3.6" ry="4.6" fill="${N}"/><ellipse cx="60" cy="${y}" rx="3.6" ry="4.6" fill="${N}"/><circle cx="41.4" cy="${y-1.8}" r="1.4" fill="#fff"/><circle cx="61.4" cy="${y-1.8}" r="1.4" fill="#fff"/>`;
-const cheeks=(y=66)=>`<ellipse cx="32" cy="${y}" rx="5" ry="3" fill="#FF8FA0" opacity=".65"/><ellipse cx="68" cy="${y}" rx="5" ry="3" fill="#FF8FA0" opacity=".65"/>`;
-const smile=`<path d="M43 68 q7 6 14 0" stroke="${N}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-const HEADS={
-odder:()=>`<ellipse cx="22" cy="40" rx="6" ry="5.5" fill="#6E4226" ${S3}/><ellipse cx="78" cy="40" rx="6" ry="5.5" fill="#6E4226" ${S3}/><ellipse cx="50" cy="56" rx="35" ry="30" fill="#8A5634" ${S3}/><path d="M68 29 a35 30 0 0 1 0 54 a40 34 0 0 0 0 -54z" fill="#000" opacity=".1"/><path d="M20 62 q4 -14 18 -12 q12 4 12 4 q0 0 12 -4 q14 -2 18 12 q-2 20 -30 22 q-28 -2 -30 -22z" fill="#F1D9B5" ${S3}/>${eyes(47)}<path d="M41 57 q9 -5 18 0 q-2 6 -9 7 q-7 -1 -9 -7z" fill="#2A1A12"/><circle cx="46" cy="58" r="1.3" fill="#fff" opacity=".7"/><path d="M43 70 q7 5 7 -3 q0 8 7 3" stroke="${N}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M33 63 h-16 M33 67 l-15 5 M67 63 h16 M67 67 l15 5" stroke="#FFF6D6" stroke-width="2" stroke-linecap="round"/><circle cx="34" cy="64" r="1" fill="#8A5634"/><circle cx="66" cy="64" r="1" fill="#8A5634"/>`,
-fisker:()=>`${ears('#F3C9A5')}${face('#F3C9A5')}<path d="M21 60 q0 32 29 34 q29 -2 29 -34 q-7 14 -29 14 q-22 0 -29 -14z" fill="#F4F1EA" ${S3}/><path d="M38 70 q6 -5 12 0 q6 -5 12 0 q-6 4 -12 1 q-6 3 -12 -1z" fill="#F4F1EA" stroke="${N}" stroke-width="2.5"/>${eyes(55)}${cheeks(63)}<path d="M8 44 q42 -14 84 0 q-3 9 -12 9 q-30 -9 -60 0 q-9 0 -12 -9z" fill="#F2B21F" ${S3}/><path d="M25 40 q25 -32 50 0z" fill="#FFC83D" ${S3}/>`,
-loeber:()=>`${ears('#C98E63')}${face('#C98E63')}<path d="M21 52 q2 -24 29 -24 q27 0 29 24 q-10 -8 -29 -8 q-19 0 -29 8z" fill="#4A2E1E" ${S3}/>${eyes()}${cheeks()}${smile}<path d="M20 40 q10 -32 42 -27 q22 5 28 33z" fill="#E2475B" ${S3}/><rect x="15" y="35" width="70" height="12" rx="6" fill="#fff" ${S3}/><circle cx="90" cy="48" r="7" fill="#fff" ${S3}/>`,
-kollega:()=>`${ears('#F6D7BE')}${face('#F6D7BE')}${eyes()}<circle cx="40" cy="57" r="8.5" fill="none" ${S3}/><circle cx="60" cy="57" r="8.5" fill="none" ${S3}/><path d="M48.5 57 h3" ${S3}/>${cheeks(68)}${smile}<path d="M19 46 q0 -32 31 -32 q31 0 31 32z" fill="#901A1E" ${S3}/><rect x="16" y="38" width="68" height="11" rx="5.5" fill="#B23A3E" ${S3}/><circle cx="50" cy="12" r="6.5" fill="#fff" ${S3}/>`,
-fe:()=>`<ellipse cx="13" cy="46" rx="13" ry="22" fill="#CFE6FF" ${S3} transform="rotate(-22 13 46)"/><ellipse cx="87" cy="46" rx="13" ry="22" fill="#CFE6FF" ${S3} transform="rotate(22 87 46)"/><path d="M17 62 q-3 -38 33 -38 q36 0 33 38 q0 18 -6 24 l-4 -24 q-23 -14 -46 0 l-4 24 q-6 -6 -6 -24z" fill="#FFD25E" ${S3}/>${face('#F3C9A5')}<path d="M23 47 q8 -21 27 -19 q19 -2 27 19 q-14 -8 -27 -6 q-13 -2 -27 6z" fill="#FFD25E" ${S3}/>${eyes()}${cheeks()}${smile}<path d="M50 10 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="#FFC83D" stroke="${N}" stroke-width="2.5" stroke-linejoin="round"/>`,
-passer:()=>`${ears('#8D5A3B')}${face('#8D5A3B')}<path d="M24 50 q-2 -6 2 -10 h48 q4 4 2 10z" fill="#2A1A12"/>${eyes()}${cheeks()}${smile}<path d="M21 44 q2 -27 29 -27 q27 0 29 27z" fill="#3E8E4E" ${S3}/><path d="M50 42 h42 q2 7 -7 9 h-35z" fill="#2E6E3B" ${S3}/><circle cx="46" cy="30" r="5" fill="#FFC83D" stroke="${N}" stroke-width="2"/>`,
-landmand:()=>`<circle cx="17" cy="76" r="9.5" fill="#E07B39" ${S3}/><circle cx="83" cy="76" r="9.5" fill="#E07B39" ${S3}/>${face('#F6D7BE')}<path d="M23 50 q27 -16 54 0 q-2 -12 -27 -14 q-25 2 -27 14z" fill="#E07B39" ${S3}/>${eyes()}${cheeks()}<circle cx="34" cy="62" r="1.2" fill="#C26A3A"/><circle cx="37" cy="65" r="1.2" fill="#C26A3A"/><circle cx="66" cy="62" r="1.2" fill="#C26A3A"/><circle cx="63" cy="65" r="1.2" fill="#C26A3A"/>${smile}<ellipse cx="50" cy="40" rx="44" ry="9" fill="#F3D27A" ${S3}/><path d="M29 39 q21 -30 42 0z" fill="#F3D27A" ${S3}/><path d="M30 37 q20 -7 40 0 l-1 -6 q-19 -6 -38 0z" fill="#E2475B"/>`,
-fugl:()=>`<ellipse cx="50" cy="56" rx="33" ry="31" fill="#8C6B4E" ${S3}/><path d="M68 30 a33 31 0 0 1 0 52 a38 35 0 0 0 0 -52z" fill="#000" opacity=".1"/><path d="M24 60 q2 -21 26 -21 q24 0 26 21 q-2 25 -26 27 q-24 -2 -26 -27z" fill="#E2793A" ${S3}/>${eyes(53)}<path d="M43 61 l7 -4 7 4 -7 10z" fill="#F2B21F" ${S3} stroke-linejoin="round"/>${cheeks(68)}`
-};
-const head=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${HEADS[k]()}</svg>`;
-
-const HK='fugl';document.querySelectorAll('[data-head]').forEach(e=>e.innerHTML=head(HK));
-let AC=null;const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}return AC};
-const tone=(f,t,d,type='square',v=.15,f2)=>{const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+t+d);g.gain.setValueAtTime(v,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+d+.02)};
-const noise=(t,d,v=.25,lp=1200)=>{const a=ac();if(!a)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.type='lowpass';f.frequency.value=lp;g.gain.value=v;s.buffer=b;s.connect(f).connect(g).connect(a.destination);s.start(a.currentTime+t)};
-const SFX={
-collect:()=>{tone(880,0,.06);tone(1320,.06,.1)},
-coin:()=>{tone(988,0,.08,'square',.12);tone(1319,.08,.25,'square',.12)},
-jump:()=>tone(300,0,.18,'square',.13,700),
-hit:()=>{noise(0,.18,.3,900);tone(220,0,.2,'sawtooth',.1,90)},
-punch:()=>{noise(0,.1,.4,500);tone(140,0,.12,'square',.15,60)},
-right:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.12,'square',.11))},
-wrong:()=>{tone(196,0,.18,'sawtooth',.12);tone(147,.18,.3,'sawtooth',.12)},
-win:()=>{[523,523,659,784,659,784,1047].forEach((f,i)=>tone(f,i*.11,.14,'square',.1))},
-splash:()=>{noise(0,.35,.3,2500);tone(600,0,.2,'sine',.08,200)},
-bubble:()=>{tone(300,0,.12,'sine',.2,900);tone(500,.1,.1,'sine',.15,1200)},
-clink:()=>{tone(2093,0,.25,'triangle',.15);tone(2637,.04,.3,'triangle',.1)},
-pop:()=>{tone(700,0,.07,'square',.14,1400)},
-bip:()=>{tone(1568,0,.09,'square',.12);tone(1568,.14,.09,'square',.12)},
-honk:()=>{tone(392,0,.18,'square',.13);tone(330,0,.18,'square',.1);tone(392,.24,.25,'square',.13);tone(330,.24,.25,'square',.1)},
-combo:()=>{[660,880,1100,1320].forEach((f,i)=>tone(f,i*.05,.08,'square',.1))},
-snap:()=>{noise(0,.05,.5,4000);tone(1200,0,.05,'square',.08)},
-sparkle:()=>{[1568,2093,2637,3136,2637].forEach((f,i)=>tone(f,i*.05,.12,'triangle',.08))},
-buzz:()=>{const a=ac();if(!a)return;const o=a.createOscillator(),l=a.createOscillator(),lg=a.createGain(),g=a.createGain();o.type='sawtooth';o.frequency.value=220;l.frequency.value=22;lg.gain.value=30;l.connect(lg).connect(o.frequency);g.gain.setValueAtTime(.06,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.8);o.connect(g).connect(a.destination);o.start();l.start();o.stop(a.currentTime+.85);l.stop(a.currentTime+.85)}
-};
-document.querySelectorAll('[data-sfx]').forEach(b=>b.addEventListener('click',()=>{try{(SFX[b.dataset.sfx]||SFX.collect)()}catch(_){}b.classList.add('on');setTimeout(()=>b.classList.remove('on'),180)}));
-const dlg=document.getElementById('lb');
-document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{const im=b.querySelector('img');dlg.querySelector('img').src=im.src;dlg.querySelector('img').className=im.className;dlg.querySelector('p').textContent=b.dataset.zoom;try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}}));
-dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.tagName==='BUTTON')dlg.close()});
-
-const SAY=['collect','pop','jump','bubble','sparkle','coin'];document.querySelectorAll('.badge').forEach((b,i)=>b.addEventListener('click',()=>{try{SFX[SAY[i%SAY.length]]()}catch(_){}}));}</script>
+<script>
+const KDD={"disk":[{"id":"fugle","navn":"Fugle","sted":"Haven og skoven","n1":["solsort","musvit","roedhals","husskade"],"niv":[4,5,0],"klar":2,"plan":15,"paa_vej":false},{"id":"pattedyr","navn":"Pattedyr","sted":"Bøgeskoven","n1":["raev","egern","pindsvin","hare"],"niv":[4,4,0],"klar":2,"plan":15,"paa_vej":false},{"id":"smaadyr","navn":"Kryb og kravl","sted":"Blomsterengen","n1":["syvplettet_mariehoene","honningbi","regnorm","vinbjergsnegl"],"niv":[4,3,1],"klar":2,"plan":15,"paa_vej":false},{"id":"soeen","navn":"Ved søen","sted":"Søen","n1":["graaand","knopsvane","butsnudet_froe","gedde"],"niv":[4,3,3],"klar":3,"plan":15,"paa_vej":false},{"id":"bondegaarden","navn":"Bondegården","sted":"Gården","n1":["ko","gris","hoene","hest"],"niv":[4,3,0],"klar":2,"plan":15,"paa_vej":false},{"id":"marken","navn":"På marken","sted":"Marken","n1":["hare","raadyr","fasan","raev"],"niv":[4,1,2],"klar":2,"plan":15,"paa_vej":false},{"id":"natten","navn":"Om natten","sted":"Natten","n1":["pindsvin","graevling","raev"],"niv":[3,1,2],"klar":2,"plan":15,"paa_vej":false},{"id":"alle_dyr","navn":"Alle dyr","sted":"Det hele","n1":["solsort","musvit","roedhals","husskade"],"niv":[24,18,8],"klar":3,"plan":null,"paa_vej":false},{"id":"havet","navn":"Ved havet","sted":"På vej","n1":["spaettet_sael"],"niv":[1,0,0],"klar":0,"plan":15,"paa_vej":true},{"id":"rovfugle","navn":"Rovfugle","sted":"På vej","n1":[],"niv":[0,0,0],"klar":0,"plan":15,"paa_vej":true}],"dyr":[{"id":"fasan","navn":"Fasan","latin":"Phasianus colchicus","img":"/kenddyrene/assets/02_animals/birds/fasan_helfigur.png","disk":["fugle","marken"]},{"id":"ringdue","navn":"Ringdue","latin":"Columba palumbus","img":"/kenddyrene/assets/02_animals/birds/ringdue_helfigur.png","disk":["fugle","marken"]},{"id":"solsort","navn":"Solsort","latin":"Turdus merula","img":"/kenddyrene/assets/02_animals/birds/solsort_helfigur.png","disk":["fugle"]},{"id":"roedhals","navn":"Rødhals","latin":"Erithacus rubecula","img":"/kenddyrene/assets/02_animals/birds/roedhals_helfigur.png","disk":["fugle"]},{"id":"musvit","navn":"Musvit","latin":"Parus major","img":"/kenddyrene/assets/optimized/animals/birds/musvit_helfigur.webp","disk":["fugle"]},{"id":"blaamejse","navn":"Blåmejse","latin":"Cyanistes caeruleus","img":"/kenddyrene/assets/optimized/animals/birds/blaamejse_helfigur.webp","disk":["fugle"]},{"id":"graaspurv","navn":"Gråspurv","latin":"Passer domesticus","img":"/kenddyrene/assets/optimized/animals/birds/graaspurv_helfigur.webp","disk":["fugle"]},{"id":"stor_flagspaette","navn":"Stor flagspætte","latin":"Dendrocopos major","img":"/kenddyrene/assets/optimized/animals/birds/stor_flagspaette_helfigur.webp","disk":["fugle"]},{"id":"graaand","navn":"Gråand","latin":"Anas platyrhynchos","img":"/kenddyrene/assets/optimized/animals/birds/graaand_helfigur.webp","disk":["soeen"]},{"id":"husskade","navn":"Husskade","latin":"Pica pica","img":"/kenddyrene/assets/optimized/animals/birds/husskade_helfigur.webp","disk":["fugle","marken"]},{"id":"raadyr","navn":"Rådyr","latin":"Capreolus capreolus","img":"/kenddyrene/assets/02_animals/mammals/raadyr_helfigur.png","disk":["pattedyr","marken"]},{"id":"raev","navn":"Ræv","latin":"Vulpes vulpes","img":"/kenddyrene/assets/optimized/animals/mammals/raev_helfigur.webp","disk":["pattedyr","marken","natten"]},{"id":"hare","navn":"Hare","latin":"Lepus europaeus","img":"/kenddyrene/assets/optimized/animals/mammals/hare_helfigur.webp","disk":["pattedyr","marken"]},{"id":"egern","navn":"Egern","latin":"Sciurus vulgaris","img":"/kenddyrene/assets/optimized/animals/mammals/egern_helfigur.webp","disk":["pattedyr"]},{"id":"pindsvin","navn":"Pindsvin","latin":"Erinaceus europaeus","img":"/kenddyrene/assets/optimized/animals/mammals/pindsvin_helfigur.webp","disk":["pattedyr","natten"]},{"id":"graevling","navn":"Grævling","latin":"Meles meles","img":"/kenddyrene/assets/optimized/animals/mammals/graevling_helfigur.webp","disk":["pattedyr","natten"]},{"id":"muldvarp","navn":"Muldvarp","latin":"Talpa europaea","img":"/kenddyrene/assets/optimized/animals/mammals/muldvarp_helfigur.webp","disk":["pattedyr","marken"]},{"id":"spaettet_sael","navn":"Spættet sæl","latin":"Phoca vitulina","img":"/kenddyrene/assets/optimized/animals/mammals/spaettet_sael_helfigur.webp","disk":["havet"]},{"id":"syvplettet_mariehoene","navn":"Syvplettet mariehøne","latin":"Coccinella septempunctata","img":"/kenddyrene/assets/optimized/animals/insects/syvplettet_mariehoene_helfigur.webp","disk":["smaadyr"]},{"id":"honningbi","navn":"Honningbi","latin":"Apis mellifera","img":"/kenddyrene/assets/optimized/animals/insects/honningbi_helfigur.webp","disk":["smaadyr"]},{"id":"stenhumle","navn":"Stenhumle","latin":"Bombus lapidarius","img":"/kenddyrene/assets/optimized/animals/insects/stenhumle_helfigur.webp","disk":["smaadyr"]},{"id":"dagpaafugleoeje","navn":"Dagpåfugleøje","latin":"Aglais io","img":"/kenddyrene/assets/optimized/animals/insects/dagpaafugleoeje_helfigur.webp","disk":["smaadyr"]},{"id":"vinbjergsnegl","navn":"Vinbjergsnegl","latin":"Helix pomatia","img":"/kenddyrene/assets/optimized/animals/insects/vinbjergsnegl_helfigur.webp","disk":["smaadyr","natten"]},{"id":"butsnudet_froe","navn":"Butsnudet frø","latin":"Rana temporaria","img":"/kenddyrene/assets/optimized/animals/amphibians_reptiles/butsnudet_froe_helfigur.webp","disk":["soeen"]},{"id":"snog","navn":"Snog","latin":"Natrix natrix","img":"/kenddyrene/assets/optimized/animals/amphibians_reptiles/snog_helfigur.webp","disk":["soeen"]},{"id":"skovmus","navn":"Skovmus","latin":"Apodemus sylvaticus","img":"/kenddyrene/assets/optimized/animals/mammals/skovmus_helfigur.webp","disk":["pattedyr","natten"]},{"id":"odder","navn":"Odder","latin":"Lutra lutra","img":"/kenddyrene/assets/optimized/animals/mammals/odder_helfigur.webp","disk":["soeen"]},{"id":"knopsvane","navn":"Knopsvane","latin":"Cygnus olor","img":"/kenddyrene/assets/optimized/animals/birds/knopsvane_helfigur.webp","disk":["soeen"]},{"id":"blishoene","navn":"Blishøne","latin":"Fulica atra","img":"/kenddyrene/assets/optimized/animals/birds/blishoene_helfigur.webp","disk":["soeen"]},{"id":"fiskehejre","navn":"Fiskehejre","latin":"Ardea cinerea","img":"/kenddyrene/assets/optimized/animals/birds/fiskehejre_helfigur.webp","disk":["soeen"]},{"id":"isfugl","navn":"Isfugl","latin":"Alcedo atthis","img":"/kenddyrene/assets/optimized/animals/birds/isfugl_helfigur.webp","disk":["soeen"]},{"id":"korsedderkop","navn":"Korsedderkop","latin":"Araneus diadematus","img":"/kenddyrene/assets/optimized/animals/insects/korsedderkop_helfigur.webp","disk":["smaadyr"]},{"id":"groen_loevgraeshoppe","navn":"Grøn løvgræshoppe","latin":"Tettigonia viridissima","img":"/kenddyrene/assets/optimized/animals/insects/groen_loevgraeshoppe_helfigur.webp","disk":["smaadyr"]},{"id":"regnorm","navn":"Regnorm","latin":"Lumbricus terrestris","img":"/kenddyrene/assets/optimized/animals/insects/regnorm_helfigur.webp","disk":["smaadyr","natten"]},{"id":"lille_vandsalamander","navn":"Lille vandsalamander","latin":"Lissotriton vulgaris","img":"/kenddyrene/assets/optimized/animals/amphibians_reptiles/lille_vandsalamander_helfigur.webp","disk":["soeen"]},{"id":"gedde","navn":"Gedde","latin":"Esox lucius","img":"/kenddyrene/assets/optimized/animals/fish/gedde_helfigur.webp","disk":["soeen"]},{"id":"ko","navn":"Ko","latin":"Bos taurus","img":"/kenddyrene/assets/optimized/animals/farm/ko_helfigur.webp","disk":["bondegaarden"]},{"id":"gris","navn":"Gris","latin":"Sus domesticus","img":"/kenddyrene/assets/optimized/animals/farm/gris_helfigur.webp","disk":["bondegaarden"]},{"id":"hoene","navn":"Høne","latin":"Gallus gallus domesticus","img":"/kenddyrene/assets/optimized/animals/farm/hoene_helfigur.webp","disk":["bondegaarden"]},{"id":"hest","navn":"Hest","latin":"Equus caballus","img":"/kenddyrene/assets/optimized/animals/farm/hest_helfigur.webp","disk":["bondegaarden"]},{"id":"faar","navn":"Får","latin":"Ovis aries","img":"/kenddyrene/assets/optimized/animals/farm/faar_helfigur.webp","disk":["bondegaarden"]},{"id":"ged","navn":"Ged","latin":"Capra hircus","img":"/kenddyrene/assets/optimized/animals/farm/ged_helfigur.webp","disk":["bondegaarden"]},{"id":"kylling","navn":"Kylling","latin":"Gallus gallus domesticus","img":"/kenddyrene/assets/optimized/animals/farm/kylling_helfigur.webp","disk":["bondegaarden"]}],"demo":{"solsort":{"img":"/kenddyrene/assets/02_animals/birds/solsort_helfigur.png","navn":"Solsort","q":{"da":"Find solsorten.","en":"Find the blackbird.","de":"Finde die Amsel."},"c":{"da":"Ja, det er rigtigt! Det er en solsort.","en":"Yes, that's right! It's a blackbird.","de":"Ja, richtig! Das ist eine Amsel."}},"musvit":{"img":"/kenddyrene/assets/optimized/animals/birds/musvit_helfigur.webp","navn":"Musvit","q":{"da":"Find musvitten.","en":"Find the great tit.","de":"Finde die Kohlmeise."},"c":{"da":"Ja, det er rigtigt! Det er en musvit.","en":"Yes, that's right! It's a great tit.","de":"Ja, richtig! Das ist eine Kohlmeise."}},"roedhals":{"img":"/kenddyrene/assets/02_animals/birds/roedhals_helfigur.png","navn":"Rødhals","q":{"da":"Find rødhalsen.","en":"Find the robin.","de":"Finde das Rotkehlchen."},"c":{"da":"Ja, det er rigtigt! Det er en rødhals.","en":"Yes, that's right! It's a robin.","de":"Ja, richtig! Das ist ein Rotkehlchen."}},"blaamejse":{"img":"/kenddyrene/assets/optimized/animals/birds/blaamejse_helfigur.webp","navn":"Blåmejse","q":{"da":"Find blåmejsen.","en":"Find the blue tit.","de":"Finde die Blaumeise."},"c":{"da":"Ja, det er rigtigt! Det er en blåmejse.","en":"Yes, that's right! It's a blue tit.","de":"Ja, richtig! Das ist eine Blaumeise."}},"graaspurv":{"img":"/kenddyrene/assets/optimized/animals/birds/graaspurv_helfigur.webp","navn":"Gråspurv","q":{"da":"Find gråspurven.","en":"Find the house sparrow.","de":"Finde den Haussperling."},"c":{"da":"Ja, det er rigtigt! Det er en gråspurv.","en":"Yes, that's right! It's a house sparrow.","de":"Ja, richtig! Das ist ein Haussperling."}},"ringdue":{"img":"/kenddyrene/assets/02_animals/birds/ringdue_helfigur.png","navn":"Ringdue","q":{"da":"Find ringduen.","en":"Find the wood pigeon.","de":"Finde die Ringeltaube."},"c":{"da":"Ja, det er rigtigt! Det er en ringdue.","en":"Yes, that's right! It's a wood pigeon.","de":"Ja, richtig! Das ist eine Ringeltaube."}},"husskade":{"img":"/kenddyrene/assets/optimized/animals/birds/husskade_helfigur.webp","navn":"Husskade","q":{"da":"Find husskaden.","en":"Find the magpie.","de":"Finde die Elster."},"c":{"da":"Ja, det er rigtigt! Det er en husskade.","en":"Yes, that's right! It's a magpie.","de":"Ja, richtig! Das ist eine Elster."}},"stor_flagspaette":{"img":"/kenddyrene/assets/optimized/animals/birds/stor_flagspaette_helfigur.webp","navn":"Stor flagspætte","q":{"da":"Find den store flagspætte.","en":"Find the great spotted woodpecker.","de":"Finde den Buntspecht."},"c":{"da":"Ja, det er rigtigt! Det er en stor flagspætte.","en":"Yes, that's right! It's a great spotted woodpecker.","de":"Ja, richtig! Das ist ein Buntspecht."}},"fasan":{"img":"/kenddyrene/assets/02_animals/birds/fasan_helfigur.png","navn":"Fasan","q":{"da":"Find fasanen.","en":"Find the pheasant.","de":"Finde den Fasan."},"c":{"da":"Ja, det er rigtigt! Det er en fasan.","en":"Yes, that's right! It's a pheasant.","de":"Ja, richtig! Das ist ein Fasan."}}}};
+const LYD='/kenddyrene/assets/07_audio/';
+const sti=(s,del)=>LYD+(s==='da'?'':s+'/')+'voice/'+del;
+let lyd=null;
+function spil(src,knap){try{if(lyd){lyd.pause();document.querySelectorAll('.on[data-lyd],.on[data-navn]').forEach(e=>e.classList.remove('on'));}lyd=new Audio(src);if(knap){knap.classList.add('on');lyd.onended=()=>knap.classList.remove('on');}return lyd.play().catch(()=>{});}catch(e){}}
+const STJ=n=>'<div class="stj">'+[0,1,2].map(i=>'<i class="'+(i<n?'':'tom')+'"></i>').join('')+'</div>';
+// disketter
+document.getElementById('disketter-gitter').innerHTML=KDD.disk.map(d=>{
+  const dyr=Object.fromEntries(KDD.dyr.map(x=>[x.id,x]));
+  const bob=d.n1.map(i=>dyr[i]?'<span><img src="'+dyr[i].img+'" alt="" loading="lazy"></span>':'').join('');
+  const tal=d.paa_vej?'<span class="maerke">På vej</span>':(d.id==='alle_dyr'?'<small>Alle dyrene på én gang</small>':'<small>'+d.niv.reduce((a,b)=>a+b,0)+' dyr i dag'+(d.plan?' af '+d.plan:'')+'</small>');
+  return '<div class="dk vis'+(d.paa_vej?' vej':'')+'"><img src="/kenddyrene/assets/05_floppy_disks/'+d.id+'.svg" alt="" loading="lazy"><h3>'+d.navn+'</h3>'+(d.paa_vej?'':STJ(d.klar))+'<div class="bobler">'+bob+'</div>'+tal+'</div>';
+}).join('');
+// dyrene
+const FILT=[['alle','Alle']].concat(KDD.disk.filter(d=>!d.paa_vej&&d.id!=='alle_dyr').map(d=>[d.id,d.navn]));
+const filt=document.getElementById('filter'), git=document.getElementById('dyregitter');
+filt.innerHTML=FILT.map((f,i)=>'<button data-f="'+f[0]+'" aria-pressed="'+(i?'false':'true')+'">'+f[1]+'</button>').join('');
+git.innerHTML=KDD.dyr.map(d=>'<button class="dyrekort" data-navn="'+d.id+'" data-disk="'+d.disk.join(' ')+'"><img src="'+d.img+'" alt="" loading="lazy"><b>'+d.navn+'</b><small>'+d.latin+'</small></button>').join('');
+filt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;git.querySelectorAll('.dyrekort').forEach(k=>k.hidden=!(f==='alle'||k.dataset.disk.split(' ').includes(f)));});
+document.addEventListener('click',e=>{const n=e.target.closest('[data-navn]');if(n){spil(sti('da','names/'+n.dataset.navn+'.mp3'),n);return;}const l=e.target.closest('[data-lyd]');if(l){const[s,i]=l.dataset.lyd.split(':');spil(sti(s,'questions/find_'+i+'.mp3'),l);}});
+// demo
+const D=KDD.demo, IDS=Object.keys(D);let sprog='da',runde=0,maal=null,laast=false,brugt=[],fejl=0;
+const valg=document.getElementById('valg'),tavle=document.getElementById('tavle'),tt=document.getElementById('tavletekst'),blade=document.getElementById('blade');
+const bland=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function opgave(){
+  if(runde>=5){runde=0;brugt=[];blade.querySelectorAll('i').forEach(i=>i.classList.remove('ok'));}
+  maal=bland(IDS.filter(i=>!brugt.includes(i)))[0];brugt.push(maal);fejl=0;
+  const andre=bland(IDS.filter(i=>i!==maal)).slice(0,2);
+  valg.innerHTML=bland([maal,...andre]).map(i=>'<button data-d="'+i+'" aria-label="'+D[i].navn+'"><img src="'+D[i].img+'" alt=""><span class="navn">'+D[i].navn+'</span></button>').join('');
+  tt.textContent=D[maal].q[sprog].replace(/\.$/,'');laast=false;spil(sti(sprog,'questions/find_'+maal+'.mp3'));
+}
+document.getElementById('demostart').addEventListener('click',e=>{e.currentTarget.remove();tavle.hidden=false;blade.hidden=false;opgave();});
+tavle.addEventListener('click',()=>maal&&spil(sti(sprog,'questions/find_'+maal+'.mp3')));
+valg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||laast)return;
+  if(b.dataset.d===maal){laast=true;b.classList.add('rigtig');valg.querySelectorAll('button').forEach(x=>x!==b&&x.classList.add('slukket'));blade.querySelectorAll('i')[runde].classList.add('ok');runde++;
+    const a=spil(sti(sprog,'correct/correct_'+maal+'.mp3'));setTimeout(opgave,2600);}
+  else{b.classList.remove('forkert');void b.offsetWidth;b.classList.add('forkert');fejl++;spil(sti(sprog,'feedback/wrong_0'+(1+fejl%2)+'.mp3'));}
+});
+document.querySelectorAll('[data-sprog]').forEach(b=>b.addEventListener('click',()=>{sprog=b.dataset.sprog;document.querySelectorAll('[data-sprog]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(maal){tt.textContent=D[maal].q[sprog].replace(/\.$/,'');spil(sti(sprog,'questions/find_'+maal+'.mp3'));}}));
+// zoom
+const lb=document.getElementById('lb');
+document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{lb.querySelector('img').src=b.querySelector('img').src;lb.querySelector('img').alt=b.dataset.zoom;lb.querySelector('p').textContent=b.dataset.zoom;lb.showModal();}));
+lb.querySelector('button').addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close();});
+// vis ved scroll og tael op
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('ind');io.unobserve(e.target);
+  const t=e.target.querySelector('[data-tael]');if(t&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const m=+t.dataset.tael,s=performance.now();const f=n=>{const p=Math.min(1,(n-s)/900);t.textContent=Math.round(m*p*(2-p));if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);}}),{threshold:.15});
+document.querySelectorAll('.vis').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
