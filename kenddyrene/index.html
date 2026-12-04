@@ -48,6 +48,7 @@
       <h1>Kend Dyrene</h1>
       <p class="under">De danske dyr</p>
       <button class="rund kaempe" id="startknap" aria-label="Start"><img src="assets/04_buttons/start.svg" alt=""></button>
+      <div class="flag-raekke" role="group" aria-label="Sprog"><button class="rund flag" data-sprog="da" aria-label="Dansk"><img src="assets/04_buttons/sprog_da.svg" alt=""></button><button class="rund flag" data-sprog="en" aria-label="English"><img src="assets/04_buttons/sprog_en.svg" alt=""></button><button class="rund flag" data-sprog="de" aria-label="Deutsch"><img src="assets/04_buttons/sprog_de.svg" alt=""></button></div>
     </div>
   </div>
 
@@ -74,13 +75,14 @@
   <div id="indst" class="lag" hidden>
     <div class="panel" role="dialog" aria-label="Indstillinger">
       <h2>Til en voksen</h2>
+      <div class="linje"><span>Sprog</span><div class="valgknapper sprogvalg"><button data-sprog="da"><img src="assets/04_buttons/sprog_da.svg" alt="">Dansk</button><button data-sprog="en"><img src="assets/04_buttons/sprog_en.svg" alt="">English</button><button data-sprog="de"><img src="assets/04_buttons/sprog_de.svg" alt="">Deutsch</button></div></div>
       <div class="linje"><span>Lyd</span><div class="valgknapper" data-ind="lyd"><button data-v="1">Til</button><button data-v="0">Fra</button></div></div>
       <div class="linje"><span>Dyr pr. opgave</span><div class="valgknapper" data-ind="antal"><button data-v="3">3</button><button data-v="4">4</button><button data-v="6">6</button></div></div>
       <div class="linje"><span>Til slut</span><div class="valgknapper" data-ind="finale"><button data-v="1">Alle dyr</button><button data-v="0">Ingen</button></div></div>
       <div class="linje"><span>Næste opgave</span><div class="valgknapper" data-ind="auto"><button data-v="1">Af sig selv</button><button data-v="0">Med knap</button></div></div>
       <p class="note" id="lydstatus"></p>
       <p class="note">Til slut: alle diskettens dyr står i én naturscene, og barnet finder rundens dyr igen.</p>
-      <p class="note">Prototype v0.4. 29 tegninger er nye (v0.2, batch 6), resten er foreløbige. Ingen er fagligt gennemgået.</p>
+      <p class="note">Prototype v0.5 med dansk, engelsk og tysk. 29 tegninger er nye (v0.2, batch 6), resten er foreløbige. Ingen er fagligt gennemgået.</p>
       <button class="luk" id="lukindst">Luk</button>
     </div>
   </div>

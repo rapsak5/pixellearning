@@ -8,10 +8,11 @@
 
   function findes(klip) { return !!(KD.LYDFILER && KD.LYDFILER[klip]); }
 
+  // Noedstemme paa det valgte sprog (da, en eller de)
   function danskStemme() {
     try {
-      var v = window.speechSynthesis.getVoices();
-      for (var i = 0; i < v.length; i++) if (/^da/i.test(v[i].lang)) return v[i];
+      var v = window.speechSynthesis.getVoices(), re = new RegExp('^' + (KD.SPROG || 'da'), 'i');
+      for (var i = 0; i < v.length; i++) if (re.test(v[i].lang)) return v[i];
     } catch (e) {}
     return null;
   }
@@ -36,7 +37,7 @@
       if (!st || KD.TEST) { clearTimeout(vagt); return setTimeout(slut, KD.TEST ? 30 : 700); }
       try {
         var u = new SpeechSynthesisUtterance(tekst);
-        u.lang = 'da-DK'; u.voice = st; u.rate = 0.92;
+        u.lang = KD.sprog ? KD.sprog().lang : 'da-DK'; u.voice = st; u.rate = 0.92;
         u.onend = slut; u.onerror = slut;
         window.speechSynthesis.speak(u);
       } catch (e) { slut(); }

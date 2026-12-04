@@ -27,9 +27,13 @@
 
   // ---------- indstillinger (gemmes kun paa enheden) ----------
   // antal: dyr pr. opgave. finale: til slut staar alle diskettens dyr i scenen, og man finder rundens dyr igen.
-  var ind = { lyd: 1, antal: 3, auto: 1, finale: 1 };
-  try { var g = JSON.parse(localStorage.getItem(GEM) || '{}'); ['lyd', 'antal', 'auto', 'finale'].forEach(function (k) { if (typeof g[k] === 'number') ind[k] = g[k]; }); } catch (e) {}
+  // sprog: da, en eller de. Styrer replikker, lydfiler og tekst paa skaermen.
+  var ind = { lyd: 1, antal: 3, auto: 1, finale: 1, sprog: 'da' };
+  try { var g = JSON.parse(localStorage.getItem(GEM) || '{}'); ['lyd', 'antal', 'auto', 'finale'].forEach(function (k) { if (typeof g[k] === 'number') ind[k] = g[k]; }); if (typeof g.sprog === 'string') ind.sprog = g.sprog; } catch (e) {}
   if ([3, 4, 6].indexOf(ind.antal) < 0) ind.antal = 3;
+  var sp = /[?&]sprog=(da|en|de)/.exec(location.search); if (sp) ind.sprog = sp[1];
+  if (!KD.SPROGLISTE.some(function (x) { return x.id === ind.sprog; })) ind.sprog = 'da';
+  KD.SPROG = ind.sprog;
   function gem() { try { localStorage.setItem(GEM, JSON.stringify(ind)); } catch (e) {} }
   KD.lyd.sluk(!ind.lyd);
 
@@ -80,9 +84,9 @@
   function bygHjem() {
     var h = '', s = '';
     KD.DISKETTER.forEach(function (k) {
-      var src = KD.ASSETS + '05_floppy_disks/' + k.id + '.svg';
-      if (k.aktiv) h += '<button class="diskette" role="listitem" data-disk="' + k.id + '" aria-label="' + k.navn + '"><img src="' + src + '" alt=""></button>';
-      else s += '<img src="' + src + '" alt="' + k.navn + ', kommer senere">';
+      var src = KD.ASSETS + '05_floppy_disks/' + (KD.SPROG === 'da' ? '' : KD.SPROG + '/') + k.id + '.svg';   // disketterne har tekst paa sproget
+      if (k.aktiv) h += '<button class="diskette" role="listitem" data-disk="' + k.id + '" aria-label="' + KD.disknavnTekst(k) + '"><img src="' + src + '" alt=""></button>';
+      else s += '<img src="' + src + '" alt="' + KD.disknavnTekst(k) + '">';
     });
     $('disketter').innerHTML = h; $('senere').innerHTML = s;
     Array.prototype.forEach.call(document.querySelectorAll('.diskette'), function (b) {
@@ -163,7 +167,7 @@
     S.spurgt = []; S.nr = 0; S.rigtige = 0; S.runde = S.finaleListe.length;
     tegnBlade();        // bladene fylder i hoejden, saa de skal vaere der, foer scenen maales
     tegnScene();
-    $('live').textContent = 'Nu er alle dyrene samlet.';
+    $('live').textContent = KD.replik('finale').tekst;
     nySceneOpgave([KD.replik('finale')]);
   }
 
@@ -178,7 +182,7 @@
       var n = b.querySelector('.navn'); if (n) n.remove();
       b.classList.toggle('fundet', S.spurgt.indexOf(b.dataset.dyr) > -1);
     });
-    $('tavletekst').textContent = 'Find ' + dyr(S.maal).bestemt;
+    $('tavletekst').textContent = KD.tavle(dyr(S.maal));
     tegnBlade();
     laegScene();        // tavlen kan have faaet en linje mere, saa scenen maales igen med det samme
     S.status = 'PROMPT';
@@ -192,7 +196,7 @@
     v.className = 'valg scene'; delete v.dataset.n; v.scrollTop = 0;
     v.innerHTML = S.valg.map(function (id, i) {
       var d = dyr(id);
-      return '<button class="dyr' + (S.pladser[i].vend ? ' vend' : '') + '" data-dyr="' + id + '" aria-label="' + d.navn + '">' + img(d.hel) + '</button>';
+      return '<button class="dyr' + (S.pladser[i].vend ? ' vend' : '') + '" data-dyr="' + id + '" aria-label="' + KD.dnavn(d) + '">' + img(d.hel) + '</button>';
     }).join('');
     Array.prototype.forEach.call(v.children, function (b) { b.addEventListener('click', function () { tryk(b.dataset.dyr, b); }); });
     laegScene();
@@ -224,11 +228,11 @@
     var v = $('valg'), maal = dyr(S.maal);
     baggrund(S.levested); maerke(null);
     $('naeste').hidden = true;
-    $('tavletekst').textContent = 'Find ' + maal.bestemt;
+    $('tavletekst').textContent = KD.tavle(maal);
     v.className = 'valg'; v.dataset.n = S.valg.length; v.scrollTop = 0;
     v.innerHTML = S.valg.map(function (id, i) {
       var d = dyr(id), pl = S.pladser[i];
-      return '<button class="dyr" data-dyr="' + id + '" aria-label="' + d.navn + '" style="--dx:' + pl.dx.toFixed(1) + '%;--dy:' + pl.dy.toFixed(1) + '%;--rot:' + pl.rot.toFixed(1) + 'deg">' +
+      return '<button class="dyr" data-dyr="' + id + '" aria-label="' + KD.dnavn(d) + '" style="--dx:' + pl.dx.toFixed(1) + '%;--dy:' + pl.dy.toFixed(1) + '%;--rot:' + pl.rot.toFixed(1) + 'deg">' +
         img(d.hel) + '</button>';
     }).join('');
     Array.prototype.forEach.call(v.children, function (b) { b.addEventListener('click', function () { tryk(b.dataset.dyr, b); }); });
@@ -255,10 +259,10 @@
       $('valg').classList.add('svaret');
       Array.prototype.forEach.call($('valg').children, function (b) { b.classList.remove('vink'); });
       knap.classList.add('rigtig');
-      knap.insertAdjacentHTML('beforeend', '<span class="navn">' + maal.navn + '</span>');
+      knap.insertAdjacentHTML('beforeend', '<span class="navn">' + KD.dnavn(maal) + '</span>');
       if (S.scene && knap.offsetTop + knap.offsetHeight / 2 > $('valg').clientHeight / 2) knap.lastChild.classList.add('op');   // navnet over dyret, saa det ikke skaeres af
       maerke('rigtigt', knap); tegnBlade();
-      $('live').textContent = 'Rigtigt. Det er ' + maal.ubestemt + '.';
+      $('live').textContent = KD.rigtigt(maal).tekst;
       var klip = [KD.rigtigt(maal)];
       if (maal.dyrelyd) klip.push({ tekst: '', klip: maal.dyrelyd });
       tal(klip, function () {
@@ -269,7 +273,7 @@
       S.status = 'WRONG'; S.forsoeg++;
       knap.classList.remove('forkert'); void knap.offsetWidth; knap.classList.add('forkert', 'proevet');
       maerke('ikke_helt_rigtigt', knap);
-      $('live').textContent = 'Ikke helt rigtigt. Prøv igen.';
+      $('live').textContent = KD.replik('wrong_01').tekst;
       var hint = S.forsoeg >= HINT_EFTER;
       tal([KD.replik(S.forsoeg % 2 ? 'wrong_01' : 'wrong_02')], function () {
         maerke(null);
@@ -297,11 +301,11 @@
     $('naeste').hidden = true; $('blade').hidden = true;
     $('skiftbillede').src = KD.ASSETS + '04_buttons/find.svg';
     $('skift').setAttribute('aria-label', 'Find dyret');
-    $('tavletekst').textContent = 'Tryk på et dyr';
+    $('tavletekst').textContent = KD.replik('learn').tekst.replace(/\.$/, '');
     var v = $('valg');
     v.className = 'valg laer'; delete v.dataset.n; v.scrollTop = 0;
     v.innerHTML = pulje(S.diskette).map(function (d) {
-      return '<button class="dyr" data-dyr="' + d.id + '" aria-label="' + d.navn + '">' + img(d.hel, ' loading="lazy"') + '</button>';
+      return '<button class="dyr" data-dyr="' + d.id + '" aria-label="' + KD.dnavn(d) + '">' + img(d.hel, ' loading="lazy"') + '</button>';
     }).join('');
     Array.prototype.forEach.call(v.children, function (b) { b.addEventListener('click', function () { visKort(b.dataset.dyr); }); });
     tal([KD.replik('learn')]);
@@ -313,20 +317,36 @@
     kb.onerror = g && g.run ? function () { kb.onerror = null; kb.src = KD.ASSETS + d.portraet; } : null;
     kb.src = KD.billede(d.portraet);
     kb.className = KD.nyGrafik(d.portraet) ? 'ny' : 'gl';
-    $('kortbillede').alt = d.navn;
-    $('kortnavn').textContent = d.navn;
+    $('kortbillede').alt = KD.dnavn(d);
+    $('kortnavn').textContent = KD.dnavn(d);
     $('kort').hidden = false;
     tal([KD.navn(d)]);
   }
 
   // ---------- indstillinger (virker ogsaa som pause) ----------
   function tegnIndst() {
-    Array.prototype.forEach.call(document.querySelectorAll('.valgknapper'), function (gr) {
+    Array.prototype.forEach.call(document.querySelectorAll('.valgknapper[data-ind]'), function (gr) {
       Array.prototype.forEach.call(gr.children, function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.v) === ind[gr.dataset.ind])); });
     });
     $('lydstatus').textContent = KD.lyd.harIsabella()
-      ? 'Oplæsning: Isabella (færdige lydfiler).'
-      : 'Oplæsning: enhedens egen danske stemme, hvis den har en. Isabella-filerne mangler.';
+      ? 'Oplæsning: ' + KD.sprog().stemme + ' (færdige lydfiler).'
+      : 'Oplæsning: enhedens egen stemme, hvis den har en. Lydfilerne mangler.';
+    tegnSprog();
+  }
+
+  // ---------- sprog: flag paa startskaermen og i indstillingerne ----------
+  function tegnSprog() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sprog]'), function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.sprog === ind.sprog));
+    });
+    document.documentElement.lang = ind.sprog;
+    Array.prototype.forEach.call(document.querySelectorAll('.under'), function (u) { u.textContent = KD.sprog().under; });
+  }
+  function vaelgSprog(id) {
+    if (id === ind.sprog) return;
+    ind.sprog = id; KD.SPROG = id; gem();
+    KD.lyd.stop(); tegnSprog(); bygHjem();
+    if (!$('indst').hidden) tegnIndst();
   }
   function aabnIndst() { S.pause = true; clearTimeout(S.timer); KD.lyd.stop(); tegnIndst(); $('indst').hidden = false; }
   function lukIndst() {
@@ -348,8 +368,11 @@
     $('skift').addEventListener('click', function () { if (S.tilstand === 'laer') startRunde(); else visLaer(); });
     $('kortknap').addEventListener('click', function () { $('kort').hidden = true; KD.lyd.stop(); });
     $('aabn-indst').addEventListener('click', aabnIndst);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sprog]'), function (b) {
+      b.addEventListener('click', function () { vaelgSprog(b.dataset.sprog); });
+    });
     $('lukindst').addEventListener('click', lukIndst);
-    Array.prototype.forEach.call(document.querySelectorAll('.valgknapper button'), function (b) {
+    Array.prototype.forEach.call(document.querySelectorAll('.valgknapper[data-ind] button'), function (b) {
       b.addEventListener('click', function () {
         var k = b.parentNode.dataset.ind; ind[k] = Number(b.dataset.v); gem();
         if (k === 'lyd') KD.lyd.sluk(!ind.lyd);
@@ -359,6 +382,6 @@
     document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('#app')) e.preventDefault(); });
   }
 
-  bygHjem(); bind(); baggrund(null);
-  KD.dyr = dyr; KD.pulje = pulje; KD.laegScene = laegScene; KD.startFinale = startFinale;
+  bygHjem(); bind(); baggrund(null); tegnSprog();
+  KD.dyr = dyr; KD.pulje = pulje; KD.vaelgSprog = vaelgSprog; KD.laegScene = laegScene; KD.startFinale = startFinale;
 })();

@@ -144,8 +144,75 @@ KD.REPLIK = {
   hint: ['Kan du se dyret her?', 'voice/feedback/hint.mp3']
 };
 
-KD.replik = function (key) { var r = KD.REPLIK[key]; return { tekst: r[0], klip: r[1] }; };
-KD.spoerg = function (d) { return { tekst: 'Find ' + d.bestemt + '.', klip: 'voice/questions/find_' + d.id + '.mp3' }; };
-KD.rigtigt = function (d) { return { tekst: 'Ja, det er rigtigt! Det er ' + d.ubestemt + '.', klip: 'voice/correct/correct_' + d.id + '.mp3' }; };
-KD.navn = function (d) { return { tekst: d.navn + '.', klip: 'voice/names/' + d.id + '.mp3' }; };
-KD.disknavn = function (k) { return { tekst: k.navn + '.', klip: 'voice/categories/' + k.id + '.mp3' }; };
+// ---------- sprog (fra 4/12 2026): dansk, engelsk og tysk ----------
+// Dansk: Isabella. Engelsk: Jane (britisk). Tysk: Irene. Lydfilerne til engelsk og tysk ligger i 07_audio/en/ og 07_audio/de/
+// med samme filnavne som de danske. KD.SPROG saettes af spil.js ud fra indstillingen.
+KD.SPROG = 'da';
+KD.SPROGLISTE = [
+  { id: 'da', navn: 'Dansk', lang: 'da-DK', stemme: 'Isabella', under: 'De danske dyr' },
+  { id: 'en', navn: 'English', lang: 'en-GB', stemme: 'Jane', under: 'Animals of Denmark' },
+  { id: 'de', navn: 'Deutsch', lang: 'de-DE', stemme: 'Irene', under: 'Tiere aus Dänemark' }
+];
+KD.sprog = function () { for (var i = 0; i < KD.SPROGLISTE.length; i++) if (KD.SPROGLISTE[i].id === KD.SPROG) return KD.SPROGLISTE[i]; return KD.SPROGLISTE[0]; };
+
+// Artsnavne: engelsk (britisk) og tysk med koen (m, f, n) og evt. tysk akkusativ (den Feldhasen). Claudes bud, ikke fagligt gennemgaaet.
+KD.OVERS = {
+  fasan: ['Pheasant', 'Fasan', 'm'], ringdue: ['Wood pigeon', 'Ringeltaube', 'f'], solsort: ['Blackbird', 'Amsel', 'f'],
+  roedhals: ['Robin', 'Rotkehlchen', 'n'], musvit: ['Great tit', 'Kohlmeise', 'f'], blaamejse: ['Blue tit', 'Blaumeise', 'f'],
+  graaspurv: ['House sparrow', 'Haussperling', 'm'], stor_flagspaette: ['Great spotted woodpecker', 'Buntspecht', 'm'],
+  graaand: ['Mallard', 'Stockente', 'f'], husskade: ['Magpie', 'Elster', 'f'], raadyr: ['Roe deer', 'Reh', 'n'],
+  raev: ['Fox', 'Fuchs', 'm'], hare: ['Hare', 'Feldhase', 'm', 'Feldhasen'], egern: ['Red squirrel', 'Eichhörnchen', 'n'],
+  pindsvin: ['Hedgehog', 'Igel', 'm'], graevling: ['Badger', 'Dachs', 'm'], muldvarp: ['Mole', 'Maulwurf', 'm'],
+  spaettet_sael: ['Harbour seal', 'Seehund', 'm'], syvplettet_mariehoene: ['Seven-spot ladybird', 'Siebenpunkt-Marienkäfer', 'm'],
+  honningbi: ['Honey bee', 'Honigbiene', 'f'], stenhumle: ['Red-tailed bumblebee', 'Steinhummel', 'f'],
+  dagpaafugleoeje: ['Peacock butterfly', 'Tagpfauenauge', 'n'], vinbjergsnegl: ['Roman snail', 'Weinbergschnecke', 'f'],
+  butsnudet_froe: ['Common frog', 'Grasfrosch', 'm'], snog: ['Grass snake', 'Ringelnatter', 'f'],
+  krondyr: ['Red deer', 'Rothirsch', 'm'], skovmus: ['Wood mouse', 'Waldmaus', 'f'], odder: ['Otter', 'Fischotter', 'm'],
+  knopsvane: ['Mute swan', 'Höckerschwan', 'm'], blishoene: ['Coot', 'Blässhuhn', 'n'], fiskehejre: ['Grey heron', 'Graureiher', 'm'],
+  isfugl: ['Kingfisher', 'Eisvogel', 'm'], korsedderkop: ['Garden spider', 'Gartenkreuzspinne', 'f'],
+  groen_loevgraeshoppe: ['Great green bush-cricket', 'Grünes Heupferd', 'n'], regnorm: ['Earthworm', 'Regenwurm', 'm'],
+  lille_vandsalamander: ['Smooth newt', 'Teichmolch', 'm'], gedde: ['Pike', 'Hecht', 'm']
+};
+KD.DISKNAVN = {
+  en: { fugle: 'Birds', pattedyr: 'Mammals', smaadyr: 'Small creatures', vanddyr: 'Water animals', alle_dyr: 'All animals', dyrelyde: 'Animal sounds', bogstaver: 'Letters', tal: 'Numbers' },
+  de: { fugle: 'Vögel', pattedyr: 'Säugetiere', smaadyr: 'Kleintiere', vanddyr: 'Wassertiere', alle_dyr: 'Alle Tiere', dyrelyde: 'Tierstimmen', bogstaver: 'Buchstaben', tal: 'Zahlen' }
+};
+KD.REPLIK_SPROG = {
+  en: {
+    welcome: 'Hello! Let\'s get to know the animals.', choose_category: 'Which animals do you want to find?',
+    round_complete: 'Well done! Do you want to find more animals?', learn: 'Tap an animal.',
+    finale: 'Now all the animals are together. Can you find them again?',
+    wrong_01: 'That\'s not quite right. Try again.', wrong_02: 'Try listening one more time.', hint: 'Can you see the animal here?'
+  },
+  de: {
+    welcome: 'Hallo! Komm, wir lernen die Tiere kennen.', choose_category: 'Welche Tiere möchtest du finden?',
+    round_complete: 'Super gemacht! Möchtest du noch mehr Tiere finden?', learn: 'Tippe auf ein Tier.',
+    finale: 'Jetzt sind alle Tiere zusammen. Findest du sie wieder?',
+    wrong_01: 'Das war nicht ganz richtig. Versuch es noch einmal.', wrong_02: 'Hör noch einmal genau hin.', hint: 'Siehst du das Tier hier?'
+  }
+};
+function kdPre() { return KD.SPROG === 'da' ? '' : KD.SPROG + '/'; }
+function kdSmaa(t) { return /^Roman\b/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }   // Roman snail beholder stort R
+function kdOv(d) { return KD.OVERS[d.id] || [d.navn, d.navn, 'm']; }
+KD.dnavn = function (d) { return KD.SPROG === 'en' ? kdOv(d)[0] : KD.SPROG === 'de' ? kdOv(d)[1] : d.navn; };
+KD.replik = function (key) {
+  var r = KD.REPLIK[key], t = KD.REPLIK_SPROG[KD.SPROG];
+  return { tekst: t ? t[key] : r[0], klip: kdPre() + r[1] };
+};
+KD.tavle = function (d) {
+  var o = kdOv(d);
+  if (KD.SPROG === 'en') return 'Find the ' + kdSmaa(o[0]);
+  if (KD.SPROG === 'de') return 'Finde ' + { m: 'den', f: 'die', n: 'das' }[o[2]] + ' ' + (o[3] || o[1]);
+  return 'Find ' + d.bestemt;
+};
+KD.spoerg = function (d) { return { tekst: KD.tavle(d) + '.', klip: kdPre() + 'voice/questions/find_' + d.id + '.mp3' }; };
+KD.rigtigt = function (d) {
+  var o = kdOv(d), t;
+  if (KD.SPROG === 'en') t = 'Yes, that\'s right! It\'s ' + (/^[aeiou]/i.test(o[0]) ? 'an ' : 'a ') + kdSmaa(o[0]) + '.';
+  else if (KD.SPROG === 'de') t = 'Ja, richtig! Das ist ' + (o[2] === 'f' ? 'eine ' : 'ein ') + o[1] + '.';
+  else t = 'Ja, det er rigtigt! Det er ' + d.ubestemt + '.';
+  return { tekst: t, klip: kdPre() + 'voice/correct/correct_' + d.id + '.mp3' };
+};
+KD.navn = function (d) { return { tekst: KD.dnavn(d) + '.', klip: kdPre() + 'voice/names/' + d.id + '.mp3' }; };
+KD.disknavnTekst = function (k) { var t = KD.DISKNAVN[KD.SPROG]; return t && t[k.id] ? t[k.id] : k.navn; };
+KD.disknavn = function (k) { return { tekst: KD.disknavnTekst(k) + '.', klip: kdPre() + 'voice/categories/' + k.id + '.mp3' }; };

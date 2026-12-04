@@ -6,17 +6,27 @@ const ctx = { window: {} }; ctx.window.KD = {}; ctx.KD = ctx.window.KD;
 vm.runInNewContext(fs.readFileSync(path.join(ROD, 'assets/grafik.js'), 'utf8').replace('window.KD = window.KD || {};', ''), ctx);
 vm.runInNewContext(fs.readFileSync(path.join(ROD, 'src/data.js'), 'utf8').replace('window.KD = window.KD || {};', ''), ctx);
 const KD = ctx.KD, alle = [];
-Object.keys(KD.REPLIK).forEach(k => alle.push(KD.replik(k)));
-KD.DISKETTER.filter(k => k.aktiv).forEach(k => alle.push(KD.disknavn(k)));
 const ARTER = KD.ARTER.filter(d => d.grafik);   // ogsaa arter, der venter paa en ny tegning (stenhumlen)
-ARTER.forEach(d => alle.push(KD.spoerg(d)));
-ARTER.forEach(d => alle.push(KD.rigtigt(d)));
-ARTER.forEach(d => alle.push(KD.navn(d)));
+// Alle tre sprog: dansk (Isabella), engelsk (Jane) og tysk (Irene). Engelsk og tysk ligger i en/ og de/.
+KD.SPROGLISTE.forEach(sp => {
+  KD.SPROG = sp.id;
+  const start = alle.length;
+  Object.keys(KD.REPLIK).forEach(k => alle.push(KD.replik(k)));
+  KD.DISKETTER.filter(k => k.aktiv).forEach(k => alle.push(KD.disknavn(k)));
+  ARTER.forEach(d => alle.push(KD.spoerg(d)));
+  ARTER.forEach(d => alle.push(KD.rigtigt(d)));
+  ARTER.forEach(d => alle.push(KD.navn(d)));
+  for (let i = start; i < alle.length; i++) alle[i].sprog = sp;
+});
+KD.SPROG = 'da';
+if (process.argv[2] === '--json') { console.log(JSON.stringify(alle)); process.exit(0); }
 const findes = {}, mangler = [];
 alle.forEach(r => { if (fs.existsSync(path.join(LYD, r.klip))) findes[r.klip] = 1; else mangler.push(r.klip); });
 fs.writeFileSync(path.join(LYD, 'lydfiler.js'), '// Lydfiler, der findes under 07_audio/. Laves af tools/lydliste.cjs.\nwindow.KD = window.KD || {}; KD.LYDFILER = ' + JSON.stringify(findes, null, 0) + ';\n');
-let md = '# Lydmanus: Kend Dyrene\n\nStemme: Isabella (ElevenLabs, voice_id gIfqD5jrnhkFu8ENVbXC, model eleven_v4). Lavet 3/12 2026. Mono mp3, 64 kbit/s.\nIngen har lyttet filerne igennem endnu. Retter du en fil, saa behold filnavnet.\n\n';
-alle.forEach(r => { md += '* **' + r.klip + '** ' + r.tekst + (findes[r.klip] ? '' : ' (MANGLER)') + '\n'; });
+let md = '# Lydmanus: Kend Dyrene\n\nElevenLabs, model eleven_v4, mono mp3 64 kbit/s. Retter du en fil, saa behold filnavnet.\n\n' +
+  '* Dansk: Isabella (voice_id gIfqD5jrnhkFu8ENVbXC), lavet 3/12 2026.\n* Engelsk: Jane (britisk, voice_id RILOU7YmBhvwJGDGjNmP), lavet 4/12 2026.\n* Tysk: Irene (voice_id 8wPhfH9uUzEMHTmRkoAR), lavet 4/12 2026.\n\nIngen har lyttet filerne igennem endnu.\n';
+let sidst = null;
+alle.forEach(r => { if (r.sprog !== sidst) { sidst = r.sprog; md += '\n## ' + r.sprog.navn + '\n\n'; } md += '* **' + r.klip + '** ' + r.tekst + (findes[r.klip] ? '' : ' (MANGLER)') + '\n'; });
 fs.writeFileSync(path.join(LYD, 'LYDMANUS.md'), md);
 const brugt = new Set(alle.map(r => r.klip)); const ubrugt = [];
 (function gaa(d) { fs.readdirSync(d).forEach(f => { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) gaa(p); else if (f.endsWith('.mp3') && !brugt.has(path.relative(LYD, p))) ubrugt.push(path.relative(LYD, p)); }); })(LYD);

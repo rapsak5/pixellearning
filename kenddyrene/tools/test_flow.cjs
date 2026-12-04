@@ -169,7 +169,10 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   tjek('tilbage til find', (await S(pg)).tilstand === 'find');
 
   // ---- 8b. Isabellas lydfiler ----
-  const lyd = await pg.evaluate(() => { const alle = []; Object.keys(KD.REPLIK).forEach(k => alle.push(KD.replik(k))); KD.DISKETTER.filter(k => k.aktiv).forEach(k => alle.push(KD.disknavn(k))); KD.ARTER.filter(d => d.grafik).forEach(d => alle.push(KD.spoerg(d), KD.rigtigt(d), KD.navn(d))); return { alle: alle.map(r => r.klip), har: Object.keys(KD.LYDFILER) }; });
+  // Alle tre sprog: dansk (Isabella), engelsk (Jane) og tysk (Irene)
+  const lyd = await pg.evaluate(() => { const alle = [], gl = KD.SPROG; KD.SPROGLISTE.forEach(sp => { KD.SPROG = sp.id; Object.keys(KD.REPLIK).forEach(k => alle.push(KD.replik(k))); KD.DISKETTER.filter(k => k.aktiv).forEach(k => alle.push(KD.disknavn(k))); KD.ARTER.filter(d => d.grafik).forEach(d => alle.push(KD.spoerg(d), KD.rigtigt(d), KD.navn(d))); }); KD.SPROG = gl; return { alle: alle.map(r => r.klip), har: Object.keys(KD.LYDFILER) }; });
+  tjek('282 replikker paa tre sprog', lyd.alle.length === 282, String(lyd.alle.length));
+  tjek('engelsk og tysk har hver 94 lydfiler', ['en/', 'de/'].every(p => lyd.har.filter(k => k.startsWith(p)).length === 94));
   const UDEN_LYD = [];   // arter, der venter paa Isabella. Tilfoej id her, hvis en ny art kommer uden lyd.
   const mangler = lyd.alle.filter(k => !lyd.har.includes(k));
   tjek('alle replikker har en lydfil (undtagen kendte)', mangler.every(k => UDEN_LYD.some(id => k.endsWith('_' + id + '.mp3') || k.endsWith('/' + id + '.mp3'))), mangler.join(','));
@@ -190,6 +193,51 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   tjek('manglende lydfil: svar virker', (await S(pg)).rigtige === 1);
   pg.kons = pg.kons.filter(x => !/find_.*\.mp3|404 \(/.test(x));
   tjek('ingen fejl i konsollen', pg.kons.length === 0, pg.kons.join(' | '));
+  await pg.close();
+
+  // ---- 9b. sprog: flag paa startskaermen, engelsk og tysk ----
+  pg = await side(844, 390);
+  await pg.evaluate(() => { try { localStorage.clear(); } catch (e) {} });
+  tjek('tre flag paa startskaermen', await pg.evaluate(() => [...document.querySelectorAll('#start [data-sprog]')].map(b => b.dataset.sprog).join()) === 'da,en,de');
+  tjek('dansk er valgt fra start', await pg.evaluate(() => KD.SPROG === 'da' && document.querySelector('#start [data-sprog="da"]').getAttribute('aria-pressed') === 'true'));
+  const flag = await pg.evaluate(() => [...document.querySelectorAll('#start .flag img')].map(i => ({ w: i.naturalWidth, r: i.getBoundingClientRect().width })));
+  tjek('flagene er tegnet og store nok til en barnefinger', flag.length === 3 && flag.every(f => f.w > 0 && f.r >= 44), JSON.stringify(flag));
+  await pg.click('#start [data-sprog="en"]'); await vent(30);
+  tjek('engelsk: valgt og gemt', await pg.evaluate(() => KD.SPROG === 'en' && JSON.parse(localStorage.getItem('kenddyrene_v1')).sprog === 'en' && document.documentElement.lang === 'en'));
+  tjek('engelsk: undertitel', (await pg.textContent('#start .under')) === 'Animals of Denmark');
+  await pg.click('#startknap'); await vent(30);
+  tjek('engelsk: disketter har engelske navne', await pg.evaluate(() => document.querySelector('.diskette[data-disk="fugle"]').getAttribute('aria-label')) === 'Birds');
+  const dimg = await pg.evaluate(() => [...document.querySelectorAll('.diskette img, #senere img')].map(i => ({ src: i.getAttribute('src'), w: i.naturalWidth })));
+  tjek('engelsk: disketterne er tegnet med engelsk tekst', dimg.length === 8 && dimg.every(d => d.src.includes('05_floppy_disks/en/') && d.w > 0), JSON.stringify(dimg));
+  tjek('tyske og engelske disketter findes', ['en', 'de'].every(sp => ['fugle', 'pattedyr', 'smaadyr', 'vanddyr', 'alle_dyr', 'dyrelyde', 'bogstaver', 'tal'].every(k => fs.existsSync(path.join(ROD, 'assets/05_floppy_disks', sp, k + '.svg')))));
+  await pg.click('.diskette[data-disk="fugle"]'); await vent(40);
+  tjek('engelsk: tavlen siger Find the', /^Find the [a-z]/.test(await pg.textContent('#tavletekst')), await pg.textContent('#tavletekst'));
+  tjek('engelsk: opgavens lydfil ligger i en/', await pg.evaluate(() => KD.spoerg(KD.dyr(KD.S.maal)).klip.startsWith('en/voice/questions/') && !!KD.LYDFILER[KD.spoerg(KD.dyr(KD.S.maal)).klip]));
+  tjek('engelsk: navnet paa dyret er engelsk', await pg.evaluate(() => { const id = KD.S.maal; document.querySelector('.dyr[data-dyr="' + id + '"]').click(); const n = document.querySelector('.dyr.rigtig .navn'); return !!n && n.textContent === KD.OVERS[id][0]; }));
+  await pg.click('#hjemknap'); await vent(20);
+  await pg.click('#aabn-indst'); await vent(20);
+  tjek('indstillinger: sprogknapper med flag', await pg.evaluate(() => document.querySelectorAll('#indst [data-sprog] img').length === 3));
+  await pg.click('#indst [data-sprog="de"]'); await vent(20);
+  tjek('tysk valgt i indstillingerne', await pg.evaluate(() => KD.SPROG === 'de' && document.querySelector('#indst [data-sprog="de"]').getAttribute('aria-pressed') === 'true' && document.querySelector('#start [data-sprog="de"]').getAttribute('aria-pressed') === 'true'));
+  tjek('tysk: oplaeser er Irene', /Irene/.test(await pg.textContent('#lydstatus')));
+  tjek('indstillinger: lyd og antal virker stadig', await pg.evaluate(() => { document.querySelector('[data-ind="antal"] [data-v="4"]').click(); return KD.ind.antal === 4 && KD.ind.sprog === 'de'; }));
+  await pg.click('#lukindst'); await vent(20);
+  await pg.click('.diskette[data-disk="pattedyr"]'); await vent(40);
+  tjek('tysk: tavlen siger Finde den/die/das', /^Finde (den|die|das) /.test(await pg.textContent('#tavletekst')), await pg.textContent('#tavletekst'));
+  tjek('tysk: Feldhasen i akkusativ', await pg.evaluate(() => KD.spoerg(KD.dyr('hare')).tekst === 'Finde den Feldhasen.' && KD.rigtigt(KD.dyr('hare')).tekst === 'Ja, richtig! Das ist ein Feldhase.'));
+  tjek('engelsk: Roman snail med stort R', await pg.evaluate(() => { KD.SPROG = 'en'; const t = KD.spoerg(KD.dyr('vinbjergsnegl')).tekst; KD.SPROG = 'de'; return t === 'Find the Roman snail.'; }));
+  await pg.evaluate(() => { KD.TEST = false; KD.lyd.afspillet = 0; });
+  await pg.click('#hjemknap'); await vent(20);
+  await pg.click('.diskette[data-disk="fugle"]');
+  tjek('tysk: Irenes lydfiler spiller til ende', await ventPaa(pg, () => KD.S.status === 'WAIT' && KD.lyd.afspillet >= 2, 9000), String(await pg.evaluate(() => KD.lyd.afspillet)));
+  await pg.evaluate(() => { KD.TEST = true; });
+  pg.kons = pg.kons.filter(x => !/play\(\)|NotAllowed/.test(x));
+  tjek('sprog: ingen fejl i konsollen', pg.kons.length === 0, pg.kons.join(' | '));
+  await pg.evaluate(() => { try { localStorage.clear(); } catch (e) {} });
+  await pg.close();
+  pg = await b.newPage({ viewport: { width: 844, height: 390 } });
+  await pg.goto(URL + '&sprog=de'); await vent(150);
+  tjek('?sprog=de i adressen vaelger tysk', await pg.evaluate(() => KD.SPROG === 'de' && document.querySelector('#start .under').textContent === 'Tiere aus Dänemark'));
   await pg.close();
 
   // ---- 10. skaermformater ----
