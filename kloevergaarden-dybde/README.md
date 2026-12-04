@@ -1,0 +1,119 @@
+# Kløvergården
+
+Et gårdspil til mobilen om økologisk landbrug: så, vent, høst, sælg og udvid, med rigtig tid mellem tingene.
+Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen, som viser motoren.
+
+Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
+Aftalen mellem motor og grafik står i `KONTRAKT.md`.
+
+## Hvad man kan (v0.10, 3/12)
+
+v0.7 følger genrens konsensus (Hay Day, Township), valgt af Kasper 1/12 ud fra researchen "Kløvergården: hvad gør de andre gårdspil?".
+
+1. Bredformat: den logiske bredde følger telefonen (1920 til 2400 x 1080). Gården fylder hele bredden.
+2. Startskærm med profilkort, figurbygger med navn og gårdnavn.
+3. Øvebanen med Ormen Otto i tre trin: så kløver og høst den (mønterne flyver op med det samme), så hvede efter kløver og se ekstra høst, og få Frugthaven og en kurv med gaver. Resten forklarer Otto som små tip nederst, første gang man møder noget nyt (KG.tip i screens/gaard.js).
+4. Salg direkte: der er ingen gårdbutik og intet lager. Alt sælges i det øjeblik, det høstes (SIM.earn). Dyrenes foder købes for mønter, når de fodres.
+5. Niveauer: alt, man gør, giver erfaring (KG.XP). Bjælken øverst viser niveauet. Kartofler på niveau 2, kål på 4, Skovkanten på 5, jordbær på 7, og antallet af marker følger niveauet (KG.NIVEAU). Et nyt niveau vises på en skærm med det, der er låst op, og et kløverblad.
+6. Træk for at så og høste: træk et frø ud af så-menuen hen over tomme marker, eller pres på en moden mark og træk seglen hen over de andre modne. Et tryk virker som før.
+7. Bestillinger: knappen med sedlen nederst til højre. 2 til 4 sedler (efter niveau) med varer. Det, man høster, tæller automatisk med. En fuld seddel leveres for bonusmønter og erfaring. Pilen giver en ny seddel.
+8. Ingen tab, mens man er væk: bladlus kommer kun, mens man spiller. Mariehøns fra blomsterne spiser dem og giver 25 % ekstra høst. Træt jord er der stadig, fordi det er spillets vigtigste læring.
+9. Ottos daglige gave: én gave første gang hver dag. Ingen stribe, der kan brydes (Kaspers beslutning). Den 14. dag, man har kigget forbi, er gaven stor.
+10. Julekalender i december: 24 låger med gaver. Låger, man har sprunget over, kan stadig åbnes. Hver åbnet låge tænder en pære i lyskæden øverst.
+11. Ét kvadratisk kort (v0.9): Gården (stuehus, rød lade og en lille sø med ænder) og Skovkanten øverst, Marken og Frugthaven nederst, med eng og grusstier imellem og kun lidt skov. Én finger trækker frit i alle retninger, og et kast glider videre. Knib, hjul eller lupknapper zoomer fra hele kortet til 2,4. Zoomet langt ud er kortet til at se på, og et tryk på et område flyver derhen. Det lille kort nederst i midten viser de fire områder og flyver hen til det, man trykker på. Piletasterne går til nabo-området. Stuehuset åbner bogen, laden butikken, og søen får ænderne til at rappe. Tryk på græsset, så går landmanden derhen. Billeder, der er ved at blive tegnet i en ny størrelse, vises strakt i den gamle imens (KG.put i core.js).
+12. Større områder (v0.10): hvert område er forstørret på kortet (Marken 1,5 gange, Frugthaven og Skovkanten 1,3, Gården 1,25, `SC` i gaard.js), så marker, træer og dyr er store ved zoom 1. Markerne har mere luft imellem (0,45 flise). Engen mellem områderne er smal (160), og der er færre træer i kanten. Bier og sommerfugle er mindre og færre. Ting langt uden for skærmen tegnes ikke (R.scene), og græsset tegnes kun dér, hvor det ses (R.groundTile).
+12. Zoom og scroll: knib med to fingre, hjul eller lupknapperne (1 til 2,4 gange). Zoomet ind scroller én finger inden for området.
+13. Sorter og info: tryk på en afgrøde i så-menuen og vælg sort på to store kort. Første høst af en ny sort giver et kløverblad. Mange sorter på Marken giver færre bladlus. i-knappen læser om afgrøden.
+14. Frugthaven med æbletræer og bærbuske, Skovkanten med høns, køer, dødt ved og insekthotel.
+15. Ottos opgaver øverst til venstre (33 i alt) og gaver (regnsky, kartoffelkasse, Ottos bog).
+16. Spørgsmål ligger som små kløvere i græsset og åbnes, når man har lyst.
+17. Pynt for mønter: butikken har to faner, Ting og Pynt. Blomsterkrukker, fugleskræmsel, fuglebad, bænk og i december et juletræ. Hver ting har sin faste plads på gården og giver erfaring. Låge 12 og 24 i julekalenderen giver krukker og juletræ.
+18. Sømløst kort (v0.11): ingen stier, skilte eller låste områder. Dyrefolden er åben fra start (høns på niveau 1, køer på niveau 5). Ingen sne, kun nissehuer på landmanden og dyrene og en lille nisse, der løber rundt i december (`?sne=1` giver sneen tilbage). Kløverne i græsset er større og ligger for sig selv. Tekst under 46 er 1,3 gange større (`UI.big`).
+19. Laden og forædling (v0.12): for hver vare vælger man i laden: gem eller sælg med det samme. Det gemte er foder til dyrene og varer til husene, og laden kan sælge og levere til bestillinger. Siloen sætter pladsen (40, 80, 160, 300). Huse, der tager timer: mølle (hvede til mel, 4 t), bageri (mel og æg til brød, 4 t), mosteri (æbler til most, 8 t), mejeri (mælk til smør 2 t eller ost 12 t). Værkstedet på Gården bygger ét middel ad gangen: fuglekasser (tre trin, færre bladlus), feromonfælder (flere æbler) og insektnet (mere kål). Nye dyr: får (niveau 3, uld efter 8 t), løbeænder (niveau 4, æg og færre snegle i kål og jordbær), grise (niveau 7, gødning). Byggeri og forædling går videre, mens man er væk. Kløverblade gør dem færdige: ét pr. påbegyndt time.
+20. Laden som lager (v0.13): al høst (afgrøder, frugt, bær, æg, mælk, uld og forædlede varer) går i laden, også i den rigtige rækkefølge for bestillinger, der leveres derfra. Kun i øvebanen sælges der direkte. For hver vare vælger man med pile, hvor meget der gemmes til at så igen (kløver, hvede, spelt og kartofler) og til foder. Resten er overskud, der sælges pr. vare eller med "Sælg alt". Egen såsæd er gratis, købt såsæd koster 2,5 gange frøprisen, og købt foder 3 gange varens pris. Laden kan åbnes overalt fra knappen nederst. Er laden fuld, sælges resten. Nye grøntsager, der tager timer: gulerødder (niveau 3, 1 t), løg (niveau 5, 2 t), tomater (niveau 6, 4 t). Kartofler 20 min, kål 3 t, jordbær 6 t. Mølle, mosteri, bageri og mejeri står fra start som slidte ruiner og renoveres. Bobler over marker, dyr og huse er større og tydeligere.
+21. Laden og bestillinger til børn, der ikke kan læse (v0.14): laden viser hver vare som et stort billede med antallet og en bjælke i tre farver (grøn til at så, orange til foder, gul til salg). Tryk på en vare, så deles den i tre store kasser: frøposen, dyret og mønten. Stykkerne trækkes mellem kasserne, og holder man fingeren stille først, tager man flere på én gang. Et tryk på en kasse lægger ét stykke i den. Kasserne hopper, når stykkerne lander. Mønten har sin egen sælg-knap. Første gang viser en hånd, hvordan man trækker. Bestillinger har en stor bjælke for hele sedlen og en bjælke under hver vare, der fyldes op, når tavlen åbner. Større billeder og tal i begge vinduer. Test: `tools/test_lade.cjs`.
+
+## Reglerne (src/sim og src/data)
+
+| Regel | Tal |
+| --- | --- |
+| Afgrøder (tid, frø, udbytte x pris) | kløver 30 sek, 5, 4 x 3. Hvede 45 sek, 10, 4 x 8. Kartofler 20 min, 20, 6 x 14. Gulerødder 1 t, 30, 8 x 25. Løg 2 t, 40, 8 x 40. Kål 3 t, 50, 6 x 70. Tomater 4 t, 80, 10 x 55. Jordbær 6 t, 80, 10 x 70. Kløver, hvede og kartofler kan sås med egen høst (1 pr. mark). Købt såsæd til dem koster 2,5 gange |
+| Låses op | kløver og hvede fra start. Kartofler, kål og jordbær med opgaver |
+| Sædskifte | samme afgrøde igen trækker jorden 0,3 ned. En ny afgrøde tærer 0,04. Under 0,4 er jorden træt, og høsten halveres |
+| Kløver | løfter jorden 0,25 og giver 25 % ekstra på næste afgrøde |
+| Kompost og gødning | løfter jorden 0,3. Bunken giver en skovlfuld for hver fjerde høst. Køerne giver gødning |
+| Blomsterstribe | blomstrer en time. Striben gennem midten dækker alle marker (2,5 felter). Kløverblade som før |
+| Bladlus | 20 % pr. såning, kål 50 %. Halvt med blomster i nærheden. Mariehøns spiser dem |
+| Jordbær | halv høst uden bier (bistade) eller blomster i nærheden |
+| Æbler | vokser 8 min, derefter æbler hvert 5. min, 12 pr. pluk. Én sort 40 %, to sorter 75 %, to sorter og bistade 100 % |
+| Høns og køer | høne 1 hvede, 3 min, 2 æg. Ko 3 kløver, 7 min, 3 mælk og 1 gødning. Foder kan købes for to gange prisen |
+| Priser | start 150 mønter. Marker 125 til 6.000 (de sidste fire også kløverblade). Træer 150 til 2.300. Skovkanten 2.500 og 5 kløverblade |
+| Sorter | hvidkløver/rødkløver (langsommere, løfter jorden 60 % mere), vårhvede/spelt (75 % høst, sælges som spelt til 13), nye/vinterkartofler (0,7 tid og 0,8 høst mod 1,5 tid og 1,6 høst), hvidkål/grønkål (1,6 gange høst i december), tidlig/sen jordbær |
+| Mangfoldighed | hver sort ud over den første, der vokser på Marken, giver 12 % færre bladlus, højst det halve |
+| Bærbuske | vokser 4 til 5 min, bær hvert 3. til 4. min, 8 til 9 bær. Uden bistade 70 %. Pris 150 stigende til 1.200 |
+| Væk fra spillet | højst 8 timers produktion venter. Byggeri og forædling går videre uden loft |
+| Forædling (v0.12) | mel 35, brød 110, most 70, smør 85, ost 300, uld 150. Se `src/data/gaard.js` |
+| Økologiske hjælpere | fuglekasser 0,85, 0,7 og 0,55 gange bladlus. Feromonfælder 1,25 gange æbler. Insektnet 1,25 gange kål. Løbeænder 5 % mere kål og jordbær pr. and, højst 30 % |
+
+Balancen er målt med robotten i `tools/bot.cjs` (se Test).
+
+## Filer
+
+| Fil | Indhold |
+| --- | --- |
+| `index.html` | Lærred, skrift og scripts i fast rækkefølge |
+| `src/core.js` | KG, lærred 1920x1080 med letterbox og pixelfaktor, `KG.now()`, juleflag, gem, lyd, oplæsning, billedcache (`KG.img`, `KG.put`), trykzoner, skærme, lag og hovedløkke |
+| `src/art/placeholder.js` | Nødgrafik: `KG.ART`, `KG.UI`, `KG.PARTS` og `KG.CARDS` i en enkel udgave. Bruges pr. funktion, når grafikkens mangler eller fejler |
+| `src/art/art.js`, `src/art/ui.js`, `src/data/parts.js`, `src/data/cards.js`, `assets/` | Grafikkens filer (se `KONTRAKT.md`) |
+| `src/data/crops.js` | Afgrøder, træer, dyr, powerups og alle balancetal (`KG.REGLER`) |
+| `src/data/areas.js` | Områder, priser, pladser på kortet, markernes, træernes og dyrenes plads |
+| `src/data/shop.js` | Butikkens varer. Kun mønter og kløverblade |
+| `src/data/opgaver.js` | Ottos opgaver i rækkefølge |
+| `src/data/gaard.js` | Silo, værkstedets midler og husene med opskrifter (v0.12) |
+| `src/state.js` | Tilstanden, versionsnummer og flytning af gamle gem |
+| `src/sim/time.js`, `rules.js`, `events.js`, `have.js`, `gaard.js` | Tid, regler, hændelser, Frugthaven, Skovkanten, powerups, opgaver, laden, byggeri og forædling. Ren logik |
+| `src/engine/iso.js`, `render.js`, `input.js` | Isometrisk kort (2:1), tegning og effekter, tap, swipe, mus og tastatur |
+| `src/screens/*.js` | Indlæsning, start, figurbygger, kort, gård og lagene (menu, salg, butik, kort, bog, pause) |
+| `src/tutorial.js` | Øvebanen med Ormen Otto |
+| `src/main.js` | Starter spillet. Testkroge i `window.__kg` |
+
+## Adresselinjen
+
+* `?fart=40` lader spillets ur gå 40 gange hurtigere (til test).
+* `?jul=1` og `?jul=0` tvinger juleudgaven til og fra. Ellers er den slået til i december.
+
+Gemmet ligger i `localStorage` under `kloevergaarden_v1` med versionsnummer inde i gemmet (nu version 3). Gem fra v0.3 flyttes med: øvebanen er klaret, Frugthaven er åben, og alle fire gamle afgrøder er låst op.
+
+## Test
+
+```
+node tools/test_sim.cjs
+NODE_PATH=/opt/npm-tools/node_modules node tools/test_play.cjs
+NODE_PATH=/opt/npm-tools/node_modules node tools/test_flow.cjs
+```
+
+* `test_sim.cjs`: reglerne som enhedstest, og robotten fra `tools/bot.cjs`, der spiller den første time aktivt (hvornår kommer man hvor langt, og hvor længe står man uden noget at lave) og en uge, hvor man kun kigger ind. `VERBOSE=1` viser robottens log. `node tools/bot.cjs 120` spiller to timer.
+* `test_play.cjs`: en robot i hovedløs Chrome (844x390, berøring) går fra startskærm gennem figurbygger og alle syv trin i øvebanen til kortet og Marken, og sår, venter, høster, sælger, køber en mark, henter en opgave og planter et træ med `?fart=10`.
+* `test_flow.cjs`: højkant, bredformat, mus og tastatur, pause, butik, powerups, så på alle, regnsky, høst alt, kompost, bog, Vidste du, bladlus, Skovkanten med høns og foder, gem og hent, gamle gem (v1 og v2), juleflag.
+* `UDEN_GRAFIK=1` foran en af de to sidste kører spillet på nødgrafikken. `JUL=1` kører `test_play.cjs` i juleudgaven.
+* Skærmbilleder gemmes i `/home/claude/kg-shots/` (eller `SHOTS=/sti`), ikke i repoet.
+
+Kræver `puppeteer-core` og en Chrome (`CHROME=/sti`, standard `/usr/bin/google-chrome`).
+
+## Ikke bygget endnu
+
+* Lydfiler med Isabella til de nye replikker i v0.11 og v0.12 (laden, husene, værkstedet, de nye dyr). De er stille, indtil filerne er lavet.
+* Robotten i `tools/bot.cjs` bruger endnu ikke laden og husene, så balancen for forædling er kun regnet, ikke spillet igennem.
+* Lydfiler med Isabella til de nye replikker i v0.4 (opgaver, trin 7, Frugthaven, Skovkanten, gaver). De er stille, indtil filerne er lavet. `tools/test_stemme.cjs` viser, hvilke der mangler.
+* Server: ingen fælles tæller og ingen topscorer.
+* Søen. Vinmarken i Frugthaven er kun pynt.
+* Vidste du-kort til jordbær, kål, høns og sorter.
+* Zoom er kun testet med mus, hjul og simulerede fingre i hovedløs Chrome, ikke på en rigtig telefon.
+* Julekalender. Juleudgaven giver kun sne, nissehue og julebaggrunde.
+* Betaling. Butikken tager kun mønter og kløverblade. Powerups er det oplagte at sælge senere.
+* Når alt er købt, hober mønterne sig op. Der mangler noget at bruge dem på (Søen, pynt).
+
+## Oplæsning med Isabella
+
+Replikkerne læses op med færdige lydfiler fra ElevenLabs (stemmen Isabella, eleven_v4), ikke telefonens stemme. `src/stemme.js` afspiller dem, og `src/stemme-klip.js` kobler tekst til fil. Filerne og manuskriptet ligger i `lyd/` (`lyd/LYDMANUS.md`). En replik deles i sætninger, og de stykker, der har en fil, spilles efter hinanden. Telefonens stemme bruges ikke, så navne, man selv skriver, læses aldrig op. Faste navne, vi selv har lavet (fx Ormen Otto og navneforslagene), har egne filer. Lyd slået fra stopper også filerne. `tools/test_stemme.cjs` tjekker, at alle replikker har en fil, og at en fil kan spilles.
+

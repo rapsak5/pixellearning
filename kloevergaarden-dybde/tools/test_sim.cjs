@@ -1,0 +1,368 @@
+#!/usr/bin/env node
+/* Kløvergården: test af reglerne uden browser (v0.4).
+   1. Enhedstest: sædskifte, kløver, kompost, blomster, bladlus, jordbær, flere marker,
+      æbletræer og bestøvning, høns og køer, dødt ved, powerups, opgaver, tid og gem.
+   2. Balance: en robot (tools/bot.cjs) spiller den første time aktivt og skriver ud,
+      hvornår den kommer hvor langt, og hvor længe den står uden noget at lave.
+      Derefter en uge, hvor spilleren kun kigger ind en gang imellem.
+
+   Kør:  node tools/test_sim.cjs          (VERBOSE=1 viser robottens log)
+*/
+const B = require('./bot.cjs');
+const KG = B.KG, SIM = B.SIM, R = KG.REGLER, C = KG.CROPS, T0 = B.T0;
+let failed = 0, count = 0;
+const check = (name, ok, extra = '') => { count++; console.log(`${ok ? 'ok  ' : 'FEJL'} ${name} ${extra}`); if (!ok) failed++; };
+const near = (a, b) => Math.abs(a - b) < 1e-9;
+const MIN = 60000, HOUR = 3600000, DAY = 24 * HOUR;
+const done = (now) => { const s = B.fresh(now); s.niveau = 30; s.xp = KG.SIM.xpFor(30); s.afgr = KG.STATE.migrate(JSON.parse(JSON.stringify(s)), now).afgr; return s; };   // højt niveau, så niveauer ikke blander sig
+const ny = (now) => B.fresh(now);
+const grow = (s, plot, crop, now) => { const r = SIM.sow(s, plot, crop, now); s.plots[plot].lusAt = 0; const h = SIM.harvest(s, plot, s.plots[plot].readyAt); return { sow: r, h, t: now + SIM.dur(s, crop) }; };
+
+console.log('--- marker og sædskifte ---');
+{
+  const s = ny(T0);
+  check('ny gård: 150 mønter, 0 kløverblade, 16 marker hvoraf 4 er åbne', s.moenter === 150 && s.blade === 0 && s.plots.length === 16 && SIM.openPlots(s) === 4);
+  check('fra start kan man så kløver og hvede, resten låses op', SIM.cropOpen(s, 'kloever') && SIM.cropOpen(s, 'korn') && !SIM.cropOpen(s, 'kartoffel') && SIM.canSow(s, 0, 'kartoffel').why === 'afgroede');
+  check('væksttider: kløver 30 sek og hvede 45 giver småpenge, de store grøntsager tager timer', C.kloever.tid === 30 && C.korn.tid === 45 && C.kartoffel.tid === 1200 && C.gulerod.tid === 3600 && C.kaal.tid === 3 * 3600 && C.tomat.tid === 4 * 3600 && C.jordbaer.tid === 6 * 3600);
+  check('en lukket mark kan ikke sås', SIM.sow(s, 5, 'korn', T0).why === 'laast');
+  check('ny gård har lidt såsæd i laden', SIM.har(s, 'kloever') === 4 && SIM.har(s, 'korn') === 4);
+  let r = SIM.sow(s, 0, 'kloever', T0);
+  check('kløver sås med egen såsæd fra laden: gratis', r.ok && r.egen && s.moenter === 150 && SIM.har(s, 'kloever') === 4 - C.kloever.saeg);
+  check('en mark kan ikke sås to gange', SIM.sow(s, 0, 'korn', T0).why === 'optaget');
+  check('høst før tid går ikke', SIM.harvest(s, 0, T0 + 29000).why === 'vokser');
+  const h = SIM.harvest(s, 0, T0 + 30000);
+  check('høsten går i laden og tælles', h.ok && h.moenter === 0 && SIM.har(s, 'kloever') === 3 + C.kloever.udbytte && s.tael.hoest_kloever === C.kloever.udbytte && s.tael.saa_kloever === 1);
+  check('kløver løfter jorden', near(s.plots[0].soil, R.jordStart + R.kloeverJord), s.plots[0].soil.toFixed(2));
+  r = SIM.sow(s, 0, 'korn', T0 + MIN); s.plots[0].lusAt = 0;
+  check('hvede efter kløver får bonus', r.bonus === true && !r.traet);
+  const h2 = SIM.harvest(s, 0, T0 + 2 * MIN);
+  check('kløver giver 25 % ekstra høst på næste afgrøde', h2.n === Math.round(C.korn.udbytte * 1.25), `${h2.n} mod ${C.korn.udbytte}`);
+  s.plots[0].soil = 0.6;
+  r = SIM.sow(s, 0, 'korn', T0 + 2 * MIN); s.plots[0].lusAt = 0;
+  check('samme afgrøde igen trækker jorden ned og trætter den', r.same && r.traet && near(s.plots[0].soil, 0.6 - R.samme));
+  const h3 = SIM.harvest(s, 0, T0 + 3 * MIN);
+  check('træt jord halverer høsten', h3.n === Math.round(C.korn.udbytte * 0.5), `${h3.n}`);
+  const sv = SIM.saelgOverskud(s);
+  check('overskuddet sælges fra laden, og såsæden bliver liggende', sv.ok && SIM.har(s, 'kloever') === R.resSaa && SIM.har(s, 'korn') === R.resSaa && s.stat.tjent === sv.moenter);
+  s.lager = {};
+  check('uden såsæd i laden er købt såsæd dyr', SIM.saaPris(s, 'korn') === Math.round(C.korn.froe * R.froeKoeb) && SIM.saaPris(s, 'korn') > 2 * C.korn.pris);
+  check('kål og jordbær købes altid som frø eller planter', !C.kaal.saeg && !C.jordbaer.saeg && SIM.saaPris(s, 'kaal') === C.kaal.froe);
+}
+{
+  const s = done(T0); s.moenter = 0;
+  check('mark nr. 5 koster 125 mønter', JSON.stringify(SIM.plotPrice(s)) === '{"moenter":125}');
+  check('uden råd kan man ikke købe en mark', SIM.buyPlot(s, 4).why === 'raad');
+  s.moenter = 99999; s.blade = 99;
+  const prices = []; for (let i = 4; i < 16; i++) { prices.push(SIM.plotPrice(s)); SIM.buyPlot(s, i); }
+  check('alle seksten marker kan købes, prisen stiger, og de sidste koster kløverblade', SIM.openPlots(s) === 16 && prices.every((p, i) => !i || p.moenter > prices[i - 1].moenter) && prices[11].blade > 0, prices.map((p) => p.moenter).join(' '));
+  check('en åben mark kan ikke købes igen, og der er ikke flere', SIM.buyPlot(s, 3).why === 'ejer' && SIM.plotPrice(s) === null);
+  check('blomsterstribe nr. 2 og 3 kan købes', SIM.buyStrip(s, 1).ok && SIM.buyStrip(s, 2).ok && SIM.buyStrip(s, 1).why === 'ejer');
+}
+{
+  const s = done(T0); s.moenter = 9999;
+  const g1 = grow(s, 1, 'korn', T0), soil1 = s.plots[1].soil;
+  s.afgr.push('kartoffel'); const g2 = grow(s, 1, 'kartoffel', g1.t);
+  check('skift mellem afgrøder tærer kun lidt', near(soil1, R.jordStart - R.skifte) && near(s.plots[1].soil, R.jordStart - 2 * R.skifte) && !g2.sow.same);
+  const g3 = grow(s, 1, 'kloever', g2.t); const g4 = grow(s, 1, 'kloever', g3.t);
+  check('kløver efter kløver straffes ikke', !g4.sow.same && s.plots[1].soil > soil1);
+  check('kompost løfter en træt mark, og den første skovlfuld følger med bunken', (() => { const t = done(T0); t.moenter = 999; SIM.buy(t, 'kompost'); t.plots[0].soil = 0.2; const r = SIM.compost(t, 0); return r.ok && near(t.plots[0].soil, 0.5) && t.kompost === 0; })());
+}
+console.log('--- blomster, bladlus og jordbær ---');
+{
+  const s = done(T0);
+  const st = SIM.sowStrip(s, 0, T0);
+  check('blomsterstriben giver m² og tælles', st.ok && s.m2 === R.stribeM2 && s.tael.saa_blomst === 1);
+  check('striben gennem midten dækker alle marker', KG.FIELD.plots.every((p) => SIM.blomsterNaer(s, p.id, T0 + 70000)));
+  check('første kløverblad, når striben blomstrer', SIM.stripBlade(s, s.strips[0], T0 + 61000) === 1 && SIM.claimStrip(s, 0, T0 + 61000).ok && s.blade === 1);
+  check('kål har større risiko for bladlus end hvede', (() => { const t = done(T0); t.afgr.push('kaal'); t.moenter = 999; SIM.sow(t, 0, 'kaal', T0); SIM.sow(t, 1, 'korn', T0); return SIM.lusRisiko(t, 0, T0) > SIM.lusRisiko(t, 1, T0); })());
+  const t = done(T0); t.afgr.push('jordbaer'); t.moenter = 999;
+  SIM.sow(t, 0, 'jordbaer', T0); t.plots[0].lusAt = 0;
+  const j1 = SIM.harvest(t, 0, T0 + C.jordbaer.tid * 1000);
+  const ju = KG.SORTER.jordbaer[0].udbytte;
+  check('jordbær uden bier og blomster giver halv høst', j1.n === Math.round(C.jordbaer.udbytte * ju * R.bestoevUden) && j1.uBier, `${j1.n}`);
+  t.ejer.push('bistade'); SIM.sow(t, 1, 'jordbaer', T0); t.plots[1].lusAt = 0;
+  const j2 = SIM.harvest(t, 1, T0 + C.jordbaer.tid * 1000);
+  check('med bistadet giver jordbærrene fuld høst', j2.n === Math.round(C.jordbaer.udbytte * ju), `${j2.n}`);
+}
+console.log('--- Frugthaven ---');
+{
+  const s = done(T0); s.moenter = 9999;
+  const p1 = SIM.plant(s, 0, 'aeble', T0);
+  check('et æbletræ kan plantes og koster mønter', p1.ok && s.moenter === 9999 - 150 && SIM.treeCount(s) === 1);
+  check('træet vokser i 8 minutter, før det giver æbler', SIM.pick(s, 0, T0 + 7 * MIN).why === 'vokser' && SIM.treeView(s, s.trees[0], T0 + MIN).stage === 0);
+  const a1 = SIM.pick(s, 0, T0 + 8 * MIN);
+  check('én sort alene giver kun 40 %', a1.ok && a1.n === Math.round(12 * R.enSort) && near(a1.pol, R.enSort), `${a1.n} æbler`);
+  check('derefter kommer der æbler igen efter 5 minutter', SIM.pick(s, 0, T0 + 12 * MIN).why === 'vokser' && SIM.pick(s, 0, T0 + 13 * MIN).ok && s.tael.pluk === 2);
+  SIM.plant(s, 1, 'aeble2', T0 + 13 * MIN);
+  check('to sorter giver 75 %', near(SIM.pollination(s), R.toSorter) && SIM.pickYield(s, s.trees[0]) === Math.round(12 * R.toSorter));
+  s.ejer.push('bistade');
+  check('to sorter og et bistade giver fuld høst', near(SIM.pollination(s), 1) && SIM.pickYield(s, s.trees[0]) === 12);
+  check('prisen på træer stiger', SIM.treePris(s).moenter > 150);
+}
+console.log('--- sorter og mangfoldighed ---');
+{
+  const s = done(T0); s.moenter = 9999; s.afgr.push('kartoffel', 'kaal');
+  check('hver afgrøde på marken har to sorter, og den første er valgt', KG.CROP_ORDER.every((c) => KG.SORTER[c].length === 2) && SIM.valgtSort(s, 'korn').id === 'vaarhvede');
+  check('alle afgrøder og sorter har en infotekst uden tankestreger', Object.values(KG.CROPS).filter((c) => c.sted !== 'vare').every((c) => c.info && !/[—–]| - /.test(c.info)) && Object.values(KG.SORT).every((x) => x.info && !/[—–]| - /.test(x.info)));
+  SIM.vaelgSort(s, 'kartoffel');
+  SIM.sow(s, 0, 'kartoffel', T0); s.plots[0].lusAt = 0;
+  check('vinterkartofler tager længere tid og giver flere', s.plots[0].sort === 'vinterkartofler' && s.plots[0].readyAt - T0 === Math.round(C.kartoffel.tid * 1.5) * 1000 && SIM.yieldOf(s, s.plots[0], T0) === Math.round(C.kartoffel.udbytte * 1.6));
+  const b0 = s.blade, h = SIM.harvest(s, 0, s.plots[0].readyAt);
+  check('første høst af en ny sort giver kløverblade', h.nySort === R.nySort && s.blade === b0 + R.nySort && s.sorter.vinterkartofler === 1);
+  SIM.sow(s, 1, 'kartoffel', T0); s.plots[1].lusAt = 0; const h2 = SIM.harvest(s, 1, s.plots[1].readyAt);
+  check('anden gang giver den ingenting ekstra', h2.nySort === 0 && s.blade === b0 + R.nySort);
+  s.valg.korn = 'spelt'; SIM.sow(s, 2, 'korn', T0); s.plots[2].lusAt = 0; const h3 = SIM.harvest(s, 2, s.plots[2].readyAt);
+  check('spelt bliver til spelt i laden og er dyrere end hvede', h3.vare === 'spelt' && SIM.har(s, 'spelt') === h3.n && C.spelt.pris > C.korn.pris);
+  const s2 = done(T0); s2.moenter = 999; s2.afgr.push('kartoffel'); for (let i = 4; i < 8; i++) s2.plots[i].open = true;
+  SIM.sow(s2, 0, 'korn', T0);
+  const r1 = SIM.lusRisiko(s2, 0, T0);
+  s2.valg.korn = 'spelt'; SIM.sow(s2, 1, 'korn', T0); SIM.sow(s2, 2, 'kloever', T0); SIM.sow(s2, 3, 'kartoffel', T0);
+  check('fire sorter på marken giver færre bladlus end én', SIM.mangfold(s2) === 4 && SIM.lusRisiko(s2, 0, T0) < r1, `${r1.toFixed(2)} til ${SIM.lusRisiko(s2, 0, T0).toFixed(2)}`);
+  const g = done(Date.UTC(2026, 11, 10)); g.afgr.push('kaal'); g.valg.kaal = 'groenkaal'; g.moenter = 999; SIM.sow(g, 0, 'kaal', g.last); g.plots[0].lusAt = 0;
+  check('grønkål giver ekstra i december', SIM.yieldOf(g, g.plots[0], Date.UTC(2026, 11, 10)) > SIM.yieldOf(g, g.plots[0], Date.UTC(2026, 6, 10)));
+  check('rødkløver løfter jorden mere end hvidkløver', (() => { const a = done(T0), b2 = done(T0); a.plots[0].soil = b2.plots[0].soil = 0.3; b2.valg.kloever = 'roedkloever'; SIM.sow(a, 0, 'kloever', T0); SIM.sow(b2, 0, 'kloever', T0); SIM.harvest(a, 0, a.plots[0].readyAt); SIM.harvest(b2, 0, b2.plots[0].readyAt); return b2.plots[0].soil > a.plots[0].soil; })());
+}
+console.log('--- bærbuske ---');
+{
+  const s = done(T0); s.moenter = 9999;
+  const p = SIM.plantBusk(s, 0, 'solbaer', T0);
+  check('en bærbusk kan plantes for mønter', p.ok && s.moenter === 9999 - KG.BUSK_PRIS[0] && SIM.buskCount(s) === 1);
+  check('den skal vokse, før den giver bær', SIM.pickBusk(s, 0, T0 + 60000).why === 'vokser');
+  const r = SIM.pickBusk(s, 0, T0 + KG.BUSKE.solbaer.vokse * 1000);
+  check('uden bistade giver busken 70 %, og første pluk er en ny sort', r.ok && r.n === Math.round(8 * R.buskUdenBier) && r.nySort === R.nySort && SIM.har(s, 'solbaer') === r.n);
+  s.ejer.push('bistade');
+  check('med bistade giver den fuld høst', SIM.buskYield(s, s.buske[0]) === 8);
+  check('prisen stiger, og der er seks pladser', SIM.buskPris(s).moenter > KG.BUSK_PRIS[0] && s.buske.length === 6);
+  check('der er 22 sorter at afprøve i alt, og opgaverne beder om højst så mange', Object.keys(KG.SORT).length + Object.keys(KG.TREES).length + Object.keys(KG.BUSKE).length === 22 && KG.OPGAVER.every((o) => o.maal.type !== 'sorter' || o.maal.n <= 22));
+}
+console.log('--- Skovkanten ---');
+{
+  const s = done(T0); s.moenter = 9999;
+  check('dyrene er åbne fra start (v0.11)', s.omraader.skovkanten === true && KG.STATE.fresh(T0).omraader.skovkanten === true);
+  SIM.buyDyr(s, 'hoens'); SIM.buyDyr(s, 'hoens');
+  check('to høns er købt, og den anden er dyrere', s.dyr.hoens.n === 2 && s.moenter === 9999 - 250 - 400);
+  const m0 = s.moenter;
+  s.lager = {};
+  check('uden hvede i laden er købt foder dyrt: tre gange prisen', SIM.foderPris(s, 'hoens') === 2 * C.korn.pris * R.foderKoeb && SIM.feed(s, 'hoens', T0).ok && s.moenter === m0 - 2 * C.korn.pris * R.foderKoeb && s.tael.fodr_hoens === 1);
+  check('de kan ikke fodres igen, mens de er mætte', SIM.feed(s, 'hoens', T0 + 1000).why === 'maet');
+  const c1 = SIM.collect(s, 'hoens', T0 + 3 * MIN);
+  check('efter 3 minutter giver de to æg hver, og æggene går i laden', c1.ok && c1.n === 4 && SIM.har(s, 'aeg') === 4);
+  const brok = done(T0); brok.omraader.skovkanten = true; brok.dyr.hoens.n = 1; brok.moenter = 0; brok.lager = {};
+  check('uden mønter kan dyrene ikke fodres', SIM.feed(brok, 'hoens', T0).why === 'raad');
+  SIM.buyDyr(s, 'koeer');
+  SIM.feed(s, 'koeer', T0); const c2 = SIM.collect(s, 'koeer', T0 + 7 * MIN);
+  check('køerne giver mælk og gødning til jorden', c2.ok && c2.n === 3 && c2.goedning === 1 && s.kompost === 1);
+  check('dødt ved giver et kløverblad hvert 10. minut, højst to venter', SIM.vedBlade(s, 'log', T0 + 9 * MIN) === 0 && SIM.vedBlade(s, 'log', T0 + 10 * MIN) === 1 && SIM.vedBlade(s, 'log', T0 + 90 * MIN) === 2);
+  check('insekthotellet giver først noget, når det er købt', SIM.vedBlade(s, 'hotel', T0 + 90 * MIN) === 0);
+}
+console.log('--- powerups og opgaver ---');
+{
+  const s = done(T0); s.power = { regnsky: 1, kasse: 1, bog: 1 };
+  check('regnskyen virker ikke, hvis intet vokser', SIM.usePower(s, 'regnsky', 'marken', T0).why === 'intet' && s.power.regnsky === 1);
+  SIM.sow(s, 0, 'korn', T0); SIM.sow(s, 1, 'kloever', T0);
+  const u = SIM.usePower(s, 'regnsky', 'marken', T0 + 1000);
+  check('regnskyen gør alt på Marken klar med det samme', u.ok && u.n === 2 && SIM.plotView(s, s.plots[0], T0 + 1000).ready && s.power.regnsky === 0);
+  check('kartoffelkassen giver ti kartofler i laden', (() => { const k0 = SIM.har(s, 'kartoffel'), u2 = SIM.usePower(s, 'kasse', 'marken', T0); return u2.ok && SIM.har(s, 'kartoffel') === k0 + 10; })());
+  check('regnsky og kartoffelkasse kan købes for kløverblade', (() => { s.blade = 9; return SIM.buy(s, 'regnsky').ok && SIM.buy(s, 'regnsky').ok && s.power.regnsky === 2 && s.blade === 3; })());
+  const q = done(T0); q.moenter = 999;
+  check('første opgave: køb en mark mere', SIM.opgNu(q).o.id === 'o1' && !SIM.opgNu(q).done);
+  SIM.buyPlot(q, 4);
+  check('opgaven er klaret, når marken er købt', SIM.opgNu(q).done && SIM.opgHent(q).ok && q.opg.i === 1);
+  check('næste opgave tæller fra nu: hvede høstet før tæller ikke', (() => { q.tael.hoest_korn = 50; SIM.opgStart(q); return SIM.opgNu(q).have === 0; })());
+  q.tael.hoest_korn += 10;
+  const g = SIM.opgHent(q);
+  check('opgaven giver gaven og erfaring', g.ok && g.xp === KG.XP.opgave);
+  check('alle opgaver har en gyldig type', KG.OPGAVER.every((o) => SIM.opgTal(done(T0), o.maal) >= 0 && ['marker', 'hoest', 'saa', 'saelg', 'trae', 'sorter', 'pluk', 'omraade', 'ting', 'dyr', 'fodr', 'kort', 'striber', 'afproev', 'busk', 'buskarter', 'lever'].includes(o.maal.type)));
+  check('ingen tankestreger i opgaverne', !KG.OPGAVER.some((o) => /[—–]| - /.test(o.tekst)));
+}
+console.log('--- niveauer og erfaring ---');
+{
+  const s = ny(T0); s.moenter = 9999;
+  check('man starter på niveau 1 med 0 erfaring', s.niveau === 1 && s.xp === 0);
+  const r = SIM.sow(s, 0, 'kloever', T0); s.plots[0].lusAt = 0;
+  check('at så giver erfaring', r.xp === KG.XP.saa && s.xp === KG.XP.saa);
+  SIM.harvest(s, 0, s.plots[0].readyAt);
+  check('at høste giver erfaring efter afgrøden', s.xp === KG.XP.saa + KG.XP.hoest.kloever);
+  check('kartofler låses op på niveau 2, kål på 4 og jordbær på 7', SIM.cropUnlock(s, 'kartoffel').niveau === 2 && SIM.cropUnlock(s, 'kaal').niveau === 4 && SIM.cropUnlock(s, 'jordbaer').niveau === 7);
+  const ups = SIM.addXP(s, KG.NIVEAU_XP[1]);
+  check('nok erfaring giver niveau 2, kartofler og et kløverblad', ups >= 1 && s.niveau >= 2 && SIM.cropOpen(s, 'kartoffel') && s._nye[0] === 2);
+  const p = ny(T0); p.moenter = 99999;
+  SIM.buyPlot(p, 4);
+  check('på niveau 1 kan man have 5 marker, den 6. kræver niveau 2', SIM.openPlots(p) === 5 && SIM.plotNiveau(p) === 2 && SIM.buyPlot(p, 5).why === 'niveau');
+  p.blade = 99; check('høns kan fås på niveau 1, køer kræver niveau 5', SIM.buyDyr(p, 'hoens').ok && SIM.buyDyr(p, 'koeer').why === 'niveau');
+  check('øvebanen giver ikke erfaring', (() => { const t = KG.STATE.fresh(T0); return SIM.addXP(t, 50) === 0 && t.xp === 0; })());
+}
+console.log('--- ingen tab mens man er væk ---');
+{
+  const s = done(T0); s.moenter = 999;
+  SIM.sow(s, 0, 'korn', T0); s.plots[0].lusAt = T0 + 10000;
+  SIM.tick(s, T0 + 5000);
+  const ev = SIM.tick(s, T0 + 10 * MIN);
+  check('bladlus kommer ikke, mens man er væk', !ev.some((e) => e.type === 'lus') && !s.plots[0].sick && s.plots[0].lusAt === 0);
+  SIM.sow(s, 1, 'korn', T0 + 10 * MIN); s.plots[1].lusAt = T0 + 10 * MIN + 5000;
+  const ev2 = SIM.tick(s, T0 + 10 * MIN + 6000);
+  check('men gerne, mens man spiller', ev2.some((e) => e.type === 'lus') && s.plots[1].sick);
+  s.strips[0].open = true; SIM.sowStrip(s, 0, T0); const bloom = s.strips[0].bloomAt;
+  check('mariehøns giver 25 % ekstra høst', (() => { const t = bloom + 1000; SIM.tick(s, t); const c = SIM.cure(s, 1, t); const h = SIM.harvest(s, 1, s.plots[1].readyAt + t); return c.ok && h.n === Math.round(C.korn.udbytte * R.mariehoensBonus * (s.plots[1].traet ? R.traetHoest : 1)); })());
+}
+console.log('--- bestillinger ---');
+{
+  const s = ny(T0); s.tut = KG.STATE.TUT_DONE; s.moenter = 999;
+  SIM.bestTjek(s);
+  check('på niveau 1 er der to bestillinger med varer, man kan dyrke', s.best.length === 2 && s.best.every((b) => Object.keys(b.varer).every((v) => ['kloever', 'korn'].includes(v))));
+  const b = s.best[0], vare = Object.keys(b.varer)[0], need = b.varer[vare];
+  s.lager = {}; SIM.earn(s, vare, need - 1);
+  check('det, der ligger i laden, tæller med på sedlen', SIM.bestHar(s, s.best[0], vare) === need - 1 && !SIM.bestKlar(s.best[0], s));
+  check('en seddel, der ikke er fuld, kan ikke leveres', SIM.lever(s, 0).why === 'mangler');
+  for (const k in b.varer) SIM.earn(s, k, b.varer[k]);
+  const m0 = s.moenter, x0 = s.xp, l0 = SIM.lagerN(s), r = SIM.lever(s, 0);
+  let antal = 0; for (const k in b.varer) antal += b.varer[k];
+  check('en fuld seddel leveres fra laden og giver bonus i mønter og erfaring og en ny seddel', r.ok && s.moenter === m0 + b.moenter && s.xp === x0 + b.xp && s.best[0] !== b && s.tael.lever === 1 && SIM.lagerN(s) === l0 - antal);
+  check('en seddel kan skiftes ud', SIM.skiftBest(s, 1).ok && s.best.length === 2);
+}
+console.log('--- julekalender ---');
+{
+  const s = done(T0), dec5 = new Date(2026, 11, 5, 12).getTime(), nov = new Date(2026, 10, 20, 12).getTime();
+  check('ingen julekalender uden for december', SIM.julLaager(s, nov) === null);
+  check('den 5. december kan låge 1 til 5 åbnes, ikke 6', SIM.julLaager(s, dec5).filter((l) => l.kan).length === 5 && SIM.aabnLaage(s, dec5, 6).why === 'laast');
+  const m0 = s.moenter, r = SIM.aabnLaage(s, dec5, 1);
+  check('en låge giver sin gave og kan ikke åbnes igen', r.ok && s.moenter === m0 + 100 && SIM.aabnLaage(s, dec5, 1).why === 'aaben');
+  check('låger, man har sprunget over, kan stadig åbnes', SIM.aabnLaage(s, dec5, 3).ok && s.jul.aabnet.length === 2);
+  check('låge 24 er den store', KG.JULGAVER[23].moenter === 1000 && KG.JULGAVER.length === 24);
+  const dec24 = new Date(2026, 11, 24, 12).getTime();
+  check('låge 12 giver blomsterkrukker og låge 24 juletræet', SIM.aabnLaage(s, dec24, 12).ok && SIM.has(s, 'krukker') && SIM.aabnLaage(s, dec24, 24).ok && SIM.has(s, 'juletrae'));
+  const s2 = done(T0); s2.moenter = 5000; SIM.buy(s2, 'krukker'); const m2 = s2.moenter; SIM.aabnLaage(s2, dec24, 12);
+  check('har man pynten i forvejen, giver lågen mønterne i stedet', s2.moenter === m2 + KG.ITEM.krukker.pris.moenter && s2.ejer.filter((x) => x === 'krukker').length === 1);
+}
+console.log('--- pynt ---');
+{
+  const s = done(T0); s.moenter = 5000; const xp0 = s.xp;
+  const r = SIM.buy(s, 'skraemsel');
+  check('pynt købes for mønter og giver erfaring', r.ok && SIM.has(s, 'skraemsel') && s.moenter === 5000 - KG.ITEM.skraemsel.pris.moenter && s.xp === xp0 + KG.XP.pynt);
+  check('pynt kan kun købes én gang', SIM.buy(s, 'skraemsel').why === 'ejer');
+  check('hver ting i pynten har et område og en plads', KG.PYNT.length >= 5 && KG.PYNT.every((i) => KG.AREA[i.omraade] && i.sted.length === 2 && i.pris.moenter > 0));
+  const b0 = s.xp; SIM.buy(s, 'kompost');
+  check('ting, der ikke er pynt, giver ingen ekstra erfaring', s.xp === b0);
+}
+console.log('--- laden, huse og værksted (v0.12) ---');
+{
+  const s = done(T0); s.moenter = 100000; s.blade = 50; s.lager = {};
+  check('siloen har plads fra start', SIM.plads(s, T0) === KG.BYG.silo.lvl[0].plads && SIM.lagerN(s) === 0);
+  let g = grow(s, 0, 'korn', T0);
+  check('høsten havner i laden', SIM.har(s, 'korn') === g.h.n && g.h.moenter === 0);
+  s.lager = { kloever: SIM.plads(s, T0) - 1 };
+  g = grow(s, 0, 'korn', g.t + 1000);
+  check('er laden fuld, sælges resten', SIM.lagerN(s) === SIM.plads(s, T0) && g.h.moenter === (g.h.n - 1) * C.korn.pris);
+  s.lager = { korn: SIM.plads(s, T0) - 1 };
+  SIM.setRes(s, 'korn', 'saa', 3); SIM.setRes(s, 'korn', 'foder', 4);
+  check('gemt til såning og foder trækkes fra overskuddet', SIM.overskud(s, 'korn') === SIM.plads(s, T0) - 8);
+  const sr = SIM.saelg(s, 'korn');
+  check('sælg sælger kun overskuddet', sr.ok && sr.moenter === (SIM.plads(s, T0) - 8) * C.korn.pris && SIM.har(s, 'korn') === 7);
+  /* foder fra laden */
+  SIM.buyDyr(s, 'hoens'); SIM.buyDyr(s, 'hoens'); const m2 = s.moenter, k0 = SIM.har(s, 'korn');
+  check('hønsene spiser fra laden, så foderet er gratis', SIM.foderPris(s, 'hoens') === 0 && SIM.feed(s, 'hoens', T0).ok && s.moenter === m2 && SIM.har(s, 'korn') === k0 - 2);
+  s.lager = { korn: 1 }; SIM.collect(s, 'hoens', T0 + 999 * MIN); const m3 = s.moenter;
+  check('mangler der foder, købes resten dyrt', SIM.foderPris(s, 'hoens') === C.korn.pris * R.foderKoeb && SIM.feed(s, 'hoens', T0 + 1000 * MIN).ok && s.moenter === m3 - C.korn.pris * R.foderKoeb && !s.lager.korn);
+  SIM.foderResTjek(s, 'korn');
+  check('et nyt dyr gemmer foder til to fodringer', SIM.res(s, 'korn').foder >= 4);
+  /* byggeri tager tid */
+  const lv = ny(T0); lv.moenter = 99999;
+  check('møllen kræver niveau 3', SIM.bygStart(lv, 'moelle', T0).why === 'niveau');
+  const b = SIM.bygStart(s, 'moelle', T0);
+  check('møllen bygges og tager en halv time', b.ok && SIM.bygLvl(s, 'moelle', T0) === 0 && SIM.bygLvl(s, 'moelle', T0 + 30 * MIN) === 1);
+  check('man kan ikke male, før møllen står færdig', SIM.prodStart(s, 'moelle', 0, T0 + MIN).why === 'ikke_bygget');
+  SIM.tick(s, T0 + 31 * MIN);
+  check('møllen er færdig efter en halv time', s.byg.moelle.lvl === 1);
+  s.lager = { korn: 12 };
+  const p = SIM.prodStart(s, 'moelle', 0, T0 + 32 * MIN);
+  check('møllen maler 10 hvede til mel på 4 timer', p.ok && SIM.har(s, 'korn') === 2 && SIM.prodView(s, 'moelle', T0 + 3 * HOUR).state === 'laver' && SIM.prodView(s, 'moelle', T0 + 5 * HOUR).state === 'faerdig');
+  check('kun én ting ad gangen i et hus', SIM.prodStart(s, 'moelle', 0, T0 + 33 * MIN).why !== undefined && !SIM.prodStart(s, 'moelle', 0, T0 + 33 * MIN).ok);
+  const mel = SIM.prodHent(s, 'moelle', T0 + 5 * HOUR);
+  check('melet kommer i laden og er mere værd end hveden', mel.ok && SIM.har(s, 'mel') === 4 && 4 * C.mel.pris > 10 * C.korn.pris);
+  /* forædling går videre, mens man er væk (ingen 8 timers loft) */
+  const t = ny(T0); t.niveau = 30; t.byg.mejeri.lvl = 1; t.lager = { maelk: 8 }; t.moenter = 0;
+  SIM.prodStart(t, 'mejeri', 1, T0); SIM.tick(t, T0 + 20 * HOUR);
+  check('osten modner, mens man sover (12 t)', SIM.prodView(t, 'mejeri', T0 + 20 * HOUR).state === 'faerdig');
+  check('brød, ost og most er mere værd end råvarerne', 3 * C.broed.pris > 4 * C.mel.pris + 2 * C.aeg.pris && 2 * C.ost.pris > 8 * C.maelk.pris && 4 * C.most.pris > 12 * C.aeble.pris);
+  /* værkstedet: én ting ad gangen */
+  const v = done(T0); v.moenter = 99999; v.blade = 9;
+  check('værkstedet bygger fuglekasser', SIM.bygStart(v, 'fuglekasser', T0).ok);
+  check('og kan ikke bygge to ting ad gangen', SIM.bygStart(v, 'insektnet', T0 + MIN).why === 'travl');
+  const sk = SIM.bygSkynd(v, 'fuglekasser', T0 + MIN);
+  check('kløverblade gør byggeriet færdigt med det samme', sk.ok && sk.blade === 1 && v.byg.fuglekasser.lvl === 1 && v.blade === 8);
+  check('fuglekasser giver færre bladlus', SIM.lusFaktor(v, T0) < 1 && SIM.lusRisiko(v, 0, T0) < SIM.lusRisiko(done(T0), 0, T0));
+  SIM.bygStart(v, 'insektnet', T0 + MIN); SIM.tick(v, T0 + HOUR);
+  check('insektnet giver mere kål', SIM.markFaktor(v, 'kaal', T0 + HOUR) === KG.BYG.insektnet.lvl[0].kaal && SIM.markFaktor(v, 'korn', T0) === 1);
+  SIM.buyDyr(v, 'loebeaender');
+  check('løbeænder spiser snegle: mere jordbær', SIM.markFaktor(v, 'jordbaer', T0) > 1);
+  check('grise giver gødning og ingen vare', (() => { const w = done(T0); w.moenter = 99999; SIM.buyDyr(w, 'grise'); SIM.feed(w, 'grise', T0); const r = SIM.collect(w, 'grise', T0 + 4 * HOUR); return r.ok && r.goedning > 0 && !r.vare; })());
+  check('får giver uld efter 8 timer', (() => { const w = done(T0); w.moenter = 99999; SIM.buyDyr(w, 'faar'); SIM.feed(w, 'faar', T0); const r = SIM.collect(w, 'faar', T0 + 8 * HOUR + 1); return r.ok && r.vare === 'uld'; })());
+  /* bestillinger kan fyldes fra laden */
+  const o = done(T0); o.best = [{ varer: { korn: 5 }, har: {}, moenter: 50, xp: 3 }]; o.lager = { korn: 3 };
+  check('en seddel med for lidt i laden kan ikke leveres', SIM.lever(o, 0).why === 'mangler' && o.lager.korn === 3);
+  /* gem: laden og huse overlever */
+  const sv = KG.STATE.migrate(JSON.parse(JSON.stringify(s)), T0 + 5 * HOUR);
+  check('laden, det gemte, huse og trin gemmes', sv.byg.moelle.lvl === 1 && sv.res.korn.saa === 3 && JSON.stringify(sv.lager) === JSON.stringify(s.lager));
+  const tom = JSON.parse(JSON.stringify(s)); tom.lager = {};
+  check('en tom lade forbliver tom, når gemmet hentes', Object.keys(KG.STATE.migrate(tom, T0).lager).length === 0);
+  const old = KG.STATE.migrate({ v: 3, lager: { korn: 10 }, moenter: 0 }, T0);
+  check('gamle gem fra før v0.12: varer i laden bliver solgt, og der er startsåsæd', old.moenter === 10 * C.korn.pris && old.lager.korn === R.lagerStart.korn);
+}
+console.log('--- Ottos daglige gave ---');
+{
+  const s = done(T0), D = 86400000;
+  const g1 = SIM.hentDagsgave(s, T0);
+  check('første dag giver den første gave', g1.ok && g1.dag === 1 && s.dag.stribe === 1);
+  check('samme dag kan gaven ikke hentes igen', SIM.hentDagsgave(s, T0 + 1000).why === 'hentet' && SIM.dagsgaveNu(s, T0 + 1000) === null);
+  check('ingen stribe: misser man dage, mister man intet', SIM.dagsgaveNu(s, T0 + 5 * D).dag === 2);
+  for (let d = 1; d < 13; d++) SIM.hentDagsgave(s, T0 + d * 3 * D);
+  const m0 = s.moenter, g14 = SIM.hentDagsgave(s, T0 + 50 * D);
+  check('den 14. dag, man kigger forbi, er gaven stor', g14.ok && g14.dag === 14 && s.moenter === m0 + 1000);
+  check('ingen gave i øvebanen', SIM.dagsgaveNu(KG.STATE.fresh(T0), T0) === null);
+}
+console.log('--- tid og gem ---');
+{
+  const s = done(T0); s.moenter = 999;
+  SIM.sow(s, 0, 'korn', T0); s.plots[0].lusAt = 0; SIM.plant(s, 0, 'aeble', T0);
+  const ev = SIM.tick(s, T0 + 3 * DAY);
+  check('højst 8 timers produktion venter, når man har været væk', ev.some((e) => e.type === 'vaek') && SIM.plotView(s, s.plots[0], T0 + 3 * DAY).ready);
+  check('træer følger med, når uret skubbes', s.trees[0].readyAt > T0 + 2 * DAY);
+  const json = JSON.stringify(s), back = KG.STATE.migrate(JSON.parse(json), T0 + 3 * DAY);
+  check('gem og hent giver samme gård', JSON.stringify(back) === json);
+  const v2 = { v: 2, navn: 'Ida', gaard: 'Engly', figur: true, moenter: 77, blade: 4, lager: { korn: 3 }, plots: [{ crop: 'korn', sownAt: T0, readyAt: T0 + MIN, soil: 0.7 }, {}, {}, {}], strips: [{}, {}], ejer: ['kompost', 'stribe2'], omraader: { marken: true }, kort: { kloever: 1 }, tut: 7, m2: 16 };
+  const m = KG.STATE.migrate(v2, T0);
+  check('gem fra v0.3 (version 2) flyttes med: øvebanen er klaret, Frugthaven åben, kål låst op, stribe 2 åben, lageret solgt', m.v === 3 && m.tut === KG.STATE.TUT_DONE && m.omraader.frugthaven && SIM.openPlots(m) === 4 && m.plots[0].crop === 'korn' && SIM.cropOpen(m, 'kaal') && m.niveau >= 4 && m.strips[1].open && m.ejer.join() === 'kompost' && m.moenter === 77 + 3 * C.korn.pris);
+  check('et ødelagt gem giver en ny gård', KG.STATE.migrate({ v: 3, plots: 'x', trees: 5, dyr: 'nej', power: [1] }, T0).plots.length === 16);
+}
+
+console.log('\n--- balance: den første time, aktiv spiller ---');
+{
+  const r = B.play({ min: 120 });
+  const m = r.milestones, at = (k) => m[k] || {};
+  for (const k of ['t10', 't20', 't30', 't45', 't60', 't90', 't120']) { const x = at(k); console.log(`   ${String(Math.round(x.t)).padStart(3)} min: ${x.marker} marker, ${x.traeer} træer, ${x.buske} buske, ${x.sorter} sorter, ${x.hoens} høns, ${x.koeer} køer, Skovkanten ${x.skov ? 'åben' : 'lukket'}, opgave ${x.opg}, ${x.moenter} mønter, ${x.blade} kløverblade`); }
+  const opg = Object.keys(m).filter((k) => k.startsWith('opgave')).map((k) => k.slice(7) + '@' + m[k]).join(' ');
+  console.log('   opgaver: ' + opg);
+  const g30 = r.gaps.filter((g) => g[0] < 30), max30 = g30.reduce((a, g) => Math.max(a, g[1]), 0);
+  const g60 = r.gaps.filter((g) => g[0] < 60 && g[1] >= 30), sum60 = g60.reduce((a, g) => a + g[1], 0);
+  console.log(`   længste pause uden noget at gøre de første 30 min: ${Math.round(max30)} sek. Pauser over 30 sek. den første time: ${g60.length} stk., ${Math.round(sum60 / 60)} min i alt`);
+  if (process.env.VERBOSE) for (const l of r.log) console.log('     ' + l[0].toFixed(2) + ' ' + l[1]);
+  check('der er altid noget at lave den første halve time (ingen pause over 90 sekunder)', max30 <= 90, `${Math.round(max30)} sek`);
+  check('pauser over 30 sekunder fylder under 10 minutter den første time', sum60 < 600, `${Math.round(sum60 / 60)} min`);
+  check('efter 10 minutter har man mindst 6 marker og 2 træer', at('t10').marker >= 6 && at('t10').traeer >= 2);
+  check('Frugthaven er i gang fra start, Skovkanten åbner inden for den første time', at('t60').skov === true);
+  check('der er stadig noget at gå efter efter en time (ikke alle 16 marker)', at('t60').marker < 16, `${at('t60').marker} marker`);
+  check('mønterne hober sig ikke op den første time', at('t60').moenter < 5000, `${at('t60').moenter}`);
+}
+console.log('\n--- balance: en uge, hvor man kigger ind en gang imellem ---');
+{
+  const profiles = [['ofte', 60, 5], ['dagligt', 8 * 60, 10]];
+  for (const [navn, hver, varer] of profiles) {
+    const r = B.play({ min: 7 * 24 * 60, profil: 'kig', hver, varer });
+    const x = r.snap;
+    console.log(`   ${navn} (${varer} min hvert ${hver / 60}. time): ${x.marker} marker, ${x.traeer} træer, ${x.hoens} høns, ${x.koeer} køer, opgave ${x.opg}, ${x.moenter} mønter`);
+    check(`${navn}: gården vokser i løbet af ugen`, x.marker >= 8 && x.traeer >= 4);
+  }
+}
+
+console.log(failed ? `\n${failed} FEJL af ${count}` : `\nALT GRØNT (${count} tjek)`);
+process.exit(failed ? 1 : 0);

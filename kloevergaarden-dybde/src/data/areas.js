@@ -1,0 +1,68 @@
+/* ============================================================
+   KLØVERGÅRDEN · data/areas.js
+   Områderne på gårdskortet og pladserne i hvert område.
+   Kortets koordinater er logiske pixels (1920x1080) og passer til
+   baggrunden 'kort'. Pladserne er kortfliser (iso).
+   v0.4 (30/11): Marken har 16 marker og tre blomsterstriber.
+   Frugthaven åbner i øvebanen. Skovkanten er billigere og spilbar.
+   ============================================================ */
+(function (KG) {
+  'use strict';
+  KG.AREAS = [
+    { id: 'marken',     nr: 1, navn: 'Marken',     aaben: true,  kort: { x: 560,  y: 760 },
+      siger: 'Marken. Her sår og høster du.' },
+    { id: 'frugthaven', nr: 2, navn: 'Frugthaven', pris: { moenter: 0 }, kort: { x: 1340, y: 650 }, trigger: 'aabn_frugthaven',
+      siger: 'Frugthaven. Her plukker du æbler.' },
+    /* v0.11: dyrene er åbne fra start (høns), køerne kommer på niveau 5 */
+    { id: 'skovkanten', nr: 3, navn: 'Skovkanten', aaben: true, kort: { x: 1430, y: 300 },
+      siger: 'Skovkanten. Her bor høns og køer.' },
+    { id: 'soeen',      nr: 0, navn: 'Søen',       pris: { moenter: 2500 }, taage: true, senere: true, kort: { x: 870, y: 450 },
+      siger: 'Søen ligger i tåge. Den åbner senere.' }
+  ];
+  KG.AREA = {};
+  KG.AREAS.forEach(function (a) { KG.AREA[a.id] = a; });
+
+  /* Marken: 4 x 4 marker på 1,8 x 1,8 fliser med en blomsterstribe gennem midten.
+     De fire midterste er åbne fra start (id 0 til 3). Resten købes en ad gangen. */
+  /* v0.10: mere luft mellem markerne (0,45 flise), og Marken er forstørret 1,5 gange på kortet */
+  var S = 1.8, STEP = 2.25, ROWS = [0, 2.25, 5.55, 7.8], ORDER = [[1, 1], [2, 1], [1, 2], [2, 2], [0, 1], [3, 1], [0, 2], [3, 2], [1, 0], [2, 0], [1, 3], [2, 3], [0, 0], [3, 0], [0, 3], [3, 3]];
+  var W = 4 * STEP - 0.25;
+  KG.FIELD = {
+    start: 4,
+    plots: ORDER.map(function (q, i) { return { id: i, gx: q[0] * STEP, gy: ROWS[q[1]], w: S, d: S }; }),
+    strips: [
+      { id: 0, gx: 0, gy: 4.45,  w: W, d: 0.8 },
+      { id: 1, gx: 0, gy: 9.95,  w: W, d: 0.8 },
+      { id: 2, gx: 0, gy: -1.15, w: W, d: 0.8 }
+    ],
+    /* midten af det hele på kortet (fliser) */
+    midt: [W / 2, 4.9]
+  };
+
+  /* Frugthaven: otte træer i en firkant med bistadet i midten, så bierne har kort vej */
+  /* rækkefølgen: forrest først, så det første træ (øvebanen) står tæt på landmanden og ikke bag skiltet */
+  var SL = [[1, 2], [2, 1], [0, 2], [2, 0], [2, 2], [0, 1], [1, 0], [0, 0]];
+  KG.ORCHARD = {
+    slots: SL.map(function (q, i) { return { id: i, gx: q[0] * 2.7, gy: q[1] * 2.7 }; }),
+    bistade: [2.7, 2.7],
+    /* bærbuskene står i to hække langs forkanten */
+    buske: [[0.4, 7.2], [1.8, 7.2], [3.2, 7.2], [7.2, 0.4], [7.2, 1.8], [7.2, 3.2]].map(function (q, i) { return { id: i, gx: q[0], gy: q[1] }; }),
+    midt: [3.3, 3.5]
+  };
+
+  /* Skovkanten: hønsegård til venstre, kofold til højre, dødt ved og insekthotel foran */
+  /* v0.12: hvor husene og dyrene står (områdets egne koordinater). Gårdens huse sættes i gaard.js */
+  KG.BYG_PLADS = { moelle: ['marken', 11.3, 2.0], mosteri: ['frugthaven', -4.4, 1.6], mejeri: ['skovkanten', -2.4, 0.8] };
+  KG.ANDER = { gx: 10.6, gy: 4.8, w: 2.2, d: 3.8, hus: [11.8, 9.4] };
+  KG.FUGLEKASSER = [['frugthaven', 5.0, -1.4], ['marken', -1.6, -1.2], ['frugthaven', -1.4, 8.6], ['marken', 12.2, 11.0], ['skovkanten', 11.0, 2.4], ['frugthaven', 9.6, 6.2]];
+  KG.WOODS = {
+    hoens: { gx: 0, gy: 0.2, hus: [0.9, 0.9], w: 3.6, d: 3.4 },
+    koeer: { gx: 4.6, gy: -0.4, w: 5.0, d: 4.6 },
+    /* v0.12: grisestien og fårefolden under de andre */
+    grise: { gx: 1.0, gy: 4.7, w: 2.8, d: 2.3 },
+    faar:  { gx: 5.4, gy: 5.1, w: 3.4, d: 2.5 },
+    ved:   [-1.4, 6.6],
+    hotel: [10.6, 6.6],
+    midt:  [4.6, 3.0]
+  };
+})(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));
