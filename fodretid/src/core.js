@@ -6,7 +6,7 @@
    tekst/UI i 640x360 (OD.b).
    ============================================================ */
 (()=>{'use strict';
-const OD=window.OD={VERSION:'V0.1'};
+const OD=window.OD={VERSION:'V1.1'};
 const W=640,H=360,AW=320,AH=180;
 const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w|0);c.height=Math.max(1,h|0);return c};
 const stage=document.getElementById('stage'),cv=document.getElementById('c'),sx=cv.getContext('2d');

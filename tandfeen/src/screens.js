@@ -30,8 +30,18 @@ const inHold=(x,y)=>x>=HOLD.x&&x<HOLD.x+HOLD.w&&y>=HOLD.y&&y<HOLD.y+HOLD.h;
 function contGame(){if(!conf.open)go('map')}
 function askNew(){conf.open=true;conf.t0=0;conf.done=false;sfx.ui();say(SAY.nySpiller)}
 function closeNew(){conf.open=false;conf.t0=0;sfx.ui()}
-function kundeLinje(y){if(!KUNDE.navn)return;const n=String(KUNDE.navn).toUpperCase(),p=KUNDE.praesenterer||'PRÆSENTERER',lg=typeof KUNDE.logo==='function'?28:0;const w1=measure(n),w2=measure(p),tw=lg+w1+10+w2;
- P((W-tw)/2-12,y-7,tw+24,21,'rgba(18,24,58,.86)');let x=(W-tw)/2;if(lg){b.save();b.translate(Math.round(x),y-9);try{KUNDE.logo(b)}catch(e){}b.restore();x+=lg}T(n,x,y,{c:OD.KF.knap});T(p,x+w1+10,y,{c:'#fff'})}
+/* Kundens banner under titlen (v1.2): navy med guldkant, logo og navnet på to linjer ("<NAVN>" og "PRÆSENTERER").
+   Vises kun, når kunde.js har et navn eller et logo. Logoet er et billede (sti, vises op til 52 pixels højt) eller en funktion, der tegner højst 24x24. */
+function kundeLinje(y){const img=OD.LOGO,fn=typeof KUNDE.logo==='function';if(!KUNDE.navn&&!img&&!fn)return;
+ const n=KUNDE.navn?String(KUNDE.navn).toUpperCase():'',p=KUNDE.navn?(KUNDE.praesenterer||'PRÆSENTERER'):'';
+ let lw=0,lh=0;if(img){const sc=Math.min(52/img.height,150/img.width);lw=Math.round(img.width*sc);lh=Math.round(img.height*sc)}else if(fn){lw=24;lh=24}
+ const s1=n&&measure(n,3)<=330-lw?3:2,w1=n?measure(n,s1):0,w2=p?measure(p,2):0,gap=lw&&n?14:0,tw=lw+gap+Math.max(w1,w2),th=n?(7*s1+(p?6+14:0)):0,bh=Math.max(lh,th)+16,bx=Math.round((W-tw)/2)-14,by=y;
+ rr(b,bx,by+4,tw+28,bh,10,'rgba(6,10,28,.55)');frame(bx,by,tw+28,bh,GOLD,'#141a3a',10);R(b,bx+12,by+3,tw+4,1,'rgba(255,255,255,.18)');
+ let x=bx+14;const cy=by+bh/2;
+ if(img){b.imageSmoothingEnabled=true;b.drawImage(img,x,Math.round(cy-lh/2),lw,lh);b.imageSmoothingEnabled=false}
+ else if(fn){b.save();b.translate(x,Math.round(cy-12));try{KUNDE.logo(b)}catch(e){}b.restore()}
+ x+=lw+gap;const ty=Math.round(cy-th/2);
+ if(n)T(n,x,ty,{s:s1,c:'#ffffff'});if(p)T(p,x,ty+7*s1+6,{s:2,c:GOLD})}
 function urKnap(t){const x=536,y=236;btn(x,y,92,78,{spr:S('ikonUr'),isc:3,fn:()=>{if(!conf.open)go('ur')}});const l=TXT.boersteur,w=measure(l)+14;P(x+46-w/2,y+84,w,16,'rgba(14,20,46,.86)',6);T(l,x+46,y+88,{a:'c'})}
 function drawProfile(t){const X=96;
  frame(X,232,420,92,'#c89a2a','#141c40',14);R(b,X+14,235,392,2,'rgba(255,255,255,.18)');
@@ -73,8 +83,8 @@ OD.screen('title',{
    const r=rng(4);for(let i=0;i<10;i++){const k=mod(t*.9+r(),1);R(a,fx+10-k*40,fy+34+k*14+Math.sin(i+t*3)*3,1,1,k<.5?'#fff4a0':'#ffffff')}}
   snow(t,AH);
   blit();
-  kundeLinje(16);
-  T(TXT.titel,W/2,KUNDE.navn?40:30,Object.assign({s:7,a:'c'},TITLE_W));
+  T(TXT.titel,W/2,30,Object.assign({s:7,a:'c'},TITLE_W));
+  kundeLinje(100);
   footer();
   if(prof){
    Z(0,0,W,H,contGame);

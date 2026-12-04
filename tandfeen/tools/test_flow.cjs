@@ -295,6 +295,10 @@ const check = (name, ok, extra = '') => { console.log(`${ok ? 'ok  ' : 'FEJL'} $
   page = await newPage('?jul=0', undefined, null, { navn: 'TESTKUNDE', praesenterer: null, logo: null, farver: { knap: '#7ae8d8', knapKant: '#1a6a60', knapLys: '#c8fff4', knapTekst: '#0c2a30' } });
   check('kunde: navn og knapfarve læses fra kunde.js', await ev(page, () => window.__tand.kunde.navn === 'TESTKUNDE' && window.OD.KF.knap === '#7ae8d8'));
   await shot(page, 'kunde_title');
+  page = await newPage('?jul=0', undefined, null, { navn: 'TESTKUNDE', praesenterer: null, logo: 'tools/eksempel-logo.png', farver: {} });
+  await page.waitForFunction(() => !!window.OD.LOGO, { timeout: 5000 }).catch(() => {});
+  check('kunde: logo som billede indlæses og banneret tegnes under titlen', await ev(page, () => !!window.OD.LOGO && window.OD.LOGO.width > 0 && window.__tand.scr === 'title'));
+  await shot(page, 'kunde_banner');
   await page.close();
 
   if (errors.length) { failed++; console.log('KONSOL:'); for (const e of errors.slice(0, 20)) console.log('  ' + e); } else console.log('ok   ingen konsolfejl');

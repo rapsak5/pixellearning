@@ -17,7 +17,8 @@ const KEY = 'fodretid_v1';
   fs.mkdirSync(SHOTS, { recursive: true });
   const srv = await serve();
   const srvK = await serve({ '/kunde.js': "window.KUNDE={navn:'Testhaven',logo:null,praesenterer:null,farver:{knap:'#2f9a58'}};" });
-  const base = `http://127.0.0.1:${srv.address().port}/`, baseK = `http://127.0.0.1:${srvK.address().port}/`;
+  const srvL = await serve({ '/kunde.js': "window.KUNDE={navn:'Testhaven',logo:'tools/eksempel-logo.png',praesenterer:null,farver:{}};" });
+  const base = `http://127.0.0.1:${srv.address().port}/`, baseK = `http://127.0.0.1:${srvK.address().port}/`, baseL = `http://127.0.0.1:${srvL.address().port}/`;
   const browser = await launch();
   const errors = [], sagt = new Set();
   const newPage = async (query, vp = { width: 844, height: 390 }, oldSave, b0 = base) => {
@@ -286,6 +287,11 @@ const KEY = 'fodretid_v1';
   check('kunde: navn og farve læses fra kunde.js', await G(page, "OD.KUNDE.navn==='Testhaven'&&OD.BTN.fill==='#2f9a58'&&OD.BTN.txt==='#ffffff'"));
   await shot(page, 'kunde_title');
   await closePage(page);
+  page = await newPage('?jul=0', undefined, null, baseL);
+  await page.waitForFunction(() => !!window.OD.LOGO, { timeout: 5000 }).catch(() => {});
+  check('kunde: logo fra kunde.js indlæses og vises på skiltet over porten', await G(page, "!!OD.LOGO&&OD.LOGO.width>0&&OD.KUNDE.navn==='Testhaven'"));
+  await shot(page, 'kunde_skilt');
+  await closePage(page);
 
   // ---------- F: alt, der blev sagt, står i replikkerne ----------
   const tmp = await newPage('?jul=0');
@@ -295,7 +301,7 @@ const KEY = 'fodretid_v1';
 
   if (errors.length) { failed++; console.log('KONSOL:'); for (const e of errors.slice(0, 20)) console.log('  ' + e); } else console.log('ok   ingen konsolfejl');
   STEMME.report(stemmeLog);
-  await browser.close(); srv.close(); srvK.close();
+  await browser.close(); srv.close(); srvK.close(); srvL.close();
   console.log(failed ? `\n${failed} FEJL` : '\nALT GRØNT');
   process.exit(failed ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

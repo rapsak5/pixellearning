@@ -57,10 +57,19 @@ function drawConfirm(t){
  if(!conf.t0)hand(HOLD.x+HOLD.w-20,HOLD.y+36+Math.abs(Math.sin(t*4))*-6);
  if(voiceOK()){rr(b,456,52,44,34,11,'#2c3a6c');ic('sound',464,57,2,'#fff');Z(450,46,56,46,()=>say(TX.say.ny))}
  btn(250,266,140,36,{icon:'back',on:false,fn:closeNew})}
-/* "<kunde> præsenterer" og logo. Vises kun, når kunde.js har en kunde */
-function kundeLinje(){const txt=KUNDE.praesenterer||(KUNDE.navn?String(KUNDE.navn).toUpperCase()+' PRÆSENTERER':'');
- if(OD.LOGO){const im=OD.LOGO,sc=Math.min(1,48/im.height,160/im.width);b.imageSmoothingEnabled=true;b.drawImage(im,12,8,Math.round(im.width*sc),Math.round(im.height*sc));b.imageSmoothingEnabled=false}
- if(txt){const tw=measure(txt);P((W-tw)/2-12,5,tw+24,19,'rgba(18,24,58,.86)');T(txt,W/2,11,{a:'c',c:'#fff'})}}
+/* Kunden på skiltet over porten (v1.1): logo og navnet på to linjer ("<NAVN>" og "PRÆSENTERER") i spillets egen skrift.
+   Vises kun, når kunde.js har et navn, en tekst eller et logo. Skiltet vokser, så et logo på op til 52 pixels kan være der. */
+function kundeLinje(){const img=OD.LOGO,n=KUNDE.navn?String(KUNDE.navn).toUpperCase():'';
+ const l1=KUNDE.praesenterer?String(KUNDE.praesenterer).toUpperCase():n,l2=KUNDE.praesenterer?'':(n?'PRÆSENTERER':'');
+ if(!img&&!l1)return;
+ let lw=0,lh=0;if(img){const sc=Math.min(52/img.height,150/img.width);lw=Math.round(img.width*sc);lh=Math.round(img.height*sc)}
+ const s1=l1&&measure(l1,3)<=330-lw?3:2,w1=l1?measure(l1,s1):0,w2=l2?measure(l2,2):0,gap=lw&&l1?14:0,cw=lw+gap+Math.max(w1,w2),tw=Math.max(cw,150),th=l1?(7*s1+(l2?6+14:0)):0,bh=Math.max(lh,th)+16,bw=tw+28,bx=Math.round(W/2-bw/2),by=122;
+ /* skiltet: træramme, cremefarvet plade, to små blade i hjørnerne som på porten */
+ rr(b,bx+2,by+4,bw,bh,10,'rgba(40,24,8,.45)');frame(bx,by,bw,bh,'#6b4420','#f7ead0',10);rr(b,bx+4,by+4,bw-8,2,1,'rgba(255,255,255,.6)');
+ let x=Math.round(W/2-cw/2);const cy=by+bh/2;
+ if(img){b.imageSmoothingEnabled=true;b.drawImage(img,x,Math.round(cy-lh/2),lw,lh);b.imageSmoothingEnabled=false;x+=lw+gap}
+ const ty=Math.round(cy-th/2);
+ if(l1)T(l1,x,ty,{s:s1,c:'#3a2410'});if(l2)T(l2,x,ty+7*s1+6,{s:2,c:'#7a5a30'})}
 OD.screen('title',{
  update(){if(!conf.open||!conf.t0||conf.done)return;if(OD.time-conf.t0>=HOLD.sec){conf.done=true;conf.open=false;conf.t0=0;OD.newPlayer();sfx.win();go('select')}},
  press(x,y){if(conf.open&&inHold(x,y)){conf.t0=OD.time;sfx.move()}},

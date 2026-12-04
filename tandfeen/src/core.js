@@ -7,7 +7,7 @@
    i 640x360 (OD.b). Kunde og farver læses fra kunde.js.
    ============================================================ */
 (()=>{'use strict';
-const OD=window.OD={VERSION:'V1.1'};
+const OD=window.OD={VERSION:'V1.2'};
 const W=640,H=360,AW=320,AH=180;
 const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w|0);c.height=Math.max(1,h|0);return c};
 const stage=document.getElementById('stage'),cv=document.getElementById('c'),sx=cv.getContext('2d');
@@ -24,6 +24,7 @@ OD.FART=Math.max(1,Math.min(120,parseFloat(qs.get('fart'))||1));
 /* ---------- kunde (hvidmærket) ----------
    kunde.js sætter window.KUNDE. Standard er ingen kunde. Farverne bruges på de gule knapper. */
 const KUNDE=OD.KUNDE=Object.assign({navn:null,logo:null,praesenterer:null},window.KUNDE||{});
+if(typeof KUNDE.logo==='string'&&KUNDE.logo){try{const im=new Image();im.onload=()=>{OD.LOGO=im};im.src=KUNDE.logo}catch(e){}}
 const KF=Object.assign({knap:'#ffcf3b',knapKant:'#8a6a10',knapLys:'#ffe58a',knapTekst:'#141a3a'},(window.KUNDE&&window.KUNDE.farver)||{});
 OD.KF=KF;
 
