@@ -150,3 +150,32 @@ h1{margin:0;font-weight:700;font-size:clamp(34px,9vmin,84px);line-height:1;color
 .sprogvalg{flex-wrap:wrap}
 .sprogvalg button{display:flex;align-items:center;gap:6px}
 .sprogvalg img{width:26px;height:26px}
+
+/* Startskaermen: dyr fra spillet staar rundt om startknappen paa en blod bakke */
+#start{overflow:hidden}
+.startdyr{position:absolute;inset:0;pointer-events:none}
+.startdyr::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-14vmin;height:34vmin;border-radius:50%;background:radial-gradient(closest-side,#A9C77F,rgba(169,199,127,0))}
+.startdyr img{position:absolute;z-index:1;width:auto;filter:drop-shadow(0 4px 6px rgba(51,64,43,.22));animation:vug 3.4s ease-in-out infinite;transform-origin:50% 100%}
+.startdyr img.vend{scale:-1 1}
+.startdyr img:nth-child(2n){animation-delay:-1.2s}.startdyr img:nth-child(3n){animation-delay:-2.3s}
+@keyframes vug{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1.2vmin) rotate(-1.5deg)}}
+.startkort{position:relative;z-index:2}
+/* paa tvaers: dyrene i siderne */
+.sd-krondyr{left:2%;bottom:3%;height:min(56vmin,28vw)}
+.sd-raev{left:17%;bottom:2%;height:min(27vmin,13.5vw)}
+.sd-musvit{left:7%;top:7%;height:min(20vmin,10vw)}
+.sd-egern{right:17%;bottom:4%;height:min(30vmin,15vw)}
+.sd-pindsvin{right:2%;bottom:2%;height:min(24vmin,12vw)}
+.sd-blaamejse{right:6%;top:9%;height:min(19vmin,9.5vw)}
+.sd-hare{right:4%;bottom:36%;height:min(24vmin,12vw)}
+/* paa hoejkant: fugle foroven, pattedyr forneden */
+@media (orientation:portrait){
+  .sd-musvit{left:4%;top:3%;height:11vmax}
+  .sd-blaamejse{right:6%;top:2%;height:10vmax}
+  .sd-hare{left:6%;top:17%;height:11vmax;right:auto;bottom:auto}
+  .sd-egern{right:4%;top:15%;height:12vmax;bottom:auto}
+  .sd-krondyr{left:-1%;bottom:2%;height:24vmax}
+  .sd-raev{left:auto;right:28%;bottom:1%;height:10vmax}
+  .sd-pindsvin{right:2%;bottom:2%;height:9vmax}
+}
+@media (prefers-reduced-motion:reduce){.startdyr img{animation:none}}

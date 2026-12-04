@@ -382,6 +382,16 @@
     document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('#app')) e.preventDefault(); });
   }
 
-  bygHjem(); bind(); baggrund(null); tegnSprog();
+  // Startskaermen: nogle af spillets dyr rundt om startknappen. Kun aktive dyr med billede kommer med.
+  // [id, vend]: vend = spejlvend, saa dyret kigger ind mod knappen.
+  var STARTDYR = [['krondyr', 0], ['raev', 0], ['musvit', 0], ['egern', 1], ['pindsvin', 1], ['blaamejse', 1], ['hare', 1]];
+  function bygStartdyr() {
+    $('startdyr').innerHTML = STARTDYR.filter(function (r) { return dyr(r[0]); }).map(function (r) {
+      var d = dyr(r[0]);
+      return '<img class="sd-' + d.id + (r[1] ? ' vend' : '') + '" src="' + KD.billede(d.hel) + '" alt="" draggable="false">';
+    }).join('');
+  }
+
+  bygHjem(); bind(); baggrund(null); tegnSprog(); bygStartdyr();
   KD.dyr = dyr; KD.pulje = pulje; KD.vaelgSprog = vaelgSprog; KD.laegScene = laegScene; KD.startFinale = startFinale;
 })();

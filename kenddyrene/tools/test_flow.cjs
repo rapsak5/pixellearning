@@ -240,6 +240,23 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   tjek('?sprog=de i adressen vaelger tysk', await pg.evaluate(() => KD.SPROG === 'de' && document.querySelector('#start .under').textContent === 'Tiere aus Dänemark'));
   await pg.close();
 
+  // ---- 9c. dyr paa startskaermen ----
+  for (const [w, h] of [[844, 390], [667, 375], [1180, 820], [390, 844], [360, 640], [820, 1180]]) {
+    pg = await side(w, h, null);
+    const sd = await pg.evaluate(async () => {
+      const imgs = [...document.querySelectorAll('#startdyr img')];
+      await Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+      const r = e => e.getBoundingClientRect(), ram = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+      const knapper = [...document.querySelectorAll('#startknap, #start .flag')].map(r);
+      const vis = imgs.filter(i => getComputedStyle(i).display !== 'none');
+      // dyrets billede maa godt naa ind over knappen med sin luft, men hoejst 12 % af knappen
+      const over = Math.max(0, ...vis.map(i => Math.max(...knapper.map(k => ram(r(i), k) / (k.width * k.height)))));
+      return { n: vis.length, ok: vis.every(i => i.naturalWidth > 0), over: Math.round(over * 100), klik: document.elementFromPoint(r(document.getElementById('startknap')).left + 40, r(document.getElementById('startknap')).top + 40).closest('#startknap') !== null };
+    });
+    tjek(`startskaerm ${w}x${h}: dyr vises og daekker ikke knapperne`, sd.n >= 6 && sd.ok && sd.over <= 12 && sd.klik, JSON.stringify(sd));
+    await pg.close();
+  }
+
   // ---- 10. skaermformater ----
   for (const [w, h] of [[844, 390], [667, 375], [1180, 820], [390, 844], [360, 640], [820, 1180]]) {
     for (const antal of [3, 4, 6]) {
