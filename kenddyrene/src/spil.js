@@ -5,6 +5,7 @@
   var RUNDE = 5;            // opgaver pr. runde, naar der vises 3, 4 eller 6 dyr
   var HINT_EFTER = 2;       // forkerte svar, foer det rigtige dyr vinker
   var GEM = 'kenddyrene_v1';
+  var FREM = 'kenddyrene_fremskridt';   // stjerner pr. sprog, diskette og niveau
 
   function $(id) { return document.getElementById(id); }
   function dyr(id) { for (var i = 0; i < KD.DYR.length; i++) if (KD.DYR[i].id === id) return KD.DYR[i]; return null; }
@@ -23,23 +24,44 @@
     return !!KD.LYDFILER[KD.spoerg(d).klip];
   }
   KD.kanSpoerges = kanSpoerges;
-  function pulje(disk) { return KD.DYR.filter(function (d) { return d.disketter.indexOf(disk) > -1; }); }
+  // Dyrene paa det valgte niveau (fra v0.7). Uden niveau: alle diskettens dyr.
+  function pulje(disk, n) {
+    var ids = KD.niveauIds(disk, n || S.niveau || 3);
+    return ids.map(function (id) { return dyr(id); }).filter(Boolean);
+  }
 
   // ---------- indstillinger (gemmes kun paa enheden) ----------
   // antal: dyr pr. opgave. finale: til slut staar alle diskettens dyr i scenen, og man finder rundens dyr igen.
   // sprog: da, en eller de. Styrer replikker, lydfiler og tekst paa skaermen.
-  var ind = { lyd: 1, antal: 3, auto: 1, finale: 1, sprog: 'da' };
-  try { var g = JSON.parse(localStorage.getItem(GEM) || '{}'); ['lyd', 'antal', 'auto', 'finale'].forEach(function (k) { if (typeof g[k] === 'number') ind[k] = g[k]; }); if (typeof g.sprog === 'string') ind.sprog = g.sprog; } catch (e) {}
-  if ([3, 4, 6].indexOf(ind.antal) < 0) ind.antal = 3;
+  // antal: 0 = foelg niveauet (2, 3 eller 4 dyr), ellers fast antal. laas: 1 = et niveau aabner, naar det forrige er klaret.
+  // fakta: 1 = "Vidste du det?" en gang imellem efter et rigtigt svar.
+  var ind = { lyd: 1, antal: 0, auto: 1, finale: 1, sprog: 'da', laas: 1, fakta: 1 };
+  try { var g = JSON.parse(localStorage.getItem(GEM) || '{}'); ['lyd', 'auto', 'finale', 'laas', 'fakta'].forEach(function (k) { if (typeof g[k] === 'number') ind[k] = g[k]; }); if (typeof g.sprog === 'string') ind.sprog = g.sprog; if (g.v === 7 && typeof g.antal === 'number') ind.antal = g.antal; } catch (e) {}
+  ind.v = 7;
+  if ([0, 3, 4, 6].indexOf(ind.antal) < 0) ind.antal = 0;
   var sp = /[?&]sprog=(da|en|de)/.exec(location.search); if (sp) ind.sprog = sp[1];
   if (!KD.SPROGLISTE.some(function (x) { return x.id === ind.sprog; })) ind.sprog = 'da';
   KD.SPROG = ind.sprog;
   function gem() { try { localStorage.setItem(GEM, JSON.stringify(ind)); } catch (e) {} }
+
+  // ---------- fremskridt: klarede niveauer pr. sprog og diskette (gemmes kun paa enheden) ----------
+  var frem = {};
+  try { frem = JSON.parse(localStorage.getItem(FREM) || '{}') || {}; } catch (e) { frem = {}; }
+  function klaret(disk, sp) { var f = frem[sp || ind.sprog]; return f && f[disk] ? f[disk] : 0; }
+  function saetKlaret(disk, n) {
+    var f = frem[ind.sprog] = frem[ind.sprog] || {};
+    if ((f[disk] || 0) >= n) return false;
+    f[disk] = n; try { localStorage.setItem(FREM, JSON.stringify(frem)); } catch (e) {}
+    return true;
+  }
+  function antalKlaret(sp) { var f = frem[sp] || {}, t = 0; Object.keys(f).forEach(function (k) { t += f[k]; }); return t; }
+  function aaben(disk, n) { return KD.niveauKlar(disk, n) && (!ind.laas || n === 1 || klaret(disk) >= n - 1); }
+  KD.frem = { klaret: klaret, saet: saetKlaret, antal: antalKlaret, nulstil: function () { frem = {}; try { localStorage.removeItem(FREM); } catch (e) {} } };
   KD.lyd.sluk(!ind.lyd);
 
   // ---------- tilstand ----------
   // status: START, HOME, PROMPT, WAIT, WRONG, CORRECT, NEXT, SUMMARY, LEARN
-  var S = KD.S = { status: 'START', tilstand: 'find', diskette: null, spurgt: [], nr: 0, rigtige: 0, maal: null, valg: [], pladser: [],
+  var S = KD.S = { status: 'START', tilstand: 'find', diskette: null, niveau: 1, spurgt: [], nr: 0, rigtige: 0, maal: null, valg: [], pladser: [], faktaVist: {},
     levested: null, forsoeg: 0, q: 0, tale: 0, pause: false, timer: null, scene: false, finale: false, finaleListe: null, runde: RUNDE };
   KD.ind = ind;
 
@@ -69,7 +91,7 @@
     $('app').dataset.skaerm = skaerm;
     $('hjem').hidden = skaerm !== 'hjem';
     $('spil').hidden = skaerm !== 'spil';
-    $('slut').hidden = true; $('kort').hidden = true;
+    $('slut').hidden = true; $('kort').hidden = true; $('niveauer').hidden = true; $('dagens').hidden = true; $('fakta').hidden = true;
   }
 
   // I scenen saettes maerket i den modsatte side af det dyr, der blev trykket paa
@@ -84,25 +106,81 @@
   }
 
   // ---------- hjem ----------
+  var STJERNE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
+  function stjerner(disk) {
+    var n = klaret(disk), h = '';
+    for (var i = 1; i <= 3; i++) h += '<span class="stj' + (i <= n ? ' fuld' : '') + (KD.niveauKlar(disk, i) ? '' : ' snart') + '">' + STJERNE + '</span>';
+    return '<span class="stjerner" aria-label="' + n + ' af 3">' + h + '</span>';
+  }
   function bygHjem() {
-    var h = '', s = '';
+    var h = '';
     KD.DISKETTER.forEach(function (k) {
+      if (!k.aktiv) return;
       var src = KD.ASSETS + '05_floppy_disks/' + (KD.SPROG === 'da' ? '' : KD.SPROG + '/') + k.id + '.svg';   // disketterne har tekst paa sproget
-      if (k.aktiv) h += '<button class="diskette" role="listitem" data-disk="' + k.id + '" aria-label="' + KD.disknavnTekst(k) + '"><img src="' + src + '" alt=""></button>';
-      else s += '<img src="' + src + '" alt="' + KD.disknavnTekst(k) + '">';
+      h += '<button class="diskette' + (klaret(k.id) >= 3 ? ' alt' : '') + '" role="listitem" data-disk="' + k.id + '" aria-label="' + KD.disknavnTekst(k) + '"><img src="' + src + '" alt="">' + stjerner(k.id) + '</button>';
     });
-    $('disketter').innerHTML = h; $('senere').innerHTML = s;
+    $('disketter').innerHTML = h;
+    var n = KD.DISKETTER.filter(function (k) { return k.aktiv; }).length, hoej = window.innerHeight > window.innerWidth;
+    document.documentElement.style.setProperty('--kol', hoej ? Math.min(3, n) : Math.max(3, Math.ceil(n / 2)));
+    var tot = 0; KD.DISKETTER.forEach(function (k) { if (k.aktiv) tot += klaret(k.id); });
+    $('totalstj').hidden = !tot; $('totalstj').innerHTML = STJERNE.replace('<svg', '<span class="stj fuld"><svg').replace('</svg>', '</svg></span>') + tot;
     Array.prototype.forEach.call(document.querySelectorAll('.diskette'), function (b) {
       b.addEventListener('click', function () { vaelgDiskette(b.dataset.disk); });
     });
+    bygDagens(); bygSprogforslag();
+  }
+
+  // ---------- dagens dyr: en knap paa forsiden og et kort med lidt mere om dyret ----------
+  function bygDagens() {
+    var id = KD.dagensDyr && KD.dagensDyr(), d = id && dyr(id), b = $('dagensknap');
+    if (!d) { b.hidden = true; return; }
+    b.hidden = false; b.dataset.dyr = id;
+    $('dagensbillede').src = KD.billede(d.portraet);
+    $('dagensbillede').className = KD.nyGrafik(d.portraet) ? 'ny' : 'gl';
+    b.setAttribute('aria-label', KD.replik('todays_animal').tekst.replace(/\.$/, '') + ': ' + KD.dnavn(d));
+    $('dagenslabel').textContent = KD.replik('todays_animal').tekst.replace(/\.$/, '');
+  }
+  function visDagens() {
+    var id = $('dagensknap').dataset.dyr, d = dyr(id), t = KD.dagensTekst(id);
+    if (!d || !t) return;
+    nyQ(); KD.lyd.stop();
+    $('dagensbillede2').src = KD.billede(d.portraet);
+    $('dagensbillede2').className = KD.nyGrafik(d.portraet) ? 'ny' : 'gl';
+    $('dagensoverskrift').textContent = KD.replik('todays_animal').tekst.replace(/\.$/, '');
+    $('dagensnavn').textContent = KD.dnavn(d);
+    $('dagenstekst').textContent = t.tekst;
+    $('dagens').hidden = false;
+    S.status = 'DAGENS';
+    tal([KD.replik('todays_animal'), KD.navn(d), t]);
+  }
+  function lukDagens() { $('dagens').hidden = true; KD.lyd.stop(); nyQ(); S.status = 'HOME'; }
+
+  // ---------- nyt sprog: naar barnet har klaret mange niveauer paa et sprog, foreslaas et af de andre ----------
+  var SPROG_EFTER = 6;
+  function bygSprogforslag() {
+    var n = antalKlaret(ind.sprog), andre = KD.SPROGLISTE.filter(function (x) { return x.id !== ind.sprog; });
+    var vis = n >= SPROG_EFTER && andre.some(function (x) { return antalKlaret(x.id) < SPROG_EFTER; });
+    var b = $('sprogforslag');
+    b.hidden = !vis;
+    if (vis) b.innerHTML = andre.map(function (x) {
+      return '<button class="rund flag" data-nytsprog="' + x.id + '" aria-label="' + x.navn + '"><img src="assets/04_buttons/sprog_' + x.id + '.svg" alt=""></button>';
+    }).join('');
+    Array.prototype.forEach.call(b.querySelectorAll('[data-nytsprog]'), function (k) {
+      k.addEventListener('click', function () { vaelgSprog(k.dataset.nytsprog); visHjem(false); });
+    });
+  }
+  function skalForeslaaSprog() {
+    var n = antalKlaret(ind.sprog);
+    return n >= SPROG_EFTER && n % 3 === 0 && !$('sprogforslag').hidden;
   }
 
   function visHjem(velkomst) {
     nyQ(); KD.lyd.stop();
     S.status = 'HOME'; S.diskette = null; S.scene = false; S.finale = false;
-    vis('hjem'); baggrund('blomsterengen'); maerke(null);
-    Array.prototype.forEach.call(document.querySelectorAll('.diskette'), function (b) { b.classList.remove('valgt'); });
-    tal(velkomst ? [KD.replik('welcome'), KD.replik('choose_category')] : [KD.replik('choose_category')]);
+    vis('hjem'); baggrund('blomsterengen'); maerke(null); bygHjem();
+    var foer = velkomst ? [KD.replik('welcome')] : [];
+    if (!velkomst && skalForeslaaSprog()) foer.push(KD.replik('try_language'));
+    tal(foer.concat([KD.replik('choose_category')]));
   }
 
   function vaelgDiskette(id) {
@@ -110,9 +188,44 @@
     var k = KD.DISKETTER.filter(function (x) { return x.id === id && x.aktiv; })[0];
     if (!k) return;
     S.diskette = id; S.tilstand = 'find';
-    pulje(id).forEach(function (d) { var b = new Image(); b.src = KD.billede(d.hel); });   // hent diskettens dyr i forvejen
-    startRunde([KD.disknavn(k)]);
+    visNiveauer(k);
   }
+
+  // ---------- vaelg niveau: tre store knapper med 1, 2 og 3 stjerner og nogle af niveauets dyr ----------
+  function visNiveauer(k) {
+    nyQ(); KD.lyd.stop();
+    S.status = 'NIVEAU';
+    var h = '', naeste = Math.min(3, klaret(k.id) + 1);
+    for (var n = 1; n <= 3; n++) {
+      var klar = KD.niveauKlar(k.id, n), aab = aaben(k.id, n), ids = (KD.NIVEAUER[k.id][n - 1] || []).filter(KD.erAktiv).slice(0, n === 1 ? 4 : 5);
+      var st = ''; for (var i = 0; i < n; i++) st += '<span class="stj' + (klaret(k.id) >= n ? ' fuld' : '') + '">' + STJERNE + '</span>';
+      h += '<button class="niveau' + (aab ? '' : ' laast') + (klar ? '' : ' snart') + (n === naeste && aab ? ' naeste' : '') + '" data-n="' + n + '" aria-label="Niveau ' + n + (aab ? '' : ' (låst)') + '">' +
+        '<span class="nstj">' + st + '</span>' +
+        '<span class="nhoveder">' + ids.map(function (id) { var d = dyr(id); return '<img src="' + KD.billede(d.portraet) + '" class="' + (KD.nyGrafik(d.portraet) ? 'ny' : 'gl') + '" alt="">'; }).join('') + '</span>' +
+        '<span class="ntal">' + KD.niveauIds(k.id, n).length + '</span>' +
+        (aab ? '' : '<span class="laas" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke-width="2.6"/></svg></span>') +
+        '</button>';
+    }
+    $('niveauliste').innerHTML = h;
+    $('niveaudisk').src = KD.ASSETS + '05_floppy_disks/' + (KD.SPROG === 'da' ? '' : KD.SPROG + '/') + k.id + '.svg';
+    $('niveauer').hidden = false;
+    Array.prototype.forEach.call($('niveauliste').children, function (b) {
+      b.addEventListener('click', function () { vaelgNiveau(Number(b.dataset.n)); });
+    });
+    tal([KD.disknavn(k), KD.replik('choose_level')]);
+  }
+  function vaelgNiveau(n) {
+    if (S.status !== 'NIVEAU') return;
+    if (!KD.niveauKlar(S.diskette, n)) return;
+    if (!aaben(S.diskette, n)) {
+      var b = $('niveauliste').children[n - 1]; b.classList.remove('ryst'); void b.offsetWidth; b.classList.add('ryst');
+      return tal([KD.replik('locked')]);
+    }
+    S.niveau = n; $('niveauer').hidden = true;
+    pulje(S.diskette, n).forEach(function (d) { var b = new Image(); b.src = KD.billede(d.hel); });   // hent dyrene i forvejen
+    startRunde();
+  }
+  function antalDyr() { return ind.antal || KD.ANTAL[S.niveau - 1] || 3; }
 
   // ---------- find dyret ----------
   function startRunde(foer) {
@@ -130,14 +243,15 @@
     nyQ();
     if (S.scene) return nySceneOpgave(foer);
     var p = pulje(S.diskette);
-    var n = Math.min(ind.antal, p.length);
+    var n = Math.min(antalDyr(), p.length);
     var rest = p.filter(function (d) { return S.spurgt.indexOf(d.id) < 0 && kanSpoerges(d); });
     if (S.nr >= S.runde || !rest.length || n < 2) return slut();
+    S.runde = Math.min(RUNDE, S.nr + rest.length);   // faerre opgaver, naar niveauet har faa dyr
     var maal = bland(rest)[0];
     // Find et levested, hvor baade maaldyret og nok andre dyr hoerer hjemme. Ellers neutral baggrund.
     var sted = null, naboer = [];
     bland(maal.levesteder).forEach(function (l) {
-      if (!KD.LEVESTEDER[l]) return;
+      if (!KD.LEVESTEDER[l] || !KD.harBaggrund(l)) return;
       var liste = p.filter(function (d) { return d.id !== maal.id && d.levesteder.indexOf(l) > -1; });
       if (liste.length > naboer.length) { sted = l; naboer = liste; }
     });
@@ -155,8 +269,14 @@
 
   // ---------- finalen: alle diskettens dyr i en naturscene ----------
   // Rundens dyr spoerges igen. Er der faerre end tre af dem i scenen, fyldes op med andre dyr fra scenen.
+  function finaleScene() {
+    if (S.niveau < 2) return null;   // niveau 1 er kort og nemt: ingen finale
+    var ids = pulje(S.diskette).map(function (d) { return d.id; });
+    var sc = KD.lavScene(S.diskette, ids);
+    return sc && sc.dyr.length >= 4 ? sc : null;
+  }
   function startFinale() {
-    var sc = KD.SCENER[S.diskette];
+    var sc = finaleScene();
     nyQ();
     S.scene = true; S.finale = true;
     $('spil').classList.add('scene');
@@ -225,6 +345,7 @@
     });
   }
   window.addEventListener('resize', laegScene);
+  window.addEventListener('resize', function () { if (S.status === 'HOME' || S.status === 'NIVEAU' || S.status === 'DAGENS') { var n = KD.DISKETTER.filter(function (k) { return k.aktiv; }).length; document.documentElement.style.setProperty('--kol', window.innerHeight > window.innerWidth ? Math.min(3, n) : Math.max(3, Math.ceil(n / 2))); } });
   if (window.ResizeObserver) new ResizeObserver(laegScene).observe($('valg'));
 
   function tegnOpgave() {
@@ -268,8 +389,10 @@
       $('live').textContent = KD.rigtigt(maal).tekst;
       var klip = [KD.rigtigt(maal)];
       if (maal.dyrelyd) klip.push({ tekst: '', klip: maal.dyrelyd });
+      var f = visFakta(maal);
+      if (f) klip = klip.concat([KD.replik('did_you_know'), f]);
       tal(klip, function () {
-        if (ind.auto) { var q = S.q; S.timer = setTimeout(function () { if (q === S.q && !S.pause) nyOpgave(); }, KD.TEST ? 10 : 900); }
+        if (ind.auto) { var q = S.q; S.timer = setTimeout(function () { if (q === S.q && !S.pause) { $('fakta').hidden = true; nyOpgave(); } }, KD.TEST ? 10 : (f ? 1600 : 900)); }
         else { S.status = 'NEXT'; $('naeste').hidden = false; }
       });
     } else {
@@ -287,12 +410,31 @@
     }
   }
 
+  // "Vidste du det?": en gang imellem efter et rigtigt svar, hoejst en gang pr. dyr pr. besoeg, ikke i finalen
+  function visFakta(d) {
+    $('fakta').hidden = true;
+    if (!ind.fakta || S.scene || !KD.fakta || S.faktaVist[d.id]) return null;
+    var f = KD.fakta(d.id);
+    if (!f || (!KD.TEST && Math.random() > 0.4) || (KD.TEST && !KD.TEST_FAKTA)) return null;
+    S.faktaVist[d.id] = 1;
+    $('faktaoverskrift').textContent = KD.replik('did_you_know').tekst;
+    $('faktatekst').textContent = f.tekst;
+    $('fakta').hidden = false;
+    return f;
+  }
+
   function slut() {
-    if (!S.finale && ind.finale && S.tilstand === 'find' && KD.SCENER[S.diskette]) return startFinale();
+    if (!S.finale && ind.finale && S.tilstand === 'find' && finaleScene()) return startFinale();
     nyQ();
     S.status = 'SUMMARY';
-    maerke(null); $('slut').hidden = false;
-    tal([KD.replik('round_complete')]);
+    maerke(null); $('fakta').hidden = true;
+    var ny = S.tilstand === 'find' && S.rigtige > 0 && saetKlaret(S.diskette, S.niveau);
+    var st = ''; for (var i = 1; i <= 3; i++) st += '<span class="stj' + (i <= klaret(S.diskette) ? ' fuld' : '') + (ny && i === S.niveau ? ' ny' : '') + '">' + STJERNE + '</span>';
+    $('slutstjerner').innerHTML = st;
+    var kanVidere = S.niveau < 3 && aaben(S.diskette, S.niveau + 1);
+    $('videre').hidden = !kanVidere;
+    $('slut').hidden = false;
+    tal(ny ? [KD.replik('level_done')] : [KD.replik('round_complete')]);
   }
 
   // ---------- laer dyrene at kende ----------
@@ -349,12 +491,13 @@
     if (id === ind.sprog) return;
     ind.sprog = id; KD.SPROG = id; gem();
     KD.lyd.stop(); tegnSprog(); bygHjem();
+    if (S.status === 'DAGENS') lukDagens();
     if (!$('indst').hidden) tegnIndst();
   }
   function aabnIndst() { S.pause = true; clearTimeout(S.timer); KD.lyd.stop(); tegnIndst(); $('indst').hidden = false; }
   function lukIndst() {
     $('indst').hidden = true; S.pause = false;
-    if (S.status === 'HOME') tal([KD.replik('choose_category')]);
+    if (S.status === 'HOME') { bygHjem(); tal([KD.replik('choose_category')]); }
   }
 
   // ---------- knapper ----------
@@ -363,7 +506,13 @@
     $('hjemknap').addEventListener('click', function () { visHjem(false); });
     $('sluthjem').addEventListener('click', function () { visHjem(false); });
     $('igen').addEventListener('click', function () { $('slut').hidden = true; startRunde(); });
-    $('naeste').addEventListener('click', function () { if (S.status === 'NEXT') nyOpgave(); });
+    $('naeste').addEventListener('click', function () { if (S.status === 'NEXT') { $('fakta').hidden = true; nyOpgave(); } });
+    $('videre').addEventListener('click', function () { $('slut').hidden = true; S.niveau = Math.min(3, S.niveau + 1); startRunde(); });
+    $('niveauluk').addEventListener('click', function () { visHjem(false); });
+    $('dagensknap').addEventListener('click', function () { if (S.status === 'HOME') visDagens(); });
+    $('dagensluk').addEventListener('click', lukDagens);
+    $('dagenslyt').addEventListener('click', function () { var id = $('dagensknap').dataset.dyr, d = dyr(id); if (d) { nyQ(); tal([KD.navn(d), KD.dagensTekst(id)]); } });
+    $('nulstil').addEventListener('click', function () { KD.frem.nulstil(); bygHjem(); $('nulstil').textContent = 'Stjernerne er nulstillet'; });
     $('tavle').addEventListener('click', function () {
       if (S.tilstand === 'laer') return tal([KD.replik('learn')]);
       if (S.status === 'WAIT' || S.status === 'PROMPT') { S.status = 'PROMPT'; sigOpgave(); }
@@ -397,4 +546,5 @@
 
   bygHjem(); bind(); baggrund(null); tegnSprog(); bygStartdyr();
   KD.dyr = dyr; KD.pulje = pulje; KD.vaelgSprog = vaelgSprog; KD.laegScene = laegScene; KD.startFinale = startFinale;
+  KD.vaelgNiveau = vaelgNiveau; KD.visHjem = visHjem; KD.visDagens = visDagens;
 })();

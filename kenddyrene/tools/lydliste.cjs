@@ -5,21 +5,25 @@ const ROD = path.resolve(__dirname, '..'), LYD = path.join(ROD, 'assets/07_audio
 const ctx = { window: {} }; ctx.window.KD = {}; ctx.KD = ctx.window.KD;
 vm.runInNewContext(fs.readFileSync(path.join(ROD, 'assets/grafik.js'), 'utf8').replace('window.KD = window.KD || {};', ''), ctx);
 vm.runInNewContext(fs.readFileSync(path.join(ROD, 'src/data.js'), 'utf8').replace('window.KD = window.KD || {};', ''), ctx);
+vm.runInNewContext(fs.readFileSync(path.join(ROD, 'src/fakta.js'), 'utf8').replace('window.KD = window.KD || {};', ''), ctx);
 const KD = ctx.KD, alle = [];
-const ARTER = KD.ARTER.filter(d => d.grafik);   // ogsaa arter, der venter paa en ny tegning (stenhumlen)
+// Fra v0.7: alle arter i registeret faar lyd (ogsaa dem, hvis tegning endnu ikke er leveret), undtagen holdte arter uden lyd
+const ARTER = KD.ARTER.filter(d => !d.holdt || fs.existsSync(path.join(LYD, 'voice/names/' + d.id + '.mp3')));
 // Alle tre sprog: dansk (Isabella), engelsk (Jane) og tysk (Irene). Engelsk og tysk ligger i en/ og de/.
 KD.SPROGLISTE.forEach(sp => {
   KD.SPROG = sp.id;
   const start = alle.length;
   Object.keys(KD.REPLIK).forEach(k => alle.push(KD.replik(k)));
-  KD.DISKETTER.filter(k => k.aktiv).forEach(k => alle.push(KD.disknavn(k)));
+  KD.DISKETTER.forEach(k => alle.push(KD.disknavn(k)));
   ARTER.forEach(d => alle.push(KD.spoerg(d)));
   ARTER.forEach(d => alle.push(KD.rigtigt(d)));
   ARTER.forEach(d => alle.push(KD.navn(d)));
+  KD.DAGENS_LISTE.forEach(id => alle.push(KD.dagensTekst(id)));
+  KD.DAGENS_LISTE.forEach(id => alle.push(KD.fakta(id)));
   for (let i = start; i < alle.length; i++) alle[i].sprog = sp;
 });
 KD.SPROG = 'da';
-if (process.argv[2] === '--json') { console.log(JSON.stringify(alle)); process.exit(0); }
+if (process.argv[2] === '--json') { process.stdout.write(JSON.stringify(alle), () => process.exit(0)); return; }
 const findes = {}, mangler = [];
 alle.forEach(r => { if (fs.existsSync(path.join(LYD, r.klip))) findes[r.klip] = 1; else mangler.push(r.klip); });
 fs.writeFileSync(path.join(LYD, 'lydfiler.js'), '// Lydfiler, der findes under 07_audio/. Laves af tools/lydliste.cjs.\nwindow.KD = window.KD || {}; KD.LYDFILER = ' + JSON.stringify(findes, null, 0) + ';\n');

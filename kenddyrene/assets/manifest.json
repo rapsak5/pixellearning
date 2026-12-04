@@ -1,12 +1,12 @@
 {
   "project": "Kend Dyrene",
-  "version": "0.1 + 0.2-partial-batch13",
+  "version": "0.1 + v0.3 hold2a.zip",
   "status": "v0.1 grundbibliotek med v0.2 delleverancer flettet ind pr. sti",
-  "asset_count_png": 112,
+  "asset_count_png": 119,
   "quality_counts": {
     "pilot_medium_resolution": 4,
     "batch_medium_resolution": 6,
-    "production_candidate": 68,
+    "production_candidate": 75,
     "draft_low_resolution": 4,
     "vector_master": 30
   },
@@ -2198,33 +2198,117 @@
       "review_status": "visual_candidate_not_zoologically_approved",
       "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
       "runtime": "optimized/animals/fish/gedde_portraet.webp"
+    },
+    {
+      "path": "02_animals/farm/faar_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1536,
+        1232
+      ],
+      "transparent": true,
+      "category": "farm",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold1.zip",
+      "runtime": "optimized/animals/farm/faar_helfigur.webp"
+    },
+    {
+      "path": "02_animals/farm/ged_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1536,
+        1322
+      ],
+      "transparent": true,
+      "category": "farm",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold1.zip",
+      "runtime": "optimized/animals/farm/ged_helfigur.webp"
+    },
+    {
+      "path": "02_animals/farm/gris_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1536,
+        913
+      ],
+      "transparent": true,
+      "category": "farm",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold1.zip",
+      "runtime": "optimized/animals/farm/gris_helfigur.webp"
+    },
+    {
+      "path": "02_animals/farm/hest_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1536,
+        1283
+      ],
+      "transparent": true,
+      "category": "farm",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold1.zip",
+      "runtime": "optimized/animals/farm/hest_helfigur.webp"
+    },
+    {
+      "path": "02_animals/farm/hoene_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1536,
+        1464
+      ],
+      "transparent": true,
+      "category": "farm",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold1.zip",
+      "runtime": "optimized/animals/farm/hoene_helfigur.webp"
+    },
+    {
+      "path": "02_animals/farm/ko_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1536,
+        1200
+      ],
+      "transparent": true,
+      "category": "farm",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold1.zip",
+      "runtime": "optimized/animals/farm/ko_helfigur.webp"
+    },
+    {
+      "path": "02_animals/farm/kylling_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1373,
+        1536
+      ],
+      "transparent": true,
+      "category": "farm",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold2a.zip",
+      "runtime": "optimized/animals/farm/kylling_helfigur.webp"
     }
   ],
   "v02_delta": {
-    "version": "0.2-partial-batch13",
-    "missing_required_paths": [
-      "02_animals/birds/husskade_portraet.png",
-      "02_animals/mammals/krondyr_helfigur.png",
-      "02_animals/mammals/krondyr_portraet.png"
-    ],
-    "optional_backgrounds": [
-      "03_backgrounds/marken.png",
-      "03_backgrounds/kysten.png",
-      "03_backgrounds/heden.png",
-      "03_backgrounds/naturen_om_natten.png"
-    ],
-    "review_notes": [
-      "Husskade portrait rejected: incorrect white cheek patch.",
-      "Hare ear-tip markings should be reviewed.",
-      "No zoological expert approval.",
-      "No upscaling; transparent canvas padding only.",
-      "Batch 5: six individual native-resolution mammal illustrations; alpha cleaned and consistent cream outline added in export. Visual and zoological review still advised.",
-      "Batch 6–7: nine additional files; red deer drafts withheld because exact twelve-tine anatomy has not been verified. Repeated unwanted deer sheets rejected. Harbor seal and wood mouse species features require specialist review.",
-      "Batch 8: five bird illustrations processed from existing originals; no resampling. Red deer remains excluded pending exact antler verification.",
-      "Batch 9: six insect illustrations from latest accepted originals; red deer remains excluded; no new generation, no resampling. Zoological expert review outstanding.",
-      "Batch 10 recovered from six original standalone illustrations; incomplete draft archive not used. Batch 11 adds six standalone illustrations. Red deer remains excluded. No new generation, no resampling. Zoological expert review outstanding. Grasshopper, worm and frog portrait framing follows original artwork.",
-      "Batch 12: six standalone snog, lille vandsalamander and gedde illustrations, including newly generated newt full-body. Alpha cleaned, existing cream borders retained; no resampling. Zoological review outstanding.",
-      "Batch 13: four full-scene opaque backgrounds; native 1671–1672 x 941 px, upscaled using Lanczos to 1920 x 1080; no new generation during packaging. Existing animal PNG bytes unchanged."
-    ]
+    "version": "v0.3 hold2a.zip",
+    "missing_required_paths": [],
+    "optional_backgrounds": [],
+    "review_notes": []
   }
 }

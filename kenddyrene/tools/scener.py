@@ -8,7 +8,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, directory=root)); threading.Thread(target=srv.serve_forever, daemon=True).start()
 port = srv.server_address[1]
 out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
-disks = ['fugle','pattedyr','smaadyr','vanddyr','alle_dyr']
+disks = ['fugle','pattedyr','smaadyr','soeen','alle_dyr']
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
     for navn, w, h in [('tvaers', 844, 390), ('tablet', 1180, 820), ('hoej', 390, 844)]:
