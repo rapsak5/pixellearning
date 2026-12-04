@@ -464,6 +464,16 @@
       circ(ctx, x, y, (14 + rp * 42) * k); ctx.stroke(); ctx.restore();
     }
     var dx = lift * 22 * k, dy = lift * 30 * k, sc = 1.9 * k, tip = 33.7;
+    /* dybde 0.2: Geminis hånd (ui_haand) peger opad. Fingerspidsen sidder øverst, lidt til venstre for midten */
+    if (KG.DYBDE && !KG.DYBDE.off && KG.DYBDE.har('ui_haand')) {
+      var hs = 150 * k, hi = sprite('icon', { kind: 'hand' }, hs / 80);
+      if (hi) {
+        var hw = hi.lw || hi.width, hh = hi.lh || hi.height;
+        ctx.save(); ctx.translate(x + dx * 0.6, y + dy * 0.8); ctx.rotate(-0.25);
+        ctx.drawImage(hi, -hw * 0.38, -hh * 0.06, hw, hh);
+        ctx.restore(); return;
+      }
+    }
     var im = sprite('icon', { kind: 'hand' }, sc);
     if (!im) return;
     var lw = im.lw || im.width, lh = im.lh || im.height, ax = im.lax !== undefined ? im.lax : lw / 2, ay = im.lay !== undefined ? im.lay : lh / 2;

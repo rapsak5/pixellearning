@@ -43,8 +43,9 @@
      I øvebanen står kameraet fast på Marken ved zoom 1 */
   const GRID = { gaarden: [0, 0], skovkanten: [1, 0], marken: [0, 1], frugthaven: [1, 1] };
   const SC = G.SC = { marken: 1.5, frugthaven: 1.3, skovkanten: 1.3, gaarden: 1.25 };
-  const GAP = 160;
-  const AW = (id) => KG.LW * SC[id], AH = (id) => KG.H * SC[id];
+  /* dybde 0.2 (Kaspers ønske 4/12): mindre tom flade. Kanten af hvert område (CROP) og engen imellem (GAP) er skåret ned */
+  const GAP = 40, CROPX = 0.84, CROPY = 0.86;
+  const AW = (id) => KG.LW * SC[id] * CROPX, AH = (id) => KG.H * SC[id] * CROPY;
   const colW = (c) => Math.max(...LIST.filter((id) => GRID[id][0] === c).map(AW));
   const rowH = (r) => Math.max(...LIST.filter((id) => GRID[id][1] === r).map(AH));
   const QW = () => colW(0) + colW(1) + 3 * GAP, QH = () => rowH(0) + rowH(1) + 3 * GAP;
@@ -68,7 +69,7 @@
   }
   G.wcam = wcam;
   /* kameraet set fra et område: samme zoom, midten flyttet ind i områdets egne koordinater */
-  function cam(id) { const w = wcam(), f = SC[id]; return { z: w.z * f, cx: (w.cx - offX(id)) / f, cy: (w.cy - offY(id)) / f }; }
+  function cam(id) { const w = wcam(), f = SC[id]; return { z: w.z * f, cx: (w.cx - offX(id)) / f + KG.LW * (1 - CROPX) / 2, cy: (w.cy - offY(id)) / f + KG.H * (1 - CROPY) / 2 }; }
   G.camOf = cam;
   /* fra skærmen til kortet, og hvilket område et skærmpunkt ligger i (-1 på engen) */
   const S2W = (sx, sy) => { const w = wcam(); return [(sx - KG.LW / 2) / w.z + w.cx, (sy - KG.H / 2) / w.z + w.cy]; };
@@ -507,7 +508,7 @@
     if (!tut()) F.plots.forEach((d) => {
       if (st.plots[d.id].open) return;
       const c = center(d), next = d.id === nextId;
-      ctx.save(); ctx.globalAlpha = next ? 1 : 0.6; KG.btn(ctx, c[0], c[1], next ? 40 : 30, 'plus', () => G.tapPlot(d.id), 'koebmark' + d.id, { gold: next, pad: 30 }); ctx.restore();
+      KG.plusBtn(ctx, c[0], c[1], () => G.tapPlot(d.id), 'koebmark' + d.id, 30);
       if (next) {
         const pr = SIM.plotPrice(st), nv = SIM.plotNiveau(st);
         if (nv) { ui.pill(ctx, c[0] - 105, c[1] + 46, 210, 58, { gold: false }); KG.putFit(ctx, 'icon', { kind: 'star' }, c[0] - 60, c[1] + 75, 44, 44); ui.text(ctx, c[0] + 16, c[1] + 77, 'Niv. ' + nv, 30, { fill: KG.COL.ink, weight: 700 }); }
@@ -528,7 +529,7 @@
     F.strips.forEach((d) => {
       const s = st.strips[d.id], c = center(d);
       KG.mark('stribe' + d.id, c[0], c[1]);
-      if (!s.open) { if (!tut()) { ctx.save(); ctx.globalAlpha = 0.75; KG.btn(ctx, c[0], c[1], 32, 'plus', () => G.tapStrip(d.id), 'koebstribe' + d.id, { pad: 24 }); ctx.restore(); } return; }
+      if (!s.open) { if (!tut()) { KG.plusBtn(ctx, c[0], c[1], () => G.tapStrip(d.id), 'koebstribe' + d.id, 24); } return; }
       const v = SIM.stripView(st, s, now), by = c[1] - 100;
       if (v.blade > 0) { small(ctx, c[0], by + bob, 0.85, () => { ui.ready(ctx, 0, 0, 'kloeverblad'); if (v.blade > 1) ui.badge(ctx, 40, -34, v.blade, 22); }); KG.ZC(c[0], by, 64, () => G.tapStrip(d.id), 'blad' + d.id); }
       else if (v.on && !v.bloom) small(ctx, c[0], by + 20, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
@@ -550,13 +551,15 @@
     { const g = atScreen(0.62, 640); R.plotItems(items, { gx: g[0] - 0.9, gy: g[1] - 0.9, w: 1.8, d: 1.8 }, 0.8, 'blomst', 3, false, t, 41); }
     O.slots.forEach((s) => {
       const tr = st.trees[s.id], v = SIM.treeView(st, tr, now);
-      if (!tr.sort) { items.push({ n: 'plot', p: { w: 1, d: 1, soil: 0.7 }, gx: s.gx - 0.5, gy: s.gy - 0.5, flat: true }); return; }
+      const B = O.bed || 1; items.push({ n: 'plot', p: { w: B, d: B, soil: 0.7 }, gx: s.gx - B / 2, gy: s.gy - B / 2, flat: true });
+      if (!tr.sort) return;
       const k = v.stage === 0 ? 0.55 : v.stage === 1 ? 0.85 : 1.2;
       items.push({ n: 'tree', p: { kind: tr.sort, fruit: v.stage === 3, blossom: !!v.blossom, snow, seed: s.id }, gx: s.gx, gy: s.gy, k });
     });
     O.buske.forEach((s) => {
       const bu = st.buske[s.id], v = SIM.buskView(st, bu, now);
-      if (!bu.sort) { items.push({ n: 'plot', p: { w: 0.7, d: 0.7, soil: 0.9 }, gx: s.gx - 0.35, gy: s.gy - 0.35, flat: true }); return; }
+      const BB = O.buskBed || [0.7, 0.7]; items.push({ n: 'plot', p: { w: BB[0], d: BB[1], soil: 0.9 }, gx: s.gx - BB[0] / 2, gy: s.gy - BB[1] / 2, flat: true });
+      if (!bu.sort) return;
       items.push({ n: 'berrybush', p: { kind: bu.sort, stage: v.stage, snow, seed: s.id }, gx: s.gx, gy: s.gy, k: 1.25 });
     });
     if (SIM.has(st, 'bistade')) { items.push({ n: 'beehive', p: {}, gx: O.bistade[0], gy: O.bistade[1] }); if (open) R.flyers(items, 'bee', 3, O.bistade[0], O.bistade[1], 2.6, t, 3); }
@@ -572,7 +575,7 @@
       const tr = st.trees[s.id], v = SIM.treeView(st, tr, now), c = ISO.iso(s.gx, s.gy);
       KG.mark('trae' + s.id, c[0], c[1] - 30);
       if (!tr.sort) {
-        if (!tut() || KG.TUT.allow('tree', s.id)) { ctx.save(); ctx.globalAlpha = s.id === firstFree ? 1 : 0.7; KG.btn(ctx, c[0], c[1] - 10, s.id === firstFree ? 40 : 32, 'plus', () => G.tapTree(s.id), 'plant' + s.id, { gold: s.id === firstFree, pad: 40 }); ctx.restore(); }
+        if (!tut() || KG.TUT.allow('tree', s.id)) { KG.plusBtn(ctx, c[0], c[1] - 10, () => G.tapTree(s.id), 'plant' + s.id, 40); }
         return;
       }
       const top = c[1] - K * (v.stage === 0 ? 46 : v.stage === 1 ? 70 : 100);
@@ -584,7 +587,7 @@
     O.buske.forEach((s) => {
       const bu = st.buske[s.id], v = SIM.buskView(st, bu, now), c = ISO.iso(s.gx, s.gy);
       KG.mark('busk' + s.id, c[0], c[1] - 20);
-      if (!bu.sort) { if (!tut()) { ctx.save(); ctx.globalAlpha = s.id === firstBusk ? 1 : 0.7; KG.btn(ctx, c[0], c[1] - 8, s.id === firstBusk ? 30 : 24, 'plus', () => G.tapBusk(s.id), 'buskplads' + s.id, { gold: s.id === firstBusk, pad: 26 }); ctx.restore(); } return; }
+      if (!bu.sort) { if (!tut()) { KG.plusBtn(ctx, c[0], c[1] - 8, () => G.tapBusk(s.id), 'buskplads' + s.id, 26); } return; }
       const top = c[1] - K * (v.stage === 0 ? 30 : 46);
       KG.Z(c[0] - 26 * K, top, 52 * K, c[1] - top + 16, () => G.tapBusk(s.id), 'busk_tap' + s.id);
       if (v.ready) { small(ctx, c[0], top - 30 + bob, 0.8, () => ui.ready(ctx, 0, 0, bu.sort)); KG.ZC(c[0], top - 30, 60, () => G.tapBusk(s.id), 'buskpluk' + s.id); }
@@ -610,11 +613,11 @@
     KG.mark('flok_' + id, c[0], c[1]);
     KG.Z(c[0] - 200, c[1] - 120, 400, 220, () => G.tapFlok(id), 'flok_tap_' + id);
     if (v.state === 'tom' && st.niveau < (D.niveau || 1)) { ui.pill(ctx, c[0] - 110, c[1] - 70, 220, 70, { gold: false }); KG.putFit(ctx, 'icon', { kind: 'star' }, c[0] - 62, c[1] - 35, 50, 50); ui.text(ctx, c[0] + 18, c[1] - 33, 'Niv. ' + D.niveau, 36, { fill: KG.COL.ink, weight: 700 }); }
-    else if (v.state === 'tom') KG.btn(ctx, c[0], c[1] - 40, 44, 'plus', () => G.tapFlok(id), 'dyr_' + id, { gold: true, pad: 30 });
+    else if (v.state === 'tom') KG.plusBtn(ctx, c[0], c[1] - 40, () => G.tapFlok(id), 'dyr_' + id, 30);
     else if (v.state === 'klar') { small(ctx, c[0], by + bob, 0.85, () => ui.ready(ctx, 0, 0, D.giver || 'regnorm')); KG.ZC(c[0], by, 64, () => G.tapFlok(id), 'saml_' + id); }
     else if (v.state === 'sulten') { small(ctx, c[0], by + bob, 0.85, () => { ui.ready(ctx, 0, 0, D.foder); if (!v.kan) ui.warn(ctx, 48, -30, 22); }); KG.ZC(c[0], by, 64, () => G.tapFlok(id), 'fodr_' + id); }
     else small(ctx, c[0], by + 20, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
-    if (v.n && v.n < D.max) { const e = ISO.iso(w.gx + w.w, w.gy + w.d); ctx.save(); ctx.globalAlpha = 0.8; KG.btn(ctx, e[0] + 24, e[1] - 20, 28, 'plus', () => { KG.sfx.tap(); KG.open(KG.LAG.dyr(id)); }, 'flere_' + id, { pad: 20 }); ctx.restore(); }
+    if (v.n && v.n < D.max) { const e = ISO.iso(w.gx + w.w, w.gy + w.d); KG.plusBtn(ctx, e[0] + 24, e[1] - 20, () => KG.open(KG.LAG.dyr(id)), 'flere_' + id, 20); }
   }
 
   /* ---------- huse og hjælpere (v0.12) ---------- */

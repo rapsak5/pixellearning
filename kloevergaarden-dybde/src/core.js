@@ -300,8 +300,10 @@
   };
   /* tegn en sprite, så den fylder mest muligt i en kasse med midte (cx, cy). Bruges til billeder på kort og knapper */
   KG.putFit = (c, name, params, cx, cy, bw, bh, opt) => {
+    if (KG.DYBDE && KG.DYBDE.har && !(opt && opt.verden)) params = Object.assign({}, params, { fyld: 1 });
     const sp = KG.spriteSize(name, params); if (!sp) return false;
-    const sc = Math.round(Math.min(bw / sp.w, bh / sp.h) * 200) / 200;
+    /* malede billeder beskæres til den synlige del, så det er den, der skal fylde kassen */
+    const sc = Math.round(Math.min(bw / (sp.vw || sp.w), bh / (sp.vh || sp.h)) * 200) / 200;
     const im = KG.img(name, params, sc); if (!im) return false;
     if (opt && opt.alpha != null) { c.save(); c.globalAlpha *= opt.alpha; c.drawImage(im, cx - im.lw / 2, cy - im.lh / 2, im.lw, im.lh); c.restore(); }
     else c.drawImage(im, cx - im.lw / 2, cy - im.lh / 2, im.lw, im.lh);
@@ -312,7 +314,7 @@
   const sizes = new Map();
   KG.spriteSize = (name, params) => {
     const key = name + '|' + pkey(params); let s = sizes.get(key);
-    if (!s) { if (sizes.size > 1500) sizes.clear(); let sp; try { sp = KG.sprite(name, params || {}); } catch (e) { sp = null; } if (!okSprite(sp)) return null; s = { w: sp.w, h: sp.h, ax: sp.ax || 0, ay: sp.ay || 0 }; sizes.set(key, s); }
+    if (!s) { if (sizes.size > 1500) sizes.clear(); let sp; try { sp = KG.sprite(name, params || {}); } catch (e) { sp = null; } if (!okSprite(sp)) return null; s = { w: sp.w, h: sp.h, ax: sp.ax || 0, ay: sp.ay || 0 }; if (sp.png && sp.bb && sp.mw) { s.vw = (sp.bb[2] - sp.bb[0]) / sp.mw * sp.w; s.vh = (sp.bb[3] - sp.bb[1]) / sp.mh * sp.h; } sizes.set(key, s); }
     return s;
   };
   KG.cacheInfo = () => ({ n: cache.size, px: cachePx, pending, maxN: MAX_N, maxPx: MAX_PX });

@@ -855,9 +855,9 @@
      kasser: så (frøpose), foder (dyret) og sælg (mønt). Stykkerne trækkes mellem kasserne,
      eller man trykker på en kasse for at lægge ét stykke i den. Ingen læsning nødvendig ---------- */
   const KASSE = {
-    saa: { fill: '#dcefc0', fill2: '#bfe091', edge: '#5f9a2e', say: 'til at så igen' },
-    foder: { fill: '#ffe2bd', fill2: '#ffc98a', edge: '#d27a1c', say: 'til dyrene' },
-    saelg: { fill: '#fff3b0', fill2: '#ffe06a', edge: '#c99a06', say: 'til salg' }
+    saa: { fill: '#dcefc0', fill2: '#bfe091', edge: '#5f9a2e', say: 'til at så igen', navn: 'Så igen' },
+    foder: { fill: '#ffe2bd', fill2: '#ffc98a', edge: '#d27a1c', say: 'til dyrene', navn: 'Foder' },
+    saelg: { fill: '#fff3b0', fill2: '#ffe06a', edge: '#c99a06', say: 'til salg', navn: 'Sælg' }
   };
   KG.KASSE = KASSE;
   LAG.lade = () => {
@@ -936,7 +936,9 @@
         /* de tre farver forklaret med billeder */
         { const fx = KG.W / 2 + 10, fy = py + 80;
           ['saa', 'foder', 'saelg'].forEach((id, i) => { const cx = fx - 150 + i * 150; ctx.save(); ctx.fillStyle = KASSE[id].fill2; ctx.strokeStyle = KASSE[id].edge; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(cx - 58, fy - 52, 116, 104, 26); ctx.fill(); ctx.stroke(); ctx.restore();
-            if (id === 'foder') KG.putFit(ctx, 'hen', { col: 'brun' }, cx, fy, 76, 72); else kasseIkon(ctx, st, null, id, cx, fy, 72); });
+            if (id === 'foder') KG.putFit(ctx, 'hen', { col: 'brun' }, cx, fy, 76, 72); else kasseIkon(ctx, st, null, id, cx, fy, 72);
+            /* dybde 0.2: ordet under billedet, så det er tydeligt, hvad kassen er til */
+            ui.text(ctx, cx, fy + 74, KASSE[id].navn, 30, { fill: KASSE[id].edge, weight: 700, stroke: '#fff', sw: 6 }); });
           KG.Z(fx - 220, fy - 56, 440, 112, () => KG.say('Tryk på en vare. Så kan du gemme til at så igen, til dyrene, eller sælge.'), 'lade_hjaelp'); }
         if (!varer.length) KG.lines(ctx, KG.W / 2, py + 450, 'Laden er tom. Det, du høster, kommer herind.', 50, pw - 300, { fill: COL.soft, weight: 600 });
         const vis = varer.slice(L.side * PER * 2, (L.side + 1) * PER * 2), en = vis.length <= PER, cw = en ? 282 : 262, gap = 22, ch = en ? 470 : 330, is = en ? 230 : 180;
@@ -1006,6 +1008,7 @@
           /* ikonet i en hvid cirkel og det store tal */
           ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(110, 100, 76, 0, 7); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = K.edge; ctx.stroke();
           kasseIkon(ctx, st, v, id, 110, 100, 104);
+          ui.text(ctx, bw - 130, 170, K.navn, 36, { fill: K.edge, weight: 700, stroke: '#fff', sw: 8 });
           ui.text(ctx, bw - 130, 104, String(f[id]), 96, { fill: COL.ink, weight: 700, stroke: '#fff', sw: 12 });
           /* stykkerne i kassen */
           const vis = Math.max(0, f[id] - (inFly[id] || 0) - (L.drag && L.drag.from === id && L.drag.moved ? L.drag.n : 0)), cols = 5, sz = 92, gx = (bw - cols * 96) / 2 + 48, gy = 240, maks = id === 'saelg' ? 10 : 15;

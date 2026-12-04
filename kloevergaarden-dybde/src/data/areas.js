@@ -41,13 +41,16 @@
 
   /* Frugthaven: otte træer i en firkant med bistadet i midten, så bierne har kort vej */
   /* rækkefølgen: forrest først, så det første træ (øvebanen) står tæt på landmanden og ikke bag skiltet */
-  var SL = [[1, 2], [2, 1], [0, 2], [2, 0], [2, 2], [0, 1], [1, 0], [0, 0]];
+  /* dybde 0.2 (Kaspers ønske 4/12): træerne står tættere i to rækker på kvadratiske bede, buskene i én række på aflange bede,
+     så det er tydeligt, hvad der hører sammen. Forreste række først (øvebanens træ står forrest) */
+  var SL = [[1, 1], [2, 1], [0, 1], [3, 1], [1, 0], [2, 0], [0, 0], [3, 0]];
   KG.ORCHARD = {
-    slots: SL.map(function (q, i) { return { id: i, gx: q[0] * 2.7, gy: q[1] * 2.7 }; }),
-    bistade: [2.7, 2.7],
-    /* bærbuskene står i to hække langs forkanten */
-    buske: [[0.4, 7.2], [1.8, 7.2], [3.2, 7.2], [7.2, 0.4], [7.2, 1.8], [7.2, 3.2]].map(function (q, i) { return { id: i, gx: q[0], gy: q[1] }; }),
-    midt: [3.3, 3.5]
+    slots: SL.map(function (q, i) { return { id: i, gx: q[0] * 2.1, gy: q[1] * 2.3 }; }),
+    bed: 1.6,                 // kvadratisk bed under hvert træ
+    bistade: [8.2, 1.2],
+    buske: [0, 1, 2, 3, 4, 5].map(function (i) { return { id: i, gx: i * 1.32, gy: 4.5 }; }),
+    buskBed: [1.12, 0.72],    // aflangt bed under hver busk
+    midt: [3.6, 2.6]
   };
 
   /* Skovkanten: hønsegård til venstre, kofold til højre, dødt ved og insekthotel foran */

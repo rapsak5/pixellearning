@@ -32,8 +32,10 @@
   var JUSTER = {
     bygning_stuehus: { f: 0.78, dy: -16 }, bygning_lade: { f: 0.78, dy: -12 }, bygning_vaerksted: { f: 1.0 }, bygning_hoensehus: { f: 0.95 },
     bygning_grisehytte: { f: 1 }, bygning_faareshelter: { f: 1 },
+    /* 0.2: hønsene var for små ved siden af koen og bien (Kaspers feedback 4/12) */
+    dyr_hoene_brun: { f: 1.45 }, dyr_hoene_hvid: { f: 1.45 }, dyr_hoene_sort: { f: 1.45 }, jul_hoene: { f: 1.45 },
     hus_moelle: { f: 1.05 }, hus_bageri: { f: 1.0 }, hus_mosteri: { f: 1.0 }, hus_mejeri: { f: 1.0 },
-    trae_aeble_roed: { f: 1.0 }, trae_aeble_gul: { f: 1.0 },
+    trae_aeble_roed: { f: 0.86 }, trae_aeble_gul: { f: 0.86 },
     afgroede: { f: 1.15 }
   };
   var J = function (n, k) { var j = JUSTER[n] || (n.indexOf('afgroede_') === 0 ? JUSTER.afgroede : null); return j && j[k] != null ? j[k] : (k === 'f' ? 1 : 0); };
@@ -143,6 +145,27 @@
       case 'ladybug': return { filer: ['dyr_mariehoene'], slags: 'luft', lille: true };
       case 'otto': return { filer: ['otto'], slags: 'staa' };
       case 'nisse': return { filer: [p.step ? 'jul_nisse_loeber' : 'jul_nisse'], slags: 'staa', lille: true };
+      case 'farmer': case 'farmer_head': {
+        /* dybde 0.2: faste figurer fra ChatGPT (src/data/figurer.js). Hovedet viser hele figuren */
+        var L = p.look || {};
+        if (!L.fig) return null;
+        var ff = p.wave && L.vinker ? L.vinker : L.fig;
+        return name === 'farmer'
+          ? { filer: [ff, L.fig], egen: { w: 70, h: 135, ax: 35, ay: 131 }, fitH: 1, slags: 'staa', lille: true }
+          : { filer: [L.fig], egen: { w: 60, h: 60, ax: 30, ay: 56 }, fitH: 1, slags: 'ikon' };
+      }
+      case 'icon': {
+        /* dybde 0.2: Geminis UI-ikoner (batch 14) inde i spillets runde knapper */
+        var IC = {
+          play: 'ui_play', pause: 'ui_pause', speaker: 'ui_lyd', mute: 'ui_lyd_fra', map: 'ui_kort', home: 'ui_hjem',
+          check: 'ui_check', close: 'ui_luk', dice: 'ui_terning', star: 'ikon_stjerne', lock: 'ui_laas', book: 'ui_bog',
+          sell: 'ui_saelg', hammer: 'ui_hammer', lade: 'ui_lade', seed: 'ui_froe', harvest: 'ui_segl', hand: 'ui_haand',
+          kloever: 'ikon_kloeverblad', kloeverblad: 'ikon_kloeverblad', coin: 'ikon_moent', zoomud: 'ui_zoom_ud',
+          info: 'ui_info', gave: 'ui_gave', opgave: 'ui_opgave', plus: 'ui_plus'
+        };
+        /* zoomind er tegnet med et kryds i Gemini-filen, så den gamle tegning bruges, til en ny fil er lavet */
+        return IC[p.kind] ? { filer: [IC[p.kind]], slags: 'ikon', f: 0.82 } : null;
+      }
       case 'item': {
         /* dybde 0.2: varer, mønt, kløverblad og butikkens ting (Gemini, batch 12 og 13) */
         var IT = {
@@ -194,10 +217,11 @@
     var e = G.filer[fil], bb = e.bb, W = e.w, H = e.h, s, ax, ay;
     if (m.slags === 'ikon') {
       /* ikoner: den synlige del fylder den gamle tegnings kasse (samme højde eller bredde) og står i midten */
-      var iw = bb[2] - bb[0], ih = bb[3] - bb[1];
-      s = Math.min(o.w / iw, o.h / ih) * J(fil, 'f');
-      ax = (bb[0] + bb[2]) / 2 * s - (o.w / 2 - o.ax);
-      ay = (bb[1] + bb[3]) / 2 * s - (o.h / 2 - o.ay);
+      var iw = bb[2] - bb[0], ih = bb[3] - bb[1], ib = m.egen || o;
+      /* fyld: tegnet i en kasse (quiz, knap, lade), så fylder figuren kassen uanset sin størrelse ude på gården */
+      s = Math.min(ib.w / iw, ib.h / ih) * (m.fyld ? 0.9 : J(fil, 'f') * (m.f || 1));
+      ax = (bb[0] + bb[2]) / 2 * s - (ib.w / 2 - ib.ax);
+      ay = (bb[1] + bb[3]) / 2 * s - (ib.h / 2 - ib.ay);
     } else if (m.slags === 'mark') {
       /* markfladen: rombens top ligger i markens hjørne iso(gx, gy), og bredden er (w + d) * 32 enheder */
       var bw = bb[2] - bb[0];
@@ -207,7 +231,7 @@
       var ref = m.egen ? m.egen : m.ref ? prev(m.refNavn || name, Object.assign({}, p, m.ref)) : o;
       var rf = G.filer[m.refFil || fil] && G.filer[m.refFil || fil].bb ? G.filer[m.refFil || fil] : e;
       var rbw = rf.bb[2] - rf.bb[0];
-      s = ref.w / rbw * J(m.refFil || fil, 'f') * (m.f || 1) * (m.k || 1);
+      s = (m.fitH ? ref.h / (rf.bb[3] - rf.bb[1]) : ref.w / rbw) * J(m.refFil || fil, 'f') * (m.f || 1) * (m.k || 1);
       /* bunden af den synlige del står, hvor den gamle tegnings bund stod, og midten over midten */
       var box = m.egen ? m.egen : o;
       ax = (bb[0] + bb[2]) / 2 * s - (box.w / 2 - box.ax);
@@ -238,6 +262,7 @@
     var m = vaelg(name, p);
     if (!m) return name === 'byggeplads' || name === 'shelter' || name === 'insektnet' ? TOM : prev(name, p);
     if (m.slags === 'tom') return TOM;
+    if (p.fyld && m.slags !== 'mark' && m.slags !== 'ikon') m = Object.assign({}, m, { slags: 'ikon', fyld: 1 });
     var o = m.egen ? Object.assign({}, m.egen, { svg: TOM.svg }) : (name === 'byggeplads' || name === 'insektnet') ? TOM : prev(name, p);
     for (var i = 0; i < m.filer.length; i++) if (D.har(m.filer[i])) return pngSprite(m.filer[i], m, name, p, o);
     /* ingen fil endnu. Overlays uden fil tegnes slet ikke (motoren har sin egen udgave) */

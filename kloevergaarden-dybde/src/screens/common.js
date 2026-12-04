@@ -17,6 +17,18 @@
     if (o.badge) ui.badge(ctx, x + r * 0.72, y - r * 0.72, o.badge, Math.max(22, r * 0.36));
     if (fn) KG.ZC(x, y, r + pad, () => { if (o.disabled) { KG.sfx.laast(); return; } if (!o.quiet) KG.sfx.tap(); fn(); }, name);
   };
+  /* dybde 0.2: lille, grå og lidt gennemsigtig plus-knap på tomme marker, træpladser, buske og folde (Kaspers ønske 4/12).
+     Alle har samme størrelse og farve. Trykzonen er stadig stor */
+  KG.plusBtn = (ctx, x, y, fn, name, pad) => {
+    const r = 26, pressed = KG.down(x - r - pad, y - r - pad, (r + pad) * 2, (r + pad) * 2);
+    ctx.save();
+    ctx.globalAlpha *= pressed ? 0.95 : 0.78;
+    ctx.fillStyle = 'rgba(70,70,70,.42)'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.stroke();
+    ctx.lineCap = 'round'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(x - 11, y); ctx.lineTo(x + 11, y); ctx.moveTo(x, y - 11); ctx.lineTo(x, y + 11); ctx.stroke();
+    ctx.restore();
+    if (fn) KG.ZC(x, y, r + (pad == null ? 20 : pad), () => { KG.sfx.tap(); fn(); }, name);
+  };
   /* aflang knap med tekst og evt. et billede til venstre. o: gold, disabled, size, art {name, params} */
   KG.pillBtn = (ctx, x, y, w, h, label, fn, name, o) => {
     o = o || {};
