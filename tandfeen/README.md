@@ -4,7 +4,7 @@ Pixelspil til mobilen for børn på 3 til 7 år. Tandfeen flyver gennem natten, 
 
 Ren canvas og intet build-trin. Serveren til den fælles topscorerliste er valgfri (se afsnittet Server). Skal ligge på `pixellearning.dk/tandfeen/`. Bygget på Odder-motoren v1.1.
 
-Status v1.1 (3/12 2026): forældrelås tilføjet. v1.0 (3/12 2026): hele spillet er bygget. Motor, regler og test af Fable, grafik, replikker, quiz og Vidste du af Opus efter `KONTRAKT.md`. 101 replikker læses op af Isabella (`lyd/`, se `lyd/LYDMANUS.md`). Testet i hovedløs Chrome: robotten klarer alle 9 baner med 27 af 27 stjerner, en passiv spiller gennemfører alle 9, test_flow 89 tjek og test_stemme er grønne. Ikke testet: rigtige telefoner, iPhone og Safari, børn.
+Status v1.2 (4/12 2026): kundens banner på startskærmen og server til fælles topscorerliste og fælles tal (valgfri, se Server). v1.1 (3/12 2026): forældrelås tilføjet. v1.0 (3/12 2026): hele spillet er bygget. Motor, regler og test af Fable, grafik, replikker, quiz og Vidste du af Opus efter `KONTRAKT.md`. 101 replikker læses op af Isabella (`lyd/`, se `lyd/LYDMANUS.md`). Testet i hovedløs Chrome: robotten klarer alle 9 baner med 27 af 27 stjerner, en passiv spiller gennemfører alle 9, test_flow 89 tjek og test_stemme er grønne. Ikke testet: rigtige telefoner, iPhone og Safari, børn.
 
 ## Hvad er bygget
 
@@ -20,7 +20,7 @@ Status v1.1 (3/12 2026): forældrelås tilføjet. v1.0 (3/12 2026): hele spillet
 * Børsteur: 2 minutter, 30 sek. pr. kvarter, stor nedtælling, melodi i kode, oplæsning ved hvert skift, pause og hjem. Holder skærmen tændt, hvor browseren tillader det.
 * Tandalbum med et klistermærke pr. bane og et for børsteuret (i stedet for odderens butik).
 * Juleudgave i december eller med `?jul=1`: sne og nissehue.
-* Hvidmærket: `kunde.js` er eneste sted med kundenavn, logo og knapfarver. Standard er ingen kunde.
+* Hvidmærket: `kunde.js` er eneste sted med kundenavn, logo og knapfarver. Standard er ingen kunde. Fra v1.2 (4/12 2026) vises kunden i et navy banner med guldkant under titlen: logoet (et billede, op til 52 pixels højt) og navnet på to linjer, som på slide 6 i pitchdecket. Testet med et eksempellogo i `tools/eksempel-logo.png` og med AI Workshops logo. Ikke testet med en rigtig kundes logo.
 * Forældrelås (v1.1, `src/laas.js`): se afsnittet nedenfor.
 
 ## Forældrelås (v1.1, 3/12 2026)

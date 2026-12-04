@@ -2,7 +2,7 @@
 
 Pixelspil til mobilen for børn på 3 til 7 år. Du er dyrepasser og skubber en trillebør gennem en zoologisk have, henter foder i kasser og giver det til det dyr, der vil have det. Ren canvas, ingen Phaser og intet build-trin. Kører statisk fra GitHub Pages på `pixellearning.dk/fodretid/`.
 
-Status v1.0 (3/12 2026): hele spillet er bygget. Motor, regler og test af Fable, grafik, replikker, foderdata, quiz og Vidste du af Opus efter `KONTRAKT.md`. 126 replikker læses op af Isabella (`lyd/`, se `lyd/LYDMANUS.md`). Testet i hovedløs Chrome: robotten klarer alle 9 baner med 3 stjerner og fodrer alle dyr, en passiv spiller gennemfører alle 9, test_flow 78 tjek og test_stemme er grønne. Ikke testet: rigtige telefoner, iPhone og Safari, børn. Spillet er hvidmærket: intet zoo-navn og ingen kunde, før `kunde.js` udfyldes.
+Status v1.1 (4/12 2026): kundens logo og navn på skiltet over porten og server til fælles topscorerliste og fælles tal (valgfri, se Server). v1.0 (3/12 2026): hele spillet er bygget. Motor, regler og test af Fable, grafik, replikker, foderdata, quiz og Vidste du af Opus efter `KONTRAKT.md`. 126 replikker læses op af Isabella (`lyd/`, se `lyd/LYDMANUS.md`). Testet i hovedløs Chrome: robotten klarer alle 9 baner med 3 stjerner og fodrer alle dyr, en passiv spiller gennemfører alle 9, test_flow 78 tjek og test_stemme er grønne. Ikke testet: rigtige telefoner, iPhone og Safari, børn. Spillet er hvidmærket: intet zoo-navn og ingen kunde, før `kunde.js` udfyldes.
 
 ## Sådan spilles det
 
@@ -65,7 +65,7 @@ Trin: intro, skift sti, hent foder, fodr, vælg mellem to kasser, kør uden om p
 
 ## Kunde og juleudgave
 
-`kunde.js` sætter `window.KUNDE`. Med et navn vises "<NAVN> PRÆSENTERER" lille øverst på startskærmen. `farver.knap` farver alle de gule knapper, og spillet regner selv kant og tekstfarve ud. `logo` er en sti til et lille billede, der vises øverst til venstre (ikke testet med et rigtigt logo endnu).
+`kunde.js` sætter `window.KUNDE`. Fra v1.1 (4/12 2026) står kunden på skiltet over porten: logoet (en sti til et billede, op til 52 pixels højt) og navnet på to linjer, "<NAVN>" og "PRÆSENTERER", som på slide 6 i pitchdecket. `farver.knap` farver alle de gule knapper, og spillet regner selv kant og tekstfarve ud. Testet med et eksempellogo i `tools/eksempel-logo.png` og med AI Workshops logo. Ikke testet med en rigtig kundes logo.
 
 `OD.XMAS` er sandt i december og kan tvinges med `?jul=1` og `?jul=0`. Flaget giver sne på alle skærme, nissehue på dyrepasseren og en lille nissehue på de dyr, der har et hue-anker.
 
