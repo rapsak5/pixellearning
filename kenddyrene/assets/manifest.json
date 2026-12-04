@@ -1,0 +1,2230 @@
+{
+  "project": "Kend Dyrene",
+  "version": "0.1 + 0.2-partial-batch13",
+  "status": "v0.1 grundbibliotek med v0.2 delleverancer flettet ind pr. sti",
+  "asset_count_png": 112,
+  "quality_counts": {
+    "pilot_medium_resolution": 4,
+    "batch_medium_resolution": 6,
+    "production_candidate": 68,
+    "draft_low_resolution": 4,
+    "vector_master": 30
+  },
+  "quality_notes": {
+    "pilot_medium_resolution": "Individual pilot illustrations. Not native 1024 px.",
+    "batch_medium_resolution": "Six separate illustration crops from a high-resolution sheet. Not native 1024 px.",
+    "draft_low_resolution": "Cropped concept atlas; use for layout only. Needs new original art and zoological review.",
+    "vector_master": "Original scalable SVG with PNG export."
+  },
+  "assets": [
+    {
+      "path": "02_animals/birds/fasan_helfigur.png",
+      "type": "animal",
+      "quality": "pilot_medium_resolution",
+      "size_px": [
+        677,
+        504
+      ],
+      "source_size_px": [
+        677,
+        504
+      ],
+      "transparent": true,
+      "species": "Fasan",
+      "variant": "helfigur",
+      "category": "birds"
+    },
+    {
+      "path": "02_animals/birds/fasan_portraet.png",
+      "type": "animal",
+      "quality": "pilot_medium_resolution",
+      "size_px": [
+        537,
+        512
+      ],
+      "source_size_px": [
+        537,
+        512
+      ],
+      "transparent": true,
+      "species": "Fasan",
+      "variant": "portraet",
+      "category": "birds"
+    },
+    {
+      "path": "02_animals/mammals/raadyr_helfigur.png",
+      "type": "animal",
+      "quality": "pilot_medium_resolution",
+      "size_px": [
+        574,
+        677
+      ],
+      "source_size_px": [
+        574,
+        677
+      ],
+      "transparent": true,
+      "species": "Rådyr",
+      "variant": "helfigur",
+      "category": "mammals"
+    },
+    {
+      "path": "02_animals/mammals/raadyr_portraet.png",
+      "type": "animal",
+      "quality": "pilot_medium_resolution",
+      "size_px": [
+        454,
+        659
+      ],
+      "source_size_px": [
+        454,
+        659
+      ],
+      "transparent": true,
+      "species": "Rådyr",
+      "variant": "portraet",
+      "category": "mammals"
+    },
+    {
+      "path": "02_animals/birds/ringdue_helfigur.png",
+      "type": "animal",
+      "quality": "batch_medium_resolution",
+      "size_px": [
+        658,
+        470
+      ],
+      "source_size_px": [
+        636,
+        448
+      ],
+      "transparent": true,
+      "species": "Ringdue",
+      "variant": "helfigur",
+      "category": "birds"
+    },
+    {
+      "path": "02_animals/birds/ringdue_portraet.png",
+      "type": "animal",
+      "quality": "batch_medium_resolution",
+      "size_px": [
+        460,
+        436
+      ],
+      "source_size_px": [
+        438,
+        414
+      ],
+      "transparent": true,
+      "species": "Ringdue",
+      "variant": "portraet",
+      "category": "birds"
+    },
+    {
+      "path": "02_animals/birds/solsort_helfigur.png",
+      "type": "animal",
+      "quality": "batch_medium_resolution",
+      "size_px": [
+        662,
+        430
+      ],
+      "source_size_px": [
+        640,
+        408
+      ],
+      "transparent": true,
+      "species": "Solsort",
+      "variant": "helfigur",
+      "category": "birds"
+    },
+    {
+      "path": "02_animals/birds/solsort_portraet.png",
+      "type": "animal",
+      "quality": "batch_medium_resolution",
+      "size_px": [
+        530,
+        417
+      ],
+      "source_size_px": [
+        508,
+        395
+      ],
+      "transparent": true,
+      "species": "Solsort",
+      "variant": "portraet",
+      "category": "birds"
+    },
+    {
+      "path": "02_animals/birds/roedhals_helfigur.png",
+      "type": "animal",
+      "quality": "batch_medium_resolution",
+      "size_px": [
+        584,
+        466
+      ],
+      "source_size_px": [
+        562,
+        444
+      ],
+      "transparent": true,
+      "species": "Rødhals",
+      "variant": "helfigur",
+      "category": "birds"
+    },
+    {
+      "path": "02_animals/birds/roedhals_portraet.png",
+      "type": "animal",
+      "quality": "batch_medium_resolution",
+      "size_px": [
+        504,
+        453
+      ],
+      "source_size_px": [
+        482,
+        431
+      ],
+      "transparent": true,
+      "species": "Rødhals",
+      "variant": "portraet",
+      "category": "birds"
+    },
+    {
+      "path": "02_animals/birds/musvit_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1462,
+        1114
+      ],
+      "source_size_px": [
+        1448,
+        1086
+      ],
+      "transparent": true,
+      "species": "Musvit",
+      "variant": "helfigur",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/birds/musvit_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/musvit_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1254,
+        1287
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Musvit",
+      "variant": "portraet",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/birds/musvit_portraet.webp"
+    },
+    {
+      "path": "02_animals/birds/blaamejse_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1448,
+        1149
+      ],
+      "source_size_px": [
+        1448,
+        1086
+      ],
+      "transparent": true,
+      "species": "Blåmejse",
+      "variant": "helfigur",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/birds/blaamejse_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/blaamejse_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1254,
+        1263
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Blåmejse",
+      "variant": "portraet",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/birds/blaamejse_portraet.webp"
+    },
+    {
+      "path": "02_animals/birds/graaspurv_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1455,
+        1154
+      ],
+      "source_size_px": [
+        1448,
+        1086
+      ],
+      "transparent": true,
+      "species": "Gråspurv",
+      "variant": "helfigur",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/birds/graaspurv_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/graaspurv_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1254,
+        1316
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Gråspurv",
+      "variant": "portraet",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/birds/graaspurv_portraet.webp"
+    },
+    {
+      "path": "02_animals/birds/stor_flagspaette_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1500,
+        1174
+      ],
+      "source_size_px": [
+        1448,
+        1086
+      ],
+      "transparent": true,
+      "species": "Stor flagspætte",
+      "variant": "helfigur",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/birds/stor_flagspaette_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/stor_flagspaette_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1254,
+        1334
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Stor flagspætte",
+      "variant": "portraet",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/birds/stor_flagspaette_portraet.webp"
+    },
+    {
+      "path": "02_animals/birds/graaand_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1448,
+        1188
+      ],
+      "source_size_px": [
+        1448,
+        1086
+      ],
+      "transparent": true,
+      "species": "Gråand",
+      "variant": "helfigur",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/birds/graaand_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/graaand_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1254,
+        1323
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Gråand",
+      "variant": "portraet",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/birds/graaand_portraet.webp"
+    },
+    {
+      "path": "02_animals/birds/husskade_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1526,
+        1086
+      ],
+      "source_size_px": [
+        1448,
+        1086
+      ],
+      "transparent": true,
+      "species": "Husskade",
+      "variant": "helfigur",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/birds/husskade_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/husskade_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Husskade",
+      "variant": "portraet",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/birds/husskade_portraet.webp"
+    },
+    {
+      "path": "02_animals/mammals/raev_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1534,
+        1112
+      ],
+      "source_size_px": [
+        1448,
+        1086
+      ],
+      "transparent": true,
+      "species": "Ræv",
+      "variant": "helfigur",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/mammals/raev_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/raev_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1254,
+        1354
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Ræv",
+      "variant": "portraet",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/mammals/raev_portraet.webp"
+    },
+    {
+      "path": "02_animals/mammals/hare_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1448,
+        1172
+      ],
+      "source_size_px": [
+        1448,
+        1086
+      ],
+      "transparent": true,
+      "species": "Hare",
+      "variant": "helfigur",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/mammals/hare_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/hare_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1254,
+        1385
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Hare",
+      "variant": "portraet",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/mammals/hare_portraet.webp"
+    },
+    {
+      "path": "02_animals/mammals/egern_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1448,
+        1175
+      ],
+      "source_size_px": [
+        1448,
+        1086
+      ],
+      "transparent": true,
+      "species": "Egern",
+      "variant": "helfigur",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/mammals/egern_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/egern_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1254,
+        1381
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Egern",
+      "variant": "portraet",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased fringe, transparent padding",
+      "runtime": "optimized/animals/mammals/egern_portraet.webp"
+    },
+    {
+      "path": "02_animals/mammals/pindsvin_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1620,
+        1118
+      ],
+      "source_size_px": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "species": "Pindsvin",
+      "variant": "helfigur",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased cream sticker border, transparent padding; no upscaling",
+      "runtime": "optimized/animals/mammals/pindsvin_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/pindsvin_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1570,
+        1305
+      ],
+      "source_size_px": [
+        1415,
+        1112
+      ],
+      "transparent": true,
+      "species": "Pindsvin",
+      "variant": "portraet",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased cream sticker border, transparent padding; no upscaling",
+      "runtime": "optimized/animals/mammals/pindsvin_portraet.webp"
+    },
+    {
+      "path": "02_animals/mammals/graevling_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1855,
+        1067
+      ],
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "transparent": true,
+      "species": "Grævling",
+      "variant": "helfigur",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased cream sticker border, transparent padding; no upscaling",
+      "runtime": "optimized/animals/mammals/graevling_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/graevling_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1400,
+        1352
+      ],
+      "source_size_px": [
+        1312,
+        1199
+      ],
+      "transparent": true,
+      "species": "Grævling",
+      "variant": "portraet",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased cream sticker border, transparent padding; no upscaling",
+      "runtime": "optimized/animals/mammals/graevling_portraet.webp"
+    },
+    {
+      "path": "02_animals/mammals/muldvarp_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1859,
+        904
+      ],
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "transparent": true,
+      "species": "Muldvarp",
+      "variant": "helfigur",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased cream sticker border, transparent padding; no upscaling",
+      "runtime": "optimized/animals/mammals/muldvarp_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/muldvarp_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1499,
+        1160
+      ],
+      "source_size_px": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "species": "Muldvarp",
+      "variant": "portraet",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased cream sticker border, transparent padding; no upscaling",
+      "runtime": "optimized/animals/mammals/muldvarp_portraet.webp"
+    },
+    {
+      "path": "02_animals/mammals/spaettet_sael_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        2155,
+        971
+      ],
+      "source_size_px": [
+        1954,
+        805
+      ],
+      "transparent": true,
+      "species": "Spættet sæl",
+      "variant": "helfigur",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected alpha foreground, 2px fringe, transparent padding; no resampling",
+      "source_subject_touches_edge": false,
+      "runtime": "optimized/animals/mammals/spaettet_sael_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/spaettet_sael_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1508,
+        1290
+      ],
+      "source_size_px": [
+        1362,
+        1155
+      ],
+      "transparent": true,
+      "species": "Spættet sæl",
+      "variant": "portraet",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected alpha foreground, 2px fringe, transparent padding; no resampling",
+      "source_subject_touches_edge": false,
+      "runtime": "optimized/animals/mammals/spaettet_sael_portraet.webp"
+    },
+    {
+      "path": "02_animals/insects/syvplettet_mariehoene_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1158,
+        943
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Syvplettet mariehøne",
+      "variant": "helfigur",
+      "category": "insects",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/insects/syvplettet_mariehoene_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/syvplettet_mariehoene_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1398,
+        1143
+      ],
+      "source_size_px": [
+        1312,
+        1199
+      ],
+      "transparent": true,
+      "species": "Syvplettet mariehøne",
+      "variant": "portraet",
+      "category": "insects",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/insects/syvplettet_mariehoene_portraet.webp"
+    },
+    {
+      "path": "02_animals/insects/honningbi_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1704,
+        1153
+      ],
+      "source_size_px": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "species": "Honningbi",
+      "variant": "helfigur",
+      "category": "insects",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/insects/honningbi_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/honningbi_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1454,
+        1314
+      ],
+      "source_size_px": [
+        1312,
+        1199
+      ],
+      "transparent": true,
+      "species": "Honningbi",
+      "variant": "portraet",
+      "category": "insects",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/insects/honningbi_portraet.webp"
+    },
+    {
+      "path": "02_animals/insects/stenhumle_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1601,
+        1085
+      ],
+      "source_size_px": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "species": "Stenhumle",
+      "variant": "helfigur",
+      "category": "insects",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/insects/stenhumle_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/stenhumle_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1456,
+        1327
+      ],
+      "source_size_px": [
+        1312,
+        1199
+      ],
+      "transparent": true,
+      "species": "Stenhumle",
+      "variant": "portraet",
+      "category": "insects",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/insects/stenhumle_portraet.webp"
+    },
+    {
+      "path": "02_animals/insects/dagpaafugleoeje_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1450,
+        1147
+      ],
+      "source_size_px": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "species": "Dagpåfugleøje",
+      "variant": "helfigur",
+      "category": "insects",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/insects/dagpaafugleoeje_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/dagpaafugleoeje_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1441,
+        1333
+      ],
+      "source_size_px": [
+        1312,
+        1199
+      ],
+      "transparent": true,
+      "species": "Dagpåfugleøje",
+      "variant": "portraet",
+      "category": "insects",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/insects/dagpaafugleoeje_portraet.webp"
+    },
+    {
+      "path": "02_animals/insects/vinbjergsnegl_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1946,
+        1070
+      ],
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "transparent": true,
+      "species": "Vinbjergsnegl",
+      "variant": "helfigur",
+      "category": "insects",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/insects/vinbjergsnegl_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/vinbjergsnegl_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1340,
+        1174
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Vinbjergsnegl",
+      "variant": "portraet",
+      "category": "insects",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/insects/vinbjergsnegl_portraet.webp"
+    },
+    {
+      "path": "02_animals/amphibians_reptiles/butsnudet_froe_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1633,
+        1108
+      ],
+      "source_size_px": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "species": "Butsnudet frø",
+      "variant": "helfigur",
+      "category": "amphibians_reptiles",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/amphibians_reptiles/butsnudet_froe_helfigur.webp"
+    },
+    {
+      "path": "02_animals/amphibians_reptiles/butsnudet_froe_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1651,
+        1186
+      ],
+      "source_size_px": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "species": "Butsnudet frø",
+      "variant": "portraet",
+      "category": "amphibians_reptiles",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/amphibians_reptiles/butsnudet_froe_portraet.webp"
+    },
+    {
+      "path": "02_animals/amphibians_reptiles/snog_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1651,
+        620
+      ],
+      "source_size_px": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "species": "Snog",
+      "variant": "helfigur",
+      "category": "amphibians_reptiles",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/amphibians_reptiles/snog_helfigur.webp"
+    },
+    {
+      "path": "02_animals/amphibians_reptiles/snog_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1316,
+        1124
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Snog",
+      "variant": "portraet",
+      "category": "amphibians_reptiles",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/amphibians_reptiles/snog_portraet.webp"
+    },
+    {
+      "path": "03_backgrounds/boegeskoven.png",
+      "type": "background",
+      "quality": "production_candidate",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "source_size_px": [
+        1672,
+        941
+      ],
+      "transparent": false,
+      "name": "Bøgeskoven",
+      "needs_replacement": false,
+      "aspect_ratio": "16:9",
+      "review_status": "visual_candidate",
+      "processing": "Lanczos resampling to exact 1920x1080; negligible aspect ratio crop",
+      "runtime": "optimized/backgrounds/boegeskoven.webp"
+    },
+    {
+      "path": "03_backgrounds/blomsterengen.png",
+      "type": "background",
+      "quality": "production_candidate",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "source_size_px": [
+        1672,
+        941
+      ],
+      "transparent": false,
+      "name": "Blomsterengen",
+      "needs_replacement": false,
+      "aspect_ratio": "16:9",
+      "review_status": "visual_candidate",
+      "processing": "Lanczos resampling to exact 1920x1080; negligible aspect ratio crop",
+      "runtime": "optimized/backgrounds/blomsterengen.webp"
+    },
+    {
+      "path": "03_backgrounds/marken.png",
+      "type": "background",
+      "quality": "draft_low_resolution",
+      "size_px": [
+        168,
+        106
+      ],
+      "source_size_px": [
+        168,
+        106
+      ],
+      "transparent": false,
+      "name": "Marken",
+      "needs_replacement": true
+    },
+    {
+      "path": "03_backgrounds/haven.png",
+      "type": "background",
+      "quality": "production_candidate",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "source_size_px": [
+        1672,
+        941
+      ],
+      "transparent": false,
+      "name": "Haven",
+      "needs_replacement": false,
+      "aspect_ratio": "16:9",
+      "review_status": "visual_candidate",
+      "processing": "Lanczos resampling to exact 1920x1080; negligible aspect ratio crop",
+      "runtime": "optimized/backgrounds/haven.webp"
+    },
+    {
+      "path": "03_backgrounds/soeen.png",
+      "type": "background",
+      "quality": "production_candidate",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "source_size_px": [
+        1671,
+        941
+      ],
+      "transparent": false,
+      "name": "Søen",
+      "needs_replacement": false,
+      "aspect_ratio": "16:9",
+      "review_status": "visual_candidate",
+      "processing": "Lanczos resampling to exact 1920x1080; negligible aspect ratio crop",
+      "runtime": "optimized/backgrounds/soeen.webp"
+    },
+    {
+      "path": "03_backgrounds/kysten.png",
+      "type": "background",
+      "quality": "draft_low_resolution",
+      "size_px": [
+        169,
+        106
+      ],
+      "source_size_px": [
+        169,
+        106
+      ],
+      "transparent": false,
+      "name": "Kysten",
+      "needs_replacement": true
+    },
+    {
+      "path": "03_backgrounds/heden.png",
+      "type": "background",
+      "quality": "draft_low_resolution",
+      "size_px": [
+        169,
+        106
+      ],
+      "source_size_px": [
+        169,
+        106
+      ],
+      "transparent": false,
+      "name": "Heden",
+      "needs_replacement": true
+    },
+    {
+      "path": "03_backgrounds/naturen_om_natten.png",
+      "type": "background",
+      "quality": "draft_low_resolution",
+      "size_px": [
+        175,
+        48
+      ],
+      "source_size_px": [
+        175,
+        48
+      ],
+      "transparent": false,
+      "name": "Naturen om natten",
+      "needs_replacement": true
+    },
+    {
+      "path": "04_buttons/hjem.png",
+      "type": "button",
+      "quality": "vector_master",
+      "size_px": [
+        512,
+        512
+      ],
+      "source_size_px": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "name": "Hjem",
+      "vector_path": "04_buttons/hjem.svg",
+      "action": "hjem"
+    },
+    {
+      "path": "04_buttons/lyt.png",
+      "type": "button",
+      "quality": "vector_master",
+      "size_px": [
+        512,
+        512
+      ],
+      "source_size_px": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "name": "Lyt",
+      "vector_path": "04_buttons/lyt.svg",
+      "action": "lyt"
+    },
+    {
+      "path": "04_buttons/gentag.png",
+      "type": "button",
+      "quality": "vector_master",
+      "size_px": [
+        512,
+        512
+      ],
+      "source_size_px": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "name": "Gentag",
+      "vector_path": "04_buttons/gentag.svg",
+      "action": "gentag"
+    },
+    {
+      "path": "04_buttons/naeste.png",
+      "type": "button",
+      "quality": "vector_master",
+      "size_px": [
+        512,
+        512
+      ],
+      "source_size_px": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "name": "Næste",
+      "vector_path": "04_buttons/naeste.svg",
+      "action": "naeste"
+    },
+    {
+      "path": "04_buttons/indstillinger.png",
+      "type": "button",
+      "quality": "vector_master",
+      "size_px": [
+        512,
+        512
+      ],
+      "source_size_px": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "name": "Indstillinger",
+      "vector_path": "04_buttons/indstillinger.svg",
+      "action": "indstillinger"
+    },
+    {
+      "path": "04_buttons/tilbage.png",
+      "type": "button",
+      "quality": "vector_master",
+      "size_px": [
+        512,
+        512
+      ],
+      "source_size_px": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "name": "Tilbage",
+      "vector_path": "04_buttons/tilbage.svg",
+      "action": "tilbage"
+    },
+    {
+      "path": "04_buttons/pause.png",
+      "type": "button",
+      "quality": "vector_master",
+      "size_px": [
+        512,
+        512
+      ],
+      "source_size_px": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "name": "Pause",
+      "vector_path": "04_buttons/pause.svg",
+      "action": "pause"
+    },
+    {
+      "path": "04_buttons/start.png",
+      "type": "button",
+      "quality": "vector_master",
+      "size_px": [
+        512,
+        512
+      ],
+      "source_size_px": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "name": "Start",
+      "vector_path": "04_buttons/start.svg",
+      "action": "start"
+    },
+    {
+      "path": "04_buttons/korrekt.png",
+      "type": "button",
+      "quality": "vector_master",
+      "size_px": [
+        512,
+        512
+      ],
+      "source_size_px": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "name": "Korrekt",
+      "vector_path": "04_buttons/korrekt.svg",
+      "action": "korrekt"
+    },
+    {
+      "path": "04_buttons/proev_igen.png",
+      "type": "button",
+      "quality": "vector_master",
+      "size_px": [
+        512,
+        512
+      ],
+      "source_size_px": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "name": "Prøv igen",
+      "vector_path": "04_buttons/proev_igen.svg",
+      "action": "proev_igen"
+    },
+    {
+      "path": "04_buttons/hjaelp.png",
+      "type": "button",
+      "quality": "vector_master",
+      "size_px": [
+        512,
+        512
+      ],
+      "source_size_px": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "name": "Hjælp",
+      "vector_path": "04_buttons/hjaelp.svg",
+      "action": "hjaelp"
+    },
+    {
+      "path": "04_buttons/beloenning.png",
+      "type": "button",
+      "quality": "vector_master",
+      "size_px": [
+        512,
+        512
+      ],
+      "source_size_px": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "name": "Belønning",
+      "vector_path": "04_buttons/beloenning.svg",
+      "action": "beloenning"
+    },
+    {
+      "path": "04_buttons/lydloes.png",
+      "type": "button",
+      "quality": "vector_master",
+      "size_px": [
+        512,
+        512
+      ],
+      "source_size_px": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "name": "Lydløs",
+      "vector_path": "04_buttons/lydloes.svg",
+      "action": "lydloes"
+    },
+    {
+      "path": "04_buttons/laer.png",
+      "type": "button",
+      "quality": "vector_master",
+      "size_px": [
+        512,
+        512
+      ],
+      "source_size_px": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "name": "Lær",
+      "vector_path": "04_buttons/laer.svg",
+      "action": "laer"
+    },
+    {
+      "path": "04_buttons/find.png",
+      "type": "button",
+      "quality": "vector_master",
+      "size_px": [
+        512,
+        512
+      ],
+      "source_size_px": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "name": "Find",
+      "vector_path": "04_buttons/find.svg",
+      "action": "find"
+    },
+    {
+      "path": "04_buttons/information.png",
+      "type": "button",
+      "quality": "vector_master",
+      "size_px": [
+        512,
+        512
+      ],
+      "source_size_px": [
+        512,
+        512
+      ],
+      "transparent": true,
+      "name": "Information",
+      "vector_path": "04_buttons/information.svg",
+      "action": "information"
+    },
+    {
+      "path": "05_floppy_disks/fugle.png",
+      "type": "floppy_disk",
+      "quality": "vector_master",
+      "size_px": [
+        1024,
+        1024
+      ],
+      "source_size_px": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "name": "Fugle",
+      "vector_path": "05_floppy_disks/fugle.svg",
+      "category": "fugle",
+      "reserved": false
+    },
+    {
+      "path": "05_floppy_disks/pattedyr.png",
+      "type": "floppy_disk",
+      "quality": "vector_master",
+      "size_px": [
+        1024,
+        1024
+      ],
+      "source_size_px": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "name": "Pattedyr",
+      "vector_path": "05_floppy_disks/pattedyr.svg",
+      "category": "pattedyr",
+      "reserved": false
+    },
+    {
+      "path": "05_floppy_disks/smaadyr.png",
+      "type": "floppy_disk",
+      "quality": "vector_master",
+      "size_px": [
+        1024,
+        1024
+      ],
+      "source_size_px": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "name": "Smådyr",
+      "vector_path": "05_floppy_disks/smaadyr.svg",
+      "category": "smaadyr",
+      "reserved": false
+    },
+    {
+      "path": "05_floppy_disks/vanddyr.png",
+      "type": "floppy_disk",
+      "quality": "vector_master",
+      "size_px": [
+        1024,
+        1024
+      ],
+      "source_size_px": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "name": "Vanddyr",
+      "vector_path": "05_floppy_disks/vanddyr.svg",
+      "category": "vanddyr",
+      "reserved": false
+    },
+    {
+      "path": "05_floppy_disks/alle_dyr.png",
+      "type": "floppy_disk",
+      "quality": "vector_master",
+      "size_px": [
+        1024,
+        1024
+      ],
+      "source_size_px": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "name": "Alle dyr",
+      "vector_path": "05_floppy_disks/alle_dyr.svg",
+      "category": "alle_dyr",
+      "reserved": false
+    },
+    {
+      "path": "05_floppy_disks/dyrelyde.png",
+      "type": "floppy_disk",
+      "quality": "vector_master",
+      "size_px": [
+        1024,
+        1024
+      ],
+      "source_size_px": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "name": "Dyrelyde",
+      "vector_path": "05_floppy_disks/dyrelyde.svg",
+      "category": "dyrelyde",
+      "reserved": false
+    },
+    {
+      "path": "05_floppy_disks/bogstaver.png",
+      "type": "floppy_disk",
+      "quality": "vector_master",
+      "size_px": [
+        1024,
+        1024
+      ],
+      "source_size_px": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "name": "Bogstaver",
+      "vector_path": "05_floppy_disks/bogstaver.svg",
+      "category": "bogstaver",
+      "reserved": true
+    },
+    {
+      "path": "05_floppy_disks/tal.png",
+      "type": "floppy_disk",
+      "quality": "vector_master",
+      "size_px": [
+        1024,
+        1024
+      ],
+      "source_size_px": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "name": "Tal",
+      "vector_path": "05_floppy_disks/tal.svg",
+      "category": "tal",
+      "reserved": true
+    },
+    {
+      "path": "06_feedback/rigtigt.png",
+      "type": "feedback",
+      "quality": "vector_master",
+      "size_px": [
+        1024,
+        1024
+      ],
+      "source_size_px": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "name": "Rigtigt!",
+      "vector_path": "06_feedback/rigtigt.svg",
+      "trigger": "rigtigt"
+    },
+    {
+      "path": "06_feedback/ikke_helt_rigtigt.png",
+      "type": "feedback",
+      "quality": "vector_master",
+      "size_px": [
+        1024,
+        1024
+      ],
+      "source_size_px": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "name": "Ikke helt rigtigt",
+      "vector_path": "06_feedback/ikke_helt_rigtigt.svg",
+      "trigger": "ikke_helt_rigtigt"
+    },
+    {
+      "path": "06_feedback/proev_igen.png",
+      "type": "feedback",
+      "quality": "vector_master",
+      "size_px": [
+        1024,
+        1024
+      ],
+      "source_size_px": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "name": "Prøv igen",
+      "vector_path": "06_feedback/proev_igen.svg",
+      "trigger": "proev_igen"
+    },
+    {
+      "path": "06_feedback/flot.png",
+      "type": "feedback",
+      "quality": "vector_master",
+      "size_px": [
+        1024,
+        1024
+      ],
+      "source_size_px": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "name": "Flot!",
+      "vector_path": "06_feedback/flot.svg",
+      "trigger": "flot"
+    },
+    {
+      "path": "06_feedback/super.png",
+      "type": "feedback",
+      "quality": "vector_master",
+      "size_px": [
+        1024,
+        1024
+      ],
+      "source_size_px": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "name": "Super!",
+      "vector_path": "06_feedback/super.svg",
+      "trigger": "super"
+    },
+    {
+      "path": "06_feedback/lyt_igen.png",
+      "type": "feedback",
+      "quality": "vector_master",
+      "size_px": [
+        1024,
+        1024
+      ],
+      "source_size_px": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "name": "Lyt igen",
+      "vector_path": "06_feedback/lyt_igen.svg",
+      "trigger": "lyt_igen"
+    },
+    {
+      "path": "02_animals/mammals/krondyr_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1092,
+        1135
+      ],
+      "source_size_px": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "species": "Krondyr",
+      "variant": "helfigur",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased cream sticker border, transparent padding; no upscaling",
+      "source_subject_touches_edge": false,
+      "runtime": "optimized/animals/mammals/krondyr_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/krondyr_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1249,
+        1414
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Krondyr",
+      "variant": "portraet",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, anti-aliased cream sticker border, transparent padding; no upscaling",
+      "source_subject_touches_edge": false,
+      "runtime": "optimized/animals/mammals/krondyr_portraet.webp"
+    },
+    {
+      "path": "02_animals/mammals/skovmus_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1945,
+        1029
+      ],
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "transparent": true,
+      "species": "Skovmus",
+      "variant": "helfigur",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected alpha foreground, 2px fringe, transparent padding; no resampling",
+      "source_subject_touches_edge": false,
+      "runtime": "optimized/animals/mammals/skovmus_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/skovmus_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1444,
+        1334
+      ],
+      "source_size_px": [
+        1312,
+        1199
+      ],
+      "transparent": true,
+      "species": "Skovmus",
+      "variant": "portraet",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected alpha foreground, 2px fringe, transparent padding; no resampling",
+      "source_subject_touches_edge": false,
+      "runtime": "optimized/animals/mammals/skovmus_portraet.webp"
+    },
+    {
+      "path": "02_animals/mammals/odder_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1335,
+        697
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Odder",
+      "variant": "helfigur",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected alpha foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/mammals/odder_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/odder_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1350,
+        1348
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Odder",
+      "variant": "portraet",
+      "category": "mammals",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected alpha foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/mammals/odder_portraet.webp"
+    },
+    {
+      "path": "02_animals/birds/knopsvane_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1268,
+        1307
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Knopsvane",
+      "variant": "helfigur",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected alpha foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/birds/knopsvane_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/knopsvane_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1240,
+        1366
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Knopsvane",
+      "variant": "portraet",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected alpha foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/birds/knopsvane_portraet.webp"
+    },
+    {
+      "path": "02_animals/birds/blishoene_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1371,
+        1143
+      ],
+      "source_size_px": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "species": "Blishøne",
+      "variant": "helfigur",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected alpha foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/birds/blishoene_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/blishoene_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1126,
+        1333
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "species": "Blishøne",
+      "variant": "portraet",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected alpha foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/birds/blishoene_portraet.webp"
+    },
+    {
+      "path": "02_animals/birds/fiskehejre_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1131,
+        1533
+      ],
+      "source_size_px": [
+        1086,
+        1448
+      ],
+      "transparent": true,
+      "species": "Fiskehejre",
+      "variant": "helfigur",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected alpha foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/birds/fiskehejre_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/fiskehejre_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1386,
+        1302
+      ],
+      "source_size_px": [
+        1312,
+        1199
+      ],
+      "transparent": true,
+      "species": "Fiskehejre",
+      "variant": "portraet",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected alpha foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/birds/fiskehejre_portraet.webp"
+    },
+    {
+      "path": "02_animals/birds/isfugl_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1234,
+        1127
+      ],
+      "source_size_px": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "species": "Isfugl",
+      "variant": "helfigur",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected alpha foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/birds/isfugl_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/isfugl_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1397,
+        1318
+      ],
+      "source_size_px": [
+        1312,
+        1199
+      ],
+      "transparent": true,
+      "species": "Isfugl",
+      "variant": "portraet",
+      "category": "birds",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected alpha foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/birds/isfugl_portraet.webp"
+    },
+    {
+      "path": "02_animals/insects/korsedderkop_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1478,
+        1169
+      ],
+      "source_size_px": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "species": "Korsedderkop",
+      "variant": "helfigur",
+      "category": "insects",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/insects/korsedderkop_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/korsedderkop_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1456,
+        1335
+      ],
+      "source_size_px": [
+        1312,
+        1199
+      ],
+      "transparent": true,
+      "species": "Korsedderkop",
+      "variant": "portraet",
+      "category": "insects",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/insects/korsedderkop_portraet.webp"
+    },
+    {
+      "path": "02_animals/insects/groen_loevgraeshoppe_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1963,
+        1076
+      ],
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "transparent": true,
+      "species": "Grøn løvgræshoppe",
+      "variant": "helfigur",
+      "category": "insects",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/insects/groen_loevgraeshoppe_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/groen_loevgraeshoppe_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1455,
+        1343
+      ],
+      "source_size_px": [
+        1312,
+        1199
+      ],
+      "transparent": true,
+      "species": "Grøn løvgræshoppe",
+      "variant": "portraet",
+      "category": "insects",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/insects/groen_loevgraeshoppe_portraet.webp"
+    },
+    {
+      "path": "02_animals/insects/regnorm_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        2406,
+        717
+      ],
+      "source_size_px": [
+        2172,
+        724
+      ],
+      "transparent": true,
+      "species": "Regnorm",
+      "variant": "helfigur",
+      "category": "insects",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/insects/regnorm_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/regnorm_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1664,
+        1015
+      ],
+      "source_size_px": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "species": "Regnorm",
+      "variant": "portraet",
+      "category": "insects",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/insects/regnorm_portraet.webp"
+    },
+    {
+      "path": "02_animals/amphibians_reptiles/lille_vandsalamander_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        2327,
+        824
+      ],
+      "source_size_px": [
+        2172,
+        724
+      ],
+      "transparent": true,
+      "species": "Lille vandsalamander",
+      "variant": "helfigur",
+      "category": "amphibians_reptiles",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/amphibians_reptiles/lille_vandsalamander_helfigur.webp"
+    },
+    {
+      "path": "02_animals/amphibians_reptiles/lille_vandsalamander_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1656,
+        1132
+      ],
+      "source_size_px": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "species": "Lille vandsalamander",
+      "variant": "portraet",
+      "category": "amphibians_reptiles",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/amphibians_reptiles/lille_vandsalamander_portraet.webp"
+    },
+    {
+      "path": "02_animals/fish/gedde_helfigur.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        2397,
+        812
+      ],
+      "source_size_px": [
+        2172,
+        724
+      ],
+      "transparent": true,
+      "species": "Gedde",
+      "variant": "helfigur",
+      "category": "fish",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/fish/gedde_helfigur.webp"
+    },
+    {
+      "path": "02_animals/fish/gedde_portraet.png",
+      "type": "animal",
+      "quality": "production_candidate",
+      "size_px": [
+        1692,
+        1162
+      ],
+      "source_size_px": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "species": "Gedde",
+      "variant": "portraet",
+      "category": "fish",
+      "needs_replacement": false,
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "alpha_cleanup": "largest connected foreground, 2px fringe, transparent padding; no resampling",
+      "runtime": "optimized/animals/fish/gedde_portraet.webp"
+    }
+  ],
+  "v02_delta": {
+    "version": "0.2-partial-batch13",
+    "missing_required_paths": [
+      "02_animals/birds/husskade_portraet.png",
+      "02_animals/mammals/krondyr_helfigur.png",
+      "02_animals/mammals/krondyr_portraet.png"
+    ],
+    "optional_backgrounds": [
+      "03_backgrounds/marken.png",
+      "03_backgrounds/kysten.png",
+      "03_backgrounds/heden.png",
+      "03_backgrounds/naturen_om_natten.png"
+    ],
+    "review_notes": [
+      "Husskade portrait rejected: incorrect white cheek patch.",
+      "Hare ear-tip markings should be reviewed.",
+      "No zoological expert approval.",
+      "No upscaling; transparent canvas padding only.",
+      "Batch 5: six individual native-resolution mammal illustrations; alpha cleaned and consistent cream outline added in export. Visual and zoological review still advised.",
+      "Batch 6–7: nine additional files; red deer drafts withheld because exact twelve-tine anatomy has not been verified. Repeated unwanted deer sheets rejected. Harbor seal and wood mouse species features require specialist review.",
+      "Batch 8: five bird illustrations processed from existing originals; no resampling. Red deer remains excluded pending exact antler verification.",
+      "Batch 9: six insect illustrations from latest accepted originals; red deer remains excluded; no new generation, no resampling. Zoological expert review outstanding.",
+      "Batch 10 recovered from six original standalone illustrations; incomplete draft archive not used. Batch 11 adds six standalone illustrations. Red deer remains excluded. No new generation, no resampling. Zoological expert review outstanding. Grasshopper, worm and frog portrait framing follows original artwork.",
+      "Batch 12: six standalone snog, lille vandsalamander and gedde illustrations, including newly generated newt full-body. Alpha cleaned, existing cream borders retained; no resampling. Zoological review outstanding.",
+      "Batch 13: four full-scene opaque backgrounds; native 1671–1672 x 941 px, upscaled using Lanczos to 1920 x 1080; no new generation during packaging. Existing animal PNG bytes unchanged."
+    ]
+  }
+}
