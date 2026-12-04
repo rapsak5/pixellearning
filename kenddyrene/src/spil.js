@@ -384,7 +384,7 @@
 
   // Startskaermen: nogle af spillets dyr rundt om startknappen. Kun aktive dyr med billede kommer med.
   // [id, vend]: vend = spejlvend, saa dyret kigger ind mod knappen.
-  var STARTDYR = [['krondyr', 0], ['raev', 0], ['musvit', 0], ['egern', 1], ['pindsvin', 1], ['blaamejse', 1], ['hare', 1]];
+  var STARTDYR = [['graevling', 0], ['raev', 0], ['musvit', 0], ['egern', 1], ['pindsvin', 1], ['blaamejse', 1], ['hare', 1]];
   function bygStartdyr() {
     $('startdyr').innerHTML = STARTDYR.filter(function (r) { return dyr(r[0]); }).map(function (r) {
       var d = dyr(r[0]);

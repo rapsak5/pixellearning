@@ -53,13 +53,14 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   const data = await pg.evaluate(() => ({ dyr: KD.DYR.map(d => ({ id: d.id, hel: d.hel, por: d.portraet, lev: d.levesteder, disk: d.disketter })), sted: Object.keys(KD.LEVESTEDER) }));
   const reg = await pg.evaluate(() => KD.ARTER.map(d => ({ id: d.id, aktiv: d.aktiv, grafik: d.grafik, afventer: !!d.afventer })));
   tjek('37 arter i registret', reg.length === 37, String(reg.length));
-  tjek('26 aktive arter', data.dyr.length === 26, String(data.dyr.length));
+  tjek('25 aktive arter (krondyret holdt ude)', data.dyr.length === 25, String(data.dyr.length));
   tjek('unikke id', new Set(reg.map(d => d.id)).size === 37);
-  tjek('krondyr og skovmus er aktive', ['krondyr', 'skovmus'].every(id => data.dyr.some(d => d.id === id)));
+  tjek('skovmus er aktiv', data.dyr.some(d => d.id === 'skovmus'));
+  tjek('krondyret er holdt ude (gevir under faktatjek)', !data.dyr.some(d => d.id === 'krondyr'));
   tjek('planlagte arter uden billeder er ikke aktive', reg.filter(d => !d.grafik).map(d => d.id).sort().join() === 'blishoene,fiskehejre,gedde,groen_loevgraeshoppe,isfugl,knopsvane,korsedderkop,lille_vandsalamander,odder,regnorm');
   tjek('stenhumlen venter paa ny tegning', reg.find(d => d.id === 'stenhumle').afventer && !reg.find(d => d.id === 'stenhumle').aktiv);
   tjek('scenerne har kun aktive dyr', await pg.evaluate(() => Object.keys(KD.SCENER).every(k => KD.SCENER[k].dyr.every(p => KD.DYR.some(d => d.id === p[0])))));
-  tjek('pattedyrscenen har 9 dyr', await pg.evaluate(() => KD.SCENER.pattedyr.dyr.length) === 9);
+  tjek('pattedyrscenen har 8 dyr (krondyret holdt ude)', await pg.evaluate(() => KD.SCENER.pattedyr.dyr.length) === 8);
   tjek('to billeder pr. art', data.dyr.every(d => png.includes(d.hel) && png.includes(d.por)));
   tjek('levesteder har baggrund', data.dyr.every(d => d.lev.length && d.lev.every(l => data.sted.includes(l) && png.includes('03_backgrounds/' + l + '.png'))));
 
@@ -386,9 +387,10 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
     }
     await ventPaa(pg, () => KD.S.status === 'SUMMARY'); await pg.click('#igen'); await vent(40);
   }
-  tjek('krondyr og skovmus vises i opgaverne', await pg.evaluate(() => KD.pulje('pattedyr').some(d => d.id === 'krondyr') && KD.pulje('pattedyr').some(d => d.id === 'skovmus')));
-  tjek('krondyr og skovmus kan spoerges efter (har Isabella-lyd)', await pg.evaluate(() => KD.kanSpoerges(KD.dyr('krondyr')) && KD.kanSpoerges(KD.dyr('skovmus'))));
-  tjek('dyr uden Isabella-lyd spoerges der ikke efter', await pg.evaluate(() => { const g = KD.LYDFILER; KD.LYDFILER = Object.assign({}, g); delete KD.LYDFILER['voice/questions/find_krondyr.mp3']; const r = !KD.kanSpoerges(KD.dyr('krondyr')) && KD.kanSpoerges(KD.dyr('raev')); KD.LYDFILER = g; return r; }));
+  tjek('skovmus vises i opgaverne, krondyret ikke', await pg.evaluate(() => !KD.pulje('pattedyr').some(d => d.id === 'krondyr') && KD.pulje('pattedyr').some(d => d.id === 'skovmus') && !KD.pulje('alle_dyr').some(d => d.id === 'krondyr')));
+  tjek('krondyret er ikke paa startskaermen', await pg.evaluate(() => ![...document.querySelectorAll('#startdyr img')].some(i => /krondyr/.test(i.src))));
+  tjek('skovmus kan spoerges efter (har Isabella-lyd)', await pg.evaluate(() => KD.kanSpoerges(KD.dyr('skovmus'))));
+  tjek('dyr uden Isabella-lyd spoerges der ikke efter', await pg.evaluate(() => { const g = KD.LYDFILER; KD.LYDFILER = Object.assign({}, g); delete KD.LYDFILER['voice/questions/find_skovmus.mp3']; const r = !KD.kanSpoerges(KD.dyr('skovmus')) && KD.kanSpoerges(KD.dyr('raev')); KD.LYDFILER = g; return r; }));
   tjek('mange maal i pattedyr', maalene.size >= 5, [...maalene].join(','));
   const bil = await pg.evaluate(async () => {
     const imgs = [...document.querySelectorAll('.valg .dyr img')];
@@ -399,9 +401,9 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   tjek('nye tegninger faar ingen ekstra creme-kant', bil.filter(x => x.ny).every(x => (x.filter.match(/drop-shadow/g) || []).length === 1));
   tjek('billeder skaleres med contain', bil.every(x => x.fit === 'contain'));
   await pg.evaluate(() => { KD.S.status = 'WAIT'; }); await pg.click('#skift'); await vent(60);
-  await pg.click('.dyr[data-dyr="krondyr"]'); await vent(200);
+  await pg.click('.dyr[data-dyr="skovmus"]'); await vent(200);
   const kort = await pg.evaluate(() => { const k = document.getElementById('kortbillede'); return { src: k.getAttribute('src'), w: k.naturalWidth, ny: k.className }; });
-  tjek('Laer: krondyrets portraet vises', /krondyr_portraet\.webp$/.test(kort.src) && kort.w > 0 && kort.ny === 'ny', JSON.stringify(kort));
+  tjek('Laer: skovmusens portraet vises', /skovmus_portraet\.webp$/.test(kort.src) && kort.w > 0 && kort.ny === 'ny', JSON.stringify(kort));
   await pg.click('#kortknap'); await vent(30);
   await pg.click('.dyr[data-dyr="fasan"]').catch(() => {});
   await pg.click('#hjemknap'); await vent(30);

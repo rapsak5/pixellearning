@@ -161,8 +161,8 @@ h1{margin:0;font-weight:700;font-size:clamp(34px,9vmin,84px);line-height:1;color
 @keyframes vug{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1.2vmin) rotate(-1.5deg)}}
 .startkort{position:relative;z-index:2}
 /* paa tvaers: dyrene i siderne */
-.sd-krondyr{left:2%;bottom:3%;height:min(56vmin,28vw)}
-.sd-raev{left:17%;bottom:2%;height:min(27vmin,13.5vw)}
+.sd-graevling{left:1%;bottom:4%;height:min(26vmin,13vw)}
+.sd-raev{left:15%;bottom:2%;height:min(24vmin,12vw)}
 .sd-musvit{left:7%;top:7%;height:min(20vmin,10vw)}
 .sd-egern{right:17%;bottom:4%;height:min(30vmin,15vw)}
 .sd-pindsvin{right:2%;bottom:2%;height:min(24vmin,12vw)}
@@ -174,8 +174,8 @@ h1{margin:0;font-weight:700;font-size:clamp(34px,9vmin,84px);line-height:1;color
   .sd-blaamejse{right:6%;top:2%;height:10vmax}
   .sd-hare{left:6%;top:17%;height:11vmax;right:auto;bottom:auto}
   .sd-egern{right:4%;top:15%;height:12vmax;bottom:auto}
-  .sd-krondyr{left:-1%;bottom:2%;height:24vmax}
-  .sd-raev{left:auto;right:28%;bottom:1%;height:10vmax}
+  .sd-graevling{left:3%;bottom:2%;height:11vmax}
+  .sd-raev{left:auto;right:30%;bottom:1%;height:11vmax}
   .sd-pindsvin{right:2%;bottom:2%;height:9vmax}
 }
 @media (prefers-reduced-motion:reduce){.startdyr img{animation:none}}

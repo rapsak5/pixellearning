@@ -21,6 +21,8 @@ var KD_STR = {
 // Arter med en kendt fejl i den gamle tegning: med igen, naar en ny produktionskandidat er leveret.
 var KD_NYE = ['krondyr', 'skovmus', 'odder', 'knopsvane', 'blishoene', 'fiskehejre', 'isfugl', 'korsedderkop', 'groen_loevgraeshoppe', 'regnorm', 'lille_vandsalamander', 'gedde'];
 var KD_AFVENTER = { stenhumle: 'v0.1-tegningen har gule baand og ligner en anden humleart' };
+// Holdt ude af spillet uanset tegningens kvalitet, til Kasper har godkendt en ny tegning. Fjern linjen, naar den nye tegning er bygget ind.
+var KD_HOLDT = { krondyr: '4/12: geviret er for meget (for mange ender, ingen tydelig krone). Afventer faktatjek og ny tegning' };
 
 KD.ARTER = [
   ['fasan', 'Fasan', 'fasanen', 'en fasan', 'Phasianus colchicus', 'birds', ['fugle'], ['marken', 'blomsterengen']],
@@ -71,6 +73,7 @@ KD.ARTER = [
     dyrelyd: null,          // kun aegte optagelser med licens paa plads
     zoologi: false,
     afventer: KD_AFVENTER[r[0]] || null,
+    holdt: KD_HOLDT[r[0]] || null,
     planlagt: KD_NYE.indexOf(r[0]) > -1   // ny art i v0.2-planen
   };
 });
@@ -84,7 +87,7 @@ KD.nyGrafik = function (sti) { return KD.kvalitet(sti) === 'production_candidate
 KD.ARTER.forEach(function (d) {
   d.grafik = KD.findesBillede(d.hel) && KD.findesBillede(d.portraet) && !(KD.GRAFIK === null && d.planlagt);
   if (d.afventer && KD.nyGrafik(d.hel) && KD.nyGrafik(d.portraet)) d.afventer = null;   // ny tegning er kommet
-  d.aktiv = d.grafik && !d.afventer;
+  d.aktiv = d.grafik && !d.afventer && !d.holdt;
 });
 KD.DYR = KD.ARTER.filter(function (d) { return d.aktiv; });
 
