@@ -545,13 +545,14 @@
           if (!fromBook) ui.text(ctx, KG.W / 2, top - 44, L.phase === 'right' ? 'Rigtigt!' : 'Ikke helt. Nu ved du det', 46, { fill: L.phase === 'right' ? COL.green : COL.soft, weight: 700 });
           KG.lines(ctx, KG.W / 2, top + (fromBook ? 0 : 50), card.fakta, 44, pw - 360, { fill: COL.ink, weight: 600 });
         }
-        const cw = 400, gap = 50, x0 = (KG.W - (n * cw + (n - 1) * gap)) / 2, cy = py + 280, ch = 400;
+        /* 0.2c: to, tre eller fire svar. Ja eller nej får store kort med flueben og kryds */
+        const cw = n >= 4 ? 330 : n === 2 ? 440 : 400, gap = n >= 4 ? 34 : n === 2 ? 120 : 50, x0 = (KG.W - (n * cw + (n - 1) * gap)) / 2, cy = py + 280, ch = 400, aw = n >= 4 ? 230 : 260;
         card.svar.forEach((a, i) => {
           const x = x0 + i * (cw + gap), right = i === card.rigtig, shown = L.phase !== 'ask';
           const shake = L.phase === 'wrong' && i === L.pick ? Math.sin((KG.time - L.at) * 40) * Math.max(0, 1 - (KG.time - L.at) * 2.5) * 14 : 0;
           ctx.save(); if (shown && !right) ctx.globalAlpha *= 0.45;
           ui.card(ctx, x + shake, cy, cw, ch, { selected: shown && right, green: shown && right });
-          art(ctx, a.art, x + cw / 2 + shake, cy + 160, 260, 240);
+          art(ctx, a.art, x + cw / 2 + shake, cy + 160, card.type === 'janej' ? 200 : aw, card.type === 'janej' ? 200 : 240);
           KG.lines(ctx, x + cw / 2 + shake, cy + 334, a.t || '', 40, cw - 30, { fill: COL.ink, weight: 600 });
           ctx.restore();
           if (!shown) KG.Z(x, cy, cw, ch, () => L.answer(i), 'svar' + i);
@@ -566,7 +567,7 @@
         FX.draw(ctx);
       },
       update(dt) { if (KG.scr !== 'gaard') FX.update(dt); },
-      key(k) { if (L.phase === 'ask' && k >= '1' && k <= '3') L.answer(+k - 1); else if (L.phase !== 'ask' && (k === 'Enter' || k === ' ' || k === 'Escape')) L.done(); }
+      key(k) { if (L.phase === 'ask' && k >= '1' && k <= String(card.svar.length)) L.answer(+k - 1); else if (L.phase !== 'ask' && (k === 'Enter' || k === ' ' || k === 'Escape')) L.done(); }
     };
     return L;
   };

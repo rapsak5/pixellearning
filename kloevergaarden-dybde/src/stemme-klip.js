@@ -599,5 +599,237 @@ window.STEMME_KLIP = [
 [
 "kg150.mp3",
 "Sådan passer man en økologisk gård. Kom med ud og se kortet!"
+],
+[
+"kg151.mp3",
+"Koen tygger sin mad to gange. Passer det? Ja eller nej?"
+],
+[
+"kg152.mp3",
+"Koen sluger græsset, sender det op igen og tygger en gang til. Det hedder at tygge drøv."
+],
+[
+"kg153.mp3",
+"En høne kan lægge æg, selv om der ingen hane er. Passer det? Ja eller nej?"
+],
+[
+"kg154.mp3",
+"Hønen lægger æg uden hane. Men så kommer der ingen kyllinger ud af æggene."
+],
+[
+"kg155.mp3",
+"Regnormen har øjne. Passer det? Ja eller nej?"
+],
+[
+"kg156.mp3",
+"Regnormen har ingen øjne. Den mærker lyset med huden."
+],
+[
+"kg157.mp3",
+"Gulerødder vokser på træer. Passer det? Ja eller nej?"
+],
+[
+"kg158.mp3",
+"Guleroden er en rod. Den vokser nede i jorden."
+],
+[
+"kg159.mp3",
+"Kartofler vokser nede i jorden. Passer det? Ja eller nej?"
+],
+[
+"kg160.mp3",
+"Kartoflerne vokser under jorden. Bonden graver dem op, når toppen er visnet."
+],
+[
+"kg161.mp3",
+"Mariehønen spiser bladlus. Passer det? Ja eller nej?"
+],
+[
+"kg162.mp3",
+"Mariehønen og dens larver spiser bladlus. Det hjælper planterne."
+],
+[
+"kg163.mp3",
+"Grisen sveder, når den har det varmt. Passer det? Ja eller nej?"
+],
+[
+"kg164.mp3",
+"Grisen kan næsten ikke svede. Derfor ruller den sig i mudder for at blive kølet af."
+],
+[
+"kg165.mp3",
+"Æbletræet blomstrer om efteråret. Passer det? Ja eller nej?"
+],
+[
+"kg166.mp3",
+"Æbletræet blomstrer om foråret. Æblerne bliver modne sidst på sommeren og om efteråret."
+],
+[
+"kg167.mp3",
+"Anden har vandtætte fjer. Passer det? Ja eller nej?"
+],
+[
+"kg168.mp3",
+"Anden smører fjerene med fedt fra en kirtel ved halen. Så preller vandet af."
+],
+[
+"kg169.mp3",
+"En sommerfugl starter livet som en larve. Passer det? Ja eller nej?"
+],
+[
+"kg170.mp3",
+"Først et æg, så en larve, så en puppe. Til sidst kommer sommerfuglen ud."
+],
+[
+"kg171.mp3",
+"Hønseæg er altid hvide. Passer det? Ja eller nej?"
+],
+[
+"kg172.mp3",
+"Hønseæg kan være hvide eller brune. Det kommer an på, hvilken slags høne det er."
+],
+[
+"kg173.mp3",
+"Fårets uld bliver ved med at vokse. Passer det? Ja eller nej?"
+],
+[
+"kg174.mp3",
+"Ulden vokser hele tiden. Derfor bliver fårene klippet, typisk en gang om året."
+],
+[
+"kg175.mp3",
+"Bierne laver honning af blomsternes saft. Passer det? Ja eller nej?"
+],
+[
+"kg176.mp3",
+"Bierne suger nektar fra blomsterne og laver den om til honning i bistadet."
+],
+[
+"kg177.mp3",
+"Hvem giver os uld? Fåret, koen eller hønen?"
+],
+[
+"kg178.mp3",
+"Ulden kommer fra fåret. Den bliver til garn og varme trøjer."
+],
+[
+"kg179.mp3",
+"Hvem giver os mælk? Hønen, koen eller bien?"
+],
+[
+"kg180.mp3",
+"Koen giver mælk, når den har fået en kalv. Af mælken laver man smør og ost."
+],
+[
+"kg181.mp3",
+"Hvad bliver mel lavet af? Korn, æbler eller kartofler?"
+],
+[
+"kg182.mp3",
+"Mel er malet korn, som hvede eller spelt. Af mel bager man brød."
+],
+[
+"kg183.mp3",
+"Hvad laver man most af? Kål, æbler eller løg?"
+],
+[
+"kg184.mp3",
+"Most er presset saft af frugt. Her på gården laver vi most af æbler."
+],
+[
+"kg185.mp3",
+"Hvad laver man ost af? Æg, honning eller mælk?"
+],
+[
+"kg186.mp3",
+"Ost bliver lavet af mælk. Mælken bliver tyk, og så bliver den presset og lagret."
+],
+[
+"kg187.mp3",
+"Hvor finder bien sin mad? I blomsterne, i sneen eller i svampene?"
+],
+[
+"kg188.mp3",
+"Bien henter nektar og blomsterstøv i blomsterne. Derfor er mange blomster godt for bierne."
+],
+[
+"kg189.mp3",
+"Hvem bor i insekthotellet? Små insekter, køer eller grise?"
+],
+[
+"kg190.mp3",
+"Insekthotellet giver små insekter som mariehøns og vilde bier et sted at bo."
+],
+[
+"kg191.mp3",
+"Hvilket korn er klar til høst? Det lille, det grønne eller det gule?"
+],
+[
+"kg192.mp3",
+"Kornet er klar til høst, når det er gult og tørt."
+],
+[
+"kg193.mp3",
+"Hvad spiser høns gerne? Korn, mønter eller snemænd?"
+],
+[
+"kg194.mp3",
+"Høns spiser korn, frø, græs og små kryb, de finder i jorden."
+],
+[
+"kg195.mp3",
+"Hvad er godt for jorden? Kompost, mønter eller snemænd?"
+],
+[
+"kg196.mp3",
+"Kompost er rådne planterester. Det giver næring til jorden og mad til regnormene."
+],
+[
+"kg197.mp3",
+"Find den, der ikke er et dyr."
+],
+[
+"kg198.mp3",
+"Kartoflen er en plante. Koen, grisen og fåret er dyr."
+],
+[
+"kg199.mp3",
+"Hvad vokser på et træ?"
+],
+[
+"kg200.mp3",
+"Æbler vokser på æbletræer. Gulerødder, kartofler og løg vokser i jorden."
+],
+[
+"kg201.mp3",
+"Find den, der ikke er et insekt."
+],
+[
+"kg202.mp3",
+"Regnormen er ikke et insekt. Insekter har seks ben, og regnormen har slet ingen ben."
+],
+[
+"kg203.mp3",
+"Hvem siger muh?"
+],
+[
+"kg204.mp3",
+"Koen siger muh. Grisen siger øf, anden siger rap, og fåret siger mæh."
+],
+[
+"kg205.mp3",
+"Hvem lægger æg?"
+],
+[
+"kg206.mp3",
+"Hønen lægger æg. Køer, grise og får føder levende unger."
+],
+[
+"kg207.mp3",
+"Find den, der ikke er et bær."
+],
+[
+"kg208.mp3",
+"Kålen er en grøntsag. Ribs, solbær og hindbær vokser på buske i frugthaven."
 ]
 ];

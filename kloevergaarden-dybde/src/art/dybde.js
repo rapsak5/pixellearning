@@ -30,10 +30,12 @@
 
   /* individuelle justeringer pr. fil. f ganges på bredden, dx og dy flytter (flise-enheder, + er højre og ned) */
   var JUSTER = {
-    bygning_stuehus: { f: 0.78, dy: -16 }, bygning_lade: { f: 0.78, dy: -12 }, bygning_vaerksted: { f: 1.0 }, bygning_hoensehus: { f: 0.95 },
+    bygning_stuehus: { f: 0.64, dy: -12 }, bygning_silo_1: { f: 0.8 }, bygning_silo_2: { f: 0.8 }, bygning_silo_3: { f: 0.8 }, bygning_silo_4: { f: 0.8 }, bygning_lade: { f: 0.62, dy: -8 }, bygning_vaerksted: { f: 1.0 }, bygning_hoensehus: { f: 0.95 },
     bygning_grisehytte: { f: 1 }, bygning_faareshelter: { f: 1 },
     /* 0.2: hønsene var for små ved siden af koen og bien (Kaspers feedback 4/12) */
-    dyr_hoene_brun: { f: 1.45 }, dyr_hoene_hvid: { f: 1.45 }, dyr_hoene_sort: { f: 1.45 }, jul_hoene: { f: 1.45 },
+    /* 0.2c: quizzen fylder nu sin kasse selv, så hønsene har normal størrelse på gården igen */
+    dyr_hoene_brun: { f: 0.6 }, dyr_hoene_hvid: { f: 0.6 }, dyr_hoene_sort: { f: 0.6 }, dyr_hoene_spiser: { f: 0.6 }, jul_hoene: { f: 0.5 },
+    dyr_ko_sortbroget: { f: 0.85 }, dyr_ko_roed: { f: 0.85 }, dyr_ko_ligger: { f: 0.85 }, jul_ko: { f: 0.78 }, dyr_gris_1: { f: 0.85 }, dyr_gris_mudder: { f: 0.85 }, jul_gris: { f: 0.8 },
     hus_moelle: { f: 1.05 }, hus_bageri: { f: 1.0 }, hus_mosteri: { f: 1.0 }, hus_mejeri: { f: 1.0 },
     trae_aeble_roed: { f: 0.86 }, trae_aeble_gul: { f: 0.86 },
     afgroede: { f: 1.15 }
@@ -130,6 +132,9 @@
       }
       /* dybde 0.2: hegn_stykke er ét stykke hegn, men motoren tegner lange hegn i ét stykke. Den gamle tegning bruges */
       case 'fence': return null;
+      /* 0.2c: Geminis hegnstykke. Ét stykke er en halv flise langt. Ankeret er den høje stolpes fod (650, 455 i masteren).
+         dir 'y' går ned mod venstre (som billedet), dir 'x' ned mod højre (spejlet) */
+      case 'hegnstk': return { filer: ['hegn_stykke'], egen: { w: 20, h: 24, ax: 10, ay: 20 }, anker: [650, 455], skala: 21 / 530, spejl: p.dir === 'x', slags: 'hegn' };
       case 'pond': return { filer: ['soe'], slags: 'flad' };
       case 'duck': return { filer: ['dyr_and_soe'], slags: 'staa', lille: true };
       case 'hen': {
@@ -153,7 +158,7 @@
         if (jul && L.fig === 'figur_1' && D.har('jul_figur_1')) L = { fig: 'jul_figur_1', vinker: 'jul_figur_1' };
         var ff = p.wave && L.vinker ? L.vinker : L.fig;
         return name === 'farmer'
-          ? { filer: [ff, L.fig], egen: { w: 70, h: 135, ax: 35, ay: 131 }, fitH: 1, slags: 'staa', lille: true }
+          ? { filer: [ff, L.fig], egen: { w: 58, h: 112, ax: 29, ay: 109 }, fitH: 1, slags: 'staa', lille: true }
           : { filer: [L.fig], egen: { w: 60, h: 60, ax: 30, ay: 56 }, fitH: 1, slags: 'ikon' };
       }
       case 'snowman': return { filer: ['snemand'], slags: 'ikon' };
@@ -221,7 +226,9 @@
   /* ---------- png-sprite: den synlige del lægges på den gamle tegnings plads ---------- */
   function pngSprite(fil, m, name, p, o) {
     var e = G.filer[fil], bb = e.bb, W = e.w, H = e.h, s, ax, ay;
-    if (m.slags === 'ikon') {
+    if (m.anker) {
+      s = m.skala * (e.w / 771) * J(fil, 'f'); ax = m.anker[0] * s; ay = m.anker[1] * s;
+    } else     if (m.slags === 'ikon') {
       /* ikoner: den synlige del fylder den gamle tegnings kasse (samme højde eller bredde) og står i midten */
       var iw = bb[2] - bb[0], ih = bb[3] - bb[1], ib = m.egen || o;
       /* fyld: tegnet i en kasse (quiz, knap, lade), så fylder figuren kassen uanset sin størrelse ude på gården */
