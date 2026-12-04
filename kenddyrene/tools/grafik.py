@@ -82,6 +82,17 @@ def optimer():
                 post['run'] = rel
             else:
                 a.pop('runtime', None)
+        elif p.startswith('03_backgrounds/'):
+            # Baggrunde vises sloeret bag dyrene: WebP i 1280 x 720 er rigeligt (PNG-masteren er 1920 x 1080 og ca. 4 MB)
+            im = Image.open(os.path.join(ASSETS, p))
+            if im.size[0] > 1280:
+                rel = 'optimized/backgrounds/' + os.path.basename(p).rsplit('.', 1)[0] + '.webp'
+                ud = os.path.join(ASSETS, rel)
+                if not os.path.exists(ud) or os.path.getmtime(ud) < os.path.getmtime(os.path.join(ASSETS, p)):
+                    os.makedirs(os.path.dirname(ud), exist_ok=True)
+                    im.convert('RGB').resize((1280, round(1280 * im.size[1] / im.size[0])), Image.LANCZOS).save(ud, 'WEBP', quality=80, method=6)
+                a['runtime'] = rel
+                post['run'] = rel
         grafik[p] = post
     json.dump(man, open(MAN, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     with open(os.path.join(ASSETS, 'grafik.js'), 'w', encoding='utf-8') as f:

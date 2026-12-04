@@ -58,7 +58,10 @@
 
   function baggrund(levested) {
     var bg = $('bg');
-    if (levested) { bg.style.backgroundImage = 'url(' + KD.ASSETS + '03_backgrounds/' + levested + '.png)'; bg.classList.add('billede'); }
+    if (levested) {
+      var g = KD.GRAFIK && KD.GRAFIK['03_backgrounds/' + levested + '.png'];   // v0.2-baggrunde har en WebP til visning
+      bg.style.backgroundImage = 'url(' + KD.ASSETS + (g && g.run ? g.run : '03_backgrounds/' + levested + '.png') + ')'; bg.classList.add('billede');
+    }
     else { bg.style.backgroundImage = ''; bg.classList.remove('billede'); }
   }
 

@@ -1,8 +1,18 @@
-# Kend Dyrene (prototype v0.4)
+# Kend Dyrene (v0.6)
 
 Et lyttespil for børn på cirka 2 til 5 år. Barnet vælger en diskette, hører "Find rødhalsen" og trykker på dyret. Bygget 3. december 2026 ud fra `Kend_Dyrene_Claude_overleveringsrapport.md` og grafikpakken `Kend_Dyrene_88_assets_prototype.zip` (ChatGPT).
 
 **Det er en prototype.** Ingen dyr er fagligt gennemgået, og ingen har lyttet lydfilerne igennem.
+
+
+## v0.6: hele v0.2-pakken fra ChatGPT og live (4/12 2026)
+
+* Kilder: batch 11 (kumulativ, 55 PNG), batch 12 (snog, lille vandsalamander, gedde), batch 13 (fire baggrunde) og batch 14 (husskadens portraet), flettet i den raekkefoelge med `tools/grafik.py`. 68 v0.2-tegninger i manifestet.
+* Baggrunde: haven, boegeskoven, blomsterengen og soeen er nye malede baggrunde (1920 x 1080 PNG som master). `tools/grafik.py` laver en WebP i 1280 x 720 til visning (`assets/optimized/backgrounds/`), og `baggrund()` i `spil.js` bruger den.
+* 11 nye arter i spillet: odder, knopsvane, blishoene, fiskehejre, isfugl, korsedderkop, groen loevgraeshoppe, regnorm, lille vandsalamander og gedde, plus stenhumlen med ny tegning. 36 aktive arter. Krondyret er stadig holdt ude (`KD_HOLDT`).
+* Lyd: 90 nye filer (Isabella, Jane, Irene), lavet med ElevenLabs med tidsstempler og klippet pr. replik. Tysk: "Finde das Gruene Heupferd" (akkusativ rettet).
+* Scener: soeen har nu 10 dyr, blomsterengen 10. Vandfuglene staar ikke i havens fuglescene.
+* Test: `test_flow.cjs` 344 af 344 groenne.
 
 ## v0.4: ny grafik fra ChatGPT (batch 6, 3/12 2026)
 

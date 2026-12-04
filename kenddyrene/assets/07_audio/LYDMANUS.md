@@ -50,6 +50,16 @@ Ingen har lyttet filerne igennem endnu.
 * **voice/questions/find_snog.mp3** Find snogen.
 * **voice/questions/find_krondyr.mp3** Find krondyret.
 * **voice/questions/find_skovmus.mp3** Find skovmusen.
+* **voice/questions/find_odder.mp3** Find odderen.
+* **voice/questions/find_knopsvane.mp3** Find knopsvanen.
+* **voice/questions/find_blishoene.mp3** Find blishønen.
+* **voice/questions/find_fiskehejre.mp3** Find fiskehejren.
+* **voice/questions/find_isfugl.mp3** Find isfuglen.
+* **voice/questions/find_korsedderkop.mp3** Find korsedderkoppen.
+* **voice/questions/find_groen_loevgraeshoppe.mp3** Find den grønne løvgræshoppe.
+* **voice/questions/find_regnorm.mp3** Find regnormen.
+* **voice/questions/find_lille_vandsalamander.mp3** Find den lille vandsalamander.
+* **voice/questions/find_gedde.mp3** Find gedden.
 * **voice/correct/correct_fasan.mp3** Ja, det er rigtigt! Det er en fasan.
 * **voice/correct/correct_ringdue.mp3** Ja, det er rigtigt! Det er en ringdue.
 * **voice/correct/correct_solsort.mp3** Ja, det er rigtigt! Det er en solsort.
@@ -77,6 +87,16 @@ Ingen har lyttet filerne igennem endnu.
 * **voice/correct/correct_snog.mp3** Ja, det er rigtigt! Det er en snog.
 * **voice/correct/correct_krondyr.mp3** Ja, det er rigtigt! Det er et krondyr.
 * **voice/correct/correct_skovmus.mp3** Ja, det er rigtigt! Det er en skovmus.
+* **voice/correct/correct_odder.mp3** Ja, det er rigtigt! Det er en odder.
+* **voice/correct/correct_knopsvane.mp3** Ja, det er rigtigt! Det er en knopsvane.
+* **voice/correct/correct_blishoene.mp3** Ja, det er rigtigt! Det er en blishøne.
+* **voice/correct/correct_fiskehejre.mp3** Ja, det er rigtigt! Det er en fiskehejre.
+* **voice/correct/correct_isfugl.mp3** Ja, det er rigtigt! Det er en isfugl.
+* **voice/correct/correct_korsedderkop.mp3** Ja, det er rigtigt! Det er en korsedderkop.
+* **voice/correct/correct_groen_loevgraeshoppe.mp3** Ja, det er rigtigt! Det er en grøn løvgræshoppe.
+* **voice/correct/correct_regnorm.mp3** Ja, det er rigtigt! Det er en regnorm.
+* **voice/correct/correct_lille_vandsalamander.mp3** Ja, det er rigtigt! Det er en lille vandsalamander.
+* **voice/correct/correct_gedde.mp3** Ja, det er rigtigt! Det er en gedde.
 * **voice/names/fasan.mp3** Fasan.
 * **voice/names/ringdue.mp3** Ringdue.
 * **voice/names/solsort.mp3** Solsort.
@@ -104,6 +124,16 @@ Ingen har lyttet filerne igennem endnu.
 * **voice/names/snog.mp3** Snog.
 * **voice/names/krondyr.mp3** Krondyr.
 * **voice/names/skovmus.mp3** Skovmus.
+* **voice/names/odder.mp3** Odder.
+* **voice/names/knopsvane.mp3** Knopsvane.
+* **voice/names/blishoene.mp3** Blishøne.
+* **voice/names/fiskehejre.mp3** Fiskehejre.
+* **voice/names/isfugl.mp3** Isfugl.
+* **voice/names/korsedderkop.mp3** Korsedderkop.
+* **voice/names/groen_loevgraeshoppe.mp3** Grøn løvgræshoppe.
+* **voice/names/regnorm.mp3** Regnorm.
+* **voice/names/lille_vandsalamander.mp3** Lille vandsalamander.
+* **voice/names/gedde.mp3** Gedde.
 
 ## English
 
@@ -147,6 +177,16 @@ Ingen har lyttet filerne igennem endnu.
 * **en/voice/questions/find_snog.mp3** Find the grass snake.
 * **en/voice/questions/find_krondyr.mp3** Find the red deer.
 * **en/voice/questions/find_skovmus.mp3** Find the wood mouse.
+* **en/voice/questions/find_odder.mp3** Find the otter.
+* **en/voice/questions/find_knopsvane.mp3** Find the mute swan.
+* **en/voice/questions/find_blishoene.mp3** Find the coot.
+* **en/voice/questions/find_fiskehejre.mp3** Find the grey heron.
+* **en/voice/questions/find_isfugl.mp3** Find the kingfisher.
+* **en/voice/questions/find_korsedderkop.mp3** Find the garden spider.
+* **en/voice/questions/find_groen_loevgraeshoppe.mp3** Find the great green bush-cricket.
+* **en/voice/questions/find_regnorm.mp3** Find the earthworm.
+* **en/voice/questions/find_lille_vandsalamander.mp3** Find the smooth newt.
+* **en/voice/questions/find_gedde.mp3** Find the pike.
 * **en/voice/correct/correct_fasan.mp3** Yes, that's right! It's a pheasant.
 * **en/voice/correct/correct_ringdue.mp3** Yes, that's right! It's a wood pigeon.
 * **en/voice/correct/correct_solsort.mp3** Yes, that's right! It's a blackbird.
@@ -174,6 +214,16 @@ Ingen har lyttet filerne igennem endnu.
 * **en/voice/correct/correct_snog.mp3** Yes, that's right! It's a grass snake.
 * **en/voice/correct/correct_krondyr.mp3** Yes, that's right! It's a red deer.
 * **en/voice/correct/correct_skovmus.mp3** Yes, that's right! It's a wood mouse.
+* **en/voice/correct/correct_odder.mp3** Yes, that's right! It's an otter.
+* **en/voice/correct/correct_knopsvane.mp3** Yes, that's right! It's a mute swan.
+* **en/voice/correct/correct_blishoene.mp3** Yes, that's right! It's a coot.
+* **en/voice/correct/correct_fiskehejre.mp3** Yes, that's right! It's a grey heron.
+* **en/voice/correct/correct_isfugl.mp3** Yes, that's right! It's a kingfisher.
+* **en/voice/correct/correct_korsedderkop.mp3** Yes, that's right! It's a garden spider.
+* **en/voice/correct/correct_groen_loevgraeshoppe.mp3** Yes, that's right! It's a great green bush-cricket.
+* **en/voice/correct/correct_regnorm.mp3** Yes, that's right! It's an earthworm.
+* **en/voice/correct/correct_lille_vandsalamander.mp3** Yes, that's right! It's a smooth newt.
+* **en/voice/correct/correct_gedde.mp3** Yes, that's right! It's a pike.
 * **en/voice/names/fasan.mp3** Pheasant.
 * **en/voice/names/ringdue.mp3** Wood pigeon.
 * **en/voice/names/solsort.mp3** Blackbird.
@@ -201,6 +251,16 @@ Ingen har lyttet filerne igennem endnu.
 * **en/voice/names/snog.mp3** Grass snake.
 * **en/voice/names/krondyr.mp3** Red deer.
 * **en/voice/names/skovmus.mp3** Wood mouse.
+* **en/voice/names/odder.mp3** Otter.
+* **en/voice/names/knopsvane.mp3** Mute swan.
+* **en/voice/names/blishoene.mp3** Coot.
+* **en/voice/names/fiskehejre.mp3** Grey heron.
+* **en/voice/names/isfugl.mp3** Kingfisher.
+* **en/voice/names/korsedderkop.mp3** Garden spider.
+* **en/voice/names/groen_loevgraeshoppe.mp3** Great green bush-cricket.
+* **en/voice/names/regnorm.mp3** Earthworm.
+* **en/voice/names/lille_vandsalamander.mp3** Smooth newt.
+* **en/voice/names/gedde.mp3** Pike.
 
 ## Deutsch
 
@@ -244,6 +304,16 @@ Ingen har lyttet filerne igennem endnu.
 * **de/voice/questions/find_snog.mp3** Finde die Ringelnatter.
 * **de/voice/questions/find_krondyr.mp3** Finde den Rothirsch.
 * **de/voice/questions/find_skovmus.mp3** Finde die Waldmaus.
+* **de/voice/questions/find_odder.mp3** Finde den Fischotter.
+* **de/voice/questions/find_knopsvane.mp3** Finde den Höckerschwan.
+* **de/voice/questions/find_blishoene.mp3** Finde das Blässhuhn.
+* **de/voice/questions/find_fiskehejre.mp3** Finde den Graureiher.
+* **de/voice/questions/find_isfugl.mp3** Finde den Eisvogel.
+* **de/voice/questions/find_korsedderkop.mp3** Finde die Gartenkreuzspinne.
+* **de/voice/questions/find_groen_loevgraeshoppe.mp3** Finde das Grüne Heupferd.
+* **de/voice/questions/find_regnorm.mp3** Finde den Regenwurm.
+* **de/voice/questions/find_lille_vandsalamander.mp3** Finde den Teichmolch.
+* **de/voice/questions/find_gedde.mp3** Finde den Hecht.
 * **de/voice/correct/correct_fasan.mp3** Ja, richtig! Das ist ein Fasan.
 * **de/voice/correct/correct_ringdue.mp3** Ja, richtig! Das ist eine Ringeltaube.
 * **de/voice/correct/correct_solsort.mp3** Ja, richtig! Das ist eine Amsel.
@@ -271,6 +341,16 @@ Ingen har lyttet filerne igennem endnu.
 * **de/voice/correct/correct_snog.mp3** Ja, richtig! Das ist eine Ringelnatter.
 * **de/voice/correct/correct_krondyr.mp3** Ja, richtig! Das ist ein Rothirsch.
 * **de/voice/correct/correct_skovmus.mp3** Ja, richtig! Das ist eine Waldmaus.
+* **de/voice/correct/correct_odder.mp3** Ja, richtig! Das ist ein Fischotter.
+* **de/voice/correct/correct_knopsvane.mp3** Ja, richtig! Das ist ein Höckerschwan.
+* **de/voice/correct/correct_blishoene.mp3** Ja, richtig! Das ist ein Blässhuhn.
+* **de/voice/correct/correct_fiskehejre.mp3** Ja, richtig! Das ist ein Graureiher.
+* **de/voice/correct/correct_isfugl.mp3** Ja, richtig! Das ist ein Eisvogel.
+* **de/voice/correct/correct_korsedderkop.mp3** Ja, richtig! Das ist eine Gartenkreuzspinne.
+* **de/voice/correct/correct_groen_loevgraeshoppe.mp3** Ja, richtig! Das ist ein Grünes Heupferd.
+* **de/voice/correct/correct_regnorm.mp3** Ja, richtig! Das ist ein Regenwurm.
+* **de/voice/correct/correct_lille_vandsalamander.mp3** Ja, richtig! Das ist ein Teichmolch.
+* **de/voice/correct/correct_gedde.mp3** Ja, richtig! Das ist ein Hecht.
 * **de/voice/names/fasan.mp3** Fasan.
 * **de/voice/names/ringdue.mp3** Ringeltaube.
 * **de/voice/names/solsort.mp3** Amsel.
@@ -298,3 +378,13 @@ Ingen har lyttet filerne igennem endnu.
 * **de/voice/names/snog.mp3** Ringelnatter.
 * **de/voice/names/krondyr.mp3** Rothirsch.
 * **de/voice/names/skovmus.mp3** Waldmaus.
+* **de/voice/names/odder.mp3** Fischotter.
+* **de/voice/names/knopsvane.mp3** Höckerschwan.
+* **de/voice/names/blishoene.mp3** Blässhuhn.
+* **de/voice/names/fiskehejre.mp3** Graureiher.
+* **de/voice/names/isfugl.mp3** Eisvogel.
+* **de/voice/names/korsedderkop.mp3** Gartenkreuzspinne.
+* **de/voice/names/groen_loevgraeshoppe.mp3** Grünes Heupferd.
+* **de/voice/names/regnorm.mp3** Regenwurm.
+* **de/voice/names/lille_vandsalamander.mp3** Teichmolch.
+* **de/voice/names/gedde.mp3** Hecht.

@@ -19,14 +19,14 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   // ---- 1. filer ----
   const man = JSON.parse(fs.readFileSync(path.join(ROD, 'assets/manifest.json'), 'utf8'));
   const png = man.assets.map(a => a.path);
-  tjek('92 PNG i manifestet (88 fra v0.1 + krondyr og skovmus)', png.length === 92, String(png.length));
+  tjek('112 PNG i manifestet (v0.1 + v0.2-batches til og med 14)', png.length === 112, String(png.length));
   const v2 = man.assets.filter(a => a.quality === 'production_candidate');
-  tjek('29 v0.2-tegninger i manifestet', v2.length === 29, String(v2.length));
+  tjek('68 v0.2-tegninger i manifestet', v2.length === 68, String(v2.length));
   tjek('v0.2-tegninger har WebP til spillet', v2.every(a => a.runtime && fs.existsSync(path.join(ROD, 'assets', a.runtime))));
   // Mangellisten er en produktionsliste: v0.1-filer paa listen (husskadens portraet, baggrundene) bliver som fallback, resten findes ikke
   const mgl = man.v02_delta.missing_required_paths, gl = mgl.filter(p => png.includes(p));
-  tjek('39 manglende v0.2-filer paa listen', mgl.length === 39, String(mgl.length));
-  tjek('manglende filer med v0.1-fallback er ikke v0.2', gl.length > 0 && gl.every(p => man.assets.find(a => a.path === p).quality !== 'production_candidate'), gl.join(','));
+  tjek('3 manglende v0.2-filer paa listen (krondyret og husskadens portraet i batch 13-listen)', mgl.length === 3, String(mgl.length));
+  tjek('krondyret staar stadig paa mangellisten', ['02_animals/mammals/krondyr_helfigur.png', '02_animals/mammals/krondyr_portraet.png'].every(p => mgl.includes(p)), gl.join(','));
   tjek('manglende filer uden fallback findes ikke', mgl.filter(p => !png.includes(p)).every(p => !fs.existsSync(path.join(ROD, 'assets', p))));
   tjek('alle PNG findes', png.every(p => fs.existsSync(path.join(ROD, 'assets', p))));
   const svg = man.assets.filter(a => a.vector_path).map(a => a.vector_path);
@@ -53,12 +53,12 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   const data = await pg.evaluate(() => ({ dyr: KD.DYR.map(d => ({ id: d.id, hel: d.hel, por: d.portraet, lev: d.levesteder, disk: d.disketter })), sted: Object.keys(KD.LEVESTEDER) }));
   const reg = await pg.evaluate(() => KD.ARTER.map(d => ({ id: d.id, aktiv: d.aktiv, grafik: d.grafik, afventer: !!d.afventer })));
   tjek('37 arter i registret', reg.length === 37, String(reg.length));
-  tjek('25 aktive arter (krondyret holdt ude)', data.dyr.length === 25, String(data.dyr.length));
+  tjek('36 aktive arter (krondyret holdt ude)', data.dyr.length === 36, String(data.dyr.length));
   tjek('unikke id', new Set(reg.map(d => d.id)).size === 37);
   tjek('skovmus er aktiv', data.dyr.some(d => d.id === 'skovmus'));
   tjek('krondyret er holdt ude (gevir under faktatjek)', !data.dyr.some(d => d.id === 'krondyr'));
-  tjek('planlagte arter uden billeder er ikke aktive', reg.filter(d => !d.grafik).map(d => d.id).sort().join() === 'blishoene,fiskehejre,gedde,groen_loevgraeshoppe,isfugl,knopsvane,korsedderkop,lille_vandsalamander,odder,regnorm');
-  tjek('stenhumlen venter paa ny tegning', reg.find(d => d.id === 'stenhumle').afventer && !reg.find(d => d.id === 'stenhumle').aktiv);
+  tjek('alle arter har billeder', reg.filter(d => !d.grafik).length === 0, reg.filter(d => !d.grafik).map(d => d.id).join());
+  tjek('stenhumlen er med igen (ny tegning i batch 11)', !reg.find(d => d.id === 'stenhumle').afventer && reg.find(d => d.id === 'stenhumle').aktiv);
   tjek('scenerne har kun aktive dyr', await pg.evaluate(() => Object.keys(KD.SCENER).every(k => KD.SCENER[k].dyr.every(p => KD.DYR.some(d => d.id === p[0])))));
   tjek('pattedyrscenen har 8 dyr (krondyret holdt ude)', await pg.evaluate(() => KD.SCENER.pattedyr.dyr.length) === 8);
   tjek('to billeder pr. art', data.dyr.every(d => png.includes(d.hel) && png.includes(d.por)));
@@ -155,14 +155,14 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   await pg.click('#naeste'); await vent(40);
   tjek('naeste giver ny opgave', (await S(pg)).nr === 1 && ['PROMPT', 'WAIT'].includes((await S(pg)).status));
   tjek('indstillinger gemmes', await pg.evaluate(() => JSON.parse(localStorage.getItem('kenddyrene_v1')).antal === 6));
-  // vanddyr har kun fire dyr
+  // vanddyr har nu 10 dyr: seks valg ligesom de andre disketter
   await pg.click('#hjemknap'); await vent(20);
   await pg.click('.diskette[data-disk="vanddyr"]'); await vent(40);
-  tjek('faerre dyr end oensket giver ikke fejl', (await S(pg)).valg.length === 4);
+  tjek('vanddyr giver seks valg', (await S(pg)).valg.length === 6);
 
   // ---- 8. laer dyrene ----
   await pg.click('#skift'); await vent(40);
-  tjek('laer viser alle dyr paa disketten', await pg.evaluate(() => document.querySelectorAll('.valg.laer .dyr').length) === 4);
+  tjek('laer viser alle dyr paa disketten', await pg.evaluate(() => document.querySelectorAll('.valg.laer .dyr').length === KD.DYR.filter(d => d.disketter.indexOf('vanddyr') > -1).length));
   await pg.evaluate(() => document.querySelector('.valg.laer .dyr').click()); await vent(40);
   tjek('laer viser kort med navn', await pg.isVisible('#kort') && (await pg.textContent('#kortnavn')).length > 2);
   await pg.click('#kortknap'); await vent(20);
@@ -172,8 +172,8 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   // ---- 8b. Isabellas lydfiler ----
   // Alle tre sprog: dansk (Isabella), engelsk (Jane) og tysk (Irene)
   const lyd = await pg.evaluate(() => { const alle = [], gl = KD.SPROG; KD.SPROGLISTE.forEach(sp => { KD.SPROG = sp.id; Object.keys(KD.REPLIK).forEach(k => alle.push(KD.replik(k))); KD.DISKETTER.filter(k => k.aktiv).forEach(k => alle.push(KD.disknavn(k))); KD.ARTER.filter(d => d.grafik).forEach(d => alle.push(KD.spoerg(d), KD.rigtigt(d), KD.navn(d))); }); KD.SPROG = gl; return { alle: alle.map(r => r.klip), har: Object.keys(KD.LYDFILER) }; });
-  tjek('282 replikker paa tre sprog', lyd.alle.length === 282, String(lyd.alle.length));
-  tjek('engelsk og tysk har hver 94 lydfiler', ['en/', 'de/'].every(p => lyd.har.filter(k => k.startsWith(p)).length === 94));
+  tjek('372 replikker paa tre sprog', lyd.alle.length === 372, String(lyd.alle.length));
+  tjek('engelsk og tysk har hver 124 lydfiler', ['en/', 'de/'].every(p => lyd.har.filter(k => k.startsWith(p)).length === 124));
   const UDEN_LYD = [];   // arter, der venter paa Isabella. Tilfoej id her, hvis en ny art kommer uden lyd.
   const mangler = lyd.alle.filter(k => !lyd.har.includes(k));
   tjek('alle replikker har en lydfil (undtagen kendte)', mangler.every(k => UDEN_LYD.some(id => k.endsWith('_' + id + '.mp3') || k.endsWith('/' + id + '.mp3'))), mangler.join(','));

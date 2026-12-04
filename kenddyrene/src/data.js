@@ -12,7 +12,7 @@ KD.LYDMAPPE = 'assets/07_audio/';
 // Stoerrelse i scenerne. Smaa dyr er forstoerret, saa en boernefinger kan ramme dem.
 var KD_STR = {
   krondyr: 'kaempe', skovmus: 'lille', odder: 'stor', knopsvane: 'stor', fiskehejre: 'stor', gedde: 'stor',
-  isfugl: 'lille', korsedderkop: 'mini', groen_loevgraeshoppe: 'mini', regnorm: 'mini', lille_vandsalamander: 'lille',
+  isfugl: 'lille', korsedderkop: 'mini', groen_loevgraeshoppe: 'mini', regnorm: 'mini', lille_vandsalamander: 'mellem',
   raadyr: 'stor', raev: 'stor', graevling: 'stor', spaettet_sael: 'stor', fasan: 'stor',
   solsort: 'lille', roedhals: 'lille', musvit: 'lille', blaamejse: 'lille', graaspurv: 'lille', stor_flagspaette: 'lille', butsnudet_froe: 'lille',
   syvplettet_mariehoene: 'mini', honningbi: 'mini', stenhumle: 'mini', dagpaafugleoeje: 'mini', vinbjergsnegl: 'mini'
@@ -20,7 +20,7 @@ var KD_STR = {
 
 // Arter med en kendt fejl i den gamle tegning: med igen, naar en ny produktionskandidat er leveret.
 var KD_NYE = ['krondyr', 'skovmus', 'odder', 'knopsvane', 'blishoene', 'fiskehejre', 'isfugl', 'korsedderkop', 'groen_loevgraeshoppe', 'regnorm', 'lille_vandsalamander', 'gedde'];
-var KD_AFVENTER = { stenhumle: 'v0.1-tegningen har gule baand og ligner en anden humleart' };
+var KD_AFVENTER = {};
 // Holdt ude af spillet uanset tegningens kvalitet, til Kasper har godkendt en ny tegning. Fjern linjen, naar den nye tegning er bygget ind.
 var KD_HOLDT = { krondyr: '4/12: geviret er for meget (for mange ender, ingen tydelig krone). Afventer faktatjek og ny tegning' };
 
@@ -121,9 +121,11 @@ KD.SCENER = {
     ['graevling', 15, 99], ['muldvarp', 35, 99], ['skovmus', 52, 99], ['pindsvin', 66, 99, 1]] },
   smaadyr: { baggrund: 'blomsterengen', dyr: [
     ['dagpaafugleoeje', 30, 38], ['honningbi', 56, 32], ['stenhumle', 79, 50, 1], ['syvplettet_mariehoene', 14, 70],
+    ['korsedderkop', 90, 30, 1], ['groen_loevgraeshoppe', 47, 72], ['regnorm', 24, 99],
     ['vinbjergsnegl', 38, 98], ['butsnudet_froe', 62, 98, 1], ['snog', 86, 99, 1]] },
   vanddyr: { baggrund: 'soeen', dyr: [
-    ['snog', 18, 92], ['butsnudet_froe', 44, 97], ['graaand', 72, 82, 1]] },
+    ['isfugl', 30, 34], ['blishoene', 80, 58, 1], ['knopsvane', 63, 64, 1], ['graaand', 50, 69, 1], ['fiskehejre', 92, 84, 1],
+    ['gedde', 74, 93], ['lille_vandsalamander', 27, 80], ['snog', 10, 93], ['butsnudet_froe', 22, 99], ['odder', 40, 98]] },
   alle_dyr: { baggrund: 'boegeskoven', dyr: [
     ['ringdue', 30, 30], ['musvit', 61, 26, 1], ['egern', 10, 62], ['stor_flagspaette', 84, 54, 1],
     ['roedhals', 29, 68], ['raadyr', 50, 80], ['hare', 69, 74, 1],
@@ -173,7 +175,7 @@ KD.OVERS = {
   krondyr: ['Red deer', 'Rothirsch', 'm'], skovmus: ['Wood mouse', 'Waldmaus', 'f'], odder: ['Otter', 'Fischotter', 'm'],
   knopsvane: ['Mute swan', 'Höckerschwan', 'm'], blishoene: ['Coot', 'Blässhuhn', 'n'], fiskehejre: ['Grey heron', 'Graureiher', 'm'],
   isfugl: ['Kingfisher', 'Eisvogel', 'm'], korsedderkop: ['Garden spider', 'Gartenkreuzspinne', 'f'],
-  groen_loevgraeshoppe: ['Great green bush-cricket', 'Grünes Heupferd', 'n'], regnorm: ['Earthworm', 'Regenwurm', 'm'],
+  groen_loevgraeshoppe: ['Great green bush-cricket', 'Grünes Heupferd', 'n', 'Grüne Heupferd'], regnorm: ['Earthworm', 'Regenwurm', 'm'],
   lille_vandsalamander: ['Smooth newt', 'Teichmolch', 'm'], gedde: ['Pike', 'Hecht', 'm']
 };
 KD.DISKNAVN = {
