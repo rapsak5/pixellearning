@@ -30,7 +30,7 @@
 
   /* individuelle justeringer pr. fil. f ganges på bredden, dx og dy flytter (flise-enheder, + er højre og ned) */
   var JUSTER = {
-    bygning_stuehus: { f: 0.64, dy: -12 }, bygning_silo_1: { f: 0.8 }, bygning_silo_2: { f: 0.8 }, bygning_silo_3: { f: 0.8 }, bygning_silo_4: { f: 0.8 }, bygning_lade: { f: 0.62, dy: -8 }, bygning_vaerksted: { f: 1.0 }, bygning_hoensehus: { f: 0.95 },
+    bygning_stuehus: { f: 0.56, dy: -10 }, ting_fuglekasse: { f: 0.6 }, bygning_silo_1: { f: 0.8 }, bygning_silo_2: { f: 0.8 }, bygning_silo_3: { f: 0.8 }, bygning_silo_4: { f: 0.8 }, bygning_lade: { f: 0.54, dy: -6 }, bygning_vaerksted: { f: 1.0 }, bygning_hoensehus: { f: 0.95 },
     bygning_grisehytte: { f: 1 }, bygning_faareshelter: { f: 1 },
     /* 0.2: hønsene var for små ved siden af koen og bien (Kaspers feedback 4/12) */
     /* 0.2c: quizzen fylder nu sin kasse selv, så hønsene har normal størrelse på gården igen */
