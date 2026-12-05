@@ -53,13 +53,14 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
     niveauer: Object.keys(KD.NIVEAUER), ukendte: Object.values(KD.NIVEAUER).flat(2).filter(id => !KD.ARTER.some(a => a.id === id)),
     overs: KD.ARTER.filter(a => !KD.OVERS[a.id]).map(a => a.id), dagens: KD.DAGENS_LISTE.length,
     dagensSprog: ['da', 'en', 'de'].every(sp => KD.DAGENS_LISTE.every(id => KD.DAGENS[sp][id] && KD.DAGENS[sp][id][0].length > 80 && KD.DAGENS[sp][id][1].length > 15)),
-    tankestreg: JSON.stringify([KD.DAGENS, KD.REPLIK, KD.REPLIK_SPROG]).match(/[–—]| - /g)
+    tankestreg: JSON.stringify([KD.DAGENS, KD.REPLIK, KD.REPLIK_SPROG, KD.LEKS]).match(/[–—]| - /g)
   }));
   tjek('112 arter i registret', d.arter === 112, String(d.arter));
   tjek('mindst 42 aktive arter (36 + Bondegårdens 6)', d.aktive >= 42, String(d.aktive));
   tjek('ti disketter med tre niveauer', d.niveauer.length === 10 && d.niveauer.every(k => true), d.niveauer.join());
   tjek('alle arter i niveauerne findes i registret', d.ukendte.length === 0, d.ukendte.join());
   tjek('alle arter har engelsk og tysk navn', d.overs.length === 0, d.overs.join());
+  tjek('leksikon: dansk tekst til alle 112 arter', await pg.evaluate(() => KD.ARTER.every(a => KD.LEKS.da[a.id] && KD.LEKS.da[a.id].length === 5)));
   tjek('31 dyr har en dagens tekst og fakta paa alle tre sprog', d.dagens === 31 && d.dagensSprog);
   tjek('ingen tankestreger i teksterne', !d.tankestreg, String(d.tankestreg));
   tjek('Bondegården er en aktiv diskette', d.disk.includes('bondegaarden'), d.disk.join());
@@ -149,6 +150,34 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   tjek('dagens dyr kan lukkes', (await S(pg)).status === 'HOME');
   tjek('dagens dyr skifter fra dag til dag', await pg.evaluate(() => { const s = new Set(); for (let i = 0; i < 31; i++) s.add(KD.dagensDyr(new Date(2026, 11, 1 + i))); return s.size >= 20; }));
 
+  // ---- leksikon ----
+  await pg.click('#leksknap'); await vent(80);
+  const lk = await pg.evaluate(() => ({ aaben: !document.getElementById('leks').hidden, n: document.querySelectorAll('.leksdyr').length, faner: document.querySelectorAll('#leksfaner button').length, aktive: KD.DYR.length }));
+  tjek('leksikon viser alle aktive dyr', lk.aaben && lk.n === lk.aktive, JSON.stringify(lk));
+  tjek('leksikon har faner for disketterne', lk.faner >= 8, String(lk.faner));
+  await skud(pg, '10_leksikon');
+  await pg.click('#leksfaner button[data-ldisk="bondegaarden"]'); await vent(60);
+  tjek('fanen Bondegården viser gårdens dyr', await pg.evaluate(() => [...document.querySelectorAll('.leksdyr')].map(b => b.dataset.leks).every(id => KD.NIVEAUER.bondegaarden.flat().includes(id))));
+  await pg.click('.leksdyr[data-leks="ko"]'); await vent(80);
+  const lkk = await pg.evaluate(() => ({ aaben: !document.getElementById('lekskort').hidden, linjer: document.querySelectorAll('#lekslinjer li').length, navn: document.getElementById('leksnavn').textContent }));
+  tjek('leksikonkort med fem linjer', lkk.aaben && lkk.linjer === 5 && lkk.navn === 'Ko', JSON.stringify(lkk));
+  await skud(pg, '11_lekskort');
+  await pg.click('#lekstilbage'); await vent(40);
+  tjek('tilbage fra kortet til leksikonet', (await S(pg)).status === 'LEKS' && await pg.evaluate(() => !document.getElementById('leks').hidden));
+  await pg.click('#leksluk'); await vent(40);
+  tjek('leksikonet kan lukkes', (await S(pg)).status === 'HOME');
+  // fra Laer-kortet til leksikonet
+  await pg.click('.diskette[data-disk="fugle"]'); await vent(60);
+  await pg.click('.niveau[data-n="1"]'); await vent(80);
+  await pg.click('#skift'); await vent(60);
+  await pg.evaluate(() => document.querySelector('.valg.laer .dyr').click()); await vent(60);
+  tjek('laer-kortet har en knap til leksikonet', await pg.evaluate(() => !document.getElementById('kortleks').hidden));
+  await pg.click('#kortleks'); await vent(60);
+  tjek('knappen aabner leksikonkortet', await pg.evaluate(() => !document.getElementById('lekskort').hidden && document.querySelectorAll('#lekslinjer li').length === 5));
+  await pg.click('#lekstilbage'); await vent(40);
+  tjek('tilbage til laer', (await S(pg)).status === 'LEARN');
+  await pg.click('#hjemknap'); await vent(60);
+
   // ---- nyt sprog efter mange stjerner ----
   await pg.evaluate(() => { ['fugle', 'pattedyr', 'smaadyr'].forEach(k => KD.frem.saet(k, 2)); KD.visHjem(false); });
   await vent(60);
@@ -191,6 +220,12 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
     const dk = await pg.evaluate(() => { const r = document.querySelector('.dagenskort').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1 && r.left >= 0 && r.right <= innerWidth + 1; });
     tjek(`dagens dyr ${w}x${h}: kortet er paa skaermen`, dk);
     await skud(pg, `dagens_${w}x${h}`);
+    await pg.click('#dagensluk'); await vent(40);
+    await pg.click('#leksknap'); await vent(60);
+    await pg.click('.leksdyr'); await vent(60);
+    const lkp = await pg.evaluate(() => { const r = document.querySelector('.lekskort').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1 && r.left >= 0 && r.right <= innerWidth + 1; });
+    tjek(`leksikon ${w}x${h}: kortet er paa skaermen`, lkp);
+    await skud(pg, `leks_${w}x${h}`);
     tjek(`ingen konsolfejl ${w}x${h}`, pg.kons.length === 0, pg.kons.slice(0, 3).join(' | '));
     await pg.context().close();
   }

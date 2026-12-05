@@ -20,6 +20,7 @@
       <p class="under">De danske dyr</p><span class="totalstj" id="totalstj" hidden></span>
     </header>
     <div id="disketter" class="disketter" role="list"></div>
+    <button class="rund leksknap" id="leksknap" aria-label="Leksikon"><img src="assets/04_buttons/laer.svg" alt=""></button>
     <button class="dagensknap" id="dagensknap" hidden><img id="dagensbillede" alt=""><span id="dagenslabel">Dagens dyr</span></button>
     <div id="sprogforslag" class="sprogforslag" role="group" aria-label="Prøv et andet sprog" hidden></div>
     <button class="rund lille hjoerne-h" id="aabn-indst" aria-label="Indstillinger for voksne"><img src="assets/04_buttons/indstillinger.svg" alt=""></button>
@@ -50,6 +51,28 @@
       <img id="niveaudisk" class="niveaudisk" alt="">
       <div id="niveauliste" class="niveauliste"></div>
       <button class="rund lille niveauluk" id="niveauluk" aria-label="Hjem"><img src="assets/04_buttons/hjem.svg" alt=""></button>
+    </div>
+  </div>
+
+  <!-- Leksikon: alle dyrene, og et kort pr. dyr med fem linjer -->
+  <div id="leks" class="lag" hidden>
+    <div class="leksbog" role="dialog" aria-label="Leksikon">
+      <div class="lekstop"><img src="assets/04_buttons/laer.svg" alt=""><span id="leksoverskrift">Leksikon</span><button class="rund lille" id="leksluk" aria-label="Hjem"><img src="assets/04_buttons/hjem.svg" alt=""></button></div>
+      <div id="leksfaner" class="leksfaner" role="tablist"></div>
+      <div id="leksgitter" class="leksgitter"></div>
+    </div>
+  </div>
+  <div id="lekskort" class="lag" hidden>
+    <div class="dagenskort lekskort" role="dialog" aria-labelledby="leksnavn">
+      <img id="leksbillede" alt="">
+      <div class="dagenstekst">
+        <h2 id="leksnavn"></h2>
+        <ul id="lekslinjer" class="lekslinjer"></ul>
+      </div>
+      <div class="dagensknapper">
+        <button class="rund" id="lekslyt" aria-label="Hør igen"><img src="assets/04_buttons/lyt.svg" alt=""></button>
+        <button class="rund" id="lekstilbage" aria-label="Tilbage"><img src="assets/04_buttons/tilbage.svg" alt=""></button>
+      </div>
     </div>
   </div>
 
@@ -86,6 +109,7 @@
       <img id="kortbillede" alt="">
       <span id="kortnavn"></span>
     </button>
+    <button class="rund kortleks" id="kortleks" aria-label="Læs mere i leksikonet" hidden><img src="assets/04_buttons/laer.svg" alt=""></button>
   </div>
 
   <!-- Runden er slut -->
@@ -115,7 +139,7 @@
       <p class="note" id="lydstatus"></p>
       <p class="note">Hver diskette har tre niveauer. Niveau 1 har få og kendte dyr og to dyr pr. opgave. Niveau 3 har alle dyrene. Et klaret niveau giver en stjerne. Stjernerne gemmes kun på denne enhed og tælles for hvert sprog.</p>
       <p class="note">Til slut (niveau 2 og 3): diskettens dyr står i én naturscene, og barnet finder rundens dyr igen.</p>
-      <p class="note" id="versionsnote">Version 0.7 med ti disketter på dansk, engelsk og tysk. Tegningerne og teksterne om dyrene er ikke fagligt gennemgået.</p>
+      <p class="note" id="versionsnote">Version 0.8 med ti disketter og leksikon på dansk, engelsk og tysk. Tegningerne og teksterne om dyrene er ikke fagligt gennemgået.</p>
       <button class="luk nulstil" id="nulstil">Nulstil stjerner</button>
       <button class="luk" id="lukindst">Luk</button>
     </div>
@@ -126,6 +150,7 @@
 <script src="assets/grafik.js"></script>
 <script src="src/data.js"></script>
 <script src="src/fakta.js"></script>
+<script src="src/leksikon.js"></script>
 <script src="assets/07_audio/lydfiler.js"></script>
 <script src="src/lyd.js"></script>
 <script src="src/spil.js"></script>

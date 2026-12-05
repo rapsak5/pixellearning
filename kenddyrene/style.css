@@ -254,3 +254,32 @@ h1{margin:0;font-weight:700;font-size:clamp(34px,9vmin,84px);line-height:1;color
   .sd-pindsvin{right:2%;bottom:2%;height:9vmax}
 }
 @media (prefers-reduced-motion:reduce){.startdyr img{animation:none}}
+
+/* leksikon (v0.8) */
+.leksknap{position:absolute;left:calc(max(14px,env(safe-area-inset-left)) + clamp(64px,13vmin,104px));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 14px);width:clamp(52px,10vmin,76px);height:clamp(52px,10vmin,76px)}
+.leksbog{background:var(--creme);border-radius:28px;width:min(96vw,1100px);height:min(94vh,820px);display:flex;flex-direction:column;padding:clamp(10px,2vmin,20px);box-shadow:0 8px 0 rgba(53,67,52,.25);animation:pop .3s ease-out}
+.lekstop{display:flex;align-items:center;gap:12px;font-weight:700;font-size:clamp(22px,5vmin,40px)}
+.lekstop>img{width:clamp(36px,7vmin,56px);height:clamp(36px,7vmin,56px)}
+.lekstop span{flex:1}
+.leksfaner{display:flex;gap:6px;overflow-x:auto;padding:8px 2px;flex:none}
+.leksfaner button{flex:none;width:clamp(44px,9vmin,64px);border-radius:12px;padding:3px;opacity:.55}
+.leksfaner button[aria-selected="true"]{opacity:1;background:#F3C341}
+.leksfaner img{width:100%;height:auto}
+.leksgitter{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(84px,17vmin,140px),1fr));gap:clamp(6px,1.6vmin,14px);align-content:start;padding:4px}
+.leksdyr{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border-radius:18px;padding:8px 4px;box-shadow:0 3px 0 rgba(53,67,52,.12)}
+.leksdyr img{width:78%;aspect-ratio:1;object-fit:contain}
+.leksdyr span{font-weight:600;font-size:clamp(12px,2.6vmin,17px);text-align:center;line-height:1.1}
+.leksdyr:active{transform:scale(.95)}
+.lekslinjer{list-style:none;margin:.3em 0 0;padding:0;display:flex;flex-direction:column;gap:clamp(4px,1vmin,8px)}
+.lekslinjer li{display:flex;gap:10px;align-items:flex-start;font-size:clamp(14px,3vmin,21px);line-height:1.3;font-weight:500}
+.lekslinjer svg{flex:none;width:clamp(22px,4.4vmin,32px);height:clamp(22px,4.4vmin,32px);color:#5B7A3A;margin-top:2px}
+.lekslinjer b{display:block;font-size:.72em;color:#8A6410;font-weight:600}
+.lekskort .dagenstekst h2{margin-top:0}
+.kortleks{position:absolute;right:max(16px,4vw);bottom:max(16px,4vh)}
+@media (orientation:portrait){
+  .lekskort{text-align:left}
+  .lekskort .dagenstekst h2{text-align:center}
+  .lekskort>img{width:min(48vw,22vh);height:min(48vw,22vh)}
+  .lekskort .dagenstekst{max-height:52vh}
+}
+.lekslinjer b{font-size:.78em}

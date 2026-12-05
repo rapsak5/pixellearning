@@ -6,6 +6,7 @@ const ctx = { window: {} }; ctx.window.KD = {}; ctx.KD = ctx.window.KD;
 vm.runInNewContext(fs.readFileSync(path.join(ROD, 'assets/grafik.js'), 'utf8').replace('window.KD = window.KD || {};', ''), ctx);
 vm.runInNewContext(fs.readFileSync(path.join(ROD, 'src/data.js'), 'utf8').replace('window.KD = window.KD || {};', ''), ctx);
 vm.runInNewContext(fs.readFileSync(path.join(ROD, 'src/fakta.js'), 'utf8').replace('window.KD = window.KD || {};', ''), ctx);
+vm.runInNewContext(fs.readFileSync(path.join(ROD, 'src/leksikon.js'), 'utf8').replace('window.KD = window.KD || {};', ''), ctx);
 const KD = ctx.KD, alle = [];
 // Fra v0.7: alle arter i registeret faar lyd (ogsaa dem, hvis tegning endnu ikke er leveret), undtagen holdte arter uden lyd
 const ARTER = KD.ARTER.filter(d => !d.holdt || fs.existsSync(path.join(LYD, 'voice/names/' + d.id + '.mp3')));
@@ -20,6 +21,7 @@ KD.SPROGLISTE.forEach(sp => {
   ARTER.forEach(d => alle.push(KD.navn(d)));
   KD.DAGENS_LISTE.forEach(id => alle.push(KD.dagensTekst(id)));
   KD.DAGENS_LISTE.forEach(id => alle.push(KD.fakta(id)));
+  ARTER.forEach(d => { const t = KD.erAktiv(d.id) && KD.leksTekst(d.id); if (t) alle.push({ tekst: t.tekst, klip: t.klip }); });   // leksikon (v0.8), kun arter med tegning
   for (let i = start; i < alle.length; i++) alle[i].sprog = sp;
 });
 KD.SPROG = 'da';

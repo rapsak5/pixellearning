@@ -92,6 +92,7 @@
     $('hjem').hidden = skaerm !== 'hjem';
     $('spil').hidden = skaerm !== 'spil';
     $('slut').hidden = true; $('kort').hidden = true; $('niveauer').hidden = true; $('dagens').hidden = true; $('fakta').hidden = true;
+    $('leks').hidden = true; $('lekskort').hidden = true;
   }
 
   // I scenen saettes maerket i den modsatte side af det dyr, der blev trykket paa
@@ -154,6 +155,65 @@
     tal([KD.replik('todays_animal'), KD.navn(d), t]);
   }
   function lukDagens() { $('dagens').hidden = true; KD.lyd.stop(); nyQ(); S.status = 'HOME'; }
+
+  // ---------- leksikon: alle dyrene i spillet, sorteret efter diskette, og et kort med fem linjer pr. dyr ----------
+  var LEKS_IKON = [
+    '<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3"/>',
+    '<rect x="2" y="8" width="20" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 8v4M10 8v3M14 8v4M18 8v3" stroke="currentColor" stroke-width="2"/>',
+    '<path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.6" fill="#FFF6E5"/>',
+    '<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/>',
+    '<path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15z"/><path d="M5 19l8-8" stroke="#FFF6E5" stroke-width="1.6"/>'
+  ];
+  var leksDisk = 'alle_dyr';
+  function leksIds(disk) {
+    var ud = [];
+    (KD.NIVEAUER[disk] || []).forEach(function (l) { l.forEach(function (id) { if (ud.indexOf(id) < 0 && KD.erAktiv(id) && KD.leksTekst(id)) ud.push(id); }); });
+    if (disk === 'alle_dyr') ud.sort(function (a, b) { return KD.dnavn(dyr(a)).localeCompare(KD.dnavn(dyr(b)), KD.SPROG); });
+    return ud;
+  }
+  function tegnLeks() {
+    $('leksoverskrift').textContent = { da: 'Leksikon', en: 'Animal book', de: 'Tierlexikon' }[KD.SPROG] || 'Leksikon';
+    $('leksfaner').innerHTML = KD.DISKETTER.filter(function (k) { return k.aktiv && leksIds(k.id).length; }).map(function (k) {
+      return '<button role="tab" data-ldisk="' + k.id + '" aria-selected="' + (k.id === leksDisk) + '" aria-label="' + KD.disknavnTekst(k) + '"><img src="' + KD.ASSETS + '05_floppy_disks/' + (KD.SPROG === 'da' ? '' : KD.SPROG + '/') + k.id + '.svg" alt=""></button>';
+    }).join('');
+    $('leksgitter').innerHTML = leksIds(leksDisk).map(function (id) {
+      var d = dyr(id);
+      return '<button class="leksdyr" data-leks="' + id + '"><img src="' + KD.billede(d.portraet) + '" class="' + (KD.nyGrafik(d.portraet) ? 'ny' : 'gl') + '" alt=""><span>' + KD.dnavn(d) + '</span></button>';
+    }).join('');
+    $('leksgitter').scrollTop = 0;
+    Array.prototype.forEach.call($('leksfaner').children, function (b) { b.addEventListener('click', function () { leksDisk = b.dataset.ldisk; tegnLeks(); tal([KD.disknavn(KD.DISKETTER.filter(function (k) { return k.id === leksDisk; })[0])]); }); });
+    Array.prototype.forEach.call($('leksgitter').children, function (b) { b.addEventListener('click', function () { visLeksKort(b.dataset.leks); }); });
+  }
+  function visLeks() {
+    nyQ(); KD.lyd.stop();
+    S.status = 'LEKS'; S.leksFra = 'hjem';
+    tegnLeks(); $('leks').hidden = false;
+    tal([KD.replik('learn')]);
+  }
+  function visLeksKort(id, fra) {
+    var d = dyr(id), t = KD.leksTekst(id);
+    if (!d || !t) return;
+    nyQ(); KD.lyd.stop();
+    if (fra) S.leksFra = fra;
+    $('leksbillede').src = KD.billede(d.portraet);
+    $('leksbillede').className = KD.nyGrafik(d.portraet) ? 'ny' : 'gl';
+    $('leksnavn').textContent = KD.dnavn(d);
+    var f = KD.LEKS_FELTER[KD.SPROG] || KD.LEKS_FELTER.da;
+    $('lekslinjer').innerHTML = t.linjer.map(function (l, i) {
+      return '<li><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">' + LEKS_IKON[i] + '</svg><span><b>' + f[i] + '</b>' + l + '</span></li>';
+    }).join('');
+    $('lekskort').dataset.dyr = id;
+    $('lekskort').hidden = false;
+    tal([KD.navn(d), t]);
+  }
+  function lukLeksKort() {
+    $('lekskort').hidden = true; KD.lyd.stop(); nyQ();
+    if (S.leksFra === 'laer') { S.status = 'LEARN'; return; }
+    if ($('leks').hidden) { S.status = 'HOME'; return; }
+    S.status = 'LEKS';
+  }
+  function lukLeks() { $('leks').hidden = true; $('lekskort').hidden = true; KD.lyd.stop(); nyQ(); S.status = 'HOME'; }
+  KD.visLeks = visLeks; KD.visLeksKort = visLeksKort;
 
   // ---------- nyt sprog: naar barnet har klaret mange niveauer paa et sprog, foreslaas et af de andre ----------
   var SPROG_EFTER = 6;
@@ -464,6 +524,7 @@
     kb.className = KD.nyGrafik(d.portraet) ? 'ny' : 'gl';
     $('kortbillede').alt = KD.dnavn(d);
     $('kortnavn').textContent = KD.dnavn(d);
+    $('kortleks').hidden = !KD.leksTekst(id); $('kortleks').dataset.dyr = id;
     $('kort').hidden = false;
     tal([KD.navn(d)]);
   }
@@ -511,6 +572,11 @@
     $('niveauluk').addEventListener('click', function () { visHjem(false); });
     $('dagensknap').addEventListener('click', function () { if (S.status === 'HOME') visDagens(); });
     $('dagensluk').addEventListener('click', lukDagens);
+    $('leksknap').addEventListener('click', function () { if (S.status === 'HOME') visLeks(); });
+    $('leksluk').addEventListener('click', lukLeks);
+    $('lekstilbage').addEventListener('click', lukLeksKort);
+    $('lekslyt').addEventListener('click', function () { var id = $('lekskort').dataset.dyr, d = dyr(id); if (d) { nyQ(); tal([KD.navn(d), KD.leksTekst(id)]); } });
+    $('kortleks').addEventListener('click', function () { $('kort').hidden = true; visLeksKort($('kortleks').dataset.dyr, 'laer'); });
     $('dagenslyt').addEventListener('click', function () { var id = $('dagensknap').dataset.dyr, d = dyr(id); if (d) { nyQ(); tal([KD.navn(d), KD.dagensTekst(id)]); } });
     $('nulstil').addEventListener('click', function () { KD.frem.nulstil(); bygHjem(); $('nulstil').textContent = 'Stjernerne er nulstillet'; });
     $('tavle').addEventListener('click', function () {
