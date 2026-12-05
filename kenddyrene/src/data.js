@@ -29,7 +29,9 @@ var KD_STR = {
   staer: 'lille', bogfinke: 'lille', groenirisk: 'lille', gaerdesmutte: 'lille', landsvale: 'lille', skovskade: 'mellem',
   sankthansorm: 'mini', ligustersvaermer: 'mini', vildkanin: 'mellem', daadyr: 'kaempe', dvaergflagermus: 'lille', husmaar: 'mellem',
   laekat: 'lille', hasselmus: 'lille', citronsommerfugl: 'mini', roed_skovmyre: 'mini', baenkebider: 'mini', gedehams: 'mini',
-  stor_kaalsommerfugl: 'mini', oldenborre: 'mini', oerentvist: 'mini'
+  stor_kaalsommerfugl: 'mini', oldenborre: 'mini', oerentvist: 'mini',
+  // 5/12
+  tyrkerdue: 'mellem', skarv: 'stor', haettemaage: 'mellem', svartbag: 'stor', graakrage: 'mellem', allike: 'mellem'
 };
 
 // Hvor dyret hoerer hjemme i en scene: jord (staar paa jorden), gren (sidder hoejt), luft (flyver), vand (under vandet).
@@ -42,7 +44,8 @@ var KD_ZONE = {
   gedehams: 'luft', ligustersvaermer: 'luft', stor_kejserguldsmed: 'luft', korsedderkop: 'luft', sankthansorm: 'jord',
   gedde: 'vand', aborre: 'vand', gul_vandkalv: 'vand', lille_vandsalamander: 'vand', torsk: 'vand', laks: 'vand', sild: 'vand', makrel: 'vand',
   aal: 'vand', hornfisk: 'vand', roedspaette: 'vand', strandkrabbe: 'vand', hummer: 'vand', blaamusling: 'vand', soestjerne: 'vand',
-  oeregople: 'vand', marsvin: 'vand', soelvmaage: 'gren', hasselmus: 'gren', husmaar: 'jord'
+  oeregople: 'vand', marsvin: 'vand', soelvmaage: 'gren', hasselmus: 'gren', husmaar: 'jord',
+  tyrkerdue: 'gren', skarv: 'gren', haettemaage: 'gren', svartbag: 'gren', graakrage: 'jord', allike: 'jord'
 };
 
 // Arter med en kendt fejl i den gamle tegning: med igen, naar en ny produktionskandidat er leveret.
@@ -156,6 +159,12 @@ KD.ARTER = [
   ['gaerdesmutte', 'Gærdesmutte', 'gærdesmutten', 'en gærdesmutte', 'Troglodytes troglodytes', 'birds', 0, ['haven', 'boegeskoven']],
   ['landsvale', 'Landsvale', 'landsvalen', 'en landsvale', 'Hirundo rustica', 'birds', 0, ['haven', 'bondegaarden']],
   ['skovskade', 'Skovskade', 'skovskaden', 'en skovskade', 'Garrulus glandarius', 'birds', 0, ['boegeskoven', 'haven']],
+  ['tyrkerdue', 'Tyrkerdue', 'tyrkerduen', 'en tyrkerdue', 'Streptopelia decaocto', 'birds', 0, ['haven']],
+  ['graakrage', 'Gråkrage', 'gråkragen', 'en gråkrage', 'Corvus cornix', 'birds', 0, ['marken', 'haven']],
+  ['allike', 'Allike', 'alliken', 'en allike', 'Coloeus monedula', 'birds', 0, ['haven', 'marken']],
+  ['skarv', 'Skarv', 'skarven', 'en skarv', 'Phalacrocorax carbo', 'birds', 0, ['havet', 'soeen']],
+  ['haettemaage', 'Hættemåge', 'hættemågen', 'en hættemåge', 'Chroicocephalus ridibundus', 'birds', 0, ['havet', 'soeen']],
+  ['svartbag', 'Svartbag', 'svartbagen', 'en svartbag', 'Larus marinus', 'birds', 0, ['havet']],
   // Om natten
   ['sankthansorm', 'Sankthansorm', 'sankthansormen', 'en sankthansorm', 'Lampyris noctiluca', 'insects', 0, ['natten']],
   ['ligustersvaermer', 'Ligustersværmer', 'ligustersværmeren', 'en ligustersværmer', 'Sphinx ligustri', 'insects', 0, ['natten', 'haven']],
@@ -194,12 +203,12 @@ KD.ARTER = [
 // Hver diskette har tre niveauer. Niveau 1: de kendteste dyr. Niveau 2: flere dyr. Niveau 3: alle dyrene, ogsaa de svaere.
 // Et niveau bruger sine egne dyr plus dyrene fra niveauerne foer det.
 KD.NIVEAUER = {
-  fugle: [['solsort', 'musvit', 'roedhals', 'husskade'], ['blaamejse', 'graaspurv', 'ringdue', 'fasan', 'stor_flagspaette'], ['staer', 'bogfinke', 'groenirisk', 'gaerdesmutte', 'landsvale', 'skovskade']],
+  fugle: [['solsort', 'musvit', 'roedhals', 'husskade'], ['blaamejse', 'graaspurv', 'ringdue', 'fasan', 'stor_flagspaette', 'tyrkerdue', 'graakrage'], ['staer', 'bogfinke', 'groenirisk', 'gaerdesmutte', 'landsvale', 'skovskade', 'allike']],
   pattedyr: [['raev', 'egern', 'pindsvin', 'hare'], ['raadyr', 'graevling', 'muldvarp', 'skovmus', 'vildkanin'], ['daadyr', 'dvaergflagermus', 'husmaar', 'laekat', 'hasselmus', 'krondyr']],
   smaadyr: [['syvplettet_mariehoene', 'honningbi', 'regnorm', 'vinbjergsnegl'], ['dagpaafugleoeje', 'korsedderkop', 'stenhumle', 'citronsommerfugl', 'roed_skovmyre'], ['groen_loevgraeshoppe', 'baenkebider', 'gedehams', 'stor_kaalsommerfugl', 'oldenborre', 'oerentvist']],
   rovfugle: [['musvaage', 'taarnfalk', 'havoern', 'natugle'], ['kongeoern', 'spurvehoeg', 'roed_glente', 'sloerugle', 'fiskeoern'], ['vandrefalk', 'duehoeg', 'roerhoeg', 'skovhornugle', 'stor_hornugle', 'laerkefalk']],
-  soeen: [['graaand', 'knopsvane', 'butsnudet_froe', 'gedde'], ['blishoene', 'fiskehejre', 'isfugl', 'aborre', 'skrubtudse'], ['odder', 'snog', 'lille_vandsalamander', 'stor_kejserguldsmed', 'gul_vandkalv', 'toppet_lappedykker']],
-  havet: [['torsk', 'strandkrabbe', 'spaettet_sael', 'soelvmaage'], ['laks', 'sild', 'roedspaette', 'blaamusling', 'soestjerne'], ['aal', 'makrel', 'hornfisk', 'hummer', 'oeregople', 'marsvin']],
+  soeen: [['graaand', 'knopsvane', 'butsnudet_froe', 'gedde'], ['blishoene', 'fiskehejre', 'isfugl', 'aborre', 'skrubtudse'], ['odder', 'snog', 'lille_vandsalamander', 'stor_kejserguldsmed', 'gul_vandkalv', 'toppet_lappedykker', 'skarv']],
+  havet: [['torsk', 'strandkrabbe', 'spaettet_sael', 'soelvmaage'], ['laks', 'sild', 'roedspaette', 'blaamusling', 'soestjerne', 'haettemaage', 'skarv'], ['aal', 'makrel', 'hornfisk', 'hummer', 'oeregople', 'marsvin', 'svartbag']],
   bondegaarden: [['ko', 'gris', 'hoene', 'hest'], ['faar', 'ged', 'kylling', 'and', 'hane'], ['lam', 'kalv', 'gaas', 'kalkun', 'aesel', 'kanin']],
   marken: [['hare', 'raadyr', 'fasan', 'raev'], ['musvaage', 'taarnfalk', 'ringdue', 'staer', 'sanglaerke'], ['vibe', 'agerhoene', 'hvid_stork', 'graagaas', 'muldvarp', 'husskade']],
   natten: [['pindsvin', 'natugle', 'graevling', 'raev'], ['skovmus', 'dvaergflagermus', 'sloerugle', 'husmaar', 'skrubtudse'], ['skovhornugle', 'regnorm', 'vinbjergsnegl', 'sankthansorm', 'ligustersvaermer', 'oldenborre']]
@@ -412,7 +421,9 @@ KD.OVERS = {
   husmaar: ['Stone marten', 'Steinmarder', 'm'], laekat: ['Stoat', 'Hermelin', 'n'], hasselmus: ['Hazel dormouse', 'Haselmaus', 'f'],
   citronsommerfugl: ['Brimstone butterfly', 'Zitronenfalter', 'm'], roed_skovmyre: ['Red wood ant', 'Rote Waldameise', 'f'],
   baenkebider: ['Woodlouse', 'Kellerassel', 'f'], gedehams: ['Wasp', 'Wespe', 'f'], stor_kaalsommerfugl: ['Large white butterfly', 'Großer Kohlweißling', 'm', 'Großen Kohlweißling'],
-  oldenborre: ['Cockchafer', 'Maikäfer', 'm'], oerentvist: ['Earwig', 'Ohrwurm', 'm']
+  oldenborre: ['Cockchafer', 'Maikäfer', 'm'], oerentvist: ['Earwig', 'Ohrwurm', 'm'],
+  tyrkerdue: ['Collared dove', 'Türkentaube', 'f'], graakrage: ['Hooded crow', 'Nebelkrähe', 'f'], allike: ['Jackdaw', 'Dohle', 'f'],
+  skarv: ['Cormorant', 'Kormoran', 'm'], haettemaage: ['Black-headed gull', 'Lachmöwe', 'f'], svartbag: ['Great black-backed gull', 'Mantelmöwe', 'f']
 };
 KD.DISKNAVN = {
   en: { fugle: 'Birds', pattedyr: 'Mammals', smaadyr: 'Creepy crawlies', soeen: 'By the lake', havet: 'By the sea', rovfugle: 'Birds of prey', bondegaarden: 'The farm', marken: 'In the fields', natten: 'At night', alle_dyr: 'All animals' },

@@ -55,7 +55,7 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
     dagensSprog: ['da', 'en', 'de'].every(sp => KD.DAGENS_LISTE.every(id => KD.DAGENS[sp][id] && KD.DAGENS[sp][id][0].length > 80 && KD.DAGENS[sp][id][1].length > 15)),
     tankestreg: JSON.stringify([KD.DAGENS, KD.REPLIK, KD.REPLIK_SPROG, KD.LEKS]).match(/[–—]| - /g)
   }));
-  tjek('112 arter i registret', d.arter === 112, String(d.arter));
+  tjek('118 arter i registret', d.arter === 118, String(d.arter));
   tjek('mindst 42 aktive arter (36 + Bondegårdens 6)', d.aktive >= 42, String(d.aktive));
   tjek('ti disketter med tre niveauer', d.niveauer.length === 10 && d.niveauer.every(k => true), d.niveauer.join());
   tjek('alle arter i niveauerne findes i registret', d.ukendte.length === 0, d.ukendte.join());

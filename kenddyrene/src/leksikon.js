@@ -125,7 +125,13 @@ KD.LEKS = { da: {
   dvaergflagermus: ['Lille brun flagermus med mørke vinger.', 'Kroppen er cirka 4 cm, vingerne cirka 20 cm brede.', 'Haver, parker og ved huse.', 'Fra april til oktober, i skumringen.', 'Myg og små insekter.'],
   husmaar: ['Mørkebrun med en hvid plet på struben.', 'Cirka 45 cm lang plus en busket hale.', 'Ved huse og lader og i skove.', 'Hele året, om natten.', 'Mus, fugle, æg og frugt.'],
   laekat: ['Brun ryg, hvid bug og sort halespids. Om vinteren kan den blive hvid.', 'Cirka 25 cm lang plus halen.', 'Marker, diger og skovbryn.', 'Hele året.', 'Mus.'],
-  hasselmus: ['Lille gyldenbrun mus med store sorte øjne og busket hale.', 'Cirka 7 cm lang plus en lige så lang hale.', 'Krat og skovbryn med hassel, mest på Fyn og Sydsjælland.', 'Fra maj til oktober, om natten. Den sover hele vinteren.', 'Nødder, bær, blomster og insekter.']
+  hasselmus: ['Lille gyldenbrun mus med store sorte øjne og busket hale.', 'Cirka 7 cm lang plus en lige så lang hale.', 'Krat og skovbryn med hassel, mest på Fyn og Sydsjælland.', 'Fra maj til oktober, om natten. Den sover hele vinteren.', 'Nødder, bær, blomster og insekter.'],
+  tyrkerdue: ['Lys gråbrun due med en smal sort stribe i nakken.', 'Cirka 32 cm lang. Lidt mindre end ringduen.', 'Byer, haver og landsbyer tæt på mennesker.', 'Hele året.', 'Frø, korn og fuglefoder.'],
+  graakrage: ['Grå krop og sort hoved, vinger, hale og hals.', 'Cirka 47 cm lang.', 'Marker, kyster, parker og byer i hele landet.', 'Hele året.', 'Næsten alt, for eksempel orme, insekter, æg og madrester.'],
+  allike: ['Lille sort krage med grå nakke og lyse, næsten hvide øjne.', 'Cirka 33 cm lang. Den mindste krage i Danmark.', 'Byer, parker, kirketårne og marker, tit i flok.', 'Hele året.', 'Insekter, orme, frø og madrester.'],
+  skarv: ['Sort fugl med grønt skær, hvid hage og et krumt næb.', 'Cirka 90 cm lang. Vingerne er op til 1,5 meter brede.', 'Kyster, fjorde og søer. Sidder tit med vingerne slået ud for at tørre dem.', 'Hele året, flest om sommeren.', 'Fisk, som den dykker efter.'],
+  haettemaage: ['Hvid måge med lysegrå ryg og rødt næb og røde ben. Om sommeren har den en mørkebrun hætte.', 'Cirka 37 cm lang.', 'Kyster, søer, marker og byer.', 'Hele året. Hætten ser du fra marts til august.', 'Insekter, orme, små fisk og madrester.'],
+  svartbag: ['Hvid måge med sort ryg og sorte vinger og et kraftigt gult næb.', 'Cirka 70 cm lang. Danmarks største måge.', 'Ved kysten, på strande, holme og i havne.', 'Hele året.', 'Fisk, krabber, muslinger og ådsler.'],
 },
 en: {
   fasan: ['The male is copper red with a green head and red skin around the eyes. The female is light brown.', 'About 55 to 90 cm long with the tail.', 'Fields, hedges and woodland edges all over Denmark.', 'All year. In spring the male calls loudly.', 'Seeds, grain, berries and insects.'],
@@ -170,7 +176,13 @@ en: {
   hest: ['A long mane and tail. It can be brown, black, white or spotted.', 'About 1.5 to 1.7 metres tall at the shoulder.', 'On farms, in stables and paddocks.', 'All year.', 'Grass, hay and oats.'],
   faar: ['Thick wool that is cut every year.', 'About 70 cm tall at the shoulder.', 'In fields and on dykes, often in a flock.', 'All year. The lambs are born in spring.', 'Grass and hay.'],
   ged: ['Small horns, a beard and long narrow pupils.', 'About 70 cm tall at the shoulder.', 'On farms and in animal parks.', 'All year.', 'Leaves, twigs, grass and hay.'],
-  kylling: ['Yellow and fluffy with small legs.', 'About 6 cm tall when it has just hatched.', 'With the hen on the farm.', 'All year, most in spring.', 'Chick feed, grain and small insects.']
+  kylling: ['Yellow and fluffy with small legs.', 'About 6 cm tall when it has just hatched.', 'With the hen on the farm.', 'All year, most in spring.', 'Chick feed, grain and small insects.'],
+  tyrkerdue: ['A pale grey brown dove with a thin black stripe on its neck.', 'About 32 cm long. A bit smaller than the wood pigeon.', 'Towns, gardens and villages close to people.', 'All year.', 'Seeds, grain and bird food.'],
+  graakrage: ['A grey body and a black head, wings, tail and throat.', 'About 47 cm long.', 'Fields, coasts, parks and towns all over Denmark.', 'All year.', 'Almost anything, for example worms, insects, eggs and leftovers.'],
+  allike: ['A small black crow with a grey neck and pale, almost white eyes.', 'About 33 cm long. The smallest crow in Denmark.', 'Towns, parks, church towers and fields, often in flocks.', 'All year.', 'Insects, worms, seeds and leftovers.'],
+  skarv: ['A black bird with a green shine, a white chin and a hooked beak.', 'About 90 cm long. Its wings are up to 1.5 metres wide.', 'Coasts, fjords and lakes. It often sits with its wings spread out to dry.', 'All year, most in summer.', 'Fish, which it dives for.'],
+  haettemaage: ['A white gull with a pale grey back, a red beak and red legs. In summer it has a dark brown hood.', 'About 37 cm long.', 'Coasts, lakes, fields and towns.', 'All year. You see the hood from March to August.', 'Insects, worms, small fish and leftovers.'],
+  svartbag: ['A white gull with a black back, black wings and a strong yellow beak.', 'About 70 cm long. The biggest gull in Denmark.', 'By the coast, on beaches, islets and in harbours.', 'All year.', 'Fish, crabs, mussels and dead animals.'],
 },
 de: {
   fasan: ['Das Männchen ist kupferrot mit grünem Kopf und roter Haut um die Augen. Das Weibchen ist hellbraun.', 'Etwa 55 bis 90 cm lang mit dem Schwanz.', 'Felder, Hecken und Waldränder in ganz Dänemark.', 'Das ganze Jahr. Im Frühling ruft das Männchen laut.', 'Samen, Körner, Beeren und Insekten.'],
@@ -215,7 +227,13 @@ de: {
   hest: ['Lange Mähne und langer Schwanz. Es kann braun, schwarz, weiß oder gefleckt sein.', 'Etwa 1,5 bis 1,7 Meter hoch an der Schulter.', 'Auf Höfen, in Ställen und auf Koppeln.', 'Das ganze Jahr.', 'Gras, Heu und Hafer.'],
   faar: ['Dicke Wolle, die jedes Jahr geschoren wird.', 'Etwa 70 cm hoch an der Schulter.', 'Auf Weiden und Deichen, oft in der Herde.', 'Das ganze Jahr. Die Lämmer kommen im Frühling.', 'Gras und Heu.'],
   ged: ['Kleine Hörner, ein Bart und längliche Pupillen.', 'Etwa 70 cm hoch an der Schulter.', 'Auf Bauernhöfen und in Tierparks.', 'Das ganze Jahr.', 'Blätter, Zweige, Gras und Heu.'],
-  kylling: ['Gelb und flauschig mit kleinen Beinen.', 'Etwa 6 cm hoch, wenn es gerade geschlüpft ist.', 'Bei der Henne auf dem Hof.', 'Das ganze Jahr, die meisten im Frühling.', 'Kükenfutter, Körner und kleine Insekten.']
+  kylling: ['Gelb und flauschig mit kleinen Beinen.', 'Etwa 6 cm hoch, wenn es gerade geschlüpft ist.', 'Bei der Henne auf dem Hof.', 'Das ganze Jahr, die meisten im Frühling.', 'Kükenfutter, Körner und kleine Insekten.'],
+  tyrkerdue: ['Eine hellgraubraune Taube mit einem schmalen schwarzen Streifen im Nacken.', 'Etwa 32 cm lang. Etwas kleiner als die Ringeltaube.', 'Städte, Gärten und Dörfer nahe bei Menschen.', 'Das ganze Jahr.', 'Samen, Körner und Vogelfutter.'],
+  graakrage: ['Ein grauer Körper und ein schwarzer Kopf, schwarze Flügel, Schwanz und Kehle.', 'Etwa 47 cm lang.', 'Felder, Küsten, Parks und Städte in ganz Dänemark.', 'Das ganze Jahr.', 'Fast alles, zum Beispiel Würmer, Insekten, Eier und Essensreste.'],
+  allike: ['Eine kleine schwarze Krähe mit grauem Nacken und hellen, fast weißen Augen.', 'Etwa 33 cm lang. Die kleinste Krähe in Dänemark.', 'Städte, Parks, Kirchtürme und Felder, oft im Schwarm.', 'Das ganze Jahr.', 'Insekten, Würmer, Samen und Essensreste.'],
+  skarv: ['Ein schwarzer Vogel mit grünem Glanz, weißem Kinn und einem Hakenschnabel.', 'Etwa 90 cm lang. Die Flügel sind bis zu 1,5 Meter breit.', 'Küsten, Förden und Seen. Er sitzt oft mit ausgebreiteten Flügeln da, um sie zu trocknen.', 'Das ganze Jahr, die meisten im Sommer.', 'Fische, nach denen er taucht.'],
+  haettemaage: ['Eine weiße Möwe mit hellgrauem Rücken, rotem Schnabel und roten Beinen. Im Sommer hat sie eine dunkelbraune Kappe.', 'Etwa 37 cm lang.', 'Küsten, Seen, Felder und Städte.', 'Das ganze Jahr. Die Kappe sieht man von März bis August.', 'Insekten, Würmer, kleine Fische und Essensreste.'],
+  svartbag: ['Eine weiße Möwe mit schwarzem Rücken, schwarzen Flügeln und einem kräftigen gelben Schnabel.', 'Etwa 70 cm lang. Die größte Möwe in Dänemark.', 'An der Küste, an Stränden, auf Inseln und in Häfen.', 'Das ganze Jahr.', 'Fische, Krabben, Muscheln und tote Tiere.'],
 }};
 // Overskrifter til de fem linjer (vises som ikon og tekst, læses ikke op)
 KD.LEKS_FELTER = {

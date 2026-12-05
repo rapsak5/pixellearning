@@ -1,14 +1,21 @@
-# Kend Dyrene (v0.7)
+# Kend Dyrene (v0.8)
 
 Et lyttespil for børn på cirka 2 til 5 år. Barnet vælger en diskette, hører "Find rødhalsen" og trykker på dyret. Bygget 3. december 2026 ud fra `Kend_Dyrene_Claude_overleveringsrapport.md` og grafikpakken `Kend_Dyrene_88_assets_prototype.zip` (ChatGPT).
 
 **Det er en prototype.** Ingen dyr er fagligt gennemgået, og ingen har lyttet lydfilerne igennem.
 
 
+## v0.8: leksikon og seks nye fugle (5/12 2026)
+
+* **Leksikon:** Bog-knappen på forsiden åbner et leksikon med faner pr. diskette. Hvert dyr har fem korte linjer: sådan ser den ud, så stor er den, her lever den, hvornår du ser den og den spiser. Kortet kan læses op på dansk, engelsk og tysk (`voice/lexicon/<id>.mp3`). Teksterne står i `src/leksikon.js`. Lær-kortet har også en leksikonknap.
+* **Kun dyr med tegning** vises i leksikonet, og kun de får leksikonlyd. Dansk tekst findes til alle arter. Engelsk og tysk tekst og lyd til de øvrige laves, når tegningerne kommer.
+* **Nye arter:** tyrkerdue, gråkrage og allike (Fugle), hættemåge, skarv og svartbag (Ved havet, skarv også Ved søen). Navne, spørgsmål og "rigtigt" er indtalt på tre sprog. Tegningerne står i ChatGPT-køen som hold 15. Grågås og sølvmåge var allerede i køen. Dådyr står i køen som hind uden gevir.
+* Fakta er skrevet efter almindelig feltviden (størrelser i cirka) og er ikke gennemgået af en fagperson.
+
 ## v0.7: ti disketter, tre niveauer, stjerner, dagens dyr og fakta (4/12 2026 om natten)
 
 * **Disketter:** Fugle, Pattedyr, Kryb og kravl (før Smådyr), Ved søen (før Vanddyr), Ved havet, Rovfugle, Bondegården, På marken, Om natten og Alle dyr. Artslisterne står i `KD.NIVEAUER` i `src/data.js`: tre lister pr. diskette (niveau 1, 2 og 3). En diskette vises, når niveau 1 har mindst to arter med tegning. Et niveau kan spilles, når det har mindst to nye arter med tegning (ellers vises det gråt med stiplet kant).
-* **Arter:** 112 i registret. En art er med, når helfiguren findes. Mangler portrættet, viser kortet helfiguren.
+* **Arter:** 118 i registret (112 fra v0.7). En art er med, når helfiguren findes. Mangler portrættet, viser kortet helfiguren.
 * **Niveauer:** niveau 1 har de kendteste dyr og 2 dyr pr. opgave, niveau 2 har 3, niveau 3 har 4 (`KD.ANTAL`). Finalen i scenen kommer på niveau 2 og 3. Scenen laves af `KD.lavScene`: håndsatte pladser fra v0.6 først, så frie pladser fra `KD.PLADSER` efter dyrets zone (jord, gren, luft, vand).
 * **Stjerner:** et klaret niveau giver en stjerne. Gemmes på enheden pr. sprog (`kenddyrene_fremskridt`). Forsiden viser tre stjerner under hver diskette og det samlede antal. Niveauerne åbner et ad gangen (kan slås fra i indstillingerne).
 * **Nyt sprog:** efter 6 stjerner på et sprog vises flag for de to andre sprog på forsiden, og stemmen foreslår dem en gang imellem.
@@ -23,7 +30,7 @@ Et lyttespil for børn på cirka 2 til 5 år. Barnet vælger en diskette, hører
 
 ```
 python3 tools/hold.py /sti/Kend_Dyrene_v0.3_holdN.zip   # tjekker alfa, fletter manifestet, laver WebP og grafik.js
-node tools/lydliste.cjs                                # lyden findes allerede til alle 112 arter
+node tools/lydliste.cjs                                # lyden findes allerede til alle 118 arter
 NODE_PATH=/opt/npm-tools/node_modules node tools/test_v07.cjs
 ```
 
