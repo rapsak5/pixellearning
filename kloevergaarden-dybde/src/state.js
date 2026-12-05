@@ -51,18 +51,19 @@
       seed: Math.floor(now % 4294967296),
       last: now,
       mute: false,
-      stat: { hoest: 0, solgt: 0, tjent: 0, lus: 0, reddet: 0 }
+      stat: { hoest: 0, solgt: 0, tjent: 0, lus: 0, reddet: 0, plager: 0, plagerLoest: 0 },
+      plage: null, plageNext: 600000, plageSidst: ''
     };
   }
   function newPlot(id, open) {
     return { id: id, open: !!open, soil: KG.REGLER.jordStart, last: null, boost: false,
-      crop: null, sort: null, sownAt: 0, readyAt: 0, bonus: false, traet: false, lusAt: 0, sick: false, mh: false };
+      crop: null, sort: null, sownAt: 0, readyAt: 0, bonus: false, traet: false, lusAt: 0, sick: false, mh: false, plage: 0 };
   }
   function newStrip(id, open) {
     return { id: id, open: !!open, sownAt: 0, bloomAt: 0, endAt: 0, taget: 0 };
   }
-  function newTree(id) { return { id: id, sort: null, plantet: 0, readyAt: 0, gen: 0 }; }
-  function newFlok() { return { n: 0, fedAt: 0, readyAt: 0 }; }
+  function newTree(id) { return { id: id, sort: null, plantet: 0, readyAt: 0, gen: 0, plage: 0 }; }
+  function newFlok() { return { n: 0, fedAt: 0, readyAt: 0, plage: 0 }; }
   /* fra start gemmes lidt såsæd af det, der kan sås igen (v0.13) */
   function newRes() { var r = {}; for (var k in KG.CROPS) if (KG.CROPS[k].saeg) r[k] = { saa: (KG.REGLER.resSaa || 0) * KG.CROPS[k].saeg, foder: 0 }; return r; }
   function newDyr() { var d = {}; for (var k in KG.DYR) d[k] = newFlok(); return d; }
@@ -139,7 +140,7 @@
         p.crop = q.crop; p.sownAt = num(q.sownAt, now); p.readyAt = num(q.readyAt, now);
         p.sort = KG.SORT[q.sort] && KG.SORT[q.sort].crop === q.crop ? q.sort : KG.SORTER[q.crop][0].id;
         if (p.readyAt < p.sownAt) p.readyAt = p.sownAt;
-        p.bonus = !!q.bonus; p.traet = !!q.traet; p.lusAt = num(q.lusAt, 0, 0); p.sick = !!q.sick; p.mh = !!q.mh;
+        p.bonus = !!q.bonus; p.traet = !!q.traet; p.lusAt = num(q.lusAt, 0, 0); p.sick = !!q.sick; p.mh = !!q.mh; p.plage = q.plage ? 1 : 0;
       }
     });
     s.strips.forEach(function (t, i) {
@@ -150,7 +151,7 @@
     });
     s.trees.forEach(function (t, i) {
       var q = Array.isArray(o.trees) ? o.trees[i] : null; if (!q || typeof q !== 'object' || !TREES[q.sort]) return;
-      t.sort = q.sort; t.plantet = num(q.plantet, now); t.readyAt = num(q.readyAt, now); t.gen = Math.floor(num(q.gen, 0, 0, 99999));
+      t.sort = q.sort; t.plantet = num(q.plantet, now); t.readyAt = num(q.readyAt, now); t.gen = Math.floor(num(q.gen, 0, 0, 99999)); t.plage = q.plage ? 1 : 0;
     });
     s.buske.forEach(function (t, i) {
       var q = Array.isArray(o.buske) ? o.buske[i] : null; if (!q || typeof q !== 'object' || !KG.BUSKE[q.sort]) return;
@@ -160,7 +161,7 @@
     if (o.sorter && typeof o.sorter === 'object') for (var so in o.sorter) if (KG.SORT[so] || KG.TREES[so] || KG.BUSKE[so]) s.sorter[so] = 1;
     if (o.dyr && typeof o.dyr === 'object') for (var d in KG.DYR) {
       var f = o.dyr[d]; if (!f || typeof f !== 'object') continue;
-      s.dyr[d].n = Math.floor(num(f.n, 0, 0, KG.DYR[d].max)); s.dyr[d].fedAt = num(f.fedAt, 0, 0); s.dyr[d].readyAt = num(f.readyAt, 0, 0);
+      s.dyr[d].n = Math.floor(num(f.n, 0, 0, KG.DYR[d].max)); s.dyr[d].fedAt = num(f.fedAt, 0, 0); s.dyr[d].readyAt = num(f.readyAt, 0, 0); s.dyr[d].plage = f.plage ? 1 : 0;
     }
     if (o.ved && typeof o.ved === 'object') { s.ved.log = num(o.ved.log, now); s.ved.hotel = num(o.ved.hotel, now); }
     if (o.power && typeof o.power === 'object') for (var pw in s.power) s.power[pw] = Math.floor(num(o.power[pw], 0, 0, 999));
@@ -197,6 +198,14 @@
     s.last = num(o.last, now);
     s.mute = !!o.mute;
     if (o.stat && typeof o.stat === 'object') for (var z in s.stat) s.stat[z] = Math.floor(num(o.stat[z], 0, 0));
+    /* plager (v0.21) */
+    s.plageNext = num(o.plageNext, 600000, 0, 3600000); s.plageSidst = KG.PLAGER && KG.PLAGER[o.plageSidst] ? o.plageSidst : '';
+    var pl = o.plage;
+    if (pl && typeof pl === 'object' && KG.PLAGER && KG.PLAGER[pl.id]) {
+      s.plage = { id: pl.id, left: num(pl.left, 0, 0, 3600000), tot: num(pl.tot, 900000, 1, 3600000),
+        maal: Array.isArray(pl.maal) ? pl.maal.filter(function (m) { return m && (m.k === 'p' || m.k === 't' || m.k === 'd'); }).map(function (m) { return { k: m.k, i: m.k === 'd' ? str(m.i, 20) : Math.floor(num(m.i, 0, 0, 99)) }; }) : [],
+        fix: Array.isArray(pl.fix) ? pl.fix.map(function (f) { return str(f, 24); }) : [], sikret: !!pl.sikret };
+    }
     return s;
   }
 

@@ -831,5 +831,157 @@ window.STEMME_KLIP = [
 [
 "kg208.mp3",
 "Kålen er en grøntsag. Ribs, solbær og hindbær vokser på buske i frugthaven."
+],
+[
+"kg209.mp3",
+"Kålsommerfuglene er kommet! Deres larver spiser kålen. Byg et insektnet i værkstedet."
+],
+[
+"kg210.mp3",
+"Insektnettet holder kålsommerfuglene ude. Kålen er reddet. Du får to kløverblade."
+],
+[
+"kg211.mp3",
+"Øv. Kålsommerfugle tog det meste af høsten. Næste gang går det bedre."
+],
+[
+"kg212.mp3",
+"Kålsommerfugle prøvede at komme ind, men gården var klar. Du får et kløverblad."
+],
+[
+"kg213.mp3",
+"Afgrøderne er sikret. Plagen forsvinder, når insektnettet er bygget."
+],
+[
+"kg214.mp3",
+"Gulerodsfluerne er kommet! Deres larver borer gange i gulerødderne. Byg et insektnet i værkstedet."
+],
+[
+"kg215.mp3",
+"Insektnettet holder gulerodsfluerne ude. Gulerødderne er reddet. Du får to kløverblade."
+],
+[
+"kg216.mp3",
+"Øv. Gulerodsfluer tog det meste af høsten. Næste gang går det bedre."
+],
+[
+"kg217.mp3",
+"Gulerodsfluer prøvede at komme ind, men gården var klar. Du får et kløverblad."
+],
+[
+"kg218.mp3",
+"Æbleviklerne er kommet! Deres larver kravler ind i æblerne. Byg feromonfælder i værkstedet."
+],
+[
+"kg219.mp3",
+"Feromonfælderne lokker æbleviklerne væk. Æblerne er reddet. Du får to kløverblade."
+],
+[
+"kg220.mp3",
+"Øv. Æbleviklere tog det meste af høsten. Næste gang går det bedre."
+],
+[
+"kg221.mp3",
+"Æbleviklere prøvede at komme ind, men gården var klar. Du får et kløverblad."
+],
+[
+"kg222.mp3",
+"Afgrøderne er sikret. Plagen forsvinder, når feromonfælderne er bygget."
+],
+[
+"kg223.mp3",
+"Æbleskurv! Svampen bor i de gamle blade under træerne. Tryk på træerne og riv bladene væk."
+],
+[
+"kg224.mp3",
+"Bladene er revet væk. Æbletræerne er raske igen. Du får to kløverblade."
+],
+[
+"kg225.mp3",
+"Øv. Æbleskurv tog det meste af høsten. Næste gang går det bedre."
+],
+[
+"kg226.mp3",
+"Kartoffelskimmel! Brune pletter på bladene. Tryk på markerne og fjern de syge blade, før svampen når kartoflerne."
+],
+[
+"kg227.mp3",
+"De syge blade er væk. Kartoflerne er reddet. Du får to kløverblade."
+],
+[
+"kg228.mp3",
+"Øv. Kartoffelskimmel tog det meste af høsten. Næste gang går det bedre."
+],
+[
+"kg229.mp3",
+"Dræbersneglene er kommet! De spiser kål og jordbær. Køb løbeænder til folden på Marken."
+],
+[
+"kg230.mp3",
+"Løbeænderne spiser sneglene. Afgrøderne er reddet. Du får to kløverblade."
+],
+[
+"kg231.mp3",
+"Øv. Dræbersnegle tog det meste af høsten. Næste gang går det bedre."
+],
+[
+"kg232.mp3",
+"Dræbersnegle prøvede at komme ind, men gården var klar. Du får et kløverblad."
+],
+[
+"kg233.mp3",
+"Gråskimmel på jordbærrene! Svampen elsker regn. Tryk på markerne og sæt et regntag op."
+],
+[
+"kg234.mp3",
+"Regntaget holder jordbærrene tørre. De er reddet. Du får to kløverblade."
+],
+[
+"kg235.mp3",
+"Øv. Gråskimmel tog det meste af høsten. Næste gang går det bedre."
+],
+[
+"kg236.mp3",
+"Markmusene er kommet! De spiser kornet. Byg en redekasse til tårnfalken i værkstedet."
+],
+[
+"kg237.mp3",
+"Tårnfalken er flyttet ind og jager musene. Kornet er reddet. Du får to kløverblade."
+],
+[
+"kg238.mp3",
+"Øv. Markmus tog det meste af høsten. Næste gang går det bedre."
+],
+[
+"kg239.mp3",
+"Markmus prøvede at komme ind, men gården var klar. Du får et kløverblad."
+],
+[
+"kg240.mp3",
+"Afgrøderne er sikret. Plagen forsvinder, når tårnfalkekassen er bygget."
+],
+[
+"kg241.mp3",
+"Røde mider i hønsehuset! De gemmer sig i sprækkerne om dagen. Tryk på hønsehuset og gør det rent."
+],
+[
+"kg242.mp3",
+"Hønsehuset er rent. Hønsene lægger æg igen. Du får to kløverblade."
+],
+[
+"kg243.mp3",
+"Øv. De røde mider tog det meste af æggene. Næste gang går det bedre."
+],
+[
+"kg244.mp3",
+"Godt. Tryk på de andre også."
+],
+[
+"kg245.mp3",
+"En redekasse til tårnfalken. Tårnfalken lever mest af mus, så den holder markmusene væk fra kornet."
+],
+[
+"kg246.mp3",
+"Tårnfalkekassen er færdig."
 ]
 ];

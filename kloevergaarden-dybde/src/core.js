@@ -8,7 +8,7 @@
 (() => {
   'use strict';
   const KG = window.KG = window.KG || {};
-  KG.VERSION = 'dybde 0.2';   // Kløvergården-dybde 0.2 bygger på v0.14
+  KG.VERSION = '0.21';   // Kløvergården-dybde 0.2 bygger på v0.14
   /* W er designbredden. Skærme, der ikke er brede, tegnes i 1920x1080 og centreres.
      LW er hele den logiske bredde, som følger telefonens format (op til WMAX). */
   const W = 1920, H = 1080, WMAX = 2400;

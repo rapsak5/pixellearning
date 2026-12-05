@@ -50,13 +50,13 @@
     var stage = ready ? 3 : t.gen ? 2 : frac < 0.5 ? 0 : 1;
     return { sort: t.sort, ready: ready, stage: stage, left: Math.max(0, t.readyAt - now), frac: frac, blossom: !ready && t.gen > 0 && frac < 0.45, gen: t.gen };
   };
-  SIM.pickYield = function (st, t) { return Math.max(1, Math.round(KG.TREES[t.sort].udbytte * SIM.pollination(st) * (SIM.aebleFaktor ? SIM.aebleFaktor(st, st.last) : 1))); };
+  SIM.pickYield = function (st, t) { return Math.max(1, Math.round(KG.TREES[t.sort].udbytte * SIM.pollination(st) * (SIM.aebleFaktor ? SIM.aebleFaktor(st, st.last) : 1) * (t.plage && KG.PLAGE_R ? KG.PLAGE_R.tab : 1))); };
   SIM.pick = function (st, slot, now) {
     var t = st.trees[slot]; if (!t || !t.sort) return { ok: false, why: 'tom' };
     if (now < t.readyAt) return { ok: false, why: 'vokser' };
     var d = KG.TREES[t.sort], n = SIM.pickYield(st, t), pol = SIM.pollination(st);
     var v = SIM.earn(st, 'aeble', n);
-    t.readyAt = now + d.frugt * 1000; t.gen++;
+    t.readyAt = now + d.frugt * 1000; t.gen++; t.plage = 0;
     tael(st, 'pluk'); tael(st, 'hoest_aeble', n); st.stat.hoest++;
     return { ok: true, n: n, moenter: v, pol: pol, sorter: SIM.treeSorts(st), nySort: SIM.nySort(st, t.sort) };
   };
@@ -125,6 +125,7 @@
   SIM.collect = function (st, id, now) {
     var D = KG.DYR[id], f = st.dyr[id]; if (!f || !f.readyAt || now < f.readyAt) return { ok: false, why: 'ikke_klar' };
     var n = D.antal * f.n, g = 0;
+    if (f.plage && KG.PLAGE_R) { n = Math.max(1, Math.round(n * KG.PLAGE_R.tab)); f.plage = 0; }   // mider uden rengøring (v0.21)
     var v = 0; if (D.giver && n) { v = SIM.earn(st, D.giver, n); tael(st, 'hoest_' + D.giver, n); }
     if (D.goedning) { var before = st.kompost; st.kompost = Math.min(KG.REGLER.kompostMax, st.kompost + D.goedning * f.n); g = st.kompost - before; }
     f.fedAt = 0; f.readyAt = 0;

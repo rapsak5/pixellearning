@@ -266,6 +266,7 @@
     const st = KG.st, p = st.plots[id];
     if (!p.open) { if (tut()) { KG.sfx.laast(); return; } KG.sfx.tap(); KG.open(KG.LAG.koebMark('plot', id)); return; }
     if (!allow('plot', id)) { KG.sfx.laast(); return; }
+    if (SIM.plageRamt(st, 'p', id)) { G.plageTap('p', id); return; }
     const v = SIM.plotView(st, p, KG.now());
     if (!v.crop) { KG.sfx.tap(); KG.open(KG.LAG.saa({ type: 'plot', id })); if (tut()) KG.TUT.on('menu'); }
     else if (v.ready) G.harvest(id);
@@ -308,6 +309,7 @@
   G.tapTree = (slot) => {
     if (!allow('tree', slot)) { KG.sfx.laast(); return; }
     const st = KG.st, t = st.trees[slot], v = SIM.treeView(st, t, KG.now());
+    if (SIM.plageRamt(st, 't', slot) && !v.ready) { G.plageTap('t', slot); return; }
     if (!t.sort) { KG.sfx.tap(); KG.open(KG.LAG.trae(slot)); if (tut()) KG.TUT.on('menu'); }
     else if (v.ready) G.pick(slot);
     else { KG.sfx.tap(); KG.open(KG.LAG.traeInfo(slot)); }
@@ -359,6 +361,7 @@
   };
   G.tapFlok = (id) => {
     const st = KG.st, v = SIM.flokView(st, id, KG.now());
+    if (SIM.plageRamt(st, 'd', id) && v.state !== 'klar') { G.plageTap('d', id); return; }
     if (v.state === 'klar') G.collect(id);
     else if (v.state === 'sulten' && v.kan) G.feed(id);
     else if (st.niveau < (KG.DYR[id].niveau || 1)) { KG.sfx.laast(); KG.say(KG.DYR[id].navn + ' får du på niveau ' + KG.DYR[id].niveau + '.'); }
@@ -526,6 +529,7 @@
       if (v.ready) { small(ctx, c[0], by + bob, 0.85, () => { ui.ready(ctx, 0, 0, v.crop); if (v.sick) ui.warn(ctx, 52, -30, 24); }); KG.ZC(c[0], by, 64, () => G.tapPlot(d.id), 'klar' + d.id); }
       else if (v.crop && v.sick) { ui.warn(ctx, c[0], by + bob, 30); KG.ZC(c[0], by, 50, () => G.tapPlot(d.id), 'lus' + d.id); }
       else if (v.crop) small(ctx, c[0], by + 20, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
+      plageMark(ctx, t, 'p', d.id, c[0], c[1] - 250);
     });
     F.strips.forEach((d) => {
       const s = st.strips[d.id], c = center(d);
@@ -584,6 +588,7 @@
       KG.Z(c[0] - 34 * K, top, 68 * K, c[1] - top + 20, () => G.tapTree(s.id), 'trae_tap' + s.id);
       if (v.ready) { small(ctx, c[0], top - 30 + bob, 0.9, () => ui.ready(ctx, 0, 0, 'aeble')); KG.ZC(c[0], top - 30, 64, () => G.tapTree(s.id), 'pluk' + s.id); }
       else small(ctx, c[0], top - 6, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
+      plageMark(ctx, t, 't', s.id, c[0], top - 130);
     });
     const firstBusk = st.buske.findIndex((x) => !x.sort);
     O.buske.forEach((s) => {
@@ -619,6 +624,7 @@
     else if (v.state === 'klar') { small(ctx, c[0], by + bob, 0.85, () => ui.ready(ctx, 0, 0, D.giver || 'regnorm')); KG.ZC(c[0], by, 64, () => G.tapFlok(id), 'saml_' + id); }
     else if (v.state === 'sulten') { small(ctx, c[0], by + bob, 0.85, () => { ui.ready(ctx, 0, 0, D.foder); if (!v.kan) ui.warn(ctx, 48, -30, 22); }); KG.ZC(c[0], by, 64, () => G.tapFlok(id), 'fodr_' + id); }
     else small(ctx, c[0], by + 20, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
+    if (id === 'hoens') plageMark(ctx, KG.time || 0, 'd', 'hoens', c[0] + 150, by - 40);
     if (v.n && v.n < D.max) { const e = ISO.iso(w.gx + w.w, w.gy + w.d); KG.plusBtn(ctx, e[0] + 24, e[1] - 20, () => KG.open(KG.LAG.dyr(id)), 'flere_' + id, 20); }
   }
 
@@ -639,10 +645,72 @@
       if (b && b.doneAt && KG.DYBDE && KG.DYBDE.aktiv('byggeplads', { kind: id })) items.push({ n: 'byggeplads', p: { kind: id }, gx: q[1], gy: q[2], k, bias: 0.02 });
     });
   }
+  /* ---------- plager (v0.21): markør over det ramte, tryk for at hjælpe ---------- */
+  const KURIKON = { rive: 'plage_rive', blade: 'hand', regntag: 'plage_regntag', rent: 'plage_spand' };
+  G.kurArt = (P) => {
+    const k = P.kur;
+    if (k.tryk) return k.tryk === 'blade' ? { name: 'icon', params: { kind: 'hand' } } : { name: 'item', params: { kind: KURIKON[k.tryk] } };
+    if (k.dyr) return { name: 'duck', params: {} };
+    if (k.byg === 'faelder') return { name: 'bygning', params: { kind: 'faelde' } };
+    if (k.byg === 'taarnfalk') return { name: 'item', params: { kind: 'plage_taarnfalk' } };
+    return { name: 'icon', params: { kind: 'hammer' } };
+  };
+  function plageMark(ctx, t, k, i, x, y) {
+    const st = KG.st, pl = SIM.plageAktiv(st);
+    if (!pl || !SIM.plageRamt(st, k, i)) return;
+    const P = KG.PLAGER[pl.id], b = Math.sin(t * 4 + (typeof i === 'number' ? i : 2)) * 8, tryk = !!P.kur.tryk;
+    ctx.save(); ctx.translate(x, y + b);
+    ctx.fillStyle = 'rgba(255,253,244,.94)'; ctx.strokeStyle = tryk ? '#f6c445' : '#e2523d'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(0, 0, 60, 0, 7); ctx.fill(); ctx.stroke();
+    KG.putFit(ctx, 'item', { kind: P.ikon }, 0, 0, 88, 88);
+    if (tryk) { const a = G.kurArt(P); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(48, 44, 34, 0, 7); ctx.fill(); ctx.lineWidth = 5; ctx.stroke(); KG.putFit(ctx, a.name, a.params, 48, 44, 52, 52); }
+    ctx.restore();
+    KG.ZC(x, y, 72, () => G.plageTap(k, i), 'plage_' + k + i);
+  }
+  const plagePt = (k, i) => (k === 'p' ? G.plotPt(i) : k === 't' ? G.treePt(i) : G.flokPt(i));
+  G.plageTap = (k, i) => {
+    const st = KG.st, pl = SIM.plageAktiv(st); if (!pl) return;
+    const P = KG.PLAGER[pl.id];
+    if (P.kur.tryk) {
+      const r = SIM.plageTryk(st, k, i, KG.now()); if (!r.ok) return;
+      const c = plagePt(k, i); KG.sfx.saa(); G.farmer.hop = 1; FX.pop(c[0], c[1] - 60, '#b9f2a0');
+      FX.text(c[0], c[1] - 160, KG.KURTEKST[r.tryk] || 'Klaret', { size: 40, fill: '#fff', dur: 1.2 });
+      if (!r.alle && !st.sete.plage_tryk) { st.sete.plage_tryk = 1; KG.say('Godt. Tryk på de andre også.'); }
+      KG.save(); return;
+    }
+    KG.sfx.tap(); KG.say(P.siger);
+    if (P.kur.byg) KG.open(KG.LAG.byg(P.kur.byg));
+    else if (P.kur.dyr) KG.open(KG.LAG.dyr(P.kur.dyr));
+  };
+  KG.KURTEKST = { rive: 'Revet', blade: 'Fjernet', regntag: 'Tag på', rent: 'Rent' };
+  const plageOmr = (m) => (m.k === 'p' ? 'marken' : m.k === 't' ? 'frugthaven' : flokSted(m.i)[0]);
+  function drawPlage(ctx, t) {
+    const st = KG.st, pl = SIM.plageAktiv(st); if (!pl) return;
+    const P = KG.PLAGER[pl.id], w = 680, h = 100, x = KG.LW / 2 - w / 2, y = 26;
+    const puls = pl.sikret ? 1 : 1 + Math.max(0, Math.sin(t * 4)) * 0.025;
+    ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.scale(puls, puls); ctx.translate(-x - w / 2, -y - h / 2);
+    ui.pill(ctx, x, y, w, h, { gold: pl.sikret, pressed: KG.down(x, y, w, h) });
+    ctx.fillStyle = pl.sikret ? '#7be07b' : '#e2523d'; ctx.beginPath(); ctx.arc(x + 58, y + h / 2, 44, 0, 7); ctx.fill();
+    KG.putFit(ctx, 'item', { kind: P.ikon }, x + 58, y + h / 2, 74, 74);
+    ui.text(ctx, x + 290, y + 36, P.navn, 34, { fill: KG.COL.ink, weight: 700, fit: 290 });
+    const f = Math.max(0, Math.min(1, pl.left / pl.tot)), bx = x + 140, bw = 300;
+    ctx.fillStyle = 'rgba(90,52,24,.25)'; ctx.beginPath(); ctx.roundRect(bx, y + 60, bw, 20, 10); ctx.fill();
+    ctx.fillStyle = pl.sikret ? '#7be07b' : f < 0.25 ? '#e2523d' : '#f6a23d'; ctx.beginPath(); ctx.roundRect(bx, y + 60, Math.max(20, bw * f), 20, 10); ctx.fill();
+    if (pl.sikret) KG.putFit(ctx, 'icon', { kind: 'check' }, x + w - 150, y + h / 2, 60, 60);
+    else small(ctx, x + w - 150, y + h / 2, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(pl.left)));
+    const a = G.kurArt(P); KG.putFit(ctx, a.name, a.params, x + w - 46, y + h / 2, 70, 70);
+    ctx.restore();
+    KG.Z(x, y, w, h, () => {
+      KG.sfx.tap(); KG.say(pl.sikret ? 'Afgrøderne er sikret. Plagen forsvinder, når ' + KG.BYG[P.kur.byg].bestemt.toLowerCase() + ' er bygget.' : P.siger);
+      const m = pl.maal.find((q) => pl.fix.indexOf(q.k + q.i) < 0); if (m) { const j = LIST.indexOf(plageOmr(m)); if (j >= 0 && j !== G.area) G.flyTo(j, 1); }
+    }, 'plage_banner');
+  }
+
   /* fuglekasser i hækkene og feromonfælder i æbletræerne */
   function midlerItems(items, area) {
     const st = KG.st, now = KG.now(), L = SIM.bygLvl(st, 'fuglekasser', now);
     KG.FUGLEKASSER.slice(0, L * 2).forEach((q, i) => { if (q[0] === area) items.push({ n: 'bygning', p: { kind: 'fuglekasse', fugl: i % 2 === 0 }, gx: q[1], gy: q[2], k: 0.8 }); });
+    if (area === 'marken' && SIM.bygLvl(st, 'taarnfalk', now)) items.push({ n: 'bygning', p: { kind: 'taarnfalk' }, gx: 9.3, gy: -1.1, k: 1 });
     if (area === 'frugthaven' && SIM.bygLvl(st, 'faelder', now)) KG.ORCHARD.slots.forEach((s) => { if (st.trees[s.id].sort) items.push({ n: 'bygning', p: { kind: 'faelde' }, gx: s.gx + 0.55, gy: s.gy + 0.7, k: 0.5 }); });
   }
   /* bobler over husene: færdig vare, ur, byggeplads */
@@ -934,6 +1002,10 @@
     update(dt) {
       const st = KG.st, ev = SIM.tick(st, KG.now());
       for (const e of ev) { if (e.type === 'lus') { KG.sfx.lus(); if (!st.sete.tip_lus) KG.tip('lus'); else if (!KG.top() && areaId() === 'marken') KG.say(SIM.canCure(st, e.plot, KG.now()) ? 'Bladlus! Tryk på marken, så kommer mariehønsene.' : 'Bladlus! Blomster lokker mariehøns til.'); G.dirty = 1; }
+        else if (e.type === 'plage_start') { const P = KG.PLAGER[e.id]; KG.sfx.lus(); KG.say(P.siger); G.dirty = 6; }
+        else if (e.type === 'plage_loest') { const P = KG.PLAGER[e.id]; KG.sfx.rigtigt(); KG.say(P.loest); if (e.blade) FX.fly('kloeverblad', KG.LW / 2, 160, e.blade, e.blade); G.dirty = 6; }
+        else if (e.type === 'plage_tabt') { KG.sfx.laast(); KG.say(KG.PLAGER[e.id].tabt || 'Øv. ' + KG.PLAGER[e.id].navn + ' tog det meste af høsten. Næste gang går det bedre.'); G.dirty = 6; }
+        else if (e.type === 'plage_afvaerget') { const P = KG.PLAGER[e.id]; KG.sfx.rigtigt(); KG.say(P.navn + ' prøvede at komme ind, men gården var klar. Du får et kløverblad.'); FX.fly('kloeverblad', KG.LW / 2, 160, 1, 1); }
         else if (e.type === 'bygget') { const B = KG.BYG[e.id]; KG.sfx.koeb(); if (!KG.top()) KG.say(B.bestemt + (B.flertal ? ' er færdige.' : ' er færdig.')); KG.save(); } }
       FX.update(dt);
       st.plots.forEach((p, i) => { if (G.soil[i] == null) G.soil[i] = p.soil; G.soil[i] += (p.soil - G.soil[i]) * Math.min(1, dt * 2.2); });
@@ -1031,6 +1103,7 @@
           KG.Z(36, my, 300, 76, () => { KG.sfx.tap(); KG.say('Mangfoldighed. Mange forskellige sorter på marken giver færre bladlus.'); }, 'mangfold');
         }
         drawOpgave(ctx, t);
+        drawPlage(ctx, t);
       }
       if (!inTut) {
         /* zoom: lup med plus og minus */

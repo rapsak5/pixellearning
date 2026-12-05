@@ -57,6 +57,7 @@
       }
     });
     if (SIM.bygTjek) ev = ev.concat(SIM.bygTjek(st, now));
+    if (SIM.plageTick) ev = ev.concat(SIM.plageTick(st, now, gap));
     return ev;
   };
 

@@ -364,5 +364,36 @@ console.log('\n--- balance: en uge, hvor man kigger ind en gang imellem ---');
   }
 }
 
+
+console.log('\n--- plager (v0.21) ---');
+{
+  KG.PLAGER_FRA = false;
+  const mk = () => { const s = done(T0); s.plageNext = 0; s.last = T0; KG.PLAGE_ORDER = ['skimmel']; s.plots.forEach((p) => { p.open = true; }); SIM.sow(s, 0, 'kartoffel', T0); SIM.sow(s, 1, 'kartoffel', T0); s.dyr.loebeaender = { n: 0 }; return s; };
+  const step = (s, from, sek, dt) => { let t = from, ev = []; for (let i = 0; i < sek / dt; i++) { t += dt * 1000; ev = ev.concat(SIM.tick(s, t)); } return { t, ev }; };
+  let s = mk(); let r = step(s, T0, 2, 1);
+  check('en plage starter, mens man spiller', s.plage && s.plage.id === 'skimmel' && s.plage.maal.length === 2, JSON.stringify(s.plage));
+  const left = s.plage.left; r = step(s, r.t, 30, 1);
+  check('uret tæller ned, mens man spiller', s.plage && Math.abs(left - s.plage.left - 30000) < 10, `${left} ${s.plage && s.plage.left}`);
+  const x = SIM.plageTryk(s, 'p', 0, r.t), y = SIM.plageTryk(s, 'p', 1, r.t); r = step(s, r.t, 1, 1);
+  check('tryk på hver ramt mark redder høsten', x.ok && y.alle && !s.plage && r.ev.some((e) => e.type === 'plage_loest') && !s.plots[0].plage);
+  s = mk(); r = step(s, T0, 2, 1); const t2 = r.t + 5 * 60 * 1000; const ev2 = SIM.tick(s, t2);
+  check('går man fra gården midt i en plage, er høsten tabt', !s.plage && ev2.some((e) => e.type === 'plage_tabt') && s.plots[0].plage === 1);
+  const fuld = KG.SORT[s.plots[1].sort || SIM.valgtSort(s, 'kartoffel').id] ? 1 : 1;
+  check('en ramt mark giver kun en tiendedel', SIM.yieldOf(s, s.plots[0], s.plots[0].readyAt) <= Math.ceil(SIM.yieldOf(s, Object.assign({}, s.plots[0], { plage: 0 }), s.plots[0].readyAt) * 0.1) + 1);
+  s = mk(); r = step(s, T0, 2, 1); s.plage.left = 3000; r = step(s, r.t, 5, 1);
+  check('når uret løber ud uden kur, er høsten tabt', !s.plage && s.plots[0].plage === 1 && s.plots[1].plage === 1);
+  check('ingen plage før næste runde', s.plageNext > 400 * 1000);
+  s = mk(); s.dyr.loebeaender = { n: 2 }; KG.PLAGE_ORDER = ['snegle']; s.plots[2].open = true; s.plots[2].crop = 'jordbaer'; s.plots[2].readyAt = T0 + 9e6; r = step(s, T0, 2, 1);
+  check('løbeænder holder sneglene væk fra start', !s.plage && r.ev.some((e) => e.type === 'plage_afvaerget'));
+  s = mk(); s.moenter = 99999; KG.PLAGE_ORDER = ['mus']; s.plots[3].open = true; SIM.sow(s, 3, 'korn', T0); r = step(s, T0, 2, 1);
+  const b = SIM.bygStart(s, 'taarnfalk', r.t); const left3 = s.plage && s.plage.left; r = step(s, r.t, 60, 1);
+  check('tårnfalkekassen under bygning sikrer kornet', b.ok !== false && s.plage && s.plage.sikret && s.plage.left === left3, JSON.stringify(b));
+  const t4 = s.byg.taarnfalk.doneAt + 2000; SIM.tick(s, t4 - 1000); const e4 = SIM.tick(s, t4);
+  check('når kassen er færdig, er musene væk', !s.plage && !s.plots[3].plage);
+  check('alle plager har tekster uden tankestreger', Object.values(KG.PLAGER).every((P) => [P.siger, P.loest, P.fakta].every((t) => t && !/[—–]| - /.test(t))));
+  KG.PLAGE_ORDER = ['skimmel', 'mus', 'skurv', 'mider', 'aeblevikler', 'kaalsommerfugl', 'gulerodsflue', 'snegle', 'graaskimmel'];
+  KG.PLAGER_FRA = true;
+}
+
 console.log(failed ? `\n${failed} FEJL af ${count}` : `\nALT GRØNT (${count} tjek)`);
 process.exit(failed ? 1 : 0);
