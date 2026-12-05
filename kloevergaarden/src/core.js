@@ -8,7 +8,7 @@
 (() => {
   'use strict';
   const KG = window.KG = window.KG || {};
-  KG.VERSION = '0.14';
+  KG.VERSION = '0.20';   // Kløvergården-dybde 0.2 bygger på v0.14
   /* W er designbredden. Skærme, der ikke er brede, tegnes i 1920x1080 og centreres.
      LW er hele den logiske bredde, som følger telefonens format (op til WMAX). */
   const W = 1920, H = 1080, WMAX = 2400;
@@ -213,6 +213,60 @@
     try { url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); im.src = url; }
     catch (er) { triedData = true; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }
   }
+  /* Kløvergården-dybde: malede PNG-filer (src/art/dybde.js). Hver fil hentes én gang og tegnes i den størrelse,
+     den skal vises i, med en blød skygge under ting, der står på jorden. Mangler filen, tegnes placeholderen. */
+  const pngs = {};
+  function pngImage(url, cb) {
+    let p = pngs[url];
+    if (!p) {
+      p = pngs[url] = { state: 'load', img: new Image(), cbs: [] };
+      p.img.decoding = 'async';
+      p.img.onload = () => { p.state = 'ok'; p.cbs.splice(0).forEach((f) => f(p)); };
+      p.img.onerror = () => { p.state = 'err'; p.cbs.splice(0).forEach((f) => f(p)); };
+      p.img.src = url;
+    }
+    if (p.state === 'load') p.cbs.push(cb); else cb(p);
+  }
+  KG.pngInfo = () => { const o = { ok: 0, load: 0, err: 0, fejl: [] }; for (const u in pngs) { o[pngs[u].state]++; if (pngs[u].state === 'err') o.fejl.push(u); } return o; };
+  function loadPng(e, sp, px) {
+    pngImage(sp.png, (p) => {
+      if (p.state !== 'ok') {
+        if (KG.DYBDE) KG.DYBDE.fejl[sp.fil] = 1;
+        noteFallback('png ' + sp.fil, 'kunne ikke hentes');
+        sizes.clear();
+        let s2; try { s2 = KG.sprite(e.name, e.params); } catch (er) { s2 = null; }
+        if (!okSprite(s2) || s2.png) { pending--; e.state = 'err'; return; }
+        rasterize(e, s2, Math.min(e.scale * k, 4096 / Math.max(s2.w, s2.h)), false); return;
+      }
+      /* billedet beskæres til den synlige del plus skyggen, så de gennemsigtige margener ikke koster tegnetid */
+      const W = sp.w * px, H = sp.h * px, fx = W / sp.mw, fy = H / sp.mh, bb = sp.bb;
+      const bw = (bb[2] - bb[0]) * fx, sh = sp.skygge ? Math.min(bw * 0.12, (sp.mh - bb[3]) * fy * 0.95 + bw * 0.04) : 0;
+      const x0 = Math.max(0, Math.floor(bb[0] * fx - (sp.skygge ? bw * 0.06 : 0) - 2)), x1 = Math.min(Math.ceil(W), Math.ceil(bb[2] * fx + (sp.skygge ? bw * 0.12 : 0) + 2));
+      const fl = sp.flip ? (v) => W - v : (v) => v;
+      const cx0 = sp.flip ? Math.max(0, Math.floor(fl(x1))) : x0, cx1 = sp.flip ? Math.min(Math.ceil(W), Math.ceil(fl(x0))) : x1;
+      const y0 = Math.max(0, Math.floor(bb[1] * fy - 2)), y1 = Math.min(Math.ceil(H), Math.ceil(bb[3] * fy + sh + 2));
+      const w = Math.max(1, cx1 - cx0), h = Math.max(1, y1 - y0);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+      g.translate(-cx0, -y0);
+      if (sp.skygge) {
+        /* blød jordskygge, lidt mod højre, fordi lyset kommer fra øverst til venstre (spejles med figuren) */
+        const cx = fl((bb[0] + bb[2]) / 2 * fx + bw * 0.05), cy = bb[3] * fy - Math.min(bw * 0.03, 6 * fy);
+        const rx = bw * 0.46, ry = Math.max(1, sh);
+        g.save(); g.translate(cx, cy); g.scale(1, ry / rx);
+        const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx);
+        gr.addColorStop(0, 'rgba(30,45,20,' + (0.32 * sp.skygge) + ')'); gr.addColorStop(0.6, 'rgba(30,45,20,' + (0.16 * sp.skygge) + ')'); gr.addColorStop(1, 'rgba(30,45,20,0)');
+        g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rx, 0, 7); g.fill(); g.restore();
+      }
+      if (sp.flip) { g.save(); g.translate(W, 0); g.scale(-1, 1); g.drawImage(p.img, 0, 0, W, H); g.restore(); }
+      else g.drawImage(p.img, 0, 0, W, H);
+      pending--;
+      const u = e.scale / px;          // logiske enheder pr. pixel i lærredet
+      c.lw = w * u; c.lh = h * u; c.lax = ((sp.ax || 0) * px - cx0) * u; c.lay = ((sp.ay || 0) * px - y0) * u;
+      c.naturalWidth = w; c.naturalHeight = h; c.complete = true;
+      e.img = c; e.state = 'ok'; e.px = w * h; cachePx += e.px; lastOk.set(e.name + '|' + pkey(e.params), e); evict();
+    });
+  }
   const pkey = (p) => { if (!p) return ''; const ks = Object.keys(p).sort(); let s = ''; for (const key of ks) { const v = p[key]; s += key + ':' + (v && typeof v === 'object' ? JSON.stringify(v) : v) + ','; } return s; };
   KG.img = (name, params, sc) => {
     sc = sc || 1;
@@ -223,7 +277,8 @@
       cache.set(key, e); pending++;
       let sp; try { sp = KG.sprite(name, e.params); } catch (er) { sp = null; }
       if (!okSprite(sp)) { pending--; e.state = 'err'; return null; }
-      rasterize(e, sp, Math.min(sc * k, 4096 / Math.max(sp.w, sp.h)), false);
+      if (sp.png) loadPng(e, sp, Math.min(sc * k, 4096 / Math.max(sp.w, sp.h)));
+      else rasterize(e, sp, Math.min(sc * k, 4096 / Math.max(sp.w, sp.h)), false);
     }
     e.used = useTick;
     return e.img;
@@ -245,8 +300,10 @@
   };
   /* tegn en sprite, så den fylder mest muligt i en kasse med midte (cx, cy). Bruges til billeder på kort og knapper */
   KG.putFit = (c, name, params, cx, cy, bw, bh, opt) => {
+    if (KG.DYBDE && KG.DYBDE.har && !(opt && opt.verden)) params = Object.assign({}, params, { fyld: 1 });
     const sp = KG.spriteSize(name, params); if (!sp) return false;
-    const sc = Math.round(Math.min(bw / sp.w, bh / sp.h) * 200) / 200;
+    /* malede billeder beskæres til den synlige del, så det er den, der skal fylde kassen */
+    const sc = Math.round(Math.min(bw / (sp.vw || sp.w), bh / (sp.vh || sp.h)) * 200) / 200;
     const im = KG.img(name, params, sc); if (!im) return false;
     if (opt && opt.alpha != null) { c.save(); c.globalAlpha *= opt.alpha; c.drawImage(im, cx - im.lw / 2, cy - im.lh / 2, im.lw, im.lh); c.restore(); }
     else c.drawImage(im, cx - im.lw / 2, cy - im.lh / 2, im.lw, im.lh);
@@ -257,7 +314,7 @@
   const sizes = new Map();
   KG.spriteSize = (name, params) => {
     const key = name + '|' + pkey(params); let s = sizes.get(key);
-    if (!s) { if (sizes.size > 1500) sizes.clear(); let sp; try { sp = KG.sprite(name, params || {}); } catch (e) { sp = null; } if (!okSprite(sp)) return null; s = { w: sp.w, h: sp.h, ax: sp.ax || 0, ay: sp.ay || 0 }; sizes.set(key, s); }
+    if (!s) { if (sizes.size > 1500) sizes.clear(); let sp; try { sp = KG.sprite(name, params || {}); } catch (e) { sp = null; } if (!okSprite(sp)) return null; s = { w: sp.w, h: sp.h, ax: sp.ax || 0, ay: sp.ay || 0 }; if (sp.png && sp.bb && sp.mw) { s.vw = (sp.bb[2] - sp.bb[0]) / sp.mw * sp.w; s.vh = (sp.bb[3] - sp.bb[1]) / sp.mh * sp.h; } sizes.set(key, s); }
     return s;
   };
   KG.cacheInfo = () => ({ n: cache.size, px: cachePx, pending, maxN: MAX_N, maxPx: MAX_PX });
@@ -365,3 +422,4 @@
     LW: { get: () => LW }, LH: { get: () => LH }, OX: { get: () => OX }, EL: { get: () => -OX }, ER: { get: () => W + OX }
   });
 })();
+

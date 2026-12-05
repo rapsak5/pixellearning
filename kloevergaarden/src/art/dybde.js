@@ -1,0 +1,292 @@
+/* Kløvergården-dybde: malet grafik (ChatGPT og Gemini) oven på billedbogen (v0 og 0.2)
+ *
+ * Lægges efter billedbog.js. Pakker KG.ART.sprite ind:
+ *  1. Har en tegning en færdig grafikfil (KG.GRAFIK i src/data/grafik.js), returneres en sprite med png-adressen.
+ *     core.js (KG.img) tegner så billedet i stedet for SVG'en.
+ *  2. Er grafikfilen planlagt, men ikke produceret endnu, returneres en tydelig placeholder: den gamle tegning
+ *     falmet og grå, en lyserød stiplet ramme og filnavnet. Når filen kommer, forsvinder placeholderen af sig selv.
+ *  3. Tegninger uden planlagt fil (landmanden, knapper, svampe, snemand) er uændrede. Fra 0.2 er varer og mønter malede.
+ *
+ * Størrelse og placering: billedets synlige del (bb i manifestet) lægges, hvor den gamle tegning stod,
+ * og får den gamle tegnings bredde gange f. Grupper, der skal have samme målestok (siloens niveauer,
+ * ruin og renoveret hus), bruger en fælles reference. Marker følger det isometriske gitter (2:1).
+ * Justér størrelser i JUSTER herunder: f (skala), dx og dy (i flise-enheder, 64 = én flise bred).
+ *
+ * ?grafik=0 i adressen slår PNG-grafikken fra (så ses billedbogen). ?pladsholdere=0 skjuler placeholder-rammerne.
+ */
+(function () {
+  'use strict';
+  var root = typeof window !== 'undefined' ? window : globalThis;
+  var KG = root.KG = root.KG || {};
+  var A = KG.ART, G = KG.GRAFIK;
+  if (!A || !A.sprite || !G) return;
+  var prev = A.sprite;
+  var q = typeof location !== 'undefined' ? location.search : '';
+  var OFF = /[?&]grafik=0/.test(q), NOPH = /[?&]pladsholdere=0/.test(q);
+
+  var D = KG.DYBDE = { fejl: {}, brugt: {}, pladsholder: {}, off: OFF };
+  D.url = function (n) { var e = G.filer[n]; return e ? G.base + e.dir + '/' + n + '.' + G.ext : null; };
+  D.har = function (n) { var e = G.filer[n]; return !!e && (e.s === 'available' || e.s === 'provisional') && !D.fejl[n]; };
+
+  /* individuelle justeringer pr. fil. f ganges på bredden, dx og dy flytter (flise-enheder, + er højre og ned) */
+  var JUSTER = {
+    bygning_stuehus: { f: 0.64, dy: -12 }, bygning_silo_1: { f: 0.8 }, bygning_silo_2: { f: 0.8 }, bygning_silo_3: { f: 0.8 }, bygning_silo_4: { f: 0.8 }, bygning_lade: { f: 0.62, dy: -8 }, bygning_vaerksted: { f: 1.0 }, bygning_hoensehus: { f: 0.95 },
+    bygning_grisehytte: { f: 1 }, bygning_faareshelter: { f: 1 },
+    /* 0.2: hønsene var for små ved siden af koen og bien (Kaspers feedback 4/12) */
+    /* 0.2c: quizzen fylder nu sin kasse selv, så hønsene har normal størrelse på gården igen */
+    dyr_hoene_brun: { f: 0.6 }, dyr_hoene_hvid: { f: 0.6 }, dyr_hoene_sort: { f: 0.6 }, dyr_hoene_spiser: { f: 0.6 }, jul_hoene: { f: 0.5 },
+    dyr_ko_sortbroget: { f: 0.85 }, dyr_ko_roed: { f: 0.85 }, dyr_ko_ligger: { f: 0.85 }, jul_ko: { f: 0.78 }, dyr_gris_1: { f: 0.85 }, dyr_gris_mudder: { f: 0.85 }, jul_gris: { f: 0.8 },
+    hus_moelle: { f: 1.05 }, hus_bageri: { f: 1.0 }, hus_mosteri: { f: 1.0 }, hus_mejeri: { f: 1.0 },
+    trae_aeble_roed: { f: 0.86 }, trae_aeble_gul: { f: 0.86 },
+    afgroede: { f: 1.15 }
+  };
+  var J = function (n, k) { var j = JUSTER[n] || (n.indexOf('afgroede_') === 0 ? JUSTER.afgroede : null); return j && j[k] != null ? j[k] : (k === 'f' ? 1 : 0); };
+
+  /* ---------- hvilken fil hører til en tegning? ----------
+     Svarer med { filer: [førstevalg, reserve ...], ref, refFil, slags } eller null (tegningen har ingen planlagt fil).
+     slags: 'staa' (står på jorden, får skygge), 'flad' (ligger på jorden), 'mark' (markflade), 'afgroede', 'tom' (intet) */
+  var BUSK = { ribs: 1, solbaer: 1, stikkelsbaer: 1, hindbaer: 1 };
+  var HUS = { moelle: 1, bageri: 1, mosteri: 1, mejeri: 1 };
+  var SORT = {
+    kloever: { hvidkloever: 'hvidkloever', roedkloever: 'roedkloever', _: 'hvidkloever' },
+    korn: { vaarhvede: 'hvede', spelt: 'spelt', _: 'hvede' },
+    kartoffel: { _: 'kartoffel' },
+    gulerod: { nantes: 'gulerod_orange', lillagulerod: 'gulerod_lilla', _: 'gulerod_orange' },
+    loeg: { guleloeg: 'loeg_gul', roedloeg: 'loeg_roed', _: 'loeg_gul' },
+    kaal: { hvidkaal: 'hvidkaal', groenkaal: 'groenkaal', _: 'hvidkaal' },
+    tomat: { cherrytomat: 'cherrytomat', boeftomat: 'boeftomat', _: 'cherrytomat' },
+    jordbaer: { tidligjordbaer: 'jordbaer_tidlig', senjordbaer: 'jordbaer_sen', _: 'jordbaer_tidlig' }
+  };
+  function vaelg(name, p) {
+    var jul = !!p.nisse;
+    switch (name) {
+      case 'plot': {
+        /* markfladerne er kvadratiske (2:1). Aflange flader (blomsterstriberne) beholder den gamle tegning */
+        if (Math.abs((p.w || 1) - (p.d || 1)) > 0.15 * Math.max(p.w || 1, p.d || 1)) return null;
+        var soil = p.soil == null ? 0.6 : p.soil;
+        var f = soil < 0.4 ? 'mark_traet' : p.saaet ? 'mark_saaet' : soil >= 0.85 ? 'mark_kompost' : 'mark_tom';
+        return { filer: [f, 'mark_tom'], slags: 'mark' };
+      }
+      case 'insektnet': return { filer: ['mark_insektnet'], slags: 'mark' };
+      case 'crop': {
+        var st = p.stage | 0;
+        if (p.crop === 'blomst') {
+          if (st === 0) return D.har('mark_saaet') ? { slags: 'tom' } : null;
+          if (st === 1) return { filer: ['afgroede_spire'], ref: { stage: 3 }, refFil: 'afgroede_blomster_1', slags: 'afgroede' };
+          var bf = 'afgroede_blomster_' + (1 + ((p.seed | 0) % 3));
+          return { filer: [bf], ref: { stage: 3 }, refFil: bf, k: st === 2 ? 0.7 : 1, slags: 'afgroede' };
+        }
+        var m = SORT[p.crop]; if (!m) return null;
+        var base = m[p.sort] || m._;
+        if (st === 0) return D.har('mark_saaet') ? { slags: 'tom' } : null;
+        var moden = 'afgroede_' + base + '_moden';
+        if (base === 'jordbaer_sen' && st === 2) base = 'jordbaer_tidlig';          // der er ingen sen halvvoksen
+        var fil = st === 1 ? 'afgroede_spire' : 'afgroede_' + base + (st === 2 ? '_halv' : '_moden');
+        if (st >= 2 && p.crop === 'kaal' && p.sick) fil = 'afgroede_kaal_bladlus';
+        if (st >= 2 && p.crop === 'korn' && base === 'hvede' && p.traet) fil = 'afgroede_hvede_syg';
+        /* alle stadier måles mod den modne plante, så vækststadierne bevarer deres forskel */
+        return { filer: [fil], ref: { stage: 3, sick: false }, refFil: moden, slags: 'afgroede' };
+      }
+      case 'tree': {
+        if (p.kind === 'aeble' || p.kind === 'aeble2') {
+          var b = p.kind === 'aeble' ? 'trae_aeble_roed' : 'trae_aeble_gul';
+          return { filer: [b + (p.fruit ? '_frugt' : p.blossom ? '_blomst' : '')], ref: { fruit: false, blossom: false }, refFil: b, slags: 'staa' };
+        }
+        return { filer: [(p.kind === 'skov2' ? 'trae_skov_2' : (p.seed | 0) % 3 === 2 ? 'trae_skov_3' : 'trae_skov_1')], slags: 'staa' };
+      }
+      case 'pine': return { filer: p.lights ? ['jul_juletrae'] : [(p.seed | 0) % 2 ? 'trae_gran_2' : 'trae_gran_1'], slags: 'staa' };
+      case 'bush': return { filer: [(p.seed | 0) % 2 ? 'busk_2' : 'busk_1'], slags: 'staa' };
+      case 'berrybush': {
+        if (!BUSK[p.kind]) return null;
+        return { filer: ['busk_' + p.kind + ((p.stage | 0) === 3 ? '_baer' : '')], refFil: 'busk_' + p.kind, slags: 'staa' };
+      }
+      case 'rose': return { filer: [p.sick ? 'rose_meldug' : 'rose_rask'], slags: 'staa' };
+      case 'vine': return { filer: ['vin_stok'], slags: 'staa' };
+      case 'house': return { filer: KG.XMAS && p.snow ? ['jul_stuehus', 'bygning_stuehus'] : ['bygning_stuehus'], slags: 'staa' };
+      case 'barn': return { filer: KG.XMAS && p.snow ? ['jul_lade', 'bygning_lade'] : ['bygning_lade'], slags: 'staa' };
+      case 'coop': return { filer: ['bygning_hoensehus'], slags: 'staa' };
+      case 'shelter': return { filer: [p.kind === 'gris' ? 'bygning_grisehytte' : 'bygning_faareshelter'], egen: { w: 84, h: 70, ax: 42, ay: 66 }, slags: 'staa' };
+      case 'bygning': {
+        var k = p.kind;
+        if (k === 'silo') { var L = Math.max(1, Math.min(4, p.lvl | 0 || 1)); return { filer: ['bygning_silo_' + L], ref: { kind: 'silo', lvl: 4 }, refFil: 'bygning_silo_4', slags: 'staa' }; }
+        if (k === 'vaerksted') return { filer: ['bygning_vaerksted'], slags: 'staa' };
+        if (HUS[k]) return { filer: ['hus_' + k + (p.ruin ? '_ruin' : '')], ref: { kind: k, lvl: 1 }, refFil: 'hus_' + k, slags: 'staa' };
+        if (k === 'fuglekasse') return { filer: ['ting_fuglekasse'], slags: 'staa' };
+        if (k === 'faelde') return { filer: ['ting_feromonfaelde'], slags: 'staa' };
+        return null;
+      }
+      case 'byggeplads': {
+        var r = p.kind === 'silo' ? { kind: 'silo', lvl: 4 } : { kind: p.kind, lvl: 1 };
+        return { filer: ['byggeplads'], refNavn: 'bygning', ref: r, refFil: p.kind === 'silo' ? 'bygning_silo_4' : 'hus_' + p.kind, f: 1.05, slags: 'overlay' };
+      }
+      case 'beehive': return { filer: ['ting_bistade'], slags: 'staa' };
+      case 'insect_hotel': return { filer: ['ting_insekthotel'], slags: 'staa' };
+      case 'compost': return { filer: ['ting_kompost'], slags: 'staa' };
+      case 'haybale': return { filer: ['ting_hoeballe'], slags: 'staa' };
+      case 'seedbag': return { filer: ['ting_froepose'], slags: 'staa' };
+      case 'birdhouse': return { filer: ['ting_fuglekasse'], slags: 'staa' };
+      case 'log': return { filer: ['stamme_vaeltet'], slags: 'staa' };
+      case 'pynt': {
+        var PY = { krukker: 'pynt_krukker', skraemsel: 'pynt_fugleskraemsel', fuglebad: 'pynt_fuglebad', baenk: 'pynt_baenk' };
+        return PY[p.kind] ? { filer: [PY[p.kind]], slags: 'staa' } : null;
+      }
+      /* dybde 0.2: hegn_stykke er ét stykke hegn, men motoren tegner lange hegn i ét stykke. Den gamle tegning bruges */
+      case 'fence': return null;
+      /* 0.2c: Geminis hegnstykke. Ét stykke er en halv flise langt. Ankeret er den høje stolpes fod (650, 455 i masteren).
+         dir 'y' går ned mod venstre (som billedet), dir 'x' ned mod højre (spejlet) */
+      case 'hegnstk': return { filer: ['hegn_stykke'], egen: { w: 20, h: 24, ax: 10, ay: 20 }, anker: [650, 455], skala: 21 / 530, spejl: p.dir === 'x', slags: 'hegn' };
+      case 'pond': return { filer: ['soe'], slags: 'flad' };
+      case 'duck': return { filer: ['dyr_and_soe'], slags: 'staa', lille: true };
+      case 'hen': {
+        var hc = { brun: 'dyr_hoene_brun', hvid: 'dyr_hoene_hvid', sort: 'dyr_hoene_sort' }[p.col] || 'dyr_hoene_brun';
+        return { filer: jul ? ['jul_hoene', hc] : [hc], slags: 'staa', lille: true };
+      }
+      case 'cow': { var cf = p.col === 'brun' ? 'dyr_ko_roed' : 'dyr_ko_sortbroget'; return { filer: jul ? ['jul_ko', cf] : [cf], slags: 'staa' }; }
+      case 'faar': { var ff = p.klippet ? 'dyr_faar_klippet' : 'dyr_faar_uld'; return { filer: jul ? ['jul_faar', ff] : [ff], slags: 'staa' }; }
+      case 'gris': { var gf = p.mudder ? 'dyr_gris_mudder' : 'dyr_gris_1'; return { filer: jul ? ['jul_gris', gf] : [gf], slags: 'staa' }; }
+      case 'loebeand': { var lf = (p.seed | 0) % 2 ? 'dyr_loebeand_2' : 'dyr_loebeand_1'; return { filer: jul ? ['jul_loebeand', lf] : [lf], slags: 'staa', lille: true }; }
+      case 'bee': return { filer: ['dyr_bi_flyver'], slags: 'luft', lille: true };
+      case 'butterfly': return { filer: ['dyr_sommerfugl_gul'], slags: 'luft', lille: true };
+      case 'ladybug': return { filer: ['dyr_mariehoene'], slags: 'luft', lille: true };
+      case 'otto': return { filer: ['otto'], slags: 'staa' };
+      case 'nisse': return { filer: [p.step ? 'jul_nisse_loeber' : 'jul_nisse'], slags: 'staa', lille: true };
+      case 'farmer': case 'farmer_head': {
+        /* dybde 0.2: faste figurer fra ChatGPT (src/data/figurer.js). Hovedet viser hele figuren */
+        var L = p.look || {};
+        if (!L.fig) return null;
+        /* december: figur 1 har sin egen juleudgave med nissehue (Gemini 4/12) */
+        if (jul && L.fig === 'figur_1' && D.har('jul_figur_1')) L = { fig: 'jul_figur_1', vinker: 'jul_figur_1' };
+        var ff = p.wave && L.vinker ? L.vinker : L.fig;
+        return name === 'farmer'
+          ? { filer: [ff, L.fig], egen: { w: 58, h: 112, ax: 29, ay: 109 }, fitH: 1, slags: 'staa', lille: true }
+          : { filer: [L.fig], egen: { w: 60, h: 60, ax: 30, ay: 56 }, fitH: 1, slags: 'ikon' };
+      }
+      case 'snowman': return { filer: ['snemand'], slags: 'ikon' };
+      case 'mushroom': return { filer: ['svamp'], slags: 'ikon' };
+      case 'icon': {
+        /* dybde 0.2: Geminis UI-ikoner (batch 14) inde i spillets runde knapper */
+        var IC = {
+          play: 'ui_play', pause: 'ui_pause', speaker: 'ui_lyd', mute: 'ui_lyd_fra', map: 'ui_kort', home: 'ui_hjem',
+          check: 'ui_check', close: 'ui_luk', dice: 'ui_terning', star: 'ikon_stjerne', lock: 'ui_laas', book: 'ui_bog',
+          sell: 'ui_saelg', hammer: 'ui_hammer', lade: 'ui_lade', seed: 'ui_froe', harvest: 'ui_segl', hand: 'ui_haand',
+          kloever: 'ikon_kloeverblad', kloeverblad: 'ikon_kloeverblad', coin: 'ikon_moent', zoomud: 'ui_zoom_ud',
+          info: 'ui_info', gave: 'ui_gave', opgave: 'ui_opgave', plus: 'ui_plus',
+          /* 0.2b: nye filer fra Gemini 4/12 aften */
+          ur: 'ui_ur', zoomind: 'ui_zoom_ind', shop: 'ui_kurv', basket: 'ui_kurv', next: 'ui_pil', back: 'ui_pil'
+        };
+        if (p.kind === 'back' || p.kind === 'next') return { filer: ['ui_pil'], slags: 'ikon', f: 0.72, spejl: p.kind === 'back' };
+        return IC[p.kind] ? { filer: [IC[p.kind]], slags: 'ikon', f: 0.82 } : null;
+      }
+      case 'item': {
+        /* dybde 0.2: varer, mønt, kløverblad og butikkens ting (Gemini, batch 12 og 13) */
+        var IT = {
+          coin: 'ikon_moent', kloeverblad: 'ikon_kloeverblad', stjerne: 'ikon_stjerne',
+          kloever: 'vare_kloever', hvidkloever: 'vare_kloever', roedkloever: 'vare_kloever',
+          korn: 'vare_hvede', vaarhvede: 'vare_hvede', spelt: 'vare_spelt',
+          kartoffel: 'vare_kartoffel', nyekartofler: 'vare_kartoffel', vinterkartofler: 'vare_kartoffel',
+          gulerod: 'vare_gulerod', nantes: 'vare_gulerod', lillagulerod: 'vare_gulerod_lilla',
+          loeg: 'vare_loeg', guleloeg: 'vare_loeg', roedloeg: 'vare_loeg_roed',
+          kaal: 'vare_kaal', hvidkaal: 'vare_kaal', groenkaal: 'vare_groenkaal',
+          tomat: 'vare_tomat', cherrytomat: 'vare_tomat', boeftomat: 'vare_tomat',
+          jordbaer: 'vare_jordbaer', tidligjordbaer: 'vare_jordbaer', senjordbaer: 'vare_jordbaer',
+          blomst: 'vare_blomsterfroe', aeble: 'vare_aeble', aeble2: 'vare_aeble_gul',
+          ribs: 'vare_ribs', solbaer: 'vare_solbaer', stikkelsbaer: 'vare_stikkelsbaer', hindbaer: 'vare_hindbaer',
+          aeg: 'vare_aeg', maelk: 'vare_maelk', uld: 'vare_uld', honning: 'vare_honning', mel: 'vare_mel',
+          broed: 'vare_broed', most: 'vare_most', smoer: 'vare_smoer', ost: 'vare_ost', kompost: 'vare_goedning', compost: 'vare_goedning',
+          regnsky: 'regnsky', kasse: 'ting_kartoffelkasse', regntoej: 'figur_regntoej', biavler: 'figur_biavler', regnorm: 'dyr_regnorm'
+        };
+        return IT[p.kind] ? { filer: [IT[p.kind]], slags: 'ikon' } : null;
+      }
+      default: return null;
+    }
+  }
+
+  /* ---------- placeholder: den gamle tegning falmet, stiplet ramme og filnavnet ---------- */
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  function pladsholder(o, fil, lille) {
+    if (NOPH) return o;
+    var w = o.w, h = o.h, sw = Math.max(1, Math.min(w, h) * 0.025);
+    var inner = o.svg.replace(/<svg\b/, '<svg x="0" y="0"');
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '">' +
+      '<defs><filter id="ph"><feColorMatrix type="saturate" values="0.15"/></filter></defs>' +
+      '<g opacity="0.55" filter="url(#ph)">' + inner + '</g>' +
+      '<rect x="' + sw + '" y="' + sw + '" width="' + (w - 2 * sw) + '" height="' + (h - 2 * sw) + '" rx="' + Math.min(w, h) * 0.12 + '" fill="rgba(255,79,168,0.08)" stroke="#ff4fa8" stroke-width="' + sw + '" stroke-dasharray="' + sw * 3 + ' ' + sw * 2 + '"/>';
+    if (!lille && w >= 40 && h >= 30) {
+      var txt = fil, fs = Math.max(3.5, Math.min(h * 0.11, w * 1.6 / Math.max(8, txt.length), 7.5));
+      var tw = txt.length * fs * 0.56 + fs, ty = h - sw * 2 - fs * 0.35;
+      s += '<rect x="' + (w / 2 - tw / 2) + '" y="' + (ty - fs * 1.05) + '" width="' + tw + '" height="' + fs * 1.45 + '" rx="' + fs * 0.4 + '" fill="#fff" stroke="#ff4fa8" stroke-width="' + sw * 0.6 + '"/>' +
+        '<text x="' + w / 2 + '" y="' + ty + '" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="' + fs + '" fill="#b0106a" text-anchor="middle">' + esc(txt) + '</text>';
+    }
+    s += '</svg>';
+    D.pladsholder[fil] = (D.pladsholder[fil] || 0) + 1;
+    return { svg: s, w: w, h: h, ax: o.ax, ay: o.ay, pladsholder: fil };
+  }
+  var TOM = { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" width="1" height="1"></svg>', w: 1, h: 1, ax: 0.5, ay: 0.5 };
+
+  /* ---------- png-sprite: den synlige del lægges på den gamle tegnings plads ---------- */
+  function pngSprite(fil, m, name, p, o) {
+    var e = G.filer[fil], bb = e.bb, W = e.w, H = e.h, s, ax, ay;
+    if (m.anker) {
+      s = m.skala * (e.w / 771) * J(fil, 'f'); ax = m.anker[0] * s; ay = m.anker[1] * s;
+    } else     if (m.slags === 'ikon') {
+      /* ikoner: den synlige del fylder den gamle tegnings kasse (samme højde eller bredde) og står i midten */
+      var iw = bb[2] - bb[0], ih = bb[3] - bb[1], ib = m.egen || o;
+      /* fyld: tegnet i en kasse (quiz, knap, lade), så fylder figuren kassen uanset sin størrelse ude på gården */
+      s = Math.min(ib.w / iw, ib.h / ih) * (m.fyld ? 0.9 : J(fil, 'f') * (m.f || 1));
+      ax = (bb[0] + bb[2]) / 2 * s - (ib.w / 2 - ib.ax);
+      ay = (bb[1] + bb[3]) / 2 * s - (ib.h / 2 - ib.ay);
+    } else if (m.slags === 'mark') {
+      /* markfladen: rombens top ligger i markens hjørne iso(gx, gy), og bredden er (w + d) * 32 enheder */
+      var bw = bb[2] - bb[0];
+      s = ((p.w || 1) + (p.d || 1)) * 32 / bw * J(fil, 'f');
+      ax = (bb[0] + bw / 2) * s; ay = bb[1] * s;
+    } else {
+      var ref = m.egen ? m.egen : m.ref ? prev(m.refNavn || name, Object.assign({}, p, m.ref)) : o;
+      var rf = G.filer[m.refFil || fil] && G.filer[m.refFil || fil].bb ? G.filer[m.refFil || fil] : e;
+      var rbw = rf.bb[2] - rf.bb[0];
+      s = (m.fitH ? ref.h / (rf.bb[3] - rf.bb[1]) : ref.w / rbw) * J(m.refFil || fil, 'f') * (m.f || 1) * (m.k || 1);
+      /* bunden af den synlige del står, hvor den gamle tegnings bund stod, og midten over midten */
+      var box = m.egen ? m.egen : o;
+      ax = (bb[0] + bb[2]) / 2 * s - (box.w / 2 - box.ax);
+      ay = bb[3] * s - (box.h - box.ay);
+    }
+    ax -= J(fil, 'dx'); ay -= J(fil, 'dy');
+    if (p.flip || m.spejl) ax = W * s - ax;                     // spejlet: ankeret spejles med (core.js spejler billedet)
+    D.brugt[fil] = 1;
+    return {
+      svg: (m.egen ? TOM : o).svg, w: W * s, h: H * s, ax: ax, ay: ay,
+      png: D.url(fil), fil: fil, bb: bb, mw: W, mh: H,
+      skygge: m.slags === 'staa' ? (m.lille ? 0.5 : 1) : m.slags === 'afgroede' ? 0.35 : 0,
+      flip: !!(p.flip || m.spejl)
+    };
+  }
+
+  var cache = {};
+  A.sprite = function (name, params) {
+    params = params || {};
+    var key = name + '|' + JSON.stringify(params), c = cache[key];
+    if (c && !(c.fil && D.fejl[c.fil])) return c;
+    var out = lav(name, params);
+    cache[key] = out;
+    return out;
+  };
+  function lav(name, p) {
+    if (OFF) return name === 'byggeplads' || name === 'shelter' || name === 'insektnet' ? TOM : prev(name, p);
+    var m = vaelg(name, p);
+    if (!m) return name === 'byggeplads' || name === 'shelter' || name === 'insektnet' ? TOM : prev(name, p);
+    if (m.slags === 'tom') return TOM;
+    if (p.fyld && m.slags !== 'mark' && m.slags !== 'ikon') m = Object.assign({}, m, { slags: 'ikon', fyld: 1 });
+    var o = m.egen ? Object.assign({}, m.egen, { svg: TOM.svg }) : (name === 'byggeplads' || name === 'insektnet') ? TOM : prev(name, p);
+    for (var i = 0; i < m.filer.length; i++) if (D.har(m.filer[i])) return pngSprite(m.filer[i], m, name, p, o);
+    /* ingen fil endnu. Overlays uden fil tegnes slet ikke (motoren har sin egen udgave) */
+    if (name === 'byggeplads' || name === 'insektnet' || m.egen) return TOM;
+    var fil = m.filer[m.filer.length - 1];
+    return pladsholder(o, fil, m.lille);
+  }
+  /* har en tegning en png lige nu? (bruges af gaard.js til insektnet og byggeplads) */
+  D.aktiv = function (name, params) { var s = A.sprite(name, params || {}); return !!(s && s.png); };
+  var origClear = A.clearCache;
+  A.clearCache = function () { cache = {}; if (origClear) origClear(); };
+  A.DYBDE = 0;
+})();
+

@@ -545,13 +545,14 @@
           if (!fromBook) ui.text(ctx, KG.W / 2, top - 44, L.phase === 'right' ? 'Rigtigt!' : 'Ikke helt. Nu ved du det', 46, { fill: L.phase === 'right' ? COL.green : COL.soft, weight: 700 });
           KG.lines(ctx, KG.W / 2, top + (fromBook ? 0 : 50), card.fakta, 44, pw - 360, { fill: COL.ink, weight: 600 });
         }
-        const cw = 400, gap = 50, x0 = (KG.W - (n * cw + (n - 1) * gap)) / 2, cy = py + 280, ch = 400;
+        /* 0.2c: to, tre eller fire svar. Ja eller nej får store kort med flueben og kryds */
+        const cw = n >= 4 ? 330 : n === 2 ? 440 : 400, gap = n >= 4 ? 34 : n === 2 ? 120 : 50, x0 = (KG.W - (n * cw + (n - 1) * gap)) / 2, cy = py + 280, ch = 400, aw = n >= 4 ? 230 : 260;
         card.svar.forEach((a, i) => {
           const x = x0 + i * (cw + gap), right = i === card.rigtig, shown = L.phase !== 'ask';
           const shake = L.phase === 'wrong' && i === L.pick ? Math.sin((KG.time - L.at) * 40) * Math.max(0, 1 - (KG.time - L.at) * 2.5) * 14 : 0;
           ctx.save(); if (shown && !right) ctx.globalAlpha *= 0.45;
           ui.card(ctx, x + shake, cy, cw, ch, { selected: shown && right, green: shown && right });
-          art(ctx, a.art, x + cw / 2 + shake, cy + 160, 260, 240);
+          art(ctx, a.art, x + cw / 2 + shake, cy + 160, card.type === 'janej' ? 200 : aw, card.type === 'janej' ? 200 : 240);
           KG.lines(ctx, x + cw / 2 + shake, cy + 334, a.t || '', 40, cw - 30, { fill: COL.ink, weight: 600 });
           ctx.restore();
           if (!shown) KG.Z(x, cy, cw, ch, () => L.answer(i), 'svar' + i);
@@ -566,7 +567,7 @@
         FX.draw(ctx);
       },
       update(dt) { if (KG.scr !== 'gaard') FX.update(dt); },
-      key(k) { if (L.phase === 'ask' && k >= '1' && k <= '3') L.answer(+k - 1); else if (L.phase !== 'ask' && (k === 'Enter' || k === ' ' || k === 'Escape')) L.done(); }
+      key(k) { if (L.phase === 'ask' && k >= '1' && k <= String(card.svar.length)) L.answer(+k - 1); else if (L.phase !== 'ask' && (k === 'Enter' || k === ' ' || k === 'Escape')) L.done(); }
     };
     return L;
   };
@@ -766,6 +767,7 @@
   /* tyk bjælke med en pæn kant. Med segs (2 til 10) deles den i felter, ét pr. vare */
   const fatBar = (ctx, x, y, w, h, f, o) => {
     o = o || {}; f = Math.max(0, Math.min(1, f));
+    if (o.c0 !== '#ffb38a' && KG.UI.bjaelke && KG.UI.bjaelke(ctx, x, y, w, h, f)) return;
     ctx.save();
     ctx.fillStyle = '#a8784a'; ctx.beginPath(); ctx.roundRect(x, y + 4, w, h, h / 2); ctx.fill();
     ctx.fillStyle = '#efe2c8'; ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fill();
@@ -806,7 +808,10 @@
         const x0 = (KG.W - (n * cw + (n - 1) * gap)) / 2, cy = py + 160, ch = 650;
         list.forEach((b, i) => {
           const x = x0 + i * (cw + gap), klar = SIM.bestKlar(b, st), ks = Object.keys(b.varer);
-          ui.card(ctx, x, cy, cw, ch, { selected: klar, green: klar });
+          /* 0.2b: bestillingen står på Geminis seddel. En klar seddel bliver grøn som før */
+          { const se = KG.GRAFIK && KG.GRAFIK.filer.ui_seddel, si = se && se.bb ? Math.min(se.bb[2] - se.bb[0], se.bb[3] - se.bb[1]) * 0.14 : 0;
+            if (klar || !si || !KG.UI.slice(ctx, 'ui_seddel', x - 6, cy - 14, cw + 12, ch + 20, [si, si * 1.6, si, si], [40, 60, 40, 40])) ui.card(ctx, x, cy, cw, ch, { selected: klar, green: klar });
+            else KG.UI.bildAt(ctx, 'ui_naal', x + cw / 2, cy + 4, 70); }
           /* hele sedlen: én stor bjælke øverst */
           let sumH = 0, sumN = 0; ks.forEach((v) => { sumH += SIM.bestHar(st, b, v); sumN += b.varer[v]; });
           const fAlt = L.ease(i + '_alt', sumN ? sumH / sumN : 0, dt);
@@ -844,6 +849,7 @@
      ============================================================ */
   const DYR_ART = KG.DYR_ART = { hoens: 'hen', koeer: 'cow', faar: 'faar', grise: 'gris', loebeaender: 'loebeand' };
   const bar = (ctx, x, y, w, h, f, col) => {
+    if (!col && KG.UI.bjaelke && KG.UI.bjaelke(ctx, x - 4, y - 4, w + 8, h + 8, f)) return;
     ctx.save(); ctx.fillStyle = 'rgba(90,52,24,.18)'; ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fill();
     ctx.fillStyle = col || '#7cc04a'; ctx.beginPath(); ctx.roundRect(x, y, Math.max(h, w * Math.max(0, Math.min(1, f))), h, h / 2); ctx.fill(); ctx.restore();
   };
@@ -855,9 +861,9 @@
      kasser: så (frøpose), foder (dyret) og sælg (mønt). Stykkerne trækkes mellem kasserne,
      eller man trykker på en kasse for at lægge ét stykke i den. Ingen læsning nødvendig ---------- */
   const KASSE = {
-    saa: { fill: '#dcefc0', fill2: '#bfe091', edge: '#5f9a2e', say: 'til at så igen' },
-    foder: { fill: '#ffe2bd', fill2: '#ffc98a', edge: '#d27a1c', say: 'til dyrene' },
-    saelg: { fill: '#fff3b0', fill2: '#ffe06a', edge: '#c99a06', say: 'til salg' }
+    saa: { fill: '#dcefc0', fill2: '#bfe091', edge: '#5f9a2e', say: 'til at så igen', navn: 'Så igen' },
+    foder: { fill: '#ffe2bd', fill2: '#ffc98a', edge: '#d27a1c', say: 'til dyrene', navn: 'Foder' },
+    saelg: { fill: '#fff3b0', fill2: '#ffe06a', edge: '#c99a06', say: 'til salg', navn: 'Sælg' }
   };
   KG.KASSE = KASSE;
   LAG.lade = () => {
@@ -936,7 +942,9 @@
         /* de tre farver forklaret med billeder */
         { const fx = KG.W / 2 + 10, fy = py + 80;
           ['saa', 'foder', 'saelg'].forEach((id, i) => { const cx = fx - 150 + i * 150; ctx.save(); ctx.fillStyle = KASSE[id].fill2; ctx.strokeStyle = KASSE[id].edge; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(cx - 58, fy - 52, 116, 104, 26); ctx.fill(); ctx.stroke(); ctx.restore();
-            if (id === 'foder') KG.putFit(ctx, 'hen', { col: 'brun' }, cx, fy, 76, 72); else kasseIkon(ctx, st, null, id, cx, fy, 72); });
+            if (id === 'foder') KG.putFit(ctx, 'hen', { col: 'brun' }, cx, fy, 76, 72); else kasseIkon(ctx, st, null, id, cx, fy, 72);
+            /* dybde 0.2: ordet under billedet, så det er tydeligt, hvad kassen er til */
+            ui.text(ctx, cx, fy + 74, KASSE[id].navn, 30, { fill: KASSE[id].edge, weight: 700, stroke: '#fff', sw: 6 }); });
           KG.Z(fx - 220, fy - 56, 440, 112, () => KG.say('Tryk på en vare. Så kan du gemme til at så igen, til dyrene, eller sælge.'), 'lade_hjaelp'); }
         if (!varer.length) KG.lines(ctx, KG.W / 2, py + 450, 'Laden er tom. Det, du høster, kommer herind.', 50, pw - 300, { fill: COL.soft, weight: 600 });
         const vis = varer.slice(L.side * PER * 2, (L.side + 1) * PER * 2), en = vis.length <= PER, cw = en ? 282 : 262, gap = 22, ch = en ? 470 : 330, is = en ? 230 : 180;
@@ -1006,6 +1014,7 @@
           /* ikonet i en hvid cirkel og det store tal */
           ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(110, 100, 76, 0, 7); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = K.edge; ctx.stroke();
           kasseIkon(ctx, st, v, id, 110, 100, 104);
+          ui.text(ctx, bw - 130, 170, K.navn, 36, { fill: K.edge, weight: 700, stroke: '#fff', sw: 8 });
           ui.text(ctx, bw - 130, 104, String(f[id]), 96, { fill: COL.ink, weight: 700, stroke: '#fff', sw: 12 });
           /* stykkerne i kassen */
           const vis = Math.max(0, f[id] - (inFly[id] || 0) - (L.drag && L.drag.from === id && L.drag.moved ? L.drag.n : 0)), cols = 5, sz = 92, gx = (bw - cols * 96) / 2 + 48, gy = 240, maks = id === 'saelg' ? 10 : 15;

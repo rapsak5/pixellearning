@@ -9,14 +9,14 @@
 (function (KG) {
   'use strict';
   KG.AREAS = [
-    { id: 'marken',     nr: 1, navn: 'Marken',     aaben: true,  kort: { x: 610,  y: 470 },
+    { id: 'marken',     nr: 1, navn: 'Marken',     aaben: true,  kort: { x: 560,  y: 760 },
       siger: 'Marken. Her sår og høster du.' },
-    { id: 'frugthaven', nr: 2, navn: 'Frugthaven', pris: { moenter: 0 }, kort: { x: 1555, y: 495 }, trigger: 'aabn_frugthaven',
+    { id: 'frugthaven', nr: 2, navn: 'Frugthaven', pris: { moenter: 0 }, kort: { x: 1340, y: 650 }, trigger: 'aabn_frugthaven',
       siger: 'Frugthaven. Her plukker du æbler.' },
     /* v0.11: dyrene er åbne fra start (høns), køerne kommer på niveau 5 */
-    { id: 'skovkanten', nr: 3, navn: 'Skovkanten', aaben: true, kort: { x: 1132, y: 742 },
+    { id: 'skovkanten', nr: 3, navn: 'Skovkanten', aaben: true, kort: { x: 1430, y: 300 },
       siger: 'Skovkanten. Her bor høns og køer.' },
-    { id: 'soeen',      nr: 0, navn: 'Søen',       pris: { moenter: 2500 }, taage: true, senere: true, kort: { x: 570, y: 760 },
+    { id: 'soeen',      nr: 0, navn: 'Søen',       pris: { moenter: 2500 }, taage: true, senere: true, kort: { x: 870, y: 450 },
       siger: 'Søen ligger i tåge. Den åbner senere.' }
   ];
   KG.AREA = {};
@@ -41,18 +41,21 @@
 
   /* Frugthaven: otte træer i en firkant med bistadet i midten, så bierne har kort vej */
   /* rækkefølgen: forrest først, så det første træ (øvebanen) står tæt på landmanden og ikke bag skiltet */
-  var SL = [[1, 2], [2, 1], [0, 2], [2, 0], [2, 2], [0, 1], [1, 0], [0, 0]];
+  /* dybde 0.2 (Kaspers ønske 4/12): træerne står tættere i to rækker på kvadratiske bede, buskene i én række på aflange bede,
+     så det er tydeligt, hvad der hører sammen. Forreste række først (øvebanens træ står forrest) */
+  var SL = [[1, 1], [2, 1], [0, 1], [3, 1], [1, 0], [2, 0], [0, 0], [3, 0]];
   KG.ORCHARD = {
-    slots: SL.map(function (q, i) { return { id: i, gx: q[0] * 2.7, gy: q[1] * 2.7 }; }),
-    bistade: [2.7, 2.7],
-    /* bærbuskene står i to hække langs forkanten */
-    buske: [[0.4, 7.2], [1.8, 7.2], [3.2, 7.2], [7.2, 0.4], [7.2, 1.8], [7.2, 3.2]].map(function (q, i) { return { id: i, gx: q[0], gy: q[1] }; }),
-    midt: [3.3, 3.5]
+    slots: SL.map(function (q, i) { return { id: i, gx: q[0] * 2.1, gy: q[1] * 2.3 }; }),
+    bed: 1.6,                 // kvadratisk bed under hvert træ
+    bistade: [8.2, 1.2],
+    buske: [0, 1, 2, 3, 4, 5].map(function (i) { return { id: i, gx: i * 1.32, gy: 4.5 }; }),
+    buskBed: [1.12, 0.72],    // aflangt bed under hver busk
+    midt: [3.6, 2.6]
   };
 
   /* Skovkanten: hønsegård til venstre, kofold til højre, dødt ved og insekthotel foran */
   /* v0.12: hvor husene og dyrene står (områdets egne koordinater). Gårdens huse sættes i gaard.js */
-  KG.BYG_PLADS = { moelle: ['marken', 11.3, 2.0], mosteri: ['frugthaven', -4.4, 1.6], mejeri: ['skovkanten', -2.4, 0.8] };
+  KG.BYG_PLADS = { moelle: ['marken', 11.3, 2.0], mosteri: ['frugthaven', -4.4, 1.6], mejeri: ['skovkanten', -1.8, 2.9] };
   KG.ANDER = { gx: 10.6, gy: 4.8, w: 2.2, d: 3.8, hus: [11.8, 9.4] };
   KG.FUGLEKASSER = [['frugthaven', 5.0, -1.4], ['marken', -1.6, -1.2], ['frugthaven', -1.4, 8.6], ['marken', 12.2, 11.0], ['skovkanten', 11.0, 2.4], ['frugthaven', 9.6, 6.2]];
   KG.WOODS = {

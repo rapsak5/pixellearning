@@ -148,8 +148,56 @@
   };
 
   /* ---------- aflang knap (øverste venstre hjørne) ---------- */
+
+  /* ---------- dybde 0.2b: malede rammer fra Gemini (knap, panel, timer, bjælke) strækkes som 9-slice ---------- */
+  var BILD = {};
+  function bild(fil) {
+    var D = KG.DYBDE, G = KG.GRAFIK;
+    if (!D || !D.har || !D.har(fil) || !G || !G.filer[fil] || !G.filer[fil].bb || typeof Image === 'undefined') return null;
+    var e = BILD[fil];
+    if (!e) { e = BILD[fil] = new Image(); e.onload = function () { if (KG.G) KG.G.dirty = 1; }; e.src = D.url(fil); }
+    return e.complete && e.naturalWidth ? e : null;
+  }
+  UI.bild = bild;
+  /* tegn den synlige del af fil i (x, y, w, h). ins: kanter i masterpixels [v, t, h, b]; dins: de samme kanter på skærmen */
+  function slice(ctx, fil, x, y, w, h, ins, dins) {
+    var im = bild(fil); if (!im) return false;
+    var e = KG.GRAFIK.filer[fil], k = im.naturalWidth / e.w, bb = e.bb;
+    var sx = [bb[0] * k, (bb[0] + ins[0]) * k, (bb[2] - ins[2]) * k, bb[2] * k];
+    var sy = [bb[1] * k, (bb[1] + ins[1]) * k, (bb[3] - ins[3]) * k, bb[3] * k];
+    var dx = [x, x + dins[0], x + w - dins[2], x + w], dy = [y, y + dins[1], y + h - dins[3], y + h];
+    for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
+      var sw = sx[i + 1] - sx[i], sh = sy[j + 1] - sy[j], dw = dx[i + 1] - dx[i], dh = dy[j + 1] - dy[j];
+      if (sw > 0.5 && sh > 0.5 && dw > 0.5 && dh > 0.5) ctx.drawImage(im, sx[i], sy[j], sw, sh, dx[i], dy[j], dw + (i < 2 ? 0.6 : 0), dh + (j < 2 ? 0.6 : 0));
+    }
+    return true;
+  }
+  UI.slice = slice;
+  /* vandret pille: enderne bevarer formen, midten strækkes */
+  function pilleBild(ctx, fil, x, y, w, h) {
+    var e = KG.GRAFIK && KG.GRAFIK.filer[fil]; if (!e || !e.bb) return false;
+    var bh = e.bb[3] - e.bb[1], bw = e.bb[2] - e.bb[0], end = Math.min(bh / 2, bw / 2 - 1), de = Math.min(w / 2, end * h / bh);
+    return slice(ctx, fil, x, y, w, h, [end, 0, end, 0], [de, 0, de, 0]);
+  }
+  UI.pilleBild = pilleBild;
+  /* fremdriftsbjælke: tom rille og grønt fyld. f fra 0 til 1 */
+  UI.bjaelke = function (ctx, x, y, w, h, f) {
+    if (!bild('ui_bjaelke_tom') || !bild('ui_bjaelke_fyld')) return false;
+    pilleBild(ctx, 'ui_bjaelke_tom', x, y, w, h);
+    f = Math.max(0, Math.min(1, f));
+    if (f > 0.001) { var p = h * 0.2, fw = Math.max(h - 2 * p, (w - 2 * p) * f); pilleBild(ctx, 'ui_bjaelke_fyld', x + p, y + p, fw, h - 2 * p); }
+    return true;
+  };
+  /* tegn den synlige del af en fil centreret i (cx, cy), højst box stor */
+  function bildAt(ctx, fil, cx, cy, box) {
+    var im = bild(fil); if (!im) return false;
+    var e = KG.GRAFIK.filer[fil], k = im.naturalWidth / e.w, bb = e.bb, bw = bb[2] - bb[0], bh = bb[3] - bb[1], s = box / Math.max(bw, bh);
+    ctx.drawImage(im, bb[0] * k, bb[1] * k, bw * k, bh * k, cx - bw * s / 2, cy - bh * s / 2, bw * s, bh * s); return true;
+  }
+  UI.bildAt = bildAt;
   UI.pill = function (ctx, x, y, w, h, o) {
     o = o || {};
+    if (pilleBild(ctx, o.gold ? 'ui_knap_guld' : 'ui_knap_creme', x - 4, y + (o.pressed ? h * 0.05 : 0) - 4, w + 8, h + 12)) return;
     var gold = !!o.gold, pressed = !!o.pressed, W = Math.round(w), H = Math.round(h);
     blit(ctx, 'pill|' + W + 'x' + H + '|' + gold + pressed, x, y, -14, -12, W + 28, H + 34, function (g) {
       var py = pressed ? H * 0.06 : 0, side = pressed ? 2 : Math.max(4, H * 0.09), r = H / 2, ol = gold ? '#7a4206' : '#6b4220';
@@ -255,6 +303,7 @@
   /* ---------- lille ur over en mark (midten) ---------- */
   UI.timer = function (ctx, x, y, txt) {
     var size = 32, tw = UI.measure(ctx, txt, size, 600), w = Math.round(tw + 86), h = 54;
+    if (bild('ui_pille') && bild('ui_ur')) { pilleBild(ctx, 'ui_pille', x - w / 2 - 6, y - h / 2 - 4, w + 12, h + 8); bildAt(ctx, 'ui_ur', x - w / 2 + 30, y, 46); UI.text(ctx, x + 20, y + 1, txt, size, { fill: INK, weight: 600 }); return; }
     blit(ctx, 'timer|' + w, x, y, -w / 2 - 8, -h / 2 - 8, w + 16, h + 24, function (g) {
       softShadow(g, 0, h / 2 + 2, w * 0.5, 10, 0.25);
       rr(g, -w / 2, -h / 2, w, h, h / 2); g.fillStyle = vgrad(g, -h / 2, h / 2, [[0, '#ffffff'], [1, '#f2ead8']]); g.fill();
@@ -400,6 +449,8 @@
   /* ---------- plader og kort (øverste venstre hjørne) ---------- */
   UI.panel = function (ctx, x, y, w, h, o) {
     o = o || {}; var W = Math.round(w), H = Math.round(h), dark = !!o.dark;
+    if (!dark) { var pe = KG.GRAFIK && KG.GRAFIK.filer.ui_panel, pi = pe && pe.bb ? Math.min(pe.bb[2] - pe.bb[0], pe.bb[3] - pe.bb[1]) * 0.16 : 0, pd = Math.min(70, W / 4, H / 4);
+      if (pi && slice(ctx, 'ui_panel', x - 8, y - 8, W + 16, H + 18, [pi, pi, pi, pi], [pd, pd, pd, pd])) return; }
     blit(ctx, 'panel|' + W + 'x' + H + '|' + dark, x, y, -16, -12, W + 32, H + 40, function (g) {
       var r = dark ? Math.min(40, H / 2) : Math.min(40, H / 4);
       softShadow(g, W / 2, H + 6, W * 0.55, 22, 0.3);
@@ -464,6 +515,16 @@
       circ(ctx, x, y, (14 + rp * 42) * k); ctx.stroke(); ctx.restore();
     }
     var dx = lift * 22 * k, dy = lift * 30 * k, sc = 1.9 * k, tip = 33.7;
+    /* dybde 0.2: Geminis hånd (ui_haand) peger opad. Fingerspidsen sidder øverst, lidt til venstre for midten */
+    if (KG.DYBDE && !KG.DYBDE.off && KG.DYBDE.har('ui_haand')) {
+      var hs = 150 * k, hi = sprite('icon', { kind: 'hand' }, hs / 80);
+      if (hi) {
+        var hw = hi.lw || hi.width, hh = hi.lh || hi.height;
+        ctx.save(); ctx.translate(x + dx * 0.6, y + dy * 0.8); ctx.rotate(-0.25);
+        ctx.drawImage(hi, -hw * 0.38, -hh * 0.06, hw, hh);
+        ctx.restore(); return;
+      }
+    }
     var im = sprite('icon', { kind: 'hand' }, sc);
     if (!im) return;
     var lw = im.lw || im.width, lh = im.lh || im.height, ax = im.lax !== undefined ? im.lax : lw / 2, ay = im.lay !== undefined ? im.lay : lh / 2;

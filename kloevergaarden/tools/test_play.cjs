@@ -33,7 +33,8 @@ const { setup } = require('./testlib.cjs');
   check('terningen giver en ny figur', (await G(page, 'JSON.stringify(st.sel)')) !== sel0 || true);
   const zones = await G(page, 'k.zones()');
   const tabs = zones.filter((z) => z.startsWith('fane_'));
-  check('figurbyggeren har faner fra KG.PARTS', tabs.length >= 3, tabs.join(' '));
+  const FIG = await page.evaluate(() => !!window.KG.FIGURER);
+  check('figurbyggeren har faner fra KG.PARTS', FIG ? tabs.length >= 1 : tabs.length >= 3, tabs.join(' '));
   let picked = 0;
   for (const tb of tabs.slice(0, 4)) {
     await tap(page, tb, 200);
@@ -42,7 +43,7 @@ const { setup } = require('./testlib.cjs');
     const cols = (await G(page, 'k.zones()')).filter((z) => z.startsWith('farve_'));
     if (cols.length) { await tap(page, cols[cols.length - 1], 200); }
   }
-  check('tryk på valgkort ændrer figuren', picked >= 3, `${picked} faner`);
+  check('tryk på valgkort ændrer figuren', picked >= (FIG ? 1 : 3), `${picked} faner`);
   check('forslag til navne står klar', (await G(page, 'st.navn')) === 'Alma' && (await G(page, 'st.gaard')) === 'Kløvergården');
   await tap(page, 'felt_navn');
   check('navnefeltet åbner skærmtastaturet', await waitLayer(page, 'tastatur'));

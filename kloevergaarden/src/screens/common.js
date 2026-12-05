@@ -17,6 +17,18 @@
     if (o.badge) ui.badge(ctx, x + r * 0.72, y - r * 0.72, o.badge, Math.max(22, r * 0.36));
     if (fn) KG.ZC(x, y, r + pad, () => { if (o.disabled) { KG.sfx.laast(); return; } if (!o.quiet) KG.sfx.tap(); fn(); }, name);
   };
+  /* dybde 0.2: lille, grå og lidt gennemsigtig plus-knap på tomme marker, træpladser, buske og folde (Kaspers ønske 4/12).
+     Alle har samme størrelse og farve. Trykzonen er stadig stor */
+  KG.plusBtn = (ctx, x, y, fn, name, pad) => {
+    const r = 26, pressed = KG.down(x - r - pad, y - r - pad, (r + pad) * 2, (r + pad) * 2);
+    ctx.save();
+    ctx.globalAlpha *= pressed ? 0.95 : 0.78;
+    ctx.fillStyle = 'rgba(70,70,70,.42)'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.stroke();
+    ctx.lineCap = 'round'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(x - 11, y); ctx.lineTo(x + 11, y); ctx.moveTo(x, y - 11); ctx.lineTo(x, y + 11); ctx.stroke();
+    ctx.restore();
+    if (fn) KG.ZC(x, y, r + (pad == null ? 20 : pad), () => { KG.sfx.tap(); fn(); }, name);
+  };
   /* aflang knap med tekst og evt. et billede til venstre. o: gold, disabled, size, art {name, params} */
   KG.pillBtn = (ctx, x, y, w, h, label, fn, name, o) => {
     o = o || {};
@@ -113,6 +125,12 @@
   };
   KG.requeue = () => { queue.length = 0; const st = KG.st; for (const c of cards()) if (st.sete[c.trigger] && KG.cardOK(c) && !(c.id in st.kort)) queue.push(c.id); };
   KG.cardQueue = queue;
+  /* 0.2c: kort med trigger 'tid' kommer af sig selv, ét ad gangen, når køen er tom (gaard.js styrer tempoet) */
+  KG.tidKort = () => {
+    if (queue.length || window.KG_TIDKORT === false) return;
+    const st = KG.st, c = cards().find((x) => x.trigger === 'tid' && KG.cardOK(x) && !(x.id in st.kort));
+    if (c) queue.push(c.id);
+  };
 
   /* mørkt slør bag et lag. Tryk udenfor lukker, hvis fn er sat */
   KG.dim = (ctx, a, fn) => { const x0 = -KG.curOX; ctx.fillStyle = 'rgba(30,45,20,' + (a == null ? 0.5 : a) + ')'; ctx.fillRect(x0, 0, KG.LW, KG.H); KG.Z(x0, 0, KG.LW, KG.H, fn || (() => {}), 'udenfor'); };

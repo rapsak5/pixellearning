@@ -106,23 +106,27 @@
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) out.push({ i, j, gx: (i + 0.5) * cw, gy: (j + 0.5) * cd });
     return out;
   };
-  R.plotItems = (out, def, soil, crop, stage, sick, t, seed) => {
-    out.push({ n: 'plot', p: { w: def.w, d: def.d, soil: Math.round(soil * 20) / 20 }, gx: def.gx, gy: def.gy, flat: true, bias: def.gy * 0.01 });
+  /* x (dybde v0): { sort, traet } så den malede grafik kan vise sorten og syg hvede. En sået mark viser mark_saaet */
+  R.plotItems = (out, def, soil, crop, stage, sick, t, seed, x) => {
+    const pp = { w: def.w, d: def.d, soil: Math.round(soil * 20) / 20 };
+    if (crop && stage === 0 && crop !== 'blomst') pp.saaet = 1;
+    out.push({ n: 'plot', p: pp, gx: def.gx, gy: def.gy, flat: true, bias: def.gy * 0.01 });
     if (!crop) return;
-    out.push({ n: '__crops', def, crop, stage, sick: !!sick, seed, gx: def.gx + def.w * 0.5, gy: def.gy + def.d * 0.5, bias: 0 });
+    out.push({ n: '__crops', def, crop, stage, sick: !!sick, seed, sort: (x && x.sort) || null, traet: !!(x && x.traet), gx: def.gx + def.w * 0.5, gy: def.gy + def.d * 0.5, bias: 0 });
   };
+  const cropP = (it, s) => { const p = { crop: it.crop, stage: it.stage, sick: it.sick, seed: s }; if (it.sort) p.sort = it.sort; if (it.traet) p.traet = true; return p; };
   const cropCache = new Map();
   function drawCrops(ctx, it) {
     const def = it.def, K0 = ISO.K, K = KG.quant(K0), f = K0 / K, k = KG.k, cells = cellsOf(def);
-    const key = [it.crop, it.stage, it.sick ? 1 : 0, it.seed % 4, def.w, def.d, def.cell || 0.6, K.toFixed(3), k.toFixed(3)].join('|');
+    const key = [it.crop, it.sort || '', it.traet ? 1 : 0, it.stage, it.sick ? 1 : 0, it.seed % 4, def.w, def.d, def.cell || 0.6, K.toFixed(3), k.toFixed(3)].join('|');
     const o = ISO.iso(def.gx, def.gy);
     let c = cropCache.get(key);
     if (!c) {
       const parts = []; let ok = true, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
       for (const q of cells) {
-        const s = (q.i * 7 + q.j * 13 + it.seed * 5) % 4, im = KG.img('crop', { crop: it.crop, stage: it.stage, sick: it.sick, seed: s }, K);
+        const s = (q.i * 7 + q.j * 13 + it.seed * 5) % 4, im = KG.img('crop', cropP(it, s), K);
         const d = ISO.iso(def.gx + q.gx, def.gy + q.gy); const dx = (d[0] - o[0]) / f, dy = (d[1] - o[1]) / f;
-        if (!im) { ok = false; KG.put(ctx, 'crop', { crop: it.crop, stage: it.stage, sick: it.sick, seed: s }, d[0], d[1], K0); continue; }
+        if (!im) { ok = false; KG.put(ctx, 'crop', cropP(it, s), d[0], d[1], K0); continue; }
         parts.push([im, dx - im.lax, dy - im.lay]);
         x0 = Math.min(x0, dx - im.lax); y0 = Math.min(y0, dy - im.lay); x1 = Math.max(x1, dx - im.lax + im.lw); y1 = Math.max(y1, dy - im.lay + im.lh);
       }
@@ -213,3 +217,4 @@
     get busy() { return fx.length > 0; }
   };
 })();
+

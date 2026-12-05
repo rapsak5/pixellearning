@@ -2211,7 +2211,7 @@
     return BG[n] ? ART.bgBase + n + '.jpg' : null;
   };
   // skærmpositioner i 1920x1080 (se tools/art/README.md)
-  ART.mapSpots = { marken: [610, 470], frugthaven: [1555, 495], skovkanten: [1132, 742], soeen: [570, 760] };
+  ART.mapSpots = { marken: [560, 760], frugthaven: [1340, 650], skovkanten: [1430, 300], soeen: [870, 450] };   // dybde 0.2: Geminis malede kort (bg_kort)
   // lade.jpg har intet podie (motoren tegner det, evt. med KG.UI.podium). Lyset bag figuren står her:
   ART.ladeSpot = [330, 900];
   // startskærm A: her er der roligt til landmanden og logoet
