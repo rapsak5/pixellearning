@@ -488,7 +488,7 @@ KD.OVERS = {
   kinesisk_uldhaandskrabbe: ['Chinese mitten crab', 'Chinesische Wollhandkrabbe', 'f'], amerikansk_ribbegople: ['Sea walnut', 'Meerwalnuss', 'f'],
   asiatisk_gedehams: ['Asian hornet', 'Asiatische Hornisse', 'f'],
   // 5/12 aften
-  skrubbe: ['European flounder', 'Flunder', 'f'],
+  skrubbe: ['Flounder', 'Flunder', 'f'],
   pighvar: ['Turbot', 'Steinbutt', 'm'],
   tunge: ['Common sole', 'Seezunge', 'f'],
   ising: ['Dab', 'Kliesche', 'f'],
