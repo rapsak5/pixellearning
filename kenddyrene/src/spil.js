@@ -190,6 +190,12 @@
     tegnLeks(); $('leks').hidden = false;
     tal([KD.replik('learn')]);
   }
+  function leksDisketter(id) {
+    return KD.DISKETTER.filter(function (k) {
+      return k.aktiv && k.id !== 'alle_dyr' && (KD.NIVEAUER[k.id] || []).some(function (l, i) { return KD.niveauKlar(k.id, i + 1) && l.indexOf(id) >= 0; });
+    });
+  }
+  KD.leksDisketter = leksDisketter;
   function visLeksKort(id, fra) {
     var d = dyr(id), t = KD.leksTekst(id);
     if (!d || !t) return;
@@ -202,6 +208,14 @@
     $('lekslinjer').innerHTML = t.linjer.map(function (l, i) {
       return '<li><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">' + LEKS_IKON[i] + '</svg><span><b>' + f[i] + '</b>' + l + '</span></li>';
     }).join('');
+    // v0.12: de disketter, dyret er med paa (Alle dyr udeladt, den har alle)
+    var dk = leksDisketter(id);
+    $('leksdisk').innerHTML = dk.length ? '<b>' + ({ da: 'Find den på', en: 'Find it on', de: 'Finde es auf' }[KD.SPROG] || 'Find den på') + '</b><span>' + dk.map(function (k) {
+      return '<button data-ldisk="' + k.id + '" aria-label="' + KD.disknavnTekst(k) + '"><img src="' + KD.ASSETS + '05_floppy_disks/' + (KD.SPROG === 'da' ? '' : KD.SPROG + '/') + k.id + '.svg" alt=""></button>';
+    }).join('') + '</span>' : '';
+    Array.prototype.forEach.call($('leksdisk').querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () { nyQ(); tal([KD.disknavn(KD.DISKETTER.filter(function (k) { return k.id === b.dataset.ldisk; })[0])]); });
+    });
     $('lekskort').dataset.dyr = id;
     $('lekskort').hidden = false;
     tal([KD.navn(d), t]);

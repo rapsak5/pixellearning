@@ -60,6 +60,7 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   tjek('tolv disketter med tre niveauer', d.niveauer.length === 12 && d.niveauer.every(k => true), d.niveauer.join());
   tjek('alle arter i niveauerne findes i registret', d.ukendte.length === 0, d.ukendte.join());
   tjek('alle arter har engelsk og tysk navn', d.overs.length === 0, d.overs.join());
+  tjek('leksikon: hvert aktivt dyr er med paa mindst en diskette ud over Alle dyr', await pg.evaluate(() => KD.DYR.every(d => KD.leksDisketter(d.id).length > 0)));
   tjek('leksikon: dansk tekst til alle arter', await pg.evaluate(() => KD.ARTER.every(a => KD.LEKS.da[a.id] && KD.LEKS.da[a.id].length === 5)));
   tjek('31 dyr har en dagens tekst og fakta paa alle tre sprog', d.dagens === 31 && d.dagensSprog);
   tjek('ingen tankestreger i teksterne', !d.tankestreg, String(d.tankestreg));
