@@ -55,14 +55,16 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
     dagensSprog: ['da', 'en', 'de'].every(sp => KD.DAGENS_LISTE.every(id => KD.DAGENS[sp][id] && KD.DAGENS[sp][id][0].length > 80 && KD.DAGENS[sp][id][1].length > 15)),
     tankestreg: JSON.stringify([KD.DAGENS, KD.REPLIK, KD.REPLIK_SPROG, KD.LEKS]).match(/[–—]| - /g)
   }));
-  tjek('118 arter i registret', d.arter === 118, String(d.arter));
+  tjek('133 arter i registret', d.arter === 133, String(d.arter));
   tjek('mindst 42 aktive arter (36 + Bondegårdens 6)', d.aktive >= 42, String(d.aktive));
-  tjek('ti disketter med tre niveauer', d.niveauer.length === 10 && d.niveauer.every(k => true), d.niveauer.join());
+  tjek('tolv disketter med tre niveauer', d.niveauer.length === 12 && d.niveauer.every(k => true), d.niveauer.join());
   tjek('alle arter i niveauerne findes i registret', d.ukendte.length === 0, d.ukendte.join());
   tjek('alle arter har engelsk og tysk navn', d.overs.length === 0, d.overs.join());
-  tjek('leksikon: dansk tekst til alle 112 arter', await pg.evaluate(() => KD.ARTER.every(a => KD.LEKS.da[a.id] && KD.LEKS.da[a.id].length === 5)));
+  tjek('leksikon: dansk tekst til alle arter', await pg.evaluate(() => KD.ARTER.every(a => KD.LEKS.da[a.id] && KD.LEKS.da[a.id].length === 5)));
   tjek('31 dyr har en dagens tekst og fakta paa alle tre sprog', d.dagens === 31 && d.dagensSprog);
   tjek('ingen tankestreger i teksterne', !d.tankestreg, String(d.tankestreg));
+  tjek('Insekter er en aktiv diskette, Invasive arter venter paa tegninger', d.disk.includes('insekter') && !d.disk.includes('invasive'), d.disk.join());
+  tjek('Insekter har kun rigtige insekter', await pg.evaluate(() => KD.NIVEAUER.insekter.flat().every(id => KD.ARTER.find(a => a.id === id).mappe === 'insects') && !KD.NIVEAUER.insekter.flat().some(id => ['korsedderkop', 'regnorm', 'vinbjergsnegl', 'baenkebider', 'draebersnegl'].includes(id))));
   tjek('Bondegården er en aktiv diskette', d.disk.includes('bondegaarden'), d.disk.join());
   // lydfiler: alle replikker paa alle sprog
   const lyd = JSON.parse(require('child_process').execSync('node ' + path.join(ROD, 'tools/lydliste.cjs') + ' --json', { maxBuffer: 64 << 20 }).toString());

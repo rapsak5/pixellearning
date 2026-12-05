@@ -27,12 +27,14 @@ Ingen har lyttet filerne igennem endnu.
 * **voice/categories/fugle.mp3** Fugle.
 * **voice/categories/pattedyr.mp3** Pattedyr.
 * **voice/categories/smaadyr.mp3** Kryb og kravl.
+* **voice/categories/insekter.mp3** Insekter.
 * **voice/categories/soeen.mp3** Ved søen.
 * **voice/categories/havet.mp3** Ved havet.
 * **voice/categories/rovfugle.mp3** Rovfugle.
 * **voice/categories/bondegaarden.mp3** Bondegården.
 * **voice/categories/marken.mp3** På marken.
 * **voice/categories/natten.mp3** Om natten.
+* **voice/categories/invasive.mp3** Invasive arter.
 * **voice/categories/alle_dyr.mp3** Alle dyr.
 * **voice/questions/find_fasan.mp3** Find fasanen.
 * **voice/questions/find_ringdue.mp3** Find ringduen.
@@ -131,6 +133,12 @@ Ingen har lyttet filerne igennem endnu.
 * **voice/questions/find_gaerdesmutte.mp3** Find gærdesmutten.
 * **voice/questions/find_landsvale.mp3** Find landsvalen.
 * **voice/questions/find_skovskade.mp3** Find skovskaden.
+* **voice/questions/find_tyrkerdue.mp3** Find tyrkerduen.
+* **voice/questions/find_graakrage.mp3** Find gråkragen.
+* **voice/questions/find_allike.mp3** Find alliken.
+* **voice/questions/find_skarv.mp3** Find skarven.
+* **voice/questions/find_haettemaage.mp3** Find hættemågen.
+* **voice/questions/find_svartbag.mp3** Find svartbagen.
 * **voice/questions/find_sankthansorm.mp3** Find sankthansormen.
 * **voice/questions/find_ligustersvaermer.mp3** Find ligustersværmeren.
 * **voice/questions/find_vildkanin.mp3** Find vildkaninen.
@@ -146,6 +154,21 @@ Ingen har lyttet filerne igennem endnu.
 * **voice/questions/find_stor_kaalsommerfugl.mp3** Find den store kålsommerfugl.
 * **voice/questions/find_oldenborre.mp3** Find oldenborren.
 * **voice/questions/find_oerentvist.mp3** Find ørentvisten.
+* **voice/questions/find_graat_egern.mp3** Find det grå egern.
+* **voice/questions/find_mink.mp3** Find minken.
+* **voice/questions/find_maarhund.mp3** Find mårhunden.
+* **voice/questions/find_vaskebjoern.mp3** Find vaskebjørnen.
+* **voice/questions/find_draebersnegl.mp3** Find dræbersneglen.
+* **voice/questions/find_harlekinmariehoene.mp3** Find harlekinmariehønen.
+* **voice/questions/find_signalkrebs.mp3** Find signalkrebsen.
+* **voice/questions/find_nilgaas.mp3** Find nilgåsen.
+* **voice/questions/find_canadagaas.mp3** Find canadagåsen.
+* **voice/questions/find_bisamrotte.mp3** Find bisamrotten.
+* **voice/questions/find_sortmundet_kutling.mp3** Find den sortmundede kutling.
+* **voice/questions/find_stillehavsoesters.mp3** Find stillehavsøstersen.
+* **voice/questions/find_kinesisk_uldhaandskrabbe.mp3** Find den kinesiske uldhåndskrabbe.
+* **voice/questions/find_amerikansk_ribbegople.mp3** Find den amerikanske ribbegople.
+* **voice/questions/find_asiatisk_gedehams.mp3** Find den asiatiske gedehams.
 * **voice/correct/correct_fasan.mp3** Ja, det er rigtigt! Det er en fasan.
 * **voice/correct/correct_ringdue.mp3** Ja, det er rigtigt! Det er en ringdue.
 * **voice/correct/correct_solsort.mp3** Ja, det er rigtigt! Det er en solsort.
@@ -243,6 +266,12 @@ Ingen har lyttet filerne igennem endnu.
 * **voice/correct/correct_gaerdesmutte.mp3** Ja, det er rigtigt! Det er en gærdesmutte.
 * **voice/correct/correct_landsvale.mp3** Ja, det er rigtigt! Det er en landsvale.
 * **voice/correct/correct_skovskade.mp3** Ja, det er rigtigt! Det er en skovskade.
+* **voice/correct/correct_tyrkerdue.mp3** Ja, det er rigtigt! Det er en tyrkerdue.
+* **voice/correct/correct_graakrage.mp3** Ja, det er rigtigt! Det er en gråkrage.
+* **voice/correct/correct_allike.mp3** Ja, det er rigtigt! Det er en allike.
+* **voice/correct/correct_skarv.mp3** Ja, det er rigtigt! Det er en skarv.
+* **voice/correct/correct_haettemaage.mp3** Ja, det er rigtigt! Det er en hættemåge.
+* **voice/correct/correct_svartbag.mp3** Ja, det er rigtigt! Det er en svartbag.
 * **voice/correct/correct_sankthansorm.mp3** Ja, det er rigtigt! Det er en sankthansorm.
 * **voice/correct/correct_ligustersvaermer.mp3** Ja, det er rigtigt! Det er en ligustersværmer.
 * **voice/correct/correct_vildkanin.mp3** Ja, det er rigtigt! Det er en vildkanin.
@@ -258,6 +287,21 @@ Ingen har lyttet filerne igennem endnu.
 * **voice/correct/correct_stor_kaalsommerfugl.mp3** Ja, det er rigtigt! Det er en stor kålsommerfugl.
 * **voice/correct/correct_oldenborre.mp3** Ja, det er rigtigt! Det er en oldenborre.
 * **voice/correct/correct_oerentvist.mp3** Ja, det er rigtigt! Det er en ørentvist.
+* **voice/correct/correct_graat_egern.mp3** Ja, det er rigtigt! Det er et gråt egern.
+* **voice/correct/correct_mink.mp3** Ja, det er rigtigt! Det er en mink.
+* **voice/correct/correct_maarhund.mp3** Ja, det er rigtigt! Det er en mårhund.
+* **voice/correct/correct_vaskebjoern.mp3** Ja, det er rigtigt! Det er en vaskebjørn.
+* **voice/correct/correct_draebersnegl.mp3** Ja, det er rigtigt! Det er en dræbersnegl.
+* **voice/correct/correct_harlekinmariehoene.mp3** Ja, det er rigtigt! Det er en harlekinmariehøne.
+* **voice/correct/correct_signalkrebs.mp3** Ja, det er rigtigt! Det er en signalkrebs.
+* **voice/correct/correct_nilgaas.mp3** Ja, det er rigtigt! Det er en nilgås.
+* **voice/correct/correct_canadagaas.mp3** Ja, det er rigtigt! Det er en canadagås.
+* **voice/correct/correct_bisamrotte.mp3** Ja, det er rigtigt! Det er en bisamrotte.
+* **voice/correct/correct_sortmundet_kutling.mp3** Ja, det er rigtigt! Det er en sortmundet kutling.
+* **voice/correct/correct_stillehavsoesters.mp3** Ja, det er rigtigt! Det er en stillehavsøsters.
+* **voice/correct/correct_kinesisk_uldhaandskrabbe.mp3** Ja, det er rigtigt! Det er en kinesisk uldhåndskrabbe.
+* **voice/correct/correct_amerikansk_ribbegople.mp3** Ja, det er rigtigt! Det er en amerikansk ribbegople.
+* **voice/correct/correct_asiatisk_gedehams.mp3** Ja, det er rigtigt! Det er en asiatisk gedehams.
 * **voice/names/fasan.mp3** Fasan.
 * **voice/names/ringdue.mp3** Ringdue.
 * **voice/names/solsort.mp3** Solsort.
@@ -355,6 +399,12 @@ Ingen har lyttet filerne igennem endnu.
 * **voice/names/gaerdesmutte.mp3** Gærdesmutte.
 * **voice/names/landsvale.mp3** Landsvale.
 * **voice/names/skovskade.mp3** Skovskade.
+* **voice/names/tyrkerdue.mp3** Tyrkerdue.
+* **voice/names/graakrage.mp3** Gråkrage.
+* **voice/names/allike.mp3** Allike.
+* **voice/names/skarv.mp3** Skarv.
+* **voice/names/haettemaage.mp3** Hættemåge.
+* **voice/names/svartbag.mp3** Svartbag.
 * **voice/names/sankthansorm.mp3** Sankthansorm.
 * **voice/names/ligustersvaermer.mp3** Ligustersværmer.
 * **voice/names/vildkanin.mp3** Vildkanin.
@@ -370,6 +420,21 @@ Ingen har lyttet filerne igennem endnu.
 * **voice/names/stor_kaalsommerfugl.mp3** Stor kålsommerfugl.
 * **voice/names/oldenborre.mp3** Oldenborre.
 * **voice/names/oerentvist.mp3** Ørentvist.
+* **voice/names/graat_egern.mp3** Gråt egern.
+* **voice/names/mink.mp3** Mink.
+* **voice/names/maarhund.mp3** Mårhund.
+* **voice/names/vaskebjoern.mp3** Vaskebjørn.
+* **voice/names/draebersnegl.mp3** Dræbersnegl.
+* **voice/names/harlekinmariehoene.mp3** Harlekinmariehøne.
+* **voice/names/signalkrebs.mp3** Signalkrebs.
+* **voice/names/nilgaas.mp3** Nilgås.
+* **voice/names/canadagaas.mp3** Canadagås.
+* **voice/names/bisamrotte.mp3** Bisamrotte.
+* **voice/names/sortmundet_kutling.mp3** Sortmundet kutling.
+* **voice/names/stillehavsoesters.mp3** Stillehavsøsters.
+* **voice/names/kinesisk_uldhaandskrabbe.mp3** Kinesisk uldhåndskrabbe.
+* **voice/names/amerikansk_ribbegople.mp3** Amerikansk ribbegople.
+* **voice/names/asiatisk_gedehams.mp3** Asiatisk gedehams.
 * **voice/today/pindsvin.mp3** Pindsvinet har tusindvis af pigge på ryggen. Når det bliver bange, ruller det sig sammen til en stikkende kugle. Pindsvinet er mest vågent om natten og spiser biller, orme og snegle. Om vinteren sover det i en rede af visne blade.
 * **voice/today/egern.mp3** Egernet kan løbe lynhurtigt op og ned ad træstammer. Den buskede hale hjælper det med at holde balancen. Om efteråret gemmer egernet nødder mange forskellige steder. Nogle af dem glemmer det, og så kan der vokse nye træer op.
 * **voice/today/raev.mp3** Ræven er i familie med hunden. Den har en lang, busket hale og spidse ører. Ræven kan høre en mus pusle under sneen. Så springer den højt op og lander med snuden først.
@@ -432,6 +497,49 @@ Ingen har lyttet filerne igennem endnu.
 * **voice/facts/ko.mp3** Koen tygger sin mad to gange. Det hedder at tygge drøv.
 * **voice/facts/gris.mp3** Grisen ruller sig i mudder for at køle sig af.
 * **voice/facts/hvid_stork.mp3** Storken flyver helt til Afrika om vinteren.
+* **voice/lexicon/fasan.mp3** Sådan ser den ud: Hannen er kobberrød med grønt hoved og rød hud om øjnene. Hunnen er lysebrun. Så stor er den: Cirka 55 til 90 centimeter lang med halen. Her lever den: Marker, læhegn og skovbryn i hele landet. Hvornår du ser den: Hele året. Om foråret galer hannen. Den spiser: Frø, korn, bær og insekter.
+* **voice/lexicon/ringdue.mp3** Sådan ser den ud: Grå due med hvide pletter på halsen og hvide striber på vingerne. Så stor er den: Cirka 40 centimeter lang. Danmarks største due. Her lever den: Skove, parker, haver og marker. Hvornår du ser den: Hele året. Den spiser: Frø, korn, blade og knopper.
+* **voice/lexicon/solsort.mp3** Sådan ser den ud: Hannen er sort med orange næb. Hunnen er mørkebrun. Så stor er den: Cirka 25 centimeter lang. Her lever den: Haver, parker og skove. Hvornår du ser den: Hele året. Synger mest fra marts til juli. Den spiser: Regnorme, insekter og bær.
+* **voice/lexicon/roedhals.mp3** Sådan ser den ud: Lille brun fugl med orangerødt bryst og ansigt. Så stor er den: Cirka 14 centimeter lang. Her lever den: Skove, haver og parker med buske. Hvornår du ser den: Hele året. Den spiser: Insekter, orme og bær.
+* **voice/lexicon/musvit.mp3** Sådan ser den ud: Gul bug med en sort stribe ned ad brystet, sort hoved og hvide kinder. Så stor er den: Cirka 14 centimeter lang. Her lever den: Haver, parker og skove. Hvornår du ser den: Hele året. Kommer gerne til foderbrættet om vinteren. Den spiser: Insekter, larver og frø.
+* **voice/lexicon/blaamejse.mp3** Sådan ser den ud: Blå isse, vinger og hale, gul bug og hvide kinder. Så stor er den: Cirka 12 centimeter lang. Lidt mindre end musvitten. Her lever den: Haver, parker og løvskove. Hvornår du ser den: Hele året, også ved foderbrættet. Den spiser: Insekter, larver og frø.
+* **voice/lexicon/graaspurv.mp3** Sådan ser den ud: Hannen har grå isse og sort hagesmæk. Hunnen er gråbrun. Så stor er den: Cirka 15 centimeter lang. Her lever den: Tæt på huse, gårde og i byer. Hvornår du ser den: Hele året. Den spiser: Frø, korn og insekter.
+* **voice/lexicon/stor_flagspaette.mp3** Sådan ser den ud: Sort og hvid med rødt under halen. Hannen har rødt i nakken. Så stor er den: Cirka 23 centimeter lang. Her lever den: Skove, parker og store haver. Hvornår du ser den: Hele året. Om foråret hører man den tromme. Den spiser: Insekter i træ, nødder og frø.
+* **voice/lexicon/graaand.mp3** Sådan ser den ud: Hannen har grønt hoved og hvid halsring. Hunnen er brunplettet. Så stor er den: Cirka 55 centimeter lang. Her lever den: Søer, åer, damme og havne. Hvornår du ser den: Hele året. Den spiser: Planter, frø og små dyr i vandet.
+* **voice/lexicon/husskade.mp3** Sådan ser den ud: Sort og hvid fugl med lang hale, der skinner grønt og blåt. Så stor er den: Cirka 45 centimeter lang med halen. Her lever den: Haver, parker og marker med træer. Hvornår du ser den: Hele året. Den spiser: Insekter, orme, frø og madrester.
+* **voice/lexicon/raadyr.mp3** Sådan ser den ud: Rødbrun pels om sommeren, gråbrun om vinteren og en hvid plet på bagdelen. Så stor er den: Cirka 65 til 75 centimeter høj ved skulderen. Her lever den: Skove, skovbryn og marker. Hvornår du ser den: Hele året, tit tidligt om morgenen og om aftenen. Den spiser: Blade, knopper, urter og græs.
+* **voice/lexicon/raev.mp3** Sådan ser den ud: Rødbrun pels, hvidt bryst, sorte ben og en lang busket hale med hvid spids. Så stor er den: Cirka 60 til 90 centimeter lang plus halen. Her lever den: Skove, marker og også i byer. Hvornår du ser den: Hele året, mest i skumringen og om natten. Den spiser: Mus, fugle, insekter, bær og affald.
+* **voice/lexicon/hare.mp3** Sådan ser den ud: Gulbrun pels og lange ører med sorte spidser. Så stor er den: Cirka 50 til 70 centimeter lang. Her lever den: Marker og enge i det åbne land. Hvornår du ser den: Hele året, mest i skumringen. Den spiser: Græs, urter og korn.
+* **voice/lexicon/egern.mp3** Sådan ser den ud: Rødbrun pels, hvid bug og en busket hale. Om vinteren dusker på ørerne. Så stor er den: Cirka 20 centimeter lang plus en hale, der er næsten lige så lang. Her lever den: Skove, parker og haver med store træer. Hvornår du ser den: Hele året, om dagen. Den spiser: Nødder, kogler, frø og svampe.
+* **voice/lexicon/pindsvin.mp3** Sådan ser den ud: Brune pigge på ryggen og en spids snude. Så stor er den: Cirka 25 centimeter lang. Her lever den: Haver, parker og skovbryn. Hvornår du ser den: Fra april til oktober, om natten. Om vinteren sover det. Den spiser: Biller, orme, snegle og larver.
+* **voice/lexicon/graevling.mp3** Sådan ser den ud: Grå pels og et hvidt hoved med to sorte striber. Så stor er den: Cirka 70 til 90 centimeter lang. Her lever den: Skove og skovbryn, hvor den graver sin grav. Hvornår du ser den: Hele året, mest om natten. Den spiser: Regnorme, insekter, rødder og bær.
+* **voice/lexicon/muldvarp.mp3** Sådan ser den ud: Sort fløjlsblød pels, store gravepoter og meget små øjne. Så stor er den: Cirka 13 til 16 centimeter lang. Her lever den: Under jorden i haver, marker og enge. Man ser oftest jordbunkerne. Hvornår du ser den: Hele året. Den spiser: Regnorme og insektlarver.
+* **voice/lexicon/spaettet_sael.mp3** Sådan ser den ud: Grå eller brun med mørke pletter og et rundt hoved. Så stor er den: Cirka 1,3 til 1,8 meter lang. Her lever den: Langs kysterne, på sandbanker og sten, for eksempel i Vadehavet og Kattegat. Hvornår du ser den: Hele året. Ungerne fødes om sommeren. Den spiser: Fisk.
+* **voice/lexicon/syvplettet_mariehoene.mp3** Sådan ser den ud: Røde vinger med syv sorte pletter og et sort hoved med hvide pletter. Så stor er den: Cirka 6 til 8 millimeter lang. Her lever den: Haver, enge og marker. Hvornår du ser den: Fra marts til oktober. Om vinteren gemmer den sig. Den spiser: Bladlus.
+* **voice/lexicon/honningbi.mp3** Sådan ser den ud: Brun og gylden med stribet bagkrop og hår på kroppen. Så stor er den: Cirka 12 til 15 millimeter lang. Her lever den: Ved blomster i haver, enge og marker. Den bor i bistader. Hvornår du ser den: Fra marts til oktober på varme dage. Den spiser: Nektar og pollen.
+* **voice/lexicon/stenhumle.mp3** Sådan ser den ud: Sort og lodden med en rødorange bagende. Så stor er den: Cirka 12 til 22 millimeter lang. Her lever den: Haver, enge og vejkanter med blomster. Hvornår du ser den: Fra april til september. Den spiser: Nektar og pollen.
+* **voice/lexicon/dagpaafugleoeje.mp3** Sådan ser den ud: Rødbrune vinger med fire store pletter, der ligner øjne. Så stor er den: Vingerne er cirka 5,5 centimeter brede. Her lever den: Haver, enge og skovbryn. Larverne lever på brændenælder. Hvornår du ser den: Fra marts til oktober. Den spiser: Nektar fra blomster.
+* **voice/lexicon/vinbjergsnegl.mp3** Sådan ser den ud: Stort lysebrunt hus med en spiral og en grå krop. Så stor er den: Huset er cirka 4 til 5 centimeter bredt. Her lever den: Haver, hegn og skove med kalk i jorden. Hvornår du ser den: Fra april til oktober, især efter regn. Den spiser: Planter og visne blade.
+* **voice/lexicon/butsnudet_froe.mp3** Sådan ser den ud: Brun, gul eller rødlig med en mørk plet bag øjet. Så stor er den: Cirka 6 til 10 centimeter lang. Her lever den: Fugtige enge, haver og ved damme. Hvornår du ser den: Fra marts til oktober. Den lægger æg i marts og april. Den spiser: Insekter, snegle og orme.
+* **voice/lexicon/snog.mp3** Sådan ser den ud: Grågrøn slange med to gule eller hvide pletter i nakken. Den er ikke giftig. Så stor er den: Cirka 70 til 120 centimeter lang. Her lever den: Ved søer, moser og enge. Hvornår du ser den: Fra april til oktober på solrige dage. Den spiser: Frøer, tudser og fisk.
+* **voice/lexicon/skovmus.mp3** Sådan ser den ud: Gulbrun pels, store ører, store sorte øjne og lang hale. Så stor er den: Cirka 9 centimeter lang plus en lige så lang hale. Her lever den: Skove, haver og hække. Hvornår du ser den: Hele året, om natten. Den spiser: Frø, nødder, bær og insekter.
+* **voice/lexicon/odder.mp3** Sådan ser den ud: Mørkebrun pels, lang krop, korte ben og en tyk hale. Så stor er den: Cirka 1 til 1,3 meter lang med halen. Her lever den: Ved åer, søer og kyster, mest i Jylland. Hvornår du ser den: Hele året, mest om natten. Man finder tit sporene. Den spiser: Fisk, frøer og krebs.
+* **voice/lexicon/knopsvane.mp3** Sådan ser den ud: Hvid med orange næb og en sort knop ved næbroden. Så stor er den: Cirka 1,5 meter lang. Vingerne er over 2 meter brede. Her lever den: Søer, fjorde og kyster. Hvornår du ser den: Hele året. Den spiser: Vandplanter og græs.
+* **voice/lexicon/blishoene.mp3** Sådan ser den ud: Sort fugl med hvidt næb og en hvid plade i panden. Så stor er den: Cirka 38 centimeter lang. Her lever den: Søer og damme med siv. Hvornår du ser den: Hele året. Den spiser: Vandplanter, frø og små dyr.
+* **voice/lexicon/fiskehejre.mp3** Sådan ser den ud: Grå fugl med lang hals, lange ben, sort stribe på hovedet og gult næb. Så stor er den: Cirka 90 centimeter lang. Vingerne er op til 1,9 meter brede. Her lever den: Ved søer, åer, fjorde og kyster. Hvornår du ser den: Hele året. Den spiser: Fisk, frøer og mus.
+* **voice/lexicon/isfugl.mp3** Sådan ser den ud: Lysende blå ryg, orange bryst og et langt spidst næb. Så stor er den: Cirka 16 centimeter lang. Her lever den: Ved klare åer og søer med skrænter. Hvornår du ser den: Hele året. Om vinteren også ved kysten. Den spiser: Små fisk.
+* **voice/lexicon/korsedderkop.mp3** Sådan ser den ud: Brun edderkop med et lyst kors på ryggen og otte ben. Så stor er den: Hunnen er op til 2 centimeter lang. Her lever den: Haver, hække og skovbryn. Hvornår du ser den: Mest i august og september. Den spiser: Insekter, der fanges i spindet.
+* **voice/lexicon/groen_loevgraeshoppe.mp3** Sådan ser den ud: Helt grøn med lange følehorn og lange bagben. Så stor er den: Cirka 3 til 4 centimeter lang. Her lever den: Højt græs, buske og haver. Hvornår du ser den: Fra juli til oktober. Man hører den synge om aftenen. Den spiser: Insekter og planter.
+* **voice/lexicon/regnorm.mp3** Sådan ser den ud: Lang rødlig krop med mange led og uden øjne og ben. Så stor er den: Op til 25 centimeter lang. Her lever den: Under jorden i haver, marker og skove. Hvornår du ser den: Hele året. Den kommer op, når det regner. Den spiser: Visne blade og jord.
+* **voice/lexicon/lille_vandsalamander.mp3** Sådan ser den ud: Lille brun salamander med plettet bug. Hannen får en bølget kam om foråret. Så stor er den: Cirka 8 til 11 centimeter lang. Her lever den: Damme og søer om foråret, ellers fugtige haver og skove. Hvornår du ser den: Fra marts til oktober. Den spiser: Små dyr i vandet og insekter.
+* **voice/lexicon/gedde.mp3** Sådan ser den ud: Lang grønlig fisk med lyse pletter og en bred mund med tænder. Så stor er den: Ofte 50 til 100 centimeter lang. Her lever den: Søer, åer og fjorde. Hvornår du ser den: Hele året. Den spiser: Fisk og frøer.
+* **voice/lexicon/ko.mp3** Sådan ser den ud: Malkekøer er tit sorte og hvide. Koen har yver og en lang hale. Så stor er den: Cirka 1,4 meter høj og over 600 kilo tung. Her lever den: På gårde og marker. Hvornår du ser den: Hele året. Om sommeren går mange køer på græs. Den spiser: Græs, hø og korn.
+* **voice/lexicon/gris.mp3** Sådan ser den ud: Lyserød hud med korte hår, en tryne og en krøllet hale. Så stor er den: En voksen so kan veje over 200 kilo. Her lever den: På gårde. Nogle grise går ude på marken. Hvornår du ser den: Hele året. Den spiser: Korn, grøntsager og foder.
+* **voice/lexicon/hoene.mp3** Sådan ser den ud: Brun eller hvid fugl med en lille rød kam. Så stor er den: Cirka 40 centimeter høj. Her lever den: På gårde og i haver. Hvornår du ser den: Hele året. Hun lægger æg næsten hver dag. Den spiser: Korn, frø, insekter og orme.
+* **voice/lexicon/hest.mp3** Sådan ser den ud: Lang manke og hale. Den kan være brun, sort, hvid eller plettet. Så stor er den: Cirka 1,5 til 1,7 meter høj ved skulderen. Her lever den: På gårde, i stalde og på folde. Hvornår du ser den: Hele året. Den spiser: Græs, hø og havre.
+* **voice/lexicon/faar.mp3** Sådan ser den ud: Tyk uld, som bliver klippet hvert år. Så stor er den: Cirka 70 centimeter høj ved skulderen. Her lever den: På marker og diger, tit i flok. Hvornår du ser den: Hele året. Lammene fødes om foråret. Den spiser: Græs og hø.
+* **voice/lexicon/ged.mp3** Sådan ser den ud: Små horn, skæg og aflange pupiller. Så stor er den: Cirka 70 centimeter høj ved skulderen. Her lever den: På gårde og i dyreparker. Hvornår du ser den: Hele året. Den spiser: Blade, kviste, græs og hø.
+* **voice/lexicon/kylling.mp3** Sådan ser den ud: Gul og dunet med små ben. Så stor er den: Cirka 6 centimeter høj, når den lige er kommet ud af ægget. Her lever den: Hos hønen på gården. Hvornår du ser den: Hele året, flest om foråret. Den spiser: Kyllingefoder, korn og små insekter.
 
 ## English
 
@@ -452,12 +560,14 @@ Ingen har lyttet filerne igennem endnu.
 * **en/voice/categories/fugle.mp3** Birds.
 * **en/voice/categories/pattedyr.mp3** Mammals.
 * **en/voice/categories/smaadyr.mp3** Creepy crawlies.
+* **en/voice/categories/insekter.mp3** Insects.
 * **en/voice/categories/soeen.mp3** By the lake.
 * **en/voice/categories/havet.mp3** By the sea.
 * **en/voice/categories/rovfugle.mp3** Birds of prey.
 * **en/voice/categories/bondegaarden.mp3** The farm.
 * **en/voice/categories/marken.mp3** In the fields.
 * **en/voice/categories/natten.mp3** At night.
+* **en/voice/categories/invasive.mp3** Invasive species.
 * **en/voice/categories/alle_dyr.mp3** All animals.
 * **en/voice/questions/find_fasan.mp3** Find the pheasant.
 * **en/voice/questions/find_ringdue.mp3** Find the wood pigeon.
@@ -556,6 +666,12 @@ Ingen har lyttet filerne igennem endnu.
 * **en/voice/questions/find_gaerdesmutte.mp3** Find the wren.
 * **en/voice/questions/find_landsvale.mp3** Find the swallow.
 * **en/voice/questions/find_skovskade.mp3** Find the jay.
+* **en/voice/questions/find_tyrkerdue.mp3** Find the collared dove.
+* **en/voice/questions/find_graakrage.mp3** Find the hooded crow.
+* **en/voice/questions/find_allike.mp3** Find the jackdaw.
+* **en/voice/questions/find_skarv.mp3** Find the cormorant.
+* **en/voice/questions/find_haettemaage.mp3** Find the black-headed gull.
+* **en/voice/questions/find_svartbag.mp3** Find the great black-backed gull.
 * **en/voice/questions/find_sankthansorm.mp3** Find the glow-worm.
 * **en/voice/questions/find_ligustersvaermer.mp3** Find the privet hawk-moth.
 * **en/voice/questions/find_vildkanin.mp3** Find the wild rabbit.
@@ -571,6 +687,21 @@ Ingen har lyttet filerne igennem endnu.
 * **en/voice/questions/find_stor_kaalsommerfugl.mp3** Find the large white butterfly.
 * **en/voice/questions/find_oldenborre.mp3** Find the cockchafer.
 * **en/voice/questions/find_oerentvist.mp3** Find the earwig.
+* **en/voice/questions/find_graat_egern.mp3** Find the grey squirrel.
+* **en/voice/questions/find_mink.mp3** Find the American mink.
+* **en/voice/questions/find_maarhund.mp3** Find the raccoon dog.
+* **en/voice/questions/find_vaskebjoern.mp3** Find the raccoon.
+* **en/voice/questions/find_draebersnegl.mp3** Find the Spanish slug.
+* **en/voice/questions/find_harlekinmariehoene.mp3** Find the harlequin ladybird.
+* **en/voice/questions/find_signalkrebs.mp3** Find the signal crayfish.
+* **en/voice/questions/find_nilgaas.mp3** Find the Egyptian goose.
+* **en/voice/questions/find_canadagaas.mp3** Find the Canada goose.
+* **en/voice/questions/find_bisamrotte.mp3** Find the muskrat.
+* **en/voice/questions/find_sortmundet_kutling.mp3** Find the round goby.
+* **en/voice/questions/find_stillehavsoesters.mp3** Find the Pacific oyster.
+* **en/voice/questions/find_kinesisk_uldhaandskrabbe.mp3** Find the Chinese mitten crab.
+* **en/voice/questions/find_amerikansk_ribbegople.mp3** Find the sea walnut.
+* **en/voice/questions/find_asiatisk_gedehams.mp3** Find the Asian hornet.
 * **en/voice/correct/correct_fasan.mp3** Yes, that's right! It's a pheasant.
 * **en/voice/correct/correct_ringdue.mp3** Yes, that's right! It's a wood pigeon.
 * **en/voice/correct/correct_solsort.mp3** Yes, that's right! It's a blackbird.
@@ -668,6 +799,12 @@ Ingen har lyttet filerne igennem endnu.
 * **en/voice/correct/correct_gaerdesmutte.mp3** Yes, that's right! It's a wren.
 * **en/voice/correct/correct_landsvale.mp3** Yes, that's right! It's a swallow.
 * **en/voice/correct/correct_skovskade.mp3** Yes, that's right! It's a jay.
+* **en/voice/correct/correct_tyrkerdue.mp3** Yes, that's right! It's a collared dove.
+* **en/voice/correct/correct_graakrage.mp3** Yes, that's right! It's a hooded crow.
+* **en/voice/correct/correct_allike.mp3** Yes, that's right! It's a jackdaw.
+* **en/voice/correct/correct_skarv.mp3** Yes, that's right! It's a cormorant.
+* **en/voice/correct/correct_haettemaage.mp3** Yes, that's right! It's a black-headed gull.
+* **en/voice/correct/correct_svartbag.mp3** Yes, that's right! It's a great black-backed gull.
 * **en/voice/correct/correct_sankthansorm.mp3** Yes, that's right! It's a glow-worm.
 * **en/voice/correct/correct_ligustersvaermer.mp3** Yes, that's right! It's a privet hawk-moth.
 * **en/voice/correct/correct_vildkanin.mp3** Yes, that's right! It's a wild rabbit.
@@ -683,6 +820,21 @@ Ingen har lyttet filerne igennem endnu.
 * **en/voice/correct/correct_stor_kaalsommerfugl.mp3** Yes, that's right! It's a large white butterfly.
 * **en/voice/correct/correct_oldenborre.mp3** Yes, that's right! It's a cockchafer.
 * **en/voice/correct/correct_oerentvist.mp3** Yes, that's right! It's an earwig.
+* **en/voice/correct/correct_graat_egern.mp3** Yes, that's right! It's a grey squirrel.
+* **en/voice/correct/correct_mink.mp3** Yes, that's right! It's an American mink.
+* **en/voice/correct/correct_maarhund.mp3** Yes, that's right! It's a raccoon dog.
+* **en/voice/correct/correct_vaskebjoern.mp3** Yes, that's right! It's a raccoon.
+* **en/voice/correct/correct_draebersnegl.mp3** Yes, that's right! It's a Spanish slug.
+* **en/voice/correct/correct_harlekinmariehoene.mp3** Yes, that's right! It's a harlequin ladybird.
+* **en/voice/correct/correct_signalkrebs.mp3** Yes, that's right! It's a signal crayfish.
+* **en/voice/correct/correct_nilgaas.mp3** Yes, that's right! It's an Egyptian goose.
+* **en/voice/correct/correct_canadagaas.mp3** Yes, that's right! It's a Canada goose.
+* **en/voice/correct/correct_bisamrotte.mp3** Yes, that's right! It's a muskrat.
+* **en/voice/correct/correct_sortmundet_kutling.mp3** Yes, that's right! It's a round goby.
+* **en/voice/correct/correct_stillehavsoesters.mp3** Yes, that's right! It's a Pacific oyster.
+* **en/voice/correct/correct_kinesisk_uldhaandskrabbe.mp3** Yes, that's right! It's a Chinese mitten crab.
+* **en/voice/correct/correct_amerikansk_ribbegople.mp3** Yes, that's right! It's a sea walnut.
+* **en/voice/correct/correct_asiatisk_gedehams.mp3** Yes, that's right! It's an Asian hornet.
 * **en/voice/names/fasan.mp3** Pheasant.
 * **en/voice/names/ringdue.mp3** Wood pigeon.
 * **en/voice/names/solsort.mp3** Blackbird.
@@ -780,6 +932,12 @@ Ingen har lyttet filerne igennem endnu.
 * **en/voice/names/gaerdesmutte.mp3** Wren.
 * **en/voice/names/landsvale.mp3** Swallow.
 * **en/voice/names/skovskade.mp3** Jay.
+* **en/voice/names/tyrkerdue.mp3** Collared dove.
+* **en/voice/names/graakrage.mp3** Hooded crow.
+* **en/voice/names/allike.mp3** Jackdaw.
+* **en/voice/names/skarv.mp3** Cormorant.
+* **en/voice/names/haettemaage.mp3** Black-headed gull.
+* **en/voice/names/svartbag.mp3** Great black-backed gull.
 * **en/voice/names/sankthansorm.mp3** Glow-worm.
 * **en/voice/names/ligustersvaermer.mp3** Privet hawk-moth.
 * **en/voice/names/vildkanin.mp3** Wild rabbit.
@@ -795,6 +953,21 @@ Ingen har lyttet filerne igennem endnu.
 * **en/voice/names/stor_kaalsommerfugl.mp3** Large white butterfly.
 * **en/voice/names/oldenborre.mp3** Cockchafer.
 * **en/voice/names/oerentvist.mp3** Earwig.
+* **en/voice/names/graat_egern.mp3** Grey squirrel.
+* **en/voice/names/mink.mp3** American mink.
+* **en/voice/names/maarhund.mp3** Raccoon dog.
+* **en/voice/names/vaskebjoern.mp3** Raccoon.
+* **en/voice/names/draebersnegl.mp3** Spanish slug.
+* **en/voice/names/harlekinmariehoene.mp3** Harlequin ladybird.
+* **en/voice/names/signalkrebs.mp3** Signal crayfish.
+* **en/voice/names/nilgaas.mp3** Egyptian goose.
+* **en/voice/names/canadagaas.mp3** Canada goose.
+* **en/voice/names/bisamrotte.mp3** Muskrat.
+* **en/voice/names/sortmundet_kutling.mp3** Round goby.
+* **en/voice/names/stillehavsoesters.mp3** Pacific oyster.
+* **en/voice/names/kinesisk_uldhaandskrabbe.mp3** Chinese mitten crab.
+* **en/voice/names/amerikansk_ribbegople.mp3** Sea walnut.
+* **en/voice/names/asiatisk_gedehams.mp3** Asian hornet.
 * **en/voice/today/pindsvin.mp3** The hedgehog has thousands of spines on its back. When it gets scared, it rolls up into a prickly ball. It is mostly awake at night and eats beetles, worms and slugs. In winter it sleeps in a nest of dry leaves.
 * **en/voice/today/egern.mp3** The red squirrel can run up and down tree trunks very fast. Its bushy tail helps it keep its balance. In autumn it hides nuts in lots of different places. It forgets some of them, and then new trees can grow.
 * **en/voice/today/raev.mp3** The fox is related to the dog. It has a long bushy tail and pointed ears. A fox can hear a mouse moving under the snow. Then it jumps high into the air and lands nose first.
@@ -857,6 +1030,49 @@ Ingen har lyttet filerne igennem endnu.
 * **en/voice/facts/ko.mp3** The cow chews its food twice. This is called chewing the cud.
 * **en/voice/facts/gris.mp3** Pigs roll in mud to cool down.
 * **en/voice/facts/hvid_stork.mp3** The stork flies all the way to Africa for the winter.
+* **en/voice/lexicon/fasan.mp3** What it looks like: The male is copper red with a green head and red skin around the eyes. The female is light brown. How big it is: About 55 to 90 centimetres long with the tail. Where it lives: Fields, hedges and woodland edges all over Denmark. When you can see it: All year. In spring the male calls loudly. What it eats: Seeds, grain, berries and insects.
+* **en/voice/lexicon/ringdue.mp3** What it looks like: A grey pigeon with white patches on its neck and white stripes on its wings. How big it is: About 40 centimetres long. The biggest pigeon in Denmark. Where it lives: Woods, parks, gardens and fields. When you can see it: All year. What it eats: Seeds, grain, leaves and buds.
+* **en/voice/lexicon/solsort.mp3** What it looks like: The male is black with an orange beak. The female is dark brown. How big it is: About 25 centimetres long. Where it lives: Gardens, parks and woods. When you can see it: All year. It sings most from March to July. What it eats: Earthworms, insects and berries.
+* **en/voice/lexicon/roedhals.mp3** What it looks like: A small brown bird with an orange-red breast and face. How big it is: About 14 centimetres long. Where it lives: Woods, gardens and parks with bushes. When you can see it: All year. What it eats: Insects, worms and berries.
+* **en/voice/lexicon/musvit.mp3** What it looks like: A yellow belly with a black stripe down the chest, a black head and white cheeks. How big it is: About 14 centimetres long. Where it lives: Gardens, parks and woods. When you can see it: All year. It likes bird feeders in winter. What it eats: Insects, caterpillars and seeds.
+* **en/voice/lexicon/blaamejse.mp3** What it looks like: A blue cap, wings and tail, a yellow belly and white cheeks. How big it is: About 12 centimetres long. A little smaller than the great tit. Where it lives: Gardens, parks and woods. When you can see it: All year, also at bird feeders. What it eats: Insects, caterpillars and seeds.
+* **en/voice/lexicon/graaspurv.mp3** What it looks like: The male has a grey cap and a black bib. The female is grey brown. How big it is: About 15 centimetres long. Where it lives: Close to houses, farms and in towns. When you can see it: All year. What it eats: Seeds, grain and insects.
+* **en/voice/lexicon/stor_flagspaette.mp3** What it looks like: Black and white with red under the tail. The male has red on the back of its head. How big it is: About 23 centimetres long. Where it lives: Woods, parks and big gardens. When you can see it: All year. In spring you can hear it drumming. What it eats: Insects in wood, nuts and seeds.
+* **en/voice/lexicon/graaand.mp3** What it looks like: The male has a green head and a white neck ring. The female is speckled brown. How big it is: About 55 centimetres long. Where it lives: Lakes, streams, ponds and harbours. When you can see it: All year. What it eats: Plants, seeds and small water animals.
+* **en/voice/lexicon/husskade.mp3** What it looks like: A black and white bird with a long tail that shines green and blue. How big it is: About 45 centimetres long with the tail. Where it lives: Gardens, parks and fields with trees. When you can see it: All year. What it eats: Insects, worms, seeds and leftovers.
+* **en/voice/lexicon/raadyr.mp3** What it looks like: Red brown fur in summer, grey brown in winter and a white patch on its bottom. How big it is: About 65 to 75 centimetres tall at the shoulder. Where it lives: Woods, woodland edges and fields. When you can see it: All year, often early in the morning and in the evening. What it eats: Leaves, buds, herbs and grass.
+* **en/voice/lexicon/raev.mp3** What it looks like: Red brown fur, a white chest, black legs and a long bushy tail with a white tip. How big it is: About 60 to 90 centimetres long plus the tail. Where it lives: Woods, fields and also towns. When you can see it: All year, mostly at dusk and at night. What it eats: Mice, birds, insects, berries and rubbish.
+* **en/voice/lexicon/hare.mp3** What it looks like: Yellow brown fur and long ears with black tips. How big it is: About 50 to 70 centimetres long. Where it lives: Fields and meadows in open country. When you can see it: All year, mostly at dusk. What it eats: Grass, herbs and grain.
+* **en/voice/lexicon/egern.mp3** What it looks like: Red brown fur, a white belly and a bushy tail. In winter it has tufts on its ears. How big it is: About 20 centimetres long plus a tail that is almost as long. Where it lives: Woods, parks and gardens with big trees. When you can see it: All year, in the daytime. What it eats: Nuts, cones, seeds and mushrooms.
+* **en/voice/lexicon/pindsvin.mp3** What it looks like: Brown spines on its back and a pointed nose. How big it is: About 25 centimetres long. Where it lives: Gardens, parks and woodland edges. When you can see it: From April to October, at night. In winter it sleeps. What it eats: Beetles, worms, slugs and caterpillars.
+* **en/voice/lexicon/graevling.mp3** What it looks like: Grey fur and a white head with two black stripes. How big it is: About 70 to 90 centimetres long. Where it lives: Woods and woodland edges, where it digs its sett. When you can see it: All year, mostly at night. What it eats: Earthworms, insects, roots and berries.
+* **en/voice/lexicon/muldvarp.mp3** What it looks like: Black velvety fur, big digging paws and very small eyes. How big it is: About 13 to 16 centimetres long. Where it lives: Under the ground in gardens, fields and meadows. You usually see the molehills. When you can see it: All year. What it eats: Earthworms and insect larvae.
+* **en/voice/lexicon/spaettet_sael.mp3** What it looks like: Grey or brown with dark spots and a round head. How big it is: About 1.3 to 1.8 metres long. Where it lives: Along the coasts, on sandbanks and rocks, for example in the Wadden Sea and the Kattegat. When you can see it: All year. The pups are born in summer. What it eats: Fish.
+* **en/voice/lexicon/syvplettet_mariehoene.mp3** What it looks like: Red wings with seven black spots and a black head with white spots. How big it is: About 6 to 8 millimetres long. Where it lives: Gardens, meadows and fields. When you can see it: From March to October. In winter it hides. What it eats: Aphids.
+* **en/voice/lexicon/honningbi.mp3** What it looks like: Brown and golden with a striped body and hairs all over. How big it is: About 12 to 15 millimetres long. Where it lives: At flowers in gardens, meadows and fields. It lives in beehives. When you can see it: From March to October on warm days. What it eats: Nectar and pollen.
+* **en/voice/lexicon/stenhumle.mp3** What it looks like: Black and fluffy with a red orange tail end. How big it is: About 12 to 22 millimetres long. Where it lives: Gardens, meadows and roadsides with flowers. When you can see it: From April to September. What it eats: Nectar and pollen.
+* **en/voice/lexicon/dagpaafugleoeje.mp3** What it looks like: Red brown wings with four big spots that look like eyes. How big it is: Its wings are about 5.5 centimetres wide. Where it lives: Gardens, meadows and woodland edges. The caterpillars live on nettles. When you can see it: From March to October. What it eats: Nectar from flowers.
+* **en/voice/lexicon/vinbjergsnegl.mp3** What it looks like: A big light brown shell with a spiral and a grey body. How big it is: The shell is about 4 to 5 centimetres wide. Where it lives: Gardens, hedges and woods with chalky soil. When you can see it: From April to October, especially after rain. What it eats: Plants and dead leaves.
+* **en/voice/lexicon/butsnudet_froe.mp3** What it looks like: Brown, yellow or reddish with a dark patch behind the eye. How big it is: About 6 to 10 centimetres long. Where it lives: Damp meadows, gardens and near ponds. When you can see it: From March to October. It lays its eggs in March and April. What it eats: Insects, slugs and worms.
+* **en/voice/lexicon/snog.mp3** What it looks like: A grey green snake with two yellow or white patches on its neck. It is not venomous. How big it is: About 70 to 120 centimetres long. Where it lives: By lakes, bogs and meadows. When you can see it: From April to October on sunny days. What it eats: Frogs, toads and fish.
+* **en/voice/lexicon/skovmus.mp3** What it looks like: Yellow brown fur, big ears, big black eyes and a long tail. How big it is: About 9 centimetres long plus a tail just as long. Where it lives: Woods, gardens and hedges. When you can see it: All year, at night. What it eats: Seeds, nuts, berries and insects.
+* **en/voice/lexicon/odder.mp3** What it looks like: Dark brown fur, a long body, short legs and a thick tail. How big it is: About 1 to 1.3 metres long with the tail. Where it lives: By rivers, lakes and coasts, mostly in Jutland. When you can see it: All year, mostly at night. You often find its tracks. What it eats: Fish, frogs and crayfish.
+* **en/voice/lexicon/knopsvane.mp3** What it looks like: White with an orange beak and a black knob at the base of the beak. How big it is: About 1.5 metres long. Its wings are more than 2 metres wide. Where it lives: Lakes, fjords and coasts. When you can see it: All year. What it eats: Water plants and grass.
+* **en/voice/lexicon/blishoene.mp3** What it looks like: A black bird with a white beak and a white patch on its forehead. How big it is: About 38 centimetres long. Where it lives: Lakes and ponds with reeds. When you can see it: All year. What it eats: Water plants, seeds and small animals.
+* **en/voice/lexicon/fiskehejre.mp3** What it looks like: A grey bird with a long neck, long legs, a black stripe on its head and a yellow beak. How big it is: About 90 centimetres long. Its wings are up to 1.9 metres wide. Where it lives: By lakes, rivers, fjords and coasts. When you can see it: All year. What it eats: Fish, frogs and mice.
+* **en/voice/lexicon/isfugl.mp3** What it looks like: A bright blue back, an orange breast and a long pointed beak. How big it is: About 16 centimetres long. Where it lives: By clear streams and lakes with steep banks. When you can see it: All year. In winter also by the coast. What it eats: Small fish.
+* **en/voice/lexicon/korsedderkop.mp3** What it looks like: A brown spider with a pale cross on its back and eight legs. How big it is: The female is up to 2 centimetres long. Where it lives: Gardens, hedges and woodland edges. When you can see it: Mostly in August and September. What it eats: Insects caught in its web.
+* **en/voice/lexicon/groen_loevgraeshoppe.mp3** What it looks like: All green with long feelers and long back legs. How big it is: About 3 to 4 centimetres long. Where it lives: Tall grass, bushes and gardens. When you can see it: From July to October. You can hear it sing in the evening. What it eats: Insects and plants.
+* **en/voice/lexicon/regnorm.mp3** What it looks like: A long reddish body with many segments and no eyes or legs. How big it is: Up to 25 centimetres long. Where it lives: Under the ground in gardens, fields and woods. When you can see it: All year. It comes up when it rains. What it eats: Dead leaves and soil.
+* **en/voice/lexicon/lille_vandsalamander.mp3** What it looks like: A small brown newt with a spotted belly. In spring the male grows a wavy crest. How big it is: About 8 to 11 centimetres long. Where it lives: Ponds and lakes in spring, otherwise damp gardens and woods. When you can see it: From March to October. What it eats: Small water animals and insects.
+* **en/voice/lexicon/gedde.mp3** What it looks like: A long greenish fish with pale spots and a wide mouth full of teeth. How big it is: Often 50 to 100 centimetres long. Where it lives: Lakes, rivers and fjords. When you can see it: All year. What it eats: Fish and frogs.
+* **en/voice/lexicon/ko.mp3** What it looks like: Dairy cows are often black and white. A cow has an udder and a long tail. How big it is: About 1.4 metres tall and more than 600 kilos. Where it lives: On farms and in fields. When you can see it: All year. In summer many cows graze outside. What it eats: Grass, hay and grain.
+* **en/voice/lexicon/gris.mp3** What it looks like: Pink skin with short hairs, a snout and a curly tail. How big it is: A grown sow can weigh more than 200 kilos. Where it lives: On farms. Some pigs live outside in the fields. When you can see it: All year. What it eats: Grain, vegetables and feed.
+* **en/voice/lexicon/hoene.mp3** What it looks like: A brown or white bird with a small red comb. How big it is: About 40 centimetres tall. Where it lives: On farms and in gardens. When you can see it: All year. She lays an egg almost every day. What it eats: Grain, seeds, insects and worms.
+* **en/voice/lexicon/hest.mp3** What it looks like: A long mane and tail. It can be brown, black, white or spotted. How big it is: About 1.5 to 1.7 metres tall at the shoulder. Where it lives: On farms, in stables and paddocks. When you can see it: All year. What it eats: Grass, hay and oats.
+* **en/voice/lexicon/faar.mp3** What it looks like: Thick wool that is cut every year. How big it is: About 70 centimetres tall at the shoulder. Where it lives: In fields and on dykes, often in a flock. When you can see it: All year. The lambs are born in spring. What it eats: Grass and hay.
+* **en/voice/lexicon/ged.mp3** What it looks like: Small horns, a beard and long narrow pupils. How big it is: About 70 centimetres tall at the shoulder. Where it lives: On farms and in animal parks. When you can see it: All year. What it eats: Leaves, twigs, grass and hay.
+* **en/voice/lexicon/kylling.mp3** What it looks like: Yellow and fluffy with small legs. How big it is: About 6 centimetres tall when it has just hatched. Where it lives: With the hen on the farm. When you can see it: All year, most in spring. What it eats: Chick feed, grain and small insects.
 
 ## Deutsch
 
@@ -877,12 +1093,14 @@ Ingen har lyttet filerne igennem endnu.
 * **de/voice/categories/fugle.mp3** Vögel.
 * **de/voice/categories/pattedyr.mp3** Säugetiere.
 * **de/voice/categories/smaadyr.mp3** Krabbeltiere.
+* **de/voice/categories/insekter.mp3** Insekten.
 * **de/voice/categories/soeen.mp3** Am See.
 * **de/voice/categories/havet.mp3** Am Meer.
 * **de/voice/categories/rovfugle.mp3** Greifvögel.
 * **de/voice/categories/bondegaarden.mp3** Der Bauernhof.
 * **de/voice/categories/marken.mp3** Auf dem Feld.
 * **de/voice/categories/natten.mp3** In der Nacht.
+* **de/voice/categories/invasive.mp3** Invasive Arten.
 * **de/voice/categories/alle_dyr.mp3** Alle Tiere.
 * **de/voice/questions/find_fasan.mp3** Finde den Fasan.
 * **de/voice/questions/find_ringdue.mp3** Finde die Ringeltaube.
@@ -981,6 +1199,12 @@ Ingen har lyttet filerne igennem endnu.
 * **de/voice/questions/find_gaerdesmutte.mp3** Finde den Zaunkönig.
 * **de/voice/questions/find_landsvale.mp3** Finde die Rauchschwalbe.
 * **de/voice/questions/find_skovskade.mp3** Finde den Eichelhäher.
+* **de/voice/questions/find_tyrkerdue.mp3** Finde die Türkentaube.
+* **de/voice/questions/find_graakrage.mp3** Finde die Nebelkrähe.
+* **de/voice/questions/find_allike.mp3** Finde die Dohle.
+* **de/voice/questions/find_skarv.mp3** Finde den Kormoran.
+* **de/voice/questions/find_haettemaage.mp3** Finde die Lachmöwe.
+* **de/voice/questions/find_svartbag.mp3** Finde die Mantelmöwe.
 * **de/voice/questions/find_sankthansorm.mp3** Finde das Glühwürmchen.
 * **de/voice/questions/find_ligustersvaermer.mp3** Finde den Ligusterschwärmer.
 * **de/voice/questions/find_vildkanin.mp3** Finde das Wildkaninchen.
@@ -996,6 +1220,21 @@ Ingen har lyttet filerne igennem endnu.
 * **de/voice/questions/find_stor_kaalsommerfugl.mp3** Finde den Großen Kohlweißling.
 * **de/voice/questions/find_oldenborre.mp3** Finde den Maikäfer.
 * **de/voice/questions/find_oerentvist.mp3** Finde den Ohrwurm.
+* **de/voice/questions/find_graat_egern.mp3** Finde das Grauhörnchen.
+* **de/voice/questions/find_mink.mp3** Finde den Mink.
+* **de/voice/questions/find_maarhund.mp3** Finde den Marderhund.
+* **de/voice/questions/find_vaskebjoern.mp3** Finde den Waschbären.
+* **de/voice/questions/find_draebersnegl.mp3** Finde die Spanische Wegschnecke.
+* **de/voice/questions/find_harlekinmariehoene.mp3** Finde den Asiatischen Marienkäfer.
+* **de/voice/questions/find_signalkrebs.mp3** Finde den Signalkrebs.
+* **de/voice/questions/find_nilgaas.mp3** Finde die Nilgans.
+* **de/voice/questions/find_canadagaas.mp3** Finde die Kanadagans.
+* **de/voice/questions/find_bisamrotte.mp3** Finde die Bisamratte.
+* **de/voice/questions/find_sortmundet_kutling.mp3** Finde die Schwarzmundgrundel.
+* **de/voice/questions/find_stillehavsoesters.mp3** Finde die Pazifische Auster.
+* **de/voice/questions/find_kinesisk_uldhaandskrabbe.mp3** Finde die Chinesische Wollhandkrabbe.
+* **de/voice/questions/find_amerikansk_ribbegople.mp3** Finde die Meerwalnuss.
+* **de/voice/questions/find_asiatisk_gedehams.mp3** Finde die Asiatische Hornisse.
 * **de/voice/correct/correct_fasan.mp3** Ja, richtig! Das ist ein Fasan.
 * **de/voice/correct/correct_ringdue.mp3** Ja, richtig! Das ist eine Ringeltaube.
 * **de/voice/correct/correct_solsort.mp3** Ja, richtig! Das ist eine Amsel.
@@ -1093,6 +1332,12 @@ Ingen har lyttet filerne igennem endnu.
 * **de/voice/correct/correct_gaerdesmutte.mp3** Ja, richtig! Das ist ein Zaunkönig.
 * **de/voice/correct/correct_landsvale.mp3** Ja, richtig! Das ist eine Rauchschwalbe.
 * **de/voice/correct/correct_skovskade.mp3** Ja, richtig! Das ist ein Eichelhäher.
+* **de/voice/correct/correct_tyrkerdue.mp3** Ja, richtig! Das ist eine Türkentaube.
+* **de/voice/correct/correct_graakrage.mp3** Ja, richtig! Das ist eine Nebelkrähe.
+* **de/voice/correct/correct_allike.mp3** Ja, richtig! Das ist eine Dohle.
+* **de/voice/correct/correct_skarv.mp3** Ja, richtig! Das ist ein Kormoran.
+* **de/voice/correct/correct_haettemaage.mp3** Ja, richtig! Das ist eine Lachmöwe.
+* **de/voice/correct/correct_svartbag.mp3** Ja, richtig! Das ist eine Mantelmöwe.
 * **de/voice/correct/correct_sankthansorm.mp3** Ja, richtig! Das ist ein Glühwürmchen.
 * **de/voice/correct/correct_ligustersvaermer.mp3** Ja, richtig! Das ist ein Ligusterschwärmer.
 * **de/voice/correct/correct_vildkanin.mp3** Ja, richtig! Das ist ein Wildkaninchen.
@@ -1108,6 +1353,21 @@ Ingen har lyttet filerne igennem endnu.
 * **de/voice/correct/correct_stor_kaalsommerfugl.mp3** Ja, richtig! Das ist ein Großer Kohlweißling.
 * **de/voice/correct/correct_oldenborre.mp3** Ja, richtig! Das ist ein Maikäfer.
 * **de/voice/correct/correct_oerentvist.mp3** Ja, richtig! Das ist ein Ohrwurm.
+* **de/voice/correct/correct_graat_egern.mp3** Ja, richtig! Das ist ein Grauhörnchen.
+* **de/voice/correct/correct_mink.mp3** Ja, richtig! Das ist ein Mink.
+* **de/voice/correct/correct_maarhund.mp3** Ja, richtig! Das ist ein Marderhund.
+* **de/voice/correct/correct_vaskebjoern.mp3** Ja, richtig! Das ist ein Waschbär.
+* **de/voice/correct/correct_draebersnegl.mp3** Ja, richtig! Das ist eine Spanische Wegschnecke.
+* **de/voice/correct/correct_harlekinmariehoene.mp3** Ja, richtig! Das ist ein Asiatischer Marienkäfer.
+* **de/voice/correct/correct_signalkrebs.mp3** Ja, richtig! Das ist ein Signalkrebs.
+* **de/voice/correct/correct_nilgaas.mp3** Ja, richtig! Das ist eine Nilgans.
+* **de/voice/correct/correct_canadagaas.mp3** Ja, richtig! Das ist eine Kanadagans.
+* **de/voice/correct/correct_bisamrotte.mp3** Ja, richtig! Das ist eine Bisamratte.
+* **de/voice/correct/correct_sortmundet_kutling.mp3** Ja, richtig! Das ist eine Schwarzmundgrundel.
+* **de/voice/correct/correct_stillehavsoesters.mp3** Ja, richtig! Das ist eine Pazifische Auster.
+* **de/voice/correct/correct_kinesisk_uldhaandskrabbe.mp3** Ja, richtig! Das ist eine Chinesische Wollhandkrabbe.
+* **de/voice/correct/correct_amerikansk_ribbegople.mp3** Ja, richtig! Das ist eine Meerwalnuss.
+* **de/voice/correct/correct_asiatisk_gedehams.mp3** Ja, richtig! Das ist eine Asiatische Hornisse.
 * **de/voice/names/fasan.mp3** Fasan.
 * **de/voice/names/ringdue.mp3** Ringeltaube.
 * **de/voice/names/solsort.mp3** Amsel.
@@ -1205,6 +1465,12 @@ Ingen har lyttet filerne igennem endnu.
 * **de/voice/names/gaerdesmutte.mp3** Zaunkönig.
 * **de/voice/names/landsvale.mp3** Rauchschwalbe.
 * **de/voice/names/skovskade.mp3** Eichelhäher.
+* **de/voice/names/tyrkerdue.mp3** Türkentaube.
+* **de/voice/names/graakrage.mp3** Nebelkrähe.
+* **de/voice/names/allike.mp3** Dohle.
+* **de/voice/names/skarv.mp3** Kormoran.
+* **de/voice/names/haettemaage.mp3** Lachmöwe.
+* **de/voice/names/svartbag.mp3** Mantelmöwe.
 * **de/voice/names/sankthansorm.mp3** Glühwürmchen.
 * **de/voice/names/ligustersvaermer.mp3** Ligusterschwärmer.
 * **de/voice/names/vildkanin.mp3** Wildkaninchen.
@@ -1220,6 +1486,21 @@ Ingen har lyttet filerne igennem endnu.
 * **de/voice/names/stor_kaalsommerfugl.mp3** Großer Kohlweißling.
 * **de/voice/names/oldenborre.mp3** Maikäfer.
 * **de/voice/names/oerentvist.mp3** Ohrwurm.
+* **de/voice/names/graat_egern.mp3** Grauhörnchen.
+* **de/voice/names/mink.mp3** Mink.
+* **de/voice/names/maarhund.mp3** Marderhund.
+* **de/voice/names/vaskebjoern.mp3** Waschbär.
+* **de/voice/names/draebersnegl.mp3** Spanische Wegschnecke.
+* **de/voice/names/harlekinmariehoene.mp3** Asiatischer Marienkäfer.
+* **de/voice/names/signalkrebs.mp3** Signalkrebs.
+* **de/voice/names/nilgaas.mp3** Nilgans.
+* **de/voice/names/canadagaas.mp3** Kanadagans.
+* **de/voice/names/bisamrotte.mp3** Bisamratte.
+* **de/voice/names/sortmundet_kutling.mp3** Schwarzmundgrundel.
+* **de/voice/names/stillehavsoesters.mp3** Pazifische Auster.
+* **de/voice/names/kinesisk_uldhaandskrabbe.mp3** Chinesische Wollhandkrabbe.
+* **de/voice/names/amerikansk_ribbegople.mp3** Meerwalnuss.
+* **de/voice/names/asiatisk_gedehams.mp3** Asiatische Hornisse.
 * **de/voice/today/pindsvin.mp3** Der Igel hat Tausende Stacheln auf dem Rücken. Wenn er Angst hat, rollt er sich zu einer stacheligen Kugel zusammen. Er ist vor allem nachts wach und frisst Käfer, Würmer und Schnecken. Im Winter schläft er in einem Nest aus trockenen Blättern.
 * **de/voice/today/egern.mp3** Das Eichhörnchen kann blitzschnell Baumstämme hinauf und hinunter laufen. Sein buschiger Schwanz hilft ihm, das Gleichgewicht zu halten. Im Herbst versteckt es Nüsse an vielen verschiedenen Stellen. Manche vergisst es, und dann können neue Bäume wachsen.
 * **de/voice/today/raev.mp3** Der Fuchs ist mit dem Hund verwandt. Er hat einen langen, buschigen Schwanz und spitze Ohren. Ein Fuchs kann eine Maus unter dem Schnee hören. Dann springt er hoch in die Luft und landet mit der Schnauze zuerst.
@@ -1282,3 +1563,46 @@ Ingen har lyttet filerne igennem endnu.
 * **de/voice/facts/ko.mp3** Die Kuh kaut ihr Futter zweimal. Das nennt man wiederkäuen.
 * **de/voice/facts/gris.mp3** Schweine wälzen sich im Schlamm, um sich abzukühlen.
 * **de/voice/facts/hvid_stork.mp3** Der Storch fliegt im Winter bis nach Afrika.
+* **de/voice/lexicon/fasan.mp3** So sieht es aus: Das Männchen ist kupferrot mit grünem Kopf und roter Haut um die Augen. Das Weibchen ist hellbraun. So groß ist es: Etwa 55 bis 90 Zentimeter lang mit dem Schwanz. Hier lebt es: Felder, Hecken und Waldränder in ganz Dänemark. Wann man es sieht: Das ganze Jahr. Im Frühling ruft das Männchen laut. Das frisst es: Samen, Körner, Beeren und Insekten.
+* **de/voice/lexicon/ringdue.mp3** So sieht es aus: Eine graue Taube mit weißen Flecken am Hals und weißen Streifen auf den Flügeln. So groß ist es: Etwa 40 Zentimeter lang. Die größte Taube in Dänemark. Hier lebt es: Wälder, Parks, Gärten und Felder. Wann man es sieht: Das ganze Jahr. Das frisst es: Samen, Körner, Blätter und Knospen.
+* **de/voice/lexicon/solsort.mp3** So sieht es aus: Das Männchen ist schwarz mit orangem Schnabel. Das Weibchen ist dunkelbraun. So groß ist es: Etwa 25 Zentimeter lang. Hier lebt es: Gärten, Parks und Wälder. Wann man es sieht: Das ganze Jahr. Sie singt vor allem von März bis Juli. Das frisst es: Regenwürmer, Insekten und Beeren.
+* **de/voice/lexicon/roedhals.mp3** So sieht es aus: Ein kleiner brauner Vogel mit orangeroter Brust und rotem Gesicht. So groß ist es: Etwa 14 Zentimeter lang. Hier lebt es: Wälder, Gärten und Parks mit Büschen. Wann man es sieht: Das ganze Jahr. Das frisst es: Insekten, Würmer und Beeren.
+* **de/voice/lexicon/musvit.mp3** So sieht es aus: Gelber Bauch mit einem schwarzen Streifen auf der Brust, schwarzer Kopf und weiße Wangen. So groß ist es: Etwa 14 Zentimeter lang. Hier lebt es: Gärten, Parks und Wälder. Wann man es sieht: Das ganze Jahr. Im Winter gern am Futterhaus. Das frisst es: Insekten, Raupen und Samen.
+* **de/voice/lexicon/blaamejse.mp3** So sieht es aus: Blauer Scheitel, blaue Flügel und blauer Schwanz, gelber Bauch und weiße Wangen. So groß ist es: Etwa 12 Zentimeter lang. Etwas kleiner als die Kohlmeise. Hier lebt es: Gärten, Parks und Laubwälder. Wann man es sieht: Das ganze Jahr, auch am Futterhaus. Das frisst es: Insekten, Raupen und Samen.
+* **de/voice/lexicon/graaspurv.mp3** So sieht es aus: Das Männchen hat einen grauen Scheitel und einen schwarzen Latz. Das Weibchen ist graubraun. So groß ist es: Etwa 15 Zentimeter lang. Hier lebt es: Nahe bei Häusern, Höfen und in Städten. Wann man es sieht: Das ganze Jahr. Das frisst es: Samen, Körner und Insekten.
+* **de/voice/lexicon/stor_flagspaette.mp3** So sieht es aus: Schwarz und weiß mit Rot unter dem Schwanz. Das Männchen hat Rot im Nacken. So groß ist es: Etwa 23 Zentimeter lang. Hier lebt es: Wälder, Parks und große Gärten. Wann man es sieht: Das ganze Jahr. Im Frühling hört man ihn trommeln. Das frisst es: Insekten im Holz, Nüsse und Samen.
+* **de/voice/lexicon/graaand.mp3** So sieht es aus: Das Männchen hat einen grünen Kopf und einen weißen Halsring. Das Weibchen ist braun gefleckt. So groß ist es: Etwa 55 Zentimeter lang. Hier lebt es: Seen, Bäche, Teiche und Häfen. Wann man es sieht: Das ganze Jahr. Das frisst es: Pflanzen, Samen und kleine Wassertiere.
+* **de/voice/lexicon/husskade.mp3** So sieht es aus: Ein schwarzweißer Vogel mit langem Schwanz, der grün und blau glänzt. So groß ist es: Etwa 45 Zentimeter lang mit dem Schwanz. Hier lebt es: Gärten, Parks und Felder mit Bäumen. Wann man es sieht: Das ganze Jahr. Das frisst es: Insekten, Würmer, Samen und Essensreste.
+* **de/voice/lexicon/raadyr.mp3** So sieht es aus: Im Sommer rotbraunes, im Winter graubraunes Fell und ein weißer Fleck am Hinterteil. So groß ist es: Etwa 65 bis 75 Zentimeter hoch an der Schulter. Hier lebt es: Wälder, Waldränder und Felder. Wann man es sieht: Das ganze Jahr, oft früh am Morgen und am Abend. Das frisst es: Blätter, Knospen, Kräuter und Gras.
+* **de/voice/lexicon/raev.mp3** So sieht es aus: Rotbraunes Fell, weiße Brust, schwarze Beine und ein langer buschiger Schwanz mit weißer Spitze. So groß ist es: Etwa 60 bis 90 Zentimeter lang plus Schwanz. Hier lebt es: Wälder, Felder und auch Städte. Wann man es sieht: Das ganze Jahr, vor allem in der Dämmerung und nachts. Das frisst es: Mäuse, Vögel, Insekten, Beeren und Abfall.
+* **de/voice/lexicon/hare.mp3** So sieht es aus: Gelbbraunes Fell und lange Ohren mit schwarzen Spitzen. So groß ist es: Etwa 50 bis 70 Zentimeter lang. Hier lebt es: Felder und Wiesen im offenen Land. Wann man es sieht: Das ganze Jahr, vor allem in der Dämmerung. Das frisst es: Gras, Kräuter und Getreide.
+* **de/voice/lexicon/egern.mp3** So sieht es aus: Rotbraunes Fell, weißer Bauch und ein buschiger Schwanz. Im Winter Haarbüschel an den Ohren. So groß ist es: Etwa 20 Zentimeter lang plus ein fast ebenso langer Schwanz. Hier lebt es: Wälder, Parks und Gärten mit großen Bäumen. Wann man es sieht: Das ganze Jahr, am Tag. Das frisst es: Nüsse, Zapfen, Samen und Pilze.
+* **de/voice/lexicon/pindsvin.mp3** So sieht es aus: Braune Stacheln auf dem Rücken und eine spitze Schnauze. So groß ist es: Etwa 25 Zentimeter lang. Hier lebt es: Gärten, Parks und Waldränder. Wann man es sieht: Von April bis Oktober, nachts. Im Winter schläft er. Das frisst es: Käfer, Würmer, Schnecken und Raupen.
+* **de/voice/lexicon/graevling.mp3** So sieht es aus: Graues Fell und ein weißer Kopf mit zwei schwarzen Streifen. So groß ist es: Etwa 70 bis 90 Zentimeter lang. Hier lebt es: Wälder und Waldränder, wo er seinen Bau gräbt. Wann man es sieht: Das ganze Jahr, vor allem nachts. Das frisst es: Regenwürmer, Insekten, Wurzeln und Beeren.
+* **de/voice/lexicon/muldvarp.mp3** So sieht es aus: Schwarzes samtweiches Fell, große Grabpfoten und sehr kleine Augen. So groß ist es: Etwa 13 bis 16 Zentimeter lang. Hier lebt es: Unter der Erde in Gärten, Feldern und Wiesen. Meist sieht man die Maulwurfshügel. Wann man es sieht: Das ganze Jahr. Das frisst es: Regenwürmer und Insektenlarven.
+* **de/voice/lexicon/spaettet_sael.mp3** So sieht es aus: Grau oder braun mit dunklen Flecken und einem runden Kopf. So groß ist es: Etwa 1,3 bis 1,8 Meter lang. Hier lebt es: An den Küsten, auf Sandbänken und Steinen, zum Beispiel im Wattenmeer und im Kattegat. Wann man es sieht: Das ganze Jahr. Die Jungen kommen im Sommer zur Welt. Das frisst es: Fische.
+* **de/voice/lexicon/syvplettet_mariehoene.mp3** So sieht es aus: Rote Flügel mit sieben schwarzen Punkten und ein schwarzer Kopf mit weißen Flecken. So groß ist es: Etwa 6 bis 8 Millimeter lang. Hier lebt es: Gärten, Wiesen und Felder. Wann man es sieht: Von März bis Oktober. Im Winter versteckt er sich. Das frisst es: Blattläuse.
+* **de/voice/lexicon/honningbi.mp3** So sieht es aus: Braun und golden mit gestreiftem Hinterleib und Haaren am ganzen Körper. So groß ist es: Etwa 12 bis 15 Millimeter lang. Hier lebt es: An Blumen in Gärten, Wiesen und Feldern. Sie wohnt in Bienenstöcken. Wann man es sieht: Von März bis Oktober an warmen Tagen. Das frisst es: Nektar und Pollen.
+* **de/voice/lexicon/stenhumle.mp3** So sieht es aus: Schwarz und pelzig mit einem rotorangen Hinterende. So groß ist es: Etwa 12 bis 22 Millimeter lang. Hier lebt es: Gärten, Wiesen und Wegränder mit Blumen. Wann man es sieht: Von April bis September. Das frisst es: Nektar und Pollen.
+* **de/voice/lexicon/dagpaafugleoeje.mp3** So sieht es aus: Rotbraune Flügel mit vier großen Flecken, die wie Augen aussehen. So groß ist es: Die Flügel sind etwa 5,5 Zentimeter breit. Hier lebt es: Gärten, Wiesen und Waldränder. Die Raupen leben auf Brennnesseln. Wann man es sieht: Von März bis Oktober. Das frisst es: Nektar aus Blumen.
+* **de/voice/lexicon/vinbjergsnegl.mp3** So sieht es aus: Ein großes hellbraunes Haus mit Spirale und ein grauer Körper. So groß ist es: Das Haus ist etwa 4 bis 5 Zentimeter breit. Hier lebt es: Gärten, Hecken und Wälder mit Kalk im Boden. Wann man es sieht: Von April bis Oktober, vor allem nach Regen. Das frisst es: Pflanzen und welke Blätter.
+* **de/voice/lexicon/butsnudet_froe.mp3** So sieht es aus: Braun, gelb oder rötlich mit einem dunklen Fleck hinter dem Auge. So groß ist es: Etwa 6 bis 10 Zentimeter lang. Hier lebt es: Feuchte Wiesen, Gärten und an Teichen. Wann man es sieht: Von März bis Oktober. Er legt seine Eier im März und April. Das frisst es: Insekten, Schnecken und Würmer.
+* **de/voice/lexicon/snog.mp3** So sieht es aus: Eine graugrüne Schlange mit zwei gelben oder weißen Flecken im Nacken. Sie ist nicht giftig. So groß ist es: Etwa 70 bis 120 Zentimeter lang. Hier lebt es: An Seen, Mooren und Wiesen. Wann man es sieht: Von April bis Oktober an sonnigen Tagen. Das frisst es: Frösche, Kröten und Fische.
+* **de/voice/lexicon/skovmus.mp3** So sieht es aus: Gelbbraunes Fell, große Ohren, große schwarze Augen und ein langer Schwanz. So groß ist es: Etwa 9 Zentimeter lang plus ein ebenso langer Schwanz. Hier lebt es: Wälder, Gärten und Hecken. Wann man es sieht: Das ganze Jahr, nachts. Das frisst es: Samen, Nüsse, Beeren und Insekten.
+* **de/voice/lexicon/odder.mp3** So sieht es aus: Dunkelbraunes Fell, ein langer Körper, kurze Beine und ein dicker Schwanz. So groß ist es: Etwa 1 bis 1,3 Meter lang mit dem Schwanz. Hier lebt es: An Bächen, Seen und Küsten, vor allem in Jütland. Wann man es sieht: Das ganze Jahr, vor allem nachts. Man findet oft seine Spuren. Das frisst es: Fische, Frösche und Krebse.
+* **de/voice/lexicon/knopsvane.mp3** So sieht es aus: Weiß mit orangem Schnabel und einem schwarzen Höcker am Schnabel. So groß ist es: Etwa 1,5 Meter lang. Die Flügel sind über 2 Meter breit. Hier lebt es: Seen, Förden und Küsten. Wann man es sieht: Das ganze Jahr. Das frisst es: Wasserpflanzen und Gras.
+* **de/voice/lexicon/blishoene.mp3** So sieht es aus: Ein schwarzer Vogel mit weißem Schnabel und einem weißen Fleck auf der Stirn. So groß ist es: Etwa 38 Zentimeter lang. Hier lebt es: Seen und Teiche mit Schilf. Wann man es sieht: Das ganze Jahr. Das frisst es: Wasserpflanzen, Samen und kleine Tiere.
+* **de/voice/lexicon/fiskehejre.mp3** So sieht es aus: Ein grauer Vogel mit langem Hals, langen Beinen, einem schwarzen Streifen am Kopf und gelbem Schnabel. So groß ist es: Etwa 90 Zentimeter lang. Die Flügel sind bis zu 1,9 Meter breit. Hier lebt es: An Seen, Flüssen, Förden und Küsten. Wann man es sieht: Das ganze Jahr. Das frisst es: Fische, Frösche und Mäuse.
+* **de/voice/lexicon/isfugl.mp3** So sieht es aus: Leuchtend blauer Rücken, orange Brust und ein langer spitzer Schnabel. So groß ist es: Etwa 16 Zentimeter lang. Hier lebt es: An klaren Bächen und Seen mit steilen Ufern. Wann man es sieht: Das ganze Jahr. Im Winter auch an der Küste. Das frisst es: Kleine Fische.
+* **de/voice/lexicon/korsedderkop.mp3** So sieht es aus: Eine braune Spinne mit einem hellen Kreuz auf dem Rücken und acht Beinen. So groß ist es: Das Weibchen wird bis zu 2 Zentimeter lang. Hier lebt es: Gärten, Hecken und Waldränder. Wann man es sieht: Vor allem im August und September. Das frisst es: Insekten, die im Netz hängen bleiben.
+* **de/voice/lexicon/groen_loevgraeshoppe.mp3** So sieht es aus: Ganz grün mit langen Fühlern und langen Hinterbeinen. So groß ist es: Etwa 3 bis 4 Zentimeter lang. Hier lebt es: Hohes Gras, Büsche und Gärten. Wann man es sieht: Von Juli bis Oktober. Abends hört man es singen. Das frisst es: Insekten und Pflanzen.
+* **de/voice/lexicon/regnorm.mp3** So sieht es aus: Ein langer rötlicher Körper mit vielen Ringen, ohne Augen und ohne Beine. So groß ist es: Bis zu 25 Zentimeter lang. Hier lebt es: Unter der Erde in Gärten, Feldern und Wäldern. Wann man es sieht: Das ganze Jahr. Wenn es regnet, kommt er nach oben. Das frisst es: Welke Blätter und Erde.
+* **de/voice/lexicon/lille_vandsalamander.mp3** So sieht es aus: Ein kleiner brauner Molch mit geflecktem Bauch. Im Frühling bekommt das Männchen einen gewellten Kamm. So groß ist es: Etwa 8 bis 11 Zentimeter lang. Hier lebt es: Im Frühling in Teichen und Seen, sonst in feuchten Gärten und Wäldern. Wann man es sieht: Von März bis Oktober. Das frisst es: Kleine Wassertiere und Insekten.
+* **de/voice/lexicon/gedde.mp3** So sieht es aus: Ein langer grünlicher Fisch mit hellen Flecken und einem breiten Maul voller Zähne. So groß ist es: Oft 50 bis 100 Zentimeter lang. Hier lebt es: Seen, Flüsse und Förden. Wann man es sieht: Das ganze Jahr. Das frisst es: Fische und Frösche.
+* **de/voice/lexicon/ko.mp3** So sieht es aus: Milchkühe sind oft schwarz und weiß. Eine Kuh hat ein Euter und einen langen Schwanz. So groß ist es: Etwa 1,4 Meter hoch und über 600 Kilo schwer. Hier lebt es: Auf Bauernhöfen und Weiden. Wann man es sieht: Das ganze Jahr. Im Sommer sind viele Kühe auf der Weide. Das frisst es: Gras, Heu und Getreide.
+* **de/voice/lexicon/gris.mp3** So sieht es aus: Rosa Haut mit kurzen Haaren, ein Rüssel und ein Ringelschwanz. So groß ist es: Eine ausgewachsene Sau kann über 200 Kilo wiegen. Hier lebt es: Auf Bauernhöfen. Manche Schweine leben draußen auf dem Feld. Wann man es sieht: Das ganze Jahr. Das frisst es: Getreide, Gemüse und Futter.
+* **de/voice/lexicon/hoene.mp3** So sieht es aus: Ein brauner oder weißer Vogel mit einem kleinen roten Kamm. So groß ist es: Etwa 40 Zentimeter hoch. Hier lebt es: Auf Bauernhöfen und in Gärten. Wann man es sieht: Das ganze Jahr. Es legt fast jeden Tag ein Ei. Das frisst es: Körner, Samen, Insekten und Würmer.
+* **de/voice/lexicon/hest.mp3** So sieht es aus: Lange Mähne und langer Schwanz. Es kann braun, schwarz, weiß oder gefleckt sein. So groß ist es: Etwa 1,5 bis 1,7 Meter hoch an der Schulter. Hier lebt es: Auf Höfen, in Ställen und auf Koppeln. Wann man es sieht: Das ganze Jahr. Das frisst es: Gras, Heu und Hafer.
+* **de/voice/lexicon/faar.mp3** So sieht es aus: Dicke Wolle, die jedes Jahr geschoren wird. So groß ist es: Etwa 70 Zentimeter hoch an der Schulter. Hier lebt es: Auf Weiden und Deichen, oft in der Herde. Wann man es sieht: Das ganze Jahr. Die Lämmer kommen im Frühling. Das frisst es: Gras und Heu.
+* **de/voice/lexicon/ged.mp3** So sieht es aus: Kleine Hörner, ein Bart und längliche Pupillen. So groß ist es: Etwa 70 Zentimeter hoch an der Schulter. Hier lebt es: Auf Bauernhöfen und in Tierparks. Wann man es sieht: Das ganze Jahr. Das frisst es: Blätter, Zweige, Gras und Heu.
+* **de/voice/lexicon/kylling.mp3** So sieht es aus: Gelb und flauschig mit kleinen Beinen. So groß ist es: Etwa 6 Zentimeter hoch, wenn es gerade geschlüpft ist. Hier lebt es: Bei der Henne auf dem Hof. Wann man es sieht: Das ganze Jahr, die meisten im Frühling. Das frisst es: Kükenfutter, Körner und kleine Insekten.

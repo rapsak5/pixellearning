@@ -1,8 +1,16 @@
-# Kend Dyrene (v0.8)
+# Kend Dyrene (v0.10)
 
 Et lyttespil for børn på cirka 2 til 5 år. Barnet vælger en diskette, hører "Find rødhalsen" og trykker på dyret. Bygget 3. december 2026 ud fra `Kend_Dyrene_Claude_overleveringsrapport.md` og grafikpakken `Kend_Dyrene_88_assets_prototype.zip` (ChatGPT).
 
 **Det er en prototype.** Ingen dyr er fagligt gennemgået, og ingen har lyttet lydfilerne igennem.
+
+
+## v0.10: Insekter og Invasive arter (5/12 2026)
+
+* **Insekter:** ny diskette med kun rigtige insekter (seks ben). Kryb og kravl beholder snegle, edderkopper, orme og bænkebidere. Et dyr må gerne stå på flere disketter (fx honningbien). Niveau 1 kan spilles nu (honningbi, mariehøne, dagpåfugleøje, stenhumle).
+* **Invasive arter:** ny diskette, ikke bundet til et sted. 15 nye arter: gråt egern, mink, mårhund, vaskebjørn, dræbersnegl, harlekinmariehøne, signalkrebs, nilgås, canadagås, bisamrotte, sortmundet kutling, stillehavsøsters, kinesisk uldhåndskrabbe, amerikansk ribbegople og asiatisk gedehams. Fasanen er med på niveau 3, fordi Miljøstyrelsen regner den som invasiv. Disketten vises, når to af niveau 1's tegninger er leveret.
+* Navne, spørgsmål og "rigtigt" er indtalt på tre sprog (141 filer). Leksikontekst på tre sprog til alle 15. Arter i alt: 133.
+* Lyden er lavet med ElevenLabs via Zapier (convert, uden tidsstempler), hentet gennem Chrome og klippet ved pauserne, kontrolleret mod tekstlængden.
 
 
 ## v0.8: leksikon og seks nye fugle (5/12 2026)
