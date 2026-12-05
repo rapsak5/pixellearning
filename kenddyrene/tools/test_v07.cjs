@@ -55,7 +55,7 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
     dagensSprog: ['da', 'en', 'de'].every(sp => KD.DAGENS_LISTE.every(id => KD.DAGENS[sp][id] && KD.DAGENS[sp][id][0].length > 80 && KD.DAGENS[sp][id][1].length > 15)),
     tankestreg: JSON.stringify([KD.DAGENS, KD.REPLIK, KD.REPLIK_SPROG, KD.LEKS]).match(/[–—]| - /g)
   }));
-  tjek('133 arter i registret', d.arter === 133, String(d.arter));
+  tjek('155 arter i registret', d.arter === 155, String(d.arter));
   tjek('mindst 42 aktive arter (36 + Bondegårdens 6)', d.aktive >= 42, String(d.aktive));
   tjek('tolv disketter med tre niveauer', d.niveauer.length === 12 && d.niveauer.every(k => true), d.niveauer.join());
   tjek('alle arter i niveauerne findes i registret', d.ukendte.length === 0, d.ukendte.join());
@@ -71,7 +71,9 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
   const lyd = JSON.parse(require('child_process').execSync('node ' + path.join(ROD, 'tools/lydliste.cjs') + ' --json', { maxBuffer: 64 << 20 }).toString());
   const mangler = lyd.filter(r => !fs.existsSync(path.join(ROD, 'assets/07_audio', r.klip)));
   // Leksikonteksterne til Gemini-dyrene (5/12) har endnu ingen lydfil. Spillet bruger telefonens stemme til dem.
-  const manglerAndet = mangler.filter(r => !/\/lexicon\//.test(r.klip));
+  // Arter uden tegning endnu (planlagte) er ikke i spillet, saa deres lyd taeller ikke endnu
+  const inaktive = await pg.evaluate(() => KD.ARTER.filter(a => !KD.erAktiv(a.id)).map(a => a.id));
+  const manglerAndet = mangler.filter(r => !/\/lexicon\//.test(r.klip) && !inaktive.some(id => r.klip.endsWith('/' + id + '.mp3') || r.klip.endsWith('_' + id + '.mp3')));
   tjek('alle replikker uden for leksikon har en lydfil', manglerAndet.length === 0, manglerAndet.slice(0, 5).map(r => r.klip).join());
   console.log('  info: ' + mangler.length + ' af ' + lyd.length + ' leksikonreplikker mangler lyd (telefonens stemme bruges)');
   const disketter = ['da', 'en', 'de'].every(sp => d.niveauer.every(k => fs.existsSync(path.join(ROD, 'assets/05_floppy_disks', sp === 'da' ? '' : sp, k + '.svg'))));

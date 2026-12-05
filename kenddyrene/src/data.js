@@ -35,7 +35,9 @@ var KD_STR = {
   // 5/12: invasive arter
   graat_egern: 'mellem', mink: 'mellem', maarhund: 'stor', vaskebjoern: 'stor', draebersnegl: 'mini', harlekinmariehoene: 'mini',
   signalkrebs: 'lille', nilgaas: 'stor', canadagaas: 'stor', bisamrotte: 'mellem', sortmundet_kutling: 'lille', stillehavsoesters: 'lille',
-  kinesisk_uldhaandskrabbe: 'lille', amerikansk_ribbegople: 'lille', asiatisk_gedehams: 'mini'
+  kinesisk_uldhaandskrabbe: 'lille', amerikansk_ribbegople: 'lille', asiatisk_gedehams: 'mini',
+  // 5/12 aften
+  skrubbe: 'mellem', pighvar: 'stor', tunge: 'mellem', ising: 'mellem', kuller: 'stor', sej: 'stor', fjaesing: 'mellem', roed_brandmand: 'stor', hestereje: 'lille', taskekrabbe: 'mellem', eremitkrebs: 'lille', ulk: 'mellem', trepigget_hundestejle: 'lille', dompap: 'lille', skovspurv: 'lille', jernspurv: 'lille', spaetmejse: 'lille', gulspurv: 'lille', ulv: 'kaempe', baever: 'stor', brun_rotte: 'lille', skovflaat: 'mini'
 };
 
 // Hvor dyret hoerer hjemme i en scene: jord (staar paa jorden), gren (sidder hoejt), luft (flyver), vand (under vandet).
@@ -51,7 +53,8 @@ var KD_ZONE = {
   oeregople: 'vand', marsvin: 'vand', soelvmaage: 'gren', hasselmus: 'gren', husmaar: 'jord',
   tyrkerdue: 'gren', skarv: 'gren', haettemaage: 'gren', svartbag: 'gren', graakrage: 'jord', allike: 'jord',
   graat_egern: 'gren', signalkrebs: 'vand', sortmundet_kutling: 'vand', stillehavsoesters: 'vand', kinesisk_uldhaandskrabbe: 'vand',
-  amerikansk_ribbegople: 'vand', asiatisk_gedehams: 'luft'
+  amerikansk_ribbegople: 'vand', asiatisk_gedehams: 'luft',
+  skrubbe: 'vand', pighvar: 'vand', tunge: 'vand', ising: 'vand', kuller: 'vand', sej: 'vand', fjaesing: 'vand', roed_brandmand: 'vand', hestereje: 'vand', taskekrabbe: 'vand', eremitkrebs: 'vand', ulk: 'vand', trepigget_hundestejle: 'vand', dompap: 'gren', skovspurv: 'gren', jernspurv: 'gren', spaetmejse: 'gren', gulspurv: 'gren'
 };
 
 // Arter med en kendt fejl i den gamle tegning: med igen, naar en ny produktionskandidat er leveret.
@@ -205,7 +208,30 @@ KD.ARTER = [
   ['stillehavsoesters', 'Stillehavsøsters', 'stillehavsøstersen', 'en stillehavsøsters', 'Magallana gigas', 'sea', 0, ['havet']],
   ['kinesisk_uldhaandskrabbe', 'Kinesisk uldhåndskrabbe', 'den kinesiske uldhåndskrabbe', 'en kinesisk uldhåndskrabbe', 'Eriocheir sinensis', 'sea', 0, ['havet', 'soeen']],
   ['amerikansk_ribbegople', 'Amerikansk ribbegople', 'den amerikanske ribbegople', 'en amerikansk ribbegople', 'Mnemiopsis leidyi', 'sea', 0, ['havet']],
-  ['asiatisk_gedehams', 'Asiatisk gedehams', 'den asiatiske gedehams', 'en asiatisk gedehams', 'Vespa velutina', 'insects', 0, ['haven', 'blomsterengen']]
+  ['asiatisk_gedehams', 'Asiatisk gedehams', 'den asiatiske gedehams', 'en asiatisk gedehams', 'Vespa velutina', 'insects', 0, ['haven', 'blomsterengen']],
+  // 5/12 aften: fisk, havefugle og pattedyr
+  ['skrubbe', 'Skrubbe', 'skrubben', 'en skrubbe', 'Platichthys flesus', 'sea', 0, ['havet']],
+  ['pighvar', 'Pighvar', 'pighvarren', 'en pighvar', 'Scophthalmus maximus', 'sea', 0, ['havet']],
+  ['tunge', 'Tunge', 'tungen', 'en tunge', 'Solea solea', 'sea', 0, ['havet']],
+  ['ising', 'Ising', 'isingen', 'en ising', 'Limanda limanda', 'sea', 0, ['havet']],
+  ['kuller', 'Kuller', 'kulleren', 'en kuller', 'Melanogrammus aeglefinus', 'sea', 0, ['havet']],
+  ['sej', 'Sej', 'sejen', 'en sej', 'Pollachius virens', 'sea', 0, ['havet']],
+  ['fjaesing', 'Fjæsing', 'fjæsingen', 'en fjæsing', 'Trachinus draco', 'sea', 0, ['havet']],
+  ['roed_brandmand', 'Rød brandmand', 'den røde brandmand', 'en rød brandmand', 'Cyanea capillata', 'sea', 0, ['havet']],
+  ['hestereje', 'Hestereje', 'hesterejen', 'en hestereje', 'Crangon crangon', 'sea', 0, ['havet']],
+  ['taskekrabbe', 'Taskekrabbe', 'taskekrabben', 'en taskekrabbe', 'Cancer pagurus', 'sea', 0, ['havet']],
+  ['eremitkrebs', 'Eremitkrebs', 'eremitkrebsen', 'en eremitkrebs', 'Pagurus bernhardus', 'sea', 0, ['havet']],
+  ['ulk', 'Ulk', 'ulken', 'en ulk', 'Myoxocephalus scorpius', 'sea', 0, ['havet']],
+  ['trepigget_hundestejle', 'Trepigget hundestejle', 'den trepiggede hundestejle', 'en trepigget hundestejle', 'Gasterosteus aculeatus', 'sea', 0, ['havet', 'soeen']],
+  ['dompap', 'Dompap', 'dompappen', 'en dompap', 'Pyrrhula pyrrhula', 'birds', 0, ['haven', 'boegeskoven']],
+  ['skovspurv', 'Skovspurv', 'skovspurven', 'en skovspurv', 'Passer montanus', 'birds', 0, ['haven', 'marken']],
+  ['jernspurv', 'Jernspurv', 'jernspurven', 'en jernspurv', 'Prunella modularis', 'birds', 0, ['haven']],
+  ['spaetmejse', 'Spætmejse', 'spætmejsen', 'en spætmejse', 'Sitta europaea', 'birds', 0, ['boegeskoven', 'haven']],
+  ['gulspurv', 'Gulspurv', 'gulspurven', 'en gulspurv', 'Emberiza citrinella', 'birds', 0, ['marken']],
+  ['ulv', 'Ulv', 'ulven', 'en ulv', 'Canis lupus', 'mammals', 0, ['boegeskoven', 'natten']],
+  ['baever', 'Bæver', 'bæveren', 'en bæver', 'Castor fiber', 'mammals', 0, ['soeen']],
+  ['brun_rotte', 'Brun rotte', 'den brune rotte', 'en brun rotte', 'Rattus norvegicus', 'mammals', 0, ['bondegaarden', 'natten']],
+  ['skovflaat', 'Skovflåt', 'skovflåten', 'en skovflåt', 'Ixodes ricinus', 'insects', 0, ['boegeskoven', 'blomsterengen']]
 ].map(function (r) {
   return {
     id: r[0], navn: r[1], bestemt: r[2], ubestemt: r[3], latin: r[4], mappe: r[5],
@@ -226,19 +252,19 @@ KD.ARTER = [
 // Hver diskette har tre niveauer. Niveau 1: de kendteste dyr. Niveau 2: flere dyr. Niveau 3: alle dyrene, ogsaa de svaere.
 // Et niveau bruger sine egne dyr plus dyrene fra niveauerne foer det.
 KD.NIVEAUER = {
-  fugle: [['solsort', 'musvit', 'roedhals', 'husskade'], ['blaamejse', 'graaspurv', 'ringdue', 'fasan', 'stor_flagspaette', 'tyrkerdue', 'graakrage'], ['staer', 'bogfinke', 'groenirisk', 'gaerdesmutte', 'landsvale', 'skovskade', 'allike']],
-  pattedyr: [['raev', 'egern', 'pindsvin', 'hare'], ['raadyr', 'graevling', 'muldvarp', 'skovmus', 'vildkanin'], ['daadyr', 'dvaergflagermus', 'husmaar', 'laekat', 'hasselmus', 'krondyr']],
-  smaadyr: [['syvplettet_mariehoene', 'honningbi', 'regnorm', 'vinbjergsnegl'], ['dagpaafugleoeje', 'korsedderkop', 'stenhumle', 'citronsommerfugl', 'roed_skovmyre'], ['groen_loevgraeshoppe', 'baenkebider', 'gedehams', 'stor_kaalsommerfugl', 'oldenborre', 'oerentvist']],
+  fugle: [['solsort', 'musvit', 'roedhals', 'husskade'], ['blaamejse', 'graaspurv', 'ringdue', 'fasan', 'stor_flagspaette', 'tyrkerdue', 'graakrage'], ['staer', 'bogfinke', 'groenirisk', 'gaerdesmutte', 'landsvale', 'skovskade', 'allike', 'dompap', 'skovspurv', 'jernspurv', 'spaetmejse', 'gulspurv']],
+  pattedyr: [['raev', 'egern', 'pindsvin', 'hare'], ['raadyr', 'graevling', 'muldvarp', 'skovmus', 'vildkanin'], ['daadyr', 'dvaergflagermus', 'husmaar', 'laekat', 'hasselmus', 'krondyr', 'ulv', 'baever', 'brun_rotte']],
+  smaadyr: [['syvplettet_mariehoene', 'honningbi', 'regnorm', 'vinbjergsnegl'], ['dagpaafugleoeje', 'korsedderkop', 'stenhumle', 'citronsommerfugl', 'roed_skovmyre'], ['groen_loevgraeshoppe', 'baenkebider', 'gedehams', 'stor_kaalsommerfugl', 'oldenborre', 'oerentvist', 'skovflaat']],
   rovfugle: [['musvaage', 'taarnfalk', 'havoern', 'natugle'], ['kongeoern', 'spurvehoeg', 'roed_glente', 'sloerugle', 'fiskeoern'], ['vandrefalk', 'duehoeg', 'roerhoeg', 'skovhornugle', 'stor_hornugle', 'laerkefalk']],
-  soeen: [['graaand', 'knopsvane', 'butsnudet_froe', 'gedde'], ['blishoene', 'fiskehejre', 'isfugl', 'aborre', 'skrubtudse'], ['odder', 'snog', 'lille_vandsalamander', 'stor_kejserguldsmed', 'gul_vandkalv', 'toppet_lappedykker', 'skarv']],
-  havet: [['torsk', 'strandkrabbe', 'spaettet_sael', 'soelvmaage'], ['laks', 'sild', 'roedspaette', 'blaamusling', 'soestjerne', 'haettemaage', 'skarv'], ['aal', 'makrel', 'hornfisk', 'hummer', 'oeregople', 'marsvin', 'svartbag']],
-  bondegaarden: [['ko', 'gris', 'hoene', 'hest'], ['faar', 'ged', 'kylling', 'and', 'hane'], ['lam', 'kalv', 'gaas', 'kanin']],
-  marken: [['hare', 'raadyr', 'fasan', 'raev'], ['musvaage', 'taarnfalk', 'ringdue', 'staer', 'sanglaerke'], ['vibe', 'agerhoene', 'hvid_stork', 'graagaas', 'muldvarp', 'husskade']],
-  natten: [['pindsvin', 'natugle', 'graevling', 'raev'], ['skovmus', 'dvaergflagermus', 'sloerugle', 'husmaar', 'skrubtudse'], ['skovhornugle', 'regnorm', 'vinbjergsnegl', 'sankthansorm', 'ligustersvaermer', 'oldenborre']],
+  soeen: [['graaand', 'knopsvane', 'butsnudet_froe', 'gedde'], ['blishoene', 'fiskehejre', 'isfugl', 'aborre', 'skrubtudse'], ['odder', 'snog', 'lille_vandsalamander', 'stor_kejserguldsmed', 'gul_vandkalv', 'toppet_lappedykker', 'skarv', 'baever', 'trepigget_hundestejle']],
+  havet: [['torsk', 'strandkrabbe', 'spaettet_sael', 'soelvmaage'], ['laks', 'sild', 'roedspaette', 'blaamusling', 'soestjerne', 'haettemaage', 'skarv', 'skrubbe', 'hestereje', 'eremitkrebs', 'roed_brandmand'], ['aal', 'makrel', 'hornfisk', 'hummer', 'oeregople', 'marsvin', 'svartbag', 'pighvar', 'tunge', 'ising', 'kuller', 'sej', 'fjaesing', 'taskekrabbe', 'ulk', 'trepigget_hundestejle']],
+  bondegaarden: [['ko', 'gris', 'hoene', 'hest'], ['faar', 'ged', 'kylling', 'and', 'hane'], ['lam', 'kalv', 'gaas', 'kanin', 'brun_rotte']],
+  marken: [['hare', 'raadyr', 'fasan', 'raev'], ['musvaage', 'taarnfalk', 'ringdue', 'staer', 'sanglaerke'], ['vibe', 'agerhoene', 'hvid_stork', 'graagaas', 'muldvarp', 'husskade', 'gulspurv']],
+  natten: [['pindsvin', 'natugle', 'graevling', 'raev'], ['skovmus', 'dvaergflagermus', 'sloerugle', 'husmaar', 'skrubtudse'], ['skovhornugle', 'regnorm', 'vinbjergsnegl', 'sankthansorm', 'ligustersvaermer', 'oldenborre', 'ulv']],
   // 5/12: kun rigtige insekter (seks ben). Kryb og kravl har ogsaa snegle, edderkopper, orme og baenkebidere. Et dyr maa godt staa paa flere disketter.
   insekter: [['honningbi', 'syvplettet_mariehoene', 'dagpaafugleoeje', 'stenhumle'], ['groen_loevgraeshoppe', 'citronsommerfugl', 'roed_skovmyre', 'gedehams', 'stor_kaalsommerfugl'], ['oldenborre', 'oerentvist', 'stor_kejserguldsmed', 'gul_vandkalv', 'sankthansorm', 'ligustersvaermer', 'harlekinmariehoene']],
   // 5/12: invasive arter. Fasanen er med, fordi Miljoestyrelsen regner den som invasiv i Danmark (udsat til jagt).
-  invasive: [['graat_egern', 'mink', 'maarhund', 'vaskebjoern'], ['draebersnegl', 'harlekinmariehoene', 'signalkrebs', 'nilgaas', 'canadagaas'], ['bisamrotte', 'sortmundet_kutling', 'stillehavsoesters', 'kinesisk_uldhaandskrabbe', 'amerikansk_ribbegople', 'asiatisk_gedehams', 'fasan']]
+  invasive: [['graat_egern', 'mink', 'maarhund', 'vaskebjoern'], ['draebersnegl', 'harlekinmariehoene', 'signalkrebs', 'nilgaas', 'canadagaas'], ['bisamrotte', 'sortmundet_kutling', 'stillehavsoesters', 'kinesisk_uldhaandskrabbe', 'amerikansk_ribbegople', 'asiatisk_gedehams', 'fasan', 'brun_rotte']]
 };
 // Alle dyr: niveau 1 er alle disketternes niveau 1 osv.
 KD.NIVEAUER.alle_dyr = [0, 1, 2].map(function (n) {
@@ -460,7 +486,30 @@ KD.OVERS = {
   nilgaas: ['Egyptian goose', 'Nilgans', 'f'], canadagaas: ['Canada goose', 'Kanadagans', 'f'], bisamrotte: ['Muskrat', 'Bisamratte', 'f'],
   sortmundet_kutling: ['Round goby', 'Schwarzmundgrundel', 'f'], stillehavsoesters: ['Pacific oyster', 'Pazifische Auster', 'f'],
   kinesisk_uldhaandskrabbe: ['Chinese mitten crab', 'Chinesische Wollhandkrabbe', 'f'], amerikansk_ribbegople: ['Sea walnut', 'Meerwalnuss', 'f'],
-  asiatisk_gedehams: ['Asian hornet', 'Asiatische Hornisse', 'f']
+  asiatisk_gedehams: ['Asian hornet', 'Asiatische Hornisse', 'f'],
+  // 5/12 aften
+  skrubbe: ['European flounder', 'Flunder', 'f'],
+  pighvar: ['Turbot', 'Steinbutt', 'm'],
+  tunge: ['Common sole', 'Seezunge', 'f'],
+  ising: ['Dab', 'Kliesche', 'f'],
+  kuller: ['Haddock', 'Schellfisch', 'm'],
+  sej: ['Saithe', 'Seelachs', 'm'],
+  fjaesing: ['Greater weever', 'Petermännchen', 'n'],
+  roed_brandmand: ['Lion\'s mane jellyfish', 'Feuerqualle', 'f'],
+  hestereje: ['Brown shrimp', 'Nordseegarnele', 'f'],
+  taskekrabbe: ['Edible crab', 'Taschenkrebs', 'm'],
+  eremitkrebs: ['Hermit crab', 'Einsiedlerkrebs', 'm'],
+  ulk: ['Shorthorn sculpin', 'Seeskorpion', 'm'],
+  trepigget_hundestejle: ['Three-spined stickleback', 'Dreistachliger Stichling', 'm', 'Dreistachligen Stichling'],
+  dompap: ['Bullfinch', 'Gimpel', 'm'],
+  skovspurv: ['Tree sparrow', 'Feldsperling', 'm'],
+  jernspurv: ['Dunnock', 'Heckenbraunelle', 'f'],
+  spaetmejse: ['Nuthatch', 'Kleiber', 'm'],
+  gulspurv: ['Yellowhammer', 'Goldammer', 'f'],
+  ulv: ['Wolf', 'Wolf', 'm'],
+  baever: ['Beaver', 'Biber', 'm'],
+  brun_rotte: ['Brown rat', 'Wanderratte', 'f'],
+  skovflaat: ['Tick', 'Zecke', 'f']
 };
 KD.DISKNAVN = {
   en: { fugle: 'Birds', pattedyr: 'Mammals', smaadyr: 'Creepy crawlies', soeen: 'By the lake', havet: 'By the sea', rovfugle: 'Birds of prey', bondegaarden: 'The farm', marken: 'In the fields', natten: 'At night', alle_dyr: 'All animals', insekter: 'Insects', invasive: 'Invasive species' },
