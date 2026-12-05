@@ -58,7 +58,8 @@ var KD_ZONE = {
 var KD_NYE = ['krondyr', 'skovmus', 'odder', 'knopsvane', 'blishoene', 'fiskehejre', 'isfugl', 'korsedderkop', 'groen_loevgraeshoppe', 'regnorm', 'lille_vandsalamander', 'gedde'];
 var KD_AFVENTER = {};
 // Holdt ude af spillet uanset tegningens kvalitet, til Kasper har godkendt en ny tegning. Fjern linjen, naar den nye tegning er bygget ind.
-var KD_HOLDT = { krondyr: '4/12: geviret er for meget (for mange ender, ingen tydelig krone). Afventer faktatjek og ny tegning' };
+var KD_HOLDT = { krondyr: '4/12: geviret er for meget (for mange ender, ingen tydelig krone). Afventer faktatjek og ny tegning',
+  kalkun: '5/12: Kasper: ikke et typisk dansk bondegaardsdyr', aesel: '5/12: Kasper: ikke et typisk dansk bondegaardsdyr' };
 
 KD.ARTER = [
   ['fasan', 'Fasan', 'fasanen', 'en fasan', 'Phasianus colchicus', 'birds', 0, ['marken', 'blomsterengen']],
@@ -231,7 +232,7 @@ KD.NIVEAUER = {
   rovfugle: [['musvaage', 'taarnfalk', 'havoern', 'natugle'], ['kongeoern', 'spurvehoeg', 'roed_glente', 'sloerugle', 'fiskeoern'], ['vandrefalk', 'duehoeg', 'roerhoeg', 'skovhornugle', 'stor_hornugle', 'laerkefalk']],
   soeen: [['graaand', 'knopsvane', 'butsnudet_froe', 'gedde'], ['blishoene', 'fiskehejre', 'isfugl', 'aborre', 'skrubtudse'], ['odder', 'snog', 'lille_vandsalamander', 'stor_kejserguldsmed', 'gul_vandkalv', 'toppet_lappedykker', 'skarv']],
   havet: [['torsk', 'strandkrabbe', 'spaettet_sael', 'soelvmaage'], ['laks', 'sild', 'roedspaette', 'blaamusling', 'soestjerne', 'haettemaage', 'skarv'], ['aal', 'makrel', 'hornfisk', 'hummer', 'oeregople', 'marsvin', 'svartbag']],
-  bondegaarden: [['ko', 'gris', 'hoene', 'hest'], ['faar', 'ged', 'kylling', 'and', 'hane'], ['lam', 'kalv', 'gaas', 'kalkun', 'aesel', 'kanin']],
+  bondegaarden: [['ko', 'gris', 'hoene', 'hest'], ['faar', 'ged', 'kylling', 'and', 'hane'], ['lam', 'kalv', 'gaas', 'kanin']],
   marken: [['hare', 'raadyr', 'fasan', 'raev'], ['musvaage', 'taarnfalk', 'ringdue', 'staer', 'sanglaerke'], ['vibe', 'agerhoene', 'hvid_stork', 'graagaas', 'muldvarp', 'husskade']],
   natten: [['pindsvin', 'natugle', 'graevling', 'raev'], ['skovmus', 'dvaergflagermus', 'sloerugle', 'husmaar', 'skrubtudse'], ['skovhornugle', 'regnorm', 'vinbjergsnegl', 'sankthansorm', 'ligustersvaermer', 'oldenborre']],
   // 5/12: kun rigtige insekter (seks ben). Kryb og kravl har ogsaa snegle, edderkopper, orme og baenkebidere. Et dyr maa godt staa paa flere disketter.
