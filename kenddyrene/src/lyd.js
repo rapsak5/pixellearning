@@ -5,8 +5,11 @@
   var el = new Audio();
   el.preload = 'auto';
   var token = 0, timer = null, slukket = false, laastOp = false;
+  // Hentede lydfiler ligger i hukommelsen som blob-URL, saa naeste replik starter uden at vente paa netvaerket
+  var cache = {}, henter = {};
 
   function findes(klip) { return !!(KD.LYDFILER && KD.LYDFILER[klip]); }
+  function kilde(klip) { return cache[klip] || (KD.LYDMAPPE + klip); }
 
   // Noedstemme paa det valgte sprog (da, en eller de)
   function danskStemme() {
@@ -60,7 +63,7 @@
       var vagt = setTimeout(function () { slut(true); }, 12000);
       el.onended = function () { KD.lyd.afspillet++; slut(true); };
       el.onerror = function () { slut(false); };
-      el.src = KD.LYDMAPPE + ting.klip;
+      el.src = kilde(ting.klip);
       var p;
       try { p = el.play(); } catch (e) { return slut(false); }
       if (p && p.catch) p.catch(function () { slut(false); });
@@ -94,8 +97,13 @@
 
   function hentFrem(liste) {
     liste.forEach(function (ting) {
-      if (!findes(ting.klip)) return;
-      var a = new Audio(); a.preload = 'auto'; a.src = KD.LYDMAPPE + ting.klip;
+      var k = ting && ting.klip;
+      if (!k || !findes(k) || cache[k] || henter[k]) return;
+      henter[k] = 1;
+      if (!window.fetch || !window.URL || !URL.createObjectURL) { var a = new Audio(); a.preload = 'auto'; a.src = KD.LYDMAPPE + k; return; }
+      fetch(KD.LYDMAPPE + k).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
+        .then(function (b) { cache[k] = URL.createObjectURL(b); })
+        .catch(function () { henter[k] = 0; });
     });
   }
 

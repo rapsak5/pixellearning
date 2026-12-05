@@ -288,7 +288,16 @@
   function antalDyr() { return ind.antal || KD.ANTAL[S.niveau - 1] || 3; }
 
   // ---------- find dyret ----------
+  // Hent alle rundens replikker i forvejen, saa der ikke er pause mellem "rigtigt" og naeste spoergsmaal
+  function hentRundensLyd() {
+    var l = [];
+    pulje(S.diskette).forEach(function (d) { l.push(KD.spoerg(d), KD.rigtigt(d)); var f = KD.fakta && KD.fakta(d.id); if (f) l.push(f); });
+    ['wrong_01', 'wrong_02', 'hint', 'finale', 'round_complete', 'did_you_know'].forEach(function (k) { if (KD.REPLIK[k]) l.push(KD.replik(k)); });
+    KD.lyd.hentFrem(l);
+  }
+
   function startRunde(foer) {
+    hentRundensLyd();
     S.spurgt = []; S.nr = 0; S.rigtige = 0; S.tilstand = 'find';
     vis('spil');
     $('skiftbillede').src = KD.ASSETS + '04_buttons/laer.svg';
@@ -452,7 +461,7 @@
       var f = visFakta(maal);
       if (f) klip = klip.concat([KD.replik('did_you_know'), f]);
       tal(klip, function () {
-        if (ind.auto) { var q = S.q; S.timer = setTimeout(function () { if (q === S.q && !S.pause) { $('fakta').hidden = true; nyOpgave(); } }, KD.TEST ? 10 : (f ? 1600 : 900)); }
+        if (ind.auto) { var q = S.q; S.timer = setTimeout(function () { if (q === S.q && !S.pause) { $('fakta').hidden = true; nyOpgave(); } }, KD.TEST ? 10 : (f ? 700 : 300)); }
         else { S.status = 'NEXT'; $('naeste').hidden = false; }
       });
     } else {
