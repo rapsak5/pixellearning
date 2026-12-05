@@ -8,8 +8,9 @@
 */
 const path = require('path');
 const SRC = path.resolve(__dirname, '..', 'src');
-for (const f of ['data/crops.js', 'data/areas.js', 'data/shop.js', 'data/opgaver.js', 'data/gaard.js', 'state.js', 'sim/time.js', 'sim/rules.js', 'sim/events.js', 'sim/have.js', 'sim/gaard.js']) require(path.join(SRC, f));
+for (const f of ['data/crops.js', 'data/areas.js', 'data/shop.js', 'data/opgaver.js', 'data/gaard.js', 'state.js', 'sim/time.js', 'sim/rules.js', 'sim/events.js', 'sim/plager.js', 'sim/have.js', 'sim/gaard.js']) require(path.join(SRC, f));
 const KG = globalThis.KG, SIM = KG.SIM, R = KG.REGLER, C = KG.CROPS;
+KG.PLAGER_FRA = true;   // plager slås til i deres egne tjek
 const T0 = Date.UTC(2026, 10, 30, 6, 0, 0);
 
 function fresh(now) { const s = KG.STATE.fresh(now); s.tut = KG.STATE.TUT_DONE; s.figur = true; s.navn = 'Alma'; s.omraader.frugthaven = true; return s; }

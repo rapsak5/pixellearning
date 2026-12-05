@@ -853,7 +853,7 @@
     ctx.save(); ctx.fillStyle = 'rgba(90,52,24,.18)'; ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fill();
     ctx.fillStyle = col || '#7cc04a'; ctx.beginPath(); ctx.roundRect(x, y, Math.max(h, w * Math.max(0, Math.min(1, f))), h, h / 2); ctx.fill(); ctx.restore();
   };
-  const bygArt = (id, ruin) => (id === 'fuglekasser' ? { name: 'bygning', params: { kind: 'fuglekasse', fugl: true } } : id === 'faelder' ? { name: 'bygning', params: { kind: 'faelde' } } : id === 'insektnet' ? { name: 'item', params: { kind: 'kaal' } } : { name: 'bygning', params: ruin ? { kind: id, ruin: true } : { kind: id, lvl: 1 } });
+  const bygArt = (id, ruin) => (id === 'fuglekasser' ? { name: 'bygning', params: { kind: 'fuglekasse', fugl: true } } : id === 'faelder' ? { name: 'bygning', params: { kind: 'faelde' } } : id === 'insektnet' ? { name: 'item', params: { kind: 'kaal' } } : id === 'taarnfalk' ? { name: 'item', params: { kind: 'plage_taarnfalk' } } : { name: 'bygning', params: ruin ? { kind: id, ruin: true } : { kind: id, lvl: 1 } });
   const durTxt = (s) => (s >= 3600 ? (s % 3600 ? (s / 3600).toFixed(1).replace('.', ',') : s / 3600) + ' t' : Math.round(s / 60) + ' min');
   const sigTid = (s) => (s >= 3600 ? (s / 3600 === 1 ? 'en time' : String(s / 3600).replace('.', ',') + ' timer') : Math.round(s / 60) + ' minutter');
 
@@ -1162,7 +1162,7 @@
         closeBtn(ctx, px + pw - 30, py + 30, L);
         KG.putFit(ctx, 'icon', { kind: 'hammer' }, px + 100, py + 80, 90, 90);
         title(ctx, KG.W / 2, py + 80, 'Værkstedet', 62);
-        const cw = 400, gap = 40, x0 = (KG.W - (n * cw + (n - 1) * gap)) / 2, cy = py + 160, ch = 560;
+        const gap = 40, cw = Math.min(400, (pw - 80 - (n - 1) * gap) / n), x0 = (KG.W - (n * cw + (n - 1) * gap)) / 2, cy = py + 160, ch = 560;
         ids.forEach((id, i) => {
           const v = SIM.bygView(st, id, now), x = x0 + i * (cw + gap), B = KG.BYG[id];
           ctx.save(); if (v.laast) ctx.globalAlpha *= 0.5;

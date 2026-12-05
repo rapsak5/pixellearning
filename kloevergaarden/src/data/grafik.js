@@ -7,7 +7,7 @@
   'use strict';
   KG.GRAFIK = {
     base: 'assets/grafik/', ext: 'webp', skala: 0.625,
-    stat: {"missing": 7, "available": 235},
+    stat: {"missing": 7, "available": 247},
     filer: {
       stilark: {"b":0,"dir":"reference","w":1536,"h":1024,"opaque":1,"bb":[0,0,1536,1024],"s":"missing","ref":1},
       bygning_stuehus: {"b":1,"dir":"buildings","w":1024,"h":1024,"bb":[77,163,946,962],"s":"available"},
@@ -225,6 +225,18 @@
       ui_boble: {"b":14,"dir":"ui","w":512,"h":512,"s":"available","bb":[27,32,485,480],"kilde":"gemini"},
       snemand: {"b":17,"dir":"decorations","w":664,"h":664,"s":"available","kilde":"gemini","bb":[73,35,590,629]},
       svamp: {"b":17,"dir":"nature","w":374,"h":374,"s":"available","kilde":"gemini","bb":[50,20,324,354]},
+      plage_kaalsommerfugl: {"b":18,"dir":"ui","w":608,"h":608,"s":"available","kilde":"gemini","bb":[32,124,576,483]},
+      plage_gulerodsflue: {"b":18,"dir":"ui","w":464,"h":464,"s":"available","kilde":"gemini","bb":[24,50,440,413]},
+      plage_aebleorm: {"b":18,"dir":"ui","w":483,"h":483,"s":"available","kilde":"gemini","bb":[57,25,426,458]},
+      plage_mus: {"b":18,"dir":"ui","w":452,"h":452,"s":"available","kilde":"gemini","bb":[87,24,364,428]},
+      plage_skurv: {"b":18,"dir":"ui","w":475,"h":475,"s":"available","kilde":"gemini","bb":[53,25,421,450]},
+      plage_skimmel: {"b":18,"dir":"ui","w":475,"h":475,"s":"available","kilde":"gemini","bb":[36,25,439,450]},
+      plage_taarnfalk: {"b":18,"dir":"ui","w":749,"h":749,"s":"available","kilde":"gemini","bb":[255,40,494,709]},
+      plage_regntag: {"b":18,"dir":"ui","w":958,"h":958,"s":"available","kilde":"gemini","bb":[51,250,907,707]},
+      plage_graaskimmel: {"b":18,"dir":"ui","w":643,"h":643,"s":"available","kilde":"gemini","bb":[44,34,598,609]},
+      plage_mider: {"b":18,"dir":"ui","w":725,"h":725,"s":"available","kilde":"gemini","bb":[38,181,687,543]},
+      plage_rive: {"b":18,"dir":"ui","w":589,"h":589,"s":"available","kilde":"gemini","bb":[80,31,509,558]},
+      plage_spand: {"b":18,"dir":"ui","w":598,"h":598,"s":"available","kilde":"gemini","bb":[34,32,564,566]},
       ui_pille: {"b":17,"dir":"ui","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[54,354,970,670]},
       ui_bjaelke_tom: {"b":17,"dir":"ui","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[54,451,970,573]},
       ui_bjaelke_fyld: {"b":17,"dir":"ui","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[54,451,970,573]},

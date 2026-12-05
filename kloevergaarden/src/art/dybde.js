@@ -113,6 +113,7 @@
         if (HUS[k]) return { filer: ['hus_' + k + (p.ruin ? '_ruin' : '')], ref: { kind: k, lvl: 1 }, refFil: 'hus_' + k, slags: 'staa' };
         if (k === 'fuglekasse') return { filer: ['ting_fuglekasse'], slags: 'staa' };
         if (k === 'faelde') return { filer: ['ting_feromonfaelde'], slags: 'staa' };
+        if (k === 'taarnfalk') return { filer: ['plage_taarnfalk'], slags: 'staa' };
         return null;
       }
       case 'byggeplads': {
@@ -195,6 +196,8 @@
           broed: 'vare_broed', most: 'vare_most', smoer: 'vare_smoer', ost: 'vare_ost', kompost: 'vare_goedning', compost: 'vare_goedning',
           regnsky: 'regnsky', kasse: 'ting_kartoffelkasse', regntoej: 'figur_regntoej', biavler: 'figur_biavler', regnorm: 'dyr_regnorm'
         };
+        if (/^plage_/.test(p.kind)) return { filer: [p.kind], slags: 'ikon' };   /* v0.21: plager og deres kure (Gemini 5/12) */
+        if (p.kind === 'snegl') return { filer: ['dyr_snegl'], slags: 'ikon' };
         return IT[p.kind] ? { filer: [IT[p.kind]], slags: 'ikon' } : null;
       }
       default: return null;

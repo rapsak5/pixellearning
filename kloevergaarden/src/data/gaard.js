@@ -45,6 +45,11 @@
       lvl: [{ pris: { moenter: 1000 }, tid: 20 * 60, kaal: 1.25 }],
       siger: 'Insektnet over kålen. Kålfluer og kålsommerfugle kan ikke komme ind. Du får mere kål.'
     },
+    taarnfalk: {
+      id: 'taarnfalk', navn: 'Tårnfalkekasse', bestemt: 'Tårnfalkekassen', type: 'middel', niveau: 2,
+      lvl: [{ pris: { moenter: 400 }, tid: 10 * 60 }],
+      siger: 'En redekasse til tårnfalken. Tårnfalken lever mest af mus, så den holder markmusene væk fra kornet.'
+    },
     moelle: {
       id: 'moelle', navn: 'Mølle', bestemt: 'Møllen', gammel: 'Den gamle mølle', type: 'hus', sted: 'marken', niveau: 3,
       lvl: [{ pris: { moenter: 1500 }, tid: 30 * 60 }],
@@ -70,7 +75,7 @@
       siger: 'Mejeriet laver smør og ost af mælk. Osten skal modne længe.', slidt: 'Det gamle mejeri er slidt. Renovér det, så kan det lave smør og ost.'
     }
   };
-  KG.BYG_ORDER = ['silo', 'fuglekasser', 'faelder', 'insektnet', 'moelle', 'mosteri', 'bageri', 'mejeri'];
-  KG.MIDLER = ['fuglekasser', 'faelder', 'insektnet'];
+  KG.BYG_ORDER = ['silo', 'fuglekasser', 'faelder', 'insektnet', 'taarnfalk', 'moelle', 'mosteri', 'bageri', 'mejeri'];
+  KG.MIDLER = ['fuglekasser', 'faelder', 'insektnet', 'taarnfalk'];
   KG.HUSE = ['moelle', 'mosteri', 'bageri', 'mejeri'];
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));
