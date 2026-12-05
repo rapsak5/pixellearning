@@ -530,15 +530,48 @@
   }
 
   // ---------- indstillinger (virker ogsaa som pause) ----------
+  var ANTAL = [0, 3, 4, 6];
+  var SMAA = ['mammals/egern', 'mammals/raev', 'birds/roedhals', 'mammals/pindsvin', 'birds/blaamejse', 'mammals/hare'];
+  function smaaKort(n, trin) {
+    var h = '';
+    for (var i = 0; i < n; i++) h += '<i style="background-image:url(' + KD.billede('02_animals/' + SMAA[i] + '_portraet.png') + ')"></i>';
+    return trin ? '<span class="trin">' + h + '</span>' : h;
+  }
+  function tegnAntal() {
+    var t = Math.max(0, ANTAL.indexOf(ind.antal)), sk = $('antalskyder');
+    sk.value = t; sk.style.setProperty('--p', (t / 3 * 100) + '%');
+    Array.prototype.forEach.call(document.querySelectorAll('.mærker button'), function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.trin) === t)); });
+    $('antalvis').innerHTML = ind.antal ? smaaKort(ind.antal)
+      : smaaKort(2, 1) + '<span class="pil">›</span>' + smaaKort(3, 1) + '<span class="pil">›</span>' + smaaKort(4, 1);
+    $('antaltekst').textContent = ind.antal ? ind.antal + ' dyr' : 'Efter niveau: 2, 3 og 4';
+    sk.setAttribute('aria-valuetext', $('antaltekst').textContent);
+  }
   function tegnIndst() {
-    Array.prototype.forEach.call(document.querySelectorAll('.valgknapper[data-ind]'), function (gr) {
-      Array.prototype.forEach.call(gr.children, function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.v) === ind[gr.dataset.ind])); });
+    Array.prototype.forEach.call(document.querySelectorAll('.vippe[data-ind]'), function (v) {
+      var til = !!ind[v.dataset.ind], r = v.closest('.linje'), sm = r.querySelector('small');
+      v.setAttribute('aria-checked', String(til));
+      r.classList.toggle('slukket', !til);
+      if (sm) sm.textContent = til ? sm.dataset.til : sm.dataset.fra;
     });
+    tegnAntal();
     $('lydstatus').textContent = KD.lyd.harIsabella()
       ? 'Oplæsning: ' + KD.sprog().stemme + ' (færdige lydfiler).'
       : 'Oplæsning: enhedens egen stemme, hvis den har en. Lydfilerne mangler.';
     tegnSprog();
   }
+  // Lille klik i kode, naar et valg aendres (kun naar lyden er til).
+  var klikCtx = null;
+  function klik(hoej) {
+    if (!ind.lyd) return;
+    try {
+      klikCtx = klikCtx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = klikCtx.createOscillator(), g = klikCtx.createGain(), t = klikCtx.currentTime;
+      o.type = 'triangle'; o.frequency.setValueAtTime(hoej ? 880 : 520, t); o.frequency.exponentialRampToValueAtTime(hoej ? 1320 : 390, t + .09);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .14);
+      o.connect(g); g.connect(klikCtx.destination); o.start(t); o.stop(t + .15);
+    } catch (e) {}
+  }
+  KD.klik = klik;
 
   // ---------- sprog: flag paa startskaermen og i indstillingerne ----------
   function tegnSprog() {
@@ -550,6 +583,7 @@
   }
   function vaelgSprog(id) {
     if (id === ind.sprog) return;
+    klik(true);
     ind.sprog = id; KD.SPROG = id; gem();
     KD.lyd.stop(); tegnSprog(); bygHjem();
     if (S.status === 'DAGENS') lukDagens();
@@ -578,7 +612,15 @@
     $('lekslyt').addEventListener('click', function () { var id = $('lekskort').dataset.dyr, d = dyr(id); if (d) { nyQ(); tal([KD.navn(d), KD.leksTekst(id)]); } });
     $('kortleks').addEventListener('click', function () { $('kort').hidden = true; visLeksKort($('kortleks').dataset.dyr, 'laer'); });
     $('dagenslyt').addEventListener('click', function () { var id = $('dagensknap').dataset.dyr, d = dyr(id); if (d) { nyQ(); tal([KD.navn(d), KD.dagensTekst(id)]); } });
-    $('nulstil').addEventListener('click', function () { KD.frem.nulstil(); bygHjem(); $('nulstil').textContent = 'Stjernerne er nulstillet'; });
+    (function () {
+      var n = $('nulstil'), t = null;
+      function slip() { clearTimeout(t); n.classList.remove('holder'); }
+      n.addEventListener('pointerdown', function () {
+        n.classList.add('holder');
+        t = setTimeout(function () { n.classList.remove('holder'); KD.frem.nulstil(); bygHjem(); klik(false); n.querySelector('.nt').textContent = 'Stjernerne er nulstillet'; }, 1400);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (e) { n.addEventListener(e, slip); });
+    })();
     $('tavle').addEventListener('click', function () {
       if (S.tilstand === 'laer') return tal([KD.replik('learn')]);
       if (S.status === 'WAIT' || S.status === 'PROMPT') { S.status = 'PROMPT'; sigOpgave(); }
@@ -590,12 +632,21 @@
       b.addEventListener('click', function () { vaelgSprog(b.dataset.sprog); });
     });
     $('lukindst').addEventListener('click', lukIndst);
-    Array.prototype.forEach.call(document.querySelectorAll('.valgknapper[data-ind] button'), function (b) {
-      b.addEventListener('click', function () {
-        var k = b.parentNode.dataset.ind; ind[k] = Number(b.dataset.v); gem();
+    Array.prototype.forEach.call(document.querySelectorAll('.vippe[data-ind]'), function (v) {
+      v.addEventListener('click', function () {
+        var k = v.dataset.ind; ind[k] = ind[k] ? 0 : 1; gem();
         if (k === 'lyd') KD.lyd.sluk(!ind.lyd);
-        tegnIndst();
+        klik(!!ind[k]); tegnIndst();
       });
+    });
+    function saetAntal(t) {
+      t = Math.max(0, Math.min(3, Number(t) || 0));
+      if (ANTAL[t] === ind.antal) return;
+      ind.antal = ANTAL[t]; gem(); klik(true); tegnAntal();
+    }
+    $('antalskyder').addEventListener('input', function () { saetAntal(this.value); });
+    Array.prototype.forEach.call(document.querySelectorAll('.mærker button'), function (b) {
+      b.addEventListener('click', function () { saetAntal(b.dataset.trin); });
     });
     document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('#app')) e.preventDefault(); });
   }
