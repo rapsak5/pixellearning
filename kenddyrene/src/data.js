@@ -61,7 +61,7 @@ var KD_ZONE = {
 var KD_NYE = ['krondyr', 'skovmus', 'odder', 'knopsvane', 'blishoene', 'fiskehejre', 'isfugl', 'korsedderkop', 'groen_loevgraeshoppe', 'regnorm', 'lille_vandsalamander', 'gedde'];
 var KD_AFVENTER = {};
 // Holdt ude af spillet uanset tegningens kvalitet, til Kasper har godkendt en ny tegning. Fjern linjen, naar den nye tegning er bygget ind.
-var KD_HOLDT = { krondyr: '4/12: geviret er for meget (for mange ender, ingen tydelig krone). Afventer faktatjek og ny tegning',
+var KD_HOLDT = {
   kalkun: '5/12: Kasper: ikke et typisk dansk bondegaardsdyr', aesel: '5/12: Kasper: ikke et typisk dansk bondegaardsdyr' };
 
 KD.ARTER = [

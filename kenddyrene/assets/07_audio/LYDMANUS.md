@@ -169,6 +169,28 @@ Ingen har lyttet filerne igennem endnu.
 * **voice/questions/find_kinesisk_uldhaandskrabbe.mp3** Find den kinesiske uldhåndskrabbe.
 * **voice/questions/find_amerikansk_ribbegople.mp3** Find den amerikanske ribbegople.
 * **voice/questions/find_asiatisk_gedehams.mp3** Find den asiatiske gedehams.
+* **voice/questions/find_skrubbe.mp3** Find skrubben.
+* **voice/questions/find_pighvar.mp3** Find pighvarren.
+* **voice/questions/find_tunge.mp3** Find tungen.
+* **voice/questions/find_ising.mp3** Find isingen.
+* **voice/questions/find_kuller.mp3** Find kulleren.
+* **voice/questions/find_sej.mp3** Find sejen.
+* **voice/questions/find_fjaesing.mp3** Find fjæsingen.
+* **voice/questions/find_roed_brandmand.mp3** Find den røde brandmand.
+* **voice/questions/find_hestereje.mp3** Find hesterejen.
+* **voice/questions/find_taskekrabbe.mp3** Find taskekrabben.
+* **voice/questions/find_eremitkrebs.mp3** Find eremitkrebsen.
+* **voice/questions/find_ulk.mp3** Find ulken.
+* **voice/questions/find_trepigget_hundestejle.mp3** Find den trepiggede hundestejle.
+* **voice/questions/find_dompap.mp3** Find dompappen.
+* **voice/questions/find_skovspurv.mp3** Find skovspurven.
+* **voice/questions/find_jernspurv.mp3** Find jernspurven.
+* **voice/questions/find_spaetmejse.mp3** Find spætmejsen.
+* **voice/questions/find_gulspurv.mp3** Find gulspurven.
+* **voice/questions/find_ulv.mp3** Find ulven.
+* **voice/questions/find_baever.mp3** Find bæveren.
+* **voice/questions/find_brun_rotte.mp3** Find den brune rotte.
+* **voice/questions/find_skovflaat.mp3** Find skovflåten.
 * **voice/correct/correct_fasan.mp3** Ja, det er rigtigt! Det er en fasan.
 * **voice/correct/correct_ringdue.mp3** Ja, det er rigtigt! Det er en ringdue.
 * **voice/correct/correct_solsort.mp3** Ja, det er rigtigt! Det er en solsort.
@@ -302,6 +324,28 @@ Ingen har lyttet filerne igennem endnu.
 * **voice/correct/correct_kinesisk_uldhaandskrabbe.mp3** Ja, det er rigtigt! Det er en kinesisk uldhåndskrabbe.
 * **voice/correct/correct_amerikansk_ribbegople.mp3** Ja, det er rigtigt! Det er en amerikansk ribbegople.
 * **voice/correct/correct_asiatisk_gedehams.mp3** Ja, det er rigtigt! Det er en asiatisk gedehams.
+* **voice/correct/correct_skrubbe.mp3** Ja, det er rigtigt! Det er en skrubbe.
+* **voice/correct/correct_pighvar.mp3** Ja, det er rigtigt! Det er en pighvar.
+* **voice/correct/correct_tunge.mp3** Ja, det er rigtigt! Det er en tunge.
+* **voice/correct/correct_ising.mp3** Ja, det er rigtigt! Det er en ising.
+* **voice/correct/correct_kuller.mp3** Ja, det er rigtigt! Det er en kuller.
+* **voice/correct/correct_sej.mp3** Ja, det er rigtigt! Det er en sej.
+* **voice/correct/correct_fjaesing.mp3** Ja, det er rigtigt! Det er en fjæsing.
+* **voice/correct/correct_roed_brandmand.mp3** Ja, det er rigtigt! Det er en rød brandmand.
+* **voice/correct/correct_hestereje.mp3** Ja, det er rigtigt! Det er en hestereje.
+* **voice/correct/correct_taskekrabbe.mp3** Ja, det er rigtigt! Det er en taskekrabbe.
+* **voice/correct/correct_eremitkrebs.mp3** Ja, det er rigtigt! Det er en eremitkrebs.
+* **voice/correct/correct_ulk.mp3** Ja, det er rigtigt! Det er en ulk.
+* **voice/correct/correct_trepigget_hundestejle.mp3** Ja, det er rigtigt! Det er en trepigget hundestejle.
+* **voice/correct/correct_dompap.mp3** Ja, det er rigtigt! Det er en dompap.
+* **voice/correct/correct_skovspurv.mp3** Ja, det er rigtigt! Det er en skovspurv.
+* **voice/correct/correct_jernspurv.mp3** Ja, det er rigtigt! Det er en jernspurv.
+* **voice/correct/correct_spaetmejse.mp3** Ja, det er rigtigt! Det er en spætmejse.
+* **voice/correct/correct_gulspurv.mp3** Ja, det er rigtigt! Det er en gulspurv.
+* **voice/correct/correct_ulv.mp3** Ja, det er rigtigt! Det er en ulv.
+* **voice/correct/correct_baever.mp3** Ja, det er rigtigt! Det er en bæver.
+* **voice/correct/correct_brun_rotte.mp3** Ja, det er rigtigt! Det er en brun rotte.
+* **voice/correct/correct_skovflaat.mp3** Ja, det er rigtigt! Det er en skovflåt.
 * **voice/names/fasan.mp3** Fasan.
 * **voice/names/ringdue.mp3** Ringdue.
 * **voice/names/solsort.mp3** Solsort.
@@ -435,6 +479,28 @@ Ingen har lyttet filerne igennem endnu.
 * **voice/names/kinesisk_uldhaandskrabbe.mp3** Kinesisk uldhåndskrabbe.
 * **voice/names/amerikansk_ribbegople.mp3** Amerikansk ribbegople.
 * **voice/names/asiatisk_gedehams.mp3** Asiatisk gedehams.
+* **voice/names/skrubbe.mp3** Skrubbe.
+* **voice/names/pighvar.mp3** Pighvar.
+* **voice/names/tunge.mp3** Tunge.
+* **voice/names/ising.mp3** Ising.
+* **voice/names/kuller.mp3** Kuller.
+* **voice/names/sej.mp3** Sej.
+* **voice/names/fjaesing.mp3** Fjæsing.
+* **voice/names/roed_brandmand.mp3** Rød brandmand.
+* **voice/names/hestereje.mp3** Hestereje.
+* **voice/names/taskekrabbe.mp3** Taskekrabbe.
+* **voice/names/eremitkrebs.mp3** Eremitkrebs.
+* **voice/names/ulk.mp3** Ulk.
+* **voice/names/trepigget_hundestejle.mp3** Trepigget hundestejle.
+* **voice/names/dompap.mp3** Dompap.
+* **voice/names/skovspurv.mp3** Skovspurv.
+* **voice/names/jernspurv.mp3** Jernspurv.
+* **voice/names/spaetmejse.mp3** Spætmejse.
+* **voice/names/gulspurv.mp3** Gulspurv.
+* **voice/names/ulv.mp3** Ulv.
+* **voice/names/baever.mp3** Bæver.
+* **voice/names/brun_rotte.mp3** Brun rotte.
+* **voice/names/skovflaat.mp3** Skovflåt.
 * **voice/today/pindsvin.mp3** Pindsvinet har tusindvis af pigge på ryggen. Når det bliver bange, ruller det sig sammen til en stikkende kugle. Pindsvinet er mest vågent om natten og spiser biller, orme og snegle. Om vinteren sover det i en rede af visne blade.
 * **voice/today/egern.mp3** Egernet kan løbe lynhurtigt op og ned ad træstammer. Den buskede hale hjælper det med at holde balancen. Om efteråret gemmer egernet nødder mange forskellige steder. Nogle af dem glemmer det, og så kan der vokse nye træer op.
 * **voice/today/raev.mp3** Ræven er i familie med hunden. Den har en lang, busket hale og spidse ører. Ræven kan høre en mus pusle under sneen. Så springer den højt op og lander med snuden først.
@@ -522,6 +588,7 @@ Ingen har lyttet filerne igennem endnu.
 * **voice/lexicon/vinbjergsnegl.mp3** Sådan ser den ud: Stort lysebrunt hus med en spiral og en grå krop. Så stor er den: Huset er cirka 4 til 5 centimeter bredt. Her lever den: Haver, hegn og skove med kalk i jorden. Hvornår du ser den: Fra april til oktober, især efter regn. Den spiser: Planter og visne blade.
 * **voice/lexicon/butsnudet_froe.mp3** Sådan ser den ud: Brun, gul eller rødlig med en mørk plet bag øjet. Så stor er den: Cirka 6 til 10 centimeter lang. Her lever den: Fugtige enge, haver og ved damme. Hvornår du ser den: Fra marts til oktober. Den lægger æg i marts og april. Den spiser: Insekter, snegle og orme.
 * **voice/lexicon/snog.mp3** Sådan ser den ud: Grågrøn slange med to gule eller hvide pletter i nakken. Den er ikke giftig. Så stor er den: Cirka 70 til 120 centimeter lang. Her lever den: Ved søer, moser og enge. Hvornår du ser den: Fra april til oktober på solrige dage. Den spiser: Frøer, tudser og fisk.
+* **voice/lexicon/krondyr.mp3** Sådan ser den ud: Rødbrun pels om sommeren og gråbrun om vinteren. Hjorten har et stort gevir. Så stor er den: Hjorten er cirka 1,2 meter høj ved skulderen. Her lever den: Store skove og heder, især i Jylland. Hvornår du ser den: Hele året. Om efteråret brøler hjortene. Den spiser: Græs, blade, bark og knopper.
 * **voice/lexicon/skovmus.mp3** Sådan ser den ud: Gulbrun pels, store ører, store sorte øjne og lang hale. Så stor er den: Cirka 9 centimeter lang plus en lige så lang hale. Her lever den: Skove, haver og hække. Hvornår du ser den: Hele året, om natten. Den spiser: Frø, nødder, bær og insekter.
 * **voice/lexicon/odder.mp3** Sådan ser den ud: Mørkebrun pels, lang krop, korte ben og en tyk hale. Så stor er den: Cirka 1 til 1,3 meter lang med halen. Her lever den: Ved åer, søer og kyster, mest i Jylland. Hvornår du ser den: Hele året, mest om natten. Man finder tit sporene. Den spiser: Fisk, frøer og krebs.
 * **voice/lexicon/knopsvane.mp3** Sådan ser den ud: Hvid med orange næb og en sort knop ved næbroden. Så stor er den: Cirka 1,5 meter lang. Vingerne er over 2 meter brede. Her lever den: Søer, fjorde og kyster. Hvornår du ser den: Hele året. Den spiser: Vandplanter og græs.
@@ -540,6 +607,115 @@ Ingen har lyttet filerne igennem endnu.
 * **voice/lexicon/faar.mp3** Sådan ser den ud: Tyk uld, som bliver klippet hvert år. Så stor er den: Cirka 70 centimeter høj ved skulderen. Her lever den: På marker og diger, tit i flok. Hvornår du ser den: Hele året. Lammene fødes om foråret. Den spiser: Græs og hø.
 * **voice/lexicon/ged.mp3** Sådan ser den ud: Små horn, skæg og aflange pupiller. Så stor er den: Cirka 70 centimeter høj ved skulderen. Her lever den: På gårde og i dyreparker. Hvornår du ser den: Hele året. Den spiser: Blade, kviste, græs og hø.
 * **voice/lexicon/kylling.mp3** Sådan ser den ud: Gul og dunet med små ben. Så stor er den: Cirka 6 centimeter høj, når den lige er kommet ud af ægget. Her lever den: Hos hønen på gården. Hvornår du ser den: Hele året, flest om foråret. Den spiser: Kyllingefoder, korn og små insekter.
+* **voice/lexicon/and.mp3** Sådan ser den ud: Hvid tamand med orange næb og orange fødder. Så stor er den: Cirka 50 centimeter lang. Her lever den: På gårde med en dam. Hvornår du ser den: Hele året. Den spiser: Korn, græs og små dyr.
+* **voice/lexicon/hane.mp3** Sådan ser den ud: Stor rød kam, hagelapper og lange buede halefjer. Så stor er den: Cirka 50 centimeter høj. Her lever den: På gårde og i haver. Hvornår du ser den: Hele året. Den galer tidligt om morgenen. Den spiser: Korn, frø og insekter.
+* **voice/lexicon/lam.mp3** Sådan ser den ud: Et lille får med kort uld og lange ben. Så stor er den: Cirka 50 centimeter højt. Her lever den: På marken hos sin mor. Hvornår du ser den: Om foråret. Den spiser: Mælk og senere græs.
+* **voice/lexicon/kalv.mp3** Sådan ser den ud: En lille ko med store øjne, tit sort og hvid. Så stor er den: Cirka 80 centimeter høj, når den er født. Her lever den: På gårde. Hvornår du ser den: Hele året. Den spiser: Mælk og senere græs og hø.
+* **voice/lexicon/gaas.mp3** Sådan ser den ud: Hvid gås med orange næb og orange fødder. Så stor er den: Cirka 80 centimeter lang. Her lever den: På gårde og ved damme. Hvornår du ser den: Hele året. Den spiser: Græs, korn og planter.
+* **voice/lexicon/kanin.mp3** Sådan ser den ud: Blød pels, lange ører og en lille hale. Så stor er den: Cirka 20 til 50 centimeter lang. Her lever den: I bure og haver som kæledyr. Hvornår du ser den: Hele året. Den spiser: Hø, græs og grøntsager.
+* **voice/lexicon/torsk.mp3** Sådan ser den ud: Grønlig eller brunlig med pletter, en lys stribe på siden og en skægtråd. Så stor er den: Ofte 50 til 80 centimeter lang, men kan blive over 1 meter. Her lever den: I havet omkring Danmark. Hvornår du ser den: Hele året. Den spiser: Fisk, krabber og orme.
+* **voice/lexicon/strandkrabbe.mp3** Sådan ser den ud: Grønlig krabbe med to klosakse. Så stor er den: Skjoldet er op til cirka 8 centimeter bredt. Her lever den: På stranden og på lavt vand langs kysten. Hvornår du ser den: Mest om sommeren. Den spiser: Muslinger, orme og døde dyr.
+* **voice/lexicon/soelvmaage.mp3** Sådan ser den ud: Hvid med lysegrå ryg, sorte vingespidser og gult næb med en rød plet. Så stor er den: Cirka 60 centimeter lang. Vingerne er op til 1,5 meter brede. Her lever den: Ved kyster, havne og i byer. Hvornår du ser den: Hele året. Den spiser: Fisk, krabber og affald.
+* **voice/lexicon/laks.mp3** Sådan ser den ud: Sølvblank fisk med små sorte pletter. Så stor er den: Ofte 50 til 100 centimeter lang. Her lever den: I havet og i åer, hvor den svømmer op for at lægge æg. Hvornår du ser den: Hele året. Om efteråret går den op i åerne. Den spiser: Fisk og rejer.
+* **voice/lexicon/sild.mp3** Sådan ser den ud: Slank sølvblank fisk med blågrøn ryg. Så stor er den: Cirka 20 til 30 centimeter lang. Her lever den: I store stimer i havet. Hvornår du ser den: Hele året. Den spiser: Bittesmå dyr i vandet.
+* **voice/lexicon/roedspaette.mp3** Sådan ser den ud: Flad fisk, brun på oversiden med orange pletter. Så stor er den: Cirka 25 til 50 centimeter lang. Her lever den: På sandbunden i havet. Hvornår du ser den: Hele året. Den spiser: Orme, muslinger og små krebsdyr.
+* **voice/lexicon/blaamusling.mp3** Sådan ser den ud: Blåsort aflang skal i to halvdele. Så stor er den: Cirka 5 til 8 centimeter lang. Her lever den: På sten og pæle langs kysten. Hvornår du ser den: Hele året. Den spiser: Den sier små ting fra vandet.
+* **voice/lexicon/soestjerne.mp3** Sådan ser den ud: Orange eller brun stjerne med fem arme. Så stor er den: Cirka 10 til 30 centimeter bred. Her lever den: På havbunden langs kysten. Hvornår du ser den: Hele året. Den spiser: Muslinger.
+* **voice/lexicon/aal.mp3** Sådan ser den ud: Lang fisk som en slange, med mørk ryg og gul bug. Så stor er den: Ofte 40 til 80 centimeter lang. Her lever den: I havet, fjorde, åer og søer. Hvornår du ser den: Hele året, mest om natten. Den spiser: Orme, krebsdyr og fisk.
+* **voice/lexicon/makrel.mp3** Sådan ser den ud: Blågrøn ryg med sorte bølgestriber og sølvhvid bug. Så stor er den: Cirka 30 til 40 centimeter lang. Her lever den: I stimer i Nordsøen og Skagerrak, om sommeren også i Kattegat. Hvornår du ser den: Mest om sommeren. Den spiser: Små fisk og krebsdyr.
+* **voice/lexicon/hornfisk.mp3** Sådan ser den ud: Meget slank grønblå fisk med et langt næb. Den har grønne ben. Så stor er den: Ofte 50 til 80 centimeter lang. Her lever den: Langs kysterne. Hvornår du ser den: Mest i maj, når den kommer ind for at lægge æg. Den spiser: Små fisk.
+* **voice/lexicon/hummer.mp3** Sådan ser den ud: Blåsort med to store klosakse. Den bliver først rød, når den bliver kogt. Så stor er den: Ofte 25 til 50 centimeter lang. Her lever den: På stenbund i Kattegat og Skagerrak. Hvornår du ser den: Hele året, mest om natten. Den spiser: Muslinger, krabber og orme.
+* **voice/lexicon/oeregople.mp3** Sådan ser den ud: Gennemsigtig gople med fire lilla ringe. Så stor er den: Cirka 10 til 25 centimeter bred. Her lever den: I havet langs kysterne. Den brænder næsten ikke. Hvornår du ser den: Mest om sommeren og efteråret. Den spiser: Plankton.
+* **voice/lexicon/marsvin.mp3** Sådan ser den ud: Lille grå hval med lys bug og en lille rygfinne. Så stor er den: Cirka 1,5 meter lang. Her lever den: I havet omkring Danmark, også tæt på kysten. Hvornår du ser den: Hele året. Den spiser: Fisk.
+* **voice/lexicon/musvaage.mp3** Sådan ser den ud: Brun rovfugl med et lyst bånd over brystet. Farven kan variere meget. Så stor er den: Cirka 50 centimeter lang. Vingerne er cirka 1,2 meter brede. Her lever den: Skovbryn og marker. Hvornår du ser den: Hele året. Den sidder tit på pæle langs vejen. Den spiser: Mus, orme og frøer.
+* **voice/lexicon/taarnfalk.mp3** Sådan ser den ud: Rødbrun ryg med sorte pletter. Hannen har gråt hoved og grå hale. Så stor er den: Cirka 35 centimeter lang. Her lever den: Marker, vejkanter og byer. Hvornår du ser den: Hele året. Den kan stå stille i luften, når den jager. Den spiser: Mus og store insekter.
+* **voice/lexicon/havoern.mp3** Sådan ser den ud: Stor brun ørn med gult næb og hvid hale. Så stor er den: Cirka 80 til 90 centimeter lang. Vingerne er over 2 meter brede. Her lever den: Ved søer, fjorde og kyster. Hvornår du ser den: Hele året. Den spiser: Fisk og vandfugle.
+* **voice/lexicon/natugle.mp3** Sådan ser den ud: Rund brun eller grå ugle med store mørke øjne. Så stor er den: Cirka 40 centimeter lang. Her lever den: Skove, parker og store haver. Hvornår du ser den: Hele året, om natten. Den spiser: Mus, fugle og frøer.
+* **voice/lexicon/kongeoern.mp3** Sådan ser den ud: Mørkebrun ørn med gyldne fjer i nakken. Så stor er den: Cirka 80 til 90 centimeter lang. Vingerne er op til 2,2 meter brede. Her lever den: I Danmark meget sjælden, mest i Nordjylland. Hvornår du ser den: Hele året. Den spiser: Harer, fugle og døde dyr.
+* **voice/lexicon/spurvehoeg.mp3** Sådan ser den ud: Hannen er blågrå med orange striber på brystet. Hunnen er gråbrun. Så stor er den: Cirka 30 til 40 centimeter lang. Her lever den: Skove, parker og haver. Hvornår du ser den: Hele året. Den jager småfugle ved foderbrættet. Den spiser: Småfugle.
+* **voice/lexicon/roed_glente.mp3** Sådan ser den ud: Rødbrun rovfugl med gråt hoved og lang kløftet hale. Så stor er den: Cirka 65 centimeter lang. Vingerne er cirka 1,6 meter brede. Her lever den: Åbent land med skov. Hvornår du ser den: Mest fra marts til oktober. Den spiser: Mus, fugle og døde dyr.
+* **voice/lexicon/sloerugle.mp3** Sådan ser den ud: Hvidt ansigt formet som et hjerte og gyldenbrun ryg. Så stor er den: Cirka 35 centimeter lang. Her lever den: Ved gårde og lader, mest i Sønderjylland. Hvornår du ser den: Hele året, om natten. Den spiser: Mus.
+* **voice/lexicon/fiskeoern.mp3** Sådan ser den ud: Hvid bug, mørkebrun ryg og en sort stribe gennem øjet. Så stor er den: Cirka 55 centimeter lang. Vingerne er cirka 1,6 meter brede. Her lever den: Ved søer og fjorde. Hvornår du ser den: Fra april til september. Om vinteren er den i Afrika. Den spiser: Fisk.
+* **voice/lexicon/vandrefalk.mp3** Sådan ser den ud: Skiferblå ryg, sort kindstreg og stribet bryst. Så stor er den: Cirka 40 til 50 centimeter lang. Her lever den: Klinter, kyster og høje bygninger. Hvornår du ser den: Hele året. Den spiser: Fugle, som den fanger i luften.
+* **voice/lexicon/duehoeg.mp3** Sådan ser den ud: Gråbrun ryg, hvid stribe over øjet og fint stribet bryst. Så stor er den: Cirka 50 til 60 centimeter lang. Her lever den: Store skove. Hvornår du ser den: Hele året. Den spiser: Duer, krager og andre fugle.
+* **voice/lexicon/roerhoeg.mp3** Sådan ser den ud: Hunnen er mørkebrun med cremegult hoved. Hannen har grå vinger. Så stor er den: Cirka 50 centimeter lang. Her lever den: Rørskove ved søer og moser. Hvornår du ser den: Fra april til september. Den spiser: Frøer, mus og fugle.
+* **voice/lexicon/skovhornugle.mp3** Sådan ser den ud: Brunstribet ugle med lange fjerøre og orange øjne. Så stor er den: Cirka 35 centimeter lang. Her lever den: Nåleskove og læhegn. Hvornår du ser den: Hele året, om natten. Den spiser: Mus.
+* **voice/lexicon/stor_hornugle.mp3** Sådan ser den ud: Meget stor ugle med fjerøre og orange øjne. Så stor er den: Cirka 60 til 75 centimeter lang. Her lever den: Grusgrave, skove og klinter, mest i Jylland. Hvornår du ser den: Hele året, om natten. Den spiser: Rotter, pindsvin, krager og ænder.
+* **voice/lexicon/laerkefalk.mp3** Sådan ser den ud: Mørk ryg, sort kindstreg og rødbrune fjer på benene. Så stor er den: Cirka 30 til 35 centimeter lang. Her lever den: Åbent land med små skove og søer. Hvornår du ser den: Fra maj til september. Den spiser: Guldsmede og andre store insekter og småfugle.
+* **voice/lexicon/aborre.mp3** Sådan ser den ud: Grøngul fisk med mørke lodrette bånd og røde finner. Så stor er den: Ofte 15 til 30 centimeter lang. Her lever den: Søer, åer og brakvand. Hvornår du ser den: Hele året. Den spiser: Smådyr og små fisk.
+* **voice/lexicon/skrubtudse.mp3** Sådan ser den ud: Brun tudse med vorter og kobberfarvede øjne. Så stor er den: Cirka 8 til 12 centimeter lang. Her lever den: Haver, skove og ved søer. Hvornår du ser den: Fra marts til oktober, mest om aftenen. Den spiser: Insekter, orme og snegle.
+* **voice/lexicon/stor_kejserguldsmed.mp3** Sådan ser den ud: Grøn forkrop. Hannen har en himmelblå bagkrop. Så stor er den: Cirka 7,5 centimeter lang med vinger på 10 centimeter. Her lever den: Ved søer og damme. Hvornår du ser den: Fra juni til august. Den spiser: Insekter, som den fanger i luften.
+* **voice/lexicon/gul_vandkalv.mp3** Sådan ser den ud: Stor mørk vandbille med en gul kant. Så stor er den: Cirka 3 centimeter lang. Her lever den: Søer og damme. Hvornår du ser den: Fra foråret til efteråret. Den spiser: Haletudser, insekter og små fisk.
+* **voice/lexicon/toppet_lappedykker.mp3** Sådan ser den ud: Hvidt ansigt, en orangebrun og sort krave og sorte fjertoppe. Så stor er den: Cirka 50 centimeter lang. Her lever den: Søer og fjorde med siv. Hvornår du ser den: Mest fra marts til oktober. Om foråret danser parrene på vandet. Den spiser: Fisk.
+* **voice/lexicon/sanglaerke.mp3** Sådan ser den ud: Lille brunstribet fugl med en lille top. Så stor er den: Cirka 18 centimeter lang. Her lever den: Marker og enge. Hvornår du ser den: Fra februar til oktober. Den synger højt oppe i luften. Den spiser: Insekter og frø.
+* **voice/lexicon/vibe.mp3** Sådan ser den ud: Sortgrøn skinnende ryg, hvid bug og en lang tynd top. Så stor er den: Cirka 30 centimeter lang. Her lever den: Fugtige enge og marker. Hvornår du ser den: Fra februar til oktober. Den spiser: Insekter og orme.
+* **voice/lexicon/agerhoene.mp3** Sådan ser den ud: Grå bryst, orangebrunt ansigt og en mørk plet på bugen. Så stor er den: Cirka 30 centimeter lang. Her lever den: Marker og hegn. Hvornår du ser den: Hele året. Den spiser: Frø, blade og insekter.
+* **voice/lexicon/hvid_stork.mp3** Sådan ser den ud: Hvid med sorte vingefjer, langt rødt næb og røde ben. Så stor er den: Cirka 1 meter lang. Vingerne er cirka 2 meter brede. Her lever den: Fugtige enge, især i Sønderjylland. Hvornår du ser den: Fra april til august. Den spiser: Frøer, mus, orme og insekter.
+* **voice/lexicon/graagaas.mp3** Sådan ser den ud: Gråbrun gås med orange næb og lyserøde ben. Så stor er den: Cirka 80 centimeter lang. Her lever den: Søer, enge og marker. Hvornår du ser den: Hele året. Forår og efterår i store flokke. Den spiser: Græs, korn og planter.
+* **voice/lexicon/staer.mp3** Sådan ser den ud: Sort med grøn og lilla glans og små lyse pletter. Så stor er den: Cirka 21 centimeter lang. Her lever den: Haver, byer og marker. Hvornår du ser den: Mest fra februar til november. Om efteråret i store flokke. Den spiser: Insekter, orme og bær.
+* **voice/lexicon/bogfinke.mp3** Sådan ser den ud: Hannen har rødbrunt bryst og blågrå isse. Hvide striber på vingerne. Så stor er den: Cirka 15 centimeter lang. Her lever den: Skove, parker og haver. Hvornår du ser den: Hele året. Den spiser: Frø og insekter.
+* **voice/lexicon/groenirisk.mp3** Sådan ser den ud: Olivengrøn med gule kanter på vinger og hale. Så stor er den: Cirka 15 centimeter lang. Her lever den: Haver, parker og byer. Hvornår du ser den: Hele året. Den spiser: Frø.
+* **voice/lexicon/gaerdesmutte.mp3** Sådan ser den ud: Lille rund brun fugl med en hale, der peger op. Så stor er den: Cirka 10 centimeter lang. En af Danmarks mindste fugle. Her lever den: Krat, haver og skove. Hvornår du ser den: Hele året. Den spiser: Små insekter og edderkopper.
+* **voice/lexicon/landsvale.mp3** Sådan ser den ud: Blåsort ryg, rødbrun strube og lange halespidser. Så stor er den: Cirka 18 centimeter lang med halen. Her lever den: Ved gårde og stalde og over marker og søer. Hvornår du ser den: Fra april til september. Om vinteren er den i Afrika. Den spiser: Insekter, som den fanger i luften.
+* **voice/lexicon/skovskade.mp3** Sådan ser den ud: Lyserødbrun krop med en blå, sort og hvid stribet plet på vingen. Så stor er den: Cirka 35 centimeter lang. Her lever den: Skove og parker med ege. Hvornår du ser den: Hele året. Om efteråret gemmer den agern. Den spiser: Agern, nødder og insekter.
+* **voice/lexicon/tyrkerdue.mp3** Sådan ser den ud: Lys gråbrun due med en smal sort stribe i nakken. Så stor er den: Cirka 32 centimeter lang. Lidt mindre end ringduen. Her lever den: Byer, haver og landsbyer tæt på mennesker. Hvornår du ser den: Hele året. Den spiser: Frø, korn og fuglefoder.
+* **voice/lexicon/graakrage.mp3** Sådan ser den ud: Grå krop og sort hoved, vinger, hale og hals. Så stor er den: Cirka 47 centimeter lang. Her lever den: Marker, kyster, parker og byer i hele landet. Hvornår du ser den: Hele året. Den spiser: Næsten alt, for eksempel orme, insekter, æg og madrester.
+* **voice/lexicon/allike.mp3** Sådan ser den ud: Lille sort krage med grå nakke og lyse, næsten hvide øjne. Så stor er den: Cirka 33 centimeter lang. Den mindste krage i Danmark. Her lever den: Byer, parker, kirketårne og marker, tit i flok. Hvornår du ser den: Hele året. Den spiser: Insekter, orme, frø og madrester.
+* **voice/lexicon/skarv.mp3** Sådan ser den ud: Sort fugl med grønt skær, hvid hage og et krumt næb. Så stor er den: Cirka 90 centimeter lang. Vingerne er op til 1,5 meter brede. Her lever den: Kyster, fjorde og søer. Sidder tit med vingerne slået ud for at tørre dem. Hvornår du ser den: Hele året, flest om sommeren. Den spiser: Fisk, som den dykker efter.
+* **voice/lexicon/haettemaage.mp3** Sådan ser den ud: Hvid måge med lysegrå ryg og rødt næb og røde ben. Om sommeren har den en mørkebrun hætte. Så stor er den: Cirka 37 centimeter lang. Her lever den: Kyster, søer, marker og byer. Hvornår du ser den: Hele året. Hætten ser du fra marts til august. Den spiser: Insekter, orme, små fisk og madrester.
+* **voice/lexicon/svartbag.mp3** Sådan ser den ud: Hvid måge med sort ryg og sorte vinger og et kraftigt gult næb. Så stor er den: Cirka 70 centimeter lang. Danmarks største måge. Her lever den: Ved kysten, på strande, holme og i havne. Hvornår du ser den: Hele året. Den spiser: Fisk, krabber, muslinger og ådsler.
+* **voice/lexicon/sankthansorm.mp3** Sådan ser den ud: Hunnen ligner en brun larve og lyser grønligt om natten. Så stor er den: Cirka 1,5 til 2 centimeter lang. Her lever den: Skovbryn, enge og haver. Hvornår du ser den: I juni og juli på varme nætter. Den spiser: Larverne spiser snegle.
+* **voice/lexicon/ligustersvaermer.mp3** Sådan ser den ud: Stor natsværmer med lyserøde og sorte striber på bagkroppen. Så stor er den: Vingerne er cirka 10 centimeter brede. Her lever den: Haver og skovbryn med syren og liguster. Hvornår du ser den: I juni og juli, om natten. Den spiser: Nektar fra blomster.
+* **voice/lexicon/vildkanin.mp3** Sådan ser den ud: Gråbrun pels, korte ører uden sorte spidser og en hvid halevip. Så stor er den: Cirka 35 til 45 centimeter lang. Her lever den: Klitter, diger og marker, tit i grupper. Hvornår du ser den: Hele året, mest i skumringen. Den spiser: Græs og urter. (MANGLER)
+* **voice/lexicon/daadyr.mp3** Sådan ser den ud: Rødbrun pels med hvide pletter om sommeren. Hannen har et gevir som en skovl. Så stor er den: Cirka 80 til 95 centimeter høj ved skulderen. Her lever den: Skove og dyrehaver. Hvornår du ser den: Hele året. Den spiser: Græs, blade og agern. (MANGLER)
+* **voice/lexicon/dvaergflagermus.mp3** Sådan ser den ud: Lille brun flagermus med mørke vinger. Så stor er den: Kroppen er cirka 4 centimeter, vingerne cirka 20 centimeter brede. Her lever den: Haver, parker og ved huse. Hvornår du ser den: Fra april til oktober, i skumringen. Den spiser: Myg og små insekter. (MANGLER)
+* **voice/lexicon/husmaar.mp3** Sådan ser den ud: Mørkebrun med en hvid plet på struben. Så stor er den: Cirka 45 centimeter lang plus en busket hale. Her lever den: Ved huse og lader og i skove. Hvornår du ser den: Hele året, om natten. Den spiser: Mus, fugle, æg og frugt. (MANGLER)
+* **voice/lexicon/laekat.mp3** Sådan ser den ud: Brun ryg, hvid bug og sort halespids. Om vinteren kan den blive hvid. Så stor er den: Cirka 25 centimeter lang plus halen. Her lever den: Marker, diger og skovbryn. Hvornår du ser den: Hele året. Den spiser: Mus. (MANGLER)
+* **voice/lexicon/hasselmus.mp3** Sådan ser den ud: Lille gyldenbrun mus med store sorte øjne og busket hale. Så stor er den: Cirka 7 centimeter lang plus en lige så lang hale. Her lever den: Krat og skovbryn med hassel, mest på Fyn og Sydsjælland. Hvornår du ser den: Fra maj til oktober, om natten. Den sover hele vinteren. Den spiser: Nødder, bær, blomster og insekter. (MANGLER)
+* **voice/lexicon/citronsommerfugl.mp3** Sådan ser den ud: Hannen er citrongul, hunnen lysegrøn. Vingerne har spidse hjørner. Så stor er den: Vingerne er cirka 5,5 centimeter brede. Her lever den: Skove, haver og skovbryn. Hvornår du ser den: Fra marts. En af de første sommerfugle om foråret. Den spiser: Nektar. (MANGLER)
+* **voice/lexicon/roed_skovmyre.mp3** Sådan ser den ud: Rødbrun og sort myre. Så stor er den: Cirka 5 til 9 millimeter lang. Her lever den: I skove, hvor den bygger store tuer af nåle. Hvornår du ser den: Fra marts til oktober. Den spiser: Insekter og søde dråber fra bladlus. (MANGLER)
+* **voice/lexicon/baenkebider.mp3** Sådan ser den ud: Grå og flad med et skjold i led. Den er et krebsdyr. Så stor er den: Cirka 1 til 1,5 centimeter lang. Her lever den: Under sten, træ og blade i haver. Hvornår du ser den: Hele året. Den spiser: Visne blade og råddent træ. (MANGLER)
+* **voice/lexicon/gedehams.mp3** Sådan ser den ud: Sort og gul stribet hveps. Så stor er den: Cirka 1,5 centimeter lang. Dronningen er større. Her lever den: Haver, skove og ved huse. Hvornår du ser den: Fra maj til oktober, flest i august. Den spiser: Insekter og søde ting. (MANGLER)
+* **voice/lexicon/stor_kaalsommerfugl.mp3** Sådan ser den ud: Hvide vinger med sorte spidser. Så stor er den: Vingerne er cirka 6 centimeter brede. Her lever den: Haver og marker med kål. Hvornår du ser den: Fra maj til september. Den spiser: Nektar. Larverne spiser kål. (MANGLER)
+* **voice/lexicon/oldenborre.mp3** Sådan ser den ud: Rødbrune vinger, sort forkrop og følehorn som små vifter. Så stor er den: Cirka 2,5 til 3 centimeter lang. Her lever den: Skovbryn og haver med løvtræer. Hvornår du ser den: I maj og juni, i skumringen. Den spiser: Blade. Larverne spiser rødder. (MANGLER)
+* **voice/lexicon/oerentvist.mp3** Sådan ser den ud: Brun med en tang bag på kroppen. Så stor er den: Cirka 1,5 centimeter lang. Her lever den: Haver, under sten og i blomster. Hvornår du ser den: Fra foråret til efteråret, mest om natten. Den spiser: Bladlus, planter og frugt. (MANGLER)
+* **voice/lexicon/graat_egern.mp3** Sådan ser den ud: Grå pels, hvid bug og en stor busket hale. Ingen dusker på ørerne. Så stor er den: Cirka 25 centimeter lang plus en hale, der er næsten lige så lang. Her lever den: Kommer fra Nordamerika og lever i skove og parker i for eksempel England. Det findes ikke i Danmark, og det skal det helst blive ved med. Hvornår du ser den: Hele året, om dagen. Den spiser: Nødder, frø, knopper og bark. Det tager også fugleæg. (MANGLER)
+* **voice/lexicon/mink.mp3** Sådan ser den ud: Mørkebrun, næsten sort pels, lang smal krop og korte ben. Tit en hvid plet på hagen. Så stor er den: Cirka 35 til 45 centimeter lang plus halen. Her lever den: Kommer fra Nordamerika. Den er sluppet ud fra minkfarme og lever nu ved åer, søer og kyster. Hvornår du ser den: Hele året, mest i skumringen og om natten. Den spiser: Fisk, fugle, æg, frøer og mus. (MANGLER)
+* **voice/lexicon/maarhund.mp3** Sådan ser den ud: Gråbrun tæt pels og en sort maske om øjnene. Den ligner en vaskebjørn, men halen har ingen striber. Så stor er den: Cirka 55 til 70 centimeter lang plus en kort hale. Her lever den: Kommer fra Østasien. Lever i skove, moser og ved søer, mest i Jylland. Hvornår du ser den: Hele året, mest om natten. Den spiser: Mus, frøer, æg, insekter, bær og affald. (MANGLER)
+* **voice/lexicon/vaskebjoern.mp3** Sådan ser den ud: Grå pels, en sort maske over øjnene og en tyk hale med sorte ringe. Så stor er den: Cirka 40 til 70 centimeter lang plus halen. Her lever den: Kommer fra Nordamerika. Lever i skove ved vand og i byer. Der er kun få i Danmark. Hvornår du ser den: Hele året, om natten. Den spiser: Frøer, fisk, æg, frugt, nødder og affald. (MANGLER)
+* **voice/lexicon/draebersnegl.mp3** Sådan ser den ud: Brun, orange eller rødlig snegl uden hus. Så stor er den: Cirka 7 til 15 centimeter lang. Her lever den: Kommer fra Sydvesteuropa. Lever i haver, skovbryn og grøftekanter. Hvornår du ser den: Fra maj til oktober, især når det er vådt og om natten. Den spiser: Planter i haven, blade, svampe og døde dyr. (MANGLER)
+* **voice/lexicon/harlekinmariehoene.mp3** Sådan ser den ud: Rund bille, der kan være orange, rød eller sort med mange eller få pletter. Så stor er den: Cirka 6 til 8 millimeter lang. Her lever den: Kommer fra Asien. Lever i haver, parker og træer. Om vinteren søger den ind i huse. Hvornår du ser den: Fra april til oktober. Om efteråret ses mange på husmure. Den spiser: Bladlus og andre mariehøners larver. (MANGLER)
+* **voice/lexicon/signalkrebs.mp3** Sådan ser den ud: Brun krebs med store klosakse. Der er en hvid eller blålig plet ved leddet på klosaksen. Så stor er den: Cirka 10 til 15 centimeter lang. Her lever den: Kommer fra Nordamerika. Lever i åer og søer. Den bærer en sygdom, der slår den danske flodkrebs ihjel. Hvornår du ser den: Hele året, mest om natten. Den spiser: Planter, smådyr, snegle og døde fisk. (MANGLER)
+* **voice/lexicon/nilgaas.mp3** Sådan ser den ud: Lysebrun gås med en mørk plet om øjet, lyserøde ben og hvide felter på vingerne. Så stor er den: Cirka 65 til 70 centimeter lang. Her lever den: Kommer fra Afrika. Lever ved søer, på enge og i parker. Hvornår du ser den: Hele året. Den spiser: Græs, blade og frø. (MANGLER)
+* **voice/lexicon/canadagaas.mp3** Sådan ser den ud: Stor brun gås med sort hals og hoved og en hvid stribe på kinden. Så stor er den: Cirka 80 til 110 centimeter lang. Her lever den: Kommer fra Nordamerika. Lever ved søer, fjorde og i parker. Hvornår du ser den: Hele året. Den spiser: Græs, vandplanter og korn. (MANGLER)
+* **voice/lexicon/bisamrotte.mp3** Sådan ser den ud: Mørkebrun pels og en lang, flad hale uden hår. Så stor er den: Cirka 25 til 35 centimeter lang plus halen. Her lever den: Kommer fra Nordamerika. Lever i åer og søer. Der er kun få i Danmark, mest i den sydlige del af Jylland. Hvornår du ser den: Hele året, mest i skumringen. Den spiser: Vandplanter, rødder og lidt muslinger. (MANGLER)
+* **voice/lexicon/sortmundet_kutling.mp3** Sådan ser den ud: Lille grålig fisk med brune pletter, stort hoved og en sort plet på rygfinnen. Så stor er den: Cirka 10 til 20 centimeter lang. Her lever den: Kommer fra Sortehavet. Lever på stenbund langs kysterne, for eksempel i Østersøen. Hvornår du ser den: Hele året. Den spiser: Muslinger, snegle og smådyr. (MANGLER)
+* **voice/lexicon/stillehavsoesters.mp3** Sådan ser den ud: Aflang musling med en ru, bølget skal i grå og hvide farver. Så stor er den: Cirka 10 til 25 centimeter lang. Her lever den: Kommer fra Asien. Lever på lavt vand ved kysterne, for eksempel i Vadehavet og Limfjorden. Hvornår du ser den: Hele året, tydeligst ved lavvande. Den spiser: Den sier små alger fra vandet. (MANGLER)
+* **voice/lexicon/kinesisk_uldhaandskrabbe.mp3** Sådan ser den ud: Brun krabbe med tykke dotter af hår på klosaksene, som uldne vanter. Så stor er den: Skjoldet er cirka 6 til 8 centimeter bredt. Her lever den: Kommer fra Kina. Lever i åer og fjorde og vandrer ud i havet for at få unger. Hvornår du ser den: Hele året. Den spiser: Planter, smådyr, snegle og døde dyr. (MANGLER)
+* **voice/lexicon/amerikansk_ribbegople.mp3** Sådan ser den ud: Gennemsigtig gople formet som en valnød. Den har skinnende rækker i regnbuens farver og brænder ikke. Så stor er den: Cirka 5 til 10 centimeter lang. Her lever den: Kommer fra Amerika. Lever i havet og fjordene, for eksempel i Limfjorden og Østersøen. Hvornår du ser den: Mest om sommeren og efteråret. Den spiser: Dyreplankton og fiskeæg. (MANGLER)
+* **voice/lexicon/asiatisk_gedehams.mp3** Sådan ser den ud: Mørk hveps med en orangegul stribe bagest på kroppen og gule ben. Så stor er den: Cirka 2 til 2,5 centimeter lang. Her lever den: Kommer fra Asien og spreder sig i Europa. Den er kun fundet få gange i Danmark. Hvornår du ser den: Fra foråret til efteråret. Den spiser: Insekter, især honningbier, og søde ting. (MANGLER)
+* **voice/lexicon/skrubbe.mp3** Sådan ser den ud: Flad fisk med brungrå overside og små ru knopper langs siden. Begge øjne sidder på oversiden. Så stor er den: Cirka 20 til 40 centimeter lang. Her lever den: På lavt vand ved kysten, i fjorde og helt ind i åmundinger. Hvornår du ser den: Hele året. Den spiser: Orme, muslinger og små krebsdyr. (MANGLER)
+* **voice/lexicon/pighvar.mp3** Sådan ser den ud: Bred, næsten rund flad fisk. Sandbrun med pletter og små benknuder på oversiden. Så stor er den: Cirka 40 til 80 centimeter lang. Her lever den: På sandbund i havet. Den ligger fladt og gemmer sig. Hvornår du ser den: Hele året. Den spiser: Andre fisk, for eksempel tobis og sild. (MANGLER)
+* **voice/lexicon/tunge.mp3** Sådan ser den ud: Aflang, oval flad fisk med brun overside og et afrundet hoved. En sort plet på brystfinnen. Så stor er den: Cirka 25 til 40 centimeter lang. Her lever den: På sandbund i havet. Om dagen graver den sig ned. Hvornår du ser den: Hele året. Den er mest vågen om natten. Den spiser: Orme, muslinger og små krebsdyr. (MANGLER)
+* **voice/lexicon/ising.mp3** Sådan ser den ud: Lille flad fisk med glat, lysebrun overside. Linjen på siden laver en bue over brystfinnen. Så stor er den: Cirka 20 til 30 centimeter lang. Her lever den: På sandbund i havet. Hvornår du ser den: Hele året. Den spiser: Orme, små krebsdyr og slangestjerner. (MANGLER)
+* **voice/lexicon/kuller.mp3** Sådan ser den ud: Torskefisk med grålilla ryg, en sort linje langs siden og en sort plet over brystfinnen. Så stor er den: Cirka 30 til 60 centimeter lang. Her lever den: I Nordsøen og Skagerrak, tæt ved bunden. Hvornår du ser den: Hele året. Den spiser: Orme, muslinger, snegle og små fisk. (MANGLER)
+* **voice/lexicon/sej.mp3** Sådan ser den ud: Torskefisk med mørk grøngrå ryg, lys bug og en lys linje langs siden. Underkæben stikker lidt frem. Så stor er den: Cirka 50 til 100 centimeter lang. Her lever den: I Nordsøen og Skagerrak. Den svømmer i store stimer. Hvornår du ser den: Hele året. Den spiser: Fisk og krebsdyr. (MANGLER)
+* **voice/lexicon/fjaesing.mp3** Sådan ser den ud: Aflang gulbrun fisk med skrå blålige striber. Den har giftige pigge på ryggen, så gå med badesko. Så stor er den: Cirka 20 til 40 centimeter lang. Her lever den: På sandbund ved stranden. Den graver sig ned, så kun øjnene stikker op. Hvornår du ser den: Om sommeren på lavt vand. Den spiser: Små fisk og rejer. (MANGLER)
+* **voice/lexicon/roed_brandmand.mp3** Sådan ser den ud: Stor vandmand med rødbrun klokke og mange lange tynde fangtråde. Den brænder, så rør den ikke. Så stor er den: Klokken er cirka 30 til 50 centimeter bred. Trådene kan være flere meter lange. Her lever den: I havet. Den driver tit ind mod stranden. Hvornår du ser den: Om sommeren og efteråret. Den spiser: Små dyr i vandet, små fisk og andre vandmænd. (MANGLER)
+* **voice/lexicon/hestereje.mp3** Sådan ser den ud: Lille, næsten gennemsigtig gråbrun reje med små prikker og lange følehorn. Så stor er den: Cirka 5 til 8 centimeter lang. Her lever den: På lavt vand ved stranden. Den graver sig ned i sandet. Hvornår du ser den: Mest om sommeren på lavt vand. Den spiser: Små orme, små krebsdyr og alger. (MANGLER)
+* **voice/lexicon/taskekrabbe.mp3** Sådan ser den ud: Stor rødbrun krabbe. Kanten af skjoldet ligner kanten på en tærte, og klosaksene har sorte spidser. Så stor er den: Skjoldet er cirka 15 til 25 centimeter bredt. Her lever den: På sten og klippebund i Nordsøen, Skagerrak og Kattegat. Hvornår du ser den: Hele året. Den spiser: Muslinger, snegle og krebsdyr. (MANGLER)
+* **voice/lexicon/eremitkrebs.mp3** Sådan ser den ud: Lille krebs med rødlige ben. Den bor i et tomt sneglehus og flytter til et større, når den vokser. Så stor er den: Cirka 3 til 10 centimeter lang. Her lever den: På bunden i havet, også på lavt vand ved stranden. Hvornår du ser den: Hele året. Den spiser: Døde dyr, alger og små dyr. (MANGLER)
+* **voice/lexicon/ulk.mp3** Sådan ser den ud: Brunspættet fisk med stort bredt hoved med pigge og store brystfinner. Så stor er den: Cirka 15 til 30 centimeter lang. Her lever den: Mellem sten og tang ved høfder og moler. Hvornår du ser den: Hele året. Den spiser: Krebsdyr, orme og små fisk. (MANGLER)
+* **voice/lexicon/trepigget_hundestejle.mp3** Sådan ser den ud: Lille fisk med tre pigge på ryggen. Om foråret får hannen rød strube og blå øjne. Så stor er den: Cirka 4 til 8 centimeter lang. Her lever den: I vandløb, søer og langs kysten. Hvornår du ser den: Hele året. Om foråret bygger hannen en rede. Den spiser: Små dyr i vandet. (MANGLER)
+* **voice/lexicon/dompap.mp3** Sådan ser den ud: Hannen har rosenrødt bryst, sort kalot og grå ryg. Hunnen er gråbrun. Så stor er den: Cirka 15 til 17 centimeter lang. Her lever den: I skove, parker og haver. Hvornår du ser den: Hele året. Om vinteren kommer den tit til foderbrættet. Den spiser: Frø, knopper og bær. (MANGLER)
+* **voice/lexicon/skovspurv.mp3** Sådan ser den ud: Lille brun spurv med chokoladebrun isse og en sort plet på den hvide kind. Så stor er den: Cirka 14 centimeter lang. Her lever den: I haver, levende hegn og ved gårde. Hvornår du ser den: Hele året. Den spiser: Frø og insekter. (MANGLER)
+* **voice/lexicon/jernspurv.mp3** Sådan ser den ud: Lille fugl med blygrå hoved og bryst, brunstribet ryg og et tyndt næb. Så stor er den: Cirka 14 centimeter lang. Her lever den: I haver, krat og hække. Den hopper tit rundt på jorden. Hvornår du ser den: Hele året. Den spiser: Insekter, edderkopper og frø. (MANGLER)
+* **voice/lexicon/spaetmejse.mp3** Sådan ser den ud: Blågrå ryg, sort stribe gennem øjet og orangebrun bug. Den kan gå ned ad træstammer med hovedet først. Så stor er den: Cirka 14 centimeter lang. Her lever den: I skove med gamle løvtræer, parker og haver. Hvornår du ser den: Hele året. Den spiser: Insekter, nødder og frø. (MANGLER)
+* **voice/lexicon/gulspurv.mp3** Sådan ser den ud: Hannen har gult hoved og bryst og rødbrun stribet ryg. Så stor er den: Cirka 16 til 17 centimeter lang. Her lever den: Ved marker, levende hegn og skovbryn. Hvornår du ser den: Hele året. Den spiser: Frø og insekter. (MANGLER)
+* **voice/lexicon/ulv.mp3** Sådan ser den ud: Gråbrun pels, lyse kinder, gule øjne og en lang busket hale. Ligner en stor hund. Så stor er den: Cirka 70 til 80 centimeter høj ved skulderen. Her lever den: Ulven er kommet tilbage til Danmark og lever især i Jylland, i skove, heder og plantager. Hvornår du ser den: Hele året. Den er mest vågen i skumringen og om natten. Den spiser: Mest hjorte, men også mindre dyr. (MANGLER)
+* **voice/lexicon/baever.mp3** Sådan ser den ud: Brun pels, store orange fortænder og en bred, flad hale med skæl. Så stor er den: Cirka 80 til 100 centimeter lang plus halen. Her lever den: Ved åer og søer. Den fælder træer og bygger dæmninger og hytter. Den lever bl.a. i Nordjylland og Nordsjælland. Hvornår du ser den: Hele året. Den er mest vågen om aftenen og natten. Den spiser: Bark, grene, blade og vandplanter. (MANGLER)
+* **voice/lexicon/brun_rotte.mp3** Sådan ser den ud: Gråbrun pels, små ører og en tyk hale uden hår. Så stor er den: Cirka 20 til 27 centimeter lang plus halen. Her lever den: Kommer oprindeligt fra Asien. Lever tæt på mennesker, ved gårde, i kloakker og ved vand. Hvornår du ser den: Hele året, mest om natten. Den spiser: Næsten alt, for eksempel korn, madrester og små dyr. (MANGLER)
+* **voice/lexicon/skovflaat.mp3** Sådan ser den ud: Lille rødbrun dyr med otte ben. Den er et spindyr ligesom edderkopper. Tjek huden efter en tur i skoven. Så stor er den: Cirka 1 til 4 millimeter. Når den har suget blod, kan den blive op til 1 centimeter. Her lever den: I højt græs, bregner og skovbund. Hvornår du ser den: Fra forår til efterår. Den spiser: Blod fra dyr og mennesker. (MANGLER)
 
 ## English
 
@@ -702,6 +878,28 @@ Ingen har lyttet filerne igennem endnu.
 * **en/voice/questions/find_kinesisk_uldhaandskrabbe.mp3** Find the Chinese mitten crab.
 * **en/voice/questions/find_amerikansk_ribbegople.mp3** Find the sea walnut.
 * **en/voice/questions/find_asiatisk_gedehams.mp3** Find the Asian hornet.
+* **en/voice/questions/find_skrubbe.mp3** Find the flounder.
+* **en/voice/questions/find_pighvar.mp3** Find the turbot.
+* **en/voice/questions/find_tunge.mp3** Find the common sole.
+* **en/voice/questions/find_ising.mp3** Find the dab.
+* **en/voice/questions/find_kuller.mp3** Find the haddock.
+* **en/voice/questions/find_sej.mp3** Find the saithe.
+* **en/voice/questions/find_fjaesing.mp3** Find the greater weever.
+* **en/voice/questions/find_roed_brandmand.mp3** Find the lion's mane jellyfish.
+* **en/voice/questions/find_hestereje.mp3** Find the brown shrimp.
+* **en/voice/questions/find_taskekrabbe.mp3** Find the edible crab.
+* **en/voice/questions/find_eremitkrebs.mp3** Find the hermit crab.
+* **en/voice/questions/find_ulk.mp3** Find the shorthorn sculpin.
+* **en/voice/questions/find_trepigget_hundestejle.mp3** Find the three-spined stickleback.
+* **en/voice/questions/find_dompap.mp3** Find the bullfinch.
+* **en/voice/questions/find_skovspurv.mp3** Find the tree sparrow.
+* **en/voice/questions/find_jernspurv.mp3** Find the dunnock.
+* **en/voice/questions/find_spaetmejse.mp3** Find the nuthatch.
+* **en/voice/questions/find_gulspurv.mp3** Find the yellowhammer.
+* **en/voice/questions/find_ulv.mp3** Find the wolf.
+* **en/voice/questions/find_baever.mp3** Find the beaver.
+* **en/voice/questions/find_brun_rotte.mp3** Find the brown rat.
+* **en/voice/questions/find_skovflaat.mp3** Find the tick.
 * **en/voice/correct/correct_fasan.mp3** Yes, that's right! It's a pheasant.
 * **en/voice/correct/correct_ringdue.mp3** Yes, that's right! It's a wood pigeon.
 * **en/voice/correct/correct_solsort.mp3** Yes, that's right! It's a blackbird.
@@ -835,6 +1033,28 @@ Ingen har lyttet filerne igennem endnu.
 * **en/voice/correct/correct_kinesisk_uldhaandskrabbe.mp3** Yes, that's right! It's a Chinese mitten crab.
 * **en/voice/correct/correct_amerikansk_ribbegople.mp3** Yes, that's right! It's a sea walnut.
 * **en/voice/correct/correct_asiatisk_gedehams.mp3** Yes, that's right! It's an Asian hornet.
+* **en/voice/correct/correct_skrubbe.mp3** Yes, that's right! It's a flounder.
+* **en/voice/correct/correct_pighvar.mp3** Yes, that's right! It's a turbot.
+* **en/voice/correct/correct_tunge.mp3** Yes, that's right! It's a common sole.
+* **en/voice/correct/correct_ising.mp3** Yes, that's right! It's a dab.
+* **en/voice/correct/correct_kuller.mp3** Yes, that's right! It's a haddock.
+* **en/voice/correct/correct_sej.mp3** Yes, that's right! It's a saithe.
+* **en/voice/correct/correct_fjaesing.mp3** Yes, that's right! It's a greater weever.
+* **en/voice/correct/correct_roed_brandmand.mp3** Yes, that's right! It's a lion's mane jellyfish.
+* **en/voice/correct/correct_hestereje.mp3** Yes, that's right! It's a brown shrimp.
+* **en/voice/correct/correct_taskekrabbe.mp3** Yes, that's right! It's an edible crab.
+* **en/voice/correct/correct_eremitkrebs.mp3** Yes, that's right! It's a hermit crab.
+* **en/voice/correct/correct_ulk.mp3** Yes, that's right! It's a shorthorn sculpin.
+* **en/voice/correct/correct_trepigget_hundestejle.mp3** Yes, that's right! It's a three-spined stickleback.
+* **en/voice/correct/correct_dompap.mp3** Yes, that's right! It's a bullfinch.
+* **en/voice/correct/correct_skovspurv.mp3** Yes, that's right! It's a tree sparrow.
+* **en/voice/correct/correct_jernspurv.mp3** Yes, that's right! It's a dunnock.
+* **en/voice/correct/correct_spaetmejse.mp3** Yes, that's right! It's a nuthatch.
+* **en/voice/correct/correct_gulspurv.mp3** Yes, that's right! It's a yellowhammer.
+* **en/voice/correct/correct_ulv.mp3** Yes, that's right! It's a wolf.
+* **en/voice/correct/correct_baever.mp3** Yes, that's right! It's a beaver.
+* **en/voice/correct/correct_brun_rotte.mp3** Yes, that's right! It's a brown rat.
+* **en/voice/correct/correct_skovflaat.mp3** Yes, that's right! It's a tick.
 * **en/voice/names/fasan.mp3** Pheasant.
 * **en/voice/names/ringdue.mp3** Wood pigeon.
 * **en/voice/names/solsort.mp3** Blackbird.
@@ -968,6 +1188,28 @@ Ingen har lyttet filerne igennem endnu.
 * **en/voice/names/kinesisk_uldhaandskrabbe.mp3** Chinese mitten crab.
 * **en/voice/names/amerikansk_ribbegople.mp3** Sea walnut.
 * **en/voice/names/asiatisk_gedehams.mp3** Asian hornet.
+* **en/voice/names/skrubbe.mp3** Flounder.
+* **en/voice/names/pighvar.mp3** Turbot.
+* **en/voice/names/tunge.mp3** Common sole.
+* **en/voice/names/ising.mp3** Dab.
+* **en/voice/names/kuller.mp3** Haddock.
+* **en/voice/names/sej.mp3** Saithe.
+* **en/voice/names/fjaesing.mp3** Greater weever.
+* **en/voice/names/roed_brandmand.mp3** Lion's mane jellyfish.
+* **en/voice/names/hestereje.mp3** Brown shrimp.
+* **en/voice/names/taskekrabbe.mp3** Edible crab.
+* **en/voice/names/eremitkrebs.mp3** Hermit crab.
+* **en/voice/names/ulk.mp3** Shorthorn sculpin.
+* **en/voice/names/trepigget_hundestejle.mp3** Three-spined stickleback.
+* **en/voice/names/dompap.mp3** Bullfinch.
+* **en/voice/names/skovspurv.mp3** Tree sparrow.
+* **en/voice/names/jernspurv.mp3** Dunnock.
+* **en/voice/names/spaetmejse.mp3** Nuthatch.
+* **en/voice/names/gulspurv.mp3** Yellowhammer.
+* **en/voice/names/ulv.mp3** Wolf.
+* **en/voice/names/baever.mp3** Beaver.
+* **en/voice/names/brun_rotte.mp3** Brown rat.
+* **en/voice/names/skovflaat.mp3** Tick.
 * **en/voice/today/pindsvin.mp3** The hedgehog has thousands of spines on its back. When it gets scared, it rolls up into a prickly ball. It is mostly awake at night and eats beetles, worms and slugs. In winter it sleeps in a nest of dry leaves.
 * **en/voice/today/egern.mp3** The red squirrel can run up and down tree trunks very fast. Its bushy tail helps it keep its balance. In autumn it hides nuts in lots of different places. It forgets some of them, and then new trees can grow.
 * **en/voice/today/raev.mp3** The fox is related to the dog. It has a long bushy tail and pointed ears. A fox can hear a mouse moving under the snow. Then it jumps high into the air and lands nose first.
@@ -1073,6 +1315,49 @@ Ingen har lyttet filerne igennem endnu.
 * **en/voice/lexicon/faar.mp3** What it looks like: Thick wool that is cut every year. How big it is: About 70 centimetres tall at the shoulder. Where it lives: In fields and on dykes, often in a flock. When you can see it: All year. The lambs are born in spring. What it eats: Grass and hay.
 * **en/voice/lexicon/ged.mp3** What it looks like: Small horns, a beard and long narrow pupils. How big it is: About 70 centimetres tall at the shoulder. Where it lives: On farms and in animal parks. When you can see it: All year. What it eats: Leaves, twigs, grass and hay.
 * **en/voice/lexicon/kylling.mp3** What it looks like: Yellow and fluffy with small legs. How big it is: About 6 centimetres tall when it has just hatched. Where it lives: With the hen on the farm. When you can see it: All year, most in spring. What it eats: Chick feed, grain and small insects.
+* **en/voice/lexicon/tyrkerdue.mp3** What it looks like: A pale grey brown dove with a thin black stripe on its neck. How big it is: About 32 centimetres long. A bit smaller than the wood pigeon. Where it lives: Towns, gardens and villages close to people. When you can see it: All year. What it eats: Seeds, grain and bird food. (MANGLER)
+* **en/voice/lexicon/graakrage.mp3** What it looks like: A grey body and a black head, wings, tail and throat. How big it is: About 47 centimetres long. Where it lives: Fields, coasts, parks and towns all over Denmark. When you can see it: All year. What it eats: Almost anything, for example worms, insects, eggs and leftovers. (MANGLER)
+* **en/voice/lexicon/allike.mp3** What it looks like: A small black crow with a grey neck and pale, almost white eyes. How big it is: About 33 centimetres long. The smallest crow in Denmark. Where it lives: Towns, parks, church towers and fields, often in flocks. When you can see it: All year. What it eats: Insects, worms, seeds and leftovers. (MANGLER)
+* **en/voice/lexicon/skarv.mp3** What it looks like: A black bird with a green shine, a white chin and a hooked beak. How big it is: About 90 centimetres long. Its wings are up to 1.5 metres wide. Where it lives: Coasts, fjords and lakes. It often sits with its wings spread out to dry. When you can see it: All year, most in summer. What it eats: Fish, which it dives for. (MANGLER)
+* **en/voice/lexicon/haettemaage.mp3** What it looks like: A white gull with a pale grey back, a red beak and red legs. In summer it has a dark brown hood. How big it is: About 37 centimetres long. Where it lives: Coasts, lakes, fields and towns. When you can see it: All year. You see the hood from March to August. What it eats: Insects, worms, small fish and leftovers. (MANGLER)
+* **en/voice/lexicon/svartbag.mp3** What it looks like: A white gull with a black back, black wings and a strong yellow beak. How big it is: About 70 centimetres long. The biggest gull in Denmark. Where it lives: By the coast, on beaches, islets and in harbours. When you can see it: All year. What it eats: Fish, crabs, mussels and dead animals. (MANGLER)
+* **en/voice/lexicon/graat_egern.mp3** What it looks like: Grey fur, a white belly and a big bushy tail. No tufts on the ears. How big it is: About 25 centimetres long plus a tail that is almost as long. Where it lives: It comes from North America and lives in woods and parks in places like England. It is not found in Denmark, and it is best if it stays that way. When you can see it: All year, in the daytime. What it eats: Nuts, seeds, buds and bark. It also takes bird eggs. (MANGLER)
+* **en/voice/lexicon/mink.mp3** What it looks like: Dark brown, almost black fur, a long thin body and short legs. Often a white spot on the chin. How big it is: About 35 to 45 centimetres long plus the tail. Where it lives: It comes from North America. It escaped from mink farms and now lives by streams, lakes and coasts. When you can see it: All year, mostly at dusk and at night. What it eats: Fish, birds, eggs, frogs and mice. (MANGLER)
+* **en/voice/lexicon/maarhund.mp3** What it looks like: Thick grey-brown fur and a black mask around the eyes. It looks like a raccoon, but its tail has no stripes. How big it is: About 55 to 70 centimetres long plus a short tail. Where it lives: It comes from East Asia. It lives in woods, bogs and by lakes, mostly in Jutland. When you can see it: All year, mostly at night. What it eats: Mice, frogs, eggs, insects, berries and rubbish. (MANGLER)
+* **en/voice/lexicon/vaskebjoern.mp3** What it looks like: Grey fur, a black mask over the eyes and a thick tail with black rings. How big it is: About 40 to 70 centimetres long plus the tail. Where it lives: It comes from North America. It lives in woods near water and in towns. There are only a few in Denmark. When you can see it: All year, at night. What it eats: Frogs, fish, eggs, fruit, nuts and rubbish. (MANGLER)
+* **en/voice/lexicon/draebersnegl.mp3** What it looks like: A brown, orange or reddish slug with no shell. How big it is: About 7 to 15 centimetres long. Where it lives: It comes from south-western Europe. It lives in gardens, at the edge of woods and along ditches. When you can see it: From May to October, especially when it is wet and at night. What it eats: Garden plants, leaves, mushrooms and dead animals. (MANGLER)
+* **en/voice/lexicon/harlekinmariehoene.mp3** What it looks like: A round beetle that can be orange, red or black with many or few spots. How big it is: About 6 to 8 millimetres long. Where it lives: It comes from Asia. It lives in gardens, parks and trees. In winter it creeps into houses. When you can see it: From April to October. In autumn you see many on house walls. What it eats: Aphids and the larvae of other ladybirds. (MANGLER)
+* **en/voice/lexicon/signalkrebs.mp3** What it looks like: A brown crayfish with big claws. There is a white or bluish spot at the joint of the claw. How big it is: About 10 to 15 centimetres long. Where it lives: It comes from North America. It lives in streams and lakes. It carries a disease that kills the native crayfish. When you can see it: All year, mostly at night. What it eats: Plants, small animals, snails and dead fish. (MANGLER)
+* **en/voice/lexicon/nilgaas.mp3** What it looks like: A light brown goose with a dark patch around the eye, pink legs and white patches on the wings. How big it is: About 65 to 70 centimetres long. Where it lives: It comes from Africa. It lives by lakes, in meadows and in parks. When you can see it: All year. What it eats: Grass, leaves and seeds. (MANGLER)
+* **en/voice/lexicon/canadagaas.mp3** What it looks like: A big brown goose with a black neck and head and a white stripe on the cheek. How big it is: About 80 to 110 centimetres long. Where it lives: It comes from North America. It lives by lakes, fjords and in parks. When you can see it: All year. What it eats: Grass, water plants and grain. (MANGLER)
+* **en/voice/lexicon/bisamrotte.mp3** What it looks like: Dark brown fur and a long, flat tail with no hair. How big it is: About 25 to 35 centimetres long plus the tail. Where it lives: It comes from North America. It lives in streams and lakes. There are only a few in Denmark, mostly in southern Jutland. When you can see it: All year, mostly at dusk. What it eats: Water plants, roots and a few mussels. (MANGLER)
+* **en/voice/lexicon/sortmundet_kutling.mp3** What it looks like: A small greyish fish with brown spots, a big head and a black spot on the back fin. How big it is: About 10 to 20 centimetres long. Where it lives: It comes from the Black Sea. It lives on stony ground along the coasts, for example in the Baltic Sea. When you can see it: All year. What it eats: Mussels, snails and small animals. (MANGLER)
+* **en/voice/lexicon/stillehavsoesters.mp3** What it looks like: A long shellfish with a rough, wavy shell in grey and white. How big it is: About 10 to 25 centimetres long. Where it lives: It comes from Asia. It lives in shallow water by the coasts, for example in the Wadden Sea. When you can see it: All year, easiest to see at low tide. What it eats: It filters tiny algae from the water. (MANGLER)
+* **en/voice/lexicon/kinesisk_uldhaandskrabbe.mp3** What it looks like: A brown crab with thick tufts of hair on its claws, like woolly mittens. How big it is: Its shell is about 6 to 8 centimetres wide. Where it lives: It comes from China. It lives in rivers and fjords and walks out to the sea to have young. When you can see it: All year. What it eats: Plants, small animals, snails and dead animals. (MANGLER)
+* **en/voice/lexicon/amerikansk_ribbegople.mp3** What it looks like: A see-through jelly shaped like a walnut. It has shiny rows in rainbow colours and it does not sting. How big it is: About 5 to 10 centimetres long. Where it lives: It comes from America. It lives in the sea and in fjords, for example in the Baltic Sea. When you can see it: Mostly in summer and autumn. What it eats: Plankton and fish eggs. (MANGLER)
+* **en/voice/lexicon/asiatisk_gedehams.mp3** What it looks like: A dark wasp with an orange-yellow stripe at the back of its body and yellow legs. How big it is: About 2 to 2.5 centimetres long. Where it lives: It comes from Asia and is spreading in Europe. It has only been found a few times in Denmark. When you can see it: From spring to autumn. What it eats: Insects, especially honey bees, and sweet things. (MANGLER)
+* **en/voice/lexicon/skrubbe.mp3** What it looks like: A flat fish with a grey-brown upper side and small rough bumps along the side. Both eyes are on the upper side. How big it is: About 20 to 40 centimetres long. Where it lives: In shallow water along the coast, in fjords and right up into river mouths. When you can see it: All year. What it eats: Worms, mussels and small crustaceans. (MANGLER)
+* **en/voice/lexicon/pighvar.mp3** What it looks like: A wide, almost round flat fish. Sandy brown with spots and small bony knobs on the upper side. How big it is: About 40 to 80 centimetres long. Where it lives: On sandy sea floors. It lies flat and hides. When you can see it: All year. What it eats: Other fish, such as sand eels and herring. (MANGLER)
+* **en/voice/lexicon/tunge.mp3** What it looks like: A long, oval flat fish with a brown upper side and a rounded head. A black spot on the side fin. How big it is: About 25 to 40 centimetres long. Where it lives: On sandy sea floors. During the day it buries itself. When you can see it: All year. It is most awake at night. What it eats: Worms, mussels and small crustaceans. (MANGLER)
+* **en/voice/lexicon/ising.mp3** What it looks like: A small flat fish with a smooth, light brown upper side. The line on its side makes a curve above the side fin. How big it is: About 20 to 30 centimetres long. Where it lives: On sandy sea floors. When you can see it: All year. What it eats: Worms, small crustaceans and brittle stars. (MANGLER)
+* **en/voice/lexicon/kuller.mp3** What it looks like: A cod fish with a grey-purple back, a black line along its side and a black spot above the side fin. How big it is: About 30 to 60 centimetres long. Where it lives: In the North Sea and the Skagerrak, close to the bottom. When you can see it: All year. What it eats: Worms, mussels, snails and small fish. (MANGLER)
+* **en/voice/lexicon/sej.mp3** What it looks like: A cod fish with a dark green-grey back, a pale belly and a pale line along its side. The lower jaw sticks out a little. How big it is: About 50 to 100 centimetres long. Where it lives: In the North Sea and the Skagerrak. It swims in big schools. When you can see it: All year. What it eats: Fish and crustaceans. (MANGLER)
+* **en/voice/lexicon/fjaesing.mp3** What it looks like: A long yellow-brown fish with slanted bluish stripes. It has venomous spines on its back, so wear water shoes. How big it is: About 20 to 40 centimetres long. Where it lives: On sandy bottoms near the beach. It buries itself so only its eyes stick up. When you can see it: In summer in shallow water. What it eats: Small fish and shrimps. (MANGLER)
+* **en/voice/lexicon/roed_brandmand.mp3** What it looks like: A big jellyfish with a red-brown bell and lots of long thin tentacles. It stings, so don't touch it. How big it is: The bell is about 30 to 50 centimetres wide. The tentacles can be several metres long. Where it lives: In the sea. It often drifts in towards the beach. When you can see it: In summer and autumn. What it eats: Tiny animals in the water, small fish and other jellyfish. (MANGLER)
+* **en/voice/lexicon/hestereje.mp3** What it looks like: A small, almost see-through grey-brown shrimp with tiny dots and long feelers. How big it is: About 5 to 8 centimetres long. Where it lives: In shallow water near the beach. It buries itself in the sand. When you can see it: Mostly in summer in shallow water. What it eats: Tiny worms, tiny crustaceans and algae. (MANGLER)
+* **en/voice/lexicon/taskekrabbe.mp3** What it looks like: A big red-brown crab. The edge of its shell looks like the edge of a pie, and its claws have black tips. How big it is: The shell is about 15 to 25 centimetres wide. Where it lives: On stony and rocky sea floors in the North Sea, the Skagerrak and the Kattegat. When you can see it: All year. What it eats: Mussels, snails and crustaceans. (MANGLER)
+* **en/voice/lexicon/eremitkrebs.mp3** What it looks like: A small crab with reddish legs. It lives in an empty snail shell and moves to a bigger one as it grows. How big it is: About 3 to 10 centimetres long. Where it lives: On the sea floor, also in shallow water near the beach. When you can see it: All year. What it eats: Dead animals, algae and small animals. (MANGLER)
+* **en/voice/lexicon/ulk.mp3** What it looks like: A brown spotted fish with a big wide spiny head and large side fins. How big it is: About 15 to 30 centimetres long. Where it lives: Among stones and seaweed by piers and breakwaters. When you can see it: All year. What it eats: Crustaceans, worms and small fish. (MANGLER)
+* **en/voice/lexicon/trepigget_hundestejle.mp3** What it looks like: A small fish with three spines on its back. In spring the male gets a red throat and blue eyes. How big it is: About 4 to 8 centimetres long. Where it lives: In streams, lakes and along the coast. When you can see it: All year. In spring the male builds a nest. What it eats: Tiny animals in the water. (MANGLER)
+* **en/voice/lexicon/dompap.mp3** What it looks like: The male has a rosy red breast, a black cap and a grey back. The female is grey-brown. How big it is: About 15 to 17 centimetres long. Where it lives: In woods, parks and gardens. When you can see it: All year. In winter it often visits the bird feeder. What it eats: Seeds, buds and berries. (MANGLER)
+* **en/voice/lexicon/skovspurv.mp3** What it looks like: A small brown sparrow with a chocolate-brown cap and a black spot on its white cheek. How big it is: About 14 centimetres long. Where it lives: In gardens, hedgerows and near farms. When you can see it: All year. What it eats: Seeds and insects. (MANGLER)
+* **en/voice/lexicon/jernspurv.mp3** What it looks like: A small bird with a lead-grey head and breast, a brown streaked back and a thin beak. How big it is: About 14 centimetres long. Where it lives: In gardens, bushes and hedges. It often hops about on the ground. When you can see it: All year. What it eats: Insects, spiders and seeds. (MANGLER)
+* **en/voice/lexicon/spaetmejse.mp3** What it looks like: A blue-grey back, a black stripe through the eye and an orange-brown belly. It can walk down tree trunks head first. How big it is: About 14 centimetres long. Where it lives: In woods with old trees, parks and gardens. When you can see it: All year. What it eats: Insects, nuts and seeds. (MANGLER)
+* **en/voice/lexicon/gulspurv.mp3** What it looks like: The male has a yellow head and breast and a red-brown streaked back. How big it is: About 16 to 17 centimetres long. Where it lives: By fields, hedgerows and woodland edges. When you can see it: All year. What it eats: Seeds and insects. (MANGLER)
+* **en/voice/lexicon/ulv.mp3** What it looks like: Grey-brown fur, pale cheeks, yellow eyes and a long bushy tail. It looks like a big dog. How big it is: About 70 to 80 centimetres tall at the shoulder. Where it lives: The wolf has come back to Denmark and lives mostly in Jutland, in forests, heaths and plantations. When you can see it: All year. It is most awake at dusk and at night. What it eats: Mostly deer, but also smaller animals. (MANGLER)
+* **en/voice/lexicon/baever.mp3** What it looks like: Brown fur, big orange front teeth and a wide, flat scaly tail. How big it is: About 80 to 100 centimetres long plus the tail. Where it lives: By streams and lakes. It cuts down trees and builds dams and lodges. In Denmark it lives in North Jutland and North Zealand, among other places. When you can see it: All year. It is most awake in the evening and at night. What it eats: Bark, twigs, leaves and water plants. (MANGLER)
+* **en/voice/lexicon/brun_rotte.mp3** What it looks like: Grey-brown fur, small ears and a thick hairless tail. How big it is: About 20 to 27 centimetres long plus the tail. Where it lives: It originally comes from Asia. It lives close to people, on farms, in sewers and near water. When you can see it: All year, mostly at night. What it eats: Almost anything, such as grain, leftover food and small animals. (MANGLER)
+* **en/voice/lexicon/skovflaat.mp3** What it looks like: A small red-brown animal with eight legs. It is an arachnid, like spiders. Check your skin after a walk in the woods. How big it is: About 1 to 4 millimetres. After sucking blood it can grow up to 1 centimetres. Where it lives: In tall grass, ferns and on the forest floor. When you can see it: From spring to autumn. What it eats: Blood from animals and people. (MANGLER)
 
 ## Deutsch
 
@@ -1235,6 +1520,28 @@ Ingen har lyttet filerne igennem endnu.
 * **de/voice/questions/find_kinesisk_uldhaandskrabbe.mp3** Finde die Chinesische Wollhandkrabbe.
 * **de/voice/questions/find_amerikansk_ribbegople.mp3** Finde die Meerwalnuss.
 * **de/voice/questions/find_asiatisk_gedehams.mp3** Finde die Asiatische Hornisse.
+* **de/voice/questions/find_skrubbe.mp3** Finde die Flunder.
+* **de/voice/questions/find_pighvar.mp3** Finde den Steinbutt.
+* **de/voice/questions/find_tunge.mp3** Finde die Seezunge.
+* **de/voice/questions/find_ising.mp3** Finde die Kliesche.
+* **de/voice/questions/find_kuller.mp3** Finde den Schellfisch.
+* **de/voice/questions/find_sej.mp3** Finde den Seelachs.
+* **de/voice/questions/find_fjaesing.mp3** Finde das Petermännchen.
+* **de/voice/questions/find_roed_brandmand.mp3** Finde die Feuerqualle.
+* **de/voice/questions/find_hestereje.mp3** Finde die Nordseegarnele.
+* **de/voice/questions/find_taskekrabbe.mp3** Finde den Taschenkrebs.
+* **de/voice/questions/find_eremitkrebs.mp3** Finde den Einsiedlerkrebs.
+* **de/voice/questions/find_ulk.mp3** Finde den Seeskorpion.
+* **de/voice/questions/find_trepigget_hundestejle.mp3** Finde den Dreistachligen Stichling.
+* **de/voice/questions/find_dompap.mp3** Finde den Gimpel.
+* **de/voice/questions/find_skovspurv.mp3** Finde den Feldsperling.
+* **de/voice/questions/find_jernspurv.mp3** Finde die Heckenbraunelle.
+* **de/voice/questions/find_spaetmejse.mp3** Finde den Kleiber.
+* **de/voice/questions/find_gulspurv.mp3** Finde die Goldammer.
+* **de/voice/questions/find_ulv.mp3** Finde den Wolf.
+* **de/voice/questions/find_baever.mp3** Finde den Biber.
+* **de/voice/questions/find_brun_rotte.mp3** Finde die Wanderratte.
+* **de/voice/questions/find_skovflaat.mp3** Finde die Zecke.
 * **de/voice/correct/correct_fasan.mp3** Ja, richtig! Das ist ein Fasan.
 * **de/voice/correct/correct_ringdue.mp3** Ja, richtig! Das ist eine Ringeltaube.
 * **de/voice/correct/correct_solsort.mp3** Ja, richtig! Das ist eine Amsel.
@@ -1368,6 +1675,28 @@ Ingen har lyttet filerne igennem endnu.
 * **de/voice/correct/correct_kinesisk_uldhaandskrabbe.mp3** Ja, richtig! Das ist eine Chinesische Wollhandkrabbe.
 * **de/voice/correct/correct_amerikansk_ribbegople.mp3** Ja, richtig! Das ist eine Meerwalnuss.
 * **de/voice/correct/correct_asiatisk_gedehams.mp3** Ja, richtig! Das ist eine Asiatische Hornisse.
+* **de/voice/correct/correct_skrubbe.mp3** Ja, richtig! Das ist eine Flunder.
+* **de/voice/correct/correct_pighvar.mp3** Ja, richtig! Das ist ein Steinbutt.
+* **de/voice/correct/correct_tunge.mp3** Ja, richtig! Das ist eine Seezunge.
+* **de/voice/correct/correct_ising.mp3** Ja, richtig! Das ist eine Kliesche.
+* **de/voice/correct/correct_kuller.mp3** Ja, richtig! Das ist ein Schellfisch.
+* **de/voice/correct/correct_sej.mp3** Ja, richtig! Das ist ein Seelachs.
+* **de/voice/correct/correct_fjaesing.mp3** Ja, richtig! Das ist ein Petermännchen.
+* **de/voice/correct/correct_roed_brandmand.mp3** Ja, richtig! Das ist eine Feuerqualle.
+* **de/voice/correct/correct_hestereje.mp3** Ja, richtig! Das ist eine Nordseegarnele.
+* **de/voice/correct/correct_taskekrabbe.mp3** Ja, richtig! Das ist ein Taschenkrebs.
+* **de/voice/correct/correct_eremitkrebs.mp3** Ja, richtig! Das ist ein Einsiedlerkrebs.
+* **de/voice/correct/correct_ulk.mp3** Ja, richtig! Das ist ein Seeskorpion.
+* **de/voice/correct/correct_trepigget_hundestejle.mp3** Ja, richtig! Das ist ein Dreistachliger Stichling.
+* **de/voice/correct/correct_dompap.mp3** Ja, richtig! Das ist ein Gimpel.
+* **de/voice/correct/correct_skovspurv.mp3** Ja, richtig! Das ist ein Feldsperling.
+* **de/voice/correct/correct_jernspurv.mp3** Ja, richtig! Das ist eine Heckenbraunelle.
+* **de/voice/correct/correct_spaetmejse.mp3** Ja, richtig! Das ist ein Kleiber.
+* **de/voice/correct/correct_gulspurv.mp3** Ja, richtig! Das ist eine Goldammer.
+* **de/voice/correct/correct_ulv.mp3** Ja, richtig! Das ist ein Wolf.
+* **de/voice/correct/correct_baever.mp3** Ja, richtig! Das ist ein Biber.
+* **de/voice/correct/correct_brun_rotte.mp3** Ja, richtig! Das ist eine Wanderratte.
+* **de/voice/correct/correct_skovflaat.mp3** Ja, richtig! Das ist eine Zecke.
 * **de/voice/names/fasan.mp3** Fasan.
 * **de/voice/names/ringdue.mp3** Ringeltaube.
 * **de/voice/names/solsort.mp3** Amsel.
@@ -1501,6 +1830,28 @@ Ingen har lyttet filerne igennem endnu.
 * **de/voice/names/kinesisk_uldhaandskrabbe.mp3** Chinesische Wollhandkrabbe.
 * **de/voice/names/amerikansk_ribbegople.mp3** Meerwalnuss.
 * **de/voice/names/asiatisk_gedehams.mp3** Asiatische Hornisse.
+* **de/voice/names/skrubbe.mp3** Flunder.
+* **de/voice/names/pighvar.mp3** Steinbutt.
+* **de/voice/names/tunge.mp3** Seezunge.
+* **de/voice/names/ising.mp3** Kliesche.
+* **de/voice/names/kuller.mp3** Schellfisch.
+* **de/voice/names/sej.mp3** Seelachs.
+* **de/voice/names/fjaesing.mp3** Petermännchen.
+* **de/voice/names/roed_brandmand.mp3** Feuerqualle.
+* **de/voice/names/hestereje.mp3** Nordseegarnele.
+* **de/voice/names/taskekrabbe.mp3** Taschenkrebs.
+* **de/voice/names/eremitkrebs.mp3** Einsiedlerkrebs.
+* **de/voice/names/ulk.mp3** Seeskorpion.
+* **de/voice/names/trepigget_hundestejle.mp3** Dreistachliger Stichling.
+* **de/voice/names/dompap.mp3** Gimpel.
+* **de/voice/names/skovspurv.mp3** Feldsperling.
+* **de/voice/names/jernspurv.mp3** Heckenbraunelle.
+* **de/voice/names/spaetmejse.mp3** Kleiber.
+* **de/voice/names/gulspurv.mp3** Goldammer.
+* **de/voice/names/ulv.mp3** Wolf.
+* **de/voice/names/baever.mp3** Biber.
+* **de/voice/names/brun_rotte.mp3** Wanderratte.
+* **de/voice/names/skovflaat.mp3** Zecke.
 * **de/voice/today/pindsvin.mp3** Der Igel hat Tausende Stacheln auf dem Rücken. Wenn er Angst hat, rollt er sich zu einer stacheligen Kugel zusammen. Er ist vor allem nachts wach und frisst Käfer, Würmer und Schnecken. Im Winter schläft er in einem Nest aus trockenen Blättern.
 * **de/voice/today/egern.mp3** Das Eichhörnchen kann blitzschnell Baumstämme hinauf und hinunter laufen. Sein buschiger Schwanz hilft ihm, das Gleichgewicht zu halten. Im Herbst versteckt es Nüsse an vielen verschiedenen Stellen. Manche vergisst es, und dann können neue Bäume wachsen.
 * **de/voice/today/raev.mp3** Der Fuchs ist mit dem Hund verwandt. Er hat einen langen, buschigen Schwanz und spitze Ohren. Ein Fuchs kann eine Maus unter dem Schnee hören. Dann springt er hoch in die Luft und landet mit der Schnauze zuerst.
@@ -1606,3 +1957,46 @@ Ingen har lyttet filerne igennem endnu.
 * **de/voice/lexicon/faar.mp3** So sieht es aus: Dicke Wolle, die jedes Jahr geschoren wird. So groß ist es: Etwa 70 Zentimeter hoch an der Schulter. Hier lebt es: Auf Weiden und Deichen, oft in der Herde. Wann man es sieht: Das ganze Jahr. Die Lämmer kommen im Frühling. Das frisst es: Gras und Heu.
 * **de/voice/lexicon/ged.mp3** So sieht es aus: Kleine Hörner, ein Bart und längliche Pupillen. So groß ist es: Etwa 70 Zentimeter hoch an der Schulter. Hier lebt es: Auf Bauernhöfen und in Tierparks. Wann man es sieht: Das ganze Jahr. Das frisst es: Blätter, Zweige, Gras und Heu.
 * **de/voice/lexicon/kylling.mp3** So sieht es aus: Gelb und flauschig mit kleinen Beinen. So groß ist es: Etwa 6 Zentimeter hoch, wenn es gerade geschlüpft ist. Hier lebt es: Bei der Henne auf dem Hof. Wann man es sieht: Das ganze Jahr, die meisten im Frühling. Das frisst es: Kükenfutter, Körner und kleine Insekten.
+* **de/voice/lexicon/tyrkerdue.mp3** So sieht es aus: Eine hellgraubraune Taube mit einem schmalen schwarzen Streifen im Nacken. So groß ist es: Etwa 32 Zentimeter lang. Etwas kleiner als die Ringeltaube. Hier lebt es: Städte, Gärten und Dörfer nahe bei Menschen. Wann man es sieht: Das ganze Jahr. Das frisst es: Samen, Körner und Vogelfutter. (MANGLER)
+* **de/voice/lexicon/graakrage.mp3** So sieht es aus: Ein grauer Körper und ein schwarzer Kopf, schwarze Flügel, Schwanz und Kehle. So groß ist es: Etwa 47 Zentimeter lang. Hier lebt es: Felder, Küsten, Parks und Städte in ganz Dänemark. Wann man es sieht: Das ganze Jahr. Das frisst es: Fast alles, zum Beispiel Würmer, Insekten, Eier und Essensreste. (MANGLER)
+* **de/voice/lexicon/allike.mp3** So sieht es aus: Eine kleine schwarze Krähe mit grauem Nacken und hellen, fast weißen Augen. So groß ist es: Etwa 33 Zentimeter lang. Die kleinste Krähe in Dänemark. Hier lebt es: Städte, Parks, Kirchtürme und Felder, oft im Schwarm. Wann man es sieht: Das ganze Jahr. Das frisst es: Insekten, Würmer, Samen und Essensreste. (MANGLER)
+* **de/voice/lexicon/skarv.mp3** So sieht es aus: Ein schwarzer Vogel mit grünem Glanz, weißem Kinn und einem Hakenschnabel. So groß ist es: Etwa 90 Zentimeter lang. Die Flügel sind bis zu 1,5 Meter breit. Hier lebt es: Küsten, Förden und Seen. Er sitzt oft mit ausgebreiteten Flügeln da, um sie zu trocknen. Wann man es sieht: Das ganze Jahr, die meisten im Sommer. Das frisst es: Fische, nach denen er taucht. (MANGLER)
+* **de/voice/lexicon/haettemaage.mp3** So sieht es aus: Eine weiße Möwe mit hellgrauem Rücken, rotem Schnabel und roten Beinen. Im Sommer hat sie eine dunkelbraune Kappe. So groß ist es: Etwa 37 Zentimeter lang. Hier lebt es: Küsten, Seen, Felder und Städte. Wann man es sieht: Das ganze Jahr. Die Kappe sieht man von März bis August. Das frisst es: Insekten, Würmer, kleine Fische und Essensreste. (MANGLER)
+* **de/voice/lexicon/svartbag.mp3** So sieht es aus: Eine weiße Möwe mit schwarzem Rücken, schwarzen Flügeln und einem kräftigen gelben Schnabel. So groß ist es: Etwa 70 Zentimeter lang. Die größte Möwe in Dänemark. Hier lebt es: An der Küste, an Stränden, auf Inseln und in Häfen. Wann man es sieht: Das ganze Jahr. Das frisst es: Fische, Krabben, Muscheln und tote Tiere. (MANGLER)
+* **de/voice/lexicon/graat_egern.mp3** So sieht es aus: Graues Fell, ein weißer Bauch und ein großer buschiger Schwanz. Keine Pinsel an den Ohren. So groß ist es: Etwa 25 Zentimeter lang und dazu ein fast genauso langer Schwanz. Hier lebt es: Es kommt aus Nordamerika und lebt in Wäldern und Parks, zum Beispiel in England. In Dänemark gibt es es nicht, und so soll es bleiben. Wann man es sieht: Das ganze Jahr, am Tag. Das frisst es: Nüsse, Samen, Knospen und Rinde. Es nimmt auch Vogeleier. (MANGLER)
+* **de/voice/lexicon/mink.mp3** So sieht es aus: Dunkelbraunes, fast schwarzes Fell, ein langer schlanker Körper und kurze Beine. Oft ein weißer Fleck am Kinn. So groß ist es: Etwa 35 bis 45 Zentimeter lang und dazu der Schwanz. Hier lebt es: Er kommt aus Nordamerika. Er ist aus Pelzfarmen entkommen und lebt jetzt an Bächen, Seen und Küsten. Wann man es sieht: Das ganze Jahr, meist in der Dämmerung und nachts. Das frisst es: Fische, Vögel, Eier, Frösche und Mäuse. (MANGLER)
+* **de/voice/lexicon/maarhund.mp3** So sieht es aus: Dichtes graubraunes Fell und eine schwarze Maske um die Augen. Er sieht aus wie ein Waschbär, aber sein Schwanz hat keine Ringe. So groß ist es: Etwa 55 bis 70 Zentimeter lang und dazu ein kurzer Schwanz. Hier lebt es: Er kommt aus Ostasien. Er lebt in Wäldern, Mooren und an Seen, vor allem in Jütland. Wann man es sieht: Das ganze Jahr, meist nachts. Das frisst es: Mäuse, Frösche, Eier, Insekten, Beeren und Abfall. (MANGLER)
+* **de/voice/lexicon/vaskebjoern.mp3** So sieht es aus: Graues Fell, eine schwarze Maske über den Augen und ein dicker Schwanz mit schwarzen Ringen. So groß ist es: Etwa 40 bis 70 Zentimeter lang und dazu der Schwanz. Hier lebt es: Er kommt aus Nordamerika. Er lebt in Wäldern am Wasser und in Städten. In Dänemark gibt es nur wenige. Wann man es sieht: Das ganze Jahr, nachts. Das frisst es: Frösche, Fische, Eier, Obst, Nüsse und Abfall. (MANGLER)
+* **de/voice/lexicon/draebersnegl.mp3** So sieht es aus: Eine braune, orange oder rötliche Schnecke ohne Haus. So groß ist es: Etwa 7 bis 15 Zentimeter lang. Hier lebt es: Sie kommt aus Südwesteuropa. Sie lebt in Gärten, am Waldrand und an Gräben. Wann man es sieht: Von Mai bis Oktober, vor allem wenn es nass ist und nachts. Das frisst es: Gartenpflanzen, Blätter, Pilze und tote Tiere. (MANGLER)
+* **de/voice/lexicon/harlekinmariehoene.mp3** So sieht es aus: Ein runder Käfer, der orange, rot oder schwarz sein kann, mit vielen oder wenigen Punkten. So groß ist es: Etwa 6 bis 8 Millimeter lang. Hier lebt es: Er kommt aus Asien. Er lebt in Gärten, Parks und Bäumen. Im Winter krabbelt er in Häuser. Wann man es sieht: Von April bis Oktober. Im Herbst sieht man viele an Hauswänden. Das frisst es: Blattläuse und die Larven anderer Marienkäfer. (MANGLER)
+* **de/voice/lexicon/signalkrebs.mp3** So sieht es aus: Ein brauner Krebs mit großen Scheren. Am Gelenk der Schere ist ein weißer oder bläulicher Fleck. So groß ist es: Etwa 10 bis 15 Zentimeter lang. Hier lebt es: Er kommt aus Nordamerika. Er lebt in Bächen und Seen. Er trägt eine Krankheit, an der der heimische Edelkrebs stirbt. Wann man es sieht: Das ganze Jahr, meist nachts. Das frisst es: Pflanzen, kleine Tiere, Schnecken und tote Fische. (MANGLER)
+* **de/voice/lexicon/nilgaas.mp3** So sieht es aus: Eine hellbraune Gans mit einem dunklen Fleck um das Auge, rosa Beinen und weißen Feldern auf den Flügeln. So groß ist es: Etwa 65 bis 70 Zentimeter lang. Hier lebt es: Sie kommt aus Afrika. Sie lebt an Seen, auf Wiesen und in Parks. Wann man es sieht: Das ganze Jahr. Das frisst es: Gras, Blätter und Samen. (MANGLER)
+* **de/voice/lexicon/canadagaas.mp3** So sieht es aus: Eine große braune Gans mit schwarzem Hals und Kopf und einem weißen Streifen an der Wange. So groß ist es: Etwa 80 bis 110 Zentimeter lang. Hier lebt es: Sie kommt aus Nordamerika. Sie lebt an Seen, Förden und in Parks. Wann man es sieht: Das ganze Jahr. Das frisst es: Gras, Wasserpflanzen und Getreide. (MANGLER)
+* **de/voice/lexicon/bisamrotte.mp3** So sieht es aus: Dunkelbraunes Fell und ein langer, flacher Schwanz ohne Haare. So groß ist es: Etwa 25 bis 35 Zentimeter lang und dazu der Schwanz. Hier lebt es: Sie kommt aus Nordamerika. Sie lebt in Bächen und Seen. In Dänemark gibt es nur wenige, vor allem im Süden Jütlands. Wann man es sieht: Das ganze Jahr, meist in der Dämmerung. Das frisst es: Wasserpflanzen, Wurzeln und ein paar Muscheln. (MANGLER)
+* **de/voice/lexicon/sortmundet_kutling.mp3** So sieht es aus: Ein kleiner gräulicher Fisch mit braunen Flecken, einem großen Kopf und einem schwarzen Fleck auf der Rückenflosse. So groß ist es: Etwa 10 bis 20 Zentimeter lang. Hier lebt es: Sie kommt aus dem Schwarzen Meer. Sie lebt auf steinigem Grund an den Küsten, zum Beispiel in der Ostsee. Wann man es sieht: Das ganze Jahr. Das frisst es: Muscheln, Schnecken und kleine Tiere. (MANGLER)
+* **de/voice/lexicon/stillehavsoesters.mp3** So sieht es aus: Eine längliche Muschel mit einer rauen, welligen Schale in Grau und Weiß. So groß ist es: Etwa 10 bis 25 Zentimeter lang. Hier lebt es: Sie kommt aus Asien. Sie lebt im flachen Wasser an den Küsten, zum Beispiel im Wattenmeer. Wann man es sieht: Das ganze Jahr, am besten bei Ebbe zu sehen. Das frisst es: Sie filtert winzige Algen aus dem Wasser. (MANGLER)
+* **de/voice/lexicon/kinesisk_uldhaandskrabbe.mp3** So sieht es aus: Eine braune Krabbe mit dicken Haarbüscheln an den Scheren, wie wollene Handschuhe. So groß ist es: Ihr Panzer ist etwa 6 bis 8 Zentimeter breit. Hier lebt es: Sie kommt aus China. Sie lebt in Flüssen und Förden und wandert ins Meer, um Junge zu bekommen. Wann man es sieht: Das ganze Jahr. Das frisst es: Pflanzen, kleine Tiere, Schnecken und tote Tiere. (MANGLER)
+* **de/voice/lexicon/amerikansk_ribbegople.mp3** So sieht es aus: Eine durchsichtige Qualle, die wie eine Walnuss aussieht. Sie hat schimmernde Reihen in Regenbogenfarben und brennt nicht. So groß ist es: Etwa 5 bis 10 Zentimeter lang. Hier lebt es: Sie kommt aus Amerika. Sie lebt im Meer und in Förden, zum Beispiel in der Ostsee. Wann man es sieht: Vor allem im Sommer und Herbst. Das frisst es: Plankton und Fischeier. (MANGLER)
+* **de/voice/lexicon/asiatisk_gedehams.mp3** So sieht es aus: Eine dunkle Hornisse mit einem orangegelben Streifen hinten am Körper und gelben Beinen. So groß ist es: Etwa 2 bis 2,5 Zentimeter lang. Hier lebt es: Sie kommt aus Asien und breitet sich in Europa aus. In Dänemark wurde sie erst ein paar Mal gefunden. Wann man es sieht: Vom Frühling bis zum Herbst. Das frisst es: Insekten, vor allem Honigbienen, und Süßes. (MANGLER)
+* **de/voice/lexicon/skrubbe.mp3** So sieht es aus: Ein flacher Fisch mit graubrauner Oberseite und kleinen rauen Höckern an der Seite. Beide Augen sitzen oben. So groß ist es: Etwa 20 bis 40 Zentimeter lang. Hier lebt es: Im flachen Wasser an der Küste, in Förden und bis in Flussmündungen. Wann man es sieht: Das ganze Jahr. Das frisst es: Würmer, Muscheln und kleine Krebstiere. (MANGLER)
+* **de/voice/lexicon/pighvar.mp3** So sieht es aus: Ein breiter, fast runder Plattfisch. Sandbraun mit Flecken und kleinen Knochenhöckern auf der Oberseite. So groß ist es: Etwa 40 bis 80 Zentimeter lang. Hier lebt es: Auf Sandboden im Meer. Er liegt flach und versteckt sich. Wann man es sieht: Das ganze Jahr. Das frisst es: Andere Fische, zum Beispiel Sandaale und Heringe. (MANGLER)
+* **de/voice/lexicon/tunge.mp3** So sieht es aus: Ein länglicher, ovaler Plattfisch mit brauner Oberseite und rundem Kopf. Ein schwarzer Fleck auf der Brustflosse. So groß ist es: Etwa 25 bis 40 Zentimeter lang. Hier lebt es: Auf Sandboden im Meer. Am Tag gräbt sie sich ein. Wann man es sieht: Das ganze Jahr. Sie ist vor allem nachts wach. Das frisst es: Würmer, Muscheln und kleine Krebstiere. (MANGLER)
+* **de/voice/lexicon/ising.mp3** So sieht es aus: Ein kleiner Plattfisch mit glatter, hellbrauner Oberseite. Die Linie an der Seite macht einen Bogen über der Brustflosse. So groß ist es: Etwa 20 bis 30 Zentimeter lang. Hier lebt es: Auf Sandboden im Meer. Wann man es sieht: Das ganze Jahr. Das frisst es: Würmer, kleine Krebstiere und Schlangensterne. (MANGLER)
+* **de/voice/lexicon/kuller.mp3** So sieht es aus: Ein Dorschfisch mit grauviolettem Rücken, einer schwarzen Linie an der Seite und einem schwarzen Fleck über der Brustflosse. So groß ist es: Etwa 30 bis 60 Zentimeter lang. Hier lebt es: In der Nordsee und im Skagerrak, nahe am Boden. Wann man es sieht: Das ganze Jahr. Das frisst es: Würmer, Muscheln, Schnecken und kleine Fische. (MANGLER)
+* **de/voice/lexicon/sej.mp3** So sieht es aus: Ein Dorschfisch mit dunkelgrüngrauem Rücken, hellem Bauch und einer hellen Linie an der Seite. Der Unterkiefer steht etwas vor. So groß ist es: Etwa 50 bis 100 Zentimeter lang. Hier lebt es: In der Nordsee und im Skagerrak. Er schwimmt in großen Schwärmen. Wann man es sieht: Das ganze Jahr. Das frisst es: Fische und Krebstiere. (MANGLER)
+* **de/voice/lexicon/fjaesing.mp3** So sieht es aus: Ein länglicher gelbbrauner Fisch mit schrägen bläulichen Streifen. Er hat giftige Stacheln am Rücken, also trag Badeschuhe. So groß ist es: Etwa 20 bis 40 Zentimeter lang. Hier lebt es: Auf Sandboden am Strand. Er gräbt sich ein, nur die Augen schauen heraus. Wann man es sieht: Im Sommer im flachen Wasser. Das frisst es: Kleine Fische und Garnelen. (MANGLER)
+* **de/voice/lexicon/roed_brandmand.mp3** So sieht es aus: Eine große Qualle mit rotbrauner Glocke und vielen langen dünnen Fangfäden. Sie brennt, also fass sie nicht an. So groß ist es: Die Glocke ist etwa 30 bis 50 Zentimeter breit. Die Fäden können mehrere Meter lang sein. Hier lebt es: Im Meer. Sie treibt oft zum Strand. Wann man es sieht: Im Sommer und Herbst. Das frisst es: Winzige Tiere im Wasser, kleine Fische und andere Quallen. (MANGLER)
+* **de/voice/lexicon/hestereje.mp3** So sieht es aus: Eine kleine, fast durchsichtige graubraune Garnele mit kleinen Punkten und langen Fühlern. So groß ist es: Etwa 5 bis 8 Zentimeter lang. Hier lebt es: Im flachen Wasser am Strand. Sie gräbt sich in den Sand ein. Wann man es sieht: Vor allem im Sommer im flachen Wasser. Das frisst es: Winzige Würmer, kleine Krebstiere und Algen. (MANGLER)
+* **de/voice/lexicon/taskekrabbe.mp3** So sieht es aus: Ein großer rotbrauner Krebs. Der Rand des Panzers sieht aus wie der Rand eines Kuchens, und die Scheren haben schwarze Spitzen. So groß ist es: Der Panzer ist etwa 15 bis 25 Zentimeter breit. Hier lebt es: Auf Stein und Felsboden in der Nordsee, im Skagerrak und im Kattegat. Wann man es sieht: Das ganze Jahr. Das frisst es: Muscheln, Schnecken und Krebstiere. (MANGLER)
+* **de/voice/lexicon/eremitkrebs.mp3** So sieht es aus: Ein kleiner Krebs mit rötlichen Beinen. Er wohnt in einem leeren Schneckenhaus und zieht in ein größeres, wenn er wächst. So groß ist es: Etwa 3 bis 10 Zentimeter lang. Hier lebt es: Am Meeresboden, auch im flachen Wasser am Strand. Wann man es sieht: Das ganze Jahr. Das frisst es: Tote Tiere, Algen und kleine Tiere. (MANGLER)
+* **de/voice/lexicon/ulk.mp3** So sieht es aus: Ein braun gefleckter Fisch mit großem breitem Kopf mit Stacheln und großen Brustflossen. So groß ist es: Etwa 15 bis 30 Zentimeter lang. Hier lebt es: Zwischen Steinen und Tang an Molen und Buhnen. Wann man es sieht: Das ganze Jahr. Das frisst es: Krebstiere, Würmer und kleine Fische. (MANGLER)
+* **de/voice/lexicon/trepigget_hundestejle.mp3** So sieht es aus: Ein kleiner Fisch mit drei Stacheln auf dem Rücken. Im Frühling bekommt das Männchen eine rote Kehle und blaue Augen. So groß ist es: Etwa 4 bis 8 Zentimeter lang. Hier lebt es: In Bächen, Seen und an der Küste. Wann man es sieht: Das ganze Jahr. Im Frühling baut das Männchen ein Nest. Das frisst es: Winzige Tiere im Wasser. (MANGLER)
+* **de/voice/lexicon/dompap.mp3** So sieht es aus: Das Männchen hat eine rosarote Brust, eine schwarze Kappe und einen grauen Rücken. Das Weibchen ist graubraun. So groß ist es: Etwa 15 bis 17 Zentimeter lang. Hier lebt es: In Wäldern, Parks und Gärten. Wann man es sieht: Das ganze Jahr. Im Winter kommt er oft ans Futterhaus. Das frisst es: Samen, Knospen und Beeren. (MANGLER)
+* **de/voice/lexicon/skovspurv.mp3** So sieht es aus: Ein kleiner brauner Spatz mit schokoladenbrauner Kappe und einem schwarzen Fleck auf der weißen Wange. So groß ist es: Etwa 14 Zentimeter lang. Hier lebt es: In Gärten, Hecken und an Bauernhöfen. Wann man es sieht: Das ganze Jahr. Das frisst es: Samen und Insekten. (MANGLER)
+* **de/voice/lexicon/jernspurv.mp3** So sieht es aus: Ein kleiner Vogel mit bleigrauem Kopf und grauer Brust, braun gestreiftem Rücken und dünnem Schnabel. So groß ist es: Etwa 14 Zentimeter lang. Hier lebt es: In Gärten, Gebüschen und Hecken. Sie hüpft oft auf dem Boden herum. Wann man es sieht: Das ganze Jahr. Das frisst es: Insekten, Spinnen und Samen. (MANGLER)
+* **de/voice/lexicon/spaetmejse.mp3** So sieht es aus: Blaugrauer Rücken, ein schwarzer Streifen durchs Auge und ein orangebrauner Bauch. Er kann kopfüber Baumstämme hinunterlaufen. So groß ist es: Etwa 14 Zentimeter lang. Hier lebt es: In Wäldern mit alten Laubbäumen, in Parks und Gärten. Wann man es sieht: Das ganze Jahr. Das frisst es: Insekten, Nüsse und Samen. (MANGLER)
+* **de/voice/lexicon/gulspurv.mp3** So sieht es aus: Das Männchen hat einen gelben Kopf und eine gelbe Brust und einen rotbraun gestreiften Rücken. So groß ist es: Etwa 16 bis 17 Zentimeter lang. Hier lebt es: An Feldern, Hecken und Waldrändern. Wann man es sieht: Das ganze Jahr. Das frisst es: Samen und Insekten. (MANGLER)
+* **de/voice/lexicon/ulv.mp3** So sieht es aus: Graubraunes Fell, helle Wangen, gelbe Augen und ein langer buschiger Schwanz. Er sieht aus wie ein großer Hund. So groß ist es: Etwa 70 bis 80 Zentimeter hoch an der Schulter. Hier lebt es: Der Wolf ist nach Dänemark zurückgekehrt und lebt vor allem in Jütland, in Wäldern, Heiden und Forsten. Wann man es sieht: Das ganze Jahr. Er ist vor allem in der Dämmerung und nachts wach. Das frisst es: Vor allem Hirsche, aber auch kleinere Tiere. (MANGLER)
+* **de/voice/lexicon/baever.mp3** So sieht es aus: Braunes Fell, große orange Vorderzähne und ein breiter, flacher Schwanz mit Schuppen. So groß ist es: Etwa 80 bis 100 Zentimeter lang und dazu der Schwanz. Hier lebt es: An Bächen und Seen. Er fällt Bäume und baut Dämme und Burgen. In Dänemark lebt er unter anderem in Nordjütland und Nordseeland. Wann man es sieht: Das ganze Jahr. Er ist vor allem abends und nachts wach. Das frisst es: Rinde, Zweige, Blätter und Wasserpflanzen. (MANGLER)
+* **de/voice/lexicon/brun_rotte.mp3** So sieht es aus: Graubraunes Fell, kleine Ohren und ein dicker Schwanz ohne Haare. So groß ist es: Etwa 20 bis 27 Zentimeter lang und dazu der Schwanz. Hier lebt es: Sie kommt ursprünglich aus Asien. Sie lebt nah bei Menschen, auf Bauernhöfen, in der Kanalisation und am Wasser. Wann man es sieht: Das ganze Jahr, vor allem nachts. Das frisst es: Fast alles, zum Beispiel Getreide, Essensreste und kleine Tiere. (MANGLER)
+* **de/voice/lexicon/skovflaat.mp3** So sieht es aus: Ein kleines rotbraunes Tier mit acht Beinen. Sie ist ein Spinnentier wie Spinnen. Schau nach einem Waldspaziergang auf deine Haut. So groß ist es: Etwa 1 bis 4 Millimeter. Wenn sie Blut gesaugt hat, kann sie bis zu 1 Zentimeter groß werden. Hier lebt es: In hohem Gras, Farn und auf dem Waldboden. Wann man es sieht: Vom Frühling bis zum Herbst. Das frisst es: Blut von Tieren und Menschen. (MANGLER)
