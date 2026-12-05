@@ -1,12 +1,12 @@
 {
   "project": "Kend Dyrene",
-  "version": "0.1 + v0.3 hold2a.zip",
+  "version": "0.1 + v0.3 hold_gemini.zip",
   "status": "v0.1 grundbibliotek med v0.2 delleverancer flettet ind pr. sti",
-  "asset_count_png": 119,
+  "asset_count_png": 208,
   "quality_counts": {
     "pilot_medium_resolution": 4,
     "batch_medium_resolution": 6,
-    "production_candidate": 75,
+    "production_candidate": 164,
     "draft_low_resolution": 4,
     "vector_master": 30
   },
@@ -2303,10 +2303,1336 @@
       "review_status": "visual_candidate_not_zoologically_approved",
       "source": "ChatGPT v0.3 hold2a.zip",
       "runtime": "optimized/animals/farm/kylling_helfigur.webp"
+    },
+    {
+      "path": "02_animals/amphibians_reptiles/skrubtudse_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1042,
+        755
+      ],
+      "transparent": true,
+      "category": "amphibians_reptiles",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/amphibians_reptiles/skrubtudse_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/asiatisk_gedehams_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1400,
+        791
+      ],
+      "transparent": true,
+      "category": "insects",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/insects/asiatisk_gedehams_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/baenkebider_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1410,
+        823
+      ],
+      "transparent": true,
+      "category": "insects",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/insects/baenkebider_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/citronsommerfugl_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        825,
+        744
+      ],
+      "transparent": true,
+      "category": "insects",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/insects/citronsommerfugl_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/draebersnegl_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1404,
+        479
+      ],
+      "transparent": true,
+      "category": "insects",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/insects/draebersnegl_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/gedehams_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1257,
+        765
+      ],
+      "transparent": true,
+      "category": "insects",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/insects/gedehams_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/gul_vandkalv_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1324,
+        817
+      ],
+      "transparent": true,
+      "category": "insects",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/insects/gul_vandkalv_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/harlekinmariehoene_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1235,
+        779
+      ],
+      "transparent": true,
+      "category": "insects",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/insects/harlekinmariehoene_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/ligustersvaermer_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1423,
+        818
+      ],
+      "transparent": true,
+      "category": "insects",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/insects/ligustersvaermer_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/oerentvist_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1387,
+        730
+      ],
+      "transparent": true,
+      "category": "insects",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/insects/oerentvist_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/oldenborre_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1361,
+        735
+      ],
+      "transparent": true,
+      "category": "insects",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/insects/oldenborre_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/roed_skovmyre_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1309,
+        811
+      ],
+      "transparent": true,
+      "category": "insects",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/insects/roed_skovmyre_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/sankthansorm_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1347,
+        538
+      ],
+      "transparent": true,
+      "category": "insects",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/insects/sankthansorm_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/stor_kaalsommerfugl_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1352,
+        830
+      ],
+      "transparent": true,
+      "category": "insects",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/insects/stor_kaalsommerfugl_helfigur.webp"
+    },
+    {
+      "path": "02_animals/insects/stor_kejserguldsmed_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1212,
+        742
+      ],
+      "transparent": true,
+      "category": "insects",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/insects/stor_kejserguldsmed_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/aal_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1392,
+        595
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/aal_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/amerikansk_ribbegople_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        869,
+        792
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/amerikansk_ribbegople_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/blaamusling_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1347,
+        671
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/blaamusling_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/hornfisk_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1426,
+        376
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/hornfisk_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/hummer_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1399,
+        772
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/hummer_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/kinesisk_uldhaandskrabbe_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1417,
+        774
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/kinesisk_uldhaandskrabbe_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/laks_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1398,
+        598
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/laks_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/makrel_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1419,
+        580
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/makrel_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/marsvin_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1366,
+        598
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/marsvin_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/oeregople_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        933,
+        766
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/oeregople_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/roedspaette_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1334,
+        823
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/roedspaette_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/sild_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1393,
+        584
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/sild_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/soestjerne_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        986,
+        782
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/soestjerne_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/sortmundet_kutling_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1392,
+        623
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/sortmundet_kutling_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/stillehavsoesters_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1310,
+        801
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/stillehavsoesters_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/strandkrabbe_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1372,
+        746
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/strandkrabbe_helfigur.webp"
+    },
+    {
+      "path": "02_animals/sea/torsk_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1536,
+        591
+      ],
+      "transparent": true,
+      "category": "sea",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/sea/torsk_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/bisamrotte_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1344,
+        680
+      ],
+      "transparent": true,
+      "category": "mammals",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/mammals/bisamrotte_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/daadyr_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        672,
+        779
+      ],
+      "transparent": true,
+      "category": "mammals",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/mammals/daadyr_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/dvaergflagermus_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1426,
+        773
+      ],
+      "transparent": true,
+      "category": "mammals",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/mammals/dvaergflagermus_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/graat_egern_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1036,
+        789
+      ],
+      "transparent": true,
+      "category": "mammals",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/mammals/graat_egern_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/hasselmus_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1394,
+        737
+      ],
+      "transparent": true,
+      "category": "mammals",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/mammals/hasselmus_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/husmaar_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1355,
+        755
+      ],
+      "transparent": true,
+      "category": "mammals",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/mammals/husmaar_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/laekat_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1397,
+        758
+      ],
+      "transparent": true,
+      "category": "mammals",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/mammals/laekat_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/maarhund_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1388,
+        805
+      ],
+      "transparent": true,
+      "category": "mammals",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/mammals/maarhund_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/mink_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1400,
+        705
+      ],
+      "transparent": true,
+      "category": "mammals",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/mammals/mink_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/vaskebjoern_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1355,
+        809
+      ],
+      "transparent": true,
+      "category": "mammals",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/mammals/vaskebjoern_helfigur.webp"
+    },
+    {
+      "path": "02_animals/mammals/vildkanin_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        705,
+        743
+      ],
+      "transparent": true,
+      "category": "mammals",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip"
+    },
+    {
+      "path": "02_animals/birds/agerhoene_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        804,
+        751
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/agerhoene_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/allike_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1090,
+        825
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/allike_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/bogfinke_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        847,
+        737
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/bogfinke_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/canadagaas_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        803,
+        800
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/canadagaas_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/duehoeg_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        760,
+        773
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/duehoeg_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/fiskeoern_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        708,
+        766
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip"
+    },
+    {
+      "path": "02_animals/birds/gaerdesmutte_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        794,
+        778
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/gaerdesmutte_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/graagaas_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        799,
+        792
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/graagaas_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/graakrage_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1126,
+        827
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/graakrage_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/groenirisk_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        903,
+        746
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/groenirisk_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/haettemaage_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        984,
+        773
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/haettemaage_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/havoern_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        844,
+        795
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/havoern_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/hvid_stork_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        634,
+        783
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/hvid_stork_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/kongeoern_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        703,
+        773
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/kongeoern_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/laerkefalk_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        877,
+        752
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/laerkefalk_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/landsvale_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1124,
+        727
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/landsvale_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/musvaage_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        626,
+        730
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip"
+    },
+    {
+      "path": "02_animals/birds/natugle_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        536,
+        753
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip"
+    },
+    {
+      "path": "02_animals/birds/nilgaas_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        792,
+        794
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/nilgaas_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/roed_glente_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1137,
+        810
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/roed_glente_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/roerhoeg_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        673,
+        754
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip"
+    },
+    {
+      "path": "02_animals/birds/sanglaerke_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        888,
+        780
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/sanglaerke_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/skarv_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        831,
+        767
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/skarv_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/skovhornugle_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        481,
+        748
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip"
+    },
+    {
+      "path": "02_animals/birds/skovskade_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1021,
+        800
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/skovskade_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/sloerugle_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        619,
+        765
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip"
+    },
+    {
+      "path": "02_animals/birds/soelvmaage_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        893,
+        758
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/soelvmaage_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/spurvehoeg_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        665,
+        788
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/spurvehoeg_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/staer_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        870,
+        773
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/staer_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/stor_hornugle_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        500,
+        755
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip"
+    },
+    {
+      "path": "02_animals/birds/svartbag_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1049,
+        817
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/svartbag_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/taarnfalk_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        784,
+        749
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/taarnfalk_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/toppet_lappedykker_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1287,
+        739
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/toppet_lappedykker_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/tyrkerdue_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1062,
+        774
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/tyrkerdue_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/vandrefalk_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        730,
+        778
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/vandrefalk_helfigur.webp"
+    },
+    {
+      "path": "02_animals/birds/vibe_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        784,
+        797
+      ],
+      "transparent": true,
+      "category": "birds",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/birds/vibe_helfigur.webp"
+    },
+    {
+      "path": "02_animals/fish/aborre_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1386,
+        788
+      ],
+      "transparent": true,
+      "category": "fish",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/fish/aborre_helfigur.webp"
+    },
+    {
+      "path": "02_animals/fish/signalkrebs_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        1397,
+        804
+      ],
+      "transparent": true,
+      "category": "fish",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/fish/signalkrebs_helfigur.webp"
+    },
+    {
+      "path": "02_animals/farm/aesel_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        885,
+        816
+      ],
+      "transparent": true,
+      "category": "farm",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/farm/aesel_helfigur.webp"
+    },
+    {
+      "path": "02_animals/farm/and_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        698,
+        762
+      ],
+      "transparent": true,
+      "category": "farm",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip"
+    },
+    {
+      "path": "02_animals/farm/gaas_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        622,
+        797
+      ],
+      "transparent": true,
+      "category": "farm",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/farm/gaas_helfigur.webp"
+    },
+    {
+      "path": "02_animals/farm/hane_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        902,
+        813
+      ],
+      "transparent": true,
+      "category": "farm",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/farm/hane_helfigur.webp"
+    },
+    {
+      "path": "02_animals/farm/kalkun_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        756,
+        805
+      ],
+      "transparent": true,
+      "category": "farm",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/farm/kalkun_helfigur.webp"
+    },
+    {
+      "path": "02_animals/farm/kalv_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        959,
+        789
+      ],
+      "transparent": true,
+      "category": "farm",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/farm/kalv_helfigur.webp"
+    },
+    {
+      "path": "02_animals/farm/kanin_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        799,
+        775
+      ],
+      "transparent": true,
+      "category": "farm",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/farm/kanin_helfigur.webp"
+    },
+    {
+      "path": "02_animals/farm/lam_helfigur.png",
+      "type": "animal",
+      "variant": "helfigur",
+      "quality": "production_candidate",
+      "size_px": [
+        793,
+        750
+      ],
+      "transparent": true,
+      "category": "farm",
+      "review_status": "visual_candidate_not_zoologically_approved",
+      "source": "ChatGPT v0.3 hold_gemini.zip",
+      "runtime": "optimized/animals/farm/lam_helfigur.webp"
     }
   ],
   "v02_delta": {
-    "version": "v0.3 hold2a.zip",
+    "version": "v0.3 hold_gemini.zip",
     "missing_required_paths": [],
     "optional_backgrounds": [],
     "review_notes": []
