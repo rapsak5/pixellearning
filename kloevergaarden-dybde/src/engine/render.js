@@ -40,6 +40,8 @@
      x0 er, hvor billedet starter (0 på centrerede skærme). Siderne dækker hele den logiske bredde */
   function mirrored(ctx, im, x0) {
     const W = KG.W, H = KG.H, iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, sx = iw / W;
+    /* 5/12: et bredt billede (som startbilledet i 2546x1080) dækker hele bredden uden spejling */
+    if (iw / ih > W / H + 0.05 && H * iw / ih >= KG.LW - 1) { const dw = H * iw / ih; ctx.drawImage(im, x0 + W / 2 - dw / 2 - KG.curOX, 0, dw, H); return; }
     ctx.drawImage(im, x0, 0, W, H);
     const left = x0 + KG.curOX, right = KG.LW - (left + W);
     if (left > 0) { const w = Math.min(left, W); ctx.save(); ctx.translate(x0, 0); ctx.scale(-1, 1); ctx.drawImage(im, 0, 0, w * sx, ih, 0, 0, w, H); ctx.restore(); if (left > W) { ctx.fillStyle = '#3f9a45'; ctx.fillRect(x0 - left, 0, left - W, H); } }

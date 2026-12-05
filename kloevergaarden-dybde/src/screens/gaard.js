@@ -708,7 +708,7 @@
     for (let i = 0; i < st.dyr.grise.n; i++) { const x = W.grise.gx + 0.7 + i * 0.8 + Math.sin(t * 0.2 + i) * 0.15, y = W.grise.gy + 1.0 + (i % 2) * 0.6; items.push({ n: 'gris', p: { flip: i % 2 === 1, mudder: i % 2 === 0, nisse: hue }, gx: x, gy: y, k: 0.95 }); }
     bygItems(items, 'skovkanten', t);
     midlerItems(items, 'skovkanten');
-    items.push({ n: 'log', p: {}, gx: W.ved[0], gy: W.ved[1], k: 1.2 }, { n: 'mushroom', p: {}, gx: W.ved[0] + 0.8, gy: W.ved[1] + 0.4 }, { n: 'birdhouse', p: {}, gx: -1.6, gy: 3.6 });
+    items.push({ n: 'log', p: {}, gx: W.ved[0], gy: W.ved[1], k: 1.2 }, { n: 'mushroom', p: {}, gx: W.ved[0] + 0.8, gy: W.ved[1] + 0.4 }, { n: 'birdhouse', p: {}, gx: -0.6, gy: 0.6 });
     /* 0.2c: blomsterne ligger uden for kofolden (gx 4.6 til 9.6) */
     R.plotItems(items, { gx: 10.2, gy: 1.0, w: 1.4, d: 1.4 }, 0.8, 'blomst', 3, false, t, 43);
     { const g = atScreen(-0.7, 760); items.push({ n: 'pond', p: { w: 2, d: 1.5 }, gx: g[0] - 1, gy: g[1] - 0.75, flat: true }); }
@@ -752,7 +752,8 @@
     const st = KG.st, items = [], snow = KG.SNE, KH = 1.5;
     /* alt står på faste pladser på skærmen ved zoom 1, så Gården fylder sin del af kortet */
     const at = (fx, y, w, d) => { const g = atScreen(fx, y); return [g[0] - w / 2, g[1] - d / 2, w, d]; };
-    GD.hus = at(-0.42, 470, 3.4 * KH, 1.8 * KH); GD.lade = at(0.32, 450, 2.2 * KH, 2.5 * KH); GD.soe = at(-0.18, 800, 5.4, 3.6);
+    /* 5/12: stuehus og lade lidt mindre og længere fra hinanden (Kaspers ønske) */
+    GD.hus = at(-0.47, 480, 3.4 * KH, 1.8 * KH); GD.lade = at(0.38, 450, 2.2 * KH, 2.5 * KH); GD.soe = at(-0.18, 800, 5.4, 3.6);
     sideTrees(items, 51, snow);
     items.push({ n: 'house', p: { snow, lit: snow }, gx: GD.hus[0], gy: GD.hus[1], k: KH }, { n: 'barn', p: { snow, lit: false }, gx: GD.lade[0], gy: GD.lade[1], k: KH });
     items.push({ n: 'pond', p: { w: GD.soe[2], d: GD.soe[3], snow }, gx: GD.soe[0], gy: GD.soe[1], flat: true });
@@ -760,8 +761,8 @@
     if (!snow) for (let i = 0; i < 3; i++) { const a = t * 0.08 + i * 2.1, q = G.rap > 0 ? Math.sin(t * 30) * 0.05 : 0; items.push({ n: 'duck', p: { flip: Math.cos(a) < 0, seed: i, nisse: KG.XMAS }, gx: GD.soe[0] + GD.soe[2] / 2 + Math.cos(a) * GD.soe[2] * 0.2 + q, gy: GD.soe[1] + GD.soe[3] / 2 + Math.sin(a) * GD.soe[3] * 0.18, k: 0.45 }); }
     const put = (n, p, fx, y, k) => { const g = atScreen(fx, y); items.push({ n, p, gx: g[0], gy: g[1], k: k || 1 }); };
     /* siloen ved laden, værkstedet og bageriet (v0.12) */
-    { const g = atScreen(0.66, 560); KG.BYG_PLADS.silo = ['gaarden', g[0], g[1], 1.4, false]; }
-    { const g = atScreen(-0.74, 790); KG.BYG_PLADS.bageri = ['gaarden', g[0], g[1], 1.4]; }
+    { const g = atScreen(0.7, 560); KG.BYG_PLADS.silo = ['gaarden', g[0], g[1], 1.4, false]; }
+    { const g = atScreen(-0.8, 850); KG.BYG_PLADS.bageri = ['gaarden', g[0], g[1], 1.4]; }
     { const g = atScreen(0.52, 860); GD.vaerk = [g[0], g[1]]; items.push({ n: 'bygning', p: { kind: 'vaerksted' }, gx: g[0], gy: g[1], k: 1.4 }); }
     bygItems(items, 'gaarden', t);
     put('haybale', {}, 0.84, 700, 1.1); put('haybale', {}, 0.9, 740, 1.1);
