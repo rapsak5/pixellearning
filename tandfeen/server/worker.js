@@ -36,12 +36,12 @@ const LIMITS = {
   bad: { max: 3000, antal: 40, sek: 45 },
   vaerelse: { max: 7200, antal: 116, sek: 105 },
   tage: { max: 5000, antal: 36, sek: 100 },
-  gaden: { max: 7200, antal: 105, sek: 93 },
-  parken: { max: 10100, antal: 84, sek: 90 },
-  havnen: { max: 7500, antal: 106, sek: 86 },
-  slikskov: { max: 10400, antal: 109, sek: 94 },
-  sodavand: { max: 5500, antal: 42, sek: 80 },
-  slot: { max: 11900, antal: 172, sek: 101 }
+  gaden: { max: 10400, antal: 152, sek: 104 },
+  parken: { max: 15600, antal: 109, sek: 99 },
+  havnen: { max: 10100, antal: 130, sek: 90 },
+  slikskov: { max: 11100, antal: 73, sek: 75 },
+  sodavand: { max: 6900, antal: 36, sek: 76 },
+  slot: { max: 10800, antal: 118, sek: 82 }
 };
 const MIN_SHARE = 0.8;
 const RUN_TTL = 2 * 3600 * 1000;

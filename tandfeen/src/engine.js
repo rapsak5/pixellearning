@@ -10,6 +10,7 @@
      Fuld måler: et tap børster alle farer foran feen væk, og måleren tømmes.
      Fare koster et hjerte. Tre hjerter. Nul hjerter: PRØV IGEN fra sidste checkpoint.
      Efter to forsøg samme sted udgår hver anden fare, efter fire udgår alle til næste checkpoint.
+     v1.4: de svære baner hjælper senere (level.hjaelp, fx [4,7]).
      Quiz: rigtigt svar giver et ekstra hjerte (højst fem) og 100 point. Forkert koster intet.
      Stjerner: gennemført, mission klaret, højst ét hjerte mistet.
    ============================================================ */
@@ -68,7 +69,7 @@ function spawn(s){const x=SPAWN_X-(g.dist-s.at);let o=null;
  if(s.k==='tand')o=mkItem('tand','tand',s.lane,x);
  else if(s.k==='brush')o=mkItem('brush',s.s,s.lane,x);
  else if(s.k==='glimt')o=mkItem('glimt',s.pink?'glimtP':'glimt',s.lane,x);
- else if(s.k==='haz'){if(g.cp.tries>=4||(g.cp.tries>=2&&(g.easyN++%2)))return;   /* hjælp: efter to forsøg samme sted udgår hver anden fare, efter fire udgår alle til næste checkpoint */
+ else if(s.k==='haz'){const hj=g.L.hjaelp||[2,4];if(g.cp.tries>=hj[1]||(g.cp.tries>=hj[0]&&(g.easyN++%2)))return;   /* hjælp: efter to forsøg samme sted udgår hver anden fare, efter fire udgår alle til næste checkpoint */
   o=s.barrier?mkBarrier(s.type,s.top,s.lanes,x):mkHaz(s.type,s.lane,x,s.vx)}
  else if(s.k==='trap')o=mkTrap(s.lane,x);
  else if(s.k==='key')o=mkItem('key',s.s||'noegle',s.lane,x);

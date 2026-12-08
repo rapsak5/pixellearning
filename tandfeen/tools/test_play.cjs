@@ -12,15 +12,16 @@
      BOT=none ...       robotten styrer ikke og rører ikke børstelegen (tester at man ikke kan sidde fast).
                         Øvebanen kræver styring og køres normalt. Quizzen besvares.
      VERBOSE=1 ...      viser hvor hjerter blev mistet
+     REACT=0.8 ...      robottens reaktionstid på alle baner (ellers 0,45 på bane 1 til 3, 0,35 på 4 til 6 og 0,25 på 7 til 9)
 */
 const { SHOTS, serve, launch, fs, path } = require('./testlib.cjs');
 const STEMME = require('./stemme_hook.cjs'), stemmeLog = {};
 
 /* Køres inde på siden. Stepper spillet med fast tidsskridt, til 'until' er nået:
    'early' (9 sek. inde), 'mid' (halvvejs), 'boss' (bossen er startet), 'leg' (børstelegen er i gang) eller 'result'. */
-function simulate(level, until, maxSec, mode) {
+function simulate(level, until, maxSec, mode, react) {
   const o = window.__tand, DT = 1 / 60;
-  const REACT = 0.45;          // sekunder mellem to skift (et barns reaktion og finger)
+  const REACT = react || 0.45; // sekunder mellem to skift (reaktion og finger). 0.45 er et barn, 0.3 en hurtig voksen
   const SLOT = 0.1, HORIZON = 34;
   let bot = window.__bot;
   if (!bot || bot.level !== level) {
@@ -118,6 +119,9 @@ function simulate(level, until, maxSec, mode) {
   const hasBoss = await page.evaluate(() => window.__tand.levels.map((l) => !!l.boss));
   const only = process.env.ONLY ? process.env.ONLY.split(',').map((n) => +n - 1) : names.map((_, i) => i);
   const MODE = process.env.BOT || 'smart';
+  /* Sværhedstrappen (v1.4): robotten på bane 1 til 3 reagerer som et barn (0,45 sek.), på bane 4 til 6 som et stort barn (0,35)
+     og på bane 7 til 9 som en hurtig voksen (0,25). REACT=0.8 tvinger samme reaktionstid på alle baner. */
+  const REACT = names.map((_, i) => +process.env.REACT || (i < 3 ? 0.45 : i < 6 ? 0.35 : 0.25));
   if (MODE === 'none') console.log('robotten styrer ikke: tester at ingen bane og ingen børsteleg kan gå i stå');
   let failed = 0, sumStars = 0, sumLost = 0;
   for (const li of only) {
@@ -125,7 +129,7 @@ function simulate(level, until, maxSec, mode) {
     let r;
     for (const until of ['early', 'mid', 'boss', 'leg', 'result']) {
       if (until === 'boss' && !hasBoss[li]) continue;
-      r = await page.evaluate(simulate, li, until, until === 'result' ? 900 : 500, MODE);
+      r = await page.evaluate(simulate, li, until, until === 'result' ? 900 : 500, MODE, REACT[li]);
       if (MODE === 'none' && until !== 'result') { if (r.done) break; continue; }
       await page.screenshot({ path: path.join(SHOTS, `play_${tag}_${until}.png`) });
       if (r.done) { if (until !== 'result') await page.screenshot({ path: path.join(SHOTS, `play_${tag}_result.png`) }); break; }

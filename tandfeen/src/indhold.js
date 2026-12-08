@@ -19,6 +19,13 @@
    lex.dk: Tandbørstning (to minutter), Emalje, Elefant og Narhval.
    De officielle kostråd (Fødevarestyrelsen, borger.dk): Sluk tørsten i vand.
    Kommunal tandpleje (Hjørring, Tandplejen: drikke, 2021): sodavand har både sukker og syre.
+   MADPAKKEN (v1.4, tjekket 8/12 2026): figenstænger og søde kiks er farer i Parken (bane 5) og i Tandslottet (bane 9).
+     Tandlægeforeningen (formand Susanne Kleist, gengivet på kemifokus.dk): en figenstang uden tilsat sukker er næsten
+     50 % sukkerarter, den klistrer til tænderne, og sukkeret fra figenstangen eller chokoladekiksen sidder på tænderne
+     til tandbørstningen om aftenen. madensverden.dk: figenstænger har 57 til 59 g sukker pr. 100 g.
+     Kilden er ikke Tandlægeforeningens egen side, så det står som spørgsmål til kunden i SPOERGSMAAL.md.
+     Parkens Vidste du er derfor den om slik og kiks fra sundhed.dk (byttet med Slikskovens om elefanten).
+     Ingen nye replikker: Parkens oplæsning er den samme som i v1.3.
    ============================================================ */
 window.TF_INDHOLD={
  /* de fire feer. navn vises og læses op. om er en kort linje på kortet (højst 18 tegn) */
@@ -135,11 +142,11 @@ window.TF_INDHOLD={
     a:[{n:'KUN MORGEN',s:'qSol'},{n:'MORGEN+AFTEN',s:'qSolMaane'}],ok:1,
     fact:'VI BØRSTER TÆNDER TO GANGE OM DAGEN: MORGEN OG AFTEN.',kilde:'Tandlægeforeningen og sundhed.dk: børst to gange dagligt, morgen og aften',
     sayOk:'Rigtigt! Vi børster tænder både morgen og aften. Du får et ekstra hjerte.',sayNo:'Ikke helt. Vi børster tænder både morgen og aften.'}},
-  parken:{name:'PARKEN',d:'NOGLE TÆNDER SIDDER FAST I KLISTRET SLIK. GØR DEM FRI.',
+  parken:{name:'PARKEN',d:'NOGEN HAR GLEMT MADPAKKEN. FLYV UDENOM FIGENSTÆNGER OG SØDE KIKS.',
    say:'Nogle tænder sidder fast i klistret slik. Flyv ind i dem og gør dem fri.',
    mission:{text:'BEFRI DE KLISTREDE TÆNDER',say:'Flyv ind i de klistrede tænder. Så gør feen dem fri.'},
-   did:'ELEFANTENS LANGE STØDTÆNDER ER FAKTISK TO STORE FORTÆNDER.',didSay:'Elefantens lange stødtænder er faktisk to store fortænder.',
-   kilde:'lex.dk, Elefanter: stødtænderne er fortænder',
+   did:'SLIK OG KIKS SIDDER LÆNGE PÅ TÆNDERNE. SÅ HAR BAKTERIERNE GOD TID.',didSay:'Slik og kiks sidder længe på tænderne. Så har bakterierne god tid.',
+   kilde:'sundhed.dk, Barnets første tænder: slik og kiks sidder længe i tænderne',
    quiz:{q:'HVAD KAN BAKTERIERNE BEDST LIDE?',say:'Quizboblen! Hvad kan bakterierne bedst lide? Gulerod, vand eller slik? Tryk på et billede.',
     a:[{n:'GULEROD',s:'qGulerod'},{n:'VAND',s:'qVand'},{n:'SLIK',s:'bolsje'}],ok:2,
     fact:'BAKTERIERNE LAVER SYRE AF SUKKER. SYREN KAN LAVE HULLER I TÆNDERNE.',kilde:'sundhed.dk, Barnets første tænder og Caries hos børn: bakterier omdanner sukker til syre, der kan give huller',
@@ -154,16 +161,16 @@ window.TF_INDHOLD={
     a:[{n:'MÅGE',s:'qMaage'},{n:'KRABBE',s:'qKrabbe'},{n:'NARHVAL',s:'qNarhval'}],ok:2,
     fact:'NARHVALENS LANGE STØDTAND ER EN RIGTIG TAND.',kilde:'lex.dk, Narhval: stødtanden er en tand',
     sayOk:'Rigtigt! Narhvalens lange stødtand er en rigtig tand. Du får et ekstra hjerte.',sayNo:'Ikke helt. Det er narhvalen. Dens lange stødtand er en rigtig tand.'}},
-  slikskov:{name:'SLIKSKOVEN',d:'FEERNES LAND. GØR TÆNDERNE FRI AF DET KLISTREDE SLIK.',
+  slikskov:{name:'SLIKSKOVEN',d:'SVÆR BANE. GØR TÆNDERNE FRI AF DET KLISTREDE SLIK.',
    say:'Velkommen til Slikskoven. Her er der klistret slik overalt.',
    mission:{text:'BEFRI DE KLISTREDE TÆNDER',say:'Flyv ind i de klistrede tænder og gør dem fri. Pas på slikkepinde og karameller.'},
-   did:'SLIK OG KIKS SIDDER LÆNGE PÅ TÆNDERNE. SÅ HAR BAKTERIERNE GOD TID.',didSay:'Slik og kiks sidder længe på tænderne. Så har bakterierne god tid.',
-   kilde:'sundhed.dk, Barnets første tænder: slik og kiks sidder længe i tænderne',
+   did:'ELEFANTENS LANGE STØDTÆNDER ER FAKTISK TO STORE FORTÆNDER.',didSay:'Elefantens lange stødtænder er faktisk to store fortænder.',
+   kilde:'lex.dk, Elefanter: stødtænderne er fortænder',
    quiz:{q:'HVOR MEGET TANDPASTA SKAL DER PÅ?',say:'Quizboblen! Hvor meget tandpasta skal der på børsten? En lille klat eller en kæmpe klat? Tryk på et billede.',
     a:[{n:'LILLE KLAT',s:'qKlat'},{n:'KÆMPE KLAT',s:'qMeget'}],ok:0,
     fact:'EN LILLE KLAT ER NOK. SÅ STOR SOM DIN LILLEFINGERNEGL.',kilde:'Aarhus Universitet, IOOS 2025, og sundhed.dk: en klat på størrelse med barnets lillefingernegl',
     sayOk:'Rigtigt! En lille klat er nok. Så stor som din lillefingernegl. Du får et ekstra hjerte.',sayNo:'Ikke helt. En lille klat er nok. Så stor som din lillefingernegl.'}},
-  sodavand:{name:'SODAVANDSSØEN',d:'BOBLERNE DRIVER OVER SØEN. BØRST DEM VÆK.',
+  sodavand:{name:'SODAVANDSSØEN',d:'SVÆR BANE. BOBLERNE DRIVER HURTIGT OVER SØEN.',
    say:'Sodavandssøen bobler. Hold øje med de store bobler.',
    mission:{text:'BØRST BOBLERNE VÆK',say:'Saml tandbørster og tandpasta. Tryk, når måleren er fuld, og børst boblerne væk.'},
    did:'SODAVAND HAR BÅDE SUKKER OG SYRE. BEGGE DELE ER HÅRDE VED TÆNDERNE.',didSay:'Sodavand har både sukker og syre. Begge dele er hårde ved tænderne.',
@@ -172,7 +179,7 @@ window.TF_INDHOLD={
     a:[{n:'SODAVAND',s:'qSodavand'},{n:'VAND',s:'qVand'}],ok:1,
     fact:'VAND ER DET BEDSTE, NÅR DU ER TØRSTIG.',kilde:'De officielle kostråd (Fødevarestyrelsen, borger.dk): Sluk tørsten i vand',
     sayOk:'Rigtigt! Vand er det bedste, når du er tørstig. Du får et ekstra hjerte.',sayNo:'Ikke helt. Vand er det bedste, når du er tørstig.'}},
-  slot:{name:'TANDSLOTTET',d:'SAML DE GYLDNE NØGLER, OG BRING TÆNDERNE HJEM.',
+  slot:{name:'TANDSLOTTET',d:'DEN SVÆRESTE BANE. SAML NØGLERNE, OG BRING TÆNDERNE HJEM.',
    say:'Der er Tandslottet! Nu skal tænderne hjem.',
    mission:{text:'SAML MÆLKETÆNDERNE',say:'Saml de sidste mælketænder på vejen til slottet.'},
    boss:{name:'SLOTTETS PORT',say:'Porten er låst! Saml de gyldne nøgler.',winTxt:'PORTEN ER ÅBEN!',winSay:'Porten er åben! Nu er alle tænderne hjemme.'},

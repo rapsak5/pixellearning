@@ -88,7 +88,9 @@ const check = (name, ok, extra = '') => { console.log(`${ok ? 'ok  ' : 'FEJL'} $
   check('navnet, barnet har skrevet, læses aldrig op', await G(page, "!sagt.some(s=>/kaj/i.test(s))"));
   await shot(page, 'map');
   await tap(page, 180, 208);
-  check('en låst bane kan ikke startes', (await scr(page)) === 'map' && (await G(page, 'st.sel')) === 2);
+  check('alle baner er åbne: bane 3 starter uden at bane 1 og 2 er klaret', (await waitScr(page, 'play')) && (await G(page, 'g.li===2&&!g.tut')));
+  await page.evaluate(() => window.OD.go('map'));
+  check('tilbage til kortet', await waitScr(page, 'map'));
   await tap(page, 60, 208);
   check('tryk på bane 1 starter øvebanen', (await waitScr(page, 'play')) && (await G(page, 'g.li===0&&!!g.tut')));
   await page.waitForFunction(() => window.__tand.g.tut.name === 'move', { timeout: 8000 });

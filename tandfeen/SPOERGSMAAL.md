@@ -22,6 +22,13 @@ Fra grafik og indhold (Opus). Alle fakta i spillet har en kilde i `src/indhold.j
 13. Bakterierne er grønne og lilla med store øjne og et drillesygt smil. Kæmpebakterien i Havnen bliver mindre, når man samler tandbørster og tandpasta. Er tonen rigtig for jer?
 14. Farver: spillet bruger natblå, creme, guld, blå (#5E70F6), rosa og mint. Farverne er et bud. Har I en designmanual, vi skal følge?
 
+Fra v1.4 (8/12 2026, madpakken og sværhedsgraden):
+
+15. Parken (bane 5) er en madpakkebane, hvor feen flyver udenom figenstænger og søde kiks. De kommer igen i Tandslottet (bane 9). Er det i orden at vise figenstænger og kiks som noget, tænderne skal passe på, ligesom slik?
+16. Vi vil gerne skrive "En figenstang er næsten halvt sukker. Og den klistrer til tænderne." Kilden er Tandlægeforeningens formand, gengivet på kemifokus.dk (næsten 50 % sukkerarter i en figenstang uden tilsat sukker), og madensverden.dk (57 til 59 g sukker pr. 100 g). Vi har ikke læst det på Tandlægeforeningens egen side. Kan I bekræfte tallet og formuleringen? Indtil da siger spillet kun "Slik og kiks sidder længe på tænderne" (sundhed.dk).
+17. Skal der flere ting fra madpakken med, fx rosiner, myslibarer, frugtyoghurt eller juice? De er ikke med nu, fordi vi ikke har en kilde, vi kan stå inde for.
+18. Bane 7 til 9 er gjort meget svære, til store børn og voksne. De mindste kan stadig gennemføre, fordi farerne bliver færre efter flere forsøg samme sted. Passer det til jeres venteværelse, eller skal alle ni baner være lette?
+
 ## Til Fable (ønsker til motoren fra Opus)
 
 Ingen. Grafikken passer i de pladser, kontrakten beskriver.

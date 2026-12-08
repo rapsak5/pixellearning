@@ -13,7 +13,7 @@
      a  tand, der sidder fast i klister. Flyv ind i den for at befri den
      k  nøgleting (banens key, fx gyldne nøgler)
      q  quizboble
-     x y z  banens tre faretyper (level.haz.x, .y, .z)
+     x y z  banens tre faretyper (level.haz.x, .y, .z). En liste af typer giver en tilfældig af dem
      N  barriere (level.haz.N). Sæt N i de højder, der spærres.
         Skal røre top eller bund: N i midten alene bliver til midt+bund.
    Tegn, banen ikke har noget til, bliver til tomme felter.
@@ -23,7 +23,7 @@
 (()=>{'use strict';
 const OD=window.OD,{rng,clamp}=OD;
 const COL=16,START=380,OX=92,SPAWN_X=336,LEAD=SPAWN_X-OX,CPGAP=12;
-const NEED=.6;       /* sekunder til ét skift af højde: reaktion og flyvetur. v1.3: .6 (før .8) for et hurtigere spil */
+const NEED=.6;       /* sekunder til ét skift af højde: reaktion og flyvetur. v1.3: .6 (før .8). v1.4: banen kan sætte sin egen med level.need */
 const BLOCK=40;      /* pixels en fare fylder omkring feen, mens den passerer */
 
 /* ---------- faretyper ----------
@@ -38,7 +38,11 @@ const HAZ=OD.HAZ={
  vingummi:{spr:'vingummi',move:'bob'},
  boble:{spr:'boble',vx:14,move:'bob'},
  bobleStor:{spr:'bobleStor',vx:26},
- stang:{barrier:'stang'}
+ stang:{barrier:'stang'},
+ /* madpakken (v1.4): figenstænger og søde kiks. Kiksestablen er en barriere som slikstangen */
+ figenstang:{spr:'figenstang'},
+ kiks:{spr:'kiks',move:'bob'},
+ kiksestabel:{barrier:'kiksestabel'}
 };
 OD.defHazard=(name,def)=>{HAZ[name]=def};
 
@@ -54,7 +58,12 @@ const POOLS=OD.POOLS={
       'x..t..x|.......|..t..t.','N...tt|...t..|......','t.x.t.|......|.y....'],
  hard:['x......|...tt..|......y','N.....|N..t..|..tt..','x...x..|..t....|tt.....','t.t.t.t|x......|.b.s.b.','N......|..tt...|......N',
        'z..a...|.......|..ss..x','x..b..y|.......|..t....','y.....|..tt..|x.....','k..x..|...k..|z....k','x....y..|.....b..|..tt....',
-       'x...t...x|..t...t..|t...x...t','N...N...|..t...t.|.t...t..','x.x.x.x|.......|.t.t.t.','tt.x.tt|.......|y..tt..','N.....N.....|...tt.....tt|.ss...ss....']
+       'x...t...x|..t...t..|t...x...t','N...N...|..t...t.|.t...t..','x.x.x.x|.......|.t.t.t.','tt.x.tt|.......|y..tt..','N.....N.....|...tt.....tt|.ss...ss....'],
+ /* brutal (v1.4, bane 7 til 9): to af tre højder spærret ad gangen, og den frie højde skifter hele tiden.
+    spaceOut() giver stadig tid til hvert skift, men kun lige præcis banens need. Til store børn og voksne. */
+ brutal:['x...t...x|x...y...x|t...y...t','t...y...t|x...y...x|x...t...x','x.y.z|.z.x.|y.x.z','x.t.z.t|y.t.x.t|t.y.t.z','N...t...N|N...y...N|t...y...t',
+         'x..z..y..x|...z.....x|x.....y...','x.x.t.y.y|x.x.t.y.y|t.t.z.t.t','y...x...y...x|..t...t...t..|x...y...x...y','x.y.x.y.x|.t...t...|y.x.y.x.y',
+         'N..t..N..t|N.....N...|t..y..t..y','z.t.z.t.z|x.t.x.t.x|t.y.t.y.t','x..b..x..b|y.....y...|...z.....z','tx.ty.tz|x.ty.tz.|.ty.tz.t','k..x..k|x..k..y|y.....x']
 };
 
 const split=p=>{let s=p,noflip=false;if(s[0]==='!'){noflip=true;s=s.slice(1)}const rows=s.split('|');const n=Math.max(...rows.map(r=>r.length));return{rows:[0,1,2].map(i=>(rows[i]||'').padEnd(n,'.')),noflip}};
@@ -80,7 +89,7 @@ function colsFrom(items,L,rnd){const cols=[],gap=L.gap==null?4:L.gap,rm=L.remap|
    1) Der er altid mindst én fri højde i hver kolonne.
    2) Uanset hvilken sikker højde man var i ved sidste fare, kan man nå en fri højde
       med ét swipe ad gangen ved banens topfart. Ellers skubbes faren længere ud. */
-function spaceOut(cols,L){const v=Array.isArray(L.speed)?L.speed[1]:L.speed;const need=Math.ceil((NEED*(v+14)+BLOCK)/COL);
+function spaceOut(cols,L){const v=Array.isArray(L.speed)?L.speed[1]:L.speed;const need=Math.ceil(((L.need||NEED)*(v+14*(L.drift||1))+BLOCK)/COL);   /* v1.4: need og drift kan sættes pr. bane */
  const out=[];let Rset=[0,1,2],last=-99;
  for(const col of cols){
   if(col.cp){Rset=[0,1,2];last=-99;out.push(col);continue}
@@ -112,7 +121,8 @@ function spawnsFrom(cols,L,x0,len,rnd,extra){const out=[],hz=L.haz||{},tot={tand
    else if(ch==='a'){tot.trap++;add({k:'trap',lane:l})}
    else if(ch==='k'){tot.key++;add({k:'key',lane:l,s:L.key})}
    else if(ch==='q')add({k:'quiz',lane:l});
-   else if(ch==='x'||ch==='y'||ch==='z'){const d=HAZ[hz[ch]]||{};tot.haz++;add({k:'haz',type:hz[ch],lane:l,lanes:[l]},d.vx||0)}}});
+   else if(ch==='x'||ch==='y'||ch==='z'){const ty=Array.isArray(hz[ch])?hz[ch][rnd()*hz[ch].length|0]:hz[ch];   /* v1.4: en liste giver en tilfældig af typerne */
+    const d=HAZ[ty]||{};tot.haz++;add({k:'haz',type:ty,lane:l,lanes:[l]},(d.vx||0)*(L.drift||1))}}});
  out.sort((p,q)=>p.at-q.at);return{spawns:out,tot}}
 
 /* rækkefølgen af mønstre i en bane: intro, bølger fra puljerne og outro */

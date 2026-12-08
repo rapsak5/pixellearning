@@ -144,8 +144,11 @@ OD.screen('select',{
 });
 
 /* ============ KORT OVER VERDENER ============
-   Banerne låses op i rækkefølge. */
-const unlocked=i=>i===0||st.prog[i-1]>0||st.prog[i]>0;
+   v1.4 (8/12 2026, Kaspers ønske): alle ni baner er åbne fra start, så man kan hoppe frit mellem dem.
+   Feen og hånden peger stadig på den første bane, man ikke har klaret.
+   En kunde kan låse dem i rækkefølge igen med laasBaner: true i kunde.js. */
+const LAAS_BANER=!!(OD.KUNDE&&OD.KUNDE.laasBaner);
+const unlocked=i=>!LAAS_BANER||i===0||st.prog[i-1]>0||st.prog[i]>0;
 function startLevel(i,force){if(!force&&!unlocked(i)){st.sel=i;sfx.bad();say(SAY.laast);return}st.sel=i;go('play',()=>OD.newGame(i))}
 const WLAB=[118,322,520];
 OD.screen('map',{

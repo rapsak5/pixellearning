@@ -11,7 +11,8 @@
                                          // En function(ctx){...}, der tegner højst 24x24 pixels, virker også stadig
                                          // Knapfarven: vælg en lys farve. Knapperne står på en mørk nattehimmel
      farver: { knap:'#7ae8d8', knapKant:'#1a6a60', knapLys:'#c8fff4', knapTekst:'#0c2a30' },
-     scores: 'https://tandfeen-scores.<konto>.workers.dev'   // adressen på topscorerserveren (server/). Tom = ingen server og ingen netværkskald
+     scores: 'https://tandfeen-scores.<konto>.workers.dev',  // adressen på topscorerserveren (server/). Tom = ingen server og ingen netværkskald
+     laasBaner: true                     // valgfrit: banerne låses op i rækkefølge. Standard (fra v1.4) er, at alle ni baner er åbne fra start
    };
    ============================================================ */
 window.KUNDE = { navn: null, logo: null, praesenterer: null, farver: {}, scores: '' };

@@ -149,6 +149,19 @@ function stang(h,top){return draw(12,h,x=>{if(top)rr(x,1,-8,10,h+8,5,'#ffffff');
  x.globalCompositeOperation='source-atop';for(let j=-12;j<h+12;j++)for(let i=0;i<12;i++)if((((j+i*.7)|0)%10+10)%10<5)R(x,i,j,1,1,'#ff5a92');
  R(x,8,0,3,h,'rgba(60,0,40,.22)');R(x,2,0,2,h,'rgba(255,255,255,.45)');x.globalCompositeOperation='source-over'},'#5a1030')}
 def('stangTop1',stang(50,true));def('stangTop2',stang(84,true));def('stangBot1',stang(41,false));def('stangBot2',stang(75,false));
+/* madpakken (v1.4): figenstang i åbent papir, sød kiks og en stabel kiks som barriere */
+def('figenstang',draw(17,9,x=>{const B='#6e3422',B2='#4a2014',B3='#9a5434',W='#eef6e0',G='#5aa84a';
+ rr(x,3,1,13,7,2,B2);rr(x,3,1,13,6,2,B);R(x,5,2,10,1,B3);R(x,6,2,3,1,'#c07a4e');
+ for(const[i,j]of[[7,4],[10,3],[12,5],[9,6],[14,4],[6,6]])px(x,i,j,'#e8c890');
+ /* papiret er trukket halvt af */
+ R(x,0,1,6,7,W);R(x,0,1,6,1,'#ffffff');R(x,0,7,6,1,'#c8d4b8');R(x,1,3,4,1,G);R(x,1,5,3,1,G);px(x,6,2,W);px(x,6,4,W);px(x,6,6,W);px(x,0,0,W);px(x,2,0,W);px(x,4,0,W);px(x,1,8,W);px(x,3,8,W)},'#2a1008'));
+def('kiks',draw(12,12,x=>{const K='#e8bc70',K2='#c08a3c',K3='#f8dc9c';
+ ell(x,6,6,5.6,5.6,K2);for(let k=0;k<12;k++){const an=k/12*6.283;ell(x,6+Math.cos(an)*5,6+Math.sin(an)*5,1.2,1.2,K2)}
+ ell(x,6,5.7,4.8,4.8,K);ell(x,4.6,4,2.4,1.4,K3);
+ for(const[i,j]of[[4,5],[7,5],[5,8],[8,8],[6,3],[3,7]])px(x,i,j,'#9a6a28');px(x,9,6,'#9a6a28')},'#4a2c08'));
+function kiksestabel(h){return draw(12,h,x=>{for(let j=0;j<h;j+=5){const o=((j/5)|0)%3-1;rr(x,1+o,j,10,5,2,'#c08a3c');rr(x,1+o,j,10,4,2,'#e8bc70');R(x,3+o,j+1,5,1,'#f8dc9c');px(x,4+o,j+2,'#9a6a28');px(x,8+o,j+2,'#9a6a28')}
+ x.globalCompositeOperation='source-atop';R(x,9,0,3,h,'rgba(60,30,0,.2)');x.globalCompositeOperation='source-over'},'#4a2c08')}
+def('kiksestabelTop1',kiksestabel(50));def('kiksestabelTop2',kiksestabel(84));def('kiksestabelBot1',kiksestabel(41));def('kiksestabelBot2',kiksestabel(75));
 /* kæmpebakterien: drillesyg, ikke uhyggelig */
 def('bossBakterie',draw(54,54,x=>{const G='#86d650',G2='#4ea43a',G3='#c4f49a';
  line(x,20,10,15,2,G2);line(x,21,10,16,2,G2);line(x,34,10,39,2,G2);line(x,33,10,38,2,G2);ell(x,15,2,2,2,G3);ell(x,39,2,2,2,G3);

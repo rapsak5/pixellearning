@@ -4,13 +4,13 @@ Pixelspil til mobilen for børn på 3 til 7 år. Tandfeen flyver gennem natten, 
 
 Ren canvas og intet build-trin. Serveren til den fælles topscorerliste er valgfri (se afsnittet Server). Skal ligge på `pixellearning.dk/tandfeen/`. Bygget på Odder-motoren v1.1.
 
-Status v1.3 (4/12 2026): tempoet sat gevaldigt op. Farten er 74 til 132 pixels/sek (før 44 til 64), mindre luft mellem mønstrene, flere og svære bølger, nye svære mønstre (slalom, tunnel, regn af farer), farer der driver hurtigere, og bosserne skal have 8 i stedet for 6. Banerne tager 80 til 105 sek. Kaspers ønske: sværere, hurtigere og mere upbeat. v1.2 (4/12 2026): kundens banner på startskærmen og server til fælles topscorerliste og fælles tal (valgfri, se Server). v1.1 (3/12 2026): forældrelås tilføjet. v1.0 (3/12 2026): hele spillet er bygget. Motor, regler og test af Fable, grafik, replikker, quiz og Vidste du af Opus efter `KONTRAKT.md`. 101 replikker læses op af Isabella (`lyd/`, se `lyd/LYDMANUS.md`). Testet i hovedløs Chrome: robotten klarer alle 9 baner med 27 af 27 stjerner, en passiv spiller gennemfører alle 9, test_flow 89 tjek og test_stemme er grønne. Ikke testet: rigtige telefoner, iPhone og Safari, børn.
+Status v1.4 (8/12 2026): sværhedsgraden i tre trin og en madpakkebane. Bane 1 til 3 er uændrede og relativt nemme. Bane 4 til 6 er noget sværere. Bane 7 til 9 er meget svære, til store børn og voksne. Parken (bane 5) er madpakkebanen med figenstænger, søde kiks og stabler af kiks, og de kommer igen i Tandslottet (bane 9). Se afsnittet Baner og sværhedskurve. Alle ni baner er åbne fra start. Ingen nye replikker. v1.3 (4/12 2026): tempoet sat gevaldigt op. Farten er 74 til 132 pixels/sek (før 44 til 64), mindre luft mellem mønstrene, flere og svære bølger, nye svære mønstre (slalom, tunnel, regn af farer), farer der driver hurtigere, og bosserne skal have 8 i stedet for 6. Banerne tager 80 til 105 sek. Kaspers ønske: sværere, hurtigere og mere upbeat. v1.2 (4/12 2026): kundens banner på startskærmen og server til fælles topscorerliste og fælles tal (valgfri, se Server). v1.1 (3/12 2026): forældrelås tilføjet. v1.0 (3/12 2026): hele spillet er bygget. Motor, regler og test af Fable, grafik, replikker, quiz og Vidste du af Opus efter `KONTRAKT.md`. 101 replikker læses op af Isabella (`lyd/`, se `lyd/LYDMANUS.md`). Testet i hovedløs Chrome: robotten klarer alle 9 baner med 27 af 27 stjerner, en passiv spiller gennemfører alle 9, test_flow 89 tjek og test_stemme er grønne. Ikke testet: rigtige telefoner, iPhone og Safari, børn.
 
 ## Hvad er bygget
 
 * Startskærm med stor afspilknap, børsteur-knap og lydknap. Profilkort, når telefonen har en spiller. NY kræver, at den røde knap holdes nede i 1,5 sek. Et kort tryk sletter intet.
 * Vælg din tandfe: fire feer med faste navne, der læses op. Barnet kan skrive et navn (læses aldrig op).
-* Kort over tre verdener og ni baner, der låses op i rækkefølge.
+* Kort over tre verdener og ni baner. Fra v1.4 er alle baner åbne fra start, så man kan hoppe frit mellem dem (Kaspers ønske 8/12). `laasBaner: true` i `kunde.js` låser dem i rækkefølge igen.
 * Banerne: feen flyver selv mod højre i tre højder. Swipe flytter én højde. Mælketænder giver point. Tandbørster og tandpasta fylder børstemåleren (4 hak). Fuld måler giver BØRST: et tap fejer alle farer foran feen væk.
 * Farer: bakterier, slik og sodavandsbobler (stille, gyngende, drivende og stænger fra top eller bund). Tre hjerter, ingen game over, PRØV IGEN fra sidste checkpoint. Efter to forsøg samme sted udgår hver anden fare, efter fire udgår alle.
 * Quizboble i hver bane med 2 eller 3 billedsvar og oplæsning. Rigtigt svar giver et hjerte, forkert koster intet.
@@ -61,12 +61,12 @@ Grænser pr. bane (`max` point, `antal` mælketænder, `sek` varighed, mindste t
 | bad (øvebane, sat i hånden) | 3000 | 40 | 45 | 32 |
 | vaerelse | 7200 | 116 | 105 | 80 |
 | tage | 5000 | 36 | 100 | 76 |
-| gaden | 7200 | 105 | 93 | 70 |
-| parken | 10100 | 84 | 90 | 68 |
-| havnen | 7500 | 106 | 86 | 65 |
-| slikskov | 10400 | 109 | 94 | 71 |
-| sodavand | 5500 | 42 | 80 | 60 |
-| slot | 11900 | 172 | 101 | 77 |
+| gaden | 10400 | 152 | 104 | 79 |
+| parken | 15600 | 109 | 99 | 75 |
+| havnen | 10100 | 130 | 90 | 68 |
+| slikskov | 11100 | 73 | 75 | 56 |
+| sodavand | 6900 | 36 | 76 | 56 |
+| slot | 10800 | 118 | 82 | 61 |
 
 Robotten ligger under alle grænser (fx bane 2: 104 sek., 92 tænder, 5240 point).
 
@@ -109,19 +109,39 @@ Alt hænger på `window.OD`. Kunst tegnes i 320x180 og skaleres op. UI tegnes i 
 
 ## Baner og sværhedskurve
 
-| Bane | Navn | Fart | Mission | Robot, sek. |
-| --- | --- | --- | --- | --- |
-| 1 | Badeværelset | 44 | Øvebane i trin | 67 |
-| 2 | Børneværelset | 44 til 50 | Saml 60% af tænderne | 129 |
-| 3 | Over tagene | 46 til 52 | Børst 6 farer væk | 122 |
-| 4 | Gaden | 48 til 56 | Saml 65% | 129 |
-| 5 | Parken | 48 til 58 | Befri 60% af de klistrede tænder | 126 |
-| 6 | Havnen | 50 til 58 | Saml 65%. Boss: 6 børster eller pasta | 120 |
-| 7 | Slikskoven | 50 til 60 | Befri 60% | 123 |
-| 8 | Sodavandssøen | 52 til 62 | Børst 10 farer væk | 125 |
-| 9 | Tandslottet | 52 til 64 | Saml 65%. Boss: 6 nøgler | 133 |
+v1.4 (8/12 2026, Kaspers ønske): tre trin. "Tid til skift" er den tid, `spaceOut()` mindst giver mellem to farer, der hver kræver et højdeskift, ved banens topfart.
 
-`spaceOut()` sikrer, at der altid er en fri højde, og at den kan nås med ét swipe ad gangen med 0,8 sek. til hvert skift. Banerne er ens hver gang (seed).
+| Bane | Navn | Fart (pixels/sek) | Mønstre | Tid til skift | Hjælp efter | Mission |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Badeværelset | 56 | Øvebane i trin | | | Øvebane |
+| 2 | Børneværelset | 74 til 90 | lette og mellem | ca. 1,2 sek. | 2 og 4 forsøg | Saml 60% af tænderne |
+| 3 | Over tagene | 78 til 94 | lette og mellem | ca. 1,2 sek. | 2 og 4 | Børst 6 farer væk |
+| 4 | Gaden | 92 til 112 | mellem og svære | ca. 0,85 sek. | 3 og 5 | Saml 65% |
+| 5 | Parken (madpakken) | 96 til 116 | mellem og svære | ca. 0,7 sek. | 3 og 5 | Befri 50% af de klistrede tænder |
+| 6 | Havnen | 100 til 122 | mellem og svære | ca. 0,65 sek. | 3 og 5 | Saml 65%. Boss: 10 børster eller pasta |
+| 7 | Slikskoven | 118 til 142 | svære og brutale | ca. 0,55 sek. | 4 og 7 | Befri 65% |
+| 8 | Sodavandssøen | 124 til 148 | svære og brutale | ca. 0,55 sek. | 4 og 7 | Børst 14 farer væk |
+| 9 | Tandslottet | 130 til 156 | svære og brutale | ca. 0,5 sek. | 4 og 7 | Saml 70%. Boss: 12 nøgler |
+
+* Bane 1 til 3 er præcis som i v1.3 (samme data, samme baner).
+* Bane 4 til 6: højere fart, flere svære mønstre og zigzag, hvor to af tre højder er spærret. Farerne i Havnen driver 1,3 gange hurtigere.
+* Bane 7 til 9: den brutale pulje (`POOLS.brutal` i `patterns.js`), hvor den frie højde skifter hele tiden, kun 2 kolonner luft mellem mønstrene, og farer, der driver 1,4 til 1,5 gange hurtigere. Tandslottet blander alle farer.
+* Ingen game over nogen steder. På de svære baner kommer hjælpen bare senere (`hjaelp` pr. bane): hver anden fare udgår efter 4 forsøg samme sted, alle efter 7.
+* Madpakken: `figenstang`, `kiks` og barrieren `kiksestabel` i `OD.HAZ`. Sprites i `art.js`. Madkassen står på bænken i Parkens baggrund (`worlds/w2.js`).
+* Nye felter pr. bane i `levels.js`: `need`, `hjaelp`, `drift`, og `haz.x/y/z` kan være en liste af typer.
+
+`spaceOut()` sikrer stadig, at der altid er en fri højde, og at den kan nås med ét swipe ad gangen. Banerne er ens hver gang (seed).
+
+Målt med robotten 8/12 2026 (hjerter mistet pr. bane):
+
+| Robot | Bane 2 til 3 | Bane 4 til 6 | Bane 7 til 9 |
+| --- | --- | --- | --- |
+| Reaktion 0,8 sek. (lille barn) | 0 | 0, men når ikke missionen i Parken | 15, 13 og 36 |
+| Reaktion 0,6 sek. | 0 | 0, men når ikke missionen i Parken | 0, 2 og 8 |
+| Trappen (0,45, 0,35 og 0,25 sek.) | 0 | 0 | 0, 0 og 1 |
+| Passiv spiller (rører ikke skærmen) | 11 og 0 | 29 til 48 | 43 til 96 |
+
+Robotten planlægger perfekt ud fra det, der er på skærmen, så den er dygtigere end et menneske med samme reaktionstid. Tallene viser trinene, ikke hvor svært det føles. Ikke prøvet af børn eller voksne.
 
 ## Test
 
@@ -135,7 +155,7 @@ node tools/test_server.mjs
 node tools/replikker.cjs
 ```
 
-* `test_play.cjs`: en robot spiller alle ni baner og børstelegen hurtigere end realtid. Kræver mindst 2 stjerner pr. bane, banetid 70 til 140 sek. og børsteleg under 30 sek. `ONLY=2,5` vælger baner, `BOT=none` er en passiv spiller, der heller ikke rører børstelegen (intet må gå i stå), `VERBOSE=1`, `JUL=1`.
+* `test_play.cjs`: en robot spiller alle ni baner og børstelegen hurtigere end realtid. Kræver mindst 2 stjerner pr. bane, banetid 70 til 140 sek. og børsteleg under 30 sek. Fra v1.4 reagerer robotten på 0,45 sek. på bane 1 til 3, 0,35 på bane 4 til 6 og 0,25 på bane 7 til 9. `REACT=0.8` tvinger samme reaktionstid på alle baner. `ONLY=2,5` vælger baner, `BOT=none` er en passiv spiller, der heller ikke rører børstelegen (intet må gå i stå), `VERBOSE=1`, `JUL=1`.
 * `test_server.mjs`: serveren mod en D1-attrap i Node, 46 tjek (se afsnittet Server).
 * `test_flow.cjs`: 103 tjek (de sidste 13 er den fælles topscorerliste mod en attrap af serveren: uden `scores` ingen netværkskald, med `scores` sendes start og afslut, det fælles tal vises, og en server, der ikke svarer, stopper intet) med rigtige berøringer på tværs og på højkant: startskærm, vælg fe, tastatur, kort, øvebane, ét swipe én højde, pause, quiz, BØRST, børsteleg, album, prøv igen, slutskærm, jul, profilkort med hold for ny spiller, børsteur med `?fart=30` og kundefilen.
 * `test_stemme.cjs`: alle replikker har lydfil, alle filer bruges, og en fil kan spilles. Fejler, indtil lydfilerne er lavet.
