@@ -24,6 +24,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- deling:slut -->
+<!-- sprog:start -->
+<link rel="alternate" hreflang="da" href="https://pixellearning.dk/">
+<link rel="alternate" hreflang="en" href="https://pixellearning.dk/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/">
+<script src="/sprog.js"></script>
+<!-- sprog:slut -->
 <meta name="description" content="Små spil, der lærer fra sig. Spil i browseren uden login.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 9 12%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23FFE9A8%27 d=%27M2 0h5v1h-5zM1 1h7v1h-7zM0 2h9v4h-9zM1 6h7v1h-7zM2 7h5v1h-5z%27/%3E%3Cpath fill=%27%23FFC83D%27 d=%27M1 4h7v2h-7zM2 6h5v1h-5z%27/%3E%3Cpath fill=%27%238A93B8%27 d=%27M2 8h5v1h-5zM2 10h5v1h-5z%27/%3E%3Cpath fill=%27%235A6390%27 d=%27M2 9h5v1h-5zM3 11h3v1h-3z%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -531,10 +537,12 @@ html{scroll-behavior:auto}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* sprog: dansk er kilden. Paa engelsk oversaetter /sprog.js teksten i DOM'en ud fra /sprog-en.js. T og TR bruges til det, der ikke staar i DOM'en (canvas og lyd). */
+const EN=!!(window.PL&&PL.en),T=(da,en)=>EN?en:da,TR=s=>window.PL?PL.tr(s):s;if(window.PL)PL.dom(document.body);
 const C={navy:'#1E2A5A',navy2:'#141D42',navy3:'#2B3A7A',gold:'#FFC83D',gold2:'#E0A100',pale:'#FFE9A8',slate:'#8A93B8',slate2:'#5A6390',red:'#E2475B'};
 const N=C.navy;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>n.toLocaleString('da-DK');
+const fmt=n=>n.toLocaleString(EN?'en-GB':'da-DK');
 const PRICE=15000,LICENSE=1999,MAILTO='kasper@pixellearning.dk';
 
 const pxSVG=(m,map)=>{const h=m.length,w=m[0].length;let r='';m.forEach((row,y)=>[...row].forEach((k,x)=>{if(map[k])r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${map[k]}"/>`}));return `<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`};
@@ -606,7 +614,7 @@ let secret=(k,text)=>{if(secrets.has(k))return false;secrets.add(k);toast('Hemme
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const a=e.target.dataset.ach;if(!got.has(a)){got.add(a);toast('Bedrift',a);addXP(10)}}}),{threshold:.25});
 $$('[data-ach]').forEach(s=>io.observe(s));
 window.PLV=(()=>{try{return window.Stemme&&window.STEMME_KLIP?Stemme({base:'/lyd/',klip:STEMME_KLIP}):null}catch(_){return null}})();
-const speak=t=>{if(window.PLV){window.PLV.say(t);return}try{const u=new SpeechSynthesisUtterance(t);u.lang='da-DK';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}};
+const speak=t=>{if(EN)return;/* oplaesningen findes kun paa dansk */if(window.PLV){window.PLV.say(t);return}try{const u=new SpeechSynthesisUtterance(t);u.lang='da-DK';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}};
 
 /* spillene */
 const GAMES=[
@@ -619,8 +627,8 @@ const GAMES=[
 {id:'party',slug:'deloitte',name:'Late for the Party',img:'lfp-start.png',say:'Nå julefrokosten inden klokken 18',aud:'voksne',url:'/deloitte',h:'loeber'},
 {id:'frb',slug:'frb',name:'Nå julefrokosten',img:'frb-start.png',say:'Nå din plads ved bordet inden halv tre',aud:'voksne',url:'/frb',h:'kollega'}
 ];
-$('#grid').innerHTML=GAMES.map(g=>{const inner=`<span class="head">${head(g.h)}</span><span class="scr"><img src="img/${g.img}" alt="" class="${g.smooth?'smooth':''}" width="1280" height="720"></span><span class="bar"><span><h3>${esc(g.name)}</h3><span class="tags"><span class="chip"><span>${icon(g.aud==='born'?'kid':'cup')}</span>${g.aud==='born'?'Børn':'Voksne'}</span>${g.url?'<span class="chip live"><i></i>Spil</span>':''}</span></span><span class="play">${icon(g.url?'play':'lock')}</span></span>`;
-return g.url?`<a class="tile" href="${g.url}" target="_blank" rel="noopener" data-id="${g.id}" data-aud="${g.aud}" aria-label="Spil ${esc(g.name)}">${inner}</a>`:`<a class="tile soon" href="/${g.slug}-spil" data-id="${g.id}" data-aud="${g.aud}" aria-label="${esc(g.name)}, kommer snart. Se moodboards">${inner}</a>`}).join('');
+$('#grid').innerHTML=GAMES.map(g=>{const inner=`<span class="head">${head(g.h)}</span><span class="scr"><img src="img/${g.img}" alt="" class="${g.smooth?'smooth':''}" width="1280" height="720">${window.PL?PL.flag_spil(g.slug):''}</span><span class="bar"><span><h3>${esc(g.name)}</h3><span class="tags"><span class="chip"><span>${icon(g.aud==='born'?'kid':'cup')}</span>${g.aud==='born'?'Børn':'Voksne'}</span>${g.url?'<span class="chip live"><i></i>'+T('Spil','Play')+'</span>':''}</span></span><span class="play">${icon(g.url?'play':'lock')}</span></span>`;
+return g.url?`<a class="tile" href="${g.url}${EN&&g.id==='kend'?'?sprog=en':''}" target="_blank" rel="noopener" data-id="${g.id}" data-aud="${g.aud}" aria-label="Spil ${esc(g.name)}">${inner}</a>`:`<a class="tile soon" href="/${g.slug}-spil" data-id="${g.id}" data-aud="${g.aud}" aria-label="${esc(g.name)}, kommer snart. Se moodboards">${inner}</a>`}).join('');
 $('#om').innerHTML=GAMES.map(g=>`<a href="/${g.slug}-spil"><span class="oh">${head(g.h)}</span>${esc(g.name)}</a>`).join('');
 $$('.tile').forEach(t=>{const g=GAMES.find(x=>x.id===t.dataset.id);
 t.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')addXP(0)});
@@ -660,7 +668,7 @@ $('#key').addEventListener('click',()=>{['c1','c2','c3'].forEach(openChest);secr
 
 /* priser og kontakt */
 $('#pnum').textContent=fmt(PRICE);$('#lnum').textContent=fmt(LICENSE);
-const calc=()=>{const y=+$('#yrs').value;$('#yrsv').textContent=y+' år';$('#tot').textContent=fmt(PRICE+y*LICENSE)+' kr.'};$('#yrs').addEventListener('input',calc);calc();
+const calc=()=>{const y=+$('#yrs').value;$('#yrsv').textContent=y+' år';$('#tot').textContent=fmt(PRICE+y*LICENSE)+T(' kr.',' DKK')};$('#yrs').addEventListener('input',calc);calc();
 $('#haggle').addEventListener('click',()=>{const p=$('#pmain');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');$('#pnum').textContent=fmt(PRICE-1);setTimeout(()=>$('#pnum').textContent=fmt(PRICE),700);if(!secret('forhandl','Prisen står fast. XP for modet'))toast('Nej','Stadig nej','star')});
 $('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(MAILTO);b.textContent='Kopieret'}catch(_){b.textContent='Markér og kopiér'}setTimeout(()=>b.textContent='Kopiér',2200)});
 $('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#fmsg');m.className='fmsg';
@@ -740,7 +748,7 @@ const disco=()=>{document.body.classList.add('disco');rain();setTimeout(()=>docu
 const bit=()=>{document.body.classList.add('bit');setTimeout(()=>document.body.classList.remove('bit'),8000);secret('pixel','Alt blev 8 bit')};
 const KON=['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright','arrowleft','arrowright','b','a'];let kb=[],buf='';
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;const k=e.key.toLowerCase();kb.push(k);kb=kb.slice(-10);if(kb.join()===KON.join()){kb=[];disco()}
-if(k.length===1){buf=(buf+k).slice(-12);if(buf.endsWith('odder'))otter();else if(buf.endsWith('sne'))snow();else if(buf.endsWith('pixel'))bit();else if(buf.endsWith('nisse')||buf.endsWith('julehue'))setTheme('jul');else if(buf.endsWith('nytår')||buf.endsWith('nytaar'))setTheme('nytaar');else if(buf.endsWith('påske')||buf.endsWith('paaske'))setTheme('paaske');else if(buf.endsWith('halloween'))setTheme('halloween');else if(buf.endsWith('fastelavn'))setTheme('fastelavn');else if(buf.endsWith('sommer'))setTheme('sommer');else if(buf.endsWith('sankthans'))setTheme('sankthans');else if(buf.endsWith('valentin'))setTheme('valentin');else if(buf.endsWith('moms')){if(!secret('moms','Moms står i skattekortet'))toast('Moms','Den står i kisten','star')}}});
+if(k.length===1){buf=(buf+k).slice(-12);if(buf.endsWith('odder')||buf.endsWith('otter'))otter();else if(buf.endsWith('sne')||buf.endsWith('snow'))snow();else if(buf.endsWith('pixel'))bit();else if(buf.endsWith('nisse')||buf.endsWith('julehue')||buf.endsWith('santa')||buf.endsWith('xmas'))setTheme('jul');else if(buf.endsWith('nytår')||buf.endsWith('nytaar')||buf.endsWith('newyear'))setTheme('nytaar');else if(buf.endsWith('påske')||buf.endsWith('paaske')||buf.endsWith('easter'))setTheme('paaske');else if(buf.endsWith('halloween'))setTheme('halloween');else if(buf.endsWith('fastelavn'))setTheme('fastelavn');else if(buf.endsWith('sommer')||buf.endsWith('summer'))setTheme('sommer');else if(buf.endsWith('sankthans'))setTheme('sankthans');else if(buf.endsWith('valentin')||buf.endsWith('valentine'))setTheme('valentin');else if(buf.endsWith('moms')||buf.endsWith('vat')){if(!secret('moms','Moms står i skattekortet'))toast('Moms','Den står i kisten','star')}}});
 /* minispil */
 {const cv=$('#game'),g=cv.getContext('2d'),W=480,H=270;cv.width=W;cv.height=H;g.imageSmoothingEnabled=false;
 const LY=[86,146,206],PX=70;
@@ -754,8 +762,8 @@ magnet:["XX...XX","XX...XX","XX...XX","WW...WW","XXX.XXX",".XXXXX.","..XXX.."],
 laser:["...XX","..XX.",".XXXX","..XX.",".XX..","XX...","X...."],
 x2:["X.X.XXX","X.X...X",".X..XXX","X.X.X..","X.X.XXX"],
 heart:[".XX.XX.","XXXXXXX","XXXXXXX",".XXXXX.","..XXX..","...X..."]};
-const PW={shield:{n:'SKJOLD',c:'#7FD6FF',d:6},magnet:{n:'MAGNET',c:'#FF7FA0',d:7},laser:{n:'LASER',c:'#FFF6D6',d:5},x2:{n:'DOBBELT',c:'#FFC83D',d:8},heart:{n:'+1 LIV',c:'#E2475B',d:0}};
-const FACTS=['Havodderen bruger sten som værktøj','Et barn har 20 mælketænder','Kløver giver kvælstof til jorden','Meget plastik kommer med floderne','Et koral er mange små dyr','Mange ciklider bærer ungerne i munden'];
+const PW={shield:{n:TR('SKJOLD'),c:'#7FD6FF',d:6},magnet:{n:TR('MAGNET'),c:'#FF7FA0',d:7},laser:{n:TR('LASER'),c:'#FFF6D6',d:5},x2:{n:TR('DOBBELT'),c:'#FFC83D',d:8},heart:{n:TR('+1 LIV'),c:'#E2475B',d:0}};
+const FACTS=['Havodderen bruger sten som værktøj','Et barn har 20 mælketænder','Kløver giver kvælstof til jorden','Meget plastik kommer med floderne','Et koral er mange små dyr','Mange ciklider bærer ungerne i munden'].map(TR);
 const P=(m,x,y,s,map)=>{for(let r=0;r<m.length;r++)for(let c=0;c<m[r].length;c++){const col=map[m[r][c]];if(col){g.fillStyle=col;g.fillRect(x+c*s,y+r*s,s,s)}}};
 let seed=3;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const stars=[...Array(46)].map(()=>({x:rnd()*W,y:rnd()*150,s:rnd()<.2?2:1}));
@@ -803,7 +811,7 @@ const bug=l=>S.items.push({k:'b',lane:l,x:W+20,v:S.t>15&&Math.random()<Math.min(
 if(r<pb){bug(lane);if(S.t>10&&Math.random()<Math.min(.55,(S.t-10)*.025))bug((lane+1+Math.floor(Math.random()*2))%3)}
 else if(r<pb+.07)S.items.push({k:'q',lane,x:W+20});
 else{const n=S.t>20?4:3;for(let i=0;i<n;i++)S.items.push({k:'p',lane,x:W+20+i*26})}}
-if(S.pw){S.pwT-=dt;if(S.pwT<=0){S.pw=null;addPop('SLUT',PX,S.py-24,C.slate)}}
+if(S.pw){S.pwT-=dt;if(S.pwT<=0){S.pw=null;addPop(TR('SLUT'),PX,S.py-24,C.slate)}}
 if(S.banner){S.banner.t-=dt;if(S.banner.t<=0)S.banner=null}
 S.items.forEach(it=>{it.x-=S.sp*dt*(it.v||1);
 if(it.k==='b'&&it.hop&&!it.hopped&&it.x<PX+190&&it.lane!==S.lane){it.hopped=true;it.lane+=S.lane>it.lane?1:-1}
