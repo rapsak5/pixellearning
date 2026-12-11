@@ -54,7 +54,7 @@ async function setup() {
     page.on('requestfailed', (r) => { if (!artMissing(r.url()) && !/\/lyd\//.test(r.url())) errors.push('request: ' + r.url()); });
     await STEMME.attach(page, stemmeLog);
     page.on('response', (r) => { if (r.status() >= 400 && !/favicon/.test(r.url()) && !artMissing(r.url())) errors.push('http ' + r.status() + ': ' + r.url()); });
-    await page.evaluateOnNewDocument(() => { window.KG_KORT_PAUSE = 0; window.KG_TIDKORT = false; window.KG_PLAGER = false; if (!/[?&]guide/.test(location.search) && window.KG_GUIDE !== true) window.KG_GUIDE = false; });
+    await page.evaluateOnNewDocument(() => { window.KG_KORT_PAUSE = 0; window.KG_TIDKORT = false; window.KG_PLAGER = false; if (!/[?&]vejr/.test(location.search)) window.KG_VEJR = false; if (!/[?&]guide/.test(location.search) && window.KG_GUIDE !== true) window.KG_GUIDE = false; });
     await page.goto(base + query, { waitUntil: 'load' });
     await page.waitForFunction(() => window.__kg && window.__kg.scr === 'start' && !window.__kg.fading, { timeout: 30000 });
     await sleep(350);

@@ -73,7 +73,7 @@
         KG.G.dragMove(x, y);
       },
       toolEnd() { if (L.trak && L.trak.i) KG.G.dragEnd(); L.trak = null; },
-      showInfo(id) { L.info = id; KG.say(isStrip ? KG.CROPS.blomst.navn + '. ' + KG.CROPS.blomst.info : KG.CROPS[id].navn + '. ' + KG.CROPS[id].info); },
+      showInfo(id) { L.info = id; KG.say(isStrip ? KG.CROPS.blomst.navn + '. ' + KG.CROPS.blomst.info : KG.CROPS[id].navn + '. ' + KG.CROPS[id].info + taalTxt(SIM.taalAfgroede(id))); },
       draw(ctx, t) { if (L.valg) L.drawSort(ctx, t); else L.drawCrops(ctx, t); },
       drawCrops(ctx, t) {
         const st = KG.st, s = KG.slideIn(L, t), ids = isStrip ? ['blomst'] : KG.CROP_ORDER, n = ids.length;
@@ -101,7 +101,8 @@
             if (mk.egen) { KG.putFit(ctx, 'icon', { kind: 'lade' }, x + cw / 2 - 50, ty, 50, 50); ui.text(ctx, x + cw / 2 + 20, ty + 2, 'Egen', 34, { fill: COL.green, weight: 700 }); }
             else KG.price(ctx, x + cw / 2, ty, { moenter: froe }, 38, { plain: can });
             ui.timer(ctx, x + cw / 2, ty + 58, KG.durLabel(minDur(st, id)));
-            if (L2 && !tut()) ui.text(ctx, x + cw / 2, cy + ch - 40, L2.length + ' sorter', 30, { fill: COL.soft, weight: 600 });
+            /* v0.25: hvad afgrøden tåler af vejr (frost, tørke, regn, storm) */
+            if (!isStrip && !tut() && KG.taalIkoner) { const tl = SIM.taalAfgroede(id); if (tl.length) KG.taalIkoner(ctx, tl, x + cw / 2, cy + ch - 46, tl.length > 3 ? 40 : 46); }
           }
           ctx.restore();
           if (!open) {
@@ -140,7 +141,7 @@
       /* trin 2: vælg sort. To store kort side om side */
       drawSort(ctx, t) {
         const st = KG.st, id = L.valg, c = KG.CROPS[id], sorts = KG.SORTER[id], n = sorts.length, cur = SIM.valgtSort(st, id);
-        const cw = 560, gap = 50, ch = 560, pw = n * cw + (n - 1) * gap + 140, ph = 150 + ch + 60, px = (KG.W - pw) / 2, py = Math.max(16, (KG.H - ph) / 2 - 10);
+        const cw = 560, gap = 50, ch = 600, pw = n * cw + (n - 1) * gap + 140, ph = 150 + ch + 60, px = (KG.W - pw) / 2, py = Math.max(16, (KG.H - ph) / 2 - 10);
         const s = Math.min(1, (KG.time - (L.t0 || 0)) * 6);
         KG.dim(ctx, 0.45, () => KG.close(L));
         ui.panel(ctx, px, py, pw, ph, {});
@@ -153,21 +154,25 @@
         ctx.save(); ctx.globalAlpha = s;
         sorts.forEach((so, i) => {
           const x = x0 + i * (cw + gap), sk = saaKost(st, id, so), froe = sk.pris, can = sk.kan, vare = so.vare || id, udb = sortUdb(id, so), ny = !st.sorter[so.id];
+          const img = so.vare || so.id;   /* v0.25: hver sort sit eget billede (de to kålsorter så ens ud) */
           ctx.save(); if (!can) ctx.globalAlpha *= 0.45;
           ui.card(ctx, x, cy, cw, ch, { selected: so === cur, green: false });
-          KG.putFit(ctx, 'item', { kind: vare }, x + cw / 2, cy + 105, 160, 160);
+          KG.putFit(ctx, 'item', { kind: img }, x + cw / 2, cy + 105, 160, 160);
           ui.text(ctx, x + cw / 2, cy + 220, so.navn, 46, { fill: COL.ink, weight: 700 });
           /* tid, høst og pris som billeder */
           ui.timer(ctx, x + cw / 2 - 130, cy + 290, KG.durLabel(SIM.dur(st, id, so.id)));
-          KG.putFit(ctx, 'item', { kind: vare }, x + cw / 2 + 70, cy + 290, 54, 54);
+          KG.putFit(ctx, 'item', { kind: img }, x + cw / 2 + 70, cy + 290, 54, 54);
           ui.text(ctx, x + cw / 2 + 106, cy + 293, 'x ' + udb, 36, { fill: COL.ink, anchor: 'left', weight: 700 });
           if (sk.egen) { KG.putFit(ctx, 'icon', { kind: 'lade' }, x + cw / 2 - 150, cy + 360, 54, 54); ui.text(ctx, x + cw / 2 + 20, cy + 362, 'Egen såsæd: ' + SIM.har(st, vare), 34, { fill: COL.green, weight: 700 }); }
           else KG.price(ctx, x + cw / 2, cy + 360, { moenter: froe }, 38, { plain: can });
-          KG.lines(ctx, x + cw / 2, cy + 455, so.info, 30, cw - 70, { fill: COL.soft, weight: 500, lh: 1.15 });
+          /* v0.25: vejret, sorten tåler, som ikoner */
+          const tl = SIM.taalListe(id, so.id);
+          if (tl.length && KG.taalIkoner) KG.taalIkoner(ctx, tl, x + cw / 2, cy + 420, 56, { gap: 12 });
+          KG.lines(ctx, x + cw / 2, cy + (tl.length ? (so.info.length > 60 ? 525 : 495) : 470), so.info, 30, cw - 70, { fill: COL.soft, weight: 500, lh: 1.15 });
           ctx.restore();
           if (ny) { ui.badge(ctx, x + cw - 60, cy + 44, 'Ny', 22); KG.putFit(ctx, 'item', { kind: 'kloeverblad' }, x + cw - 60, cy + 104, 50, 50); ui.text(ctx, x + cw - 60, cy + 140, '+' + KG.REGLER.nySort, 24, { fill: COL.ink, weight: 700 }); }
           KG.Z(x, cy, cw, ch, () => L.pickSort(so), 'sort_' + so.id);
-          KG.btn(ctx, x + 40, cy + 40, 26, 'info', () => KG.say(so.navn + '. ' + so.info + (ny ? ' Første høst giver et kløverblad.' : '')), 'info_' + so.id, { pad: 12 });
+          KG.btn(ctx, x + 40, cy + 40, 26, 'info', () => KG.say(so.navn + '. ' + so.info + taalTxt(SIM.taalListe(id, so.id)) + (ny ? ' Første høst giver et kløverblad.' : '')), 'info_' + so.id, { pad: 12 });
         });
         ctx.restore();
       },
@@ -180,6 +185,9 @@
     return L;
   };
   /* billigste måde at så afgrøden på lige nu: egen såsæd, ellers den billigste sort */
+  /* v0.25: "Tåler frost og storm." */
+  const TAALORD = { frost: 'frost', hede: 'tørke', regn: 'meget regn', storm: 'storm' };
+  const taalTxt = (l) => { if (!l || !l.length) return ''; const o = l.map((v) => TAALORD[v]); return ' Tåler ' + (o.length > 1 ? o.slice(0, -1).join(', ') + ' og ' + o[o.length - 1] : o[0]) + '.'; };
   const minKost = (st, id) => { const L = KG.SORTER[id] || [null], ks = L.map((so) => saaKost(st, id, so)); return ks.find((k) => k.egen) || ks.sort((a, b) => a.pris - b.pris)[0]; };
   const minDur = (st, id) => { const L = KG.SORTER[id]; return L ? Math.min.apply(null, L.map((so) => SIM.dur(st, id, so.id))) : SIM.dur(st, id); };
 
@@ -434,11 +442,11 @@
       name: 'power',
       enter() { KG.say('Dine gaver. Tryk på en for at bruge den.'); },
       draw(ctx, t) {
-        const st = KG.st, s = KG.slideIn(L, t), pw = 1400, ph = 660, px = (KG.W - pw) / 2, py = 190 + (1 - s) * 60;
+        const st = KG.st, s = KG.slideIn(L, t), pw = 1400, ph = 820, px = (KG.W - pw) / 2, py = 120 + (1 - s) * 60;
         KG.dim(ctx, 0.45 * s, tut() ? null : () => KG.close(L)); ctx.globalAlpha = s;
         ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
         if (!tut()) closeBtn(ctx, px + pw - 30, py + 30, L);
-        KG.putFit(ctx, 'icon', { kind: 'gave' }, px + 110, py + 86, 90, 90);
+        KG.putFit(ctx, 'icon', { kind: 'gave_hverdag' }, px + 110, py + 86, 90, 90);
         title(ctx, KG.W / 2, py + 84, 'Dine gaver', 62);
         const cw = 380, gap = 40, x0 = (KG.W - (3 * cw + 2 * gap)) / 2, cy = py + 150, ch = 440;
         KG.POWER_ORDER.forEach((id, i) => {
@@ -455,7 +463,16 @@
           }, 'brug_' + id, { gold: ok, disabled: !ok, size: 40 });
           KG.Z(x, cy, cw, ch - 130, () => { KG.sfx.tap(); KG.say(P.siger); }, 'gave_' + id);
         });
-        ui.text(ctx, KG.W / 2, py + ph - 40, 'Regnskyen virker der, hvor du står', 32, { fill: COL.soft, weight: 500 });
+        /* v0.25: hvad regnskyen gør, som billeder: sky, så spire, så pil, så moden afgrøde. Tryk læser op */
+        const ey = py + ph - 115, ex = KG.W / 2;
+        ui.pill(ctx, ex - 560, ey - 70, 1120, 140, { gold: false });
+        KG.putFit(ctx, 'item', { kind: 'regnsky' }, ex - 470, ey, 120, 110);
+        ui.text(ctx, ex - 370, ey + 4, '+', 64, { fill: COL.ink, weight: 700 });
+        KG.putFit(ctx, 'crop', { crop: 'kaal', stage: 1 }, ex - 270, ey + 10, 110, 110);
+        KG.putFit(ctx, 'icon', { kind: 'next' }, ex - 160, ey, 70, 70);
+        KG.putFit(ctx, 'crop', { crop: 'kaal', stage: 3 }, ex - 50, ey, 130, 130);
+        KG.lines(ctx, ex + 250, ey, 'Regnskyen gør alt, der vokser her, klar med det samme', 30, 400, { fill: COL.ink, weight: 600, lh: 1.1 });
+        KG.Z(ex - 560, ey - 70, 1120, 140, () => { KG.sfx.tap(); KG.say('Regnskyen er en gave. Den vander alt, der vokser der, hvor du står, så det er klar til at høste med det samme. Stå på Marken for markerne, i Frugthaven for træerne og ved dyrene for dyrene. Brug den, når vejret er på vej, så når du at høste.'); }, 'regnsky_forklar');
         ctx.globalAlpha = 1;
       },
       key(k) { if (k === 'Escape' && !tut()) KG.close(L); }

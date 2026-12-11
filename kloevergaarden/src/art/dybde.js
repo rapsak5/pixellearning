@@ -173,6 +173,7 @@
           kloever: 'ikon_kloeverblad', kloeverblad: 'ikon_kloeverblad', coin: 'ikon_moent', zoomud: 'ui_zoom_ud',
           info: 'ui_info', gave: 'ui_gave', opgave: 'ui_opgave', plus: 'ui_plus',
           /* 0.2b: nye filer fra Gemini 4/12 aften */
+          juletrae: 'jul_juletrae', gave_hverdag: KG.harGrafik && KG.harGrafik('ui_gave_hverdag') ? 'ui_gave_hverdag' : 'ui_gave',
           ur: 'ui_ur', zoomind: 'ui_zoom_ind', shop: 'ui_kurv', basket: 'ui_kurv', next: 'ui_pil', back: 'ui_pil'
         };
         if (p.kind === 'back' || p.kind === 'next') return { filer: ['ui_pil'], slags: 'ikon', f: 0.72, spejl: p.kind === 'back' };
@@ -196,7 +197,11 @@
           broed: 'vare_broed', most: 'vare_most', smoer: 'vare_smoer', ost: 'vare_ost', kompost: 'vare_goedning', compost: 'vare_goedning',
           regnsky: 'regnsky', kasse: 'ting_kartoffelkasse', regntoej: 'figur_regntoej', biavler: 'figur_biavler', regnorm: 'dyr_regnorm'
         };
-        if (/^plage_/.test(p.kind)) return { filer: [p.kind], slags: 'ikon' };   /* v0.21: plager og deres kure (Gemini 5/12) */
+        if (/^plage_/.test(p.kind) || /^vejr_/.test(p.kind)) return { filer: [p.kind], slags: 'ikon' };   /* v0.21 plager, v0.25 vejr */
+        /* v0.25: hver sort sit eget billede, når Gemini har tegnet det (Kaspers ønske 11/12) */
+        var SB = { hvidkloever: 'vare_hvidkloever', roedkloever: 'vare_roedkloever', nyekartofler: 'vare_nyekartofler', vinterkartofler: 'vare_vinterkartofler',
+          cherrytomat: 'vare_cherrytomat', boeftomat: 'vare_boeftomat', tidligjordbaer: 'vare_jordbaer_tidlig', senjordbaer: 'vare_jordbaer_sen' };
+        if (SB[p.kind] && KG.harGrafik && KG.harGrafik(SB[p.kind])) return { filer: [SB[p.kind]], slags: 'ikon' };
         if (p.kind === 'snegl') return { filer: ['dyr_snegl'], slags: 'ikon' };
         return IT[p.kind] ? { filer: [IT[p.kind]], slags: 'ikon' } : null;
       }

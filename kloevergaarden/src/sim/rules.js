@@ -91,7 +91,7 @@
     p.crop = cropId; p.sort = sort.id; p.sownAt = now; p.readyAt = now + SIM.dur(st, cropId, sort.id);
     p.bonus = !!p.boost && cropId !== 'kloever'; if (cropId !== 'kloever') p.boost = false;
     p.traet = p.soil < R.traet;
-    p.sick = false; p.mh = false; p.lusAt = 0;
+    p.sick = false; p.mh = false; p.lusAt = 0; p.vejr = 0;
     if (SIM.rollLus) SIM.rollLus(st, p, now);
     tael(st, 'saa_' + cropId);
     return { ok: true, same: same, traet: p.traet, bonus: p.bonus, soil: p.soil, egen: egen };
@@ -108,6 +108,7 @@
     if (p.sick) m *= R.lusHoest;
     if (p.mh) m *= R.mariehoensBonus;
     if (p.plage && KG.PLAGE_R) m *= KG.PLAGE_R.tab;   // en plage uden kur tog høsten (v0.21)
+    if (p.vejr && KG.VEJR_R) m *= p.vejr === 2 ? KG.VEJR_R.bonus : KG.VEJR_R.tab;   // vejret (v0.25)
     if (c.bestoev && !SIM.bestoevet(st, p.id, t)) m *= R.bestoevUden;
     if (SIM.markFaktor) m *= SIM.markFaktor(st, p.crop, t);
     return Math.max(1, Math.round(c.udbytte * m));
@@ -122,7 +123,7 @@
     st.stat.hoest++; tael(st, 'hoest_' + id, n);
     if (id === 'kloever') { p.soil = clamp(p.soil + R.kloeverJord * (so.jord || 1), R.jordMin, 1); p.boost = true; }
     res.nySort = SIM.nySort(st, so.id);
-    p.last = id; p.crop = null; p.sort = null; p.sownAt = p.readyAt = 0; p.bonus = p.traet = p.sick = p.mh = false; p.lusAt = 0; p.plage = 0;
+    p.last = id; p.crop = null; p.sort = null; p.sownAt = p.readyAt = 0; p.bonus = p.traet = p.sick = p.mh = false; p.lusAt = 0; p.plage = 0; p.vejr = 0;
     if (has(st, 'kompost')) {
       st.kompostTael++;
       if (st.kompostTael >= R.kompostHver) { st.kompostTael = 0; if (st.kompost < R.kompostMax) { st.kompost++; res.kompost = true; } }

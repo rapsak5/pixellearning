@@ -267,6 +267,7 @@
     if (!p.open) { if (tut()) { KG.sfx.laast(); return; } KG.sfx.tap(); KG.open(KG.LAG.koebMark('plot', id)); return; }
     if (!allow('plot', id)) { KG.sfx.laast(); return; }
     if (SIM.plageRamt(st, 'p', id)) { G.plageTap('p', id); return; }
+    if (SIM.vejrLaast(st, id)) { const V = KG.VEJR[st.vejr.id], c = G.plotPt(id); KG.sfx.laast(); FX.text(c[0], c[1] - 140, V.kort, { size: 40, dur: 1 }); KG.say(V.rammer); return; }
     const v = SIM.plotView(st, p, KG.now());
     if (!v.crop) { KG.sfx.tap(); KG.open(KG.LAG.saa({ type: 'plot', id })); if (tut()) KG.TUT.on('menu'); }
     else if (v.ready) G.harvest(id);
@@ -377,7 +378,7 @@
   /* ---------- powerups og opgaver ---------- */
   G.usePower = (id) => {
     const st = KG.st, r = SIM.usePower(st, id, areaId(), KG.now());
-    if (!r.ok) { KG.sfx.laast(); if (r.why === 'intet') KG.say('Der vokser ikke noget her lige nu.'); return r; }
+    if (!r.ok) { KG.sfx.laast(); if (r.why === 'intet') KG.say(id === 'regnsky' ? 'Regnskyen virker kun på det, der vokser. Der vokser ikke noget her lige nu. Så noget først, eller gå hen til et andet sted på gården.' : 'Der vokser ikke noget her lige nu.'); return r; }
     const cx = KG.LW / 2;
     if (id === 'regnsky') { G.rain = 1.6; KG.sfx.blad(); KG.say('Regnskyen. Alt, der vokser her, bliver klar med det samme.'); }
     else if (id === 'kasse') { KG.sfx.koeb(); G.sale('kartoffel', r.n, r.moenter, cx, 520, true); KG.say('En kasse med ti kartofler. De bliver solgt med det samme.'); }
@@ -537,6 +538,7 @@
       else if (v.crop && v.sick) { ui.warn(ctx, c[0], by + bob, 30); KG.ZC(c[0], by, 50, () => G.tapPlot(d.id), 'lus' + d.id); }
       else if (v.crop) small(ctx, c[0], by + 20, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
       plageMark(ctx, t, 'p', d.id, c[0], c[1] - 250);
+      vejrMark(ctx, t, d, c);
     });
     F.strips.forEach((d) => {
       const s = st.strips[d.id], c = center(d);
@@ -711,6 +713,70 @@
       KG.sfx.tap(); KG.say(pl.sikret ? 'Afgrøderne er sikret. Plagen forsvinder, når ' + KG.BYG[P.kur.byg].bestemt.toLowerCase() + ' er bygget.' : P.siger);
       const m = pl.maal.find((q) => pl.fix.indexOf(q.k + q.i) < 0); if (m) { const j = LIST.indexOf(plageOmr(m)); if (j >= 0 && j !== G.area) G.flyTo(j, 1); }
     }, 'plage_banner');
+  }
+
+  /* ---------- vejret (v0.25): varsel med nedtælling, og de ramte marker fryser et øjeblik ---------- */
+  const VTINT = { frost: 'rgba(215,240,255,.62)', hede: 'rgba(255,205,90,.42)', regn: 'rgba(70,130,220,.45)', storm: 'rgba(140,152,165,.45)' };
+  function markPoly(ctx, d) {
+    const a = ISO.iso(d.gx, d.gy), b = ISO.iso(d.gx + d.w, d.gy), c = ISO.iso(d.gx + d.w, d.gy + d.d), e = ISO.iso(d.gx, d.gy + d.d);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(e[0], e[1]); ctx.closePath();
+  }
+  function vejrMark(ctx, t, d, c) {
+    const st = KG.st, w = SIM.vejrAktiv(st); if (!w || w.marker.indexOf(d.id) < 0) return;
+    const V = KG.VEJR[w.id];
+    if (w.fase === 'aktiv') {
+      ctx.save(); markPoly(ctx, d); ctx.fillStyle = VTINT[w.id]; ctx.fill();
+      ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.stroke(); ctx.clip();
+      /* lidt bevægelse: snefnug, varmeflimmer, regndråber eller vindstreger */
+      ctx.fillStyle = ctx.strokeStyle = w.id === 'frost' ? '#fff' : w.id === 'regn' ? 'rgba(40,90,190,.7)' : w.id === 'hede' ? 'rgba(255,240,180,.6)' : 'rgba(255,255,255,.7)';
+      ctx.lineWidth = 4; ctx.lineCap = 'round';
+      for (let i = 0; i < 14; i++) {
+        const sx = c[0] - 220 + ((i * 97 + t * (w.id === 'storm' ? 260 : 30)) % 440), sy = c[1] - 110 + ((i * 53 + t * (w.id === 'regn' ? 260 : w.id === 'frost' ? 40 : 0)) % 220);
+        ctx.beginPath();
+        if (w.id === 'regn') { ctx.moveTo(sx, sy); ctx.lineTo(sx - 6, sy + 22); ctx.stroke(); }
+        else if (w.id === 'storm') { ctx.moveTo(sx, sy); ctx.lineTo(sx + 40, sy); ctx.stroke(); }
+        else if (w.id === 'hede') { ctx.moveTo(sx, sy); ctx.quadraticCurveTo(sx + 8, sy - 10, sx, sy - 20); ctx.stroke(); }
+        else { ctx.arc(sx, sy, 5, 0, 7); ctx.fill(); }
+      }
+      ctx.restore();
+      KG.vejrIkon(ctx, w.id, c[0], c[1] - 20, 110);
+      const u = st.plots[d.id].vejr;
+      if (u === 1) ui.warn(ctx, c[0] + 52, c[1] - 66, 26);
+      else if (u === 2) KG.putFit(ctx, 'icon', { kind: 'star' }, c[0] + 52, c[1] - 66, 46, 46);
+    } else {
+      /* varslet: stiplet kant i vejrets farve og et lille ikon, der vipper */
+      ctx.save(); markPoly(ctx, d); ctx.setLineDash([22, 16]); ctx.lineDashOffset = -t * 40; ctx.lineWidth = 7; ctx.strokeStyle = V.farve; ctx.stroke(); ctx.restore();
+      const u = SIM.vejrUdfald(st, d.id, w.id), bob = Math.sin(t * 5 + d.id) * 6;
+      KG.vejrIkon(ctx, w.id, c[0] + 96, c[1] - 30 + bob, 64, { kryds: u === 'tab' });
+    }
+  }
+  function miniBraet(ctx, x, y, s, w) {
+    /* 4 x 4 felter som Marken, de ramte i vejrets farve */
+    const ids = {}; w.marker.forEach((i) => { ids[i] = 1; });
+    KG.FIELD.plots.forEach((d) => {
+      const cx = Math.round(d.gx / 2.25), cy = [0, 2.25, 5.55, 7.8].indexOf(d.gy), px = x + cx * (s + 4), py = y + cy * (s + 4);
+      ctx.fillStyle = ids[d.id] ? KG.VEJR[w.id].farve : 'rgba(120,90,50,.25)'; ctx.beginPath(); ctx.roundRect(px, py, s, s, 4); ctx.fill();
+      if (ids[d.id]) { ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(59,42,28,.6)'; ctx.stroke(); }
+    });
+  }
+  function drawVejr(ctx, t) {
+    const st = KG.st, w = SIM.vejrAktiv(st); if (!w) return;
+    const V = KG.VEJR[w.id], bw = 700, h = 104, x = KG.LW / 2 - bw / 2, y = SIM.plageAktiv(st) ? 140 : 26, aktiv = w.fase === 'aktiv';
+    const puls = aktiv ? 1 : 1 + Math.max(0, Math.sin(t * 4)) * 0.02;
+    ctx.save(); ctx.translate(x + bw / 2, y + h / 2); ctx.scale(puls, puls); ctx.translate(-x - bw / 2, -y - h / 2);
+    ui.pill(ctx, x, y, bw, h, { gold: false, pressed: KG.down(x, y, bw, h) });
+    KG.vejrIkon(ctx, w.id, x + 60, y + h / 2, 88);
+    ui.text(ctx, x + 250, y + 36, V.navn, 34, { fill: KG.COL.ink, weight: 700, fit: 230 });
+    const f = Math.max(0, Math.min(1, w.left / w.tot)), bx = x + 124, bbw = 250;
+    ctx.fillStyle = 'rgba(90,52,24,.25)'; ctx.beginPath(); ctx.roundRect(bx, y + 62, bbw, 20, 10); ctx.fill();
+    ctx.fillStyle = aktiv ? V.farve : f < 0.25 ? '#e2523d' : '#f6a23d'; ctx.beginPath(); ctx.roundRect(bx, y + 62, Math.max(20, bbw * (aktiv ? f : 1 - f)), 20, 10); ctx.fill();
+    small(ctx, x + bw - 210, y + h / 2, 0.9, () => ui.timer(ctx, 0, 0, aktiv ? SIM.clock(w.left) : SIM.clock(w.left)));
+    miniBraet(ctx, x + bw - 112, y + 14, 16, w);
+    ctx.restore();
+    KG.Z(x, y, bw, h, () => {
+      KG.sfx.tap(); KG.say(aktiv ? V.rammer + ' ' + V.fakta : V.varsel + ' Det rammer om ' + Math.ceil(w.left / 60000) + ' minut' + (w.left > 60000 ? 'ter' : '') + '.');
+      const j = LIST.indexOf('marken'); if (j >= 0 && j !== G.area) G.flyTo(j, 1);
+    }, 'vejr_banner');
   }
 
   /* fuglekasser i hækkene og feromonfælder i æbletræerne */
@@ -1065,6 +1131,9 @@
       WC.z = 1; WC.tz = null; { const m = centerOf(areaId()); WC.cx = m[0]; WC.cy = m[1]; }
       KG.countersReset(); FX.clear();
       SIM.tick(KG.st, KG.now());
+      /* ?vejr=frost (eller hede, regn, storm) varsler vejret med det samme, så det kan prøves. ?vejr=frost2 spejler mønstret */
+      const vq = typeof location !== 'undefined' && /[?&]vejr=(frost|hede|regn|storm)(2?)/.exec(location.search);
+      if (vq && !G.vejrProevet && !SIM.inTut(KG.st)) { G.vejrProevet = 1; SIM.vejrNu(KG.st, vq[1], !!vq[2], 25); }
       G.opgSet = KG.st.opg.i;
       if (KG.TUT && KG.st.tut < KG.STATE.TUT_DONE) KG.TUT.start();
       else KG.say(KG.AREA[areaId()].siger);
@@ -1077,6 +1146,9 @@
         else if (e.type === 'plage_loest') { const P = KG.PLAGER[e.id]; KG.sfx.rigtigt(); KG.say(P.loest); if (e.blade) FX.fly('kloeverblad', KG.LW / 2, 160, e.blade, e.blade); G.dirty = 6; }
         else if (e.type === 'plage_tabt') { KG.sfx.laast(); KG.say(KG.PLAGER[e.id].tabt || 'Øv. ' + KG.PLAGER[e.id].navn + ' tog det meste af høsten. Næste gang går det bedre.'); G.dirty = 6; }
         else if (e.type === 'plage_afvaerget') { const P = KG.PLAGER[e.id]; KG.sfx.rigtigt(); KG.say(P.navn + ' prøvede at komme ind, men gården var klar. Du får et kløverblad.'); FX.fly('kloeverblad', KG.LW / 2, 160, 1, 1); }
+        else if (e.type === 'vejr_varsel') { const V = KG.VEJR[e.id]; KG.sfx.lus(); KG.say(V.varsel + (st.sete.vejr ? '' : ' Ikonerne på frøene viser, hvad afgrøderne tåler.')); st.sete.vejr = 1; G.dirty = 6; }
+        else if (e.type === 'vejr_rammer') { const V = KG.VEJR[e.id]; KG.sfx[e.tab ? 'laast' : 'rigtigt'](); KG.say(V.rammer + (e.tab ? ' Nogle afgrøder tålte det ikke. De giver kun det halve.' : e.blade ? ' Alt klarede sig. Du får et kløverblad.' : '') + ' ' + V.fakta); if (e.blade) FX.fly('kloeverblad', KG.LW / 2, 160, e.blade, e.blade); G.dirty = 6; KG.save(); }
+        else if (e.type === 'vejr_slut') { if (!KG.top()) KG.say(KG.VEJR[e.id].slut); G.dirty = 6; KG.save(); }
         else if (e.type === 'bygget') { const B = KG.BYG[e.id]; KG.sfx.koeb(); if (!KG.top()) KG.say(B.bestemt + (B.flertal ? ' er færdige.' : ' er færdig.')); KG.save(); } }
       FX.update(dt);
       st.plots.forEach((p, i) => { if (G.soil[i] == null) G.soil[i] = p.soil; G.soil[i] += (p.soil - G.soil[i]) * Math.min(1, dt * 2.2); });
@@ -1151,7 +1223,7 @@
         const jl = SIM.julLaager(st, KG.now());
         if (jl) {
           const nk = jl.filter((l) => l.kan).length;
-          KG.btn(ctx, POS.gave[0] + 150, POS.gave[1], 58, 'gave', () => KG.open(KG.LAG.jul()), 'jul', { gold: nk > 0, badge: nk || 0 });
+          KG.btn(ctx, POS.gave[0] + 150, POS.gave[1], 58, 'juletrae', () => KG.open(KG.LAG.jul()), 'jul', { gold: nk > 0, badge: nk || 0 });
           const n = st.jul.aabnet.length;
           if (n) { ctx.save(); ctx.strokeStyle = '#3d5a2a'; ctx.lineWidth = 4; ctx.beginPath(); for (let i = 0; i <= 24; i++) { const x = 650 + i * (LW - 1300) / 24, y = 14 + Math.sin(i * 1.3) * 6 + (i % 2) * 10; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke();
             const cols = ['#ff5a4a', '#ffd34d', '#59c3ff', '#7be07b'];
@@ -1165,7 +1237,7 @@
         KG.btn(ctx, POS.sell[0] - 150, POS.sell[1], 66, 'lade', () => KG.open(KG.LAG.lade()), 'laden', { gold: SIM.overskudI(st) > 0 });
         if (fuld) ui.warn(ctx, POS.sell[0] - 105, POS.sell[1] - 50, 22); }
       const pw = KG.POWER_ORDER.reduce((a, k) => a + (st.power[k] || 0), 0);
-      if (!inTut || KG.TUT.show('gave')) KG.btn(ctx, POS.gave[0], POS.gave[1], 62, 'gave', () => KG.open(KG.LAG.power()), 'gave', { gold: pw > 0, badge: pw || 0 });
+      if (!inTut || KG.TUT.show('gave')) KG.btn(ctx, POS.gave[0], POS.gave[1], 62, 'gave_hverdag', () => KG.open(KG.LAG.power()), 'gave', { gold: pw > 0, badge: pw || 0 });
       if (!inTut) {
         KG.btn(ctx, POS.shop[0], POS.shop[1], 66, 'shop', () => KG.open(KG.LAG.butik()), 'butik', { gold: true });
         KG.btn(ctx, POS.map[0], POS.map[1], 66, 'map', () => KG.go('kort'), 'kort');
@@ -1179,6 +1251,7 @@
         }
         drawOpgave(ctx, t);
         drawPlage(ctx, t);
+        drawVejr(ctx, t);
       }
       if (!inTut) {
         /* zoom: lup med plus og minus */

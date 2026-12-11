@@ -51,13 +51,14 @@
       seed: Math.floor(now % 4294967296),
       last: now,
       mute: false,
-      stat: { hoest: 0, solgt: 0, tjent: 0, lus: 0, reddet: 0, plager: 0, plagerLoest: 0 },
-      plage: null, plageNext: 600000, plageSidst: ''
+      stat: { hoest: 0, solgt: 0, tjent: 0, lus: 0, reddet: 0, plager: 0, plagerLoest: 0, vejr: 0, vejrKlaret: 0 },
+      plage: null, plageNext: 600000, plageSidst: '',
+      vejr: null, vejrNext: null, vejrSidst: ''
     };
   }
   function newPlot(id, open) {
     return { id: id, open: !!open, soil: KG.REGLER.jordStart, last: null, boost: false,
-      crop: null, sort: null, sownAt: 0, readyAt: 0, bonus: false, traet: false, lusAt: 0, sick: false, mh: false, plage: 0 };
+      crop: null, sort: null, sownAt: 0, readyAt: 0, bonus: false, traet: false, lusAt: 0, sick: false, mh: false, plage: 0, vejr: 0 };
   }
   function newStrip(id, open) {
     return { id: id, open: !!open, sownAt: 0, bloomAt: 0, endAt: 0, taget: 0 };
@@ -140,7 +141,7 @@
         p.crop = q.crop; p.sownAt = num(q.sownAt, now); p.readyAt = num(q.readyAt, now);
         p.sort = KG.SORT[q.sort] && KG.SORT[q.sort].crop === q.crop ? q.sort : KG.SORTER[q.crop][0].id;
         if (p.readyAt < p.sownAt) p.readyAt = p.sownAt;
-        p.bonus = !!q.bonus; p.traet = !!q.traet; p.lusAt = num(q.lusAt, 0, 0); p.sick = !!q.sick; p.mh = !!q.mh; p.plage = q.plage ? 1 : 0;
+        p.bonus = !!q.bonus; p.traet = !!q.traet; p.lusAt = num(q.lusAt, 0, 0); p.sick = !!q.sick; p.mh = !!q.mh; p.plage = q.plage ? 1 : 0; p.vejr = q.vejr === 2 ? 2 : q.vejr ? 1 : 0;
       }
     });
     s.strips.forEach(function (t, i) {
@@ -205,6 +206,14 @@
       s.plage = { id: pl.id, left: num(pl.left, 0, 0, 3600000), tot: num(pl.tot, 900000, 1, 3600000),
         maal: Array.isArray(pl.maal) ? pl.maal.filter(function (m) { return m && (m.k === 'p' || m.k === 't' || m.k === 'd'); }).map(function (m) { return { k: m.k, i: m.k === 'd' ? str(m.i, 20) : Math.floor(num(m.i, 0, 0, 99)) }; }) : [],
         fix: Array.isArray(pl.fix) ? pl.fix.map(function (f) { return str(f, 24); }) : [], sikret: !!pl.sikret };
+    }
+    /* vejret (v0.25) */
+    s.vejrNext = o.vejrNext == null ? null : num(o.vejrNext, 420000, 0, 3600000); s.vejrSidst = KG.VEJR && KG.VEJR[o.vejrSidst] ? o.vejrSidst : '';
+    var w = o.vejr;
+    if (w && typeof w === 'object' && KG.VEJR && KG.VEJR[w.id] && (w.fase === 'varsel' || w.fase === 'aktiv')) {
+      s.vejr = { id: w.id, v: w.v ? 1 : 0, fase: w.fase, left: num(w.left, 0, 0, 3600000), tot: num(w.tot, 180000, 1, 3600000),
+        marker: Array.isArray(w.marker) ? w.marker.map(function (i) { return Math.floor(num(i, 0, 0, 15)); }) : [],
+        tab: Math.floor(num(w.tab, 0, 0, 99)), ok: Math.floor(num(w.ok, 0, 0, 99)), bonus: Math.floor(num(w.bonus, 0, 0, 99)) };
     }
     return s;
   }

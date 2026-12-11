@@ -7,7 +7,7 @@
   'use strict';
   KG.GRAFIK = {
     base: 'assets/grafik/', ext: 'webp', skala: 0.625,
-    stat: {"missing": 7, "available": 247},
+    stat: {"missing": 7, "available": 260},
     filer: {
       stilark: {"b":0,"dir":"reference","w":1536,"h":1024,"opaque":1,"bb":[0,0,1536,1024],"s":"missing","ref":1},
       bygning_stuehus: {"b":1,"dir":"buildings","w":1024,"h":1024,"bb":[77,163,946,962],"s":"available"},
@@ -262,7 +262,20 @@
       jul_lade: {"b":16,"dir":"christmas","w":1024,"h":1024,"s":"available","bb":[77,118,947,963],"kilde":"gemini"},
       jul_juletrae: {"b":16,"dir":"christmas","w":1024,"h":1024,"s":"available","bb":[201,93,823,963],"kilde":"gemini"},
       jul_groed: {"b":16,"dir":"christmas","w":1024,"h":1024,"s":"available","bb":[77,152,947,963],"kilde":"gemini"},
-      bg_start_jul: {"b":16,"dir":"christmas","w":1536,"h":1024,"opaque":1,"s":"available","bb":[0,0,1536,1024],"kilde":"gemini"}
+      bg_start_jul: {"b":16,"dir":"christmas","w":1536,"h":1024,"opaque":1,"s":"available","bb":[0,0,1536,1024],"kilde":"gemini"},
+      vejr_frost: {"b":25,"dir":"ui","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[55,54,969,969]},
+      vejr_hede: {"b":25,"dir":"ui","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[55,55,969,969]},
+      vejr_regn: {"b":25,"dir":"ui","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[55,55,969,969]},
+      vejr_storm: {"b":25,"dir":"ui","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[55,55,969,969]},
+      ui_gave_hverdag: {"b":25,"dir":"ui","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[55,67,970,957]},
+      vare_hvidkloever: {"b":25,"dir":"goods","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[121,54,904,969]},
+      vare_roedkloever: {"b":25,"dir":"goods","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[173,55,852,969]},
+      vare_nyekartofler: {"b":25,"dir":"goods","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[54,232,969,792]},
+      vare_vinterkartofler: {"b":25,"dir":"goods","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[54,172,970,852]},
+      vare_cherrytomat: {"b":25,"dir":"goods","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[178,55,846,969]},
+      vare_boeftomat: {"b":25,"dir":"goods","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[54,98,970,926]},
+      vare_jordbaer_tidlig: {"b":25,"dir":"goods","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[54,105,970,918]},
+      vare_jordbaer_sen: {"b":25,"dir":"goods","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[54,140,970,884]}
     }
   };
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));
