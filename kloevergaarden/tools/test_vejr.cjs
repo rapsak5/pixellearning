@@ -59,10 +59,10 @@ const { setup } = require('./testlib.cjs');
   /* gaverne og regnskyen */
   await T.settle(page); await tap(page, 'gave'); check('gaverne åbner', await waitLayer(page, 'power'));
   await sleep(500); await shot(page, 'vejr_05_gaver');
-  check('regnskyen forklares med billeder', (await G(page, 'k.zones()')).includes('regnsky_forklar'));
+  check('regnskyen forklares i Dine ting (v0.26: tekst på kortet, tryk læser op)', (await G(page, 'k.zones()')).includes('gave_regnsky') && (await G(page, "window.KG.POWER.regnsky.tekst.length > 20")));
   await page.keyboard.press('Escape'); await sleep(300);
   const jul = new Date().getMonth() === 11;
-  if (jul) check('julekalenderen har sin egen knap ved siden af gaven', (await G(page, 'k.zones()')).includes('jul'));
+  if (jul) check('v0.26: ingen julekalenderknap, dagens gave popper op i stedet', !(await G(page, 'k.zones()')).includes('jul') && typeof (await G(page, 'typeof window.KG.LAG.julDag')) === 'string');
   await shot(page, 'vejr_06_knapper');
   /* de andre vejr kan også varsles */
   for (const v of ['hede', 'regn', 'storm']) {

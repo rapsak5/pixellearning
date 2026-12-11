@@ -6,7 +6,7 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
-## v0.26 (11/12): indstillinger, Frugthaven som investering, plager der vokser, Dine ting og dagens julegave
+## v0.27 (11/12): indstillinger, Frugthaven som investering, plager der vokser, Dine ting og dagens julegave (oven på v0.26 med vejret)
 
 Kaspers ønsker 11/12 kl. 19.13, 19.23 og 19.35.
 
@@ -17,7 +17,7 @@ Kaspers ønsker 11/12 kl. 19.13, 19.23 og 19.35.
 * **Dine ting:** knappen nederst til venstre viser din egen landmand. Hver hjælper har billede, navn, antal og forklaring, og mangler man en, kan den købes. Butikken har en ny fane, Hjælpere.
 * **Dagens julegave:** popper op første gang, man kigger forbi gården i december (`LAG.julDag`). Kun dagens låge kan åbnes, de sprungne er væk. Ingen julekalenderknap.
 * **Tomater og laden:** cherry og bøf har hvert sit billede i sortsvalget (planterne fra batch 6). Bestillinger skriver navnet under billedet (fx Tomater, alle slags). Laden viser små ikoner for, om varen kan sås og fodres, og siger præcis, hvad den kan bruges til.
-* **Test:** `test_sim` 183, `test_flow` 129, `test_play` 51, `test_lade` 12 og ny `tools/test_v026.cjs` 10 tjek, alle grønne.
+* **Test (efter fletning med vejret):** `test_sim` 205, `test_flow` 129, `test_play` 51, `test_lade` 12, `test_vejr` 14, `test_toej` 11, `test_rundvisning` 29, `test_guide` 27 og ny `tools/test_v026.cjs` 10 tjek, alle grønne. Gavevinduets billedforklaring af regnskyen fra v0.26 er erstattet af teksten på kortet i Dine ting, og hverdagsgaven af landmanden.
 
 ## Hvad man kan (v0.10, 3/12)
 
