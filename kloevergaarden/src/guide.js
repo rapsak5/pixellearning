@@ -128,7 +128,7 @@
       return;
     }
     const G = KG.G;
-    if (GU.kø.length && !KG.top() && !KG.fading && !G.holder && !G.fly && !G.tipNu && !(KG.st._nye && KG.st._nye.length)) {
+    if (GU.kø.length && !(KG.RUND && KG.RUND.active()) && !KG.top() && !KG.fading && !G.holder && !G.fly && !G.tipNu && !(KG.st._nye && KG.st._nye.length)) {
       /* den første guide, der kan vises nu. De andre bliver i køen */
       const ok = (id) => (id === 'frugthaven' ? !!KG.st.omraader.frugthaven : KG.st.niveau >= (KG.DYR[id].niveau || 1));
       const j = GU.kø.findIndex(ok);

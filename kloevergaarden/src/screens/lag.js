@@ -887,7 +887,7 @@
         const st = KG.st, v = L.valgt, f = fordel(st, v); n = Math.min(n || 1, f[from]); if (!v || from === to || n <= 0) return 0;
         f[from] -= n; f[to] += n;
         SIM.setRes(st, v, 'saa', f.saa); SIM.setRes(st, v, 'foder', f.foder);
-        st.sete.lade_traek = 1; KG.save(); return n;
+        st.sete.lade_traek = 1; KG.save(); if (KG.RUND) KG.RUND.on('flyt'); return n;
       },
       /* tryk på en kasse: ét stykke ind i den, helst fra salgskassen */
       tapKasse(id) {
@@ -1031,7 +1031,7 @@
             KG.pillBtn(ctx, sx, sy, sw, 110, f.saelg ? KG.fmt(f.saelg * C.pris) : '', () => {
               const res = SIM.saelg(st, v); if (!res.ok) { KG.sfx.laast(); L.ryst.saelg = KG.time; return; }
               KG.sfx.koeb(); FX.fly('coin', bx + bw / 2, sy + 40, Math.min(10, Math.max(2, Math.ceil(res.moenter / 30))), res.moenter);
-              KG.say('Du solgte ' + res.n + ' ' + C.navn.toLowerCase() + '.'); KG.save();
+              KG.say('Du solgte ' + res.n + ' ' + C.navn.toLowerCase() + '.'); KG.save(); if (KG.RUND) KG.RUND.on('saelg');
             }, 'saelg_' + v, { gold: f.saelg > 0, disabled: !f.saelg, size: 56, art: { name: 'item', params: { kind: 'coin' } } });
           }
         });
