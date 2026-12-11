@@ -21,7 +21,7 @@
 
   /* Hvilke sprog hvert spil kan spilles paa. Bruges til flagene paa forsiden og paa temasiderne. */
   var SPIL = {
-    odderen: ['da'], tandfeen: ['da'], zoo: ['da'], kloevergaarden: ['da'], kenddyrene: ['da', 'en', 'de'],
+    odderen: ['da'], tandfeen: ['da'], zoo: ['da'], kloevergaarden: ['da'], kenddyrene: ['da', 'en', 'de'], kendbogstaverne: ['da', 'en', 'de'],
     julefrokost: ['da'], deloitte: ['en'], frb: ['da']
   };
   var NAVN = { da: { da: 'dansk', en: 'engelsk', de: 'tysk' }, en: { da: 'Danish', en: 'English', de: 'German' } };

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3B78B0">
+<title>Kend bogstaverne og tallene</title>
+<meta name="claude:search" content="Et lyttespil for små børn om bogstaver, tal, ord og lidt regning. Man vælger en diskette og et niveau, en stemme siger opgaven, og barnet trykker på træklodser, billeder af frugt og dyr eller balloner. Malet billedbogsstil med træklodser og klistermærker. Ligner et ABC- og tællespil.">
+<!-- deling:start -->
+<meta property="og:site_name" content="PixelLearning">
+<meta property="og:locale" content="da_DK">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spil Kend bogstaverne og tallene">
+<meta property="og:description" content="Et lyttespil for de mindste. Lyt til stemmen, find bogstavet, tæl jordbærrene og byg de første ord på dansk, engelsk og tysk. Prototype. Spil direkte i browseren. Ingen app, intet login.">
+<meta property="og:url" content="https://pixellearning.dk/kendbogstaverne/">
+<meta property="og:image" content="https://pixellearning.dk/img/del/kendbogstaverne-spil-nu.jpg">
+<meta property="og:image:secure_url" content="https://pixellearning.dk/img/del/kendbogstaverne-spil-nu.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kend bogstaverne og tallene: træklodser med bogstaver og tal, jordbær og æbler">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spil Kend bogstaverne og tallene">
+<meta name="twitter:description" content="Et lyttespil for de mindste. Lyt til stemmen, find bogstavet, tæl jordbærrene og byg de første ord på dansk, engelsk og tysk. Prototype. Spil direkte i browseren. Ingen app, intet login.">
+<meta name="twitter:image" content="https://pixellearning.dk/img/del/kendbogstaverne-spil-nu.jpg">
+<!-- deling:slut -->
+<link rel="icon" href="assets/disketter/bogstaver.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="kb-trae" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBC88E"/><stop offset=".55" stop-color="#D9AD6C"/><stop offset="1" stop-color="#C48E4E"/></linearGradient>
+  <linearGradient id="kb-trae2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE7C2"/><stop offset="1" stop-color="#EFD09A"/></linearGradient>
+</defs></svg>
+<div id="app" data-skaerm="hjem">
+  <div id="bg" aria-hidden="true"></div>
+
+  <main id="hjem" class="skaerm">
+    <header class="titel">
+      <h1>Kend bogstaverne og tallene</h1>
+      <p class="under">Leg med bogstaver og tal</p><span class="totalstj" id="totalstj" hidden></span>
+    </header>
+    <div id="disketter" class="disketter" role="list"></div>
+    <button class="rund lille hjoerne-h" id="aabn-indst" aria-label="Indstillinger"><img src="assets/knapper/indstillinger.svg" alt=""></button>
+  </main>
+
+  <main id="spil" class="skaerm" hidden>
+    <div class="top">
+      <button class="rund" id="hjemknap" aria-label="Hjem"><img src="assets/knapper/hjem.svg" alt=""></button>
+      <button class="tavle" id="tavle" aria-label="Hør opgaven igen"><img src="assets/knapper/lyt.svg" alt=""><span id="tavletekst"></span></button>
+    </div>
+    <div id="valg" class="valg"></div>
+    <div class="bund">
+      <div id="blade" class="blade" aria-hidden="true"></div>
+      <button class="rund tjek" id="tjek" aria-label="Færdig" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M6.5 12.5l3.8 3.8 7.4-8"/></svg></button>
+      <button class="rund" id="naeste" aria-label="Næste" hidden><img src="assets/knapper/naeste.svg" alt=""></button>
+    </div>
+    <img id="maerke" class="maerke" alt="" hidden>
+  </main>
+
+  <div id="niveauer" class="lag" hidden>
+    <div class="niveaukort">
+      <img id="niveaudisk" class="niveaudisk" alt="">
+      <div id="niveauliste" class="niveauliste"></div>
+      <button class="rund lille niveauluk" id="niveauluk" aria-label="Hjem"><img src="assets/knapper/hjem.svg" alt=""></button>
+    </div>
+  </div>
+
+  <div id="start" class="lag">
+    <div id="startklodser" class="startklodser" aria-hidden="true"></div>
+    <div class="startkort">
+      <h1>Kend bogstaverne og tallene</h1>
+      <p class="under">Leg med bogstaver og tal</p>
+      <button class="rund kaempe" id="startknap" aria-label="Start"><img src="assets/knapper/start.svg" alt=""></button>
+      <div class="flag-raekke" role="group" aria-label="Sprog"><button class="rund flag" data-sprog="da" aria-label="Dansk"><img src="assets/knapper/sprog_da.svg" alt=""></button><button class="rund flag" data-sprog="en" aria-label="English"><img src="assets/knapper/sprog_en.svg" alt=""></button><button class="rund flag" data-sprog="de" aria-label="Deutsch"><img src="assets/knapper/sprog_de.svg" alt=""></button></div>
+      <p class="prototype">Prototype</p>
+    </div>
+  </div>
+
+  <div id="slut" class="lag" hidden>
+    <div class="slutkort">
+      <img src="assets/feedback/super.svg" alt="Super!">
+      <div class="slutstjerner" id="slutstjerner" aria-hidden="true"></div>
+      <div class="raekke">
+        <button class="rund stor" id="igen" aria-label="Spil igen"><img src="assets/knapper/gentag.svg" alt=""></button>
+        <button class="rund stor" id="sluthjem" aria-label="Hjem"><img src="assets/knapper/hjem.svg" alt=""></button>
+        <button class="rund stor videre" id="videre" aria-label="Næste niveau" hidden><img src="assets/knapper/naeste.svg" alt=""></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="indst" class="lag" hidden>
+    <div class="panel indst" role="dialog" aria-label="Indstillinger">
+      <h2><img class="hovedikon" src="assets/knapper/indstillinger.svg" alt="">Indstillinger</h2>
+      <div class="raekker">
+      <div class="linje bred"><span class="ikon" style="--f:var(--blaa)" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span><span class="tekst">Sprog</span><div class="flagvalg-raekke" role="group" aria-label="Sprog"><button class="flagvalg" data-sprog="da" aria-label="Dansk"><img src="assets/knapper/sprog_da.svg" alt=""><span>Dansk</span></button><button class="flagvalg" data-sprog="en" aria-label="English"><img src="assets/knapper/sprog_en.svg" alt=""><span>English</span></button><button class="flagvalg" data-sprog="de" aria-label="Deutsch"><img src="assets/knapper/sprog_de.svg" alt=""><span>Deutsch</span></button></div></div>
+      <div class="linje"><span class="ikon" style="--f:var(--groen)" aria-hidden="true"><svg viewBox="0 0 24 24" class="til"><path class="fyld" d="M3.5 9h4l5-4v14l-5-4h-4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4"/></svg><svg viewBox="0 0 24 24" class="fra"><path class="fyld" d="M3.5 9h4l5-4v14l-5-4h-4z"/><path d="m16 9 5.5 6m0-6L16 15"/></svg></span><span class="tekst">Lyd<small data-til="Til" data-fra="Fra"></small></span><button class="vippe" role="switch" data-ind="lyd" aria-label="Lyd"><span class="knop"><svg viewBox="0 0 24 24" class="ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg viewBox="0 0 24 24" class="nej"><path d="M7 7l10 10M17 7 7 17"/></svg></span></button></div>
+      <div class="linje"><span class="ikon" style="--f:var(--lilla)" aria-hidden="true"><svg viewBox="0 0 24 24" class="til"><rect class="fyld" x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><svg viewBox="0 0 24 24" class="fra"><rect class="fyld" x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.8"/></svg></span><span class="tekst">Niveauer<small data-til="Et ad gangen" data-fra="Alle åbne"></small></span><button class="vippe" role="switch" data-ind="laas" aria-label="Niveauer"><span class="knop"><svg viewBox="0 0 24 24" class="ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg viewBox="0 0 24 24" class="nej"><path d="M7 7l10 10M17 7 7 17"/></svg></span></button></div>
+      <div class="linje"><span class="ikon" style="--f:var(--gylden)" aria-hidden="true"><svg viewBox="0 0 24 24"><text x="3" y="18" font-size="15" font-weight="700" fill="#FFF6E5" stroke="none" font-family="Fredoka,Arial">Aa</text></svg></span><span class="tekst">Små bogstaver<small data-til="Også i ballonerne" data-fra="Kun store"></small></span><button class="vippe" role="switch" data-ind="smaa" aria-label="Små bogstaver"><span class="knop"><svg viewBox="0 0 24 24" class="ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg viewBox="0 0 24 24" class="nej"><path d="M7 7l10 10M17 7 7 17"/></svg></span></button></div>
+      <div class="linje"><span class="ikon" style="--f:var(--roed)" aria-hidden="true"><svg viewBox="0 0 24 24" class="til"><path class="fyld" d="M4 6l7 6-7 6zM12 6l7 6-7 6z"/></svg><svg viewBox="0 0 24 24" class="fra"><rect x="2.5" y="6" width="19" height="12" rx="4"/><path class="fyld" d="M10 9l4.5 3-4.5 3z"/></svg></span><span class="tekst">Næste opgave<small data-til="Af sig selv" data-fra="Med knap"></small></span><button class="vippe" role="switch" data-ind="auto" aria-label="Næste opgave"><span class="knop"><svg viewBox="0 0 24 24" class="ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg viewBox="0 0 24 24" class="nej"><path d="M7 7l10 10M17 7 7 17"/></svg></span></button></div>
+      </div>
+      <details class="voksen">
+        <summary>Til en voksen</summary>
+        <p class="note" id="lydstatus"></p>
+        <p class="note">Hver diskette har tre niveauer med flere små lege, der blandes. Niveau 1 er meget nemt, niveau 3 er tre stjerner. Tal handler om antal: barnet tæller ting og prikker. Regning er mængder, der lægges til, spises og deles. Stjernerne gemmes kun på denne enhed og tælles for hvert sprog.</p>
+        <p class="note" id="versionsnote"></p>
+        <button class="luk nulstil" id="nulstil"><span class="fylder"></span><span class="nt">Hold inde for at nulstille stjerner</span></button>
+      </details>
+      <button class="luk faerdig" id="lukindst" aria-label="Luk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+    </div>
+  </div>
+  <div id="live" class="skjult" aria-live="polite"></div>
+</div>
+<script src="assets/billeder.js"></script>
+<script src="assets/lyd/lydfiler.js"></script>
+<script src="src/data.js"></script>
+<script src="src/klodser.js"></script>
+<script src="src/lyd.js"></script>
+<script src="src/spil.js"></script>
+</body>
+</html>
