@@ -138,7 +138,7 @@ const { setup } = require('./testlib.cjs');
   await tap(page, 'klar1');
   check('tryk på høstboblen høster, og høsten lægges i laden', await G(page, 'st.tael.hoest_kloever >= 4 && st.plots[1].crop === null && st.lager.kloever >= 7'));
   await sleep(500); await T.answerCard(page);
-  check('hveden bliver klar efter 45 sekunder i spillets tid', await waitFor(page, "st.plots[2].crop === 'korn' && k.now() >= st.plots[2].readyAt", 9000));
+  check('hveden bliver klar efter 3 min 15 sek i spillets tid (v0.28)', await waitFor(page, "st.plots[2].crop === 'korn' && k.now() >= st.plots[2].readyAt", 25000));
   await sleep(300); await T.settle(page);
   await tap(page, 'plot2');
   check('tryk på selve marken høster også', await G(page, '(st.tael.hoest_korn || 0) >= 2 && st.plots[2].crop === null'));

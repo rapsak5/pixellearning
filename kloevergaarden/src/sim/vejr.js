@@ -32,10 +32,11 @@
 
   /* mønster: hvilke marker (kolonne 0 til 3, række 0 til 3) rammes. v er 0 eller 1 (spejlet) */
   var MONSTER = {
+    /* v0.28: Marken har 7 rækker. NR er antallet af rækker, så mønstrene passer til begge */
     kolonner: function (c, r, v) { return v ? c >= 2 : c <= 1; },          // venstre eller højre halvdel
-    raekker:  function (c, r, v) { return v ? r >= 2 : r <= 1; },          // øverste eller nederste halvdel
-    midte:    function (c, r, v) { return v ? (c === 1 || c === 2) : (r === 1 || r === 2); },   // et bælte gennem midten
-    kryds:    function (c, r) { return c === r || c + r === 3; }            // de to diagonaler
+    raekker:  function (c, r, v) { var NR = KG.FIELD.rows ? KG.FIELD.rows.length : 4; return v ? r >= NR / 2 : r < NR / 2; },   // øverste eller nederste halvdel
+    midte:    function (c, r, v) { var NR = KG.FIELD.rows ? KG.FIELD.rows.length : 4; return v ? (c === 1 || c === 2) : Math.abs(r - (NR - 1) / 2) < NR / 4; },   // et bælte gennem midten
+    kryds:    function (c, r) { r = r % 4; return c === r || c + r === 3; }  // diagonalerne (gentaget for hver fjerde række)
   };
 
   KG.VEJR = {
@@ -92,8 +93,9 @@
 
   /* markernes plads på brættet: kolonne og række 0 til 3 */
   function pos(i) {
-    var d = KG.FIELD.plots[i], ROWS = [0, 2.25, 5.55, 7.8];
-    var r = 0, best = 99;
+    var d = KG.FIELD.plots[i];
+    if (d.row != null) return [d.col, d.row];
+    var ROWS = [0, 2.25, 5.55, 7.8], r = 0, best = 99;
     ROWS.forEach(function (y, j) { if (Math.abs(y - d.gy) < best) { best = Math.abs(y - d.gy); r = j; } });
     return [Math.round(d.gx / 2.25), r];
   }

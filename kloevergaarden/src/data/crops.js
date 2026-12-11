@@ -182,9 +182,13 @@
     bladHver: 600,         // sekunder mellem kløverblade fra en stribe i blomst
     bladMax: 3,            // så mange kløverblade kan vente på striben
     stribeM2: 8,           // m² blomster pr. såning
-    /* marker: de første fire er gratis. Prisen for mark nr. 5, 6 ... 16 */
+    /* marker: de første fire er gratis. Prisen for mark nr. 5, 6 ... 28 */
     markPris: [{ moenter: 125 }, { moenter: 250 }, { moenter: 400 }, { moenter: 600 }, { moenter: 850 }, { moenter: 1100 }, { moenter: 1500 },
-      { moenter: 2000 }, { moenter: 2600, blade: 1 }, { moenter: 3400, blade: 2 }, { moenter: 4400, blade: 3 }, { moenter: 6000, blade: 4 }],
+      { moenter: 2000 }, { moenter: 2600, blade: 1 }, { moenter: 3400, blade: 2 }, { moenter: 4400, blade: 3 }, { moenter: 6000, blade: 4 },
+      /* v0.28: de tre nye rækker (mark nr. 17 til 28) */
+      { moenter: 7500, blade: 4 }, { moenter: 8500, blade: 4 }, { moenter: 9500, blade: 5 }, { moenter: 10500, blade: 5 },
+      { moenter: 12000, blade: 5 }, { moenter: 13500, blade: 6 }, { moenter: 15000, blade: 6 }, { moenter: 16500, blade: 6 },
+      { moenter: 18500, blade: 7 }, { moenter: 20500, blade: 7 }, { moenter: 22500, blade: 8 }, { moenter: 25000, blade: 8 }],
     stribePris: [null, { moenter: 500 }, { moenter: 1200, blade: 2 }],
     /* æbler: bestøvning. Én sort alene giver lidt. To sorter giver mere. Bier giver fuld høst */
     enSort: 0.4, toSorter: 0.75,
@@ -233,7 +237,10 @@
     11: { marker: 13 },
     12: { marker: 14 },
     13: { marker: 15 },
-    14: { marker: 16 }
+    14: { marker: 16 },
+    /* v0.28: de tre nye rækker, én mark pr. niveau */
+    15: { marker: 17 }, 16: { marker: 18 }, 17: { marker: 19 }, 18: { marker: 20 }, 19: { marker: 21 }, 20: { marker: 22 },
+    21: { marker: 23 }, 22: { marker: 24 }, 23: { marker: 25 }, 24: { marker: 26 }, 25: { marker: 27 }, 26: { marker: 28 }
   };
 
   /* Ottos daglige gave (v0.7). Én gave pr. dag, man kigger forbi. Ingen stribe, der kan brydes

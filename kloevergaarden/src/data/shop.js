@@ -15,7 +15,7 @@
       tekst: 'Bierne giver fuld høst af æbler og jordbær.', siger: 'Bistade. Bierne bestøver æbletræerne og jordbærrene, så du får fuld høst.' },
     { id: 'hotel',    type: 'ting',   navn: 'Insekthotel', pris: { moenter: 800 }, art: { name: 'insect_hotel', params: {} },
       tekst: 'Bor i Skovkanten. Giver kløverblade.', siger: 'Insekthotel. Vilde bier og biller flytter ind i Skovkanten. Det giver kløverblade.' },
-    { id: 'regnsky',  type: 'power',  navn: 'Regnsky', pris: { blade: 3 }, art: { name: 'item', params: { kind: 'regnsky' } },
+    { id: 'regnsky',  type: 'power',  navn: 'Regnsky', pris: { blade: 30 }, art: { name: 'item', params: { kind: 'regnsky' } },
       tekst: 'Alt i et område bliver klar med det samme.', siger: 'Regnsky. Alt, der vokser i et område, bliver klar med det samme.' },
     { id: 'kasse',    type: 'power',  navn: 'Kartoffelkasse', pris: { blade: 2 }, art: { name: 'item', params: { kind: 'kasse' } },
       tekst: 'Ti kartofler lige i laden.', siger: 'Kartoffelkasse. Ti kartofler lige i laden.' },

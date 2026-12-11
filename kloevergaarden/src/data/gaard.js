@@ -84,4 +84,19 @@
   KG.BYG_ORDER = ['silo', 'fuglekasser', 'faelder', 'insektnet', 'taarnfalk', 'moelle', 'mosteri', 'bageri', 'mejeri'];
   KG.MIDLER = ['fuglekasser', 'faelder', 'insektnet', 'taarnfalk', 'regntag'];
   KG.HUSE = ['moelle', 'mosteri', 'bageri', 'mejeri'];
+
+  /* v0.28 (Kaspers ønske 11/12): alt tager længere tid. Kløver er uændret, hvede 2,5 min mere,
+     og alt andet en halv time mere plus 15 % (så de lange ting stiger mest), rundet op til hele 5 min.
+     Øvebanens tider (oeve) er uændrede. KG.tider('foer') sætter de gamle tal tilbage (bruges af testene), KG.tider('nu') de nye */
+  KG.TID_OP = function (s) { return s ? Math.ceil((s * 1.15 + 1800) / 300) * 300 : s; };
+  if (!KG.tider) {
+    var felter = [];   // [objekt, nøgle, gammel, ny]
+    var op = function (o, k, ny) { if (o[k]) felter.push([o, k, o[k], ny != null ? ny : KG.TID_OP(o[k])]); };
+    Object.keys(KG.CROPS).forEach(function (id) { if (id !== 'kloever') op(KG.CROPS[id], 'tid', id === 'korn' ? KG.CROPS[id].tid + 150 : null); });
+    [KG.TREES, KG.BUSKE].forEach(function (M) { Object.keys(M).forEach(function (id) { op(M[id], 'vokse'); op(M[id], 'frugt'); }); });
+    Object.keys(KG.DYR).forEach(function (id) { op(KG.DYR[id], 'tid'); });
+    Object.keys(KG.BYG).forEach(function (id) { KG.BYG[id].lvl.forEach(function (l) { op(l, 'tid'); }); (KG.BYG[id].opskrift || []).forEach(function (o) { op(o, 'tid'); }); });
+    KG.tider = function (hvilke) { felter.forEach(function (f) { f[0][f[1]] = hvilke === 'foer' ? f[2] : f[3]; }); KG.TIDER = hvilke; };
+    KG.tider('nu');
+  }
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

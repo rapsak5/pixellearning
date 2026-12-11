@@ -46,7 +46,16 @@
   /* dybde 0.2 (Kaspers ønske 4/12): mindre tom flade. Kanten af hvert område (CROP) og engen imellem (GAP) er skåret ned */
   /* 0.2c: toppen skæres næsten ikke (mejeriet i Skovkanten stod uden for kortet), bunden skæres mere */
   const GAP = 40, CROPX = 0.84, CROPY = 0.90, TOPC = 0.03;
-  const AW = (id) => KG.LW * SC[id] * CROPX, AH = (id) => KG.H * SC[id] * CROPY;
+  /* v0.28: Marken har 28 marker og er større end en skærm. EXT er, hvor meget større end LW x H området er,
+     regnet ud fra det, der står på Marken (KG.FIELD.ramme), og flisens bredde. De andre områder er en skærm */
+  const EXT = (id) => {
+    if (id !== 'marken' || !KG.FIELD.ramme) return [1, 1];
+    const R = KG.FIELD.ramme, TW = twBase() * TWMUL.marken;
+    return [Math.max(1, (R.u[1] - R.u[0]) * TW / 2 / (KG.LW * CROPX)), Math.max(1, ((R.v[1] - R.v[0]) * TW / 4 + 160) / (KG.H * CROPY))];
+  };
+  const LWa = (id) => KG.LW * EXT(id)[0], Ha = (id) => KG.H * EXT(id)[1];
+  G.LWa = LWa; G.Ha = Ha;
+  const AW = (id) => LWa(id) * SC[id] * CROPX, AH = (id) => Ha(id) * SC[id] * CROPY;
   const colW = (c) => Math.max(...LIST.filter((id) => GRID[id][0] === c).map(AW));
   const rowH = (r) => Math.max(...LIST.filter((id) => GRID[id][1] === r).map(AH));
   const QW = () => colW(0) + colW(1) + 3 * GAP, QH = () => rowH(0) + rowH(1) + 3 * GAP;
@@ -56,21 +65,29 @@
   const ZMAX = 2.4, ZMIN = () => Math.min(0.5, Math.min(KG.LW / QW(), KG.H / QH()) * 1.02);
   const WC = { z: 1, cx: null, cy: null, tz: null };
   const CAM = G.cam = { marken: WC, frugthaven: WC, skovkanten: WC, gaarden: WC, gaard: WC };
-  const TUTW = { z: 1, get cx() { return offX('marken') + AW('marken') / 2; }, get cy() { return offY('marken') + AH('marken') / 2; } };
+  const TUTW = { z: 1, get cx() { return fokusOf('marken')[0]; }, get cy() { return fokusOf('marken')[1]; } };
   function clampCam(c) {
     const hw = KG.LW / (2 * c.z), hh = KG.H / (2 * c.z), qw = QW(), qh = QH();
     c.cx = hw * 2 >= qw ? qw / 2 : KG.clamp(c.cx, hw, qw - hw);
     c.cy = hh * 2 >= qh ? qh / 2 : KG.clamp(c.cy, hh, qh - hh + (KG.GUIDE && KG.GUIDE.active() ? 260 : 0));   // v0.22: Ottos guide må se lidt længere ned (andefolden ligger i kanten)
   }
   const centerOf = (id) => [offX(id) + AW(id) / 2, offY(id) + AH(id) / 2];
+  /* v0.28: hvor kameraet kigger hen i et område. På Marken er det de første marker, ikke midten af de 28 */
+  const fokusOf = (id) => {
+    if (id !== 'marken' || !KG.FIELD.fokus) return centerOf(id);
+    const m = MIDT.marken(), f = KG.FIELD.fokus, TW = twBase() * TWMUL.marken;
+    const lx = LWa(id) / 2 + ((f[0] - f[1]) - (m[0] - m[1])) * TW / 2, ly = CY + CYA[id] + (Ha(id) - KG.H) / 2 + ((f[0] + f[1]) - (m[0] + m[1])) * TW / 4;
+    return [offX(id) + (lx - LWa(id) * (1 - CROPX) / 2) * SC[id], offY(id) + (ly - Ha(id) * TOPC) * SC[id]];
+  };
+  G.fokusOf = fokusOf;
   function wcam() {
     if (tut()) return TUTW;
-    if (WC.cx == null) { const m = centerOf(areaId()); WC.cx = m[0]; WC.cy = m[1]; }
+    if (WC.cx == null) { const m = fokusOf(areaId()); WC.cx = m[0]; WC.cy = m[1]; }
     clampCam(WC); return WC;
   }
   G.wcam = wcam;
   /* kameraet set fra et område: samme zoom, midten flyttet ind i områdets egne koordinater */
-  function cam(id) { const w = wcam(), f = SC[id]; return { z: w.z * f, cx: (w.cx - offX(id)) / f + KG.LW * (1 - CROPX) / 2, cy: (w.cy - offY(id)) / f + KG.H * TOPC }; }
+  function cam(id) { const w = wcam(), f = SC[id]; return { z: w.z * f, cx: (w.cx - offX(id)) / f + LWa(id) * (1 - CROPX) / 2, cy: (w.cy - offY(id)) / f + Ha(id) * TOPC }; }
   G.camOf = cam;
   /* fra skærmen til kortet, og hvilket område et skærmpunkt ligger i (-1 på engen) */
   const S2W = (sx, sy) => { const w = wcam(); return [(sx - KG.LW / 2) / w.z + w.cx, (sy - KG.H / 2) / w.z + w.cy]; };
@@ -94,7 +111,7 @@
   /* fra områdets skærm ved zoom 1 til skærmen nu */
   const W2S = (id, x, y) => { const c = cam(id); return [(x - c.cx) * c.z + KG.LW / 2, (y - c.cy) * c.z + KG.H / 2]; };
   function setIso(id) {
-    const m = MIDT[id](), TW = twBase() * TWMUL[id], c = cam(id), ox = KG.LW / 2 - (m[0] - m[1]) * TW / 2, oy = CY + CYA[id] - (m[0] + m[1]) * TW / 4;
+    const m = MIDT[id](), TW = twBase() * TWMUL[id], c = cam(id), ox = LWa(id) / 2 - (m[0] - m[1]) * TW / 2, oy = CY + CYA[id] + (Ha(id) - KG.H) / 2 - (m[0] + m[1]) * TW / 4;
     G.isoArea = id;
     ISO.setup((ox - c.cx) * c.z + KG.LW / 2, (oy - c.cy) * c.z + KG.H / 2, TW * c.z);
   }
@@ -439,16 +456,16 @@
   G.flyTo = (i, z) => {
     const c = wcam(); if (c === TUTW) return;
     G.fling = null; c.tz = null;
-    const m = centerOf(LIST[i]);
+    const m = fokusOf(LIST[i]);
     G.fly = { t: 0, x0: c.cx, y0: c.cy, z0: c.z, x1: m[0], y1: m[1], z1: z || Math.max(1, c.z) };
   };
 
   /* lidt skov i kanten af hvert område (v0.9: færre træer end før) */
   function sideTrees(items, seed, snow) {
-    const rnd = KG.rng(seed), half = KG.LW / 2;
+    const id = G.isoArea, rnd = KG.rng(seed), half = LWa(id) / 2, ky = Ha(id) / KG.H;
     const spots = [[-1.02, 250], [-0.9, 990], [1.0, 260], [0.86, 1000]];
     spots.forEach((s, i) => {
-      const w = W2S(G.isoArea, KG.LW / 2 + s[0] * half, s[1] + 40), g = ISO.inv(w[0], w[1]);
+      const w = W2S(id, half + s[0] * half, s[1] * ky + 40), g = ISO.inv(w[0], w[1]);
       items.push(i % 3 === 2 ? { n: 'pine', p: { seed: i + seed, snow }, gx: g[0], gy: g[1] } : { n: 'tree', p: { kind: i % 2 ? 'skov' : 'skov2', seed: i + Math.floor(rnd() * 3), snow, fruit: false, blossom: false }, gx: g[0], gy: g[1] });
     });
   }
@@ -510,8 +527,8 @@
     /* løbeænderne går i en lille flok ved siden af markerne (v0.12) */
     if (dyrSynlig('loebeaender')) {
       const A = KG.ANDER, n = st.dyr.loebeaender.n;
-      fenceBox(items, A, snow);                                   // v0.24: egen indhegnet plads
-      items.push({ n: 'coop', p: { snow }, gx: A.hus[0], gy: A.hus[1], k: 0.8 });
+      /* v0.28 (Kaspers ønske 11/12): intet hegn om løbeænderne, kun et lille hus */
+      items.push({ n: 'coop', p: { snow }, gx: A.hus[0], gy: A.hus[1], k: 0.6 });
       for (let i = 0; i < n; i++) { const a = t * 0.35 + i * 1.3, x = A.gx + A.w / 2 + Math.cos(a + i) * A.w * 0.35, y = A.gy + A.d * (0.15 + 0.7 * ((i * 0.37 + t * 0.03) % 1)); items.push({ n: 'loebeand', p: { flip: Math.sin(a + i) > 0, seed: i, nisse: KG.XMAS }, gx: x, gy: y, k: 0.85 }); }
     }
     bygItems(items, 'marken', t);
@@ -787,10 +804,11 @@
     }
   }
   function miniBraet(ctx, x, y, s, w) {
-    /* 4 x 4 felter som Marken, de ramte i vejrets farve */
+    /* felterne som på Marken (v0.28: 4 x 7), de ramte i vejrets farve */
     const ids = {}; w.marker.forEach((i) => { ids[i] = 1; });
+    const nr = KG.FIELD.rows.length, g = s > 12 && nr > 4 ? 3 : 4; s = Math.min(s, Math.floor(76 / nr) - g);
     KG.FIELD.plots.forEach((d) => {
-      const cx = Math.round(d.gx / 2.25), cy = [0, 2.25, 5.55, 7.8].indexOf(d.gy), px = x + cx * (s + 4), py = y + cy * (s + 4);
+      const px = x + d.col * (s + g), py = y + d.row * (s + g);
       ctx.fillStyle = ids[d.id] ? KG.VEJR[w.id].farve : 'rgba(120,90,50,.25)'; ctx.beginPath(); ctx.roundRect(px, py, s, s, 4); ctx.fill();
       if (ids[d.id]) { ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(59,42,28,.6)'; ctx.stroke(); }
     });
@@ -819,7 +837,7 @@
   function midlerItems(items, area) {
     const st = KG.st, now = KG.now(), L = SIM.bygLvl(st, 'fuglekasser', now);
     KG.FUGLEKASSER.slice(0, L * 2).forEach((q, i) => { if (q[0] === area) items.push({ n: 'bygning', p: { kind: 'fuglekasse', fugl: i % 2 === 0 }, gx: q[1], gy: q[2], k: 0.8 }); });
-    if (area === 'marken' && SIM.bygLvl(st, 'taarnfalk', now)) items.push({ n: 'bygning', p: { kind: 'taarnfalk' }, gx: 9.3, gy: -1.1, k: 1 });
+    if (area === 'marken' && SIM.bygLvl(st, 'taarnfalk', now)) { const F = KG.TAARNFALK; items.push({ n: 'bygning', p: { kind: 'taarnfalk' }, gx: F.gx, gy: F.gy, k: F.k }); }
     if (area === 'frugthaven' && SIM.bygLvl(st, 'faelder', now)) KG.ORCHARD.slots.forEach((s) => { if (st.trees[s.id].sort) items.push({ n: 'bygning', p: { kind: 'faelde' }, gx: s.gx + 0.55, gy: s.gy + 0.7, k: 0.5 }); });
   }
   /* bobler over husene: færdig vare, ur, byggeplads */
@@ -874,8 +892,7 @@
     fenceBox(items, W.hoens, snow); fenceBox(items, W.koeer, snow);
     ['grise', 'faar'].forEach((id) => { if (dyrSynlig(id)) fenceBox(items, W[id], snow); });
     items.push({ n: 'coop', p: { snow }, gx: W.hoens.gx + W.hoens.hus[0], gy: W.hoens.gy + W.hoens.hus[1], k: 1.3 });
-    /* dybde v0: grisehytte og fåreshelter bag deres folde (kun når der findes en malet fil) */
-    [['grise', 'gris'], ['faar', 'faar']].forEach(([id, kind]) => { if (dyrSynlig(id) && KG.DYBDE && KG.DYBDE.aktiv('shelter', { kind })) items.push({ n: 'shelter', p: { kind }, gx: W[id].gx + W[id].w * 0.5, gy: W[id].gy - 0.35, k: 1 }); });
+    /* v0.28 (Kaspers ønske 11/12): grise, køer og får har kun en indhegning, ingen hytte eller shelter */
     const nh = st.dyr.hoens.n, nk = st.dyr.koeer.n, hue = KG.XMAS;
     for (let i = 0; i < nh; i++) { const a = t * 0.3 + i * 1.7, x = W.hoens.gx + 2.1 + Math.cos(a) * 0.8 + (i % 3 - 1) * 0.45, y = W.hoens.gy + 2.1 + Math.sin(a * 1.3) * 0.6 + (i % 2) * 0.35; items.push({ n: 'hen', p: { flip: Math.sin(a) > 0, col: ['brun', 'hvid', 'sort'][i % 3], nisse: hue }, gx: x, gy: y }); }
     for (let i = 0; i < nk; i++) { const x = W.koeer.gx + 1.1 + (i % 2) * 2.1 + Math.sin(t * 0.15 + i) * 0.25, y = W.koeer.gy + 1.2 + Math.floor(i / 2) * 1.9; items.push({ n: 'cow', p: { flip: i % 2 === 1, seed: i + 1, col: i === 2 ? 'brun' : 'sort', nisse: hue }, gx: x, gy: y, k: 1.15 }); }
@@ -907,7 +924,7 @@
 
   /* et låst område: tåget, med lås og pris midt på sin del af kortet */
   function lockOverlay(ctx, id) {
-    const area = KG.AREA[id], a = W2S(id, 0, 0), b = W2S(id, KG.LW, KG.H), z = wcam().z, x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2;
+    const area = KG.AREA[id], a = W2S(id, 0, 0), b = W2S(id, LWa(id), Ha(id)), z = wcam().z, x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2;
     ctx.fillStyle = 'rgba(240,248,240,.5)'; ctx.beginPath(); ctx.roundRect(a[0], a[1], b[0] - a[0], b[1] - a[1], 80 * z); ctx.fill();
     ctx.save(); ctx.translate(x, y); const k = Math.max(0.7, Math.min(1, z)); ctx.scale(k, k);
     ui.lock(ctx, 0, -70, 90);
@@ -1033,7 +1050,7 @@
     for (const i of vis) {
       drawArea(ctx, t, i, !ude);
       if (!ude) continue;
-      const id = LIST[i], a = W2S(id, 0, 0), b = W2S(id, KG.LW, KG.H);
+      const id = LIST[i], a = W2S(id, 0, 0), b = W2S(id, LWa(id), Ha(id));
       KG.Z(a[0], a[1], b[0] - a[0], b[1] - a[1], () => { KG.sfx.tap(); G.flyTo(i, 1); }, 'omr_' + id);
     }
     ctx.restore();
@@ -1164,7 +1181,7 @@
     enter(arg) {
       G.area = Math.max(0, LIST.indexOf((arg && arg.area) || 'marken')); G.slide = null; G.fly = null; G.fling = null; G.soil = []; G.bump = 0; G.said = {}; G.rain = 0;
       farmerHome(areaId()); G.sagtArea = G.area;
-      WC.z = 1; WC.tz = null; { const m = centerOf(areaId()); WC.cx = m[0]; WC.cy = m[1]; }
+      WC.z = 1; WC.tz = null; { const m = fokusOf(areaId()); WC.cx = m[0]; WC.cy = m[1]; }
       KG.countersReset(); FX.clear();
       SIM.tick(KG.st, KG.now());
       /* ?vejr=frost eller #vejr-frost (eller hede, regn, storm) varsler vejret med det samme, så det kan prøves. ?vejr=frost2 spejler mønstret */

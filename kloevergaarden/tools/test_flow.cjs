@@ -74,7 +74,7 @@ const { setup } = require('./testlib.cjs');
 
   // ---------- B: gården. Pause, butik, kompost, bog, Vidste du ----------
   page = await T.newPage('?jul=0', { save: base({ moenter: 1500, plots: [plot({ soil: 0.2, last: 'korn' }), plot(), plot(), plot()] }) });
-  check('gem fra v0.3 hentes ved start og flyttes til version 3', await G(page, "st.v === 3 && st.navn === 'Ida' && st.moenter === 1500 && st.blade === 20 && st.plots.length === 16 && st.omraader.frugthaven === true"));
+  check('gem fra v0.3 hentes ved start og flyttes til version 3', await G(page, "st.v === 3 && st.navn === 'Ida' && st.moenter === 1500 && st.blade === 20 && st.plots.length === 28 && st.omraader.frugthaven === true"));
   check('afspilknappen går direkte til gården', await toFarm(page));
   await sleep(500); await shot(page, tag + '10_marken');
   await tap(page, 'indstillinger'); check('tandhjulet åbner indstillinger', await waitLayer(page, 'indstillinger'));
@@ -92,6 +92,7 @@ const { setup } = require('./testlib.cjs');
   check('biavlerdragten er købt for kløverblade og taget på', await G(page, "st.ejer.includes('biavler') && st.blade === 10 && (st.sel.outfit === 'biavler' || st.sel.figur === 'biavler' || st.sel.toej === 'biavler')"), await G(page, 'JSON.stringify(st.sel)'));
   await tap(page, 'vare_bistade'); await tap(page, 'koeb');
   check('bistadet koster både mønter og kløverblade', await G(page, "st.ejer.includes('bistade') && st.moenter === 300 && st.blade === 7"));
+  await page.evaluate(() => { window.KG.st.blade = 61; });   // v0.28: en regnsky koster 30 kløverblade
   await tap(page, 'fane_hjaelp'); await tap(page, 'vare_regnsky'); await tap(page, 'koeb'); await tap(page, 'koeb');
   check('en regnsky kan købes for kløverblade, også flere gange', await G(page, 'st.power.regnsky === 2 && st.blade === 1'));
   await tap(page, 'fane_ting'); await tap(page, 'vare_hotel'); await tap(page, 'koeb', 200);
@@ -316,7 +317,7 @@ const { setup } = require('./testlib.cjs');
 
   // ---------- E: gammelt gem, ødelagt gem, juleflag ----------
   page = await T.newPage('?jul=1', { save: { v: 1, name: 'Karl', farm: 'Engen', coins: 77, clover: 4, stock: { korn: 2 }, plots: [{ crop: 'korn', t0: now - 10 * MIN, t1: now - 7 * MIN, soil: 0.7, prev: 'kloever' }], owned: ['kompost', 'findes_ikke'], areas: {}, cards: {}, tutorial: true, m2: 16 } });
-  check('gammelt gem (version 1) flyttes med', await G(page, "st.v === 3 && st.navn === 'Karl' && st.gaard === 'Engen' && st.moenter === 77 + 2 * window.KG.CROPS.korn.pris && st.blade === 4 && st.lager.korn === window.KG.REGLER.lagerStart.korn && st.plots.length === 16 && st.plots[0].crop === 'korn' && st.ejer.join() === 'kompost' && st.tut === 8 && st.m2 === 16"));
+  check('gammelt gem (version 1) flyttes med', await G(page, "st.v === 3 && st.navn === 'Karl' && st.gaard === 'Engen' && st.moenter === 77 + 2 * window.KG.CROPS.korn.pris && st.blade === 4 && st.lager.korn === window.KG.REGLER.lagerStart.korn && st.plots.length === 28 && st.plots[0].crop === 'korn' && st.ejer.join() === 'kompost' && st.tut === 8 && st.m2 === 16"));
   check('juleflaget er slået til med ?jul=1', (await G(page, 'k.xmas')) === true);
   await sleep(400); await shot(page, tag + '50_jul_start');
   check('det gamle gem kan spilles videre', (await toFarm(page)) && (await G(page, 'k.tut === null')));
@@ -330,7 +331,7 @@ const { setup } = require('./testlib.cjs');
   check('ødelagt gem giver en ny gård uden fejl', await G(page, 'st.moenter === 150 && st.tut === 0 && st.figur === false'));
   await page.close();
   page = await T.newPage('?jul=0', { save: { v: 2, moenter: 'mange', plots: 'nej', strips: 7, sel: 5, ejer: 'x', kort: [1], navn: { a: 1 } } });
-  check('et gem med forkerte typer giver en gyldig gård', await G(page, "st.moenter === 150 && st.plots.length === 16 && st.strips.length === 3 && Array.isArray(st.ejer) && st.navn === ''"));
+  check('et gem med forkerte typer giver en gyldig gård', await G(page, "st.moenter === 150 && st.plots.length === 28 && st.strips.length === 3 && Array.isArray(st.ejer) && st.navn === ''"));
   await tap(page, 'spil'); check('og spillet starter', await waitScr(page, 'design'));
 
   const fb = await G(page, 'k.fallbacks');      // før prøven herunder, som fremkalder fald med vilje

@@ -23,7 +23,7 @@ const { setup } = require('./testlib.cjs');
   });
   await sleep(500); await T.settle(page);
   const w0 = await G(page, 'st.vejr && { id: st.vejr.id, fase: st.vejr.fase, n: st.vejr.marker.length }');
-  check('?vejr=frost varsler frost med det samme', w0 && w0.id === 'frost' && w0.fase === 'varsel' && w0.n === 8, JSON.stringify(w0));
+  check('?vejr=frost varsler frost med det samme', w0 && w0.id === 'frost' && w0.fase === 'varsel' && w0.n === 14, JSON.stringify(w0));   // v0.28: 14 af 28 marker
   check('banneret med nedtællingen står øverst', await waitFor(page, "k.zones().includes('vejr_banner')", 4000));
   await shot(page, 'vejr_01_varsel');
   const l0 = await G(page, 'st.vejr.left'); await sleep(2500);

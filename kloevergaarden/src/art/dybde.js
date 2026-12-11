@@ -283,6 +283,9 @@
   };
   function lav(name, p) {
     if (OFF) return name === 'byggeplads' || name === 'shelter' || name === 'insektnet' ? TOM : prev(name, p);
+    /* v0.28: møllen hoppede op og ned, mens den malede. Vingernes vinkel (rot) ændrede den gamle tegnings kasse,
+       som billedets størrelse og plads måles fra. Billedet står stille, så vinklen fjernes, når huset har en fil */
+    if (name === 'bygning' && p.rot && HUS[p.kind]) p = Object.assign({}, p, { rot: 0 });
     var m = vaelg(name, p);
     if (!m) return name === 'byggeplads' || name === 'shelter' || name === 'insektnet' ? TOM : prev(name, p);
     if (m.slags === 'tom') return TOM;
