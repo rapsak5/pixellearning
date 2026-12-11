@@ -1131,8 +1131,8 @@
       WC.z = 1; WC.tz = null; { const m = centerOf(areaId()); WC.cx = m[0]; WC.cy = m[1]; }
       KG.countersReset(); FX.clear();
       SIM.tick(KG.st, KG.now());
-      /* ?vejr=frost (eller hede, regn, storm) varsler vejret med det samme, så det kan prøves. ?vejr=frost2 spejler mønstret */
-      const vq = typeof location !== 'undefined' && /[?&]vejr=(frost|hede|regn|storm)(2?)/.exec(location.search);
+      /* ?vejr=frost eller #vejr-frost (eller hede, regn, storm) varsler vejret med det samme, så det kan prøves. ?vejr=frost2 spejler mønstret */
+      const vq = typeof location !== 'undefined' && /[?&#]vejr[=-](frost|hede|regn|storm)(2?)/.exec(location.search + location.hash);   // også #vejr-frost (forhåndsvisningen kan kun bruge #)
       if (vq && !G.vejrProevet && !SIM.inTut(KG.st)) { G.vejrProevet = 1; SIM.vejrNu(KG.st, vq[1], !!vq[2], 25); }
       G.opgSet = KG.st.opg.i;
       if (KG.TUT && KG.st.tut < KG.STATE.TUT_DONE) KG.TUT.start();
