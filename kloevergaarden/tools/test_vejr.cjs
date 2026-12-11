@@ -17,6 +17,7 @@ const { setup } = require('./testlib.cjs');
   await page.evaluate(() => {
     const KG = window.KG, st = KG.st, n = KG.now();
     st.plots.forEach((p, i) => { if (i < 8) p.open = true; });
+    st.byg.drivhus.lvl = 1;   // v0.28: tomater og jordbær kræver drivhuset
     const so = { 0: 'kartoffel', 1: 'kaal', 2: 'kartoffel', 3: 'kaal', 4: 'korn', 5: 'tomat', 6: 'gulerod', 7: 'loeg' };
     for (const i in so) { const p = st.plots[i]; p.crop = so[i]; p.sort = KG.SORTER[so[i]][0].id; p.sownAt = n; p.readyAt = n + 3600000; p.lusAt = 0; }
     st.plots[3].sort = 'groenkaal';

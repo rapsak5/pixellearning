@@ -74,6 +74,17 @@
       opskrift: [{ ind: { mel: 4, aeg: 2 }, ud: { broed: 3 }, tid: 4 * H }],
       siger: 'Bageriet bager brød af mel og æg.', slidt: 'Det gamle bageri er slidt, og ovnen er kold. Renovér det, så kan det bage brød.'
     },
+    /* v0.28 (Kaspers ønske 11/12): drivhuset. Skal renoveres, før man kan dyrke tomater og jordbær.
+       Et meget lille udvalg: tomater eller jordbær, én ad gangen. Høsten er stor og sikker: ingen plager, intet vejr,
+       ingen træt jord. Såsæden tages fra laden (saeg), ellers købes den (froe). tid er før v0.28-tillægget (som på marken) */
+    drivhus: {
+      id: 'drivhus', navn: 'Drivhus', bestemt: 'Drivhuset', gammel: 'Det gamle drivhus', type: 'hus', sted: 'marken', niveau: 6,
+      lvl: [{ pris: { moenter: 3500 }, tid: H }],
+      opskrift: [{ ind: {}, saeg: 'tomat', froe: 80, ud: { tomat: 14 }, tid: 4 * H }, { ind: {}, saeg: 'jordbaer', froe: 80, ud: { jordbaer: 14 }, tid: 6 * H }],
+      afgroeder: ['tomat', 'jordbaer'],
+      siger: 'Drivhuset. Her gror tomater og jordbær i læ og varme. Høsten er stor og sikker.',
+      slidt: 'Det gamle drivhus er slidt, og flere ruder er knust. Renovér det, så kan du dyrke tomater og jordbær.'
+    },
     mejeri: {
       id: 'mejeri', navn: 'Mejeri', bestemt: 'Mejeriet', gammel: 'Det gamle mejeri', type: 'hus', sted: 'skovkanten', niveau: 6,
       lvl: [{ pris: { moenter: 4000 }, tid: H }],
@@ -81,9 +92,9 @@
       siger: 'Mejeriet laver smør og ost af mælk. Osten skal modne længe.', slidt: 'Det gamle mejeri er slidt. Renovér det, så kan det lave smør og ost.'
     }
   };
-  KG.BYG_ORDER = ['silo', 'fuglekasser', 'faelder', 'insektnet', 'taarnfalk', 'moelle', 'mosteri', 'bageri', 'mejeri'];
+  KG.BYG_ORDER = ['silo', 'fuglekasser', 'faelder', 'insektnet', 'taarnfalk', 'moelle', 'mosteri', 'bageri', 'drivhus', 'mejeri'];
   KG.MIDLER = ['fuglekasser', 'faelder', 'insektnet', 'taarnfalk', 'regntag'];
-  KG.HUSE = ['moelle', 'mosteri', 'bageri', 'mejeri'];
+  KG.HUSE = ['moelle', 'mosteri', 'bageri', 'drivhus', 'mejeri'];
 
   /* v0.28 (Kaspers ønske 11/12): alt tager længere tid. Kløver er uændret, hvede 2,5 min mere,
      og alt andet en halv time mere plus 15 % (så de lange ting stiger mest), rundet op til hele 5 min.

@@ -1860,6 +1860,14 @@
         b.path(b.P().M(-22, -2).L(20, -14).L(24, 2).L(-22, 2).Z(), '#ffe680', { s: '#9a6a10', w: 1 });
         [[-10, 8, 3.4], [4, 6, 2.6], [14, 10, 3], [-2, 11, 1.8]].forEach(function (q) { b.circle(q[0], q[1], q[2], '#e0a01a'); });
         break;
+      case 'bacon':
+        /* v0.28: to skiver bacon */
+        b.ell(0, 16, 22, 5, '#000', { op: 0.12 });
+        [[-4, -6], [4, 6]].forEach(function (o2) {
+          b.path(b.P().M(-22 + o2[0], -2 + o2[1]).Q(-11 + o2[0], -10 + o2[1], 0 + o2[0], -2 + o2[1]).Q(11 + o2[0], 6 + o2[1], 22 + o2[0], -2 + o2[1]).L(22 + o2[0], 6 + o2[1]).Q(11 + o2[0], 14 + o2[1], 0 + o2[0], 6 + o2[1]).Q(-11 + o2[0], -2 + o2[1], -22 + o2[0], 6 + o2[1]).Z(), '#d8564a', { s: '#7a2a20', w: 1.2 });
+          b.path(b.P().M(-20 + o2[0], 1 + o2[1]).Q(-11 + o2[0], -6 + o2[1], 0 + o2[0], 1 + o2[1]).Q(11 + o2[0], 9 + o2[1], 20 + o2[0], 1 + o2[1]), 'none', { s: '#fbe0d0', w: 2.2 });
+        });
+        break;
       case 'uld':
         for (i = 0; i < 9; i++) { var ua = i / 9 * Math.PI * 2; b.circle(Math.cos(ua) * 12, Math.sin(ua) * 10, 9, '#fbf7ef', { s: '#c8c0b0', w: 1 }); }
         b.circle(0, 0, 13, '#ffffff');
@@ -2095,6 +2103,28 @@
         b.poly([[cx + Math.cos(a) * 10 + nx * 2, cy + Math.sin(a) * 10 + ny * 2], [ex + nx * 2, ey + ny * 2], [ex + nx * 10, ey + ny * 10], [cx + Math.cos(a) * 10 + nx * 8, cy + Math.sin(a) * 10 + ny * 8]], '#fbf7ef', { s: '#8a6a4a', w: 0.8 });
       }
       b.circle(0, -60, 3.6, '#3a2414');
+    } else if (k === 'drivhus') {
+      /* v0.28: drivhuset. Glasvægge med hvide sprosser, tomatplanter og jordbær indenfor. Ruinen har knuste ruder */
+      var gl = ruin ? '#aebcb4' : '#d2f0ec', WL = 36, WR = 30, GH = 24;
+      q = isoHus(b, WL, WR, GH, 15, { wall: gl, wall2: shade(gl, -0.1), roof: ruin ? '#bcc6c0' : '#e6fbf8', roof2: ruin ? '#9aa6a0' : '#bfe6e2', ol: '#5a6e68', door: false, win: false });
+      var Lp = function (t, z) { return [-WL * t, -WL * t / 2 - z]; }, Rp = function (t, z) { return [WR * t, -WR * t / 2 - z]; };
+      if (!ruin) {
+        /* planter bag glasset: tomater til venstre, jordbær til højre */
+        [0.2, 0.42, 0.64, 0.86].forEach(function (t, j) { var a = Lp(t, 4); b.line([[a[0], a[1]], [a[0], a[1] - 13]], '#3a8a2a', 1.6); b.ell(a[0], a[1] - 12, 4.4, 3.6, '#4aa83a'); b.circle(a[0] - 1.6, a[1] - 7 - (j % 2) * 3, 2.2, '#e23a2a'); b.circle(a[0] + 1.8, a[1] - 4, 1.9, '#f0583a'); });
+        [0.25, 0.5, 0.75].forEach(function (t) { var a = Rp(t, 3); b.ell(a[0], a[1] - 3, 4.6, 2.8, '#3e9a32'); b.circle(a[0] + 2, a[1] - 1.6, 1.8, '#e0283a'); b.circle(a[0] - 2.2, a[1] - 1, 1.5, '#e0283a'); });
+      }
+      /* sprosser */
+      for (i = 1; i < 5; i++) { var a1 = Lp(i / 5, 0), a2 = Lp(i / 5, GH); b.line([a1, a2], ruin ? '#8a9690' : '#ffffff', 1.2); }
+      for (i = 1; i < 4; i++) { var r1 = Rp(i / 4, 0), r2 = Rp(i / 4, GH); b.line([r1, r2], ruin ? '#8a9690' : '#ffffff', 1.2); }
+      b.line([Lp(0, GH * 0.5), Lp(1, GH * 0.5)], ruin ? '#8a9690' : '#ffffff', 1); b.line([Rp(0, GH * 0.5), Rp(1, GH * 0.5)], ruin ? '#8a9690' : '#ffffff', 1);
+      /* dør i glas */
+      var d0 = Rp(0.38, 0), d1 = Rp(0.62, 0); b.poly([d0, d1, [d1[0], d1[1] - 18], [d0[0], d0[1] - 18]], ruin ? '#8a9690' : '#f4fffd', { s: '#5a6e68', w: 1 });
+      if (ruin) {
+        /* knuste ruder og ukrudt */
+        [[0.3, 8], [0.7, 15], [0.55, 4]].forEach(function (z) { var c0 = Lp(z[0], z[1]); b.poly([[c0[0] - 4, c0[1]], [c0[0] + 1, c0[1] - 5], [c0[0] + 4, c0[1] + 1], [c0[0] - 1, c0[1] + 4]], '#3a4440'); });
+        var c1 = Rp(0.8, 14); b.poly([[c1[0] - 3, c1[1]], [c1[0] + 2, c1[1] - 4], [c1[0] + 4, c1[1] + 2]], '#3a4440');
+        ruinPynt(b, WL);
+      }
     } else if (k === 'faelde') {
       /* feromonfælde: en lille trekantet papfælde på en pind */
       b.shadow(0, 1, 8, 3, 0.25); b.line([[0, 0], [0, -34]], '#7a4a24', 2.2);

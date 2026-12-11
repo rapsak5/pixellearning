@@ -23,6 +23,8 @@
     for (var id in KG.BYG) {
       var b = st.byg[id]; if (!b || !b.doneAt || now < b.doneAt) continue;
       b.lvl++; b.doneAt = 0; ev.push({ type: 'bygget', id: id, lvl: b.lvl });
+      /* v0.28: drivhuset låser tomater og jordbær op */
+      if (KG.BYG[id].afgroeder) KG.BYG[id].afgroeder.forEach(function (c) { if (st.afgr.indexOf(c) < 0) st.afgr.push(c); });
     }
     return ev;
   };
@@ -178,6 +180,8 @@
   SIM.kanLave = function (st, id, r) {
     var o = KG.BYG[id].opskrift[r]; if (!o) return false;
     for (var k in o.ind) if (SIM.har(st, k) < o.ind[k]) return false;
+    /* v0.28: drivhuset sår med egen såsæd fra laden, ellers købes frø */
+    if (o.saeg && SIM.har(st, o.saeg) < 1 && st.moenter < o.froe) return false;
     return true;
   };
   SIM.prodView = function (st, id, now) {
@@ -196,6 +200,7 @@
     if (!SIM.kanLave(st, id, r)) return { ok: false, why: 'mangler' };
     var o = B.opskrift[r];
     for (var k in o.ind) tag(st, k, o.ind[k]);
+    if (o.saeg) { if (SIM.har(st, o.saeg) >= 1) tag(st, o.saeg, 1); else st.moenter -= o.froe; }
     st.prod[id] = { r: r, startAt: now, readyAt: now + o.tid * 1000 };
     tael(st, 'prod_' + id);
     return { ok: true, readyAt: st.prod[id].readyAt };
@@ -220,6 +225,7 @@
     var v = bestVarer0(st);
     ['loebeaender'].forEach(function (d) { if (st.dyr[d] && st.dyr[d].n && v.indexOf(KG.DYR[d].giver) < 0) v.push(KG.DYR[d].giver); });
     if (st.dyr.faar && st.dyr.faar.n) v.push('uld');
+    if (st.dyr.grise && st.dyr.grise.n && v.indexOf('bacon') < 0) v.push('bacon');   // v0.28
     KG.HUSE.forEach(function (id) { if (st.byg[id] && st.byg[id].lvl) KG.BYG[id].opskrift.forEach(function (o) { for (var k in o.ud) if (v.indexOf(k) < 0) v.push(k); }); });
     return v;
   };

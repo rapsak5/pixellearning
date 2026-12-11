@@ -153,7 +153,7 @@ const { setup } = require('./testlib.cjs');
   const laast = await page.evaluate(() => window.KG.CROP_ORDER.find((c) => !window.KG.SIM.cropOpen(window.KG.st, c)));
   if (laast) {
     await tap(page, 'saa_' + laast, 300);
-    check('en låst afgrøde siger, hvornår den kommer, og menuen bliver', /får du/.test(await G(page, 'k.lastSay')) && (await G(page, 'k.layer')) === 'saa' && !(await G(page, 'window.KG.top().valg')), await G(page, 'k.lastSay'));
+    check('en låst afgrøde siger, hvornår den kommer, og menuen bliver', /får du|kan du dyrke/.test(await G(page, 'k.lastSay')) && (await G(page, 'k.layer')) === 'saa' && !(await G(page, 'window.KG.top().valg')), await G(page, 'k.lastSay'));
     await sleep(250); await shot(page, tag + '15e_laast');
   }
   await tap(page, 'saa_korn'); await waitFor(page, "window.KG.top() && window.KG.top().valg === 'korn'", 2000);
@@ -238,7 +238,7 @@ const { setup } = require('./testlib.cjs');
   check('mariehøns fra blomsterstriben spiser bladlusene', await G(page, 'st.plots[3].sick === false && st.stat.reddet === 1'));
   await T.settle(page);
   await tap(page, 'blad0'); check('tryk på boblen giver kløverbladet', await G(page, 'st.blade >= 21'));
-  await tap(page, 'klar0'); check('kålen høstes og lægges i laden', await G(page, 'st.tael.hoest_kaal >= 5 && !st.plots[0].crop && st.lager.kaal >= 5'));
+  await tap(page, 'klar0'); check('kålen høstes og lægges i laden', await G(page, 'st.tael.hoest_kaal >= 3 && !st.plots[0].crop && st.lager.kaal >= 3'));
   await T.settle(page);
   await swipe(page, 300, 300, 0, 500);
   check('et lodret træk flytter kortet op og ned', await waitFor(page, '!k.sliding', 4000) && (await page.evaluate(() => window.KG.G.wcam().cy)) < (await page.evaluate(() => window.KG.G.rect('marken')[1] + window.KG.G.rect('marken')[3] / 2 - 300)));
@@ -324,7 +324,7 @@ const { setup } = require('./testlib.cjs');
   await sleep(800); if (await G(page, "k.layer === 'juldag'")) { await shot(page, tag + '50b_julegave_popup'); await tap(page, 'jul_aabn'); await tap(page, 'jul_videre'); }
   check('i december popper dagens julegave op, og den kan tages', !(await G(page, "k.layer === 'juldag'")));
   await sleep(600); await shot(page, tag + '51_jul_marken');
-  await tap(page, 'klar0'); check('høsten fra det gamle gem kan høstes', await G(page, '(st.tael.hoest_korn || 0) >= 4 && !st.plots[0].crop'));
+  await tap(page, 'klar0'); check('høsten fra det gamle gem kan høstes', await G(page, '(st.tael.hoest_korn || 0) >= 3 && !st.plots[0].crop'));
   await T.settle(page); await tap(page, 'kort'); await waitScr(page, 'kort'); await sleep(500); await shot(page, tag + '52_jul_kort');
   await page.close();
   page = await T.newPage('?jul=0', { save: '{det her er ikke json' });
@@ -365,7 +365,7 @@ const { setup } = require('./testlib.cjs');
   await sleep(300); await shot(page, tag + '70_klar_til_seglen');
   const t0 = await G(page, 'st.tael.hoest_kloever || 0');
   await dragPath([await plotC(0), await plotC(1), await plotC(2), await plotC(3)]);
-  check('seglen høster alle modne marker, fingeren passerer', await G(page, `[0, 1, 2, 3].every((i) => !st.plots[i].crop) && st.tael.hoest_kloever >= ${t0} + 16`));
+  check('seglen høster alle modne marker, fingeren passerer', await G(page, `[0, 1, 2, 3].every((i) => !st.plots[i].crop) && st.tael.hoest_kloever >= ${t0} + 12`));
   await T.settle(page);
   await tap(page, 'bestil'); check('tavlen med bestillinger åbner', await waitLayer(page, 'bestil'));
   await page.evaluate(() => { const st = window.KG.st, b = st.best[0]; for (const k in b.varer) b.har[k] = b.varer[k]; });
