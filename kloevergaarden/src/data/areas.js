@@ -56,7 +56,9 @@
   /* Skovkanten: hønsegård til venstre, kofold til højre, dødt ved og insekthotel foran */
   /* v0.12: hvor husene og dyrene står (områdets egne koordinater). Gårdens huse sættes i gaard.js */
   KG.BYG_PLADS = { moelle: ['marken', 11.3, 2.0], mosteri: ['frugthaven', -4.4, 1.6], mejeri: ['skovkanten', -1.8, 2.9] };
-  KG.ANDER = { gx: 10.6, gy: 4.8, w: 2.2, d: 3.8, hus: [11.8, 9.4] };
+  /* v0.24 (Kaspers ønske 11/12): løbeænderne har deres egen indhegnede plads på græsset til venstre for markerne.
+     Før lå folden nederst i kanten bag knapperne og møllen, så den ikke var til at se */
+  KG.ANDER = { gx: -2.6, gy: 6.3, w: 2.2, d: 2.5, hus: [-0.9, 6.8] };
   KG.FUGLEKASSER = [['frugthaven', 5.0, -1.4], ['marken', -1.6, -1.2], ['frugthaven', -1.4, 8.6], ['marken', 12.2, 11.0], ['skovkanten', 11.0, 2.4], ['frugthaven', 9.6, 6.2]];
   KG.WOODS = {
     hoens: { gx: 0, gy: 0.2, hus: [0.9, 0.9], w: 3.6, d: 3.4 },

@@ -487,6 +487,7 @@
     /* løbeænderne går i en lille flok ved siden af markerne (v0.12) */
     if (dyrSynlig('loebeaender')) {
       const A = KG.ANDER, n = st.dyr.loebeaender.n;
+      fenceBox(items, A, snow);                                   // v0.24: egen indhegnet plads
       items.push({ n: 'coop', p: { snow }, gx: A.hus[0], gy: A.hus[1], k: 0.8 });
       for (let i = 0; i < n; i++) { const a = t * 0.35 + i * 1.3, x = A.gx + A.w / 2 + Math.cos(a + i) * A.w * 0.35, y = A.gy + A.d * (0.15 + 0.7 * ((i * 0.37 + t * 0.03) % 1)); items.push({ n: 'loebeand', p: { flip: Math.sin(a + i) > 0, seed: i, nisse: KG.XMAS }, gx: x, gy: y, k: 0.85 }); }
     }
@@ -869,7 +870,7 @@
   }
 
   const DRAW = { marken: drawMarken, frugthaven: drawFrugthaven, skovkanten: drawSkovkanten, gaarden: drawGaarden };
-  const HOME = { marken: [1.0, 11.6], frugthaven: [8.6, 5.4], skovkanten: [4.0, 6.6], gaarden: [5.6, 6.6] };
+  const HOME = { marken: [2.4, 11.8], frugthaven: [8.6, 5.4], skovkanten: [4.0, 6.6], gaarden: [5.6, 6.6] };
   const drawArea = (ctx, t, i, live) => { DRAW[LIST[i]](ctx, t, live); if (live) drawKloevere(ctx, t, LIST[i]); };
 
   /* ---------- hele gården som ét kvadratisk kort (v0.9) ----------
@@ -964,6 +965,70 @@
     }
   }
 
+
+  /* ---------- v0.24: tryk på opgaven viser vejen (Kaspers ønske 11/12 kl. 18.25) ----------
+     Kameraet flyver hen, hvor man kan gøre det, og en hånd peger i 12 sekunder: i gården
+     og inde i menuerne (fx på det gule æbletræ i plantemenuen). */
+  const zonePre = (names) => {
+    const zs = KG.zones();
+    for (const n of names) {
+      if (Array.isArray(n)) return n;                                                  // et punkt (mærke)
+      const pre = n.endsWith('*') ? n.slice(0, -1) : null;
+      for (let i = zs.length - 1; i >= 0; i--) {
+        const z = zs[i]; if (pre ? !z.name.startsWith(pre) : z.name !== n) continue;
+        const x = z.x + z.w / 2 + (z.ox || 0), y = z.y + z.h / 2;
+        if (x < 0 || x > KG.LW || y < 0 || y > KG.H) continue;
+        return [x, y];
+      }
+    }
+    return null;
+  };
+  const tomMark = () => { const st = KG.st; for (const d of KG.FIELD.plots) { const p = st.plots[d.id]; if (p.open && !p.crop && G.marks['plot' + d.id]) return G.marks['plot' + d.id]; } return null; };
+  function vejFor(m) {
+    const id = m.id;
+    switch (m.type) {
+      case 'marker': return { omr: 'marken', peg: () => ['koebmark*'] };
+      case 'striber': return { omr: 'marken', peg: () => ['koebstribe*'] };
+      case 'hoest': return { omr: 'marken', peg: () => ['klar*', 'saa_' + id, tomMark()].filter(Boolean) };
+      case 'saa': return { omr: 'marken', peg: () => ['saa_' + id, tomMark()].filter(Boolean) };
+      case 'afproev': return { omr: 'marken', peg: () => ['saa_*', tomMark()].filter(Boolean) };
+      case 'saelg': return { peg: () => ['saelg_alt', 'laden'] };
+      case 'trae': return { omr: 'frugthaven', peg: () => ['sort_aeble', 'plant*'] };
+      case 'traesort': return { omr: 'frugthaven', peg: () => ['sort_' + id, 'plant*'] };
+      case 'sorter': return { omr: 'frugthaven', peg: () => ['sort_*', 'plant*'] };
+      case 'pluk': return { omr: 'frugthaven', peg: () => ['pluk*'] };
+      case 'busk': case 'buskarter': return { omr: 'frugthaven', peg: () => ['buskart_*', 'buskplads*'] };
+      case 'omraade': return { omr: id && LIST.indexOf(id) >= 0 ? id : null, peg: () => [] };
+      case 'ting': return { peg: () => ['vare_' + id, 'butik'] };
+      case 'dyr': return { omr: flokSted(id)[0], fokus: () => flokPt(id), peg: () => ['koeb_dyr', 'dyr_' + id, 'flere_' + id, 'flok_tap_' + id] };
+      case 'fodr': return { omr: flokSted(id)[0], fokus: () => flokPt(id), peg: () => ['giv_mad', 'fodr_' + id, 'flok_tap_' + id] };
+      case 'kort': return { peg: () => ['kloever*'] };
+      case 'lever': return { peg: () => ['lever_*', 'bestil'] };
+      default: return null;
+    }
+  }
+  G.visVej = (o) => {
+    const v = vejFor(o.maal); if (!v) { G.vej = null; return; }
+    G.vej = Object.assign(v, { t: 0, fase: 'fly', opg: KG.st.opg.i });
+    const j = v.omr ? LIST.indexOf(v.omr) : -1;
+    if (j >= 0 && (j !== G.area || v.fokus)) G.flyTo(j, 1);
+  };
+  function vejUpdate(dt) {
+    const v = G.vej; if (!v) return;
+    v.t += dt;
+    if (v.t > 12 || KG.st.opg.i !== v.opg || tut() || (KG.GUIDE && KG.GUIDE.active()) || (KG.RUND && KG.RUND.active())) { G.vej = null; return; }
+    if (v.fase === 'fly' && !G.fly) {
+      v.fase = 'vis';
+      /* en fold i kanten: flyv, så folden kommer ind på skærmen */
+      const p = v.fokus && v.fokus();
+      if (p && (p[0] < 300 || p[0] > KG.LW - 300 || p[1] < 260 || p[1] > KG.H - 300)) G.flyToScreen(p[0], p[1] - 60, 1);
+    }
+  }
+  G.vejTop = (ctx, t) => {
+    const v = G.vej; G.vejP = null; if (!v || v.fase !== 'vis' || G.fly || KG.fading) return;
+    const p = G.vejP = zonePre(v.peg()); if (p) ui.hand(ctx, p[0] + 10, p[1] + 20, 1, t);
+  };
+
   /* ---------- opgaven øverst til venstre ---------- */
   function drawOpgave(ctx, t) {
     const q = SIM.opgNu(KG.st); if (!q) return;
@@ -988,7 +1053,7 @@
     if (g.afgroede) ui.badge(ctx, gx + 26, y + 18, 'Ny', 20);
     if (!g.afgroede && !g.power) ui.text(ctx, gx, y + h - 12, '+' + KG.fmt(g.moenter || g.blade), 24, { fill: KG.COL.ink, stroke: '#fff6e0', sw: 5, weight: 700 });
     ctx.restore();
-    KG.Z(x, y, w, h, () => { if (done) G.opgHent(); else { KG.sfx.tap(); KG.say(q.o.tekst + '.' + (g.afgroede ? ' Så får du ' + KG.CROPS[g.afgroede].navn.toLowerCase() + '.' : '')); } }, done ? 'opgave_hent' : 'opgave');
+    KG.Z(x, y, w, h, () => { if (done) G.opgHent(); else { KG.sfx.tap(); KG.say(q.o.tekst + '.' + (g.afgroede ? ' Så får du ' + KG.CROPS[g.afgroede].navn.toLowerCase() + '.' : '')); G.visVej(q.o); } }, done ? 'opgave_hent' : 'opgave');
     if (done) ui.hand(ctx, x + w - 40, y + h - 10, 0.7, t);
   }
 
@@ -1047,6 +1112,7 @@
         if (G.sagtArea === G.area && (areaId() === 'frugthaven' || areaId() === 'skovkanten') && st.omraader[areaId()]) KG.tip(areaId());
       }
       if (KG.GUIDE && !tut()) KG.GUIDE.update(dt);
+      vejUpdate(dt);
       /* Ottos rundvisning i laden og værkstedet (rundvisning.js) */
       if (KG.RUND && !tut()) KG.RUND.update(dt, !KG.top() && !KG.fading && !G.holder && !G.fly && !G.tipNu && !G.tips.length && !(st._nye && st._nye.length) && !FX.busy);
       if (G.tipNu) { G.tipNu.t += dt; if (G.tipNu.t >= G.tipNu.dur) G.tipNu = null; }
