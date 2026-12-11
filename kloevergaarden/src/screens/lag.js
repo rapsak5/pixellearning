@@ -793,7 +793,7 @@
         const st = KG.st, r = SIM.lever(st, i); if (!r.ok) { KG.sfx.laast(); KG.say('Sedlen er ikke fuld endnu.'); return; }
         KG.sfx.koeb(); FX.fly('coin', KG.W / 2, 600, Math.min(10, Math.ceil(r.moenter / 30)), r.moenter);
         FX.text(KG.W / 2, 520, '+' + KG.fmt(r.moenter), { icon: 'coin', fill: '#ffe27a', size: 60 });
-        L.vis = {}; KG.say('Leveret! Du fik ' + KG.fmt(r.moenter) + ' mønter.'); KG.save();
+        L.vis = {}; KG.say('Leveret! Du fik ' + KG.fmt(r.moenter) + ' mønter.'); KG.save(); if (KG.RUND) KG.RUND.on('lever');
       },
       /* bjælkerne glider op til det rigtige tal. Første gang fra 0, så man ser dem fylde */
       ease(key, want, dt) { const v = L.vis[key] == null ? 0 : L.vis[key], n = Math.abs(want - v) < 0.002 ? want : v + (want - v) * Math.min(1, dt * 3); L.vis[key] = n; return n; },
