@@ -706,6 +706,7 @@ PL.ord({
 "NÆSTE SKRIDT": "NEXT STEP",
 "Tegningerne er lavet til Kend Dyrene. Stemmer fra ElevenLabs.": "The drawings are made for Know the Animals. Voices from ElevenLabs.",
 "På vej": "On the way",
+"På vej. Spillet åbner, når oplæsningen er færdig.": "On the way. The game opens when the narration is done.",
 
 /* Kend maskinerne (11/12) */
 "4. dec.": "4 Dec",
