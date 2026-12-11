@@ -25,7 +25,7 @@
   var OFF = /[?&]grafik=0/.test(q), NOPH = /[?&]pladsholdere=0/.test(q);
 
   var D = KG.DYBDE = { fejl: {}, brugt: {}, pladsholder: {}, off: OFF };
-  D.url = function (n) { var e = G.filer[n]; return e ? G.base + e.dir + '/' + n + '.' + G.ext : null; };
+  D.url = function (n) { var e = G.filer[n]; if (e && KG.GRAFIK_DATA && KG.GRAFIK_DATA[n]) return KG.GRAFIK_DATA[n]; return e ? G.base + e.dir + '/' + n + '.' + G.ext : null; };   // GRAFIK_DATA: billeder lagt ind i forhåndsvisningens bundle (artefaktet har højst 512 filer)
   D.har = function (n) { var e = G.filer[n]; return !!e && (e.s === 'available' || e.s === 'provisional') && !D.fejl[n]; };
 
   /* individuelle justeringer pr. fil. f ganges på bredden, dx og dy flytter (flise-enheder, + er højre og ned) */
