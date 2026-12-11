@@ -18,7 +18,7 @@ const NEUTRAL = new Set(['Pixel', 'Learning', 'PixelLearning', 'Tap', 'Moodboard
   'The Office', 'Open Space', 'The Print Room', 'The Corridor', 'The Party', 'The Cloakroom', 'The Dance Floor', 'The Bar', 'The Office: "Quick question?"',
   'Enlarge: The Office: "Quick question?"', 'Memo', 'Excuse me!', 'Printer', 'Combo', 'Campus', 'Thorvaldsensvej', 'Landbohøjskolens Have', 'Dyrlægevej',
   'Amager', 'Sundby Idrætspark', 'Amager Fælled', 'DR Byen', 'Søndre Campus', 'Islands Brygge', 'Amager Centret', 'Amager Bio', 'Amager Strandpark',
-  'Kattegat', 'Amagerbrogade', 'Frederiksberg Allé', 'Quiz', 'Server', 'Robot', 'Version 0.7', 'English', 'Hare', 'MAGNET', 'LASER', 'Sprog / Language', 'Dansk',
+  'Kattegat', 'Amagerbrogade', 'Frederiksberg Allé', 'Quiz', 'Server', 'Robot', 'Version 0.7', 'Version 0.13', 'English', 'Hare', 'MAGNET', 'LASER', 'Sprog / Language', 'Dansk',
   'Find ræven.', 'Find pindsvinet.', 'Find koen.', 'Find rødhalsen.', 'Find the fox.', 'Find the hedgehog.', 'Find the cow.', 'Find the robin.',
   'Finde den Fuchs.', 'Finde den Igel.', 'Finde die Kuh.', 'Finde das Rotkehlchen.', 'x', 'XP', 'ZAP!', 'BONK!']);
 const erNeutral = t => NEUTRAL.has(t) || !/[A-Za-zÆØÅæøå]{2}/.test(t) || /^(\d+ XP|Lvl \d+|Level \d+)$/.test(t);
