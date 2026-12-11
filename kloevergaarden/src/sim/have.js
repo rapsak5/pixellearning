@@ -178,6 +178,7 @@
       case 'saelg': return st.stat.tjent;
       case 'trae': return SIM.treeCount(st);
       case 'sorter': return SIM.treeSorts(st);
+      case 'traesort': return st.trees.filter(function (t) { return t.sort === m.id; }).length;
       case 'pluk': return st.tael.pluk || 0;
       case 'omraade': return st.omraader[m.id] ? 1 : 0;
       case 'ting': return has(st, m.id) ? 1 : 0;

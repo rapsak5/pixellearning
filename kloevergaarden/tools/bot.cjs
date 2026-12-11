@@ -81,7 +81,7 @@ function act(s, now, log, lang) {
   const qt = q && q.o.maal;
   const score = (b) => {
     let v = (b[1].moenter || 0) + (b[1].blade || 0) * 40;
-    if (qt && ((qt.type === 'marker' && b[0] === 'mark') || ((qt.type === 'trae' || qt.type === 'sorter') && b[0].startsWith('træ')) || (qt.type === 'ting' && b[0] === qt.id) || (qt.type === 'striber' && b[0] === 'stribe') || ((qt.type === 'busk' || qt.type === 'buskarter') && b[0] === 'busk') || (qt.type === 'omraade' && b[0] === qt.id) || (qt.type === 'dyr' && b[0] === qt.id))) v -= 100000;
+    if (qt && ((qt.type === 'marker' && b[0] === 'mark') || ((qt.type === 'trae' || qt.type === 'sorter' || qt.type === 'traesort') && b[0].startsWith('træ')) || (qt.type === 'ting' && b[0] === qt.id) || (qt.type === 'striber' && b[0] === 'stribe') || ((qt.type === 'busk' || qt.type === 'buskarter') && b[0] === 'busk') || (qt.type === 'omraade' && b[0] === qt.id) || (qt.type === 'dyr' && b[0] === qt.id))) v -= 100000;
     return v;
   };
   buys.sort((a, b) => score(a) - score(b));

@@ -8,10 +8,10 @@
 (() => {
   'use strict';
   const KG = window.KG = window.KG || {};
-  KG.VERSION = '0.21';   // Kløvergården-dybde 0.2 bygger på v0.14
+  KG.VERSION = '0.22';   // Kløvergården-dybde 0.2 bygger på v0.14
   /* W er designbredden. Skærme, der ikke er brede, tegnes i 1920x1080 og centreres.
      LW er hele den logiske bredde, som følger telefonens format (op til WMAX). */
-  const W = 1920, H = 1080, WMAX = 2400;
+  const W = 1920, H = 1080, WMAX = 2880;   // v0.22: 2880 (før 2400), så brede telefoner med browserens bjælke også fyldes ud
   const stage = document.getElementById('stage'), cv = document.getElementById('c'), ctx = cv.getContext('2d');
   const qs = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
   /* ældre browsere mangler roundRect */
@@ -124,16 +124,28 @@
     const vw = innerWidth, vh = innerHeight;
     portrait = isTouch && vh > vw * 1.05;
     /* liggende: bredden følger skærmen, så der ikke er sorte kanter i siderne */
-    LW = portrait ? H : clamp(Math.round(H * vw / Math.max(1, vh) / 2) * 2, W, WMAX); LH = portrait ? W : H;
+    /* v0.22: bredden afrundes ikke længere, og scenen får præcis skærmens mål, så der ikke er en stribe i kanten */
+    LW = portrait ? H : clamp(H * vw / Math.max(1, vh), W, WMAX); LH = portrait ? W : H;
     OX = portrait ? 0 : (LW - W) / 2;
     scale = Math.min(vw / LW, vh / LH);
-    stage.style.width = Math.floor(LW * scale) + 'px'; stage.style.height = Math.floor(LH * scale) + 'px';
+    stage.style.width = (LW * scale) + 'px'; stage.style.height = (LH * scale) + 'px';
     const nk = clamp(scale * (window.devicePixelRatio || 1), 0.25, 2);
     const cw = Math.round(LW * nk), ch = Math.round(LH * nk);
     if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
     k = cw / LW;
   }
   addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 60)); fit();
+  /* v0.22: på Android skjuler fuld skærm browserens bjælke, så spillet når helt ud i kanterne.
+     Bedes om ved første tryk (browseren kræver et tryk). iPhone kan ikke, og så sker der ingenting */
+  let fsTried = false;
+  const askFull = () => {
+    if (fsTried || !isTouch || portrait || /[?&]fuld=0/.test(location.search)) return; fsTried = true;
+    const el = document.documentElement, rq = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!rq || document.fullscreenElement || document.webkitFullscreenElement) return;
+    try { const p = rq.call(el, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ikke tilladt */ }
+  };
+  addEventListener('pointerup', askFull, { passive: true });
+  document.addEventListener('fullscreenchange', () => setTimeout(fit, 60));
   /* skærmpunkt -> logisk punkt */
   KG.logical = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * LW, y: (e.clientY - r.top) / r.height * LH }; };
 

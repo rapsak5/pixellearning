@@ -172,7 +172,9 @@ console.log('--- powerups og opgaver ---');
   q.tael.hoest_korn += 10;
   const g = SIM.opgHent(q);
   check('opgaven giver gaven og erfaring', g.ok && g.xp === KG.XP.opgave);
-  check('alle opgaver har en gyldig type', KG.OPGAVER.every((o) => SIM.opgTal(done(T0), o.maal) >= 0 && ['marker', 'hoest', 'saa', 'saelg', 'trae', 'sorter', 'pluk', 'omraade', 'ting', 'dyr', 'fodr', 'kort', 'striber', 'afproev', 'busk', 'buskarter', 'lever'].includes(o.maal.type)));
+  { const q = done(T0), o4 = KG.OPGAVER.findIndex((o) => o.id === 'o4'); q.opg.i = o4; q.opg.base = 0; q.trees[0].sort = 'aeble2'; q.trees[1].sort = 'aeble2';
+    check('opgaven Plant et gult æbletræ klares også med to gule træer (v0.22)', SIM.opgNu(q).done); }
+  check('alle opgaver har en gyldig type', KG.OPGAVER.every((o) => SIM.opgTal(done(T0), o.maal) >= 0 && ['marker', 'hoest', 'saa', 'saelg', 'trae', 'sorter', 'pluk', 'omraade', 'ting', 'dyr', 'fodr', 'kort', 'striber', 'afproev', 'busk', 'buskarter', 'lever', 'traesort'].includes(o.maal.type)));
   check('ingen tankestreger i opgaverne', !KG.OPGAVER.some((o) => /[—–]| - /.test(o.tekst)));
 }
 console.log('--- niveauer og erfaring ---');

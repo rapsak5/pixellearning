@@ -60,7 +60,7 @@
   function clampCam(c) {
     const hw = KG.LW / (2 * c.z), hh = KG.H / (2 * c.z), qw = QW(), qh = QH();
     c.cx = hw * 2 >= qw ? qw / 2 : KG.clamp(c.cx, hw, qw - hw);
-    c.cy = hh * 2 >= qh ? qh / 2 : KG.clamp(c.cy, hh, qh - hh);
+    c.cy = hh * 2 >= qh ? qh / 2 : KG.clamp(c.cy, hh, qh - hh + (KG.GUIDE && KG.GUIDE.active() ? 260 : 0));   // v0.22: Ottos guide må se lidt længere ned (andefolden ligger i kanten)
   }
   const centerOf = (id) => [offX(id) + AW(id) / 2, offY(id) + AH(id) / 2];
   function wcam() {
@@ -406,6 +406,12 @@
     const g = GRID[areaId()], to = LIST.findIndex((id) => GRID[id][0] === g[0] + dx && GRID[id][1] === g[1] + (dy || 0));
     if (to < 0) { G.bump = (dx || 0) * 0.25; KG.sfx.laast(); return; }
     G.flyTo(to); KG.sfx.tap();
+  };
+  /* v0.22: flyv hen til et punkt på skærmen (Ottos guider bruger det til folde, der ligger uden for billedet) */
+  G.flyToScreen = (sx, sy, z) => {
+    const c = wcam(); if (c === TUTW) return;
+    const w = S2W(sx, sy); G.fling = null; c.tz = null;
+    G.fly = { t: 0, x0: c.cx, y0: c.cy, z0: c.z, x1: w[0], y1: w[1], z1: z || Math.max(1, c.z) };
   };
   G.flyTo = (i, z) => {
     const c = wcam(); if (c === TUTW) return;
@@ -1040,10 +1046,11 @@
         if (KG.cardQueue.length) KG.tip('kloever');
         if (G.sagtArea === G.area && (areaId() === 'frugthaven' || areaId() === 'skovkanten') && st.omraader[areaId()]) KG.tip(areaId());
       }
+      if (KG.GUIDE && !tut()) KG.GUIDE.update(dt);
       if (G.tipNu) { G.tipNu.t += dt; if (G.tipNu.t >= G.tipNu.dur) G.tipNu = null; }
-      else if (G.tips.length && !KG.top() && !KG.fading && !G.holder && !G.fly) { const x = G.tips.shift(); st.sete['tip_' + x.id] = 1; G.tipNu = Object.assign(x, { t: 0, dur: Math.max(6, x.text.split(' ').length * 0.42) }); KG.say(x.text); }
+      else if (G.tips.length && !(KG.GUIDE && KG.GUIDE.active()) && !KG.top() && !KG.fading && !G.holder && !G.fly) { const x = G.tips.shift(); st.sete['tip_' + x.id] = 1; G.tipNu = Object.assign(x, { t: 0, dur: Math.max(6, x.text.split(' ').length * 0.42) }); KG.say(x.text); }
       /* nyt niveau: vis det, når der er ro */
-      if (st._nye && st._nye.length && !KG.top() && !KG.fading && !FX.busy && !G.holder && !G.fly) KG.open(KG.LAG.niveau(st._nye.shift()));
+      if (st._nye && st._nye.length && !KG.top() && !KG.fading && !FX.busy && !G.holder && !G.fly) { const lv = st._nye.shift(); KG.open(KG.LAG.niveau(lv)); if (KG.GUIDE) KG.GUIDE.niveau(lv); }
       /* Ottos daglige gave: vises, når man kommer ind på gården, og når der er ro */
       else if (!tut() && !KG.top() && !KG.fading && !G.holder && !G.fly && (G.gaveTjek = (G.gaveTjek || 0) - dt) <= 0) { G.gaveTjek = 5; if (SIM.dagsgaveNu(st, KG.now())) KG.open(KG.LAG.dagsgave()); }
     },
@@ -1124,6 +1131,7 @@
       }
       drawDrag(ctx, t);
       if (KG.TUT && inTut) KG.TUT.draw(ctx, t);
+      else if (KG.GUIDE && KG.GUIDE.active()) KG.GUIDE.draw(ctx, t);
       else drawTip(ctx, t);
       FX.draw(ctx);
     },

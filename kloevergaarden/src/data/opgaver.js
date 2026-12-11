@@ -8,7 +8,7 @@
        hoest    antal høstede varer af en slags, efter opgaven startede
        saa      antal gange, man har sået en afgrøde
        saelg    mønter tjent på høsten
-       trae     antal æbletræer  ·  sorter  antal forskellige sorter
+       trae     antal æbletræer  ·  sorter  antal forskellige sorter  ·  traesort  antal træer af sorten id (v0.22)
        pluk     antal gange, man har plukket æbler
        omraade  et område er åbent  ·  ting  man ejer en ting fra butikken
        dyr      antal dyr af en slags  ·  fodr  antal fodringer
@@ -23,7 +23,7 @@
     { id: 'o1',  tekst: 'Køb en mark mere',          maal: { type: 'marker', n: 5 },                gave: { moenter: 100 } },
     { id: 'o2',  tekst: 'Høst 10 hvede',             maal: { type: 'hoest', id: 'korn', n: 10 },    gave: { moenter: 80, blade: 1 } },
     { id: 'o3',  tekst: 'Så kartofler to gange',     maal: { type: 'saa', id: 'kartoffel', n: 2 },  gave: { power: { regnsky: 1 } } },
-    { id: 'o4',  tekst: 'Plant et gult æbletræ',     maal: { type: 'sorter', n: 2 },                gave: { moenter: 150, power: { kasse: 1 } } },
+    { id: 'o4',  tekst: 'Plant et gult æbletræ',     maal: { type: 'traesort', id: 'aeble2', n: 1 }, gave: { moenter: 150, power: { kasse: 1 } } },
     { id: 'o5',  tekst: 'Tjen 500 mønter',       maal: { type: 'saelg', n: 500 },               gave: { blade: 2 } },
     { id: 'o6',  tekst: 'Få seks marker',            maal: { type: 'marker', n: 6 },                gave: { moenter: 150 } },
     { id: 'o7',  tekst: 'Pluk æbler tre gange',      maal: { type: 'pluk', n: 3 },                  gave: { moenter: 120, power: { regnsky: 1 } } },
