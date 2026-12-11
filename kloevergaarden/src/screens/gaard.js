@@ -1033,7 +1033,8 @@
       }
       if (KG.TUT) KG.TUT.update(dt);
       /* Ottos tip: ét ad gangen, når der er ro */
-      if (!tut()) {
+      const guide = KG.GUIDE && KG.GUIDE.active();
+      if (!tut() && !guide) {
         KG.tip('gave'); KG.tip('niveau');
         if (st.niveau >= 2) KG.tip('stribe');
         if (st.niveau >= 2) KG.tip('hele');
@@ -1041,7 +1042,9 @@
         if (G.sagtArea === G.area && (areaId() === 'frugthaven' || areaId() === 'skovkanten') && st.omraader[areaId()]) KG.tip(areaId());
       }
       if (G.tipNu) { G.tipNu.t += dt; if (G.tipNu.t >= G.tipNu.dur) G.tipNu = null; }
-      else if (G.tips.length && !KG.top() && !KG.fading && !G.holder && !G.fly) { const x = G.tips.shift(); st.sete['tip_' + x.id] = 1; G.tipNu = Object.assign(x, { t: 0, dur: Math.max(6, x.text.split(' ').length * 0.42) }); KG.say(x.text); }
+      else if (G.tips.length && !guide && !KG.top() && !KG.fading && !G.holder && !G.fly) { const x = G.tips.shift(); st.sete['tip_' + x.id] = 1; G.tipNu = Object.assign(x, { t: 0, dur: Math.max(6, x.text.split(' ').length * 0.42) }); KG.say(x.text); }
+      /* Ottos rundvisning i laden og værkstedet (guide.js) */
+      if (KG.GUIDE && !tut()) KG.GUIDE.update(dt, !KG.top() && !KG.fading && !G.holder && !G.fly && !G.tipNu && !G.tips.length && !(st._nye && st._nye.length) && !FX.busy);
       /* nyt niveau: vis det, når der er ro */
       if (st._nye && st._nye.length && !KG.top() && !KG.fading && !FX.busy && !G.holder && !G.fly) KG.open(KG.LAG.niveau(st._nye.shift()));
       /* Ottos daglige gave: vises, når man kommer ind på gården, og når der er ro */

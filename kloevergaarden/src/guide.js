@@ -1,0 +1,135 @@
+/* ============================================================
+   KLØVERGÅRDEN · guide.js
+   Ormen Otto viser laden og værkstedet, første gang de giver mening
+   (Kaspers ønske 11/12). Det er ikke en øvebane: spillet kører som
+   normalt, og alle tryk virker. Otto taler i en boble, og en hånd
+   peger på det næste, man skal trykke på. Et trin er klaret, når man
+   har gjort tingen. "Spring over" lukker rundvisningen.
+
+   Laden (når der ligger noget i laden):
+     1 tryk på laden        2 tryk på en vare
+     3 gem et stykke i frøposen eller hos dyret
+     4 sælg resten i mønten 5 slut
+   Værkstedet (fra niveau 2, når man har råd til en hjælper):
+     1 tryk på værkstedet   2 tryk på en hjælper
+     3 tryk på Byg          4 slut
+
+   Gemmes i st.sete.guide_lade og st.sete.guide_vaerk.
+   Gården kalder KG.GUIDE.update(dt). Laden melder 'flyt' og 'saelg'
+   med KG.GUIDE.on(...). Boblen og hånden tegnes øverst (main.js).
+   ============================================================ */
+(() => {
+  'use strict';
+  const KG = window.KG, ui = KG.ui, SIM = KG.SIM;
+  const top = () => KG.top();
+  const topName = () => (top() ? top().name : '');
+  const pt = (name) => (KG.zonePt ? KG.zonePt(name) : null);
+  const lade = () => (topName() === 'lade' ? top() : null);
+  const harKasse = (id) => { const L = lade(); return !!(L && L.boxes && L.boxes.some((b) => b.id === id)); };
+  const ladeVarer = (st) => SIM.ladeVarer(st).filter((v) => SIM.har(st, v) > 0);
+  /* den hjælper, Otto peger på: den første, man kan bygge og har råd til */
+  const middel = (st) => { const now = KG.now(); return KG.MIDLER.find((id) => { const v = SIM.bygView(st, id, now); return !v.laast && !v.lvl && !v.bygger && v.naeste && SIM.afford(st, v.naeste.pris); }) || null; };
+  const ingenMidler = (st) => KG.MIDLER.every((id) => { const b = st.byg[id] || {}; return !b.lvl && !b.doneAt; });
+
+  const TURE = {
+    lade: {
+      klar: (st) => ladeVarer(st).length > 0,
+      trin: [
+        { id: 'knap', line: 'Det, du høster, kommer i laden. Tryk på laden.',
+          peg: () => pt('laden'), done: () => topName() === 'lade' },
+        { id: 'vare', line: 'Her ligger alt, du har. Tryk på en vare.',
+          peg: () => { const st = KG.st, v = ladeVarer(st), helst = ['korn', 'kloever', 'kartofler'].find((k) => v.indexOf(k) >= 0) || v[0]; return helst ? pt('vare_' + helst) : null; },
+          done: () => !!(lade() && lade().valgt), back: () => (!lade() ? 0 : null) },
+        { id: 'gem',
+          line: () => (harKasse('saa') ? 'Grøn er til at så igen. Tryk på frøposen, eller træk et stykke derhen.' : 'Orange er til dyrene. Tryk på dyret, eller træk et stykke derhen.'),
+          peg: () => (KG.st.sete.lade_traek ? pt(harKasse('saa') ? 'boks_saa' : 'boks_foder') : null),   // første gang viser laden selv en hånd, der trækker
+          skip: () => !!lade() && lade().valgt && !harKasse('saa') && !harKasse('foder'),
+          done: (G) => G.n.flyt > 0, back: () => (!lade() ? 0 : !lade().valgt ? 1 : null) },
+        { id: 'saelg', line: 'Gul er til salg. Tryk på mønten med prisen, så sælger du resten.',
+          peg: () => { const L = lade(); return L && L.valgt ? pt('saelg_' + L.valgt) : null; },
+          skip: () => { const L = lade(); return !!(L && L.valgt) && SIM.overskud(KG.st, L.valgt) <= 0; },
+          done: (G) => G.n.saelg > 0, back: () => (!lade() ? 0 : !lade().valgt ? 1 : null) },
+        { id: 'slut', line: 'Flot! Det, du gemmer, bruger du selv. Resten giver mønter. Bliver laden fuld, kan du bygge den større.', videre: true }
+      ]
+    },
+    vaerk: {
+      klar: (st) => st.niveau >= 2 && ingenMidler(st) && !!middel(st),
+      start: () => { const G = KG.G; if (G && G.flyTo && G.area !== 3) G.flyTo(3, 1); },
+      trin: [
+        { id: 'hen', line: 'Nu kan du bygge i værkstedet. Tryk på værkstedet med hammeren.',
+          peg: () => pt('vaerk_plus') || pt('vaerksted'), done: () => topName() === 'vaerksted' || topName() === 'byg' },
+        { id: 'vaelg', line: 'Her bygger du hjælpere, der passer på afgrøderne uden gift. Tryk på en af dem.',
+          peg: () => { const m = middel(KG.st); return m ? pt('middel_' + m) : null; },
+          done: () => topName() === 'byg', back: () => (topName() === '' ? 0 : null) },
+        { id: 'byg',
+          line: () => { const L = top(), st = KG.st; if (!L || L.name !== 'byg') return ''; const v = SIM.bygView(st, L.id, KG.now()); return v.laast ? 'Den kan du først bygge senere. Tryk på pilen og vælg en anden.' : v.naeste && !SIM.afford(st, v.naeste.pris) ? 'Den har du ikke råd til endnu. Vælg en anden.' : 'Tryk på Byg. Det koster mønter og tager lidt tid.'; },
+          peg: () => pt('byg_start'),
+          done: () => { const L = top(); return !!(L && L.name === 'byg' && SIM.bygView(KG.st, L.id, KG.now()).bygger); },
+          back: () => (topName() === 'vaerksted' ? 1 : topName() === '' ? 0 : null) },
+        { id: 'slut', line: 'Nu bygger værkstedet. Det bliver færdigt, også mens du er væk. Der bygges én ting ad gangen.', videre: true }
+      ]
+    }
+  };
+  const ORDEN = ['lade', 'vaerk'];
+
+  const G = KG.GUIDE = { tur: null, i: 0, line: '', age: 0, ro: 0, n: { flyt: 0, saelg: 0 } };
+  G.active = () => !!G.tur;
+  const trin = () => (G.tur ? TURE[G.tur].trin[G.i] : null);
+  const lineOf = (s) => (typeof s.line === 'function' ? s.line() : s.line) || G.line;
+  const sig = (l) => { if (KG.VOICE && KG.VOICE.has(l)) KG.say(l); else { KG.lastSay = l; } };   // stille, hvis der ikke er en lydfil, så laden ikke bliver afbrudt
+  function saet(i) {
+    G.i = i; G.age = 0; G.n = { flyt: 0, saelg: 0 };
+    const s = trin(); G.line = lineOf(s); sig(G.line);
+  }
+  G.start = (id) => { G.tur = id; KG.st.sete['guide_' + id] = 'i gang'; if (TURE[id].start) TURE[id].start(); saet(0); KG.sfx.aaben && KG.sfx.aaben(); KG.save(); };
+  G.slut = () => { if (!G.tur) return; KG.st.sete['guide_' + G.tur] = 1; G.tur = null; G.ro = 0; KG.save(); };
+  G.skip = () => { KG.sfx.tap(); G.slut(); };
+  G.on = (ev) => { if (G.tur && G.n[ev] != null) G.n[ev]++; };
+  G.info = () => (G.tur ? { tur: G.tur, trin: trin().id, line: G.line } : null);
+
+  G.update = (dt, rolig) => {
+    const st = KG.st; if (!st || KG.scr !== 'gaard') return;
+    if (!G.tur) {
+      /* en ny rundvisning starter først, når der har været ro et par sekunder */
+      if (window.KG_GUIDE === false) return;              // testene slår den fra (tools/testlib.cjs)
+      G.ro = rolig ? G.ro + dt : 0; if (G.ro < 2.5) return;
+      for (const id of ORDEN) {
+        const s = st.sete['guide_' + id]; if (s === 1) continue;
+        if (TURE[id].klar(st)) { G.start(id); return; }
+        if (id === 'lade') break;                          // laden kommer altid først
+      }
+      return;
+    }
+    G.age += dt;
+    const s = trin();
+    if (s.skip && s.skip()) { saet(G.i + 1); return; }
+    if (s.done && s.done(G)) { KG.sfx.tap(); saet(G.i + 1); return; }
+    if (s.back) { const b = s.back(); if (b != null && b < G.i) { saet(b); return; } }
+    const l = lineOf(s); if (l !== G.line) { G.line = l; sig(l); }
+  };
+
+  /* Otto og boblen. På gården nederst til venstre som Ottos tip. I et vindue øverst til venstre
+     uden Otto selv, så vinduets knapper ikke dækkes */
+  G.draw = (ctx, t) => {
+    if (!G.tur || KG.fading) return;
+    const s = trin(), vindue = !!top(), a = Math.min(1, G.age * 5 + 0.2), N = TURE[G.tur].trin.length;
+    const size = vindue ? 34 : 38, bw = vindue ? 560 : 720, lines = KG.wrap(ctx, G.line, size, bw - 70);
+    const bh = (vindue ? 36 : 50) + lines.length * (size + 10);
+    /* hånden peger på det næste. Ligger det under boblen nederst, flytter boblen op */
+    const p = s.videre ? null : s.peg ? s.peg() : null;
+    let bx = vindue ? KG.OX + 200 : 520, by = vindue ? 8 : 1040 - bh - 70, otto = !vindue, ottoX = 420, ottoY = 1000, tail = [490, by + bh - 50];
+    if (!vindue && p && p[0] > bx - 140 && p[0] < bx + bw + 60 && p[1] > by - 120 && p[1] < 1080) { bx = KG.LW / 2 - bw / 2 + 80; by = 150; ottoX = bx - 110; ottoY = by + bh + 30; tail = [bx + 20, by + bh - 30]; }
+    ctx.save(); ctx.globalAlpha = a;
+    if (otto) KG.putH(ctx, 'otto', { hat: KG.XMAS ? 'nisse' : 'straa' }, ottoX, ottoY + Math.sin(t * 2.4) * 5, by === 150 ? 170 : 220, { rot: Math.sin(t * 1.7) * 0.03 });
+    ui.bubble(ctx, bx, by, bw, bh, lines, otto ? { tail, size } : { size });
+    ctx.restore();
+    KG.Z(bx, by, bw, bh, () => { if (s.videre) { KG.sfx.tap(); G.slut(); } else sig(G.line); }, 'guide_boble');
+    /* prikker: hvor langt er vi (kun på gården) */
+    if (!vindue) for (let i = 0; i < N; i++) { ctx.fillStyle = i < G.i ? '#6cc94f' : i === G.i ? '#ffc93c' : 'rgba(255,246,224,.75)'; ctx.strokeStyle = '#5a3418'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(bx + 40 + i * 34, by + (by === 150 ? bh + 26 : -26), i === G.i ? 13 : 10, 0, 7); ctx.fill(); ctx.stroke(); }
+    if (s.videre) KG.btn(ctx, bx + bw - 10, by + bh - 6, 50, 'next', () => G.slut(), 'guide_videre', { gold: true });
+    else if (vindue) KG.pillBtn(ctx, bx + bw + 20, by, 210, 52, 'Spring over', () => G.skip(), 'guide_spring', { gold: false, size: 24 });
+    else KG.pillBtn(ctx, bx + bw - 230, by === 150 ? by + bh + 8 : by - 66, 230, 54, 'Spring over', () => G.skip(), 'guide_spring', { gold: false, size: 26 });
+    const h = s.videre ? pt('guide_videre') : p;
+    if (h) ui.hand(ctx, h[0] + 10, h[1] + 20, 1, t);
+  };
+})();
