@@ -119,6 +119,8 @@ p{margin:0}
 .tile.soon .scr img{filter:saturate(.55)}
 .tile[data-id="bog"] .scr::after{content:"Prototype";position:absolute;right:10px;top:10px;font:700 13px Silkscreen,monospace;background:var(--gold);color:var(--navy);padding:6px 9px;border-radius:8px}
 .tile.soon .scr::after{content:"Snart";position:absolute;right:10px;top:10px;font:700 13px Silkscreen,monospace;background:var(--navy);color:var(--gold);padding:6px 9px;border-radius:8px}
+.tile.soon.paavej .scr::after{content:"På vej"}
+:root[lang=en] .tile.soon.paavej .scr::after{content:"On the way"}
 .egg{position:absolute;z-index:4;width:34px;height:34px;border:0;background:none;padding:5px;opacity:.5;transition:opacity .2s,transform .2s}
 .egg:hover{opacity:1;transform:scale(1.3) rotate(20deg)}
 .egg svg{width:100%;height:100%}
@@ -595,7 +597,8 @@ fe:()=>`<ellipse cx="13" cy="46" rx="13" ry="22" fill="#CFE6FF" ${S3} transform=
 passer:()=>`${ears('#8D5A3B')}${face('#8D5A3B')}<path d="M24 50 q-2 -6 2 -10 h48 q4 4 2 10z" fill="#2A1A12"/>${eyes()}${cheeks()}${smile}<path d="M21 44 q2 -27 29 -27 q27 0 29 27z" fill="#3E8E4E" ${S3}/><path d="M50 42 h42 q2 7 -7 9 h-35z" fill="#2E6E3B" ${S3}/><circle cx="46" cy="30" r="5" fill="#FFC83D" stroke="${N}" stroke-width="2"/>`,
 landmand:()=>`<circle cx="17" cy="76" r="9.5" fill="#E07B39" ${S3}/><circle cx="83" cy="76" r="9.5" fill="#E07B39" ${S3}/>${face('#F6D7BE')}<path d="M23 50 q27 -16 54 0 q-2 -12 -27 -14 q-25 2 -27 14z" fill="#E07B39" ${S3}/>${eyes()}${cheeks()}<circle cx="34" cy="62" r="1.2" fill="#C26A3A"/><circle cx="37" cy="65" r="1.2" fill="#C26A3A"/><circle cx="66" cy="62" r="1.2" fill="#C26A3A"/><circle cx="63" cy="65" r="1.2" fill="#C26A3A"/>${smile}<ellipse cx="50" cy="40" rx="44" ry="9" fill="#F3D27A" ${S3}/><path d="M29 39 q21 -30 42 0z" fill="#F3D27A" ${S3}/><path d="M30 37 q20 -7 40 0 l-1 -6 q-19 -6 -38 0z" fill="#E2475B"/>`,
 klods:()=>`<rect x="10" y="12" width="80" height="78" rx="14" fill="#E2B878" ${S3}/><rect x="18" y="19" width="64" height="62" rx="10" fill="#FBE7C2"/><text x="50" y="66" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="48" fill="#C94F3D">A</text>`,
-fugl:()=>`<ellipse cx="50" cy="56" rx="33" ry="31" fill="#8C6B4E" ${S3}/><path d="M68 30 a33 31 0 0 1 0 52 a38 35 0 0 0 0 -52z" fill="#000" opacity=".1"/><path d="M24 60 q2 -21 26 -21 q24 0 26 21 q-2 25 -26 27 q-24 -2 -26 -27z" fill="#E2793A" ${S3}/>${eyes(53)}<path d="M43 61 l7 -4 7 4 -7 10z" fill="#F2B21F" ${S3} stroke-linejoin="round"/>${cheeks(68)}`
+fugl:()=>`<ellipse cx="50" cy="56" rx="33" ry="31" fill="#8C6B4E" ${S3}/><path d="M68 30 a33 31 0 0 1 0 52 a38 35 0 0 0 0 -52z" fill="#000" opacity=".1"/><path d="M24 60 q2 -21 26 -21 q24 0 26 21 q-2 25 -26 27 q-24 -2 -26 -27z" fill="#E2793A" ${S3}/>${eyes(53)}<path d="M43 61 l7 -4 7 4 -7 10z" fill="#F2B21F" ${S3} stroke-linejoin="round"/>${cheeks(68)}`,
+gravko:()=>`<circle cx="50" cy="50" r="46" fill="#FFF6DC" ${S3}/><rect x="18" y="66" width="46" height="13" rx="6.5" fill="#4A443A" ${S3}/><circle cx="26" cy="72.5" r="3" fill="#C9C2B4"/><circle cx="41" cy="72.5" r="3" fill="#C9C2B4"/><circle cx="56" cy="72.5" r="3" fill="#C9C2B4"/><rect x="20" y="50" width="38" height="16" rx="3" fill="#F4B400" ${S3}/><path d="M24 50 v-16 h16 l4 16z" fill="#F4B400" ${S3}/><path d="M28 47 v-9 h10 l2.5 9z" fill="#BFE3F2" stroke="${N}" stroke-width="2"/><path d="M56 54 L70 30 L84 52" fill="none" stroke="#F4B400" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 54 L70 30 L84 52" fill="none" stroke="${N}" stroke-width="2"/><path d="M78 50 h12 l-3 12 h-8z" fill="#8C8577" ${S3}/>`
 };
 const head=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${HEADS[k]()}</svg>`;
 
@@ -626,16 +629,17 @@ const GAMES=[
 {id:'kloever',slug:'kloevergaarden',name:'Kløvergården',img:'kloever-spil-gaard.jpg',smooth:true,say:'Dyrk din egen økologiske gård',aud:'born',url:'/kloevergaarden/',h:'landmand'},
 {id:'kend',slug:'kenddyrene',name:'Kend Dyrene',img:'kend-start.jpg',smooth:true,say:'Lyt og find de danske dyr',aud:'born',url:'/kenddyrene/',h:'fugl'},
 {id:'bog',slug:'kendbogstaverne',name:'Kend bogstaverne og tallene',img:'kendbog-start.jpg',smooth:true,say:'Lyt og find bogstaver, tal og ord',aud:'born',url:'/kendbogstaverne/',h:'klods',proto:true},
+{id:'maskiner',slug:'kendmaskinerne',name:'Kend maskinerne',img:'kendmaskinerne-start.jpg',smooth:true,say:'Lyt og find maskinerne',aud:'born',url:'',h:'gravko',paavej:true},
 {id:'julefrokost',slug:'julefrokost',name:'Julefrokost på Amager',img:'jul-dragoer.png',say:'Løb gennem Amager med en kæmpe pokal',aud:'voksne',url:'/julefrokost',h:'fisker'},
 {id:'party',slug:'deloitte',name:'Late for the Party',img:'lfp-start.png',say:'Nå julefrokosten inden klokken 18',aud:'voksne',url:'/deloitte',h:'loeber'},
 {id:'frb',slug:'frb',name:'Nå julefrokosten',img:'frb-start.png',say:'Nå din plads ved bordet inden halv tre',aud:'voksne',url:'/frb',h:'kollega'}
 ];
 $('#grid').innerHTML=GAMES.map(g=>{const inner=`<span class="head">${head(g.h)}</span><span class="scr"><img src="img/${g.img}" alt="" class="${g.smooth?'smooth':''}" width="1280" height="720">${window.PL?PL.flag_spil(g.slug):''}</span><span class="bar"><span><h3>${esc(g.name)}</h3><span class="tags"><span class="chip"><span>${icon(g.aud==='born'?'kid':'cup')}</span>${g.aud==='born'?'Børn':'Voksne'}</span>${g.url?'<span class="chip live"><i></i>'+T('Spil','Play')+'</span>':''}</span></span><span class="play">${icon(g.url?'play':'lock')}</span></span>`;
-return g.url?`<a class="tile" href="${g.url}${EN&&g.id==='kend'?'?sprog=en':''}" target="_blank" rel="noopener" data-id="${g.id}" data-aud="${g.aud}" aria-label="Spil ${esc(g.name)}">${inner}</a>`:`<a class="tile soon" href="/${g.slug}-spil" data-id="${g.id}" data-aud="${g.aud}" aria-label="${esc(g.name)}, kommer snart. Se moodboards">${inner}</a>`}).join('');
+return g.url?`<a class="tile" href="${g.url}${EN&&g.id==='kend'?'?sprog=en':''}" target="_blank" rel="noopener" data-id="${g.id}" data-aud="${g.aud}" aria-label="Spil ${esc(g.name)}">${inner}</a>`:`<a class="tile soon${g.paavej?' paavej':''}" href="/${g.slug}-spil" data-id="${g.id}" data-aud="${g.aud}" aria-label="${esc(g.name)}, ${g.paavej?'på vej':'kommer snart'}. Se moodboards">${inner}</a>`}).join('');
 $('#om').innerHTML=GAMES.map(g=>`<a href="/${g.slug}-spil"><span class="oh">${head(g.h)}</span>${esc(g.name)}</a>`).join('');
 $$('.tile').forEach(t=>{const g=GAMES.find(x=>x.id===t.dataset.id);
 t.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')addXP(0)});
-t.addEventListener('click',e=>{if(g.url){speak(g.name);addXP(5,e.clientX,e.clientY);confetti(e.clientX,e.clientY,14)}else{speak(g.name+'. Kommer snart.');toast('Kommer snart',g.name,'clock' in ICONS?'star':'star');addXP(2,e.clientX,e.clientY)}})});
+t.addEventListener('click',e=>{if(g.url){speak(g.name);addXP(5,e.clientX,e.clientY);confetti(e.clientX,e.clientY,14)}else{speak(g.name+'. Kommer snart.');toast(g.paavej?'På vej':'Kommer snart',g.name,'clock' in ICONS?'star':'star');addXP(2,e.clientX,e.clientY)}})});
 $$('.filters button').forEach(b=>b.addEventListener('click',()=>{$$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('.tile').forEach(t=>{const g=GAMES.find(x=>x.id===t.dataset.id);t.hidden=!(f==='alle'||(f==='snart'?!g.url:g.aud===f))})}));
 {const all=[...GAMES.map(g=>g.img),'odder-koral.png','odder-skov.png','jul-campus.png','lfp-byen.png','lfp-kontoret.png','lfp-festen.png'];const one=all.map(a=>`<img src="img/${a}" alt="" class="${a.endsWith('jpg')?'smooth':''}" loading="lazy" width="200" height="113">`).join('');$('#reel').innerHTML=one+one}
 
