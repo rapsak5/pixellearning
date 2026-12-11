@@ -97,12 +97,15 @@
   KG.SORTER_VARE = {};
   Object.keys(KG.SORT).forEach(function (id) { var s = KG.SORT[id]; if (s.vare && KG.CROPS[s.crop].saeg) KG.SORTER_VARE[s.vare] = s.crop; });
 
-  /* Bærbuske i Frugthaven. Prisen stiger med antallet af buske (BUSK_PRIS) */
+  /* v0.26 (Kaspers ønske 11/12): Frugthaven er en investering, der bliver ved med at give. Intet sås om og intet foder,
+     men det tager længere tid: æbletræer 3 t om at vokse op og 1,5 t mellem hver høst, bærbuske 1 til 1,5 t og 30 til 45 min.
+     Til gengæld flere æbler og bær pr. høst. Træer og buske bliver gamle og giver færre (ALDER), og træer kan få kræft.
+     Bærbuske i Frugthaven. Prisen stiger med antallet af buske (BUSK_PRIS) */
   KG.BUSKE = {
-    ribs:         { id: 'ribs',         navn: 'Ribs',        vokse: 240, oeve: 5, frugt: 180, udbytte: 8,  siger: 'Ribs.', info: 'Ribs hænger i lange klaser. Bier bestøver blomsterne.' },
-    solbaer:      { id: 'solbaer',      navn: 'Solbær',      vokse: 240, oeve: 5, frugt: 200, udbytte: 8,  siger: 'Solbær.', info: 'Solbær er fulde af C-vitamin.' },
-    stikkelsbaer: { id: 'stikkelsbaer', navn: 'Stikkelsbær', vokse: 300, oeve: 5, frugt: 220, udbytte: 9,  siger: 'Stikkelsbær.', info: 'Stikkelsbær har torne. Bærrene kan være grønne, gule eller røde.' },
-    hindbaer:     { id: 'hindbaer',     navn: 'Hindbær',     vokse: 300, oeve: 5, frugt: 240, udbytte: 9,  siger: 'Hindbær.', info: 'Hindbær vokser på lange skud. Hvert bær er mange små frugter.' }
+    ribs:         { id: 'ribs',         navn: 'Ribs',        vokse: 3600, oeve: 5, frugt: 1800, udbytte: 16,  siger: 'Ribs.', info: 'Ribs hænger i lange klaser. Bier bestøver blomsterne.' },
+    solbaer:      { id: 'solbaer',      navn: 'Solbær',      vokse: 3600, oeve: 5, frugt: 2100, udbytte: 16,  siger: 'Solbær.', info: 'Solbær er fulde af C-vitamin.' },
+    stikkelsbaer: { id: 'stikkelsbaer', navn: 'Stikkelsbær', vokse: 5400, oeve: 5, frugt: 2400, udbytte: 18,  siger: 'Stikkelsbær.', info: 'Stikkelsbær har torne. Bærrene kan være grønne, gule eller røde.' },
+    hindbaer:     { id: 'hindbaer',     navn: 'Hindbær',     vokse: 5400, oeve: 5, frugt: 2700, udbytte: 18,  siger: 'Hindbær.', info: 'Hindbær vokser på lange skud. Hvert bær er mange små frugter.' }
   };
   KG.BUSK_ORDER = ['ribs', 'solbaer', 'stikkelsbaer', 'hindbaer'];
   KG.BUSK_PRIS = [150, 250, 400, 600, 850, 1200];
@@ -114,8 +117,8 @@
   /* Æbletræer. To sorter, fordi æbler skal have blomsterstøv fra en anden sort.
      Prisen stiger med antallet af træer (TREE_PRIS[antal træer, man har]) */
   KG.TREES = {
-    aeble:  { id: 'aeble',  navn: 'Rødt æbletræ', kort: 'Rød sort', vokse: 480, oeve: 6, frugt: 300, udbytte: 12, siger: 'Et æbletræ med røde æbler.', info: 'Æbletræer skal have blomsterstøv fra en anden sort.' },
-    aeble2: { id: 'aeble2', navn: 'Gult æbletræ', kort: 'Gul sort', vokse: 480, oeve: 6, frugt: 300, udbytte: 12, siger: 'Et æbletræ med gule æbler.', info: 'Æbletræer skal have blomsterstøv fra en anden sort.' }
+    aeble:  { id: 'aeble',  navn: 'Rødt æbletræ', kort: 'Rød sort', vokse: 10800, oeve: 6, frugt: 5400, udbytte: 30, siger: 'Et æbletræ med røde æbler.', info: 'Æbletræer skal have blomsterstøv fra en anden sort.' },
+    aeble2: { id: 'aeble2', navn: 'Gult æbletræ', kort: 'Gul sort', vokse: 10800, oeve: 6, frugt: 5400, udbytte: 30, siger: 'Et æbletræ med gule æbler.', info: 'Æbletræer skal have blomsterstøv fra en anden sort.' }
   };
   KG.TREE_PRIS = [150, 250, 400, 600, 850, 1200, { moenter: 1700, blade: 2 }, { moenter: 2300, blade: 3 }];
   KG.TREE_ORDER = ['aeble', 'aeble2'];
@@ -182,6 +185,12 @@
     mangfold: 0.12,        // hver sort ud over den første på marken giver 12 % færre bladlus
     mangfoldMin: 0.5,      // men højst det halve
     buskUdenBier: 0.7,     // bærbuske uden bistade giver 70 %
+    /* v0.26: alder. Fuld høst de første <fuld> høster, derefter <fald> mindre pr. høst, aldrig under <min> */
+    alderTrae: { fuld: 12, fald: 0.06, min: 0.3 },
+    alderBusk: { fuld: 16, fald: 0.05, min: 0.3 },
+    /* v0.26: frugttræskræft. Chancen pr. høst er <start> og stiger med <pr> pr. høst over <fra>. Et sygt træ giver halvt,
+       og beskæres det ikke, før æblerne er modne, dør det. Beskæring koster <beskaer> mønter */
+    kraeft: { start: 0.02, fra: 12, pr: 0.01, max: 0.2, hoest: 0.5, beskaer: 40 },
     vaekMax: 8 * 3600,     // højst 8 timers produktion venter
     /* v0.13: høsten går i laden. Egen såsæd og eget foder er langt billigere end købt */
     froeKoeb: 2.5,         // købt såsæd til kløver, hvede og kartofler koster 2,5 gange så meget (ikke i øvebanen)

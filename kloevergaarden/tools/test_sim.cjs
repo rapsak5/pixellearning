@@ -89,15 +89,45 @@ console.log('--- Frugthaven ---');
   const s = done(T0); s.moenter = 9999;
   const p1 = SIM.plant(s, 0, 'aeble', T0);
   check('et æbletræ kan plantes og koster mønter', p1.ok && s.moenter === 9999 - 150 && SIM.treeCount(s) === 1);
-  check('træet vokser i 8 minutter, før det giver æbler', SIM.pick(s, 0, T0 + 7 * MIN).why === 'vokser' && SIM.treeView(s, s.trees[0], T0 + MIN).stage === 0);
-  const a1 = SIM.pick(s, 0, T0 + 8 * MIN);
-  check('én sort alene giver kun 40 %', a1.ok && a1.n === Math.round(12 * R.enSort) && near(a1.pol, R.enSort), `${a1.n} æbler`);
-  check('derefter kommer der æbler igen efter 5 minutter', SIM.pick(s, 0, T0 + 12 * MIN).why === 'vokser' && SIM.pick(s, 0, T0 + 13 * MIN).ok && s.tael.pluk === 2);
-  SIM.plant(s, 1, 'aeble2', T0 + 13 * MIN);
-  check('to sorter giver 75 %', near(SIM.pollination(s), R.toSorter) && SIM.pickYield(s, s.trees[0]) === Math.round(12 * R.toSorter));
+  const H = 60 * MIN, U = KG.TREES.aeble.udbytte, V = KG.TREES.aeble.vokse * 1000, F = KG.TREES.aeble.frugt * 1000;
+  check('træet vokser i flere timer, før det giver æbler (v0.26: ' + V / H + ' t)', V >= 2 * H && SIM.pick(s, 0, T0 + V - MIN).why === 'vokser' && SIM.treeView(s, s.trees[0], T0 + MIN).stage === 0);
+  const a1 = SIM.pick(s, 0, T0 + V);
+  check('én sort alene giver kun 40 %', a1.ok && a1.n === Math.round(U * R.enSort) && near(a1.pol, R.enSort), `${a1.n} æbler`);
+  check('derefter kommer der æbler igen efter ' + F / H + ' t', F >= H && SIM.pick(s, 0, T0 + V + F - MIN).why === 'vokser' && SIM.pick(s, 0, T0 + V + F).ok && s.tael.pluk === 2);
+  SIM.plant(s, 1, 'aeble2', T0 + V + F);
+  check('to sorter giver 75 %', near(SIM.pollination(s), R.toSorter) && SIM.pickYield(s, s.trees[0]) === Math.round(U * R.toSorter));
   s.ejer.push('bistade');
-  check('to sorter og et bistade giver fuld høst', near(SIM.pollination(s), 1) && SIM.pickYield(s, s.trees[0]) === 12);
+  check('to sorter og et bistade giver fuld høst', near(SIM.pollination(s), 1) && SIM.pickYield(s, s.trees[0]) === U);
   check('prisen på træer stiger', SIM.treePris(s).moenter > 150);
+}
+console.log('--- Frugthaven: alder, kræft og fæld (v0.26) ---');
+{
+  const s = done(T0); s.moenter = 99999; s.ejer.push('bistade'); const A = R.alderTrae, K = R.kraeft, H = 60 * MIN;
+  SIM.plant(s, 0, 'aeble', T0); SIM.plant(s, 1, 'aeble2', T0);
+  check('intet sås om og intet foder: et træ giver igen og igen uden at koste noget', (() => { const m = s.moenter; let ok = true, now = T0 + 4 * H; for (let i = 0; i < 6; i++) { s.trees[0].syg = false; ok = ok && SIM.pick(s, 0, now).ok; now += 2 * H; } return ok && s.moenter >= m; })());
+  const t = s.trees[0];
+  t.gen = A.fuld; check('fuld høst de første ' + A.fuld + ' gange', SIM.alder(t) === 1 && !SIM.gammel(t));
+  t.gen = A.fuld + 5; check('derefter giver træet færre æbler', SIM.alder(t) < 1 && SIM.pickYield(s, t) < KG.TREES.aeble.udbytte, `${SIM.pickYield(s, t)} æbler`);
+  t.gen = 999; check('men aldrig under ' + Math.round(A.min * 100) + ' %, og det står som gammelt', SIM.alder(t) === A.min && SIM.gammel(t));
+  check('chancen for kræft stiger med alderen', SIM.kraeftChance({ gen: 1 }) === K.start && SIM.kraeftChance({ gen: 30 }) > K.start && SIM.kraeftChance({ gen: 999 }) === K.max);
+  /* sygt træ: halv høst, beskær redder det */
+  t.gen = 3; t.syg = true; t.readyAt = T0 + 100 * H;
+  check('et sygt træ giver halv høst', SIM.pickYield(s, t) === Math.round(KG.TREES.aeble.udbytte * K.hoest));
+  const m0 = s.moenter, b = SIM.beskaer(s, 0, T0 + 99 * H);
+  check('beskæring koster mønter og gør træet raskt', b.ok && !t.syg && s.moenter === m0 - K.beskaer && !SIM.treeTjek(s, 0, T0 + 101 * H));
+  /* sygt og ikke beskåret: dør, når æblerne er modne */
+  t.syg = true; t.readyAt = T0 + 102 * H;
+  check('et sygt træ, der ikke beskæres, dør, når æblerne er modne', !SIM.treeTjek(s, 0, T0 + 101 * H) && SIM.treeView(s, t, T0 + 103 * H).doed && SIM.pick(s, 0, T0 + 103 * H).why === 'doed' && t.doed);
+  check('et dødt træ kan ikke få skadedyr', !SIM.plageMaal(s, KG.PLAGER.aeblevikler, T0 + 103 * H).some((x) => x.k === 't' && x.i === 0));
+  const n0 = SIM.treeCount(s), f = SIM.faeld(s, 0);
+  check('et dødt træ kan fældes, og pladsen kan plantes igen', f.ok && SIM.treeCount(s) === n0 - 1 && SIM.plant(s, 0, 'aeble', T0 + 104 * H).ok && s.trees[0].gen === 0 && !s.trees[0].doed);
+  /* kræft opstår af sig selv over mange høster */
+  let syge = 0; for (let k = 0; k < 40; k++) { const q = done(T0); q.moenter = 99999; SIM.plant(q, 0, 'aeble', T0 + k * 1000); let now = T0 + k * 1000 + 4 * H; for (let i = 0; i < 20; i++) { const r = SIM.pick(q, 0, now); if (r.syg) { syge++; break; } now += 2 * H; } }
+  check('kræft rammer nogle træer, men ikke alle, over 20 høster', syge > 0 && syge < 40, `${syge} af 40`);
+  const ub = SIM.plantBusk(s, 0, 'ribs', T0); s.buske[0].gen = 999;
+  check('bærbuske bliver også gamle og kan graves op', ub.ok && SIM.alder(s.buske[0], true) === R.alderBusk.min && SIM.buskYield(s, s.buske[0]) < KG.BUSKE.ribs.udbytte && SIM.fjernBusk(s, 0).ok && SIM.buskCount(s) === 0);
+  const g = KG.STATE.migrate(JSON.parse(JSON.stringify(Object.assign({}, s, { haveV26: 0, trees: s.trees.map((x) => Object.assign({}, x, { gen: 300 })) }))), T0);
+  check('gamle gem: høster fra før v0.26 tæller ikke med i alderen', g.trees.filter((x) => x.sort).every((x) => x.gen <= 1) && g.haveV26 === 1);
 }
 console.log('--- sorter og mangfoldighed ---');
 {
@@ -129,9 +159,9 @@ console.log('--- bærbuske ---');
   check('en bærbusk kan plantes for mønter', p.ok && s.moenter === 9999 - KG.BUSK_PRIS[0] && SIM.buskCount(s) === 1);
   check('den skal vokse, før den giver bær', SIM.pickBusk(s, 0, T0 + 60000).why === 'vokser');
   const r = SIM.pickBusk(s, 0, T0 + KG.BUSKE.solbaer.vokse * 1000);
-  check('uden bistade giver busken 70 %, og første pluk er en ny sort', r.ok && r.n === Math.round(8 * R.buskUdenBier) && r.nySort === R.nySort && SIM.har(s, 'solbaer') === r.n);
+  check('uden bistade giver busken 70 %, og første pluk er en ny sort', r.ok && r.n === Math.round(KG.BUSKE.solbaer.udbytte * R.buskUdenBier) && r.nySort === R.nySort && SIM.har(s, 'solbaer') === r.n);
   s.ejer.push('bistade');
-  check('med bistade giver den fuld høst', SIM.buskYield(s, s.buske[0]) === 8);
+  check('med bistade giver den fuld høst', SIM.buskYield(s, s.buske[0]) === KG.BUSKE.solbaer.udbytte);
   check('prisen stiger, og der er seks pladser', SIM.buskPris(s).moenter > KG.BUSK_PRIS[0] && s.buske.length === 6);
   check('der er 22 sorter at afprøve i alt, og opgaverne beder om højst så mange', Object.keys(KG.SORT).length + Object.keys(KG.TREES).length + Object.keys(KG.BUSKE).length === 22 && KG.OPGAVER.every((o) => o.maal.type !== 'sorter' || o.maal.n <= 22));
 }

@@ -303,17 +303,38 @@
     const c = treePt(slot); KG.sfx.hoest(); G.farmer.hop = 1;
     G.sale('aeble', r.n, r.moenter, c[0], c[1] - 140, r.pol >= 1);
     if (!tut()) G.nySort(Object.assign({ sort: st.trees[slot].sort }, r), [c[0], c[1] - 100]);
+    if (r.syg) { FX.text(c[0], c[1] - 300, 'Træet er blevet sygt', { size: 38, fill: '#ffb0a0', dur: 2.6 }); KG.say('Æbletræet har fået kræft. Tryk på træet og beskær det, før æblerne er modne igen.'); }
+    else if (r.gammel && !G.said['gammel' + slot]) { G.said['gammel' + slot] = 1; FX.text(c[0], c[1] - 300, 'Træet er ved at blive gammelt', { size: 34, fill: '#ffd0a0', dur: 2.4 }); }
     if (!tut() && r.pol < KG.REGLER.toSorter) { FX.text(c[0], c[1] - 250, 'Træet mangler en anden sort', { size: 34, fill: '#ffd0a0', dur: 2.2 }); if (!G.said.pol) { G.said.pol = 1; KG.say('Æbletræet vil have en anden sort i nærheden. Så får du flere æbler.'); } }
     KG.save(); if (tut()) KG.TUT.on('pick', r);
     return r;
   };
   G.tapTree = (slot) => {
     if (!allow('tree', slot)) { KG.sfx.laast(); return; }
-    const st = KG.st, t = st.trees[slot], v = SIM.treeView(st, t, KG.now());
+    const st = KG.st, t = st.trees[slot]; SIM.treeTjek(st, slot, KG.now()); const v = SIM.treeView(st, t, KG.now());
+    if (v.doed || v.syg) { KG.sfx.tap(); KG.open(KG.LAG.traeInfo(slot)); return; }
     if (SIM.plageRamt(st, 't', slot) && !v.ready) { G.plageTap('t', slot); return; }
     if (!t.sort) { KG.sfx.tap(); KG.open(KG.LAG.trae(slot)); if (tut()) KG.TUT.on('menu'); }
     else if (v.ready) G.pick(slot);
     else { KG.sfx.tap(); KG.open(KG.LAG.traeInfo(slot)); }
+  };
+
+  /* v0.26: beskær et sygt træ, fæld et gammelt eller dødt træ, fjern en gammel busk */
+  G.beskaer = (slot) => {
+    const st = KG.st, r = SIM.beskaer(st, slot, KG.now());
+    if (!r.ok) { KG.sfx.laast(); if (r.why === 'raad') KG.say('Du har ikke mønter nok.'); return r; }
+    const c = treePt(slot); KG.sfx.hoest(); FX.pop(c[0], c[1] - 120, '#b9f2a0'); G.farmer.hop = 1;
+    KG.say('Træet er beskåret. Nu er det raskt igen.'); KG.save(); return r;
+  };
+  G.faeld = (slot) => {
+    const st = KG.st, r = SIM.faeld(st, slot); if (!r.ok) return r;
+    const c = treePt(slot); KG.sfx.tap(); FX.pop(c[0], c[1] - 40, '#e6c27a'); G.farmer.hop = 1;
+    KG.say('Træet er fældet. Nu kan du plante et nyt.'); KG.save(); return r;
+  };
+  G.fjernBusk = (slot) => {
+    const st = KG.st, r = SIM.fjernBusk(st, slot); if (!r.ok) return r;
+    const c = buskPt(slot); KG.sfx.tap(); FX.pop(c[0], c[1] - 30, '#e6c27a'); G.farmer.hop = 1;
+    KG.say('Busken er gravet op. Nu kan du plante en ny.'); KG.save(); return r;
   };
 
   /* bærbuske */
@@ -568,8 +589,10 @@
       const tr = st.trees[s.id], v = SIM.treeView(st, tr, now);
       const B = O.bed || 1; items.push({ n: 'plot', p: { w: B, d: B, soil: 0.7 }, gx: s.gx - B / 2, gy: s.gy - B / 2, flat: true });
       if (!tr.sort) return;
+      /* v0.26: et dødt træ ligger som en væltet stamme, til det bliver fældet */
+      if (v.doed) { items.push({ n: 'log', p: {}, gx: s.gx, gy: s.gy, k: 0.9 }); return; }
       const k = v.stage === 0 ? 0.55 : v.stage === 1 ? 0.85 : 1.2;
-      items.push({ n: 'tree', p: { kind: tr.sort, fruit: v.stage === 3, blossom: !!v.blossom, snow, seed: s.id }, gx: s.gx, gy: s.gy, k });
+      items.push({ n: 'tree', p: { kind: tr.sort, fruit: v.stage === 3, blossom: !!v.blossom, snow, seed: s.id }, gx: s.gx, gy: s.gy, k, alpha: v.gammel ? 0.85 : null });
     });
     O.buske.forEach((s) => {
       const bu = st.buske[s.id], v = SIM.buskView(st, bu, now);
@@ -593,8 +616,16 @@
         if (!tut() || KG.TUT.allow('tree', s.id)) { KG.plusBtn(ctx, c[0], c[1] - 10, () => G.tapTree(s.id), 'plant' + s.id, 40); }
         return;
       }
+      if (v.doed) {
+        KG.Z(c[0] - 40 * K, c[1] - 40 * K, 80 * K, 60 * K, () => G.tapTree(s.id), 'trae_tap' + s.id);
+        small(ctx, c[0], c[1] - 50 * K + bob, 0.8, () => KG.putFit(ctx, 'icon', { kind: 'hammer' }, 0, 0, 70, 70));
+        return;
+      }
       const top = c[1] - K * (v.stage === 0 ? 46 : v.stage === 1 ? 70 : 100);
       KG.Z(c[0] - 34 * K, top, 68 * K, c[1] - top + 20, () => G.tapTree(s.id), 'trae_tap' + s.id);
+      /* v0.26: sygt træ (kræft) får et rødt mærke. Tryk og beskær det, før æblerne er modne */
+      if (v.syg) { const my = top + 40 * K; ctx.save(); ctx.fillStyle = '#d6453a'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(c[0] + 40 * K, my, 26 + Math.sin(t * 5) * 3, 0, 7); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.fillRect(c[0] + 40 * K - 4, my - 15, 8, 18); ctx.fillRect(c[0] + 40 * K - 4, my + 7, 8, 8); ctx.restore(); }
       if (v.ready) { small(ctx, c[0], top - 30 + bob, 0.9, () => ui.ready(ctx, 0, 0, 'aeble')); KG.ZC(c[0], top - 30, 64, () => G.tapTree(s.id), 'pluk' + s.id); }
       else small(ctx, c[0], top - 6, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
       plageMark(ctx, t, 't', s.id, c[0], top - 130);
@@ -1217,7 +1248,8 @@
       }
       const vis = G.area, area = KG.AREA[LIST[vis]], here = areaId();
       KG.soundBtn(ctx, POS.sound[0], POS.sound[1], 56);
-      KG.btn(ctx, POS.pause[0], POS.pause[1], 56, 'pause', () => KG.open(KG.LAG.pause()), 'pause');
+      /* v0.26: tandhjul med indstillinger (fuld skærm, genindlæs og det, der før lå under pause) */
+      KG.btn(ctx, POS.pause[0], POS.pause[1], 56, 'gear', () => KG.open(KG.LAG.indstil()), 'indstillinger');
       if (!inTut) {
         /* julekalender i december, og en lyskæde med en pære pr. åbnet låge */
         const jl = SIM.julLaager(st, KG.now());
@@ -1333,7 +1365,7 @@
     wheel(dy, x, y) { if (!tut()) { wcam().tz = null; G.fly = null; G.zoomAt(x, y, Math.exp(-dy * 0.0015)); } },
     key(k) {
       if (k === 'ArrowLeft') G.go(-1, 0); else if (k === 'ArrowRight') G.go(1, 0); else if (k === 'ArrowUp') G.go(0, -1); else if (k === 'ArrowDown') G.go(0, 1);
-      else if (k === 'Escape' || k === 'p') KG.open(KG.LAG.pause());
+      else if (k === 'Escape' || k === 'p') KG.open(KG.LAG.indstil());
       else if (k >= '1' && k <= '4' && areaId() === 'marken') G.tapPlot(+k - 1);
       else if (k === 'b') G.tapStrip(0); else if (k === 'm' && !tut()) KG.go('kort');
       else if ((k === '+' || k === '=') && !tut()) G.zoomTo((WC.tz || WC.z) * 1.4);

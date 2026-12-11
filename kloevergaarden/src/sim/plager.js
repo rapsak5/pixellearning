@@ -76,7 +76,7 @@
   SIM.plageMaal = function (st, P, now) {
     var r = [];
     if (P.mark) st.plots.forEach(function (p) { if (p.open && p.crop && P.mark.indexOf(p.crop) >= 0 && now < p.readyAt) r.push({ k: 'p', i: p.id }); });
-    if (P.trae) (st.trees || []).forEach(function (t, i) { if (t.sort && now < t.readyAt) r.push({ k: 't', i: i }); });
+    if (P.trae) (st.trees || []).forEach(function (t, i) { if (t.sort && !t.doed && now < t.readyAt) r.push({ k: 't', i: i }); });
     if (P.hoens && st.dyr.hoens && st.dyr.hoens.n > 0) r.push({ k: 'd', i: 'hoens' });
     return r;
   };

@@ -8,7 +8,7 @@
 (() => {
   'use strict';
   const KG = window.KG = window.KG || {};
-  KG.VERSION = '0.26';   // Kløvergården-dybde 0.2 bygger på v0.14
+  KG.VERSION = '0.27';   // 0.27: indstillinger, Frugthaven som investering, plager der vokser (bygger på 0.26 med vejret)
   /* W er designbredden. Skærme, der ikke er brede, tegnes i 1920x1080 og centreres.
      LW er hele den logiske bredde, som følger telefonens format (op til WMAX). */
   const W = 1920, H = 1080, WMAX = 2880;   // v0.22: 2880 (før 2400), så brede telefoner med browserens bjælke også fyldes ud
@@ -146,6 +146,26 @@
   };
   addEventListener('pointerup', askFull, { passive: true });
   document.addEventListener('fullscreenchange', () => setTimeout(fit, 60));
+  document.addEventListener('webkitfullscreenchange', () => setTimeout(fit, 60));
+  /* v0.26: fuld skærm og genindlæs fra indstillinger (Kaspers ønske 11/12).
+     Fuld skærm skjuler adresselinjen og browserens knapper, som når man ser en video i fuld skærm.
+     iPhone kan ikke (Safari tillader det kun for video): så er KG.fuld.kan() falsk */
+  KG.fuld = {
+    kan() { const el = document.documentElement; return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) && (el.requestFullscreen || el.webkitRequestFullscreen)); },
+    er() { return !!(document.fullscreenElement || document.webkitFullscreenElement); },
+    skift() {
+      fsTried = true;
+      try {
+        if (KG.fuld.er()) { const ex = document.exitFullscreen || document.webkitExitFullscreen; if (ex) { const p = ex.call(document); if (p && p.catch) p.catch(() => {}); } return; }
+        const el = document.documentElement, rq = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (!rq) return;
+        const p = rq.call(el, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {});
+        /* på tværs, når det kan lade sig gøre (kun Android og kun i fuld skærm) */
+        try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) { /* ikke muligt */ }
+      } catch (e) { /* ikke tilladt */ }
+    }
+  };
+  KG.genindlaes = () => { try { if (KG.save) KG.save(); } catch (e) { /* gem fejlede */ } setTimeout(() => location.reload(), 120); };
   /* skærmpunkt -> logisk punkt */
   KG.logical = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * LW, y: (e.clientY - r.top) / r.height * LH }; };
 

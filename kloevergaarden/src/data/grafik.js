@@ -1,4 +1,5 @@
 /* Kløvergården-dybde: grafikmanifest. LAVET AF tools/grafik/byg.py. Ret ikke i hånden, kør værktøjet igen.
+   11/12 2026: ui_indstillinger, ui_fuldskaerm, ui_fuldskaerm_ud og ui_genindlaes fra Gemini lagt ind i hånden (v0.26).
    4/12 2026: 40 filer fra Gemini (batch 14 UI, batch 16 jul og bg_start_jul) lagt ind i hånden, markeret kilde: gemini.
    s: available (findes), provisional (findes, skal laves om), missing (ikke produceret endnu).
    w, h: masterfilens størrelse. bb: synlig del (alfa-bounding-box) i masterens pixels [venstre, top, højre, bund].
@@ -7,7 +8,7 @@
   'use strict';
   KG.GRAFIK = {
     base: 'assets/grafik/', ext: 'webp', skala: 0.625,
-    stat: {"missing": 7, "available": 276},
+    stat: {"missing": 7, "available": 280},
     filer: {
       stilark: {"b":0,"dir":"reference","w":1536,"h":1024,"opaque":1,"bb":[0,0,1536,1024],"s":"missing","ref":1},
       bygning_stuehus: {"b":1,"dir":"buildings","w":1024,"h":1024,"bb":[77,163,946,962],"s":"available"},
@@ -239,6 +240,10 @@
       ui_knap_guld: {"b":14,"dir":"ui","w":512,"h":512,"s":"available","bb":[27,161,485,351],"kilde":"gemini"},
       ui_knap_creme: {"b":14,"dir":"ui","w":512,"h":512,"s":"available","bb":[26,142,485,370],"kilde":"gemini"},
       ui_boble: {"b":14,"dir":"ui","w":512,"h":512,"s":"available","bb":[27,32,485,480],"kilde":"gemini"},
+      ui_indstillinger: {"b":18,"dir":"ui","w":512,"h":512,"s":"available","bb":[25,26,486,487],"kilde":"gemini"},
+      ui_fuldskaerm: {"b":18,"dir":"ui","w":512,"h":512,"s":"available","bb":[25,25,486,486],"kilde":"gemini"},
+      ui_genindlaes: {"b":18,"dir":"ui","w":512,"h":512,"s":"available","bb":[25,25,486,487],"kilde":"gemini"},
+      ui_fuldskaerm_ud: {"b":18,"dir":"ui","w":512,"h":512,"s":"available","bb":[25,25,486,487],"kilde":"gemini"},
       snemand: {"b":17,"dir":"decorations","w":664,"h":664,"s":"available","kilde":"gemini","bb":[73,35,590,629]},
       svamp: {"b":17,"dir":"nature","w":374,"h":374,"s":"available","kilde":"gemini","bb":[50,20,324,354]},
       plage_kaalsommerfugl: {"b":18,"dir":"ui","w":608,"h":608,"s":"available","kilde":"gemini","bb":[32,124,576,483]},

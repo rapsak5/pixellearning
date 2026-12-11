@@ -2,7 +2,7 @@
    KLØVERGÅRDEN · screens/lag.js
    Lagene, der lægger sig oven på en skærm: så-menuen, markens
    status, butikken, Vidste du-kort, bogen,
-   pause, køb af område og et ja/nej-spørgsmål.
+   indstillinger (før pause), køb af område og et ja/nej-spørgsmål.
    Hvert lag er {draw(ctx, t), key(k), tapFree()} og åbnes med KG.open.
    ============================================================ */
 (() => {
@@ -304,23 +304,42 @@
   LAG.traeInfo = (slot) => {
     const L = {
       name: 'traeinfo',
-      enter() { const st = KG.st, v = SIM.treeView(st, st.trees[slot], KG.now()); KG.say(v.gen ? 'Æblerne vokser.' : 'Træet vokser. Det giver æbler, når det er stort.'); },
+      enter() { const st = KG.st, v = SIM.treeView(st, st.trees[slot], KG.now());
+        KG.say(v.doed ? 'Æbletræet er dødt af kræft. Fæld det, så kan du plante et nyt.' : v.syg ? 'Æbletræet har kræft. Beskær de syge grene, før æblerne er modne, ellers dør træet.' : v.gammel ? 'Æbletræet er blevet gammelt og giver færre æbler. Du kan fælde det og plante et nyt.' : v.gen ? 'Æblerne vokser.' : 'Træet vokser. Det giver æbler, når det er stort.'); },
       draw(ctx, t) {
         const st = KG.st, tr = st.trees[slot], now = KG.now(), v = SIM.treeView(st, tr, now), s = KG.slideIn(L, t);
         if (!tr.sort || v.ready) { KG.close(L); return; }
-        const pw = 1000, ph = 560, px = (KG.W - pw) / 2, py = 250 + (1 - s) * 60;
+        const pw = 1000, ph = 600, px = (KG.W - pw) / 2, py = 230 + (1 - s) * 60;
         KG.dim(ctx, 0.45 * s, () => KG.close(L)); ctx.globalAlpha = s;
         ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
         closeBtn(ctx, px + pw - 30, py + 30, L);
+        /* v0.26: dødt træ. Kun fæld */
+        if (v.doed) {
+          art(ctx, { name: 'log', params: {} }, px + 190, py + 280, 260, 200);
+          ui.text(ctx, px + 360, py + 110, 'Træet er dødt', 56, { fill: COL.red, anchor: 'left', weight: 700 });
+          KG.lines(ctx, px + 360, py + 230, 'Kræft i grenene. Fæld træet, så kan du plante et nyt.', 38, pw - 420, { fill: COL.ink, anchor: 'left', weight: 500 });
+          KG.pillBtn(ctx, KG.W / 2 - 230, py + ph - 150, 460, 110, 'Fæld', () => { KG.G.faeld(slot); KG.close(L); }, 'faeld', { art: { name: 'icon', params: { kind: 'hammer' } } });
+          ctx.globalAlpha = 1; return;
+        }
         art(ctx, { name: 'tree', params: { kind: tr.sort, fruit: false, blossom: !!v.blossom, seed: slot } }, px + 190, py + 250, 260, 300);
         ui.text(ctx, px + 360, py + 100, KG.TREES[tr.sort].kort, 56, { fill: COL.ink, anchor: 'left', weight: 700 });
+        if (v.syg) ui.text(ctx, px + pw - 90, py + 100, 'Syg', 46, { fill: COL.red, anchor: 'right', weight: 700 });
+        else if (v.gammel) ui.text(ctx, px + pw - 90, py + 100, 'Gammel', 46, { fill: COL.soft, anchor: 'right', weight: 700 });
         ui.timer(ctx, px + 470, py + 180, SIM.clock(v.left));
+        if (v.syg) {
+          const kp = { moenter: KG.REGLER.kraeft.beskaer };
+          KG.pillBtn(ctx, px + 360, py + 360, 420, 110, 'Beskær', () => { const r = KG.G.beskaer(slot); if (r.ok) KG.close(L); }, 'beskaer', { art: { name: 'icon', params: { kind: 'harvest' } }, disabled: !SIM.afford(st, kp) });
+          KG.price(ctx, px + 820, py + 415, kp, 40, { anchor: 'left' });
+          KG.lines(ctx, px + pw / 2 + 120, py + ph - 70, 'Kræft. Beskær, før æblerne er modne, ellers dør træet', 32, pw - 300, { fill: COL.red, weight: 600 });
+          ctx.globalAlpha = 1; return;
+        }
+        if (v.gammel) KG.pillBtn(ctx, px + pw - 330, py + ph - 150, 260, 90, 'Fæld', () => { KG.G.faeld(slot); KG.close(L); }, 'faeld', { art: { name: 'icon', params: { kind: 'hammer' } }, gold: false });
         const n = SIM.pickYield(st, tr), y = py + 290;
         ui.text(ctx, px + 360, y, 'Æbler', 40, { fill: COL.soft, anchor: 'left', weight: 600 });
         for (let i = 0; i < Math.min(n, 12); i++) KG.putFit(ctx, 'item', { kind: 'aeble' }, px + 520 + (i % 6) * 64, y - 30 + Math.floor(i / 6) * 64, 58, 58);
         const sorts = SIM.treeSorts(st), bi = SIM.has(st, 'bistade');
-        const why = sorts < 2 ? 'Plant en anden sort. Så får du flere æbler' : !bi ? 'Et bistade giver endnu flere æbler' : 'Fuld bestøvning';
-        ui.text(ctx, px + pw / 2 + 120, py + ph - 90, why, 36, { fill: sorts >= 2 && bi ? COL.green : COL.soft, weight: 600 });
+        const why = v.gammel ? 'Gamle træer giver færre æbler' : sorts < 2 ? 'Plant en anden sort. Så får du flere æbler' : !bi ? 'Et bistade giver endnu flere æbler' : 'Fuld bestøvning';
+        ui.text(ctx, v.gammel ? px + 360 : px + pw / 2 + 120, py + ph - 90, why, 36, { fill: !v.gammel && sorts >= 2 && bi ? COL.green : COL.soft, weight: 600, anchor: v.gammel ? 'left' : 'center' });
         ctx.globalAlpha = 1;
       },
       key(k) { if (k === 'Escape') KG.close(L); }
@@ -364,7 +383,7 @@
   LAG.buskInfo = (slot) => {
     const L = {
       name: 'buskinfo',
-      enter() { const b = KG.st.buske[slot]; if (b.sort) KG.say(KG.BUSKE[b.sort].siger + ' ' + KG.BUSKE[b.sort].info); },
+      enter() { const b = KG.st.buske[slot]; if (b.sort) KG.say(SIM.gammel(b, true) ? 'Busken er blevet gammel og giver færre bær. Du kan grave den op og plante en ny.' : KG.BUSKE[b.sort].siger + ' ' + KG.BUSKE[b.sort].info); },
       draw(ctx, t) {
         const st = KG.st, bu = st.buske[slot], now = KG.now(), v = SIM.buskView(st, bu, now), s = KG.slideIn(L, t);
         if (!bu.sort || v.ready) { KG.close(L); return; }
@@ -377,7 +396,11 @@
         ui.timer(ctx, px + 470, py + 180, SIM.clock(v.left));
         const n = SIM.buskYield(st, bu);
         for (let i = 0; i < Math.min(n, 10); i++) KG.putFit(ctx, 'item', { kind: bu.sort }, px + 380 + (i % 5) * 70, py + 270 + Math.floor(i / 5) * 66, 60, 60);
-        KG.lines(ctx, px + pw / 2 + 120, py + ph - 80, SIM.has(st, 'bistade') ? d.info : 'Et bistade giver flere bær.', 32, pw - 300, { fill: COL.soft, weight: 500 });
+        if (v.gammel) {
+          ui.text(ctx, px + pw - 90, py + 100, 'Gammel', 46, { fill: COL.soft, anchor: 'right', weight: 700 });
+          ui.text(ctx, px + 360, py + ph - 80, 'Gamle buske giver færre bær', 34, { fill: COL.soft, anchor: 'left', weight: 600 });
+          KG.pillBtn(ctx, px + pw - 330, py + ph - 140, 260, 90, 'Grav op', () => { KG.G.fjernBusk(slot); KG.close(L); }, 'fjern_busk', { gold: false });
+        } else KG.lines(ctx, px + pw / 2 + 120, py + ph - 80, SIM.has(st, 'bistade') ? d.info : 'Et bistade giver flere bær.', 32, pw - 300, { fill: COL.soft, weight: 500 });
         ctx.globalAlpha = 1;
       },
       key(k) { if (k === 'Escape') KG.close(L); }
@@ -626,30 +649,50 @@
     return L;
   };
 
-  /* ---------- pause ---------- */
-  LAG.pause = () => {
+  /* ---------- indstillinger (v0.26, før pause) ----------
+     Kaspers ønske 11/12: tandhjulet øverst til højre i stedet for pauseknappen.
+     Øverste række: spil videre, kort, bog, figur og start. Nederste række: fuld skærm, genindlæs og lyd.
+     Spillet står stille, mens laget er åbent, som før. */
+  LAG.indstil = () => {
     const L = {
-      name: 'pause',
+      name: 'indstillinger', tip: 0,
       enter() { KG.hush(); KG.save(); },
       draw(ctx, t) {
-        const s = KG.slideIn(L, t), pw = 1180, ph = 600, px = (KG.W - pw) / 2, py = 240 + (1 - s) * 60, inTut = tut();
+        const s = KG.slideIn(L, t), pw = 1240, ph = 800, px = (KG.W - pw) / 2, py = 140 + (1 - s) * 60, inTut = tut();
         KG.dim(ctx, 0.55 * s, () => KG.close(L)); ctx.globalAlpha = s;
         ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
-        title(ctx, KG.W / 2, py + 86, 'Pause', 66);
+        const tw = ui.measure(ctx, 'Indstillinger', 62, 700);
+        KG.putFit(ctx, 'icon', { kind: 'gear' }, KG.W / 2 - tw / 2 - 40, py + 84, 80, 80);
+        title(ctx, KG.W / 2 + 30, py + 84, 'Indstillinger', 62);
         const items = [['play', 'Spil', () => KG.close(L), 'fortsaet', true]];
         if (!inTut) items.push(['map', 'Kort', () => KG.go('kort'), 'pause_kort']);
         items.push(['book', 'Bog', () => KG.open(LAG.bog()), 'pause_bog']);
         if (!inTut) items.push(['star', 'Figur', () => KG.go('design', { from: 'gaard' }), 'pause_figur']);
         items.push(['home', 'Start', () => KG.go('start'), 'pause_start']);
-        const gap = 210, x0 = KG.W / 2 - (items.length - 1) * gap / 2, y = py + 300;
-        items.forEach((it, i) => { const r = it[4] ? 96 : 74; KG.btn(ctx, x0 + i * gap, y, r, it[0], it[2], it[3], { gold: !!it[4] }); ui.text(ctx, x0 + i * gap, y + 140, it[1], 40, { fill: COL.ink, weight: 600 }); });
-        KG.soundBtn(ctx, px + pw - 90, py + 90, 50);
+        const gap = 210, x0 = KG.W / 2 - (items.length - 1) * gap / 2, y = py + 270;
+        items.forEach((it, i) => { const r = it[4] ? 96 : 74; KG.btn(ctx, x0 + i * gap, y, r, it[0], it[2], it[3], { gold: !!it[4] }); ui.text(ctx, x0 + i * gap, y + 135, it[1], 40, { fill: COL.ink, weight: 600 }); });
+        /* skillelinje og nederste række */
+        ctx.save(); ctx.strokeStyle = 'rgba(90,52,24,.18)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(px + 90, py + 470); ctx.lineTo(px + pw - 90, py + 470); ctx.stroke(); ctx.restore();
+        const kan = KG.fuld && KG.fuld.kan(), er = kan && KG.fuld.er(), y2 = py + 585, g2 = 330, x2 = KG.W / 2 - g2;
+        KG.btn(ctx, x2, y2, 70, er ? 'fullscreen_exit' : 'fullscreen', () => {
+          if (!kan) { L.tip = t + 5; KG.sfx.laast(); return; }
+          KG.fuld.skift();
+        }, 'fuldskaerm', { disabled: false });
+        if (!kan) { ctx.save(); ctx.globalAlpha *= 0.55; KG.putFit(ctx, 'icon', { kind: 'lock' }, x2 + 54, y2 - 54, 44, 44); ctx.restore(); }
+        ui.text(ctx, x2, y2 + 125, er ? 'Luk fuld skærm' : 'Fuld skærm', 40, { fill: kan ? COL.ink : COL.soft, weight: 600 });
+        KG.btn(ctx, x2 + g2, y2, 70, 'reload', () => KG.genindlaes(), 'genindlaes');
+        ui.text(ctx, x2 + g2, y2 + 125, 'Genindlæs', 40, { fill: COL.ink, weight: 600 });
+        KG.soundBtn(ctx, x2 + g2 * 2, y2, 70);
+        ui.text(ctx, x2 + g2 * 2, y2 + 125, KG.st.mute ? 'Lyd fra' : 'Lyd til', 40, { fill: COL.ink, weight: 600 });
+        if (L.tip > t) ui.text(ctx, KG.W / 2, py + ph - 30, 'Fuld skærm virker ikke på iPhone. Læg spillet på hjemmeskærmen i stedet.', 32, { fill: COL.soft, weight: 600 });
         ctx.globalAlpha = 1;
       },
-      key(k) { if (k === 'Escape' || k === 'p' || k === 'Enter') KG.close(L); }
+      key(k) { if (k === 'Escape' || k === 'p' || k === 'Enter') KG.close(L); else if (k === 'f' && KG.fuld && KG.fuld.kan()) KG.fuld.skift(); }
     };
     return L;
   };
+  /* det gamle navn virker stadig */
+  LAG.pause = LAG.indstil;
 
   /* ---------- køb af område ---------- */
   LAG.omraade = (area) => {

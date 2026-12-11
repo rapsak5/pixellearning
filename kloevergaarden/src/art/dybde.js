@@ -176,6 +176,9 @@
           juletrae: 'jul_juletrae', gave_hverdag: KG.harGrafik && KG.harGrafik('ui_gave_hverdag') ? 'ui_gave_hverdag' : 'ui_gave',
           ur: 'ui_ur', zoomind: 'ui_zoom_ind', shop: 'ui_kurv', basket: 'ui_kurv', next: 'ui_pil', back: 'ui_pil'
         };
+        /* v0.26: tandhjul, fuld skærm og genindlæs. Bruger Geminis fil, når den findes, ellers spillets egen tegning */
+        var NY = { gear: 'ui_indstillinger', fullscreen: 'ui_fuldskaerm', fullscreen_exit: 'ui_fuldskaerm_ud', reload: 'ui_genindlaes' };
+        if (NY[p.kind]) return D.har(NY[p.kind]) ? { filer: [NY[p.kind]], slags: 'ikon', f: 0.82 } : null;
         if (p.kind === 'back' || p.kind === 'next') return { filer: ['ui_pil'], slags: 'ikon', f: 0.72, spejl: p.kind === 'back' };
         return IC[p.kind] ? { filer: [IC[p.kind]], slags: 'ikon', f: 0.82 } : null;
       }

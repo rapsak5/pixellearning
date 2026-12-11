@@ -1576,6 +1576,29 @@
         break;
       case 'pause':
         b.rect(-19, -24, 13, 48, 5, BR); b.rect(6, -24, 13, 48, 5, BR); break;
+      case 'gear': {
+        /* v0.26: indstillinger. Tandhjul med otte tænder og hul i midten */
+        var gp = b.P(), nT = 8, R1 = 27, R0 = 20;
+        for (i = 0; i < nT * 4; i++) { var ga = (i / (nT * 4)) * Math.PI * 2 - Math.PI / (nT * 4), gr = (i % 4 === 1 || i % 4 === 2) ? R1 : R0, gx = Math.cos(ga) * gr, gy = Math.sin(ga) * gr; if (i) gp.L(gx, gy); else gp.M(gx, gy); }
+        b.path(gp.Z(), '#5cb646', { s: BR, w: 4.5 });
+        b.circle(0, 0, 8, cream, { s: BR, w: 4 });
+        break;
+      }
+      case 'fullscreen': case 'fullscreen_exit': {
+        /* v0.26: fuld skærm. Fire hjørner, der peger ud (eller ind, når man er i fuld skærm) */
+        var ud = k === 'fullscreen', a1 = 26, a2 = 10;
+        [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) {
+          var sx = c[0], sy = c[1];
+          if (ud) b.path(b.P().M(sx * a1, sy * a2).L(sx * a1, sy * a1).L(sx * a2, sy * a1), 'none', { s: BR, w: 8 });
+          else b.path(b.P().M(sx * 6, sy * 22).L(sx * 6, sy * 6).L(sx * 22, sy * 6), 'none', { s: BR, w: 8 });
+        });
+        break;
+      }
+      case 'reload':
+        /* v0.26: genindlæs. Pil i en næsten lukket cirkel */
+        b.path(b.P().M(19, -15).Q(8, -26, -6, -23).Q(-24, -18, -24, 0).Q(-24, 22, 0, 24).Q(18, 24, 23, 8), 'none', { s: BR, w: 7.5 });
+        b.path(b.P().M(8, -27).L(25, -21).L(17, -5).Z(), BR, { s: BR, w: 3 });
+        break;
       case 'speaker': case 'mute':
         b.path(b.P().M(-26, -10).L(-14, -10).L(2, -24).L(2, 24).L(-14, 10).L(-26, 10).Z(), BR, { s: BR, w: 4 });
         if (k === 'speaker') {
