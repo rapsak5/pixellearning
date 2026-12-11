@@ -60,7 +60,7 @@
   KG.SORTER = {
     kloever: [
       { id: 'hvidkloever', navn: 'Hvidkløver', info: 'Lav og hurtig.' },
-      { id: 'roedkloever', navn: 'Rødkløver', tid: 1.6, jord: 1.6, info: 'Dybe rødder. Gror langsommere, men giver jorden ekstra kraft.' }
+      { id: 'roedkloever', navn: 'Rødkløver', tid: 1.6, jord: 1.6, info: 'Dybe rødder. Gror langsommere, men giver jorden ekstra kraft og klarer tørke.' }
     ],
     korn: [
       { id: 'vaarhvede', navn: 'Vårhvede', info: 'Almindelig hvede. Gror hurtigt.' },

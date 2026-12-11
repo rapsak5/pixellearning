@@ -397,5 +397,53 @@ console.log('\n--- plager (v0.21) ---');
   KG.PLAGER_FRA = true;
 }
 
+console.log('\n--- vejret (v0.25) ---');
+{
+  KG.VEJR_FRA = false;
+  const step = (s, from, sek, dt) => { let t = from, ev = []; for (let i = 0; i < sek / dt; i++) { t += dt * 1000; ev = ev.concat(SIM.tick(s, t)); } return { t, ev }; };
+  const mk = () => { const s = done(T0); s.plageFra = false; s.vejrNext = 1000; s.last = T0; s.plots.forEach((p) => { p.open = true; }); return s; };
+  check('alle fire slags vejr findes, og hver afgrøde tåler mindst én', KG.VEJR_ORDER.length === 4 && KG.CROP_ORDER.every((c) => SIM.taalAfgroede(c).length >= 1));
+  check('grønkål og hvidkål tåler frost, kartofler og tomater gør ikke', SIM.taaler('kaal', 'groenkaal', 'frost') && SIM.taaler('kaal', 'hvidkaal', 'frost') && !SIM.taaler('kartoffel', null, 'frost') && !SIM.taaler('tomat', null, 'frost'));
+  check('rødkløver tåler tørke, hvidkløver gør ikke', SIM.taaler('kloever', 'roedkloever', 'hede') && !SIM.taaler('kloever', 'hvidkloever', 'hede'));
+  check('hvede tåler ikke storm (lejesæd)', !SIM.taaler('korn', 'vaarhvede', 'storm'));
+  const m = KG.VEJR_ORDER.map((id) => [SIM.vejrMarker(id, 0).length, SIM.vejrMarker(id, 1).length]);
+  check('hvert vejr rammer 8 af 16 marker i et fast mønster', m.every((q) => q[0] === 8 && q[1] === 8), JSON.stringify(m));
+  check('kolonner, rækker og kryds er forskellige mønstre', SIM.vejrMarker('frost', 0).join() !== SIM.vejrMarker('regn', 0).join() && SIM.vejrMarker('storm', 0).join() !== SIM.vejrMarker('regn', 0).join());
+  let s = mk(); SIM.sow(s, 0, 'kartoffel', T0); s.plots[0].lusAt = 0; let r = step(s, T0, 2, 1);
+  check('et varsel kommer, mens man spiller', s.vejr && s.vejr.fase === 'varsel' && r.ev.some((e) => e.type === 'vejr_varsel'), JSON.stringify(s.vejr));
+  const left = s.vejr.left; r = step(s, r.t, 20, 1);
+  check('nedtællingen går, mens man spiller', Math.abs(left - s.vejr.left - 20000) < 10);
+  const left2 = s.vejr.left; SIM.tick(s, r.t + 10 * 60000);
+  check('er man væk, venter vejret', s.vejr && s.vejr.left === left2);
+  s = mk(); SIM.sow(s, 0, 'kartoffel', T0); s.plots[0].lusAt = 0; SIM.sow(s, 1, 'kaal', T0); s.plots[1].lusAt = 0;
+  SIM.vejrNu(s, 'frost', 0, 5); s.vejr.marker = [0, 1]; r = step(s, T0, 7, 1);
+  check('frosten rammer efter nedtællingen', s.vejr && s.vejr.fase === 'aktiv' && r.ev.some((e) => e.type === 'vejr_rammer' && e.tab === 1 && e.ok === 1));
+  check('kartofler i frost giver det halve, kål klarer sig', s.plots[0].vejr === 1 && !s.plots[1].vejr);
+  check('en frossen mark er låst', SIM.vejrLaast(s, 0) && !SIM.vejrLaast(s, 5));
+  const ra = s.plots[1].readyAt; r = step(s, r.t, 10, 1);
+  check('afgrøderne gror ikke, mens marken er frossen', s.plots[1].readyAt - ra === 10000, s.plots[1].readyAt - ra);
+  s.vejr.left = 2000; r = step(s, r.t, 3, 1);
+  check('vejret går over igen, og der er ro bagefter', !s.vejr && r.ev.some((e) => e.type === 'vejr_slut') && s.vejrNext > 600000);
+  const full = SIM.yieldOf(s, Object.assign({}, s.plots[0], { vejr: 0 }), s.plots[0].readyAt), half = SIM.yieldOf(s, s.plots[0], s.plots[0].readyAt);
+  check('udbyttet halveres på den ramte mark', half === Math.max(1, Math.round(full / 2)) || Math.abs(half - full / 2) <= 1, `${half} af ${full}`);
+  const h = SIM.harvest(s, 0, s.plots[0].readyAt + 1);
+  check('ved høst nulstilles vejrskaden', h.ok && !s.plots[0].vejr);
+  s = mk(); KG.SORTER.kaal.forEach(() => {}); s.valgtSort = s.valgtSort || {}; 
+  const so = KG.SORT.groenkaal; SIM.sow(s, 2, 'kaal', T0); s.plots[2].sort = 'groenkaal'; s.plots[2].lusAt = 0;
+  SIM.vejrNu(s, 'frost', 0, 2); s.vejr.marker = [2]; const blade0 = s.blade; r = step(s, T0, 3, 1);
+  check('grønkål i frost giver ekstra, og alt klaret giver et kløverblad', s.plots[2].vejr === 2 && s.blade === blade0 + KG.VEJR_R.blad);
+  s = mk(); SIM.sow(s, 3, 'korn', T0); s.plots[3].lusAt = 0; SIM.vejrNu(s, 'storm', 0, 60); s.vejr.marker = [3];
+  r = step(s, T0, 50, 1); const hh = SIM.harvest(s, 3, r.t); r = step(s, r.t, 15, 1);
+  check('det, der er høstet før vejret, er i sikkerhed', hh.ok && r.ev.some((e) => e.type === 'vejr_rammer' && e.tab === 0));
+  s = mk(); s.tut = 0; r = step(s, T0, 5, 1);
+  check('intet vejr i øvebanen', !s.vejr);
+  s = mk(); s.niveau = 1; r = step(s, T0, 5, 1);
+  check('intet vejr på niveau 1', !s.vejr);
+  s = mk(); SIM.sow(s, 0, 'kloever', T0); SIM.vejrNu(s, 'regn', 1, 30); const g = KG.STATE.migrate(JSON.parse(JSON.stringify(s)), T0);
+  check('vejret gemmes og hentes igen', g.vejr && g.vejr.id === 'regn' && g.vejr.v === 1 && g.vejr.marker.length === 8 && g.vejr.fase === 'varsel');
+  check('alle vejrtekster er uden tankestreger', Object.values(KG.VEJR).every((V) => [V.varsel, V.rammer, V.slut, V.fakta, V.navn].every((t) => t && !/[—–]| - /.test(t))));
+  KG.VEJR_FRA = true;
+}
+
 console.log(failed ? `\n${failed} FEJL af ${count}` : `\nALT GRØNT (${count} tjek)`);
 process.exit(failed ? 1 : 0);
