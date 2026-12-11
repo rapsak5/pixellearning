@@ -2,7 +2,7 @@
 
 Søsterspil til Kend Dyrene. Samme motor: barnet vælger en diskette, stemmen siger "Find gravkoen", og barnet trykker. Otte disketter med 91 maskiner (Byggepladsen, Byen, Bondegården, Udrykning, Værktøj, Havnen, Lufthavnen, Skinner). Dansk, engelsk og tysk.
 
-**Ligger på main, men er låst.** Flisen på forsiden er mærket "På vej" og har intet link hertil, og siden har noindex. 18 af 91 maskiner er tegnet (hold 1 til 6).
+**Live som prototype på pixellearning.dk/kendmaskinerne/ (11/12).** Flisen på forsiden er mærket Prototype og linker hertil. Spillet har noindex som Kend Dyrene. 18 af 91 maskiner er tegnet (hold 1 til 6).
 
 ## Niveauer
 
