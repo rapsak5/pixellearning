@@ -109,6 +109,7 @@
     if (p.mh) m *= R.mariehoensBonus;
     if (p.plage && KG.PLAGE_R) m *= KG.PLAGE_R.tab;   // en plage uden kur tog høsten (v0.21)
     if (p.vejr && KG.VEJR_R) m *= p.vejr === 2 ? KG.VEJR_R.bonus : KG.VEJR_R.tab;   // vejret (v0.25)
+    if (p.top) m *= p.top;   // v0.26: toppen fjernet for skimmel: høsten er mindre, men reddet
     if (c.bestoev && !SIM.bestoevet(st, p.id, t)) m *= R.bestoevUden;
     if (SIM.markFaktor) m *= SIM.markFaktor(st, p.crop, t);
     return Math.max(1, Math.round(c.udbytte * m));
@@ -123,7 +124,7 @@
     st.stat.hoest++; tael(st, 'hoest_' + id, n);
     if (id === 'kloever') { p.soil = clamp(p.soil + R.kloeverJord * (so.jord || 1), R.jordMin, 1); p.boost = true; }
     res.nySort = SIM.nySort(st, so.id);
-    p.last = id; p.crop = null; p.sort = null; p.sownAt = p.readyAt = 0; p.bonus = p.traet = p.sick = p.mh = false; p.lusAt = 0; p.plage = 0; p.vejr = 0;
+    p.last = id; p.crop = null; p.sort = null; p.sownAt = p.readyAt = 0; p.bonus = p.traet = p.sick = p.mh = false; p.lusAt = 0; p.plage = 0; p.vejr = 0; p.top = 0;
     if (has(st, 'kompost')) {
       st.kompostTael++;
       if (st.kompostTael >= R.kompostHver) { st.kompostTael = 0; if (st.kompost < R.kompostMax) { st.kompost++; res.kompost = true; } }

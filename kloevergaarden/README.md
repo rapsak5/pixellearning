@@ -6,6 +6,19 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## v0.26 (11/12): indstillinger, Frugthaven som investering, plager der vokser, Dine ting og dagens julegave
+
+Kaspers ønsker 11/12 kl. 19.13, 19.23 og 19.35.
+
+* **Indstillinger:** tandhjulet øverst til højre (før pause). `LAG.indstil` i `src/screens/lag.js` (`LAG.pause` peger på den). Spil, Kort, Bog, Figur, Start, og nyt: Fuld skærm (`KG.fuld` i `core.js`, skjuler browserens bjælke på Android, iPhone kan ikke), Genindlæs (`KG.genindlaes`, gemmer først) og Lyd. Ikonerne `ui_indstillinger`, `ui_fuldskaerm`, `ui_fuldskaerm_ud` og `ui_genindlaes` er tegnet i Gemini. Uden filerne tegnes de i kode (`gear`, `fullscreen`, `reload` i `art.js`).
+* **Frugthaven:** intet sås om og intet foder, men det tager længere tid (`KG.TREES`, `KG.BUSKE`): æbletræ 3 t at vokse og 1,5 t mellem høst (30 æbler), buske 1 til 1,5 t og 30 til 45 min. Alder: fuld høst de første 12 (buske 16) høster, så 6 % (5 %) mindre pr. høst, aldrig under 30 % (`REGLER.alderTrae`, `alderBusk`, `SIM.alder`). Gamle træer fældes (`SIM.faeld`), gamle buske graves op (`SIM.fjernBusk`). Kræft: chance pr. høst 2 %, stiger med alderen, højst 20 % (`REGLER.kraeft`). Et sygt træ giver halv høst og dør, hvis det ikke beskæres (40 mønter), før æblerne er modne. Et dødt træ ligger som væltet stamme. Gamle gem: høster fra før v0.26 tæller ikke med i alderen (`haveV26`).
+* **Plager vokser med niveauet:** `SIM.plageStyrke` 1, 2 eller 3 (lille, stort, voldsomt angreb). Det bestemmer antal løbeænder, middelets trin (insektnet, feromonfælder og tårnfalkekasse har nu tre trin) og antal tryk pr. sted. Nyt middel: regntag mod gråskimmel (tre trin). Kartoffelskimmel smitter kun mellem marker, der står op ad hinanden (på styrke 2 og 3 blæser den længere), og kuren er at fjerne toppen: marken høstes med det samme, men giver mindre (`p.top`). Har man revet blade eller gjort rent, kommer den plage sjældnere i et døgn (`st.forebyg`). Panelet `LAG.plage` viser og siger, hvad der skal til nu (fx 1 / 3 løbeænder med en Køb-knap), og hvordan man undgår det næste gang. Det popper op, når plagen kommer.
+* **Mariehøns som antal:** hver stribe i blomst giver 2, insekthotellet 3 (`SIM.mariehoens`). En mark med bladlus skal have 1, 2 eller 3 (niveau 1, 5, 8). Markpanelet viser antallet og hvor man får flere. Ny hjælper: æske med mariehøns (3 kløverblade), som fjerner bladlus på alle marker.
+* **Dine ting:** knappen nederst til venstre viser din egen landmand. Hver hjælper har billede, navn, antal og forklaring, og mangler man en, kan den købes. Butikken har en ny fane, Hjælpere.
+* **Dagens julegave:** popper op første gang, man kigger forbi gården i december (`LAG.julDag`). Kun dagens låge kan åbnes, de sprungne er væk. Ingen julekalenderknap.
+* **Tomater og laden:** cherry og bøf har hvert sit billede i sortsvalget (planterne fra batch 6). Bestillinger skriver navnet under billedet (fx Tomater, alle slags). Laden viser små ikoner for, om varen kan sås og fodres, og siger præcis, hvad den kan bruges til.
+* **Test:** `test_sim` 183, `test_flow` 129, `test_play` 51, `test_lade` 12 og ny `tools/test_v026.cjs` 10 tjek, alle grønne.
+
 ## Hvad man kan (v0.10, 3/12)
 
 v0.7 følger genrens konsensus (Hay Day, Township), valgt af Kasper 1/12 ud fra researchen "Kløvergården: hvad gør de andre gårdspil?".
@@ -96,6 +109,7 @@ Gemmet ligger i `localStorage` under `kloevergaarden_v1` med versionsnummer inde
 
 ```
 node tools/test_sim.cjs
+NODE_PATH=/opt/npm-tools/node_modules node tools/test_v026.cjs
 NODE_PATH=/opt/npm-tools/node_modules node tools/test_play.cjs
 NODE_PATH=/opt/npm-tools/node_modules node tools/test_flow.cjs
 ```

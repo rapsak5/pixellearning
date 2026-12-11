@@ -52,13 +52,13 @@
       last: now,
       mute: false,
       stat: { hoest: 0, solgt: 0, tjent: 0, lus: 0, reddet: 0, plager: 0, plagerLoest: 0, vejr: 0, vejrKlaret: 0 },
-      plage: null, plageNext: 600000, plageSidst: '',
+      plage: null, plageNext: 600000, plageSidst: '', forebyg: {},
       vejr: null, vejrNext: null, vejrSidst: ''
     };
   }
   function newPlot(id, open) {
     return { id: id, open: !!open, soil: KG.REGLER.jordStart, last: null, boost: false,
-      crop: null, sort: null, sownAt: 0, readyAt: 0, bonus: false, traet: false, lusAt: 0, sick: false, mh: false, plage: 0, vejr: 0 };
+      crop: null, sort: null, sownAt: 0, readyAt: 0, bonus: false, traet: false, lusAt: 0, sick: false, mh: false, plage: 0, vejr: 0, top: 0 };
   }
   function newStrip(id, open) {
     return { id: id, open: !!open, sownAt: 0, bloomAt: 0, endAt: 0, taget: 0 };
@@ -141,7 +141,7 @@
         p.crop = q.crop; p.sownAt = num(q.sownAt, now); p.readyAt = num(q.readyAt, now);
         p.sort = KG.SORT[q.sort] && KG.SORT[q.sort].crop === q.crop ? q.sort : KG.SORTER[q.crop][0].id;
         if (p.readyAt < p.sownAt) p.readyAt = p.sownAt;
-        p.bonus = !!q.bonus; p.traet = !!q.traet; p.lusAt = num(q.lusAt, 0, 0); p.sick = !!q.sick; p.mh = !!q.mh; p.plage = q.plage ? 1 : 0; p.vejr = q.vejr === 2 ? 2 : q.vejr ? 1 : 0;
+        p.bonus = !!q.bonus; p.traet = !!q.traet; p.lusAt = num(q.lusAt, 0, 0); p.sick = !!q.sick; p.mh = !!q.mh; p.plage = q.plage ? 1 : 0; p.vejr = q.vejr === 2 ? 2 : q.vejr ? 1 : 0; p.top = num(q.top, 0, 0, 1);
       }
     });
     s.strips.forEach(function (t, i) {
@@ -204,12 +204,15 @@
     s.mute = !!o.mute;
     if (o.stat && typeof o.stat === 'object') for (var z in s.stat) s.stat[z] = Math.floor(num(o.stat[z], 0, 0));
     /* plager (v0.21) */
+    s.forebyg = {}; if (o.forebyg && typeof o.forebyg === 'object') for (var fb in o.forebyg) if (KG.PLAGER && KG.PLAGER[fb]) s.forebyg[fb] = num(o.forebyg[fb], 0, 0);
     s.plageNext = num(o.plageNext, 600000, 0, 3600000); s.plageSidst = KG.PLAGER && KG.PLAGER[o.plageSidst] ? o.plageSidst : '';
     var pl = o.plage;
     if (pl && typeof pl === 'object' && KG.PLAGER && KG.PLAGER[pl.id]) {
       s.plage = { id: pl.id, left: num(pl.left, 0, 0, 3600000), tot: num(pl.tot, 900000, 1, 3600000),
         maal: Array.isArray(pl.maal) ? pl.maal.filter(function (m) { return m && (m.k === 'p' || m.k === 't' || m.k === 'd'); }).map(function (m) { return { k: m.k, i: m.k === 'd' ? str(m.i, 20) : Math.floor(num(m.i, 0, 0, 99)) }; }) : [],
-        fix: Array.isArray(pl.fix) ? pl.fix.map(function (f) { return str(f, 24); }) : [], sikret: !!pl.sikret };
+        fix: Array.isArray(pl.fix) ? pl.fix.map(function (f) { return str(f, 24); }) : [], sikret: !!pl.sikret,
+        styrke: Math.floor(num(pl.styrke, 1, 1, 3)), tryk: {} };
+      if (pl.tryk && typeof pl.tryk === 'object') for (var tk in pl.tryk) s.plage.tryk[str(tk, 24)] = Math.floor(num(pl.tryk[tk], 0, 0, 9));
     }
     /* vejret (v0.25) */
     s.vejrNext = o.vejrNext == null ? null : num(o.vejrNext, 420000, 0, 3600000); s.vejrSidst = KG.VEJR && KG.VEJR[o.vejrSidst] ? o.vejrSidst : '';

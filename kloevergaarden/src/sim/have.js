@@ -197,6 +197,9 @@
       n = KG.POWER.kasse.kartofler; kv = SIM.earn(st, 'kartoffel', n);
     } else if (id === 'bog') {
       n = 1;
+    } else if (id === 'mariehoens') {
+      st.plots.forEach(function (p) { if (p.sick || (p.lusAt && now < p.lusAt)) { if (p.sick) { p.mh = true; st.stat.reddet++; n++; } p.sick = false; p.lusAt = 0; } });
+      if (!n) return { ok: false, why: 'ingen_lus' };
     } else return { ok: false, why: 'ukendt' };
     st.power[id]--;
     return { ok: true, id: id, n: n, moenter: kv || 0 };
@@ -313,12 +316,15 @@
   SIM.julLaager = function (st, now) {
     var i = SIM.julDag(now), aar = new Date(now).getFullYear(); if (!i) return null;
     if (st.jul.aar !== aar) { st.jul.aar = aar; st.jul.aabnet = []; }
-    var out = []; for (var d = 1; d <= 24; d++) out.push({ d: d, aaben: st.jul.aabnet.indexOf(d) >= 0, kan: d <= i && st.jul.aabnet.indexOf(d) < 0 });
+    /* v0.26 (Kaspers ønske 11/12): kun dagens låge kan åbnes. En dag, man ikke kiggede forbi, er væk */
+    var out = []; for (var d = 1; d <= 24; d++) out.push({ d: d, aaben: st.jul.aabnet.indexOf(d) >= 0, kan: d === i && st.jul.aabnet.indexOf(d) < 0, gaaet: d < i && st.jul.aabnet.indexOf(d) < 0 });
     return out;
   };
+  SIM.julIDag = function (st, now) { var L = SIM.julLaager(st, now), i = SIM.julDag(now); return L && i && L[i - 1].kan && !SIM.inTut(st) ? i : 0; };
   SIM.aabnLaage = function (st, now, d) {
+    if (d == null) d = SIM.julDag(now);
     var L = SIM.julLaager(st, now); if (!L || SIM.inTut(st)) return { ok: false, why: 'ikke_jul' };
-    var l = L[d - 1]; if (!l || !l.kan) return { ok: false, why: l && l.aaben ? 'aaben' : 'laast' };
+    var l = L[d - 1]; if (!l || !l.kan) return { ok: false, why: l && l.aaben ? 'aaben' : l && l.gaaet ? 'gaaet' : 'laast' };
     var v = KG.JULGAVER[d - 1];
     if (v.moenter) st.moenter += v.moenter;
     if (v.blade) st.blade += v.blade;

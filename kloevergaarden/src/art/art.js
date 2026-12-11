@@ -1576,6 +1576,7 @@
         break;
       case 'pause':
         b.rect(-19, -24, 13, 48, 5, BR); b.rect(6, -24, 13, 48, 5, BR); break;
+      case 'blank': break;   /* v0.26: tom knap, som skærmen selv tegner noget i (fx landmanden) */
       case 'gear': {
         /* v0.26: indstillinger. Tandhjul med otte tænder og hul i midten */
         var gp = b.P(), nT = 8, R1 = 27, R0 = 20;

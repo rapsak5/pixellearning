@@ -37,18 +37,24 @@
     },
     faelder: {
       id: 'faelder', navn: 'Feromonfælder', bestemt: 'Feromonfælderne', flertal: true, type: 'middel', niveau: 3,
-      lvl: [{ pris: { moenter: 800 }, tid: 15 * 60, aeble: 1.25 }],
+      lvl: [{ pris: { moenter: 800 }, tid: 15 * 60, aeble: 1.25 }, { pris: { moenter: 2000, blade: 1 }, tid: 45 * 60, aeble: 1.25 }, { pris: { moenter: 4500, blade: 2 }, tid: 2 * H, aeble: 1.25 }],
       siger: 'Feromonfælder i æbletræerne. De lokker æbleviklerne væk, så færre æbler får orm. Du får flere æbler.'
     },
     insektnet: {
       id: 'insektnet', navn: 'Insektnet', bestemt: 'Insektnettet', type: 'middel', niveau: 4,
-      lvl: [{ pris: { moenter: 1000 }, tid: 20 * 60, kaal: 1.25 }],
+      lvl: [{ pris: { moenter: 1000 }, tid: 20 * 60, kaal: 1.25 }, { pris: { moenter: 2500, blade: 1 }, tid: 45 * 60, kaal: 1.25 }, { pris: { moenter: 5000, blade: 2 }, tid: 2 * H, kaal: 1.25 }],
       siger: 'Insektnet over kålen. Kålfluer og kålsommerfugle kan ikke komme ind. Du får mere kål.'
     },
     taarnfalk: {
       id: 'taarnfalk', navn: 'Tårnfalkekasse', bestemt: 'Tårnfalkekassen', type: 'middel', niveau: 2,
-      lvl: [{ pris: { moenter: 400 }, tid: 10 * 60 }],
+      lvl: [{ pris: { moenter: 400 }, tid: 10 * 60 }, { pris: { moenter: 1200 }, tid: 30 * 60 }, { pris: { moenter: 3000, blade: 1 }, tid: H }],
       siger: 'En redekasse til tårnfalken. Tårnfalken lever mest af mus, så den holder markmusene væk fra kornet.'
+    },
+    /* v0.26: regntag over jordbærrene mod gråskimmel (før et tryk). Tre trin, fordi angrebene bliver værre på de høje niveauer */
+    regntag: {
+      id: 'regntag', navn: 'Regntag', bestemt: 'Regntaget', type: 'middel', niveau: 6,
+      lvl: [{ pris: { moenter: 1500 }, tid: 30 * 60 }, { pris: { moenter: 3500, blade: 1 }, tid: H }, { pris: { moenter: 7000, blade: 2 }, tid: 2 * H }],
+      siger: 'Et regntag over jordbærrene. Bærrene holdes tørre, så gråskimmel ikke kan gro.'
     },
     moelle: {
       id: 'moelle', navn: 'Mølle', bestemt: 'Møllen', gammel: 'Den gamle mølle', type: 'hus', sted: 'marken', niveau: 3,
@@ -76,6 +82,6 @@
     }
   };
   KG.BYG_ORDER = ['silo', 'fuglekasser', 'faelder', 'insektnet', 'taarnfalk', 'moelle', 'mosteri', 'bageri', 'mejeri'];
-  KG.MIDLER = ['fuglekasser', 'faelder', 'insektnet', 'taarnfalk'];
+  KG.MIDLER = ['fuglekasser', 'faelder', 'insektnet', 'taarnfalk', 'regntag'];
   KG.HUSE = ['moelle', 'mosteri', 'bageri', 'mejeri'];
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

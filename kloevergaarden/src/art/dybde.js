@@ -192,7 +192,7 @@
           gulerod: 'vare_gulerod', nantes: 'vare_gulerod', lillagulerod: 'vare_gulerod_lilla',
           loeg: 'vare_loeg', guleloeg: 'vare_loeg', roedloeg: 'vare_loeg_roed',
           kaal: 'vare_kaal', hvidkaal: 'vare_kaal', groenkaal: 'vare_groenkaal',
-          tomat: 'vare_tomat', cherrytomat: 'vare_tomat', boeftomat: 'vare_tomat',
+          tomat: 'vare_tomat', cherrytomat: 'afgroede_cherrytomat_moden', boeftomat: 'afgroede_boeftomat_moden', mariehoens: 'dyr_mariehoene',
           jordbaer: 'vare_jordbaer', tidligjordbaer: 'vare_jordbaer', senjordbaer: 'vare_jordbaer',
           blomst: 'vare_blomsterfroe', aeble: 'vare_aeble', aeble2: 'vare_aeble_gul',
           ribs: 'vare_ribs', solbaer: 'vare_solbaer', stikkelsbaer: 'vare_stikkelsbaer', hindbaer: 'vare_hindbaer',

@@ -399,10 +399,11 @@
   /* ---------- powerups og opgaver ---------- */
   G.usePower = (id) => {
     const st = KG.st, r = SIM.usePower(st, id, areaId(), KG.now());
-    if (!r.ok) { KG.sfx.laast(); if (r.why === 'intet') KG.say(id === 'regnsky' ? 'Regnskyen virker kun på det, der vokser. Der vokser ikke noget her lige nu. Så noget først, eller gå hen til et andet sted på gården.' : 'Der vokser ikke noget her lige nu.'); return r; }
+    if (!r.ok) { KG.sfx.laast(); if (r.why === 'intet') KG.say(id === 'regnsky' ? 'Regnskyen virker kun på det, der vokser. Der vokser ikke noget her lige nu. Så noget først, eller gå hen til et andet sted på gården.' : 'Der vokser ikke noget her lige nu.'); else if (r.why === 'ingen_lus') KG.say('Der er ingen bladlus lige nu. Gem æsken, til de kommer.'); return r; }
     const cx = KG.LW / 2;
     if (id === 'regnsky') { G.rain = 1.6; KG.sfx.blad(); KG.say('Regnskyen. Alt, der vokser her, bliver klar med det samme.'); }
-    else if (id === 'kasse') { KG.sfx.koeb(); G.sale('kartoffel', r.n, r.moenter, cx, 520, true); KG.say('En kasse med ti kartofler. De bliver solgt med det samme.'); }
+    else if (id === 'kasse') { KG.sfx.koeb(); G.sale('kartoffel', r.n, r.moenter, cx, 520, true); KG.say('En kasse med ti kartofler. De ligger nu i laden.'); }
+    else if (id === 'mariehoens') { KG.sfx.rigtigt(); FX.text(cx, 420, 'Mariehønsene spiser bladlusene', { size: 48, fill: '#ffd0d0', dur: 2.4 }); KG.say('Mariehønsene flyver ud over markerne og spiser bladlusene.'); }
     else if (id === 'bog') {
       const c = KG.cards().find((x) => KG.cardOK(x) && !(x.id in st.kort) && KG.cardQueue.indexOf(x.id) < 0);
       if (c) { KG.save(); KG.open(KG.LAG.kort(c)); return r; } else { st.blade += 2; FX.fly('kloeverblad', cx, 520, 2, 2); KG.say('Du har alle kortene. Her er to kløverblade.'); }
@@ -686,13 +687,14 @@
     });
   }
   /* ---------- plager (v0.21): markør over det ramte, tryk for at hjælpe ---------- */
-  const KURIKON = { rive: 'plage_rive', blade: 'hand', regntag: 'plage_regntag', rent: 'plage_spand' };
+  const KURIKON = { rive: 'plage_rive', blade: 'hand', regntag: 'plage_regntag', rent: 'plage_spand', top: 'plage_rive' };
   G.kurArt = (P) => {
     const k = P.kur;
-    if (k.tryk) return k.tryk === 'blade' ? { name: 'icon', params: { kind: 'hand' } } : { name: 'item', params: { kind: KURIKON[k.tryk] } };
+    if (k.tryk) return k.tryk === 'blade' ? { name: 'icon', params: { kind: 'hand' } } : k.tryk === 'top' ? { name: 'icon', params: { kind: 'harvest' } } : { name: 'item', params: { kind: KURIKON[k.tryk] } };
     if (k.dyr) return { name: 'duck', params: {} };
     if (k.byg === 'faelder') return { name: 'bygning', params: { kind: 'faelde' } };
     if (k.byg === 'taarnfalk') return { name: 'item', params: { kind: 'plage_taarnfalk' } };
+    if (k.byg === 'regntag') return { name: 'item', params: { kind: 'plage_regntag' } };
     return { name: 'icon', params: { kind: 'hammer' } };
   };
   function plageMark(ctx, t, k, i, x, y) {
@@ -714,15 +716,19 @@
     if (P.kur.tryk) {
       const r = SIM.plageTryk(st, k, i, KG.now()); if (!r.ok) return;
       const c = plagePt(k, i); KG.sfx.saa(); G.farmer.hop = 1; FX.pop(c[0], c[1] - 60, '#b9f2a0');
-      FX.text(c[0], c[1] - 160, KG.KURTEKST[r.tryk] || 'Klaret', { size: 40, fill: '#fff', dur: 1.2 });
+      FX.text(c[0], c[1] - 160, r.mangler ? r.mangler + ' tryk mere' : KG.KURTEKST[r.tryk] || 'Klaret', { size: 40, fill: '#fff', dur: 1.2 });
+      if (r.tryk === 'top' && !r.mangler) G.dirty = 6;
       if (!r.alle && !st.sete.plage_tryk) { st.sete.plage_tryk = 1; KG.say('Godt. Tryk på de andre også.'); }
       KG.save(); return;
     }
-    KG.sfx.tap(); KG.say(P.siger);
-    if (P.kur.byg) KG.open(KG.LAG.byg(P.kur.byg));
-    else if (P.kur.dyr) KG.open(KG.LAG.dyr(P.kur.dyr));
+    KG.sfx.tap(); KG.open(KG.LAG.plage());
   };
-  KG.KURTEKST = { rive: 'Revet', blade: 'Fjernet', regntag: 'Tag på', rent: 'Rent' };
+  /* flyv hen til det første ramte sted */
+  G.plageVis = () => {
+    const st = KG.st, pl = SIM.plageAktiv(st); if (!pl) return;
+    const m = pl.maal.find((q) => pl.fix.indexOf(q.k + q.i) < 0); if (m) { const j = LIST.indexOf(plageOmr(m)); if (j >= 0) G.flyTo(j, 1); }
+  };
+  KG.KURTEKST = { rive: 'Revet', blade: 'Fjernet', regntag: 'Tag på', rent: 'Rent', top: 'Toppen er væk. Høst nu' };
   const plageOmr = (m) => (m.k === 'p' ? 'marken' : m.k === 't' ? 'frugthaven' : flokSted(m.i)[0]);
   function drawPlage(ctx, t) {
     const st = KG.st, pl = SIM.plageAktiv(st); if (!pl) return;
@@ -741,8 +747,7 @@
     const a = G.kurArt(P); KG.putFit(ctx, a.name, a.params, x + w - 46, y + h / 2, 70, 70);
     ctx.restore();
     KG.Z(x, y, w, h, () => {
-      KG.sfx.tap(); KG.say(pl.sikret ? 'Afgrøderne er sikret. Plagen forsvinder, når ' + KG.BYG[P.kur.byg].bestemt.toLowerCase() + ' er bygget.' : P.siger);
-      const m = pl.maal.find((q) => pl.fix.indexOf(q.k + q.i) < 0); if (m) { const j = LIST.indexOf(plageOmr(m)); if (j >= 0 && j !== G.area) G.flyTo(j, 1); }
+      KG.sfx.tap(); if (pl.sikret) KG.say('Afgrøderne er sikret. Plagen forsvinder, når ' + KG.BYG[P.kur.byg].bestemt.toLowerCase() + ' er bygget.'); else KG.open(KG.LAG.plage());
     }, 'plage_banner');
   }
 
@@ -1173,7 +1178,7 @@
     update(dt) {
       const st = KG.st, ev = SIM.tick(st, KG.now());
       for (const e of ev) { if (e.type === 'lus') { KG.sfx.lus(); if (!st.sete.tip_lus) KG.tip('lus'); else if (!KG.top() && areaId() === 'marken') KG.say(SIM.canCure(st, e.plot, KG.now()) ? 'Bladlus! Tryk på marken, så kommer mariehønsene.' : 'Bladlus! Blomster lokker mariehøns til.'); G.dirty = 1; }
-        else if (e.type === 'plage_start') { const P = KG.PLAGER[e.id]; KG.sfx.lus(); KG.say(P.siger); G.dirty = 6; }
+        else if (e.type === 'plage_start') { KG.sfx.lus(); G.dirty = 6; if (!KG.top()) KG.open(KG.LAG.plage()); else KG.say(KG.PLAGER[e.id].siger); }
         else if (e.type === 'plage_loest') { const P = KG.PLAGER[e.id]; KG.sfx.rigtigt(); KG.say(P.loest); if (e.blade) FX.fly('kloeverblad', KG.LW / 2, 160, e.blade, e.blade); G.dirty = 6; }
         else if (e.type === 'plage_tabt') { KG.sfx.laast(); KG.say(KG.PLAGER[e.id].tabt || 'Øv. ' + KG.PLAGER[e.id].navn + ' tog det meste af høsten. Næste gang går det bedre.'); G.dirty = 6; }
         else if (e.type === 'plage_afvaerget') { const P = KG.PLAGER[e.id]; KG.sfx.rigtigt(); KG.say(P.navn + ' prøvede at komme ind, men gården var klar. Du får et kløverblad.'); FX.fly('kloeverblad', KG.LW / 2, 160, 1, 1); }
@@ -1223,7 +1228,7 @@
       /* nyt niveau: vis det, når der er ro */
       if (st._nye && st._nye.length && !KG.top() && !KG.fading && !FX.busy && !G.holder && !G.fly) { const lv = st._nye.shift(); KG.open(KG.LAG.niveau(lv)); if (KG.GUIDE) KG.GUIDE.niveau(lv); }
       /* Ottos daglige gave: vises, når man kommer ind på gården, og når der er ro */
-      else if (!tut() && !KG.top() && !KG.fading && !G.holder && !G.fly && (G.gaveTjek = (G.gaveTjek || 0) - dt) <= 0) { G.gaveTjek = 5; if (SIM.dagsgaveNu(st, KG.now())) KG.open(KG.LAG.dagsgave()); }
+      else if (!tut() && !KG.top() && !KG.fading && !G.holder && !G.fly && (G.gaveTjek = (G.gaveTjek || 0) - dt) <= 0) { G.gaveTjek = 5; if (KG.XMAS && SIM.julIDag(st, KG.now())) KG.open(KG.LAG.julDag()); else if (SIM.dagsgaveNu(st, KG.now())) KG.open(KG.LAG.dagsgave()); }
     },
     draw(ctx, t) {
       G.marks = {};
@@ -1255,7 +1260,7 @@
         const jl = SIM.julLaager(st, KG.now());
         if (jl) {
           const nk = jl.filter((l) => l.kan).length;
-          KG.btn(ctx, POS.gave[0] + 150, POS.gave[1], 58, 'juletrae', () => KG.open(KG.LAG.jul()), 'jul', { gold: nk > 0, badge: nk || 0 });
+          /* v0.26: ingen julekalenderknap. Dagens gave popper op af sig selv (LAG.julDag) */
           const n = st.jul.aabnet.length;
           if (n) { ctx.save(); ctx.strokeStyle = '#3d5a2a'; ctx.lineWidth = 4; ctx.beginPath(); for (let i = 0; i <= 24; i++) { const x = 650 + i * (LW - 1300) / 24, y = 14 + Math.sin(i * 1.3) * 6 + (i % 2) * 10; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke();
             const cols = ['#ff5a4a', '#ffd34d', '#59c3ff', '#7be07b'];
@@ -1269,7 +1274,8 @@
         KG.btn(ctx, POS.sell[0] - 150, POS.sell[1], 66, 'lade', () => KG.open(KG.LAG.lade()), 'laden', { gold: SIM.overskudI(st) > 0 });
         if (fuld) ui.warn(ctx, POS.sell[0] - 105, POS.sell[1] - 50, 22); }
       const pw = KG.POWER_ORDER.reduce((a, k) => a + (st.power[k] || 0), 0);
-      if (!inTut || KG.TUT.show('gave')) KG.btn(ctx, POS.gave[0], POS.gave[1], 62, 'gave_hverdag', () => KG.open(KG.LAG.power()), 'gave', { gold: pw > 0, badge: pw || 0 });
+      /* v0.26 (Kaspers ønske 11/12): "Dine ting" med din egen landmand på knappen i stedet for en julegave */
+      if (!inTut || KG.TUT.show('gave')) { KG.btn(ctx, POS.gave[0], POS.gave[1], 62, 'blank', () => KG.open(KG.LAG.power()), 'gave', { gold: pw > 0 }); KG.putFit(ctx, 'farmer_head', { look: KG.look() }, POS.gave[0], POS.gave[1] + 4, 92, 92); if (pw) ui.badge(ctx, POS.gave[0] + 45, POS.gave[1] - 45, pw, 24); }
       if (!inTut) {
         KG.btn(ctx, POS.shop[0], POS.shop[1], 66, 'shop', () => KG.open(KG.LAG.butik()), 'butik', { gold: true });
         KG.btn(ctx, POS.map[0], POS.map[1], 66, 'map', () => KG.go('kort'), 'kort');

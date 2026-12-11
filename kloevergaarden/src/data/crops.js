@@ -142,11 +142,17 @@
   /* Powerups. Gives af Otto og opgaverne og kan købes for kløverblade i butikken.
      De giver fart eller en lille gave. De ændrer ikke på reglerne */
   KG.POWER = {
-    regnsky: { id: 'regnsky', navn: 'Regnsky', siger: 'Regnskyen. Alt, der vokser her, bliver klar med det samme.' },
-    kasse:   { id: 'kasse',   navn: 'Kartoffelkasse', siger: 'En kasse med ti kartofler. De kommer i laden.', kartofler: 10 },
-    bog:     { id: 'bog',     navn: 'Ottos bog', siger: 'Ottos bog. Den giver dig et nyt Vidste du kort med det samme.' }
+    regnsky:    { id: 'regnsky', navn: 'Regnsky', tekst: 'Alt, der vokser der, hvor du står, bliver færdigt med det samme.',
+                  siger: 'Regnskyen. Alt, der vokser der, hvor du står, bliver færdigt med det samme.' },
+    kasse:      { id: 'kasse', navn: 'Kartoffelkasse', tekst: 'Ti kartofler lige i laden. Dem kan du så, give til grisene eller sælge.',
+                  siger: 'En kasse med ti kartofler. De kommer i laden.', kartofler: 10 },
+    bog:        { id: 'bog', navn: 'Ottos bog', tekst: 'Et nyt Vidste du kort med det samme. Svar rigtigt, og få kløverblade.',
+                  siger: 'Ottos bog. Den giver dig et nyt Vidste du kort med det samme.' },
+    /* v0.26: en æske mariehøns, som økologer også kan købe. Fjerner bladlus på alle marker */
+    mariehoens: { id: 'mariehoens', navn: 'Æske med mariehøns', kort: 'Mariehøns', tekst: 'Mariehøns spiser bladlusene på alle marker med det samme. Høsten er reddet.',
+                  siger: 'En æske med mariehøns. De spiser bladlusene på alle dine marker.' }
   };
-  KG.POWER_ORDER = ['regnsky', 'kasse', 'bog'];
+  KG.POWER_ORDER = ['regnsky', 'mariehoens', 'kasse', 'bog'];
 
   /* Reglerne som tal. Jorden (ormemåleren) går fra 0 til 1. */
   KG.REGLER = {
@@ -167,6 +173,9 @@
     lusHoest: 0.5,         // bladlus halverer høsten, hvis de ikke bliver spist
     lusVaek: 20,           // har man været væk mere end 20 sek., kommer bladlusene ikke (ingen tab mens man er væk)
     mariehoensBonus: 1.25, // mariehøns, der har spist bladlusene, giver 25 % ekstra høst
+    /* v0.26: mariehøns er et antal. Hver stribe i blomst giver 2, insekthotellet 3. En mark med bladlus skal have
+       1 mariehøne på de første niveauer, 2 fra niveau 5 og 3 fra niveau 8 */
+    mhStribe: 2, mhHotel: 3,
     bestoevUden: 0.5,      // jordbær uden bier og blomster: halv høst
     blomstAfstand: 2.8,    // felter fra stribe til mark (v0.10: mere luft mellem markerne)
     blomstTid: 3600,       // så længe blomstrer striben (sekunder)

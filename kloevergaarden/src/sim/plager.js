@@ -34,63 +34,105 @@
     kaalsommerfugl: { id: 'kaalsommerfugl', navn: 'Kålsommerfugle', niveau: 4, mark: ['kaal'], kur: { byg: 'insektnet' }, ikon: 'plage_kaalsommerfugl',
       siger: 'Kålsommerfuglene er kommet! Deres larver spiser kålen. Byg et insektnet i værkstedet.',
       loest: 'Insektnettet holder kålsommerfuglene ude. Kålen er reddet. Du får to kløverblade.',
+      red: 'Byg et insektnet over kålen i værkstedet. Når det er på vej, er kålen sikret.',
+      forebyg: 'Insektnettet holder også sommerfuglene væk næste gang. På høje niveauer skal nettet være større.',
       fakta: 'Et insektnet over kålen holder kålsommerfugle og kålfluer ude.' },
     gulerodsflue: { id: 'gulerodsflue', navn: 'Gulerodsfluer', niveau: 4, mark: ['gulerod'], kur: { byg: 'insektnet' }, ikon: 'plage_gulerodsflue',
       siger: 'Gulerodsfluerne er kommet! Deres larver borer gange i gulerødderne. Byg et insektnet i værkstedet.',
       loest: 'Insektnettet holder gulerodsfluerne ude. Gulerødderne er reddet. Du får to kløverblade.',
+      red: 'Byg et insektnet i værkstedet. Når det er på vej, er gulerødderne sikret.',
+      forebyg: 'Insektnettet holder også fluerne væk næste gang. På høje niveauer skal nettet være større.',
       fakta: 'Et tæt insektnet holder gulerodsfluen væk fra gulerødderne.' },
     aeblevikler: { id: 'aeblevikler', navn: 'Æbleviklere', niveau: 3, trae: true, kur: { byg: 'faelder' }, ikon: 'plage_aebleorm',
       siger: 'Æbleviklerne er kommet! Deres larver kravler ind i æblerne. Byg feromonfælder i værkstedet.',
       loest: 'Feromonfælderne lokker æbleviklerne væk. Æblerne er reddet. Du får to kløverblade.',
+      red: 'Byg feromonfælder i værkstedet. Når de er på vej, er æblerne sikret.',
+      forebyg: 'Fælderne holder også viklerne væk næste gang. På høje niveauer skal der flere fælder til.',
       fakta: 'Feromonfælder forvirrer æbleviklerne, så færre æbler får orm.' },
     skurv: { id: 'skurv', navn: 'Æbleskurv', niveau: 3, trae: true, kur: { tryk: 'rive' }, ikon: 'plage_skurv',
       siger: 'Æbleskurv! Svampen bor i de gamle blade under træerne. Tryk på træerne og riv bladene væk.',
       loest: 'Bladene er revet væk. Æbletræerne er raske igen. Du får to kløverblade.',
+      red: 'Tryk på hvert sygt træ og riv de gamle blade væk.',
+      forebyg: 'Har du revet bladene, kommer skurven sjældnere i et døgn.',
       fakta: 'Æbleskurv overvintrer i de nedfaldne blade. Derfor hjælper det at fjerne dem.' },
-    skimmel: { id: 'skimmel', navn: 'Kartoffelskimmel', niveau: 2, mark: ['kartoffel', 'tomat'], kur: { tryk: 'blade' }, ikon: 'plage_skimmel',
-      siger: 'Kartoffelskimmel! Brune pletter på bladene. Tryk på markerne og fjern de syge blade, før svampen når kartoflerne.',
-      loest: 'De syge blade er væk. Kartoflerne er reddet. Du får to kløverblade.',
+    skimmel: { id: 'skimmel', navn: 'Kartoffelskimmel', niveau: 2, mark: ['kartoffel', 'tomat'], kur: { tryk: 'top' }, ikon: 'plage_skimmel', smitte: true,
+      siger: 'Kartoffelskimmel! Svampen smitter fra mark til mark. Tryk på de syge marker og fjern toppen. Så høster du det, der er nået at vokse.',
+      loest: 'Toppen er fjernet. Det, der var vokset, er reddet. Du får to kløverblade.',
+      red: 'Tryk på hver syg mark og fjern toppen. Du høster med det samme, men lidt mindre.',
+      forebyg: 'Så kartofler og tomater med afstand, så de ikke står ved siden af hinanden. Så kan svampen ikke springe fra mark til mark.',
       fakta: 'Kartoffelskimmel er den værste sygdom i kartofler. Sædskifte og robuste sorter hjælper.' },
     snegle: { id: 'snegle', navn: 'Dræbersnegle', niveau: 4, mark: ['kaal', 'jordbaer'], kur: { dyr: 'loebeaender' }, ikon: 'snegl',
       siger: 'Dræbersneglene er kommet! De spiser kål og jordbær. Køb løbeænder til folden på Marken.',
       loest: 'Løbeænderne spiser sneglene. Afgrøderne er reddet. Du får to kløverblade.',
+      red: 'Køb løbeænder til folden på Marken. De spiser sneglene.',
+      forebyg: 'Har du løbeænder nok, kommer sneglene ikke ind. Jo højere niveau, jo flere løbeænder skal der til.',
       fakta: 'Løbeænder elsker snegle. De går rundt mellem planterne og spiser dem.' },
-    graaskimmel: { id: 'graaskimmel', navn: 'Gråskimmel', niveau: 6, mark: ['jordbaer'], kur: { tryk: 'regntag' }, ikon: 'plage_graaskimmel',
-      siger: 'Gråskimmel på jordbærrene! Svampen elsker regn. Tryk på markerne og sæt et regntag op.',
+    graaskimmel: { id: 'graaskimmel', navn: 'Gråskimmel', niveau: 6, mark: ['jordbaer'], kur: { byg: 'regntag' }, ikon: 'plage_graaskimmel',
+      siger: 'Gråskimmel på jordbærrene! Svampen elsker regn. Byg et regntag i værkstedet.',
+      red: 'Byg et regntag i værkstedet. Når det er på vej, er jordbærrene sikret.',
+      forebyg: 'Et regntag holder også gråskimmel væk næste gang. På høje niveauer skal regntaget være større.',
       loest: 'Regntaget holder jordbærrene tørre. De er reddet. Du får to kløverblade.',
       fakta: 'Et regntag over jordbærrene er den bedste hjælp mod gråskimmel, når man dyrker økologisk.' },
     mus: { id: 'mus', navn: 'Markmus', niveau: 2, mark: ['korn'], kur: { byg: 'taarnfalk' }, ikon: 'plage_mus',
       siger: 'Markmusene er kommet! De spiser kornet. Byg en redekasse til tårnfalken i værkstedet.',
       loest: 'Tårnfalken er flyttet ind og jager musene. Kornet er reddet. Du får to kløverblade.',
+      red: 'Byg en redekasse til tårnfalken i værkstedet.',
+      forebyg: 'Tårnfalken holder også musene væk næste gang. På høje niveauer skal der flere redekasser til.',
       fakta: 'Tårnfalken lever mest af mus. En redekasse kan lokke den til gården.' },
     mider: { id: 'mider', navn: 'Røde mider', niveau: 3, hoens: true, kur: { tryk: 'rent' }, ikon: 'plage_mider',
       siger: 'Røde mider i hønsehuset! De gemmer sig i sprækkerne om dagen. Tryk på hønsehuset og gør det rent.',
       loest: 'Hønsehuset er rent. Hønsene lægger æg igen. Du får to kløverblade.', tabt: 'Øv. De røde mider tog det meste af æggene. Næste gang går det bedre.',
+      red: 'Tryk på hønsehuset og gør det rent.',
+      forebyg: 'Har du gjort rent, kommer miderne sjældnere i et døgn.',
       fakta: 'Røde mider gemmer sig i sprækker i hønsehuset om dagen og kommer frem om natten.' }
   };
   KG.PLAGE_ORDER = ['skimmel', 'mus', 'skurv', 'mider', 'aeblevikler', 'kaalsommerfugl', 'gulerodsflue', 'snegle', 'graaskimmel'];
 
   function sekunder(lo, hi, r) { return Math.round(lo + (hi - lo) * r); }
 
+  /* v0.26 (Kaspers ønske 11/12): angrebene bliver voldsommere, jo højere niveau man er på.
+     Styrken er 1, 2 eller 3. Den bestemmer, hvor mange løbeænder der skal til, hvor stort et middel skal være,
+     og hvor mange tryk hvert ramt sted skal have */
+  SIM.plageStyrke = function (st, P) { return Math.max(1, Math.min(3, 1 + Math.floor(Math.max(0, (st.niveau || 1) - (P.niveau || 1)) / 3))); };
+  SIM.plageBehov = function (st, P) {
+    var n = SIM.plageStyrke(st, P), k = P.kur;
+    if (k.byg && KG.BYG[k.byg]) return Math.min(n, KG.BYG[k.byg].lvl.length);
+    if (k.dyr && KG.DYR[k.dyr]) return Math.min(n, KG.DYR[k.dyr].max);
+    if (k.tryk === 'top') return 1;
+    return n;
+  };
+  /* marker, der ligger lige op ad hinanden (ikke på skrå) */
+  SIM.naboMarker = function (a, b) {
+    var F = KG.FIELD.plots, A = F[a], B = F[b]; if (!A || !B || a === b) return false;
+    var dx = Math.abs(A.gx - B.gx), dy = Math.abs(A.gy - B.gy);
+    return (dx < 0.01 && dy < 3.5) || (dy < 0.01 && dx < 2.4);
+  };
   /* hvilke marker, træer og flokke ville plagen ramme lige nu */
   SIM.plageMaal = function (st, P, now) {
     var r = [];
-    if (P.mark) st.plots.forEach(function (p) { if (p.open && p.crop && P.mark.indexOf(p.crop) >= 0 && now < p.readyAt) r.push({ k: 'p', i: p.id }); });
+    if (P.mark && P.smitte) {
+      /* smitsom svamp: den springer kun mellem marker, der står op ad hinanden. På niveau 2 og 3 blæser den længere */
+      var syge = st.plots.filter(function (p) { return p.open && p.crop && P.mark.indexOf(p.crop) >= 0 && now < p.readyAt; });
+      var langt = SIM.plageStyrke(st, P) >= 2 && syge.length >= 2;
+      syge.forEach(function (p) { if (langt || syge.some(function (q) { return SIM.naboMarker(p.id, q.id); })) r.push({ k: 'p', i: p.id }); });
+    } else if (P.mark) st.plots.forEach(function (p) { if (p.open && p.crop && P.mark.indexOf(p.crop) >= 0 && now < p.readyAt) r.push({ k: 'p', i: p.id }); });
     if (P.trae) (st.trees || []).forEach(function (t, i) { if (t.sort && !t.doed && now < t.readyAt) r.push({ k: 't', i: i }); });
     if (P.hoens && st.dyr.hoens && st.dyr.hoens.n > 0) r.push({ k: 'd', i: 'hoens' });
     return r;
   };
   /* er gården allerede beskyttet? */
   SIM.plageKurOk = function (st, P, now) {
-    var k = P.kur;
-    if (k.byg) return SIM.bygLvl(st, k.byg, now) >= 1;
-    if (k.dyr) return !!(st.dyr[k.dyr] && st.dyr[k.dyr].n > 0);
+    var k = P.kur, n = SIM.plageBehov(st, P);
+    if (k.byg) return SIM.bygLvl(st, k.byg, now) >= n;
+    if (k.dyr) return !!(st.dyr[k.dyr] && st.dyr[k.dyr].n >= n);
     return false;
   };
+  /* hvor langt er man: fx 1 af 3 løbeænder eller trin 1 af 2 */
+  SIM.plageHar = function (st, P, now) { var k = P.kur; return k.byg ? SIM.bygLvl(st, k.byg, now) : k.dyr ? (st.dyr[k.dyr] ? st.dyr[k.dyr].n : 0) : 0; };
   /* er midlet under bygning? Så er afgrøden sikret, og plagen venter på, at det er færdigt */
   SIM.plageKurIGang = function (st, P, now) {
     var b = P.kur.byg && st.byg[P.kur.byg];
-    return !!(b && b.doneAt && now < b.doneAt);
+    return !!(b && b.doneAt && now < b.doneAt && b.lvl + 1 >= SIM.plageBehov(st, P));
   };
   SIM.plageAktiv = function (st) { return st.plage && st.plage.id ? st.plage : null; };
 
@@ -106,19 +148,23 @@
       valg.push(id);
     });
     if (!valg.length) return null;
-    var id = valg[Math.floor(SIM.rand(st) * valg.length)], P = KG.PLAGER[id];
+    /* v0.26: har man revet blade eller gjort rent inden for et døgn, kommer den plage sjældnere */
+    var vaegt = valg.map(function (id) { var f = st.forebyg && st.forebyg[id]; return f && now - f < 24 * 3600e3 ? 0.25 : 1; });
+    var sum = vaegt.reduce(function (a, b) { return a + b; }, 0), x = SIM.rand(st) * sum, vi = 0;
+    while (vi < valg.length - 1 && x >= vaegt[vi]) { x -= vaegt[vi]; vi++; }
+    var id = valg[vi], P = KG.PLAGER[id];
     if (SIM.plageKurOk(st, P, now)) {
       st.plageSidst = id; st.blade += R.afvaerget;
       return { type: 'plage_afvaerget', id: id, blade: R.afvaerget };
     }
     var tot = sekunder(R.varer[0], R.varer[1], SIM.rand(st)) * 1000;
-    st.plage = { id: id, left: tot, tot: tot, maal: SIM.plageMaal(st, P, now), fix: [], sikret: false };
+    st.plage = { id: id, left: tot, tot: tot, maal: SIM.plageMaal(st, P, now), fix: [], sikret: false, styrke: SIM.plageStyrke(st, P), tryk: {} };
     st.plageSidst = id; st.stat.plager = (st.stat.plager || 0) + 1;
     return { type: 'plage_start', id: id };
   }
-  function slut(st, ok) {
+  function slut(st, ok, now) {
     var R = KG.PLAGE_R, pl = st.plage, P = KG.PLAGER[pl.id], ev = { type: ok ? 'plage_loest' : 'plage_tabt', id: pl.id };
-    if (ok) { st.blade += R.belonning; ev.blade = R.belonning; st.stat.plagerLoest = (st.stat.plagerLoest || 0) + 1; }
+    if (ok) { st.blade += R.belonning; ev.blade = R.belonning; st.stat.plagerLoest = (st.stat.plagerLoest || 0) + 1; if (P.kur.tryk) { st.forebyg = st.forebyg || {}; st.forebyg[pl.id] = now || 0; } }
     else {
       pl.maal.forEach(function (m) {
         if (pl.fix.indexOf(m.k + m.i) >= 0) return;
@@ -146,11 +192,11 @@
         if (m.k === 't') { var t = st.trees[m.i]; return t && t.sort; }
         return true;
       });
-      if (SIM.plageKurOk(st, P, now) || !pl.maal.length || pl.maal.every(function (m) { return pl.fix.indexOf(m.k + m.i) >= 0; })) { ev.push(slut(st, true)); return ev; }
+      if (SIM.plageKurOk(st, P, now) || !pl.maal.length || pl.maal.every(function (m) { return pl.fix.indexOf(m.k + m.i) >= 0; })) { ev.push(slut(st, true, now)); return ev; }
       if (SIM.plageKurIGang(st, P, now)) { pl.sikret = true; return ev; }   // midlet er på vej: intet går tabt
-      if (!spiller) { ev.push(slut(st, false)); return ev; }               // man gik fra gården, mens plagen var der
+      if (!spiller) { ev.push(slut(st, false, now)); return ev; }               // man gik fra gården, mens plagen var der
       pl.left -= gap;
-      if (pl.left <= 0) ev.push(slut(st, false));
+      if (pl.left <= 0) ev.push(slut(st, false, now));
       return ev;
     }
     if (!spiller || st.plageFra === false || KG.PLAGER_FRA || (typeof window !== 'undefined' && window.KG_PLAGER === false)) return ev;
@@ -169,7 +215,12 @@
     var P = KG.PLAGER[pl.id]; if (!P.kur.tryk) return { ok: false, why: 'kur', kur: P.kur };
     var hit = pl.maal.some(function (m) { return m.k === k && String(m.i) === String(i); });
     if (!hit) return { ok: false, why: 'ikke_ramt' };
+    pl.tryk = pl.tryk || {};
+    var behov = P.kur.tryk === 'top' ? 1 : (pl.styrke || 1), n = pl.tryk[k + i] = (pl.tryk[k + i] || 0) + 1;
+    if (n < behov) return { ok: true, alle: false, tryk: P.kur.tryk, mangler: behov - n };
     if (pl.fix.indexOf(k + i) < 0) pl.fix.push(k + i);
+    /* skimmel: toppen fjernes, og marken kan høstes nu med det, der er nået at vokse */
+    if (P.kur.tryk === 'top' && k === 'p') { var p = st.plots[i]; if (p && p.crop) { var f = Math.max(0.3, Math.min(1, (now - p.sownAt) / Math.max(1, p.readyAt - p.sownAt))); p.top = Math.round((0.4 + 0.5 * f) * 100) / 100; p.readyAt = now; } }
     var alle = pl.maal.every(function (m) { return pl.fix.indexOf(m.k + m.i) >= 0; });
     return { ok: true, alle: alle, tryk: P.kur.tryk };
   };

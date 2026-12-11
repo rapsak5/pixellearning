@@ -16,6 +16,7 @@ const near = (a, b) => Math.abs(a - b) < 1e-9;
 const MIN = 60000, HOUR = 3600000, DAY = 24 * HOUR;
 const done = (now) => { const s = B.fresh(now); s.niveau = 30; s.xp = KG.SIM.xpFor(30); s.afgr = KG.STATE.migrate(JSON.parse(JSON.stringify(s)), now).afgr; return s; };   // højt niveau, så niveauer ikke blander sig
 const ny = (now) => B.fresh(now);
+const niv = (s, n) => { s.niveau = n; s.xp = KG.SIM.xpFor(n); return s; };   // v0.26: niveauet bliver, også når der kommer erfaring
 const grow = (s, plot, crop, now) => { const r = SIM.sow(s, plot, crop, now); s.plots[plot].lusAt = 0; const h = SIM.harvest(s, plot, s.plots[plot].readyAt); return { sow: r, h, t: now + SIM.dur(s, crop) }; };
 
 console.log('--- marker og sædskifte ---');
@@ -235,7 +236,7 @@ console.log('--- ingen tab mens man er væk ---');
   const ev2 = SIM.tick(s, T0 + 10 * MIN + 6000);
   check('men gerne, mens man spiller', ev2.some((e) => e.type === 'lus') && s.plots[1].sick);
   s.strips[0].open = true; SIM.sowStrip(s, 0, T0); const bloom = s.strips[0].bloomAt;
-  check('mariehøns giver 25 % ekstra høst', (() => { const t = bloom + 1000; SIM.tick(s, t); const c = SIM.cure(s, 1, t); const h = SIM.harvest(s, 1, s.plots[1].readyAt + t); return c.ok && h.n === Math.round(C.korn.udbytte * R.mariehoensBonus * (s.plots[1].traet ? R.traetHoest : 1)); })());
+  check('mariehøns giver 25 % ekstra høst', (() => { niv(s, 2); const t = bloom + 1000; SIM.tick(s, t); const c = SIM.cure(s, 1, t); const h = SIM.harvest(s, 1, s.plots[1].readyAt + t); return c.ok && h.n === Math.round(C.korn.udbytte * R.mariehoensBonus * (s.plots[1].traet ? R.traetHoest : 1)); })());
 }
 console.log('--- bestillinger ---');
 {
@@ -252,18 +253,31 @@ console.log('--- bestillinger ---');
   check('en fuld seddel leveres fra laden og giver bonus i mønter og erfaring og en ny seddel', r.ok && s.moenter === m0 + b.moenter && s.xp === x0 + b.xp && s.best[0] !== b && s.tael.lever === 1 && SIM.lagerN(s) === l0 - antal);
   check('en seddel kan skiftes ud', SIM.skiftBest(s, 1).ok && s.best.length === 2);
 }
+console.log('--- v0.26: mariehøns som antal ---');
+{
+  const s = niv(done(T0), 9); s.strips[0].open = true; SIM.sowStrip(s, 0, T0); const t = s.strips[0].bloomAt + 1000;
+  SIM.sow(s, 0, 'korn', T0); s.plots[0].sick = true;
+  check('høje niveauer kræver flere mariehøns pr. mark', SIM.lusBehov(s) === 3 && SIM.mariehoens(s, t) === R.mhStribe && !SIM.canCure(s, 0, t) && SIM.cure(s, 0, t).why === 'faa');
+  s.ejer.push('hotel');
+  check('insekthotellet giver flere mariehøns', SIM.mariehoens(s, t) === R.mhStribe + R.mhHotel && SIM.cure(s, 0, t).ok);
+  s.plots[0].sick = true; s.power.mariehoens = 1; SIM.sow(s, 1, 'korn', T0); s.plots[1].sick = true;
+  const u = SIM.usePower(s, 'mariehoens', 'marken', t);
+  check('æsken med mariehøns fjerner bladlus på alle marker', u.ok && u.n === 2 && !s.plots[0].sick && !s.plots[1].sick && s.power.mariehoens === 0);
+  check('uden bladlus kan æsken ikke bruges', SIM.usePower(Object.assign(s, { power: { mariehoens: 1 } }), 'mariehoens', 'marken', t).why === 'ingen_lus');
+}
 console.log('--- julekalender ---');
 {
   const s = done(T0), dec5 = new Date(2026, 11, 5, 12).getTime(), nov = new Date(2026, 10, 20, 12).getTime();
   check('ingen julekalender uden for december', SIM.julLaager(s, nov) === null);
-  check('den 5. december kan låge 1 til 5 åbnes, ikke 6', SIM.julLaager(s, dec5).filter((l) => l.kan).length === 5 && SIM.aabnLaage(s, dec5, 6).why === 'laast');
-  const m0 = s.moenter, r = SIM.aabnLaage(s, dec5, 1);
-  check('en låge giver sin gave og kan ikke åbnes igen', r.ok && s.moenter === m0 + 100 && SIM.aabnLaage(s, dec5, 1).why === 'aaben');
-  check('låger, man har sprunget over, kan stadig åbnes', SIM.aabnLaage(s, dec5, 3).ok && s.jul.aabnet.length === 2);
+  check('den 5. december kan kun låge 5 åbnes (v0.26)', SIM.julLaager(s, dec5).filter((l) => l.kan).length === 1 && SIM.julIDag(s, dec5) === 5 && SIM.aabnLaage(s, dec5, 6).why === 'laast');
+  const dec1 = new Date(2026, 11, 1, 12).getTime(), m0 = s.moenter, r = SIM.aabnLaage(s, dec1, 1);
+  check('en låge giver sin gave og kan ikke åbnes igen', r.ok && s.moenter === m0 + 100 && SIM.aabnLaage(s, dec1, 1).why === 'aaben');
+  check('låger, man har sprunget over, kan ikke åbnes bagefter', SIM.aabnLaage(s, dec5, 3).why === 'gaaet' && SIM.aabnLaage(s, dec5).ok && s.jul.aabnet.length === 2 && !SIM.julIDag(s, dec5));
   check('låge 24 er den store', KG.JULGAVER[23].moenter === 1000 && KG.JULGAVER.length === 24);
   const dec24 = new Date(2026, 11, 24, 12).getTime();
-  check('låge 12 giver blomsterkrukker og låge 24 juletræet', SIM.aabnLaage(s, dec24, 12).ok && SIM.has(s, 'krukker') && SIM.aabnLaage(s, dec24, 24).ok && SIM.has(s, 'juletrae'));
-  const s2 = done(T0); s2.moenter = 5000; SIM.buy(s2, 'krukker'); const m2 = s2.moenter; SIM.aabnLaage(s2, dec24, 12);
+  const dec12 = new Date(2026, 11, 12, 12).getTime();
+  check('låge 12 giver blomsterkrukker og låge 24 juletræet', SIM.aabnLaage(s, dec12, 12).ok && SIM.has(s, 'krukker') && SIM.aabnLaage(s, dec24, 24).ok && SIM.has(s, 'juletrae'));
+  const s2 = done(T0); s2.moenter = 5000; SIM.buy(s2, 'krukker'); const m2 = s2.moenter; SIM.aabnLaage(s2, dec12, 12);
   check('har man pynten i forvejen, giver lågen mønterne i stedet', s2.moenter === m2 + KG.ITEM.krukker.pris.moenter && s2.ejer.filter((x) => x === 'krukker').length === 1);
 }
 console.log('--- pynt ---');
@@ -400,7 +414,7 @@ console.log('\n--- balance: en uge, hvor man kigger ind en gang imellem ---');
 console.log('\n--- plager (v0.21) ---');
 {
   KG.PLAGER_FRA = false;
-  const mk = () => { const s = done(T0); s.plageNext = 0; s.last = T0; KG.PLAGE_ORDER = ['skimmel']; s.plots.forEach((p) => { p.open = true; }); SIM.sow(s, 0, 'kartoffel', T0); SIM.sow(s, 1, 'kartoffel', T0); s.dyr.loebeaender = { n: 0 }; return s; };
+  const mk = () => { const s = niv(done(T0), 4); s.plageNext = 0; s.last = T0; KG.PLAGE_ORDER = ['skimmel']; s.plots.forEach((p) => { p.open = true; }); SIM.sow(s, 0, 'kartoffel', T0); SIM.sow(s, 1, 'kartoffel', T0); s.dyr.loebeaender = { n: 0 }; return s; };
   const step = (s, from, sek, dt) => { let t = from, ev = []; for (let i = 0; i < sek / dt; i++) { t += dt * 1000; ev = ev.concat(SIM.tick(s, t)); } return { t, ev }; };
   let s = mk(); let r = step(s, T0, 2, 1);
   check('en plage starter, mens man spiller', s.plage && s.plage.id === 'skimmel' && s.plage.maal.length === 2, JSON.stringify(s.plage));
@@ -422,6 +436,25 @@ console.log('\n--- plager (v0.21) ---');
   check('tårnfalkekassen under bygning sikrer kornet', b.ok !== false && s.plage && s.plage.sikret && s.plage.left === left3, JSON.stringify(b));
   const t4 = s.byg.taarnfalk.doneAt + 2000; SIM.tick(s, t4 - 1000); const e4 = SIM.tick(s, t4);
   check('når kassen er færdig, er musene væk', !s.plage && !s.plots[3].plage);
+  /* v0.26: angrebene vokser med niveauet */
+  const P = KG.PLAGER;
+  check('styrken går fra 1 til 3 med niveauet', SIM.plageStyrke({ niveau: 4 }, P.snegle) === 1 && SIM.plageStyrke({ niveau: 7 }, P.snegle) === 2 && SIM.plageStyrke({ niveau: 30 }, P.snegle) === 3);
+  s = mk(); niv(s, 10); s.dyr.loebeaender = { n: 1 }; KG.PLAGE_ORDER = ['snegle']; s.plots[2].open = true; s.plots[2].crop = 'jordbaer'; s.plots[2].readyAt = T0 + 9e6; r = step(s, T0, 2, 1);
+  check('på niveau 10 er én løbeand ikke nok mod sneglene', s.plage && s.plage.id === 'snegle' && SIM.plageBehov(s, P.snegle) === 3);
+  s.dyr.loebeaender.n = 3; r = step(s, r.t, 2, 1);
+  check('tre løbeænder klarer det', !s.plage);
+  s = mk(); niv(s, 10); s.moenter = 99999; KG.PLAGE_ORDER = ['mus']; s.plots[3].open = true; SIM.sow(s, 3, 'korn', T0); s.byg.taarnfalk = { lvl: 1, doneAt: 0 }; r = step(s, T0, 2, 1);
+  check('på højt niveau skal tårnfalkekassen bygges større', s.plage && s.plage.id === 'mus' && SIM.plageBehov(s, P.mus) === 3);
+  /* skimmel: afstand mellem kartoflerne hjælper */
+  s = niv(done(T0), 4); s.plots.forEach((p) => { p.open = true; }); SIM.sow(s, 0, 'kartoffel', T0); SIM.sow(s, 12, 'kartoffel', T0);
+  check('kartofler med afstand kan ikke smitte hinanden', SIM.plageMaal(s, P.skimmel, T0 + 1000).length === 0);
+  SIM.sow(s, 1, 'kartoffel', T0);
+  check('kartofler side om side smitter hinanden', SIM.plageMaal(s, P.skimmel, T0 + 1000).length === 2);
+  s.plage = { id: 'skimmel', left: 9e5, tot: 9e5, maal: SIM.plageMaal(s, P.skimmel, T0 + 1000), fix: [], sikret: false, styrke: 1, tryk: {} };
+  const tp = SIM.plageTryk(s, 'p', 0, T0 + 600 * 1000);
+  check('fjern toppen: marken kan høstes nu, men giver mindre', tp.ok && s.plots[0].top > 0 && s.plots[0].top < 1 && SIM.plotView(s, s.plots[0], T0 + 600 * 1000).ready);
+  s.plage = { id: 'skurv', left: 9e5, tot: 9e5, maal: [{ k: 't', i: 0 }], fix: [], sikret: false, styrke: 3, tryk: {} };
+  check('på høje niveauer skal hvert træ have flere tryk', SIM.plageTryk(s, 't', 0, T0).mangler === 2 && SIM.plageTryk(s, 't', 0, T0).mangler === 1 && SIM.plageTryk(s, 't', 0, T0).alle === true);
   check('alle plager har tekster uden tankestreger', Object.values(KG.PLAGER).every((P) => [P.siger, P.loest, P.fakta].every((t) => t && !/[—–]| - /.test(t))));
   KG.PLAGE_ORDER = ['skimmel', 'mus', 'skurv', 'mider', 'aeblevikler', 'kaalsommerfugl', 'gulerodsflue', 'snegle', 'graaskimmel'];
   KG.PLAGER_FRA = true;

@@ -21,10 +21,18 @@
     return true;
   };
   /* mariehønsene bor i blomsterstriben. Uden blomster i nærheden kommer de ikke */
-  SIM.canCure = function (st, plotId, now) { var p = st.plots[plotId]; return !!p && p.sick && SIM.blomsterNaer(st, plotId, now); };
+  /* v0.26: hvor mange mariehøns har gården? Striber i blomst og insekthotellet. På højere niveauer skal der flere til pr. mark */
+  SIM.mariehoens = function (st, now) {
+    var R = KG.REGLER, n = 0;
+    st.strips.forEach(function (s) { if (s.endAt && now >= s.bloomAt && now < s.endAt) n += R.mhStribe; });
+    if (st.ejer.indexOf('hotel') >= 0) n += R.mhHotel;
+    return n;
+  };
+  SIM.lusBehov = function (st) { var v = st.niveau || 1; return v >= 8 ? 3 : v >= 5 ? 2 : 1; };
+  SIM.canCure = function (st, plotId, now) { var p = st.plots[plotId]; return !!p && p.sick && SIM.mariehoens(st, now) >= SIM.lusBehov(st) && (SIM.blomsterNaer(st, plotId, now) || st.ejer.indexOf('hotel') >= 0); };
   SIM.cure = function (st, plotId, now) {
     var p = st.plots[plotId]; if (!p || !p.sick) return { ok: false, why: 'rask' };
-    if (!SIM.blomsterNaer(st, plotId, now)) return { ok: false, why: 'blomster' };
+    if (!SIM.canCure(st, plotId, now)) return { ok: false, why: SIM.mariehoens(st, now) < SIM.lusBehov(st) ? 'faa' : 'blomster' };
     p.sick = false; p.mh = true; p.lusAt = 0; st.stat.reddet++;
     return { ok: true };
   };

@@ -92,9 +92,9 @@ const { setup } = require('./testlib.cjs');
   check('biavlerdragten er købt for kløverblade og taget på', await G(page, "st.ejer.includes('biavler') && st.blade === 10 && (st.sel.outfit === 'biavler' || st.sel.figur === 'biavler' || st.sel.toej === 'biavler')"), await G(page, 'JSON.stringify(st.sel)'));
   await tap(page, 'vare_bistade'); await tap(page, 'koeb');
   check('bistadet koster både mønter og kløverblade', await G(page, "st.ejer.includes('bistade') && st.moenter === 300 && st.blade === 7"));
-  await tap(page, 'vare_regnsky'); await tap(page, 'koeb'); await tap(page, 'koeb');
+  await tap(page, 'fane_hjaelp'); await tap(page, 'vare_regnsky'); await tap(page, 'koeb'); await tap(page, 'koeb');
   check('en regnsky kan købes for kløverblade, også flere gange', await G(page, 'st.power.regnsky === 2 && st.blade === 1'));
-  await tap(page, 'vare_hotel'); await tap(page, 'koeb', 200);
+  await tap(page, 'fane_ting'); await tap(page, 'vare_hotel'); await tap(page, 'koeb', 200);
   check('uden råd sker der ingenting', await G(page, "!st.ejer.includes('hotel') && st.moenter === 300"));
   await sleep(300); await shot(page, tag + '13_butik_koebt');
   await tap(page, 'luk'); await T.settle(page);
@@ -232,6 +232,7 @@ const { setup } = require('./testlib.cjs');
   await shot(page, tag + '30_bladlus');
   await tap(page, 'lus3'); check('tryk på advarslen åbner markens status', await waitLayer(page, 'mark'));
   await sleep(250); await shot(page, tag + '31_bladlus_status');
+  await page.evaluate(() => { window.KG.st.ejer.push('hotel'); });   // v0.26: niveau 14 kræver 3 mariehøns, striben giver 2, hotellet 3
   await tap(page, 'mariehoens');
   check('mariehøns fra blomsterstriben spiser bladlusene', await G(page, 'st.plots[3].sick === false && st.stat.reddet === 1'));
   await T.settle(page);
@@ -319,6 +320,8 @@ const { setup } = require('./testlib.cjs');
   check('juleflaget er slået til med ?jul=1', (await G(page, 'k.xmas')) === true);
   await sleep(400); await shot(page, tag + '50_jul_start');
   check('det gamle gem kan spilles videre', (await toFarm(page)) && (await G(page, 'k.tut === null')));
+  await sleep(800); if (await G(page, "k.layer === 'juldag'")) { await shot(page, tag + '50b_julegave_popup'); await tap(page, 'jul_aabn'); await tap(page, 'jul_videre'); }
+  check('i december popper dagens julegave op, og den kan tages', !(await G(page, "k.layer === 'juldag'")));
   await sleep(600); await shot(page, tag + '51_jul_marken');
   await tap(page, 'klar0'); check('høsten fra det gamle gem kan høstes', await G(page, '(st.tael.hoest_korn || 0) >= 4 && !st.plots[0].crop'));
   await T.settle(page); await tap(page, 'kort'); await waitScr(page, 'kort'); await sleep(500); await shot(page, tag + '52_jul_kort');
@@ -371,10 +374,12 @@ const { setup } = require('./testlib.cjs');
   await tap(page, 'lever_0'); check('en fuld seddel kan leveres for mønter', await G(page, `st.moenter > ${m1} && st.tael.lever === 1`));
   await tap(page, 'luk');
   if (new Date().getMonth() === 11) {
-    await tap(page, 'jul'); check('julekalenderen åbner i december', await waitLayer(page, 'jul'));
-    await sleep(250); await shot(page, tag + '72_julekalender');
-    await tap(page, 'laage_1'); check('låge 1 kan åbnes', await G(page, 'st.jul.aabnet.includes(1)'));
-    await tap(page, 'luk');
+    /* v0.26: dagens julegave popper op (her åbnet direkte, fordi siden kører med ?jul=0) */
+    await page.evaluate(() => window.KG.open(window.KG.LAG.julDag())); check('dagens julegave vises i december', await waitLayer(page, 'juldag'));
+    await sleep(250); await shot(page, tag + '72_julegave');
+    const idag = new Date().getDate();
+    await tap(page, 'jul_aabn'); check('dagens låge kan åbnes, og kun den', await G(page, `st.jul.aabnet.includes(${idag}) && st.jul.aabnet.length === 1`));
+    await tap(page, 'jul_videre');
   }
   await T.settle(page);
   // v0.8: gården er ét stort kort
