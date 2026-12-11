@@ -2,6 +2,19 @@
    Ny tekst paa en side: tilfoej en linje her med den danske tekst som noegle (praecis som paa siden, uden linjeskift).
    Tekst med tal eller navne i (fx "Bedste: 120 point") har en regel nederst. Test: node tools/test_sprog.cjs */
 PL.ord({
+"PixelLearning: små læringsspil til børn og virksomheder": "PixelLearning: small learning games for children and organisations",
+"Små pixelspil til mobilen, der lærer fra sig: om havet, dyrene, tænderne, økologisk landbrug og julefrokosten. Spil gratis i browseren uden app og login. PixelLearning laver også læringsspil til jeres organisation.": "Small pixel games for mobile that teach: about the sea, animals, teeth, organic farming and the Christmas party. Play free in your browser, no app and no login. PixelLearning also makes learning games for your organisation.",
+"PixelLearning laver små læringsspil til mobilen. Til børn, skoler, museer, zoologiske haver, tandklinikker og virksomheder. Spillene kører i browseren uden app og login.": "PixelLearning makes small learning games for mobile. For children, schools, museums, zoos, dental clinics and companies. The games run in the browser with no app and no login.",
+"Odderen redder havet: spil om plastik i havet": "The Otter Saves the Sea: a game about plastic in the sea",
+"Tandfeen: tandbørstespil for børn": "The Tooth Fairy: a toothbrushing game for children",
+"Fodretid i Zoo: spil om dyr og foder": "Feeding Time at the Zoo: a game about animals and food",
+"Kløvergården: spil om økologisk landbrug": "Clover Farm: a game about organic farming",
+"Kend Dyrene: lyttespil om danske dyr": "Know the Animals: a listening game about Danish animals",
+"Kend bogstaverne og tallene: lyttespil for de mindste": "Know the Letters and Numbers: a listening game for the youngest",
+"Kend maskinerne: lyttespil om maskiner": "Know the Machines: a listening game about machines",
+"Julefrokost på Amager: julespil til mobilen": "Christmas Lunch on Amager: a Christmas game for mobile",
+"Late for the Party: julespil til kolleger": "Late for the Party: a Christmas game for colleagues",
+"Nå julefrokosten: julespil til kolleger": "Get to the Christmas Lunch: a Christmas game for colleagues",
 
 /* faelles */
 "PixelLearning, til forsiden": "PixelLearning, to the front page",

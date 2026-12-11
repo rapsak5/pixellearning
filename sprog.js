@@ -109,6 +109,8 @@
     if (D.title) { var t = tr(D.title); if (t !== D.title) D.title = t; }
     var m = D.querySelector('meta[name="description"]');
     if (m) { var c = tr(m.getAttribute('content')); if (c !== m.getAttribute('content')) m.setAttribute('content', c); }
+    var k = D.querySelector('link[rel="canonical"]');   // den engelske side peger paa sig selv
+    if (k && !/[?&]lang=en/.test(k.href)) k.setAttribute('href', k.href + (k.href.indexOf('?') < 0 ? '?' : '&') + 'lang=en');
   }
 
   /* ---------- sprogvaelger og flag paa temasiderne ---------- */

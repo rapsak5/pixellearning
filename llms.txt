@@ -1,0 +1,37 @@
+# PixelLearning
+
+> PixelLearning laver små pixelspil til mobilen, der lærer fra sig. Spillene kører direkte i browseren uden app, login eller reklamer. Nogle er til børn (havmiljø, dyr, tænder, økologisk landbrug, bogstaver), andre er julespil til kolleger. PixelLearning laver også spil til museer, zoologiske haver, tandklinikker, skoler og virksomheder.
+
+Bag PixelLearning står Kasper Bergstrøm, læringsspecialist og e-læringskonsulent med baggrund i pædagogik og en kandidat i IT, læring og organisatorisk omstilling. Han har udviklet digital undervisning på Københavns Universitet siden 2020. Kontakt: kasper@pixellearning.dk, +45 24 42 54 25. Siden findes på dansk og engelsk. Senest opdateret 2026-12-11.
+
+## Spil til børn
+- [Odderen redder havet](https://pixellearning.dk/odderen-spil): Odderen svømmer op og ned, samler plastik og befrier dyr, der sidder fast. Om havmiljø. Dansk.
+- [Tandfeen](https://pixellearning.dk/tandfeen-spil): Flyv gennem natten, saml mælketænder og børst bakterierne væk i to minutter. For børn på 3 til 7 år, også dem der ikke kan læse endnu. Dansk. [Spil](https://pixellearning.dk/tandfeen/)
+- [Fodretid i Zoo](https://pixellearning.dk/zoo-spil): Dyrepasseren samler foder og giver det til det rigtige dyr. For børn på 3 til 7 år. Dansk. [Spil](https://pixellearning.dk/fodretid/)
+- [Kløvergården](https://pixellearning.dk/kloevergaarden-spil): Så, vent, høst og byg gården større. Reglerne kommer fra økologisk landbrug: jorden husker sidste års afgrøde, og kløver giver ekstra høst. Dansk. [Spil](https://pixellearning.dk/kloevergaarden/)
+- [Kend Dyrene](https://pixellearning.dk/kenddyrene-spil): Lyttespil for børn på 2 til 5 år. Lyt til stemmen og find dyret. 153 danske dyr, tolv temaer, tre niveauer. Dansk, engelsk og tysk.
+- [Kend maskinerne](https://pixellearning.dk/kendmaskinerne-spil): Lyttespil om gravkoen, traktoren, brandbilen og andre maskiner. Dansk, engelsk og tysk. Prototype.
+- [Kend bogstaverne og tallene](https://pixellearning.dk/kendbogstaverne-spil): Lyttespil for de mindste om bogstaver, tal, de første ord og lidt regning. På vej.
+
+## Spil til voksne
+- [Julefrokost på Amager](https://pixellearning.dk/julefrokost-spil): En skagenfisker løber gennem Amager med en kæmpe pokal. Tretten baner, quizkasser og en fælles topscorerliste. Dansk. [Spil](https://pixellearning.dk/julefrokost/)
+- [Late for the Party](https://pixellearning.dk/deloitte-spil): Koncept til et julespil, hvor en medarbejder skal nå baren inden klokken 18. Engelsk.
+- [Nå julefrokosten](https://pixellearning.dk/frb-spil): Julespil til kolleger på et universitet, hvor afdelingerne kæmper om pokalen. Dansk.
+
+## Læringsspil til jeres organisation
+- Et lille pixelspil i jeres farver og med jeres indhold, fx til et museum, en zoologisk have, en tandklinik, en skole eller en julefrokost.
+- Spillet kører i browseren via et link eller en QR-kode. Ingen app, intet login, ingen reklamer og ingen køb i spillet.
+- Spil til børn kan spilles af børn, der ikke kan læse endnu: ikoner, billedinstruktioner og oplæsning.
+- Arbejdsgang: moodboards, valg af startskærm og figurer, en spilbar prototype, flere baner og til sidst lancering.
+- Pris: fra 15.000 kr. ekskl. moms som engangsbeløb, og 1.999 kr. om året ekskl. moms for drift.
+
+## Spørgsmål og svar
+- **Skal man hente en app?** Nej. Spillene åbner i browseren på telefon, tablet og computer.
+- **Koster spillene noget at spille?** Nej. Der er ingen køb, ingen reklamer og intet login.
+- **Kan børn, der ikke kan læse, spille med?** Ja. Børnespillene bruger ikoner, billeder og oplæsning.
+- **Kan spillet være på flere sprog?** Ja. Kend Dyrene findes fx på dansk, engelsk og tysk.
+
+## Relaterede sider
+- [Minikurser](https://minikurser.dk/): Kursusforløb og e-læring til virksomheder.
+- [AI Workshop](https://ai-workshop.dk/): Workshops og kurser i ChatGPT, Claude og Copilot.
+- [Round QR](https://roundqr.dk/): Gratis værktøj til runde QR-koder.

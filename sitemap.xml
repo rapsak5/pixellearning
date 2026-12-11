@@ -1,2 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://pixellearning.dk/</loc></url><url><loc>https://pixellearning.dk/?lang=en</loc></url><url><loc>https://pixellearning.dk/odderen-spil</loc></url><url><loc>https://pixellearning.dk/julefrokost-spil</loc></url><url><loc>https://pixellearning.dk/deloitte-spil</loc></url><url><loc>https://pixellearning.dk/frb-spil</loc></url><url><loc>https://pixellearning.dk/tandfeen-spil</loc></url><url><loc>https://pixellearning.dk/zoo-spil</loc></url><url><loc>https://pixellearning.dk/kloevergaarden-spil</loc></url><url><loc>https://pixellearning.dk/kenddyrene-spil</loc></url><url><loc>https://pixellearning.dk/kendbogstaverne-spil</loc></url><url><loc>https://pixellearning.dk/kendmaskinerne-spil</loc></url><url><loc>https://pixellearning.dk/kloevergaarden/</loc></url><url><loc>https://pixellearning.dk/tandfeen/</loc></url><url><loc>https://pixellearning.dk/fodretid/</loc></url><url><loc>https://pixellearning.dk/kenddyrene/</loc></url><url><loc>https://pixellearning.dk/kendmaskinerne/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://pixellearning.dk/</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/"/>
+</url>
+<url><loc>https://pixellearning.dk/?lang=en</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/"/></url>
+<url><loc>https://pixellearning.dk/odderen-spil</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/odderen-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/odderen-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/odderen-spil"/>
+</url>
+<url><loc>https://pixellearning.dk/odderen-spil?lang=en</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/odderen-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/odderen-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/odderen-spil"/></url>
+<url><loc>https://pixellearning.dk/tandfeen-spil</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/tandfeen-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/tandfeen-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/tandfeen-spil"/>
+</url>
+<url><loc>https://pixellearning.dk/tandfeen-spil?lang=en</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/tandfeen-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/tandfeen-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/tandfeen-spil"/></url>
+<url><loc>https://pixellearning.dk/zoo-spil</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/zoo-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/zoo-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/zoo-spil"/>
+</url>
+<url><loc>https://pixellearning.dk/zoo-spil?lang=en</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/zoo-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/zoo-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/zoo-spil"/></url>
+<url><loc>https://pixellearning.dk/kloevergaarden-spil</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/kloevergaarden-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/kloevergaarden-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/kloevergaarden-spil"/>
+</url>
+<url><loc>https://pixellearning.dk/kloevergaarden-spil?lang=en</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/kloevergaarden-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/kloevergaarden-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/kloevergaarden-spil"/></url>
+<url><loc>https://pixellearning.dk/kenddyrene-spil</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/kenddyrene-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/kenddyrene-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/kenddyrene-spil"/>
+</url>
+<url><loc>https://pixellearning.dk/kenddyrene-spil?lang=en</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/kenddyrene-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/kenddyrene-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/kenddyrene-spil"/></url>
+<url><loc>https://pixellearning.dk/kendbogstaverne-spil</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/kendbogstaverne-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/kendbogstaverne-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/kendbogstaverne-spil"/>
+</url>
+<url><loc>https://pixellearning.dk/kendbogstaverne-spil?lang=en</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/kendbogstaverne-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/kendbogstaverne-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/kendbogstaverne-spil"/></url>
+<url><loc>https://pixellearning.dk/kendmaskinerne-spil</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/kendmaskinerne-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/kendmaskinerne-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/kendmaskinerne-spil"/>
+</url>
+<url><loc>https://pixellearning.dk/kendmaskinerne-spil?lang=en</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/kendmaskinerne-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/kendmaskinerne-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/kendmaskinerne-spil"/></url>
+<url><loc>https://pixellearning.dk/julefrokost-spil</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/julefrokost-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/julefrokost-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/julefrokost-spil"/>
+</url>
+<url><loc>https://pixellearning.dk/julefrokost-spil?lang=en</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/julefrokost-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/julefrokost-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/julefrokost-spil"/></url>
+<url><loc>https://pixellearning.dk/deloitte-spil</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/deloitte-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/deloitte-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/deloitte-spil"/>
+</url>
+<url><loc>https://pixellearning.dk/deloitte-spil?lang=en</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/deloitte-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/deloitte-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/deloitte-spil"/></url>
+<url><loc>https://pixellearning.dk/frb-spil</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/frb-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/frb-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/frb-spil"/>
+</url>
+<url><loc>https://pixellearning.dk/frb-spil?lang=en</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://pixellearning.dk/frb-spil"/><xhtml:link rel="alternate" hreflang="en" href="https://pixellearning.dk/frb-spil?lang=en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://pixellearning.dk/frb-spil"/></url>
+<url><loc>https://pixellearning.dk/tandfeen/</loc><lastmod>2026-12-11</lastmod>
+</url>
+<url><loc>https://pixellearning.dk/fodretid/</loc><lastmod>2026-12-11</lastmod>
+</url>
+<url><loc>https://pixellearning.dk/kloevergaarden/</loc><lastmod>2026-12-11</lastmod>
+</url>
+<url><loc>https://pixellearning.dk/julefrokost/</loc><lastmod>2026-12-11</lastmod>
+</url>
+</urlset>
