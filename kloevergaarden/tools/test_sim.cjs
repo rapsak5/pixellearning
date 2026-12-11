@@ -49,7 +49,7 @@ console.log('--- marker og sædskifte ---');
   check('overskuddet sælges fra laden, og såsæden bliver liggende', sv.ok && SIM.har(s, 'kloever') === R.resSaa && SIM.har(s, 'korn') === R.resSaa && s.stat.tjent === sv.moenter);
   s.lager = {};
   check('uden såsæd i laden er købt såsæd dyr', SIM.saaPris(s, 'korn') === Math.round(C.korn.froe * R.froeKoeb) && SIM.saaPris(s, 'korn') > 2 * C.korn.pris);
-  check('kål og jordbær købes altid som frø eller planter', !C.kaal.saeg && !C.jordbaer.saeg && SIM.saaPris(s, 'kaal') === C.kaal.froe);
+  check('v0.28: kål og jordbær kan gemmes til såning, og købte frø koster det samme som før', C.kaal.saeg === 1 && C.jordbaer.saeg === 1 && SIM.saaPris(s, 'kaal') === C.kaal.froe);
 }
 {
   const s = done(T0); s.moenter = 0;
@@ -219,7 +219,7 @@ console.log('--- niveauer og erfaring ---');
   check('at så giver erfaring', r.xp === KG.XP.saa && s.xp === KG.XP.saa);
   SIM.harvest(s, 0, s.plots[0].readyAt);
   check('at høste giver erfaring efter afgrøden', s.xp === KG.XP.saa + KG.XP.hoest.kloever);
-  check('kartofler låses op på niveau 2, kål på 4 og jordbær på 7', SIM.cropUnlock(s, 'kartoffel').niveau === 2 && SIM.cropUnlock(s, 'kaal').niveau === 4 && SIM.cropUnlock(s, 'jordbaer').niveau === 7);
+  check('kartofler låses op på niveau 2, kål på 4, jordbær og tomater med drivhuset (v0.28)', SIM.cropUnlock(s, 'kartoffel').niveau === 2 && SIM.cropUnlock(s, 'kaal').niveau === 4 && !SIM.cropUnlock(s, 'jordbaer') && !SIM.cropUnlock(s, 'tomat') && !SIM.cropOpen(s, 'jordbaer'));
   const ups = SIM.addXP(s, KG.NIVEAU_XP[1]);
   check('nok erfaring giver niveau 2, kartofler og et kløverblad', ups >= 1 && s.niveau >= 2 && SIM.cropOpen(s, 'kartoffel') && s._nye[0] === 2);
   const p = ny(T0); p.moenter = 99999;
@@ -344,7 +344,7 @@ console.log('--- laden, huse og værksted (v0.12) ---');
   check('insektnet giver mere kål', SIM.markFaktor(v, 'kaal', T0 + HOUR) === KG.BYG.insektnet.lvl[0].kaal && SIM.markFaktor(v, 'korn', T0) === 1);
   SIM.buyDyr(v, 'loebeaender');
   check('løbeænder spiser snegle: mere jordbær', SIM.markFaktor(v, 'jordbaer', T0) > 1);
-  check('grise giver gødning og ingen vare', (() => { const w = done(T0); w.moenter = 99999; SIM.buyDyr(w, 'grise'); SIM.feed(w, 'grise', T0); const r = SIM.collect(w, 'grise', T0 + 4 * HOUR); return r.ok && r.goedning > 0 && !r.vare; })());
+  check('grise giver gødning og bacon (v0.28)', (() => { const w = done(T0); w.moenter = 99999; SIM.buyDyr(w, 'grise'); SIM.feed(w, 'grise', T0); const r = SIM.collect(w, 'grise', T0 + 4 * HOUR); return r.ok && r.goedning > 0 && r.vare === 'bacon' && SIM.har(w, 'bacon') === 2; })());
   check('får giver uld efter 8 timer', (() => { const w = done(T0); w.moenter = 99999; SIM.buyDyr(w, 'faar'); SIM.feed(w, 'faar', T0); const r = SIM.collect(w, 'faar', T0 + 8 * HOUR + 1); return r.ok && r.vare === 'uld'; })());
   /* bestillinger kan fyldes fra laden */
   const o = done(T0); o.best = [{ varer: { korn: 5 }, har: {}, moenter: 50, xp: 3 }]; o.lager = { korn: 3 };
@@ -400,6 +400,24 @@ KG.tider('nu');
   v.byg.mejeri.lvl = 1; v.lager = { maelk: 8 }; SIM.prodStart(v, 'mejeri', 1, T0);
   check('osten (14 t) koster 50 kløverblade at gøre færdig', SIM.prodView(v, 'mejeri', T0 + 1000).blade === 50, String(SIM.prodView(v, 'mejeri', T0 + 1000).blade));
   check('en regnsky koster 30 kløverblade', KG.ITEM.regnsky.pris.blade === 30);
+  /* drivhuset */
+  const d = niv(done(T0), 6); d.moenter = 99999; d.lager = {}; d.afgr = d.afgr.filter((c) => c !== 'tomat' && c !== 'jordbaer');
+  check('tomater og jordbær kan ikke sås, før drivhuset er renoveret', !SIM.cropOpen(d, 'tomat') && SIM.canSow(d, 0, 'jordbaer').why === 'afgroede');
+  check('drivhuset kræver niveau 6', SIM.bygStart(niv(done(T0), 5), 'drivhus', T0).why === 'niveau');
+  const b = SIM.bygStart(d, 'drivhus', T0); SIM.tick(d, T0 + 2 * HOUR);
+  check('når drivhuset er færdigt, kan man så tomater og jordbær', b.ok && d.byg.drivhus.lvl === 1 && SIM.cropOpen(d, 'tomat') && d.afgr.includes('jordbaer'));
+  const m0 = d.moenter, p0 = SIM.prodStart(d, 'drivhus', 0, T0 + 2 * HOUR);
+  check('uden tomater i laden købes frøene', p0.ok && d.moenter === m0 - KG.BYG.drivhus.opskrift[0].froe);
+  const h0 = SIM.prodHent(d, 'drivhus', T0 + 9 * HOUR);
+  check('drivhuset giver mange flere tomater end en mark', h0.ok && SIM.har(d, 'tomat') === 14 && 14 >= 2 * C.tomat.udbytte);
+  const m1 = d.moenter; SIM.prodStart(d, 'drivhus', 1, T0 + 9 * HOUR);
+  d.lager.jordbaer = 2; SIM.prodHent(d, 'drivhus', T0 + 20 * HOUR); const m2 = d.moenter; SIM.prodStart(d, 'drivhus', 1, T0 + 20 * HOUR);
+  check('med jordbær i laden sås der med et af dem gratis', d.moenter === m2 && SIM.har(d, 'jordbaer') === 15, String(SIM.har(d, 'jordbaer')));
+  void m1;
+  check('mindre høst: kløver 3, hvede 3, kartofler 4, kål 4, tomater 6, æbletræ 20', C.kloever.udbytte === 3 && C.korn.udbytte === 3 && C.kartoffel.udbytte === 4 && C.kaal.udbytte === 4 && C.tomat.udbytte === 6 && KG.TREES.aeble.udbytte === 20);
+  check('næsten alt kan gemmes til at så igen', ['kloever', 'korn', 'kartoffel', 'gulerod', 'loeg', 'kaal', 'tomat', 'jordbaer'].every((c) => C[c].saeg === 1));
+  const g = done(T0); g.moenter = 9999; g.lager = { loeg: 3 }; g.afgr.push('loeg'); const gm = g.moenter; SIM.sow(g, 0, 'loeg', T0);
+  check('løg sås med egne løg fra laden', g.plots[0].crop === 'loeg' && g.moenter === gm && SIM.har(g, 'loeg') === 2);
   void F;
 }
 console.log('\n--- balance: den første time, aktiv spiller (v0.28: de nye tider) ---');

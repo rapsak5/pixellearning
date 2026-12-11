@@ -19,7 +19,9 @@
   /* ---------- marker ---------- */
   var tael = function (st, key, n) { st.tael[key] = (st.tael[key] || 0) + (n == null ? 1 : n); };
   SIM.tael = tael;
-  SIM.cropOpen = function (st, cropId) { return st.afgr.indexOf(cropId) >= 0; };
+  SIM.cropOpen = function (st, cropId) { return st.afgr.indexOf(cropId) >= 0 || SIM.drivhusAfgr(st, cropId); };
+  /* v0.28: tomater og jordbær låses op, når drivhuset er renoveret */
+  SIM.drivhusAfgr = function (st, cropId) { var B = KG.BYG && KG.BYG.drivhus; return !!(B && B.afgroeder.indexOf(cropId) >= 0 && st.byg && st.byg.drivhus && st.byg.drivhus.lvl > 0); };
 
   /* ---------- erfaring og niveauer ---------- */
   SIM.xpFor = function (L) { var T = KG.NIVEAU_XP; return L <= T.length ? T[L - 1] : T[T.length - 1] + (L - T.length) * KG.NIVEAU_STEP; };
@@ -61,9 +63,11 @@
     var c = KG.CROPS[cropId]; if (SIM.inTut(st) || !c || !c.saeg) return false;
     return ((st.lager || {})[SIM.saaVare(st, cropId)] || 0) >= c.saeg;
   };
+  /* v0.28: de afgrøder, der før kun kunne købes som frø, koster det samme som før, selv om de nu også kan gemmes (koebX 1) */
+  SIM.koebX = function (c) { return c.koebX != null ? c.koebX : KG.REGLER.froeKoeb; };
   SIM.saaPris = function (st, cropId) {
     var c = KG.CROPS[cropId], p = SIM.froeOf(cropId, SIM.valgtSort(st, cropId));
-    return SIM.inTut(st) || !c.saeg ? p : Math.round(p * KG.REGLER.froeKoeb);
+    return SIM.inTut(st) || !c.saeg ? p : Math.round(p * SIM.koebX(c));
   };
   SIM.canSow = function (st, plotId, cropId) {
     var p = st.plots[plotId], c = KG.CROPS[cropId];

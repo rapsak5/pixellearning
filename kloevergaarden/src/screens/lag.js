@@ -17,13 +17,16 @@
   /* ---------- så-menuen: vælg afgrøde, og derefter sort, med billeder, pris og info ---------- */
   /* hvornår låses en afgrøde op? Kort tekst til kortet og en sætning til oplæsning */
   const unlockTxt = (st, id) => {
-    const u = SIM.cropUnlock(st, id), navn = KG.CROPS[id].navn; if (!u) return { kort: 'Låst', say: navn + ' er låst.' };
+    const u = SIM.cropUnlock(st, id), navn = KG.CROPS[id].navn;
+    /* v0.28: tomater og jordbær kommer med drivhuset */
+    if (!u && KG.BYG.drivhus && KG.BYG.drivhus.afgroeder.includes(id)) return { kort: 'Drivhus', say: navn + ' kan du dyrke, når du har renoveret drivhuset. Det kan du fra niveau ' + KG.BYG.drivhus.niveau + '.' };
+    if (!u) return { kort: 'Låst', say: navn + ' er låst.' };
     return { kort: 'Niveau ' + u.niveau, say: navn + ' får du på niveau ' + u.niveau + '. Du er på niveau ' + st.niveau + '.', u };
   };
   /* v0.13: hvad koster det at så? Egen såsæd fra laden er gratis, købt er dyr */
   const saaKost = (st, id, so) => {
     const c = KG.CROPS[id], egen = !tut() && !!c.saeg && SIM.har(st, SIM.vareOf(id, so)) >= c.saeg;
-    const pris = egen ? 0 : tut() || !c.saeg ? SIM.froeOf(id, so) : Math.round(SIM.froeOf(id, so) * KG.REGLER.froeKoeb);
+    const pris = egen ? 0 : tut() || !c.saeg ? SIM.froeOf(id, so) : Math.round(SIM.froeOf(id, so) * SIM.koebX(c));
     return { egen, pris, kan: egen || tut() || st.moenter >= pris };
   };
   const sortUdb = (id, so) => Math.max(1, Math.round(KG.CROPS[id].udbytte * (so && so.udbytte || 1)));
@@ -1283,6 +1286,15 @@
               KG.Z(x - 20, y + 20, 100, 170, () => KG.say(KG.CROPS[k].navn + '. Du har ' + har + ' i laden og skal bruge ' + o.ind[k] + '.'), 'ind_' + r + '_' + k);
               x += 130;
             });
+            if (o.saeg) {
+              /* v0.28: drivhuset. Egen såsæd fra laden, ellers købes den */
+              const har = SIM.har(st, o.saeg), egen = har >= 1;
+              KG.putFit(ctx, 'item', { kind: o.saeg }, x + 30, y + 80, 90, 90);
+              if (egen) ui.text(ctx, x + 30, y + 160, '1/' + Math.min(har, 999), 34, { fill: COL.green, weight: 700 });
+              else KG.price(ctx, x + 30, y + 162, { moenter: o.froe }, 32);
+              KG.Z(x - 20, y + 20, 100, 170, () => KG.say(egen ? 'Du sår med en af dine egne ' + KG.CROPS[o.saeg].navn.toLowerCase() + ' fra laden. Det er gratis.' : 'Du har ingen ' + KG.CROPS[o.saeg].navn.toLowerCase() + ' i laden. Så køber du frø for ' + o.froe + ' mønter.'), 'ind_' + r + '_' + o.saeg);
+              x += 130;
+            }
             KG.putFit(ctx, 'icon', { kind: 'next' }, x + 10, y + 90, 60, 60); x += 80;
             Object.keys(o.ud).forEach((k) => { KG.putFit(ctx, 'item', { kind: k }, x + 40, y + 80, 100, 100); ui.text(ctx, x + 40, y + 160, '+' + o.ud[k], 36, { fill: COL.green, weight: 700 }); x += 140; });
             const bx = x0 + ow - 400;

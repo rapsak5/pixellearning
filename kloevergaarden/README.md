@@ -6,6 +6,22 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## v0.28 (11/12 aften): dyrere kløverblade, længere tider, 28 marker, drivhus, mindre høst, gem til såning og bacon
+
+Kaspers ønsker 11/12 kl. 22.29 og 22.41.
+
+* **Gør færdig koster mindst 25 kløverblade** (`SIM.SKYND`, `SIM.skyndPris` i `src/sim/gaard.js`): 25 op til 1 t tilbage, 30 til 3 t, 35 til 6 t, 40 til 12 t, 45 derover. +5 for husene og +5 for hvert trin over det første. En regnsky koster 30 (før 3).
+* **Længere tider** (`KG.TID_OP` og `KG.tider` nederst i `src/data/gaard.js`): kløver uændret 30 sek, hvede 2,5 min mere (3 min 15 sek), alt andet en halv time mere plus 15 %, rundet op til 5 min. Fx kartofler 55 min, gulerødder 1 t 40, kål 4 t, tomater 5 t 10, jordbær 7 t 25, æbletræ 4 t, høns 35 min, møllen 1 t 5 at bygge og 5 t 10 at male. Øvebanen er uændret. `KG.tider('foer')` sætter de gamle tal tilbage (testene bruger det).
+* **Møllen hoppede** op og ned, mens den malede: billedets størrelse blev målt fra den gamle tegning, hvis vinger drejer. Rettet i `src/art/dybde.js`.
+* **Tårnfalkekassen** er halvt så stor og står ude til venstre for de nye marker (`KG.TAARNFALK`).
+* **28 marker** (7 rækker af 4, `KG.FIELD` i `src/data/areas.js`). De nye købes til sidst, én pr. niveau fra niveau 15 til 26, 7.500 til 25.000 mønter og 4 til 8 kløverblade. Marken på kortet er gjort større (`EXT` i `src/screens/gaard.js`), og kameraet kigger stadig på de første marker (`KG.FIELD.fokus`). Vejrets mønstre passer til 7 rækker og rammer 12 til 16 marker.
+* **Dyrene:** løbeænderne har kun et lille hus, intet hegn. Grise, køer og får har kun deres indhegning (ingen hytte eller shelter).
+* **Drivhuset** (`KG.BYG.drivhus`, niveau 6, 3.500 mønter): står som slidt ruin til højre for de nye marker og skal renoveres. Først da kan man dyrke tomater og jordbær (også på marken). Inde i drivhuset: tomater eller jordbær, én ad gangen, 14 pr. gang (en mark giver 6), uden plager, vejr eller træt jord. Såsæden tages fra laden, ellers købes frø (80 mønter). Tegnet i kode, ikke af Gemini endnu.
+* **Mindre høst:** kløver 3, hvede 3, kartofler 4, gulerødder 5, løg 5, kål 4, tomater 6, jordbær 6, æbletræ 20, buske 11 til 12.
+* **Næsten alt kan gemmes til såning:** gulerødder, løg, kål, tomater og jordbær kan nu også sås med egen høst fra laden (`saeg`). Købte frø til dem koster det samme som før (`koebX: 1`).
+* **Grisene giver bacon:** 2 pr. gris pr. runde (120 mønter stk.) plus gødning som før. Ingen gris forsvinder, der er bare en timer igen.
+* **Test:** `test_sim` 223, `test_flow` 130, `test_lade` 12, `test_vejr` 14, `test_toej` 11, `test_rundvisning` 29, `test_guide` 27, `test_v026` 10 og ny `tools/test_v028.cjs` 8 tjek, alle grønne. `test_play` 50 af 51: tegnetiden er 21 ms mod 16,6 ms før på samme maskine (grænsen er 16). Årsagen er ikke fundet; de nye marker og den større Marken er ikke årsagen (målt). Den gamle regel om ingen pause over 90 sek. den første halve time holder ikke med de nye tider (162 sek.) og er nu kun en udskrift.
+
 ## v0.27 (11/12): indstillinger, Frugthaven som investering, plager der vokser, Dine ting og dagens julegave (oven på v0.26 med vejret)
 
 Kaspers ønsker 11/12 kl. 19.13, 19.23 og 19.35.
