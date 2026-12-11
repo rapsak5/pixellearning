@@ -2,7 +2,7 @@
 
 Alle saetninger, spillet kan sige. Laves af tools/replikker.cjs. Filnavn = sprog/kb_<nr>.mp3 (se assets/lyd/lydfiler.js).
 
-## da (476 saetninger, 8626 tegn)
+## da (482 saetninger, 8741 tegn)
 
 * Hej! Velkommen til Kend bogstaverne og tallene.
 * Hvad vil du lege med?
@@ -228,6 +228,9 @@ Alle saetninger, spillet kan sige. Laves af tools/replikker.cjs. Filnavn = sprog
 * Hvor er pindsvinet?
 * Pindsvin.
 * Hvilket billede starter med P?
+* Hvor er quichen?
+* Quiche.
+* Hvilket billede starter med Q?
 * Hvor er ræven?
 * Ræv.
 * Hvilket billede starter med R?
@@ -247,6 +250,9 @@ Alle saetninger, spillet kan sige. Laves af tools/replikker.cjs. Filnavn = sprog
 * Hvor er vandmelonen?
 * Vandmelon.
 * Hvilket billede starter med V?
+* Hvor er wienerbrødet?
+* Wienerbrød.
+* Hvilket billede starter med W?
 * Hvor er xylofonen?
 * Xylofon.
 * Hvilket billede starter med X?
@@ -933,7 +939,7 @@ Alle saetninger, spillet kan sige. Laves af tools/replikker.cjs. Filnavn = sprog
 * And 4 more.
 * The bird ate 4.
 
-## de (474 saetninger, 9364 tegn)
+## de (480 saetninger, 9487 tegn)
 
 * Hallo! Komm, wir spielen mit Buchstaben und Zahlen.
 * Womit möchtest du spielen?
@@ -1186,6 +1192,10 @@ Alle saetninger, spillet kan sige. Laves af tools/replikker.cjs. Filnavn = sprog
 * Wo ist das Xylophon?
 * Xylophon.
 * Welches Bild fängt mit X an?
+* Wo ist der Yak?
+* Yak.
+* Welches Bild fängt mit Y an?
+* Baue das Wort Yak.
 * Wo ist das Zebra?
 * Zebra.
 * Welches Bild fängt mit Z an?
@@ -1193,10 +1203,12 @@ Alle saetninger, spillet kan sige. Laves af tools/replikker.cjs. Filnavn = sprog
 * Ähre.
 * Welches Bild fängt mit Ä an?
 * Baue das Wort Ähre.
-* Wo ist das Öl?
-* Öl.
+* Wo ist die Öllampe?
+* Öllampe.
 * Welches Bild fängt mit Ö an?
-* Baue das Wort Öl.
+* Wo ist die Überraschung?
+* Überraschung.
+* Welches Bild fängt mit Ü an?
 * Finde die Zahl 0.
 * Null.
 * Finde die Zahl 1.

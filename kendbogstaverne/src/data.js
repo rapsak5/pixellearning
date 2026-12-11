@@ -35,9 +35,9 @@ KB.ORD = {
     ['A', 'abe', 'aben', 'abe'], ['B', 'banan', 'bananen', 'banan'], ['C', 'cykel', 'cyklen', 'cykel'], ['D', 'delfin', 'delfinen', 'delfin'],
     ['E', 'elefant', 'elefanten', 'elefant'], ['F', 'fisk', 'fisken', 'fisk'], ['G', 'gris', 'grisen', 'kd/gris'], ['H', 'hest', 'hesten', 'kd/hest'],
     ['I', 'is', 'isen', 'is'], ['J', 'jordbær', 'jordbærret', 'jordbaer'], ['K', 'ko', 'koen', 'kd/ko'], ['L', 'lam', 'lammet', 'kd/lam'],
-    ['M', 'mus', 'musen', 'kd/skovmus'], ['N', 'næsehorn', 'næsehornet', 'naesehorn'], ['O', 'ost', 'osten', 'ost'], ['P', 'pindsvin', 'pindsvinet', 'kd/pindsvin'],
+    ['M', 'mus', 'musen', 'kd/skovmus'], ['N', 'næsehorn', 'næsehornet', 'naesehorn'], ['O', 'ost', 'osten', 'ost'], ['P', 'pindsvin', 'pindsvinet', 'kd/pindsvin'], ['Q', 'quiche', 'quichen', 'quiche'],
     ['R', 'ræv', 'ræven', 'kd/raev'], ['S', 'sol', 'solen', 'sol'], ['T', 'tog', 'toget', 'tog'], ['U', 'ugle', 'uglen', 'ugle'],
-    ['V', 'vandmelon', 'vandmelonen', 'vandmelon'], ['X', 'xylofon', 'xylofonen', 'xylofon'], ['Y', 'yoyo', 'yoyoen', 'yoyo'], ['Z', 'zebra', 'zebraen', 'zebra'],
+    ['V', 'vandmelon', 'vandmelonen', 'vandmelon'], ['W', 'wienerbrød', 'wienerbrødet', 'wienerbroed'], ['X', 'xylofon', 'xylofonen', 'xylofon'], ['Y', 'yoyo', 'yoyoen', 'yoyo'], ['Z', 'zebra', 'zebraen', 'zebra'],
     ['Æ', 'æble', 'æblet', 'aeble'], ['Ø', 'ørn', 'ørnen', 'kd/kongeoern'], ['Å', 'ål', 'ålen', 'kd/aal']
   ],
   // [bogstav, ord, billede]
@@ -54,8 +54,8 @@ KB.ORD = {
     ['F', 'der', 'Fuchs', 'kd/raev'], ['G', 'die', 'Gans', 'kd/gaas'], ['H', 'der', 'Hase', 'kd/hare'], ['I', 'der', 'Igel', 'kd/pindsvin'], ['J', 'das', 'Jo-Jo', 'yoyo'],
     ['K', 'die', 'Kuh', 'kd/ko'], ['L', 'das', 'Lamm', 'kd/lam'], ['M', 'die', 'Maus', 'kd/skovmus'], ['N', 'das', 'Nashorn', 'naesehorn'], ['O', 'die', 'Orange', 'appelsin'],
     ['P', 'das', 'Pferd', 'kd/hest'], ['Q', 'die', 'Qualle', 'kd/oeregople'], ['R', 'die', 'Robbe', 'kd/spaettet_sael'], ['S', 'die', 'Sonne', 'sol'], ['T', 'die', 'Taube', 'kd/due'],
-    ['U', 'der', 'Uhu', 'ugle'], ['V', 'der', 'Vogel', 'kd/musvit'], ['W', 'der', 'Wolf', 'kd/ulv'], ['X', 'das', 'Xylophon', 'xylofon'], ['Z', 'das', 'Zebra', 'zebra'],
-    ['Ä', 'die', 'Ähre', 'aks'], ['Ö', 'das', 'Öl', 'oliekande']
+    ['U', 'der', 'Uhu', 'ugle'], ['V', 'der', 'Vogel', 'kd/musvit'], ['W', 'der', 'Wolf', 'kd/ulv'], ['X', 'das', 'Xylophon', 'xylofon'], ['Y', 'der', 'Yak', 'yak'], ['Z', 'das', 'Zebra', 'zebra'],
+    ['Ä', 'die', 'Ähre', 'aks'], ['Ö', 'die', 'Öllampe', 'oellampe'], ['Ü', 'die', 'Überraschung', 'gave']
   ]
 };
 // Faelles form: { b, ord, vis (som det staar paa skaermen), hvor (replik: hvor er ...), billede }

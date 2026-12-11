@@ -14,7 +14,7 @@ ROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BAGGRUNDE = {'bord', 'paeretrae', 'mark'}
 SKAERME = {'startskaerm', 'moodboard'}
 # Tegninger med lukkede hvide huller (fx mellem kirsebaerstilkene eller i cyklens hjul). Brug ikke reglen paa hvide ting.
-HULLER = {'kirsebaer', 'cykel', 'yoyo', 'drage', 'xylofon', 'violin', 'aks', 'oliekande', 'tog', 'paraply', 'rede'}
+HULLER = {'kirsebaer', 'cykel', 'yoyo', 'drage', 'xylofon', 'violin', 'aks', 'oellampe', 'gave', 'tog', 'paraply', 'rede'}
 M = os.path.join(ROD, 'assets/billeder/master'); NY = os.path.join(ROD, 'assets/billeder/ny'); BG = os.path.join(ROD, 'assets/baggrunde/ny')
 for d in (M, NY, BG): os.makedirs(d, exist_ok=True)
 
