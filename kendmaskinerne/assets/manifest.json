@@ -1,0 +1,348 @@
+{
+  "project": "Kend maskinerne",
+  "assets": [
+    {
+      "path": "00_moodboard.png",
+      "size_px": [
+        1536,
+        1024
+      ],
+      "quality": "production_candidate",
+      "runtime": null
+    },
+    {
+      "path": "01_start/startskaerm.png",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/01_start/startskaerm.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/gyllevogn_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/gyllevogn_helfigur.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/gyllevogn_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/gyllevogn_portraet.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/mejetaersker_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/mejetaersker_helfigur.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/mejetaersker_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/mejetaersker_portraet.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/plov_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/plov_helfigur.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/plov_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/plov_portraet.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/traktor_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/traktor_helfigur.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/traktor_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/traktor_portraet.webp"
+    },
+    {
+      "path": "02_machines/byen/bil_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/bil_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byen/bil_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/bil_portraet.webp"
+    },
+    {
+      "path": "02_machines/byen/bus_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/bus_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byen/bus_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/bus_portraet.webp"
+    },
+    {
+      "path": "02_machines/byen/cykel_helfigur.png",
+      "size_px": [
+        1280,
+        960
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/cykel_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byen/cykel_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/cykel_portraet.webp"
+    },
+    {
+      "path": "02_machines/byen/skraldebil_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/skraldebil_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byen/skraldebil_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/skraldebil_portraet.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/betonbil_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/betonbil_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/betonbil_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/betonbil_portraet.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/bulldozer_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/bulldozer_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/bulldozer_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/bulldozer_portraet.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/dumper_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/dumper_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/dumper_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/dumper_portraet.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/gravko_helfigur.png",
+      "size_px": [
+        1280,
+        853
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/gravko_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/gravko_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/gravko_portraet.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/hjulgraver_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/hjulgraver_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/hjulgraver_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/hjulgraver_portraet.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/hjullaesser_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/hjullaesser_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/hjullaesser_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/hjullaesser_portraet.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/minigraver_helfigur.png",
+      "size_px": [
+        1280,
+        960
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/minigraver_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/minigraver_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/minigraver_portraet.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/rendegraver_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/rendegraver_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/rendegraver_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/rendegraver_portraet.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/taarnkran_helfigur.png",
+      "size_px": [
+        853,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/taarnkran_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/taarnkran_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/taarnkran_portraet.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/tipvogn_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/tipvogn_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/tipvogn_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/tipvogn_portraet.webp"
+    }
+  ],
+  "afvist_uden_alfa": []
+}
