@@ -39,7 +39,7 @@
     SIM.bygTjek(st, now);
     var B = KG.BYG[id], b = st.byg[id], next = B.lvl[b.lvl] || null;
     var v = { id: id, lvl: b.lvl, max: B.lvl.length, bygger: !!b.doneAt, naeste: next, niveau: B.niveau || 1 };
-    if (b.doneAt) { v.left = b.doneAt - now; v.frac = next ? Math.max(0, Math.min(1, 1 - v.left / (next.tid * 1000))) : 1; v.blade = SIM.skyndPris(v.left); }
+    if (b.doneAt) { v.left = b.doneAt - now; v.frac = next ? Math.max(0, Math.min(1, 1 - v.left / (next.tid * 1000))) : 1; v.blade = SIM.skyndPris(v.left, SIM.skyndEkstra(id, b.lvl)); }
     v.laast = st.niveau < v.niveau;
     v.travl = B.type === 'middel' && !b.doneAt ? SIM.vaerkTravl(st, now) : null;
     return v;
@@ -58,11 +58,20 @@
     if (!next.tid) SIM.bygTjek(st, now);
     return { ok: true, id: id, lvl: b.lvl, doneAt: b.doneAt };
   };
-  /* gør et byggeri eller en forædling færdig med kløverblade: ét blad pr. påbegyndt time */
-  SIM.skyndPris = function (ms) { return Math.max(1, Math.ceil(ms / 3600000)); };
+  /* gør et byggeri eller en forædling færdig med kløverblade.
+     v0.28 (Kaspers ønske 11/12): meget dyrere. 25 kløverblade er startprisen, og avancerede ting koster mere:
+     lang tid tilbage (over 1 t 30, over 3 t 35, over 6 t 40, over 12 t 45), +5 for husene og +5 for hvert trin over det første */
+  SIM.SKYND = { start: 25, trappe: [[1, 25], [3, 30], [6, 35], [12, 40], [Infinity, 45]], hus: 5, trin: 5 };
+  SIM.skyndPris = function (ms, ekstra) {
+    var t = ms / 3600000, T = SIM.SKYND.trappe, p = SIM.SKYND.start;
+    for (var i = 0; i < T.length; i++) if (t <= T[i][0]) { p = T[i][1]; break; }
+    return p + (ekstra || 0);
+  };
+  /* ekstra pris for avancerede byggerier: husene og de højere trin */
+  SIM.skyndEkstra = function (id, lvl) { var B = KG.BYG[id]; return (B.type === 'hus' ? SIM.SKYND.hus : 0) + Math.max(0, lvl) * SIM.SKYND.trin; };
   SIM.bygSkynd = function (st, id, now) {
     var b = st.byg[id]; if (!b || !b.doneAt || now >= b.doneAt) return { ok: false, why: 'ikke' };
-    var p = SIM.skyndPris(b.doneAt - now); if (st.blade < p) return { ok: false, why: 'raad', blade: p };
+    var p = SIM.skyndPris(b.doneAt - now, SIM.skyndEkstra(id, b.lvl)); if (st.blade < p) return { ok: false, why: 'raad', blade: p };
     st.blade -= p; b.doneAt = now; SIM.bygTjek(st, now);
     return { ok: true, blade: p };
   };
@@ -177,7 +186,7 @@
     if (!p || !p.readyAt) return { state: 'klar_til' };
     var o = KG.BYG[id].opskrift[p.r];
     if (now >= p.readyAt) return { state: 'faerdig', r: p.r, ud: o.ud };
-    return { state: 'laver', r: p.r, ud: o.ud, left: p.readyAt - now, frac: Math.max(0, Math.min(1, (now - p.startAt) / Math.max(1, p.readyAt - p.startAt))), blade: SIM.skyndPris(p.readyAt - now) };
+    return { state: 'laver', r: p.r, ud: o.ud, left: p.readyAt - now, frac: Math.max(0, Math.min(1, (now - p.startAt) / Math.max(1, p.readyAt - p.startAt))), blade: SIM.skyndPris(p.readyAt - now, SIM.SKYND.hus) };
   };
   SIM.prodStart = function (st, id, r, now) {
     var B = KG.BYG[id]; if (!B || !B.opskrift || !B.opskrift[r]) return { ok: false, why: 'ukendt' };
@@ -200,7 +209,7 @@
   };
   SIM.prodSkynd = function (st, id, now) {
     var p = st.prod[id]; if (!p || !p.readyAt || now >= p.readyAt) return { ok: false, why: 'ikke' };
-    var c = SIM.skyndPris(p.readyAt - now); if (st.blade < c) return { ok: false, why: 'raad', blade: c };
+    var c = SIM.skyndPris(p.readyAt - now, SIM.SKYND.hus); if (st.blade < c) return { ok: false, why: 'raad', blade: c };
     st.blade -= c; p.readyAt = now;
     return { ok: true, blade: c };
   };
