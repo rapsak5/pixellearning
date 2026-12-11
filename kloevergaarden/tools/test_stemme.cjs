@@ -40,6 +40,8 @@ const TYPES = { '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.woff2': 'font/w
       'Det samme igen. Jorden bliver træt.', 'Mariehønsene spiser bladlusene.', 'Bladlus! Tryk på marken, så kommer mariehønsene.', 'Bladlus! Blomster lokker mariehøns til.',
       'Hej! Jeg er Ormen Otto. Tryk på marken.', 'Hud', 'Hår', 'Hat', 'Trøje', 'Overalls', 'Støvler', 'Særligt tøj');
     T.push('Hej!');
+    if (KG.GUIDE && KG.GUIDE.LINES) T.push(...KG.GUIDE.LINES);   // Ottos guider efter nyt niveau (v0.22)
+    if (KG.RUND && KG.RUND.LINES) T.push(...KG.RUND.LINES);     // Ottos rundvisninger (v0.25)
     /* faste navne (forslagene) læses op. Navne, man selv skriver, læses ikke op */
     for (const n of ['Alma', 'Karl', 'Ida', 'Noah', 'Freja', 'Malik']) T.push(n, 'Hej ' + n + '! Jeg er Ormen Otto. Tryk på marken.', 'Hej! Jeg hedder ' + n + '.');
     for (const g of ['Kløvergården', 'Solgården', 'Bakkegården', 'Engly', 'Bigården']) T.push(g);

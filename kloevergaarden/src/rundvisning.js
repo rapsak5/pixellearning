@@ -92,6 +92,26 @@
 
   const G = KG.RUND = { tur: null, i: 0, line: '', age: 0, ro: 0, n: { flyt: 0, saelg: 0, lever: 0 } };
   G.active = () => !!G.tur;
+  /* alle Ottos replikker i rundvisningerne, så de kan indtales (tools/test_stemme.cjs) */
+  KG.RUND.LINES = [
+    'Den kan du først bygge senere. Tryk på pilen og vælg en anden.',
+    'Den har du ikke råd til endnu. Vælg en anden.',
+    'Den seddel er fuld. Tryk på Lever, så får du mønter og erfaring.',
+    'Det, du høster, kommer i laden. Tryk på laden.',
+    'Grøn er til at så igen. Tryk på frøposen, eller træk et stykke derhen.',
+    'Gul er til salg. Tryk på mønten med prisen, så sælger du resten.',
+    'Her bygger du hjælpere, der passer på afgrøderne uden gift. De koster mønter. Kom tilbage, når du har råd.',
+    'Her bygger du hjælpere, der passer på afgrøderne uden gift. Tryk på en af dem.',
+    'Her hænger bestillingerne. Hver seddel viser, hvad en kunde gerne vil have. Det, du har i laden, tæller med, og bjælken fyldes, når du høster.',
+    'Her ligger alt, du har. Tryk på en vare.',
+    'Kan du ikke lave en seddel, giver pilen en ny.',
+    'Nu bygger værkstedet. Det bliver færdigt, også mens du er væk. Der bygges én ting ad gangen.',
+    'Nu kan du bygge i værkstedet. Tryk på værkstedet med hammeren.',
+    'Orange er til dyrene. Tryk på dyret, eller træk et stykke derhen.',
+    'Siloen viser, hvor meget der er plads til. Bliver den fuld, kan du bygge den større. Det, du gemmer, bruger du selv. Resten giver mønter.',
+    'Tryk på Byg. Det koster mønter og tager lidt tid.'
+  ];
+
   const trin = () => (G.tur ? TURE[G.tur].trin[G.i] : null);
   const lineOf = (s) => (typeof s.line === 'function' ? s.line() : s.line) || G.line;
   const sig = (l) => { if (KG.VOICE && KG.VOICE.has(l)) KG.say(l); else { KG.lastSay = l; } };   // stille, hvis der ikke er en lydfil, så laden ikke bliver afbrudt
