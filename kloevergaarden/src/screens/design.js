@@ -9,7 +9,7 @@
   'use strict';
   const KG = window.KG, ui = KG.ui, R = KG.RENDER, COL = KG.COL;
   const D = { tab: 0, page: 0, from: 'start', first: false, wave: 0, spin: 0 };
-  const LABEL = { hud: 'Hud', haar: 'Hår', hat: 'Hat', troeje: 'Trøje', overalls: 'Overalls', stoevler: 'Støvler', outfit: 'Særligt tøj' };
+  const LABEL = { hud: 'Hud', haar: 'Hår', hat: 'Hat', troeje: 'Trøje', overalls: 'Overalls', stoevler: 'Støvler', outfit: 'Særligt tøj', figur: 'Person', toej: 'Tøj' };
   const NAMES = { navn: ['Alma', 'Karl', 'Ida', 'Noah', 'Freja', 'Malik'], gaard: ['Kløvergården', 'Solgården', 'Bakkegården', 'Engly', 'Bigården'] };
   const MAX = { navn: 10, gaard: 14 };
   const tabs = () => KG.parts().tabs.filter((tb) => tb && tb.id && Array.isArray(tb.options));
@@ -95,7 +95,7 @@
     enter(arg) {
       arg = arg || {}; const st = KG.st;
       D.from = arg.from || 'start'; D.first = !!arg.first || !st.figur; D.page = 0; D.wave = 1.5;
-      const ts = tabs(); D.tab = Math.max(0, ts.findIndex((tb) => tb.id === arg.tab)); if (!arg.tab) D.tab = Math.min(1, ts.length - 1);
+      const ts = tabs(); D.tab = Math.max(0, ts.findIndex((tb) => tb.id === arg.tab)); if (!arg.tab) D.tab = 0;
       KG.sel();
       if (!st.navn) st.navn = NAMES.navn[0]; if (!st.gaard) st.gaard = NAMES.gaard[0];       // forslag klar
       KG.say(D.first ? 'Design din landmand. Tryk på terningen, eller vælg selv. Tryk på den gule knap, når du er klar.' : 'Design din landmand.');

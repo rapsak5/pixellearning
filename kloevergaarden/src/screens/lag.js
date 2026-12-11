@@ -500,7 +500,7 @@
         if (it) {
           const power = it.type === 'power', own = !power && SIM.has(st, it.id), ok = !own && SIM.afford(st, it.pris);
           KG.lines(ctx, px + 80, by + 60, it.tekst, 42, 1000, { fill: COL.ink, anchor: 'left', weight: 500 });
-          if (own && it.type === 'outfit') KG.pillBtn(ctx, px + pw - 520, by + 14, 440, 110, 'Tag på', () => { KG.go('design', { from: 'gaard', tab: 'outfit' }); }, 'tag_paa', { gold: true, size: 50 });
+          if (own && it.type === 'outfit') KG.pillBtn(ctx, px + pw - 520, by + 14, 440, 110, 'Tag på', () => { KG.go('design', { from: 'gaard', tab: 'toej' }); }, 'tag_paa', { gold: true, size: 50 });
           else if (!own) KG.pillBtn(ctx, px + pw - 520, by + 14, 440, 110, 'Køb', () => {
             const r = SIM.buy(st, it.id); if (!r.ok) { KG.sfx.laast(); return; }
             KG.sfx.koeb(); FX.pop(px + pw - 300, by + 60, '#ffe27a');
