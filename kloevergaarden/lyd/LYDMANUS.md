@@ -1,6 +1,6 @@
 # Lydmanus: replikker til ElevenLabs
 
-Stemme: Isabella (voice_id gIfqD5jrnhkFu8ENVbXC, københavnsk, rolig), model eleven_v4. Kaspers valg 30/11 2026. 269 filer, lavet 30/11. Kopier af alle filer ligger på Google Drive.
+Stemme: Isabella (voice_id gIfqD5jrnhkFu8ENVbXC, københavnsk, rolig), model eleven_v4. Kaspers valg 30/11 2026. 269 filer lavet 30/11. Kløvergården har nu 463 filer (kg001 til kg463), de sidste 217 lavet 12/12. Kopier af alle filer ligger på Google Drive.
 
 Hver linje: filnavn og teksten, som ElevenLabs læser. Hvor spillets tekst er anderledes (tal skrevet med bogstaver), står spillets tekst under. Spillet finder filen ud fra spillets tekst.
 
@@ -137,7 +137,7 @@ Hver linje: filnavn og teksten, som ElevenLabs læser. Hvor spillets tekst er an
 * **od110.mp3** Sten. Havodderen bruger en sten som værktøj, når den skal åbne muslinger.
 * **od111.mp3** Flot! Nu har odderen en sten på.
 
-## Kløvergården (150 filer)
+## Kløvergården (463 filer)
 
 * **kg001.mp3** Vil du starte en ny gård? Så bliver din gård, dine mønter og dine kløverblade slettet. Hold fingeren på den røde knap. Eller tryk på krydset.
 * **kg002.mp3** Her er dine mønter, dine kløverblade og dine blomster.
@@ -303,6 +303,236 @@ Hver linje: filnavn og teksten, som ElevenLabs læser. Hvor spillets tekst er an
 * **kg148.mp3** Et kløverblad! Tryk og tag det.
 * **kg149.mp3** Her er dit første kort.
 * **kg150.mp3** Sådan passer man en økologisk gård. Kom med ud og se kortet!
+
+### kg247 til kg463 (217 filer, 12/12 2026)
+
+Indtalt 12/12 2026 med Isabella, eleven_v4, op til 34 sætninger pr. kald adskilt af "\n\n". Klippet ved stilheden nærmest tidsstemplerne. Én sætning pr. fil, så spillet kan sætte dem sammen. kg151 til kg246 (kløverkort og plager) står kun i `src/stemme-klip.js`.
+
+Ottos rundvisninger og guider (KG.RUND.LINES og KG.GUIDE.LINES):
+
+* **kg247.mp3** Det her er Frugthaven.
+* **kg248.mp3** Her planter du æbletræer.
+* **kg249.mp3** Tryk på plusset.
+* **kg250.mp3** Plant en anden sort ved siden af.
+* **kg251.mp3** Bierne bærer blomsterstøv fra træ til træ, så to sorter giver flere æbler.
+* **kg252.mp3** Bierne her viser, hvor godt træerne bliver bestøvet.
+* **kg253.mp3** Et bistade fra butikken giver fuld høst.
+* **kg254.mp3** Du kan også plante bærbuske.
+* **kg255.mp3** Tryk på et lille plus.
+* **kg256.mp3** Når der kommer en boble over træet, trykker du og plukker æblerne.
+* **kg257.mp3** Her bor hønsene.
+* **kg258.mp3** Tryk på plusset og få din første høne.
+* **kg259.mp3** Hønsene spiser hvede.
+* **kg260.mp3** Tryk på boblen og giv dem mad.
+* **kg261.mp3** Nu lægger hønsene æg.
+* **kg262.mp3** Når boblen kommer, trykker du og samler æggene.
+* **kg263.mp3** Gem hvede i laden, så de kan spise igen.
+* **kg264.mp3** Nu kan du få får.
+* **kg265.mp3** Tryk på plusset i folden.
+* **kg266.mp3** Fårene spiser kløver.
+* **kg267.mp3** Ulden vokser langsomt.
+* **kg268.mp3** Når boblen kommer, klipper du fårene og får uld.
+* **kg269.mp3** Gem kløver i laden, så de kan spise igen.
+* **kg270.mp3** Nu kan du få løbeænder.
+* **kg271.mp3** De bor ved Marken.
+* **kg272.mp3** Løbeænderne spiser hvede.
+* **kg273.mp3** Ænderne spiser snegle mellem rækkerne, så kål og jordbær kan gro.
+* **kg274.mp3** Når boblen kommer, samler du æg.
+* **kg275.mp3** Nu kan du få køer.
+* **kg276.mp3** Køerne spiser kløver.
+* **kg277.mp3** Når boblen kommer, samler du mælk.
+* **kg278.mp3** Køerne giver også gødning til jorden.
+* **kg279.mp3** Nu kan du få grise.
+* **kg280.mp3** Grisene spiser kartofler.
+* **kg281.mp3** Grisene roder i jorden og giver gødning.
+* **kg282.mp3** Gødning gør en træt mark glad igen.
+* **kg283.mp3** Den kan du først bygge senere.
+* **kg284.mp3** Tryk på pilen og vælg en anden.
+* **kg285.mp3** Den har du ikke råd til endnu.
+* **kg286.mp3** Vælg en anden.
+* **kg287.mp3** Den seddel er fuld.
+* **kg288.mp3** Tryk på Lever, så får du mønter og erfaring.
+* **kg289.mp3** Det, du høster, kommer i laden.
+* **kg290.mp3** Tryk på laden.
+* **kg291.mp3** Grøn er til at så igen.
+* **kg292.mp3** Tryk på frøposen, eller træk et stykke derhen.
+* **kg293.mp3** Gul er til salg.
+* **kg294.mp3** Tryk på mønten med prisen, så sælger du resten.
+* **kg295.mp3** Her bygger du hjælpere, der passer på afgrøderne uden gift.
+* **kg296.mp3** De koster mønter.
+* **kg297.mp3** Kom tilbage, når du har råd.
+* **kg298.mp3** Tryk på en af dem.
+* **kg299.mp3** Her hænger bestillingerne.
+* **kg300.mp3** Hver seddel viser, hvad en kunde gerne vil have.
+* **kg301.mp3** Det, du har i laden, tæller med, og bjælken fyldes, når du høster.
+* **kg302.mp3** Her ligger alt, du har.
+* **kg303.mp3** Tryk på en vare.
+* **kg304.mp3** Kan du ikke lave en seddel, giver pilen en ny.
+* **kg305.mp3** Nu bygger værkstedet.
+* **kg306.mp3** Det bliver færdigt, også mens du er væk.
+* **kg307.mp3** Der bygges én ting ad gangen.
+* **kg308.mp3** Nu kan du bygge i værkstedet.
+* **kg309.mp3** Tryk på værkstedet med hammeren.
+* **kg310.mp3** Orange er til dyrene.
+* **kg311.mp3** Tryk på dyret, eller træk et stykke derhen.
+* **kg312.mp3** Siloen viser, hvor meget der er plads til.
+* **kg313.mp3** Bliver den fuld, kan du bygge den større.
+* **kg314.mp3** Det, du gemmer, bruger du selv.
+* **kg315.mp3** Resten giver mønter.
+* **kg316.mp3** Tryk på Byg.
+* **kg317.mp3** Det koster mønter og tager lidt tid.
+
+Laden, bestillinger, husene, værkstedet, dyrene og tøjet:
+
+* **kg318.mp3** Du har ikke mønter nok til æg.
+* **kg319.mp3** Æg.
+* **kg320.mp3** Du har ikke mønter nok til mælk.
+* **kg321.mp3** Mælk.
+* **kg322.mp3** Her bor høns og køer.
+* **kg323.mp3** Her står stuehuset og laden ved den lille sø.
+* **kg324.mp3** Bierne bestøver æbletræerne og jordbærrene, så du får fuld høst.
+* **kg325.mp3** Det giver kløverblade.
+* **kg326.mp3** Ti kartofler lige i laden.
+* **kg327.mp3** En æske med mariehøns.
+* **kg328.mp3** Æske med mariehøns står nu på gården.
+* **kg329.mp3** Den står vagt, så fuglene lader frøene være.
+* **kg330.mp3** Laden.
+* **kg331.mp3** Gem noget til at så igen og til dyrene.
+* **kg332.mp3** Hvede kan sås igen, kan gives til høns og løbeænder, kan sælges.
+* **kg333.mp3** Bestillinger.
+* **kg334.mp3** Det, der ligger i laden, tæller med på sedlerne.
+* **kg335.mp3** Få en høne.
+* **kg336.mp3** Værkstedet.
+* **kg337.mp3** Det tager tid, og der bygges én ting ad gangen.
+* **kg338.mp3** Fuglekasserne bliver bygget.
+* **kg339.mp3** Nu kan du dyrke kartofler.
+* **kg340.mp3** Nu kan du bygge fuglekasser.
+* **kg341.mp3** Nu kan du dyrke gulerødder.
+* **kg342.mp3** Nu kan du bygge feromonfælder.
+* **kg343.mp3** Så får du flere æbler.
+* **kg344.mp3** Hønsene spiser hvede og lægger æg.
+* **kg345.mp3** Køb en høne.
+* **kg346.mp3** En høne flytter ind.
+* **kg347.mp3** Laden gemmer nu hvede til foder.
+* **kg348.mp3** Person
+* **kg349.mp3** Tøj
+* **kg350.mp3** Du får Frugthaven og en kurv med gaver.
+* **kg351.mp3** Den blå bjælke øverst viser, hvornår du får nye ting.
+* **kg352.mp3** Du sår med din egen såsæd fra laden.
+* **kg353.mp3** Høsten ligger i laden.
+* **kg354.mp3** Der gemmer du til at så igen og til dyrene, og resten kan du sælge.
+* **kg355.mp3** Du får kløverblade.
+* **kg356.mp3** De lokker bier og mariehøns til og giver kløverblade.
+* **kg357.mp3** Her køber du ting og pynt til gården for mønter og kløverblade.
+* **kg358.mp3** Giv dem mad, så giver de æg og mælk.
+
+Resten (afgrøder, varer, butikken, øvebanen og gården):
+
+* **kg359.mp3** Du har ikke mønter nok til gulerødder.
+* **kg360.mp3** Gulerødder.
+* **kg361.mp3** Du har ikke mønter nok til løg.
+* **kg362.mp3** Løg.
+* **kg363.mp3** Du har ikke mønter nok til tomater.
+* **kg364.mp3** Tomater.
+* **kg365.mp3** Du har ikke mønter nok til jordbær.
+* **kg366.mp3** Jordbær.
+* **kg367.mp3** Du har ikke mønter nok til spelt.
+* **kg368.mp3** Spelt.
+* **kg369.mp3** Du har ikke mønter nok til æbler.
+* **kg370.mp3** Æbler.
+* **kg371.mp3** Du har ikke mønter nok til ribs.
+* **kg372.mp3** Ribs.
+* **kg373.mp3** Du har ikke mønter nok til solbær.
+* **kg374.mp3** Solbær.
+* **kg375.mp3** Du har ikke mønter nok til stikkelsbær.
+* **kg376.mp3** Stikkelsbær.
+* **kg377.mp3** Du har ikke mønter nok til hindbær.
+* **kg378.mp3** Hindbær.
+* **kg379.mp3** Du har ikke mønter nok til mel.
+* **kg380.mp3** Mel.
+* **kg381.mp3** Du har ikke mønter nok til brød.
+* **kg382.mp3** Brød.
+* **kg383.mp3** Du har ikke mønter nok til æblemost.
+* **kg384.mp3** Æblemost.
+* **kg385.mp3** Du har ikke mønter nok til smør.
+* **kg386.mp3** Smør.
+* **kg387.mp3** Du har ikke mønter nok til ost.
+* **kg388.mp3** Ost.
+* **kg389.mp3** Du har ikke mønter nok til uld.
+* **kg390.mp3** Uld.
+* **kg391.mp3** Du har ikke mønter nok til bacon.
+* **kg392.mp3** Bacon.
+* **kg393.mp3** Her plukker du æbler.
+* **kg394.mp3** Gården
+* **kg395.mp3** Bistade.
+* **kg396.mp3** Insekthotel.
+* **kg397.mp3** Vilde bier og biller flytter ind i Skovkanten.
+* **kg398.mp3** Insekthotel står nu på gården.
+* **kg399.mp3** Regnsky.
+* **kg400.mp3** Alt, der vokser i et område, bliver klar med det samme.
+* **kg401.mp3** Regnsky står nu på gården.
+* **kg402.mp3** Kartoffelkasse.
+* **kg403.mp3** Kartoffelkasse står nu på gården.
+* **kg404.mp3** De spiser bladlusene på alle dine marker.
+* **kg405.mp3** Blomsterkrukker.
+* **kg406.mp3** Bier og sommerfugle kigger forbi.
+* **kg407.mp3** Blomsterkrukker står nu på gården.
+* **kg408.mp3** Fugleskræmsel.
+* **kg409.mp3** Fugleskræmsel står nu på gården.
+* **kg410.mp3** Fuglebad.
+* **kg411.mp3** Fuglene drikker og bader her.
+* **kg412.mp3** Mange fugle spiser larver.
+* **kg413.mp3** Fuglebad står nu på gården.
+* **kg414.mp3** Bænk.
+* **kg415.mp3** Sæt dig og lyt til fuglene.
+* **kg416.mp3** Bænk står nu på gården.
+* **kg417.mp3** Juletræ med lys.
+* **kg418.mp3** Det står på gården i december.
+* **kg419.mp3** Juletræ står nu på gården.
+* **kg420.mp3** Din bog.
+* **kg421.mp3** Her ligger alt, du høster.
+* **kg422.mp3** Resten kan du sælge.
+* **kg423.mp3** Træk stykkerne derhen, hvor de skal.
+* **kg424.mp3** Hvede til at så igen.
+* **kg425.mp3** Ny opgave.
+* **kg426.mp3** Plant et gult æbletræ.
+* **kg427.mp3** Vælg et æbletræ.
+* **kg428.mp3** Køb en mark mere.
+* **kg429.mp3** Fuglekasser.
+* **kg430.mp3** Mejser og musvitter flytter ind og spiser larver og små insekter.
+* **kg431.mp3** Så kommer der færre bladlus.
+* **kg432.mp3** I gaven nederst til venstre ligger regnskyer og en kartoffelkasse.
+* **kg433.mp3** Brug dem, når du vil.
+* **kg434.mp3** Æbletræet er plantet.
+* **kg435.mp3** Det skal vokse.
+* **kg436.mp3** Nu kan du renovere den gamle mølle.
+* **kg437.mp3** Nu kan du renovere det gamle mosteri.
+* **kg438.mp3** Vælg en sort.
+* **kg439.mp3** To forskellige sorter giver flere æbler.
+* **kg440.mp3** Nu har du to sorter.
+* **kg441.mp3** Du fik mønter med det samme!
+* **kg442.mp3** Dem køber du frø for.
+* **kg443.mp3** Sådan passer man en økologisk gård.
+* **kg444.mp3** Kom med ud og se kortet!
+* **kg445.mp3** Ottos gave til dig.
+* **kg446.mp3** Tak, fordi du kigger forbi gården.
+* **kg447.mp3** Alt, du gør på gården, giver erfaring.
+* **kg448.mp3** Kom igen i morgen.
+* **kg449.mp3** Se den lille kløver i græsset.
+* **kg450.mp3** Tryk på den, hvis du vil have et spørgsmål.
+* **kg451.mp3** Det er gratis.
+* **kg452.mp3** Ny sort afprøvet!
+* **kg453.mp3** Så blomster i striben.
+* **kg454.mp3** Træk med fingeren og gå på opdagelse på din gård.
+* **kg455.mp3** Knib fingrene sammen, så ser du mere af den.
+* **kg456.mp3** En mark mere.
+* **kg457.mp3** Tryk på køb.
+* **kg458.mp3** Ny mark.
+* **kg459.mp3** Tryk på den og så.
+* **kg460.mp3** Godt klaret!
+* **kg461.mp3** Butikken.
+* **kg462.mp3** Her planter du æbletræer og bærbuske.
+* **kg463.mp3** To æblesorter giver flere æbler.
 
 ## Forsiden af pixellearning.dk (8 filer)
 
