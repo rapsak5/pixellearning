@@ -74,14 +74,14 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/questions/find_gyllevogn.mp3** Find gyllevognen.
 * **voice/questions/find_plov.mp3** Find ploven.
 * **voice/questions/find_harve.mp3** Find harven.
-* **voice/questions/find_saamaskine.mp3** Find såmaskinen. (MANGLER)
-* **voice/questions/find_marksproejte.mp3** Find marksprøjten. (MANGLER)
-* **voice/questions/find_ballepresser.mp3** Find ballepresseren. (MANGLER)
-* **voice/questions/find_finsnitter.mp3** Find finsnitteren. (MANGLER)
-* **voice/questions/find_minilaesser.mp3** Find minilæsseren. (MANGLER)
-* **voice/questions/find_fodervogn.mp3** Find fodervognen. (MANGLER)
-* **voice/questions/find_kartoffeloptager.mp3** Find kartoffeloptageren. (MANGLER)
-* **voice/questions/find_malkerobot.mp3** Find malkerobotten. (MANGLER)
+* **voice/questions/find_saamaskine.mp3** Find såmaskinen.
+* **voice/questions/find_marksproejte.mp3** Find marksprøjten.
+* **voice/questions/find_ballepresser.mp3** Find ballepresseren.
+* **voice/questions/find_finsnitter.mp3** Find finsnitteren.
+* **voice/questions/find_minilaesser.mp3** Find minilæsseren.
+* **voice/questions/find_fodervogn.mp3** Find fodervognen.
+* **voice/questions/find_kartoffeloptager.mp3** Find kartoffeloptageren.
+* **voice/questions/find_malkerobot.mp3** Find malkerobotten.
 * **voice/questions/find_hammer.mp3** Find hammeren. (MANGLER)
 * **voice/questions/find_skruetraekker.mp3** Find skruetrækkeren. (MANGLER)
 * **voice/questions/find_tang.mp3** Find tangen. (MANGLER)
@@ -165,14 +165,14 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/correct/correct_gyllevogn.mp3** Ja, det er rigtigt! Det er en gyllevogn.
 * **voice/correct/correct_plov.mp3** Ja, det er rigtigt! Det er en plov.
 * **voice/correct/correct_harve.mp3** Ja, det er rigtigt! Det er en harve.
-* **voice/correct/correct_saamaskine.mp3** Ja, det er rigtigt! Det er en såmaskine. (MANGLER)
-* **voice/correct/correct_marksproejte.mp3** Ja, det er rigtigt! Det er en marksprøjte. (MANGLER)
-* **voice/correct/correct_ballepresser.mp3** Ja, det er rigtigt! Det er en ballepresser. (MANGLER)
-* **voice/correct/correct_finsnitter.mp3** Ja, det er rigtigt! Det er en finsnitter. (MANGLER)
-* **voice/correct/correct_minilaesser.mp3** Ja, det er rigtigt! Det er en minilæsser. (MANGLER)
-* **voice/correct/correct_fodervogn.mp3** Ja, det er rigtigt! Det er en fodervogn. (MANGLER)
-* **voice/correct/correct_kartoffeloptager.mp3** Ja, det er rigtigt! Det er en kartoffeloptager. (MANGLER)
-* **voice/correct/correct_malkerobot.mp3** Ja, det er rigtigt! Det er en malkerobot. (MANGLER)
+* **voice/correct/correct_saamaskine.mp3** Ja, det er rigtigt! Det er en såmaskine.
+* **voice/correct/correct_marksproejte.mp3** Ja, det er rigtigt! Det er en marksprøjte.
+* **voice/correct/correct_ballepresser.mp3** Ja, det er rigtigt! Det er en ballepresser.
+* **voice/correct/correct_finsnitter.mp3** Ja, det er rigtigt! Det er en finsnitter.
+* **voice/correct/correct_minilaesser.mp3** Ja, det er rigtigt! Det er en minilæsser.
+* **voice/correct/correct_fodervogn.mp3** Ja, det er rigtigt! Det er en fodervogn.
+* **voice/correct/correct_kartoffeloptager.mp3** Ja, det er rigtigt! Det er en kartoffeloptager.
+* **voice/correct/correct_malkerobot.mp3** Ja, det er rigtigt! Det er en malkerobot.
 * **voice/correct/correct_hammer.mp3** Ja, det er rigtigt! Det er en hammer. (MANGLER)
 * **voice/correct/correct_skruetraekker.mp3** Ja, det er rigtigt! Det er en skruetrækker. (MANGLER)
 * **voice/correct/correct_tang.mp3** Ja, det er rigtigt! Det er en tang. (MANGLER)
@@ -256,14 +256,14 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/names/gyllevogn.mp3** Gyllevogn.
 * **voice/names/plov.mp3** Plov.
 * **voice/names/harve.mp3** Harve.
-* **voice/names/saamaskine.mp3** Såmaskine. (MANGLER)
-* **voice/names/marksproejte.mp3** Marksprøjte. (MANGLER)
-* **voice/names/ballepresser.mp3** Ballepresser. (MANGLER)
-* **voice/names/finsnitter.mp3** Finsnitter. (MANGLER)
-* **voice/names/minilaesser.mp3** Minilæsser. (MANGLER)
-* **voice/names/fodervogn.mp3** Fodervogn. (MANGLER)
-* **voice/names/kartoffeloptager.mp3** Kartoffeloptager. (MANGLER)
-* **voice/names/malkerobot.mp3** Malkerobot. (MANGLER)
+* **voice/names/saamaskine.mp3** Såmaskine.
+* **voice/names/marksproejte.mp3** Marksprøjte.
+* **voice/names/ballepresser.mp3** Ballepresser.
+* **voice/names/finsnitter.mp3** Finsnitter.
+* **voice/names/minilaesser.mp3** Minilæsser.
+* **voice/names/fodervogn.mp3** Fodervogn.
+* **voice/names/kartoffeloptager.mp3** Kartoffeloptager.
+* **voice/names/malkerobot.mp3** Malkerobot.
 * **voice/names/hammer.mp3** Hammer. (MANGLER)
 * **voice/names/skruetraekker.mp3** Skruetrækker. (MANGLER)
 * **voice/names/tang.mp3** Tang. (MANGLER)
@@ -347,14 +347,14 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/lexicon/gyllevogn.mp3** Gyllevognen kører gylle fra dyrene ud på marken som gødning.
 * **voice/lexicon/plov.mp3** Ploven vender jorden, så den er klar til at blive sået.
 * **voice/lexicon/harve.mp3** Harven gør jorden fin og jævn efter ploven.
-* **voice/lexicon/saamaskine.mp3** Såmaskinen lægger frøene i lige rækker i jorden. (MANGLER)
-* **voice/lexicon/marksproejte.mp3** Marksprøjten har lange arme, der foldes ud over marken. (MANGLER)
-* **voice/lexicon/ballepresser.mp3** Ballepresseren samler halm og hø og ruller det til store baller. (MANGLER)
-* **voice/lexicon/finsnitter.mp3** Finsnitteren hakker majs og græs i små stykker til køernes foder. (MANGLER)
-* **voice/lexicon/minilaesser.mp3** Minilæsseren er lille og stærk og kører foder og halm rundt i stalden. (MANGLER)
-* **voice/lexicon/fodervogn.mp3** Fodervognen blander køernes foder og lægger det ud foran dem. (MANGLER)
-* **voice/lexicon/kartoffeloptager.mp3** Kartoffeloptageren graver kartoflerne op og ryster jorden af. (MANGLER)
-* **voice/lexicon/malkerobot.mp3** Køerne går selv ind i malkerobotten, når de vil malkes. (MANGLER)
+* **voice/lexicon/saamaskine.mp3** Såmaskinen lægger frøene i lige rækker i jorden.
+* **voice/lexicon/marksproejte.mp3** Marksprøjten har lange arme, der foldes ud over marken.
+* **voice/lexicon/ballepresser.mp3** Ballepresseren samler halm og hø og ruller det til store baller.
+* **voice/lexicon/finsnitter.mp3** Finsnitteren hakker majs og græs i små stykker til køernes foder.
+* **voice/lexicon/minilaesser.mp3** Minilæsseren er lille og stærk og kører foder og halm rundt i stalden.
+* **voice/lexicon/fodervogn.mp3** Fodervognen blander køernes foder og lægger det ud foran dem.
+* **voice/lexicon/kartoffeloptager.mp3** Kartoffeloptageren graver kartoflerne op og ryster jorden af.
+* **voice/lexicon/malkerobot.mp3** Køerne går selv ind i malkerobotten, når de vil malkes.
 * **voice/lexicon/hammer.mp3** Med hammeren slår man søm i træ. (MANGLER)
 * **voice/lexicon/skruetraekker.mp3** Skruetrækkeren drejer skruer i og ud. (MANGLER)
 * **voice/lexicon/tang.mp3** Tangen kan holde fast og klippe ståltråd over. (MANGLER)
@@ -463,14 +463,14 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **en/voice/questions/find_gyllevogn.mp3** Find the slurry tanker.
 * **en/voice/questions/find_plov.mp3** Find the plough.
 * **en/voice/questions/find_harve.mp3** Find the harrow.
-* **en/voice/questions/find_saamaskine.mp3** Find the seed drill. (MANGLER)
-* **en/voice/questions/find_marksproejte.mp3** Find the field sprayer. (MANGLER)
-* **en/voice/questions/find_ballepresser.mp3** Find the baler. (MANGLER)
-* **en/voice/questions/find_finsnitter.mp3** Find the forage harvester. (MANGLER)
-* **en/voice/questions/find_minilaesser.mp3** Find the farm loader. (MANGLER)
-* **en/voice/questions/find_fodervogn.mp3** Find the feed mixer wagon. (MANGLER)
-* **en/voice/questions/find_kartoffeloptager.mp3** Find the potato harvester. (MANGLER)
-* **en/voice/questions/find_malkerobot.mp3** Find the milking robot. (MANGLER)
+* **en/voice/questions/find_saamaskine.mp3** Find the seed drill.
+* **en/voice/questions/find_marksproejte.mp3** Find the field sprayer.
+* **en/voice/questions/find_ballepresser.mp3** Find the baler.
+* **en/voice/questions/find_finsnitter.mp3** Find the forage harvester.
+* **en/voice/questions/find_minilaesser.mp3** Find the farm loader.
+* **en/voice/questions/find_fodervogn.mp3** Find the feed mixer wagon.
+* **en/voice/questions/find_kartoffeloptager.mp3** Find the potato harvester.
+* **en/voice/questions/find_malkerobot.mp3** Find the milking robot.
 * **en/voice/questions/find_hammer.mp3** Find the hammer. (MANGLER)
 * **en/voice/questions/find_skruetraekker.mp3** Find the screwdriver. (MANGLER)
 * **en/voice/questions/find_tang.mp3** Find the pliers. (MANGLER)
@@ -554,14 +554,14 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **en/voice/correct/correct_gyllevogn.mp3** Yes, that's right! It's a slurry tanker.
 * **en/voice/correct/correct_plov.mp3** Yes, that's right! It's a plough.
 * **en/voice/correct/correct_harve.mp3** Yes, that's right! It's a harrow.
-* **en/voice/correct/correct_saamaskine.mp3** Yes, that's right! It's a seed drill. (MANGLER)
-* **en/voice/correct/correct_marksproejte.mp3** Yes, that's right! It's a field sprayer. (MANGLER)
-* **en/voice/correct/correct_ballepresser.mp3** Yes, that's right! It's a baler. (MANGLER)
-* **en/voice/correct/correct_finsnitter.mp3** Yes, that's right! It's a forage harvester. (MANGLER)
-* **en/voice/correct/correct_minilaesser.mp3** Yes, that's right! It's a farm loader. (MANGLER)
-* **en/voice/correct/correct_fodervogn.mp3** Yes, that's right! It's a feed mixer wagon. (MANGLER)
-* **en/voice/correct/correct_kartoffeloptager.mp3** Yes, that's right! It's a potato harvester. (MANGLER)
-* **en/voice/correct/correct_malkerobot.mp3** Yes, that's right! It's a milking robot. (MANGLER)
+* **en/voice/correct/correct_saamaskine.mp3** Yes, that's right! It's a seed drill.
+* **en/voice/correct/correct_marksproejte.mp3** Yes, that's right! It's a field sprayer.
+* **en/voice/correct/correct_ballepresser.mp3** Yes, that's right! It's a baler.
+* **en/voice/correct/correct_finsnitter.mp3** Yes, that's right! It's a forage harvester.
+* **en/voice/correct/correct_minilaesser.mp3** Yes, that's right! It's a farm loader.
+* **en/voice/correct/correct_fodervogn.mp3** Yes, that's right! It's a feed mixer wagon.
+* **en/voice/correct/correct_kartoffeloptager.mp3** Yes, that's right! It's a potato harvester.
+* **en/voice/correct/correct_malkerobot.mp3** Yes, that's right! It's a milking robot.
 * **en/voice/correct/correct_hammer.mp3** Yes, that's right! It's a hammer. (MANGLER)
 * **en/voice/correct/correct_skruetraekker.mp3** Yes, that's right! It's a screwdriver. (MANGLER)
 * **en/voice/correct/correct_tang.mp3** Yes, that's right! It's a pair of pliers. (MANGLER)
@@ -645,14 +645,14 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **en/voice/names/gyllevogn.mp3** Slurry tanker.
 * **en/voice/names/plov.mp3** Plough.
 * **en/voice/names/harve.mp3** Harrow.
-* **en/voice/names/saamaskine.mp3** Seed drill. (MANGLER)
-* **en/voice/names/marksproejte.mp3** Field sprayer. (MANGLER)
-* **en/voice/names/ballepresser.mp3** Baler. (MANGLER)
-* **en/voice/names/finsnitter.mp3** Forage harvester. (MANGLER)
-* **en/voice/names/minilaesser.mp3** Farm loader. (MANGLER)
-* **en/voice/names/fodervogn.mp3** Feed mixer wagon. (MANGLER)
-* **en/voice/names/kartoffeloptager.mp3** Potato harvester. (MANGLER)
-* **en/voice/names/malkerobot.mp3** Milking robot. (MANGLER)
+* **en/voice/names/saamaskine.mp3** Seed drill.
+* **en/voice/names/marksproejte.mp3** Field sprayer.
+* **en/voice/names/ballepresser.mp3** Baler.
+* **en/voice/names/finsnitter.mp3** Forage harvester.
+* **en/voice/names/minilaesser.mp3** Farm loader.
+* **en/voice/names/fodervogn.mp3** Feed mixer wagon.
+* **en/voice/names/kartoffeloptager.mp3** Potato harvester.
+* **en/voice/names/malkerobot.mp3** Milking robot.
 * **en/voice/names/hammer.mp3** Hammer. (MANGLER)
 * **en/voice/names/skruetraekker.mp3** Screwdriver. (MANGLER)
 * **en/voice/names/tang.mp3** Pliers. (MANGLER)
@@ -761,14 +761,14 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **de/voice/questions/find_gyllevogn.mp3** Finde das Güllefass.
 * **de/voice/questions/find_plov.mp3** Finde den Pflug.
 * **de/voice/questions/find_harve.mp3** Finde die Egge.
-* **de/voice/questions/find_saamaskine.mp3** Finde die Sämaschine. (MANGLER)
-* **de/voice/questions/find_marksproejte.mp3** Finde die Feldspritze. (MANGLER)
-* **de/voice/questions/find_ballepresser.mp3** Finde die Ballenpresse. (MANGLER)
-* **de/voice/questions/find_finsnitter.mp3** Finde den Feldhäcksler. (MANGLER)
-* **de/voice/questions/find_minilaesser.mp3** Finde den Hoflader. (MANGLER)
-* **de/voice/questions/find_fodervogn.mp3** Finde den Futtermischwagen. (MANGLER)
-* **de/voice/questions/find_kartoffeloptager.mp3** Finde den Kartoffelroder. (MANGLER)
-* **de/voice/questions/find_malkerobot.mp3** Finde den Melkroboter. (MANGLER)
+* **de/voice/questions/find_saamaskine.mp3** Finde die Sämaschine.
+* **de/voice/questions/find_marksproejte.mp3** Finde die Feldspritze.
+* **de/voice/questions/find_ballepresser.mp3** Finde die Ballenpresse.
+* **de/voice/questions/find_finsnitter.mp3** Finde den Feldhäcksler.
+* **de/voice/questions/find_minilaesser.mp3** Finde den Hoflader.
+* **de/voice/questions/find_fodervogn.mp3** Finde den Futtermischwagen.
+* **de/voice/questions/find_kartoffeloptager.mp3** Finde den Kartoffelroder.
+* **de/voice/questions/find_malkerobot.mp3** Finde den Melkroboter.
 * **de/voice/questions/find_hammer.mp3** Finde den Hammer. (MANGLER)
 * **de/voice/questions/find_skruetraekker.mp3** Finde den Schraubenzieher. (MANGLER)
 * **de/voice/questions/find_tang.mp3** Finde die Zange. (MANGLER)
@@ -852,14 +852,14 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **de/voice/correct/correct_gyllevogn.mp3** Ja, richtig! Das ist ein Güllefass.
 * **de/voice/correct/correct_plov.mp3** Ja, richtig! Das ist ein Pflug.
 * **de/voice/correct/correct_harve.mp3** Ja, richtig! Das ist eine Egge.
-* **de/voice/correct/correct_saamaskine.mp3** Ja, richtig! Das ist eine Sämaschine. (MANGLER)
-* **de/voice/correct/correct_marksproejte.mp3** Ja, richtig! Das ist eine Feldspritze. (MANGLER)
-* **de/voice/correct/correct_ballepresser.mp3** Ja, richtig! Das ist eine Ballenpresse. (MANGLER)
-* **de/voice/correct/correct_finsnitter.mp3** Ja, richtig! Das ist ein Feldhäcksler. (MANGLER)
-* **de/voice/correct/correct_minilaesser.mp3** Ja, richtig! Das ist ein Hoflader. (MANGLER)
-* **de/voice/correct/correct_fodervogn.mp3** Ja, richtig! Das ist ein Futtermischwagen. (MANGLER)
-* **de/voice/correct/correct_kartoffeloptager.mp3** Ja, richtig! Das ist ein Kartoffelroder. (MANGLER)
-* **de/voice/correct/correct_malkerobot.mp3** Ja, richtig! Das ist ein Melkroboter. (MANGLER)
+* **de/voice/correct/correct_saamaskine.mp3** Ja, richtig! Das ist eine Sämaschine.
+* **de/voice/correct/correct_marksproejte.mp3** Ja, richtig! Das ist eine Feldspritze.
+* **de/voice/correct/correct_ballepresser.mp3** Ja, richtig! Das ist eine Ballenpresse.
+* **de/voice/correct/correct_finsnitter.mp3** Ja, richtig! Das ist ein Feldhäcksler.
+* **de/voice/correct/correct_minilaesser.mp3** Ja, richtig! Das ist ein Hoflader.
+* **de/voice/correct/correct_fodervogn.mp3** Ja, richtig! Das ist ein Futtermischwagen.
+* **de/voice/correct/correct_kartoffeloptager.mp3** Ja, richtig! Das ist ein Kartoffelroder.
+* **de/voice/correct/correct_malkerobot.mp3** Ja, richtig! Das ist ein Melkroboter.
 * **de/voice/correct/correct_hammer.mp3** Ja, richtig! Das ist ein Hammer. (MANGLER)
 * **de/voice/correct/correct_skruetraekker.mp3** Ja, richtig! Das ist ein Schraubenzieher. (MANGLER)
 * **de/voice/correct/correct_tang.mp3** Ja, richtig! Das ist eine Zange. (MANGLER)
@@ -943,14 +943,14 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **de/voice/names/gyllevogn.mp3** Güllefass.
 * **de/voice/names/plov.mp3** Pflug.
 * **de/voice/names/harve.mp3** Egge.
-* **de/voice/names/saamaskine.mp3** Sämaschine. (MANGLER)
-* **de/voice/names/marksproejte.mp3** Feldspritze. (MANGLER)
-* **de/voice/names/ballepresser.mp3** Ballenpresse. (MANGLER)
-* **de/voice/names/finsnitter.mp3** Feldhäcksler. (MANGLER)
-* **de/voice/names/minilaesser.mp3** Hoflader. (MANGLER)
-* **de/voice/names/fodervogn.mp3** Futtermischwagen. (MANGLER)
-* **de/voice/names/kartoffeloptager.mp3** Kartoffelroder. (MANGLER)
-* **de/voice/names/malkerobot.mp3** Melkroboter. (MANGLER)
+* **de/voice/names/saamaskine.mp3** Sämaschine.
+* **de/voice/names/marksproejte.mp3** Feldspritze.
+* **de/voice/names/ballepresser.mp3** Ballenpresse.
+* **de/voice/names/finsnitter.mp3** Feldhäcksler.
+* **de/voice/names/minilaesser.mp3** Hoflader.
+* **de/voice/names/fodervogn.mp3** Futtermischwagen.
+* **de/voice/names/kartoffeloptager.mp3** Kartoffelroder.
+* **de/voice/names/malkerobot.mp3** Melkroboter.
 * **de/voice/names/hammer.mp3** Hammer. (MANGLER)
 * **de/voice/names/skruetraekker.mp3** Schraubenzieher. (MANGLER)
 * **de/voice/names/tang.mp3** Zange. (MANGLER)
