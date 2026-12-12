@@ -60,13 +60,13 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/questions/find_loebehjul.mp3** Find løbehjulet.
 * **voice/questions/find_fejemaskine.mp3** Find fejemaskinen.
 * **voice/questions/find_sneplov.mp3** Find sneploven.
-* **voice/questions/find_brandbil.mp3** Find brandbilen. (MANGLER)
-* **voice/questions/find_ambulance.mp3** Find ambulancen. (MANGLER)
-* **voice/questions/find_politibil.mp3** Find politibilen. (MANGLER)
-* **voice/questions/find_stigevogn.mp3** Find stigevognen. (MANGLER)
-* **voice/questions/find_politimotorcykel.mp3** Find politimotorcyklen. (MANGLER)
-* **voice/questions/find_kranbil.mp3** Find kranbilen. (MANGLER)
-* **voice/questions/find_redningshelikopter.mp3** Find redningshelikopteren. (MANGLER)
+* **voice/questions/find_brandbil.mp3** Find brandbilen.
+* **voice/questions/find_ambulance.mp3** Find ambulancen.
+* **voice/questions/find_politibil.mp3** Find politibilen.
+* **voice/questions/find_stigevogn.mp3** Find stigevognen.
+* **voice/questions/find_politimotorcykel.mp3** Find politimotorcyklen.
+* **voice/questions/find_kranbil.mp3** Find kranbilen.
+* **voice/questions/find_redningshelikopter.mp3** Find redningshelikopteren.
 * **voice/questions/find_redningsbaad.mp3** Find redningsbåden. (MANGLER)
 * **voice/questions/find_akutlaegebil.mp3** Find akutlægebilen. (MANGLER)
 * **voice/questions/find_traktor.mp3** Find traktoren.
@@ -151,13 +151,13 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/correct/correct_loebehjul.mp3** Ja, det er rigtigt! Det er et løbehjul.
 * **voice/correct/correct_fejemaskine.mp3** Ja, det er rigtigt! Det er en fejemaskine.
 * **voice/correct/correct_sneplov.mp3** Ja, det er rigtigt! Det er en sneplov.
-* **voice/correct/correct_brandbil.mp3** Ja, det er rigtigt! Det er en brandbil. (MANGLER)
-* **voice/correct/correct_ambulance.mp3** Ja, det er rigtigt! Det er en ambulance. (MANGLER)
-* **voice/correct/correct_politibil.mp3** Ja, det er rigtigt! Det er en politibil. (MANGLER)
-* **voice/correct/correct_stigevogn.mp3** Ja, det er rigtigt! Det er en stigevogn. (MANGLER)
-* **voice/correct/correct_politimotorcykel.mp3** Ja, det er rigtigt! Det er en politimotorcykel. (MANGLER)
-* **voice/correct/correct_kranbil.mp3** Ja, det er rigtigt! Det er en kranbil. (MANGLER)
-* **voice/correct/correct_redningshelikopter.mp3** Ja, det er rigtigt! Det er en redningshelikopter. (MANGLER)
+* **voice/correct/correct_brandbil.mp3** Ja, det er rigtigt! Det er en brandbil.
+* **voice/correct/correct_ambulance.mp3** Ja, det er rigtigt! Det er en ambulance.
+* **voice/correct/correct_politibil.mp3** Ja, det er rigtigt! Det er en politibil.
+* **voice/correct/correct_stigevogn.mp3** Ja, det er rigtigt! Det er en stigevogn.
+* **voice/correct/correct_politimotorcykel.mp3** Ja, det er rigtigt! Det er en politimotorcykel.
+* **voice/correct/correct_kranbil.mp3** Ja, det er rigtigt! Det er en kranbil.
+* **voice/correct/correct_redningshelikopter.mp3** Ja, det er rigtigt! Det er en redningshelikopter.
 * **voice/correct/correct_redningsbaad.mp3** Ja, det er rigtigt! Det er en redningsbåd. (MANGLER)
 * **voice/correct/correct_akutlaegebil.mp3** Ja, det er rigtigt! Det er en akutlægebil. (MANGLER)
 * **voice/correct/correct_traktor.mp3** Ja, det er rigtigt! Det er en traktor.
@@ -242,13 +242,13 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/names/loebehjul.mp3** Løbehjul.
 * **voice/names/fejemaskine.mp3** Fejemaskine.
 * **voice/names/sneplov.mp3** Sneplov.
-* **voice/names/brandbil.mp3** Brandbil. (MANGLER)
-* **voice/names/ambulance.mp3** Ambulance. (MANGLER)
-* **voice/names/politibil.mp3** Politibil. (MANGLER)
-* **voice/names/stigevogn.mp3** Stigevogn. (MANGLER)
-* **voice/names/politimotorcykel.mp3** Politimotorcykel. (MANGLER)
-* **voice/names/kranbil.mp3** Kranbil. (MANGLER)
-* **voice/names/redningshelikopter.mp3** Redningshelikopter. (MANGLER)
+* **voice/names/brandbil.mp3** Brandbil.
+* **voice/names/ambulance.mp3** Ambulance.
+* **voice/names/politibil.mp3** Politibil.
+* **voice/names/stigevogn.mp3** Stigevogn.
+* **voice/names/politimotorcykel.mp3** Politimotorcykel.
+* **voice/names/kranbil.mp3** Kranbil.
+* **voice/names/redningshelikopter.mp3** Redningshelikopter.
 * **voice/names/redningsbaad.mp3** Redningsbåd. (MANGLER)
 * **voice/names/akutlaegebil.mp3** Akutlægebil. (MANGLER)
 * **voice/names/traktor.mp3** Traktor.
@@ -333,13 +333,13 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/lexicon/loebehjul.mp3** På løbehjulet sparker man sig frem med den ene fod.
 * **voice/lexicon/fejemaskine.mp3** Fejemaskinen har runde koste, der drejer rundt og fejer gaden ren.
 * **voice/lexicon/sneplov.mp3** Sneploven skubber sne væk fra vejen og strør salt eller grus bagefter.
-* **voice/lexicon/brandbil.mp3** Brandbilen har vand, slanger og stiger med, når den kører ud til en brand. (MANGLER)
-* **voice/lexicon/ambulance.mp3** Ambulancen kører syge og tilskadekomne hurtigt på hospitalet. (MANGLER)
-* **voice/lexicon/politibil.mp3** Politibilen har blå blink på taget og en sirene. (MANGLER)
-* **voice/lexicon/stigevogn.mp3** Stigevognen har en lang stige, der kan dreje rundt og nå højt op på et hus. (MANGLER)
-* **voice/lexicon/politimotorcykel.mp3** Politimotorcyklen kan komme hurtigt frem i tæt trafik. (MANGLER)
-* **voice/lexicon/kranbil.mp3** Kranbilen hjælper biler, der er gået i stykker, og trækker dem på værksted. (MANGLER)
-* **voice/lexicon/redningshelikopter.mp3** Redningshelikopteren kan lande tæt på der, hvor der er brug for hjælp. (MANGLER)
+* **voice/lexicon/brandbil.mp3** Brandbilen har vand, slanger og stiger med, når den kører ud til en brand.
+* **voice/lexicon/ambulance.mp3** Ambulancen kører syge og tilskadekomne hurtigt på hospitalet.
+* **voice/lexicon/politibil.mp3** Politibilen har blå blink på taget og en sirene.
+* **voice/lexicon/stigevogn.mp3** Stigevognen har en lang stige, der kan dreje rundt og nå højt op på et hus.
+* **voice/lexicon/politimotorcykel.mp3** Politimotorcyklen kan komme hurtigt frem i tæt trafik.
+* **voice/lexicon/kranbil.mp3** Kranbilen hjælper biler, der er gået i stykker, og trækker dem på værksted.
+* **voice/lexicon/redningshelikopter.mp3** Redningshelikopteren kan lande tæt på der, hvor der er brug for hjælp.
 * **voice/lexicon/redningsbaad.mp3** Redningsbåden sejler ud i storm og hjælper folk på havet. (MANGLER)
 * **voice/lexicon/akutlaegebil.mp3** Akutlægebilen kører en læge ud til syge, før ambulancen er fremme. (MANGLER)
 * **voice/lexicon/traktor.mp3** Traktoren har store baghjul og kan trække alle de andre maskiner på marken.
@@ -449,13 +449,13 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **en/voice/questions/find_loebehjul.mp3** Find the scooter.
 * **en/voice/questions/find_fejemaskine.mp3** Find the road sweeper.
 * **en/voice/questions/find_sneplov.mp3** Find the snowplough.
-* **en/voice/questions/find_brandbil.mp3** Find the fire engine. (MANGLER)
-* **en/voice/questions/find_ambulance.mp3** Find the ambulance. (MANGLER)
-* **en/voice/questions/find_politibil.mp3** Find the police car. (MANGLER)
-* **en/voice/questions/find_stigevogn.mp3** Find the turntable ladder. (MANGLER)
-* **en/voice/questions/find_politimotorcykel.mp3** Find the police motorbike. (MANGLER)
-* **en/voice/questions/find_kranbil.mp3** Find the recovery truck. (MANGLER)
-* **en/voice/questions/find_redningshelikopter.mp3** Find the rescue helicopter. (MANGLER)
+* **en/voice/questions/find_brandbil.mp3** Find the fire engine.
+* **en/voice/questions/find_ambulance.mp3** Find the ambulance.
+* **en/voice/questions/find_politibil.mp3** Find the police car.
+* **en/voice/questions/find_stigevogn.mp3** Find the turntable ladder.
+* **en/voice/questions/find_politimotorcykel.mp3** Find the police motorbike.
+* **en/voice/questions/find_kranbil.mp3** Find the recovery truck.
+* **en/voice/questions/find_redningshelikopter.mp3** Find the rescue helicopter.
 * **en/voice/questions/find_redningsbaad.mp3** Find the lifeboat. (MANGLER)
 * **en/voice/questions/find_akutlaegebil.mp3** Find the emergency doctor car. (MANGLER)
 * **en/voice/questions/find_traktor.mp3** Find the tractor.
@@ -540,13 +540,13 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **en/voice/correct/correct_loebehjul.mp3** Yes, that's right! It's a scooter.
 * **en/voice/correct/correct_fejemaskine.mp3** Yes, that's right! It's a road sweeper.
 * **en/voice/correct/correct_sneplov.mp3** Yes, that's right! It's a snowplough.
-* **en/voice/correct/correct_brandbil.mp3** Yes, that's right! It's a fire engine. (MANGLER)
-* **en/voice/correct/correct_ambulance.mp3** Yes, that's right! It's an ambulance. (MANGLER)
-* **en/voice/correct/correct_politibil.mp3** Yes, that's right! It's a police car. (MANGLER)
-* **en/voice/correct/correct_stigevogn.mp3** Yes, that's right! It's a turntable ladder. (MANGLER)
-* **en/voice/correct/correct_politimotorcykel.mp3** Yes, that's right! It's a police motorbike. (MANGLER)
-* **en/voice/correct/correct_kranbil.mp3** Yes, that's right! It's a recovery truck. (MANGLER)
-* **en/voice/correct/correct_redningshelikopter.mp3** Yes, that's right! It's a rescue helicopter. (MANGLER)
+* **en/voice/correct/correct_brandbil.mp3** Yes, that's right! It's a fire engine.
+* **en/voice/correct/correct_ambulance.mp3** Yes, that's right! It's an ambulance.
+* **en/voice/correct/correct_politibil.mp3** Yes, that's right! It's a police car.
+* **en/voice/correct/correct_stigevogn.mp3** Yes, that's right! It's a turntable ladder.
+* **en/voice/correct/correct_politimotorcykel.mp3** Yes, that's right! It's a police motorbike.
+* **en/voice/correct/correct_kranbil.mp3** Yes, that's right! It's a recovery truck.
+* **en/voice/correct/correct_redningshelikopter.mp3** Yes, that's right! It's a rescue helicopter.
 * **en/voice/correct/correct_redningsbaad.mp3** Yes, that's right! It's a lifeboat. (MANGLER)
 * **en/voice/correct/correct_akutlaegebil.mp3** Yes, that's right! It's an emergency doctor car. (MANGLER)
 * **en/voice/correct/correct_traktor.mp3** Yes, that's right! It's a tractor.
@@ -631,13 +631,13 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **en/voice/names/loebehjul.mp3** Scooter.
 * **en/voice/names/fejemaskine.mp3** Road sweeper.
 * **en/voice/names/sneplov.mp3** Snowplough.
-* **en/voice/names/brandbil.mp3** Fire engine. (MANGLER)
-* **en/voice/names/ambulance.mp3** Ambulance. (MANGLER)
-* **en/voice/names/politibil.mp3** Police car. (MANGLER)
-* **en/voice/names/stigevogn.mp3** Turntable ladder. (MANGLER)
-* **en/voice/names/politimotorcykel.mp3** Police motorbike. (MANGLER)
-* **en/voice/names/kranbil.mp3** Recovery truck. (MANGLER)
-* **en/voice/names/redningshelikopter.mp3** Rescue helicopter. (MANGLER)
+* **en/voice/names/brandbil.mp3** Fire engine.
+* **en/voice/names/ambulance.mp3** Ambulance.
+* **en/voice/names/politibil.mp3** Police car.
+* **en/voice/names/stigevogn.mp3** Turntable ladder.
+* **en/voice/names/politimotorcykel.mp3** Police motorbike.
+* **en/voice/names/kranbil.mp3** Recovery truck.
+* **en/voice/names/redningshelikopter.mp3** Rescue helicopter.
 * **en/voice/names/redningsbaad.mp3** Lifeboat. (MANGLER)
 * **en/voice/names/akutlaegebil.mp3** Emergency doctor car. (MANGLER)
 * **en/voice/names/traktor.mp3** Tractor.
@@ -747,13 +747,13 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **de/voice/questions/find_loebehjul.mp3** Finde den Tretroller.
 * **de/voice/questions/find_fejemaskine.mp3** Finde die Kehrmaschine.
 * **de/voice/questions/find_sneplov.mp3** Finde den Schneepflug.
-* **de/voice/questions/find_brandbil.mp3** Finde das Feuerwehrauto. (MANGLER)
-* **de/voice/questions/find_ambulance.mp3** Finde den Krankenwagen. (MANGLER)
-* **de/voice/questions/find_politibil.mp3** Finde das Polizeiauto. (MANGLER)
-* **de/voice/questions/find_stigevogn.mp3** Finde die Drehleiter. (MANGLER)
-* **de/voice/questions/find_politimotorcykel.mp3** Finde das Polizeimotorrad. (MANGLER)
-* **de/voice/questions/find_kranbil.mp3** Finde den Abschleppwagen. (MANGLER)
-* **de/voice/questions/find_redningshelikopter.mp3** Finde den Rettungshubschrauber. (MANGLER)
+* **de/voice/questions/find_brandbil.mp3** Finde das Feuerwehrauto.
+* **de/voice/questions/find_ambulance.mp3** Finde den Krankenwagen.
+* **de/voice/questions/find_politibil.mp3** Finde das Polizeiauto.
+* **de/voice/questions/find_stigevogn.mp3** Finde die Drehleiter.
+* **de/voice/questions/find_politimotorcykel.mp3** Finde das Polizeimotorrad.
+* **de/voice/questions/find_kranbil.mp3** Finde den Abschleppwagen.
+* **de/voice/questions/find_redningshelikopter.mp3** Finde den Rettungshubschrauber.
 * **de/voice/questions/find_redningsbaad.mp3** Finde das Seenotrettungsboot. (MANGLER)
 * **de/voice/questions/find_akutlaegebil.mp3** Finde das Notarztauto. (MANGLER)
 * **de/voice/questions/find_traktor.mp3** Finde den Traktor.
@@ -838,13 +838,13 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **de/voice/correct/correct_loebehjul.mp3** Ja, richtig! Das ist ein Tretroller.
 * **de/voice/correct/correct_fejemaskine.mp3** Ja, richtig! Das ist eine Kehrmaschine.
 * **de/voice/correct/correct_sneplov.mp3** Ja, richtig! Das ist ein Schneepflug.
-* **de/voice/correct/correct_brandbil.mp3** Ja, richtig! Das ist ein Feuerwehrauto. (MANGLER)
-* **de/voice/correct/correct_ambulance.mp3** Ja, richtig! Das ist ein Krankenwagen. (MANGLER)
-* **de/voice/correct/correct_politibil.mp3** Ja, richtig! Das ist ein Polizeiauto. (MANGLER)
-* **de/voice/correct/correct_stigevogn.mp3** Ja, richtig! Das ist eine Drehleiter. (MANGLER)
-* **de/voice/correct/correct_politimotorcykel.mp3** Ja, richtig! Das ist ein Polizeimotorrad. (MANGLER)
-* **de/voice/correct/correct_kranbil.mp3** Ja, richtig! Das ist ein Abschleppwagen. (MANGLER)
-* **de/voice/correct/correct_redningshelikopter.mp3** Ja, richtig! Das ist ein Rettungshubschrauber. (MANGLER)
+* **de/voice/correct/correct_brandbil.mp3** Ja, richtig! Das ist ein Feuerwehrauto.
+* **de/voice/correct/correct_ambulance.mp3** Ja, richtig! Das ist ein Krankenwagen.
+* **de/voice/correct/correct_politibil.mp3** Ja, richtig! Das ist ein Polizeiauto.
+* **de/voice/correct/correct_stigevogn.mp3** Ja, richtig! Das ist eine Drehleiter.
+* **de/voice/correct/correct_politimotorcykel.mp3** Ja, richtig! Das ist ein Polizeimotorrad.
+* **de/voice/correct/correct_kranbil.mp3** Ja, richtig! Das ist ein Abschleppwagen.
+* **de/voice/correct/correct_redningshelikopter.mp3** Ja, richtig! Das ist ein Rettungshubschrauber.
 * **de/voice/correct/correct_redningsbaad.mp3** Ja, richtig! Das ist ein Seenotrettungsboot. (MANGLER)
 * **de/voice/correct/correct_akutlaegebil.mp3** Ja, richtig! Das ist ein Notarztauto. (MANGLER)
 * **de/voice/correct/correct_traktor.mp3** Ja, richtig! Das ist ein Traktor.
@@ -929,13 +929,13 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **de/voice/names/loebehjul.mp3** Tretroller.
 * **de/voice/names/fejemaskine.mp3** Kehrmaschine.
 * **de/voice/names/sneplov.mp3** Schneepflug.
-* **de/voice/names/brandbil.mp3** Feuerwehrauto. (MANGLER)
-* **de/voice/names/ambulance.mp3** Krankenwagen. (MANGLER)
-* **de/voice/names/politibil.mp3** Polizeiauto. (MANGLER)
-* **de/voice/names/stigevogn.mp3** Drehleiter. (MANGLER)
-* **de/voice/names/politimotorcykel.mp3** Polizeimotorrad. (MANGLER)
-* **de/voice/names/kranbil.mp3** Abschleppwagen. (MANGLER)
-* **de/voice/names/redningshelikopter.mp3** Rettungshubschrauber. (MANGLER)
+* **de/voice/names/brandbil.mp3** Feuerwehrauto.
+* **de/voice/names/ambulance.mp3** Krankenwagen.
+* **de/voice/names/politibil.mp3** Polizeiauto.
+* **de/voice/names/stigevogn.mp3** Drehleiter.
+* **de/voice/names/politimotorcykel.mp3** Polizeimotorrad.
+* **de/voice/names/kranbil.mp3** Abschleppwagen.
+* **de/voice/names/redningshelikopter.mp3** Rettungshubschrauber.
 * **de/voice/names/redningsbaad.mp3** Seenotrettungsboot. (MANGLER)
 * **de/voice/names/akutlaegebil.mp3** Notarztauto. (MANGLER)
 * **de/voice/names/traktor.mp3** Traktor.

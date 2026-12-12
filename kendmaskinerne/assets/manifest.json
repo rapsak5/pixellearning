@@ -20,6 +20,60 @@
       "runtime": "optimized/01_start/startskaerm.webp"
     },
     {
+      "path": "02_machines/bondegaarden/ballepresser_helfigur.png",
+      "size_px": [
+        1296,
+        786
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/ballepresser_helfigur.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/ballepresser_portraet.png",
+      "size_px": [
+        1296,
+        1088
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/ballepresser_portraet.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/finsnitter_helfigur.png",
+      "size_px": [
+        1296,
+        869
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/finsnitter_helfigur.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/finsnitter_portraet.png",
+      "size_px": [
+        1296,
+        1158
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/finsnitter_portraet.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/fodervogn_helfigur.png",
+      "size_px": [
+        1296,
+        785
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/fodervogn_helfigur.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/fodervogn_portraet.png",
+      "size_px": [
+        1296,
+        1020
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/fodervogn_portraet.webp"
+    },
+    {
       "path": "02_machines/bondegaarden/gyllevogn_helfigur.png",
       "size_px": [
         1280,
@@ -47,6 +101,69 @@
       "runtime": "optimized/machines/bondegaarden/harve_helfigur.webp"
     },
     {
+      "path": "02_machines/bondegaarden/harve_portraet.png",
+      "size_px": [
+        1296,
+        751
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/harve_portraet.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/kartoffeloptager_helfigur.png",
+      "size_px": [
+        1296,
+        691
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/kartoffeloptager_helfigur.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/kartoffeloptager_portraet.png",
+      "size_px": [
+        1296,
+        873
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/kartoffeloptager_portraet.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/malkerobot_helfigur.png",
+      "size_px": [
+        1249,
+        799
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/malkerobot_helfigur.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/malkerobot_portraet.png",
+      "size_px": [
+        1277,
+        1082
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/malkerobot_portraet.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/marksproejte_helfigur.png",
+      "size_px": [
+        1296,
+        756
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/marksproejte_helfigur.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/marksproejte_portraet.png",
+      "size_px": [
+        1296,
+        933
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/marksproejte_portraet.webp"
+    },
+    {
       "path": "02_machines/bondegaarden/mejetaersker_helfigur.png",
       "size_px": [
         1280,
@@ -63,6 +180,24 @@
       ],
       "quality": "production_candidate",
       "runtime": "optimized/machines/bondegaarden/mejetaersker_portraet.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/minilaesser_helfigur.png",
+      "size_px": [
+        1296,
+        817
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/minilaesser_helfigur.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/minilaesser_portraet.png",
+      "size_px": [
+        1296,
+        1043
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/minilaesser_portraet.webp"
     },
     {
       "path": "02_machines/bondegaarden/plov_helfigur.png",
@@ -83,6 +218,24 @@
       "runtime": "optimized/machines/bondegaarden/plov_portraet.webp"
     },
     {
+      "path": "02_machines/bondegaarden/saamaskine_helfigur.png",
+      "size_px": [
+        1296,
+        633
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/saamaskine_helfigur.webp"
+    },
+    {
+      "path": "02_machines/bondegaarden/saamaskine_portraet.png",
+      "size_px": [
+        1296,
+        772
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/saamaskine_portraet.webp"
+    },
+    {
       "path": "02_machines/bondegaarden/traktor_helfigur.png",
       "size_px": [
         1280,
@@ -99,6 +252,132 @@
       ],
       "quality": "production_candidate",
       "runtime": "optimized/machines/bondegaarden/traktor_portraet.webp"
+    },
+    {
+      "path": "02_machines/udrykning/ambulance_helfigur.png",
+      "size_px": [
+        1296,
+        715
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/ambulance_helfigur.webp"
+    },
+    {
+      "path": "02_machines/udrykning/ambulance_portraet.png",
+      "size_px": [
+        1296,
+        960
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/ambulance_portraet.webp"
+    },
+    {
+      "path": "02_machines/udrykning/brandbil_helfigur.png",
+      "size_px": [
+        1280,
+        658
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/brandbil_helfigur.webp"
+    },
+    {
+      "path": "02_machines/udrykning/brandbil_portraet.png",
+      "size_px": [
+        1296,
+        952
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/brandbil_portraet.webp"
+    },
+    {
+      "path": "02_machines/udrykning/kranbil_helfigur.png",
+      "size_px": [
+        1292,
+        806
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/kranbil_helfigur.webp"
+    },
+    {
+      "path": "02_machines/udrykning/kranbil_portraet.png",
+      "size_px": [
+        1296,
+        1141
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/kranbil_portraet.webp"
+    },
+    {
+      "path": "02_machines/udrykning/politibil_helfigur.png",
+      "size_px": [
+        1296,
+        613
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/politibil_helfigur.webp"
+    },
+    {
+      "path": "02_machines/udrykning/politibil_portraet.png",
+      "size_px": [
+        1296,
+        877
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/politibil_portraet.webp"
+    },
+    {
+      "path": "02_machines/udrykning/politimotorcykel_helfigur.png",
+      "size_px": [
+        1174,
+        831
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/politimotorcykel_helfigur.webp"
+    },
+    {
+      "path": "02_machines/udrykning/politimotorcykel_portraet.png",
+      "size_px": [
+        1296,
+        1172
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/politimotorcykel_portraet.webp"
+    },
+    {
+      "path": "02_machines/udrykning/redningshelikopter_helfigur.png",
+      "size_px": [
+        1296,
+        638
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/redningshelikopter_helfigur.webp"
+    },
+    {
+      "path": "02_machines/udrykning/redningshelikopter_portraet.png",
+      "size_px": [
+        1296,
+        992
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/redningshelikopter_portraet.webp"
+    },
+    {
+      "path": "02_machines/udrykning/stigevogn_helfigur.png",
+      "size_px": [
+        1296,
+        821
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/stigevogn_helfigur.webp"
+    },
+    {
+      "path": "02_machines/udrykning/stigevogn_portraet.png",
+      "size_px": [
+        1296,
+        1179
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/stigevogn_portraet.webp"
     },
     {
       "path": "02_machines/byen/bil_helfigur.png",
