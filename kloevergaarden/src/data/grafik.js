@@ -8,7 +8,7 @@
   'use strict';
   KG.GRAFIK = {
     base: 'assets/grafik/', ext: 'webp', skala: 0.625,
-    stat: {"missing": 7, "available": 280},
+    stat: {"missing": 19, "available": 280},
     filer: {
       stilark: {"b":0,"dir":"reference","w":1536,"h":1024,"opaque":1,"bb":[0,0,1536,1024],"s":"missing","ref":1},
       bygning_stuehus: {"b":1,"dir":"buildings","w":1024,"h":1024,"bb":[77,163,946,962],"s":"available"},
@@ -296,7 +296,20 @@
       vare_cherrytomat: {"b":25,"dir":"goods","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[178,55,846,969]},
       vare_boeftomat: {"b":25,"dir":"goods","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[54,98,970,926]},
       vare_jordbaer_tidlig: {"b":25,"dir":"goods","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[54,105,970,918]},
-      vare_jordbaer_sen: {"b":25,"dir":"goods","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[54,140,970,884]}
+      vare_jordbaer_sen: {"b":25,"dir":"goods","w":1024,"h":1024,"s":"available","kilde":"gemini","bb":[54,140,970,884]},
+      /* v0.29 (12/12): bestilt hos Gemini og ChatGPT. Bruges først, når de står i HUS og IT i src/art/dybde.js */
+      hus_drivhus: {"b":29,"dir":"production","w":1024,"h":1024,"s":"missing"},
+      hus_drivhus_ruin: {"b":29,"dir":"production","w":1024,"h":1024,"s":"missing"},
+      hus_syltehus: {"b":29,"dir":"production","w":1024,"h":1024,"s":"missing"},
+      hus_syltehus_ruin: {"b":29,"dir":"production","w":1024,"h":1024,"s":"missing"},
+      hus_gaardbutik: {"b":29,"dir":"production","w":1024,"h":1024,"s":"missing"},
+      hus_gaardbutik_ruin: {"b":29,"dir":"production","w":1024,"h":1024,"s":"missing"},
+      hegn_bjaelke: {"b":29,"dir":"decorations","w":1024,"h":1024,"s":"missing"},
+      vare_bacon: {"b":29,"dir":"goods","w":1024,"h":1024,"s":"missing"},
+      vare_syltetoej_jordbaer: {"b":29,"dir":"goods","w":1024,"h":1024,"s":"missing"},
+      vare_syltetoej_hindbaer: {"b":29,"dir":"goods","w":1024,"h":1024,"s":"missing"},
+      vare_syltetoej_solbaer: {"b":29,"dir":"goods","w":1024,"h":1024,"s":"missing"},
+      vare_ribsgele: {"b":29,"dir":"goods","w":1024,"h":1024,"s":"missing"}
     }
   };
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));
