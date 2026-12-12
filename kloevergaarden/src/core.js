@@ -8,7 +8,7 @@
 (() => {
   'use strict';
   const KG = window.KG = window.KG || {};
-  KG.VERSION = '0.28';   // 0.28: drivhus, 28 marker, længere tider, dyrere kløverblade. 0.27: indstillinger, Frugthaven som investering, plager der vokser (bygger på 0.26 med vejret)
+  KG.VERSION = '0.29';   // 0.29: gårdkat mod rotter og mus i laden, ræven og gårdhunden, pynt for kløverblade. 0.28: drivhus, 28 marker, længere tider, dyrere kløverblade. 0.27: indstillinger, Frugthaven som investering, plager der vokser (bygger på 0.26 med vejret)
   /* W er designbredden. Skærme, der ikke er brede, tegnes i 1920x1080 og centreres.
      LW er hele den logiske bredde, som følger telefonens format (op til WMAX). */
   const W = 1920, H = 1080, WMAX = 2880;   // v0.22: 2880 (før 2400), så brede telefoner med browserens bjælke også fyldes ud
@@ -259,6 +259,28 @@
     }
     if (p.state === 'load') p.cbs.push(cb); else cb(p);
   }
+  /* v0.29 (Kaspers ønske 12/12): farver på stuehuset og laden. Billedet males om én gang, når det hentes.
+     lys: de hvide mure får en ny farve (stuehuset). roed: de røde brædder får en ny farve (laden). [farvetone, mætning, lyshed] */
+  const OMFARV = KG.OMFARV = {
+    hus_gul: { lys: [44, 0.8, 0.76] }, hus_roed: { lys: [10, 0.55, 0.66] }, hus_blaa: { lys: [206, 0.55, 0.8] },
+    lade_blaa: { roed: [212, 0.72, 0.02] }, lade_groen: { roed: [132, 0.5, -0.06] }, lade_sort: { roed: [20, 0.06, -0.3] }
+  };
+  const rgb2hsl = (r, g, b) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; if (mx === mn) return [0, 0, l]; const d = mx - mn, s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); let h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h * 60, s, l]; };
+  const hue2 = (p, q, t) => { if (t < 0) t += 1; if (t > 1) t -= 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+  const hsl2rgb = (h, s, l) => { h /= 360; if (!s) return [l * 255, l * 255, l * 255]; const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q; return [hue2(p, q, h + 1 / 3) * 255, hue2(p, q, h) * 255, hue2(p, q, h - 1 / 3) * 255]; };
+  KG.omfarv = (g, w, h, id) => {
+    const M = OMFARV[id]; if (!M) return 0;
+    let d, n = 0; try { d = g.getImageData(0, 0, w, h); } catch (e) { return 0; }   // et billede fra en anden adresse kan ikke læses
+    const a = d.data;
+    for (let i = 0; i < a.length; i += 4) {
+      if (a[i + 3] < 30) continue;
+      const c = rgb2hsl(a[i], a[i + 1], a[i + 2]); let o = null;
+      if (M.lys && Math.max(a[i], a[i + 1], a[i + 2]) - Math.min(a[i], a[i + 1], a[i + 2]) < 48 && c[2] > 0.7) o = hsl2rgb(M.lys[0], M.lys[1], Math.min(0.96, c[2] * M.lys[2] / 0.9));
+      else if (M.roed && c[1] > 0.35 && c[2] > 0.18 && c[2] < 0.82 && (c[0] < 22 || c[0] > 340)) o = hsl2rgb(M.roed[0], c[1] * M.roed[1], Math.max(0.04, Math.min(0.9, c[2] + M.roed[2])));
+      if (o) { a[i] = o[0]; a[i + 1] = o[1]; a[i + 2] = o[2]; n++; }
+    }
+    g.putImageData(d, 0, 0); return n;
+  };
   KG.pngInfo = () => { const o = { ok: 0, load: 0, err: 0, fejl: [] }; for (const u in pngs) { o[pngs[u].state]++; if (pngs[u].state === 'err') o.fejl.push(u); } return o; };
   function loadPng(e, sp, px) {
     pngImage(sp.png, (p) => {
@@ -292,6 +314,7 @@
       }
       if (sp.flip) { g.save(); g.translate(W, 0); g.scale(-1, 1); g.drawImage(p.img, 0, 0, W, H); g.restore(); }
       else g.drawImage(p.img, 0, 0, W, H);
+      if (sp.farve) KG.omfarv(g, w, h, sp.farve);
       pending--;
       const u = e.scale / px;          // logiske enheder pr. pixel i lærredet
       c.lw = w * u; c.lh = h * u; c.lax = ((sp.ax || 0) * px - cx0) * u; c.lay = ((sp.ay || 0) * px - y0) * u;

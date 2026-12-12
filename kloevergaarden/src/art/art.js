@@ -1805,6 +1805,10 @@
         });
         b.path(b.P().M(-8, 12).L(8, 12).L(4, 24).L(-4, 24).Z(), '#d8b878', { s: '#8a6a3a', w: 1 });
         break;
+      case 'rotte':
+        /* v0.29: rotte og mus (plagen i laden) */
+        rotte(b, 0, 16, 1.5, '#8a7464'); rotte(b, 6, -8, 0.9, '#a8988a');
+        break;
       case 'regnorm':
         b.path(b.P().M(-22, 10).C(-20, -10, -6, -10, -2, 2).C(2, 14, 14, 14, 20, -6), 'none', { s: '#8a2a44', w: 12 });
         b.path(b.P().M(-22, 10).C(-20, -10, -6, -10, -2, 2).C(2, 14, 14, 14, 20, -6), 'none', { s: '#f28da0', w: 9 });
@@ -2010,6 +2014,36 @@
       [-22, 20].forEach(function (x) { b.rect(x, -40, 4, 22, 1, '#6a3f22'); });
       b.rect(-25, -38, 52, 5, 1.5, '#b88450'); b.rect(-25, -30, 52, 5, 1.5, '#a87440');
       if (snow) { b.rect(-26, -23, 52, 3, 1.5, '#fff'); b.rect(-25, -40, 52, 2.6, 1.3, '#fff'); }
+    } else if (k === 'stakit') {
+      /* v0.29: hvidt stakit, skråt som gården (går ned mod højre) */
+      b.shadow(4, 4, 44, 6, 0.22);
+      var sp = function (t) { return [-40 + 80 * t, -20 + 40 * t]; };
+      for (i = 0; i <= 10; i++) { var q = sp(i / 10); b.path(b.P().M(q[0] - 2.2, q[1]).L(q[0] - 2.2, q[1] - 22).L(q[0], q[1] - 26).L(q[0] + 2.2, q[1] - 22).L(q[0] + 2.2, q[1]).Z(), b.lin(['#ffffff', '#dcd6cc'], 0, 0, 1, 0), { s: '#a8a090', w: 0.6 }); }
+      [8, 18].forEach(function (z) { var a0 = sp(0), a1 = sp(1); b.line([[a0[0], a0[1] - z], [a1[0], a1[1] - z]], '#f4f0e8', 2.2, { op: 0.95 }); });
+      if (snow) for (i = 0; i <= 10; i++) { var q2 = sp(i / 10); b.ell(q2[0], q2[1] - 25, 2.6, 1.2, '#fff'); }
+    } else if (k === 'rosenbue') {
+      /* v0.29: hvid bue med klatreroser */
+      b.shadow(1, 1, 26, 6, 0.28);
+      [-18, 18].forEach(function (x) { b.rect(x - 2, -44, 4, 44, 1, '#f4f0e8', { s: '#a8a090', w: 0.6 }); });
+      b.path(b.P().M(-20, -44).Q(-20, -66, 0, -66).Q(20, -66, 20, -44), 'none', { s: '#a8a090', w: 5 });
+      b.path(b.P().M(-20, -44).Q(-20, -66, 0, -66).Q(20, -66, 20, -44), 'none', { s: '#f4f0e8', w: 3.6 });
+      var rr = rng('rosenbue');
+      for (i = 0; i < 26; i++) {
+        var t2 = i / 25, a3 = Math.PI * (1 - t2), x3 = t2 < 0.2 ? -19 : t2 > 0.8 ? 19 : Math.cos(a3) * 20, y3 = t2 < 0.2 ? -8 - t2 * 180 : t2 > 0.8 ? -8 - (1 - t2) * 180 : -44 - Math.sin(a3) * 22 + (t2 < 0.5 ? 0 : 0);
+        b.ell(x3 + (rr() - 0.5) * 6, y3 + (rr() - 0.5) * 4, 3.4, 2.4, rr() < 0.5 ? '#4a9a34' : '#3a8028', { rot: rr() * 180 });
+        if (i % 2 === 0) { b.circle(x3 + (rr() - 0.5) * 5, y3 + (rr() - 0.5) * 4, 2.3, rr() < 0.5 ? '#e0405a' : '#f27a90'); }
+      }
+      if (snow) b.path(b.P().M(-20, -46).Q(-20, -68, 0, -68).Q(20, -68, 20, -46), 'none', { s: '#fff', w: 2 });
+    } else if (k === 'hundehus') {
+      /* v0.29: rødt hundehus med navneskilt */
+      b.shadow(2, 1, 26, 7, 0.3);
+      b.path(b.P().M(-20, 0).L(-20, -22).L(4, -10).L(4, 12).Z(), b.lin(['#c83a34', '#9a2a26']), { s: '#6a1a16', w: 0.8 });
+      b.path(b.P().M(4, 12).L(4, -10).L(22, -19).L(22, 3).Z(), b.lin(['#e04a40', '#b8342e']), { s: '#6a1a16', w: 0.8 });
+      b.path(b.P().M(8, 6).L(8, -3).Q(13, -9, 18, -6).L(18, 1).Z(), '#3a2016');
+      b.path(b.P().M(-23, -21).L(-6, -36).L(8, -10).L(4, -8).Z(), snow ? '#f4f8fc' : '#6a6460', { s: '#3a3430', w: 0.8 });
+      b.path(b.P().M(-6, -36).L(25, -21).L(22, -18).L(8, -10).Z(), snow ? '#e4ecf4' : '#857e78', { s: '#3a3430', w: 0.8 });
+      b.rect(-15, -15, 12, 5, 1, '#f6e2b0', { s: '#8a6a3a', w: 0.5 });
+      b.circle(-1, 9, 3, '#d8d0c0', { s: '#8a8070', w: 0.6 });
     }
     return b.done({ flip: !!p.flip });
   }
@@ -2222,6 +2256,117 @@
     return b.done({ flip: !!p.flip });
   }
 
+  /* ---------- v0.29 (Kaspers ønske 12/12): gårdkat, gårdhund, ræv og rotte ----------
+     Samme malede stil som hønen og løbeanden. Kan tegnes i Gemini senere (se claude/kloevergaarden-v029.md) */
+  var KATFARVE = { roed: ['#ec9a44', '#c0681e', '#fde6c6'], sort: ['#3e383c', '#1e1a1e', '#6a6268'], graa: ['#a4aab2', '#70767e', '#eef1f4'] };
+  function sKat(p) {
+    /* kat, der sidder ned og kigger lidt til venstre. p.col: roed (standard), sort, graa */
+    var b = new B('kat' + stab(p)), C = KATFARVE[p.col] || KATFARVE.roed, base = C[0], ol = shade(base, -0.6);
+    b.shadow(2, 0, 13, 3.6, 0.3);
+    /* halen ligger rundt om poterne */
+    b.path(b.P().M(7, -2).Q(19, -1, 18, -9).Q(17, -15, 12, -15), 'none', { s: ol, w: 5.2 });
+    b.path(b.P().M(7, -2).Q(19, -1, 18, -9).Q(17, -15, 12, -15), 'none', { s: base, w: 3.8 });
+    /* kroppen */
+    b.path(b.P().M(-9, 0).Q(-12, -13, -6, -20).Q(0, -24, 6, -20).Q(12, -12, 10, 0).Z(), b.rad([[0, shade(base, 0.28)], [1, shade(base, -0.06)]], 0.4, 0.3, 0.85), { s: ol, w: 0.9 });
+    if (p.col !== 'sort' && p.col !== 'graa') [[2, -17], [6, -12], [7, -6]].forEach(function (q) { b.path(b.P().M(q[0] - 1, q[1]).Q(q[0] + 2, q[1] + 1, q[0] + 4, q[1] - 1), 'none', { s: C[1], w: 1.6 }); });
+    b.path(b.P().M(-6, -1).Q(-8, -11, -3, -17).Q(1, -11, 0, -1).Z(), C[2], { op: 0.92 });
+    /* forpoter */
+    b.ell(-5, -1.2, 3, 1.8, C[2], { s: ol, w: 0.7 }); b.ell(1, -1, 3, 1.8, C[2], { s: ol, w: 0.7 });
+    /* hovedet */
+    b.path(b.P().M(-10, -30).L(-11, -39).L(-4, -34).Z(), base, { s: ol, w: 0.9 });
+    b.path(b.P().M(0, -34).L(5, -39).L(5, -30).Z(), base, { s: ol, w: 0.9 });
+    b.path(b.P().M(-9, -31).L(-9.6, -36.6).L(-5.6, -33.6).Z(), '#f3a6b4');
+    b.path(b.P().M(1.2, -33.4).L(4, -36.4).L(4, -31).Z(), '#f3a6b4');
+    b.ell(-3, -27, 8.6, 7.6, b.rad([[0, shade(base, 0.3)], [1, base]], 0.4, 0.35, 0.8), { s: ol, w: 0.9 });
+    if (p.col !== 'sort' && p.col !== 'graa') { b.line([[-4, -34], [-4, -31]], C[1], 1.2); b.line([[-1.4, -34], [-1.8, -31.2]], C[1], 1.2); }
+    b.ell(-4, -24, 4.4, 3, C[2]);
+    /* øjne, næse og knurhår */
+    [[-7, -28], [0.4, -28]].forEach(function (q) { b.ell(q[0], q[1], 2, 2.3, p.col === 'sort' ? '#e8c030' : '#7ac040'); b.ell(q[0], q[1], 0.7, 1.9, '#1e1612'); b.circle(q[0] - 0.6, q[1] - 0.9, 0.5, '#fff'); });
+    b.path(b.P().M(-4.8, -25).L(-2.6, -25).L(-3.7, -23.6).Z(), '#e07a8a');
+    b.curve([[-6, -22.4], [-3.7, -21.6], [-1.6, -22.4]], ol, 0.6);
+    [[-1, -24, 7, -25.4], [-1, -23, 7, -22.2], [-6.4, -24, -13.4, -25.4], [-6.4, -23, -13.4, -22]].forEach(function (q) { b.line([[q[0], q[1]], [q[2], q[3]]], '#fff', 0.45, { op: 0.85 }); });
+    if (p.nisse) nisseHue(b, -3, -34, 0.55, 1);
+    return b.done({ flip: !!p.flip });
+  }
+  var HUNDFARVE = { brun: ['#f6efe2', '#b8763a', '#7a4a24'], sort: ['#3a3434', '#2a2424', '#1a1414'], plet: ['#fbf8f2', '#2e2828', '#1a1414'] };
+  function sHund(p) {
+    /* gårdhund, der står og holder vagt. p.col: brun (hvid med brune plader, standard), sort, plet. p.goer: munden åben */
+    var b = new B('hund' + stab(p)), C = HUNDFARVE[p.col] || HUNDFARVE.brun, base = C[0], ol = shade(base === '#3a3434' ? '#3a3434' : '#8a6a4a', -0.45);
+    b.shadow(0, 0, 20, 4.5, 0.32);
+    /* ben bagved */
+    b.rect(-14, -12, 4.2, 12, 2, shade(base, -0.12), { s: ol, w: 0.8 }); b.rect(9, -12, 4.2, 12, 2, shade(base, -0.12), { s: ol, w: 0.8 });
+    /* hale op */
+    b.path(b.P().M(14, -20).Q(22, -24, 21, -34), 'none', { s: ol, w: 5 }); b.path(b.P().M(14, -20).Q(22, -24, 21, -34), 'none', { s: C[0] === '#fbf8f2' ? '#fbf8f2' : C[1], w: 3.6 });
+    /* kroppen */
+    b.path(b.P().M(-16, -12).Q(-18, -24, -8, -25).L(12, -25).Q(18, -24, 17, -14).Q(16, -9, 10, -10).L(-10, -10).Q(-15, -9, -16, -12).Z(), b.lin([[0, shade(base, 0.12)], [1, shade(base, -0.08)]]), { s: ol, w: 0.9 });
+    if (p.col !== 'sort') {
+      var cl = b.clip(function (bb) { bb.path(bb.P().M(-16, -12).Q(-18, -24, -8, -25).L(12, -25).Q(18, -24, 17, -14).Q(16, -9, 10, -10).L(-10, -10).Q(-15, -9, -16, -12).Z(), '#000'); });
+      b.push({ clip: cl });
+      if (p.col === 'plet') [[-8, -20, 2.6], [0, -15, 2], [6, -21, 2.4], [12, -15, 2], [-3, -23, 1.6], [9, -12, 1.4]].forEach(function (q) { b.circle(q[0], q[1], q[2], C[1]); });
+      else { b.ell(4, -22, 8, 6, C[1]); b.ell(14, -16, 4, 5, C[1]); }
+      b.pop();
+    }
+    /* ben foran */
+    b.rect(-11, -12, 4.4, 12.4, 2, base, { s: ol, w: 0.8 }); b.rect(5, -12, 4.4, 12.4, 2, base, { s: ol, w: 0.8 });
+    /* hoved */
+    b.path(b.P().M(-14, -24).Q(-18, -34, -12, -38).Q(-4, -40, -2, -32).Q(-1, -26, -8, -24).Z(), base, { s: ol, w: 0.9 });
+    if (p.col === 'brun') b.path(b.P().M(-8, -38.5).Q(-3, -39, -2, -32).Q(-5, -30, -7, -33).Z(), C[1]);
+    b.path(b.P().M(-16, -31).Q(-24, -31, -24, -28).Q(-22, -25, -15, -26).Z(), shade(base, 0.04), { s: ol, w: 0.9 });
+    b.ell(-23.6, -29.6, 2, 1.5, '#1e1612');
+    if (p.goer) { b.path(b.P().M(-22, -26.4).Q(-18, -22, -15, -26).Z(), '#7a2a2a'); b.ell(-19, -24.6, 2, 1.2, '#e86a7a'); }
+    else b.curve([[-22.6, -26.2], [-19, -25.4], [-16, -26.4]], ol, 0.7);
+    b.circle(-12, -33.6, 1.5, '#1e1612'); b.circle(-12.5, -34.2, 0.5, '#fff');
+    /* ører */
+    b.path(b.P().M(-9, -38).Q(-3, -38, -3, -30).Q(-7, -31, -9, -38).Z(), p.col === 'plet' ? '#fbf8f2' : C[p.col === 'sort' ? 1 : 2], { s: ol, w: 0.8 });
+    if (p.col === 'plet') b.circle(-5.4, -33.4, 1.6, C[1]);
+    /* halsbånd */
+    b.path(b.P().M(-13, -25.4).Q(-8, -23.4, -3, -27), 'none', { s: '#d8403a', w: 2.2 });
+    b.circle(-7.6, -23.4, 1.3, '#f2c440');
+    if (p.nisse) nisseHue(b, -9, -39, 0.6, 1);
+    return b.done({ flip: !!p.flip });
+  }
+  function sRaev(p) {
+    /* ræven lister. p.loeb: den løber væk (strakt krop) */
+    var b = new B('raev' + stab(p)), base = '#e2742a', ol = '#7a3410', loeb = !!p.loeb, y = loeb ? -1 : 0;
+    b.shadow(0, 0, 22, 4, 0.3);
+    /* ben */
+    var ben = loeb ? [[-12, -8, -18, 0], [-6, -8, -2, 0], [7, -8, 3, 0], [12, -8, 18, -1]] : [[-11, -9, -12, 0], [-6, -9, -5, 0], [8, -9, 8, 0], [13, -9, 14, 0]];
+    ben.forEach(function (q) { b.line([[q[0], q[1] + y], [q[2], q[3]]], '#3a2016', 2.6); });
+    /* halen: stor og busket med hvid spids */
+    b.path(b.P().M(14, -14 + y).Q(28, -18 + y, 34, -10 + y).Q(30, -4 + y, 22, -6 + y).Q(17, -8 + y, 14, -10 + y).Z(), b.lin([[0, '#f08a3a'], [1, '#c85a1a']]), { s: ol, w: 0.9 });
+    b.path(b.P().M(29, -14.6 + y).Q(35, -12 + y, 34, -10 + y).Q(31, -6.6 + y, 27, -7.4 + y).Q(30, -10 + y, 29, -14.6 + y).Z(), '#fbf6ee');
+    /* kroppen, lav og lang, når den lister */
+    var kh = loeb ? 0 : 2;
+    b.path(b.P().M(-14, -10 + y).Q(-16, -20 + y + kh, -6, -20 + y + kh).L(10, -19 + y + kh).Q(17, -18 + y, 16, -11 + y).Q(15, -7 + y, 8, -8 + y).L(-9, -8 + y).Q(-13, -8 + y, -14, -10 + y).Z(), b.lin([[0, '#ee8a3e'], [1, '#c8601e']]), { s: ol, w: 0.9 });
+    b.path(b.P().M(-12, -9 + y).Q(-4, -7 + y, 6, -9 + y).Q(0, -12 + y, -10, -12 + y).Z(), '#fbf2e4', { op: 0.9 });
+    /* hovedet med spids snude */
+    var hy = loeb ? -20 : -17;
+    b.path(b.P().M(-12, hy + 2 + y).Q(-16, hy - 6 + y, -10, hy - 8 + y).Q(-4, hy - 8 + y, -3, hy - 2 + y).Q(-4, hy + 4 + y, -10, hy + 4 + y).Z(), base, { s: ol, w: 0.9 });
+    b.path(b.P().M(-14, hy - 2 + y).L(-25, hy + 1 + y).L(-12, hy + 4 + y).Z(), '#fbf2e4', { s: ol, w: 0.8 });
+    b.path(b.P().M(-14, hy - 2 + y).L(-25, hy + 1 + y).L(-18, hy - 2 + y).Z(), base);
+    b.circle(-24.6, hy + 1 + y, 1.4, '#1e1612');
+    b.path(b.P().M(-11, hy - 6 + y).L(-12, hy - 14 + y).L(-7, hy - 8 + y).Z(), base, { s: ol, w: 0.8 });
+    b.path(b.P().M(-6.6, hy - 7.6 + y).L(-4.6, hy - 15 + y).L(-3.4, hy - 6 + y).Z(), base, { s: ol, w: 0.8 });
+    b.path(b.P().M(-11, hy - 7 + y).L(-11.6, hy - 12 + y).L(-8.6, hy - 8 + y).Z(), '#3a2016');
+    b.ell(-14, hy - 2.6 + y, 1.6, 1.1, '#f2c030'); b.ell(-14.2, hy - 2.6 + y, 0.6, 1, '#1e1612');
+    return b.done({ flip: !!p.flip });
+  }
+  function rotte(b, x, y, s, col) {
+    /* lille brun rotte med lang hale (ikon og på gården) */
+    col = col || '#8a7464';
+    var ol = shade(col, -0.55);
+    b.push({ x: x, y: y, s: s });
+    b.path(b.P().M(9, -3).Q(18, -1, 22, -8).Q(24, -13, 20, -15), 'none', { s: '#e0a0a8', w: 1.4 });
+    b.path(b.P().M(-10, -4).Q(-10, -13, 0, -13).Q(10, -13, 11, -4).Q(10, 0, 0, 0).Q(-8, 0, -10, -4).Z(), b.rad([[0, shade(col, 0.3)], [1, col]], 0.4, 0.3, 0.8), { s: ol, w: 0.8 });
+    b.path(b.P().M(-8, -9).Q(-16, -8, -18, -4).Q(-14, -2, -8, -3).Z(), col, { s: ol, w: 0.8 });
+    b.circle(-18, -4, 1.1, '#e07a8a');
+    b.circle(-7, -11, 3.2, shade(col, 0.15), { s: ol, w: 0.7 }); b.circle(-7, -11, 1.8, '#f3a6b4');
+    b.circle(-12.6, -7, 0.9, '#1e1612');
+    b.line([[-5, -1], [-6, 0.6]], '#e0a0a8', 1.2); b.line([[6, -1], [7, 0.6]], '#e0a0a8', 1.2);
+    b.pop();
+  }
+  function sRotte(p) { var b = new B('rotte' + stab(p)); b.shadow(0, 0, 10, 2.4, 0.25); rotte(b, 0, 0, 1, p.mus ? '#a8988a' : '#8a7464'); return b.done({ flip: !!p.flip }); }
+
   /* ---------- opslag ---------- */
   var SPR = {
     plot: sPlot, crop: sCrop, tree: sTree, pine: sPine, bush: sBush, rose: sRose,
@@ -2230,7 +2375,8 @@
     cow: sCow, hen: sHen, bee: sBee, butterfly: sButterfly, ladybug: sLadybug,
     farmer: sFarmer, farmer_head: sFarmerHead, boots: sBoots, shirt: sShirt, overalls: sOveralls,
     otto: sOtto, icon: sIcon, item: sItem, tab: sTab,
-    fence: sFence, coop: sCoop, berrybush: sBerrybush, vine: sVine, birdhouse: sBirdhouse, pond: sPond, pynt: sPynt, duck: sDuck, nisse: sNisse, bygning: sBygning, faar: sFaar, gris: sGris, loebeand: sLoebeand
+    fence: sFence, coop: sCoop, berrybush: sBerrybush, vine: sVine, birdhouse: sBirdhouse, pond: sPond, pynt: sPynt, duck: sDuck, nisse: sNisse, bygning: sBygning, faar: sFaar, gris: sGris, loebeand: sLoebeand,
+    kat: sKat, hund: sHund, raev: sRaev, rotte: sRotte
   };
   ART.names = Object.keys(SPR);
   var cache = {};

@@ -6,6 +6,19 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## v0.29 (12/12): gårdkat mod rotter og mus, ræven og gårdhunden, pynt for kløverblade
+
+Kaspers idéer 12/12 kl. 06.33 og afgørelser kl. 06.50 (pynt koster kløverblade, ræven må tage dyr).
+
+* **Rotter og mus i laden** (`KG.PLAGER.rotter` i `src/sim/plager.js`): ny plage fra niveau 3. Den rammer laden (mål `k: 'l'`), og løber uret ud, spiser rotterne 20, 30 eller 40 % (styrke 1 til 3, mindst 1) af korn, mel og det, der er gemt til foder (`SIM.rotteMad`, `SIM.rotterSpiser`). Det gemte til såning og foder skæres ned, så det aldrig er mere, end der ligger. Kuren er en gårdkat (`kur: { ting: 'kat' }`): har man en kat, bliver plagen afværget (1 kløverblad), købes den, mens plagen er der, er den klaret (2 kløverblade). Plagepanelet har en Køb-knap, der åbner butikken med katten valgt. Markmusene på Marken har stadig tårnfalkekassen.
+* **Gårdkat og gårdhund** i butikkens fane Ting (`kat` 600 mønter, `hund` 1.000 mønter). Katten sidder foran laden og i Ladens vindue, hunden står vagt mellem hønsene og kofolden. Alle katte og hunde tæller (`KG.KATTE`, `KG.HUNDE`, `SIM.harKat`, `SIM.harHund`). Ottos tip forklarer katten og hunden første gang.
+* **Ræven kommer** (`src/sim/raev.js`, `KG.RAEV_R`): fra niveau 2, første gang efter 12 minutters spil, derefter ca. hvert 25. minut (plus/minus 5). Venter, mens en plage eller vejr er i gang, og vejret venter på ræven. Banner med ræv, nedtælling (60 til 90 sek. spil) og målet (høns eller løbeænder). Ræven lister fra kanten mod dyrene. Med gårdhund jager hunden den væk med det samme (1 kløverblad). Uden hund: tryk på ræven (1 tryk, 2 fra niveau 6, 3 fra niveau 12), så løber den (1 kløverblad). Når uret er nede, tager den 1 dyr (2 fra niveau 10). Uret står stille, når man er væk. `?raev=1` eller `#raev` (`#raev-and` for løbeænderne) sender ræven med det samme.
+* **Pynt for kløverblade** (`src/data/shop.js`): farver på stuehuset (gul, rød, blå) og laden (blå, grøn, sort), hvidt stakit, rosenbue, hundehus, sort og grå kat, sort og plettet hund. Den gamle pynt koster stadig mønter. Pynten har nu flere sider i butikken (syv kort pr. side). Farverne males på billedet én gang, når det hentes (`KG.omfarv`, `KG.OMFARV` i `core.js`): de hvide mure på stuehuset og de røde brædder på laden. En farve, man ejer, kan males på eller tages af igen (`SIM.brugFarve`, `st.farve`). Pynt på Gården står på en plads på skærmen (`skaerm`).
+* **Grafik i kode** (`src/art/art.js`): `kat`, `hund`, `raev`, `rotte`, varen `rotte` og pynten `stakit`, `rosenbue`, `hundehus`.
+* **Vidste du:** tre nye kort (katte fanger mus og rotter, ræven jager mest i skumringen og om natten, hunden holder vagt). `sigTid` siger nu "et minut" og sekunder under et minut (`KG.sigTid`).
+* **Gem:** `st.farve`, `st.raev`, `st.raevNext` og tre nye tællere. Gem fra v0.28 indlæses (testet).
+* **Test:** ny `tools/test_v029.cjs` (39 tjek). `test_sim` 224, `test_flow` 130, `test_lade` 12, `test_vejr` 14, `test_toej` 11, `test_rundvisning` 29, `test_guide` 27, `test_v026` 10, `test_v028` 8 grønne. `test_play` fejler kun den kendte "Marken tegnes hurtigt nok" (20 ms). Robotten (`bot.cjs`) har ræven slået fra som plager og vejr.
+
 ## v0.28 (11/12 aften): dyrere kløverblade, længere tider, 28 marker, drivhus, mindre høst, gem til såning og bacon
 
 Kaspers ønsker 11/12 kl. 22.29 og 22.41.

@@ -289,7 +289,9 @@ console.log('--- pynt ---');
   const r = SIM.buy(s, 'skraemsel');
   check('pynt købes for mønter og giver erfaring', r.ok && SIM.has(s, 'skraemsel') && s.moenter === 5000 - KG.ITEM.skraemsel.pris.moenter && s.xp === xp0 + KG.XP.pynt);
   check('pynt kan kun købes én gang', SIM.buy(s, 'skraemsel').why === 'ejer');
-  check('hver ting i pynten har et område og en plads', KG.PYNT.length >= 5 && KG.PYNT.every((i) => KG.AREA[i.omraade] && i.sted.length === 2 && i.pris.moenter > 0));
+  /* v0.29: pynt for kløverblade. En farve maler stuehuset eller laden, resten står på en plads (sted) eller en plads på skærmen (skaerm) */
+  check('hver ting i pynten har et område og en plads, eller er en farve', KG.PYNT.length >= 5 && KG.PYNT.every((i) => (i.farve ? ['hus', 'lade'].includes(i.farve.del) : (KG.AREA[i.omraade] || i.omraade === 'gaarden') && ((i.sted || i.skaerm || []).length === 2)) && (i.pris.moenter > 0 || i.pris.blade > 0)), KG.PYNT.filter((i) => !(i.farve || ((KG.AREA[i.omraade] || i.omraade === 'gaarden') && (i.sted || i.skaerm)))).map((i) => i.id).join(','));
+  check('den gamle pynt koster stadig mønter, den nye kløverblade (v0.29)', ['krukker', 'skraemsel', 'fuglebad', 'baenk', 'juletrae'].every((id) => KG.ITEM[id].pris.moenter > 0 && !KG.ITEM[id].pris.blade) && KG.PYNT.filter((i) => !['krukker', 'skraemsel', 'fuglebad', 'baenk', 'juletrae'].includes(i.id)).every((i) => i.pris.blade > 0 && !i.pris.moenter));
   const b0 = s.xp; SIM.buy(s, 'kompost');
   check('ting, der ikke er pynt, giver ingen ekstra erfaring', s.xp === b0);
 }

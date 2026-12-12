@@ -15,6 +15,7 @@
      dyr:    løbeænder i folden (mod snegle).
      tryk:   tryk på hver ramt mark, hvert ramt træ eller hønsehuset
              (riv blade, fjern syge blade, sæt regntag op, gør rent).
+     ting:   et dyr fra butikken (v0.29: gårdkatten mod rotter og mus i laden).
    ============================================================ */
 (function (KG) {
   'use strict';
@@ -84,9 +85,44 @@
       loest: 'Hønsehuset er rent. Hønsene lægger æg igen. Du får to kløverblade.', tabt: 'Øv. De røde mider tog det meste af æggene. Næste gang går det bedre.',
       red: 'Tryk på hønsehuset og gør det rent.',
       forebyg: 'Har du gjort rent, kommer miderne sjældnere i et døgn.',
-      fakta: 'Røde mider gemmer sig i sprækker i hønsehuset om dagen og kommer frem om natten.' }
+      fakta: 'Røde mider gemmer sig i sprækker i hønsehuset om dagen og kommer frem om natten.' },
+    /* v0.29 (Kaspers ønske 12/12): rotter og mus i laden. De spiser af lageret (korn, mel og det, der er gemt til foder).
+       Kuren er en gårdkat fra butikken. Markmusene på Marken har stadig tårnfalkekassen */
+    rotter: { id: 'rotter', navn: 'Rotter og mus', niveau: 3, lade: true, kur: { ting: 'kat' }, ikon: 'rotte',
+      siger: 'Rotter og mus i laden! De spiser af kornet, melet og foderet. Køb en gårdkat i butikken.',
+      loest: 'Gårdkatten jager rotterne og musene ud af laden. Lageret er reddet. Du får to kløverblade.',
+      tabt: 'Øv. Rotterne og musene spiste af lageret i laden. En gårdkat holder dem væk næste gang.',
+      red: 'Køb en gårdkat i butikken. Katten bor i laden og jager rotter og mus.',
+      forebyg: 'Har du en gårdkat, kommer rotterne og musene ikke ind i laden.',
+      fakta: 'Katte på gårde holder mus og rotter nede, især i lader og foderrum.' }
   };
-  KG.PLAGE_ORDER = ['skimmel', 'mus', 'skurv', 'mider', 'aeblevikler', 'kaalsommerfugl', 'gulerodsflue', 'snegle', 'graaskimmel'];
+  KG.PLAGE_ORDER = ['skimmel', 'mus', 'skurv', 'mider', 'rotter', 'aeblevikler', 'kaalsommerfugl', 'gulerodsflue', 'snegle', 'graaskimmel'];
+  /* v0.29: hvilke ting i butikken er en kat eller en hund (gårdkatten og pyntens katte tæller alle) */
+  KG.KATTE = ['kat', 'kat_sort', 'kat_graa'];
+  KG.HUNDE = ['hund', 'hund_sort', 'hund_plet'];
+  SIM.harKat = function (st) { return KG.KATTE.some(function (id) { return st.ejer.indexOf(id) >= 0; }); };
+  SIM.harHund = function (st) { return KG.HUNDE.some(function (id) { return st.ejer.indexOf(id) >= 0; }); };
+  var harTing = function (st, id) { return id === 'kat' ? SIM.harKat(st) : id === 'hund' ? SIM.harHund(st) : st.ejer.indexOf(id) >= 0; };
+  /* det, rotterne spiser af: korn, mel og alt, der er gemt til foder */
+  SIM.rotteMad = function (st) {
+    var r = {};
+    for (var v in st.lager) { if (!(st.lager[v] > 0)) continue; if (v === 'korn' || v === 'mel' || SIM.res(st, v).foder > 0) r[v] = st.lager[v]; }
+    return r;
+  };
+  KG.ROTTE_TAB = [0.2, 0.3, 0.4];   // så stor en del spiser de (styrke 1, 2 og 3)
+  SIM.rotterSpiser = function (st, styrke) {
+    var mad = SIM.rotteMad(st), f = KG.ROTTE_TAB[Math.max(1, Math.min(3, styrke || 1)) - 1], tab = {};
+    for (var v in mad) {
+      var n = Math.min(mad[v], Math.max(1, Math.ceil(mad[v] * f)));
+      st.lager[v] -= n; if (st.lager[v] <= 0) delete st.lager[v];
+      tab[v] = n;
+      /* det gemte kan ikke være mere, end der ligger */
+      var r = SIM.res(st, v), har = st.lager[v] || 0;
+      if (r.saa > har) SIM.setRes(st, v, 'saa', har);
+      if (r.foder > har - Math.min(r.saa, har)) SIM.setRes(st, v, 'foder', Math.max(0, har - Math.min(r.saa, har)));
+    }
+    return tab;
+  };
 
   function sekunder(lo, hi, r) { return Math.round(lo + (hi - lo) * r); }
 
@@ -98,7 +134,7 @@
     var n = SIM.plageStyrke(st, P), k = P.kur;
     if (k.byg && KG.BYG[k.byg]) return Math.min(n, KG.BYG[k.byg].lvl.length);
     if (k.dyr && KG.DYR[k.dyr]) return Math.min(n, KG.DYR[k.dyr].max);
-    if (k.tryk === 'top') return 1;
+    if (k.tryk === 'top' || k.ting) return 1;
     return n;
   };
   /* marker, der ligger lige op ad hinanden (ikke på skrå) */
@@ -118,6 +154,7 @@
     } else if (P.mark) st.plots.forEach(function (p) { if (p.open && p.crop && P.mark.indexOf(p.crop) >= 0 && now < p.readyAt) r.push({ k: 'p', i: p.id }); });
     if (P.trae) (st.trees || []).forEach(function (t, i) { if (t.sort && !t.doed && now < t.readyAt) r.push({ k: 't', i: i }); });
     if (P.hoens && st.dyr.hoens && st.dyr.hoens.n > 0) r.push({ k: 'd', i: 'hoens' });
+    if (P.lade && Object.keys(SIM.rotteMad(st)).length) r.push({ k: 'l', i: 'lade' });
     return r;
   };
   /* er gården allerede beskyttet? */
@@ -125,10 +162,11 @@
     var k = P.kur, n = SIM.plageBehov(st, P);
     if (k.byg) return SIM.bygLvl(st, k.byg, now) >= n;
     if (k.dyr) return !!(st.dyr[k.dyr] && st.dyr[k.dyr].n >= n);
+    if (k.ting) return harTing(st, k.ting);
     return false;
   };
   /* hvor langt er man: fx 1 af 3 løbeænder eller trin 1 af 2 */
-  SIM.plageHar = function (st, P, now) { var k = P.kur; return k.byg ? SIM.bygLvl(st, k.byg, now) : k.dyr ? (st.dyr[k.dyr] ? st.dyr[k.dyr].n : 0) : 0; };
+  SIM.plageHar = function (st, P, now) { var k = P.kur; return k.byg ? SIM.bygLvl(st, k.byg, now) : k.dyr ? (st.dyr[k.dyr] ? st.dyr[k.dyr].n : 0) : k.ting ? (harTing(st, k.ting) ? 1 : 0) : 0; };
   /* er midlet under bygning? Så er afgrøden sikret, og plagen venter på, at det er færdigt */
   SIM.plageKurIGang = function (st, P, now) {
     var b = P.kur.byg && st.byg[P.kur.byg];
@@ -171,6 +209,7 @@
         if (m.k === 'p') { var p = st.plots[m.i]; if (p && p.crop) p.plage = 1; }
         else if (m.k === 't') { var t = st.trees[m.i]; if (t && t.sort) t.plage = 1; }
         else if (m.k === 'd') { var f = st.dyr[m.i]; if (f) f.plage = 1; }
+        else if (m.k === 'l') ev.tab = SIM.rotterSpiser(st, pl.styrke);
       });
     }
     st.plage = null;

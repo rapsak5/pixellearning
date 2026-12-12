@@ -222,7 +222,15 @@
     st.ejer.push(itemId);
     if (itemId === 'kompost') st.kompost = Math.max(st.kompost, 1);          // den første skovlfuld følger med
     if (itemId === 'hotel') st.ved.hotel = st.last;
+    if (it.farve) { st.farve = st.farve || {}; st.farve[it.farve.del] = itemId; }   // v0.29: en ny farve males på med det samme
     return { ok: true, item: it };
+  };
+  /* v0.29: skift farve på stuehuset eller laden til en, man har købt. null giver den oprindelige farve */
+  SIM.brugFarve = function (st, del, itemId) {
+    st.farve = st.farve || {};
+    if (!itemId) { st.farve[del] = ''; return { ok: true }; }
+    var it = KG.ITEM[itemId]; if (!it || !it.farve || it.farve.del !== del || !has(st, itemId)) return { ok: false, why: 'ukendt' };
+    st.farve[del] = itemId; return { ok: true };
   };
   SIM.buyArea = function (st, areaId) {
     var a = KG.AREA[areaId]; if (!a || a.aaben) return { ok: false, why: 'ukendt' };

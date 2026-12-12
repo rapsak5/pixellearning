@@ -51,9 +51,11 @@
       seed: Math.floor(now % 4294967296),
       last: now,
       mute: false,
-      stat: { hoest: 0, solgt: 0, tjent: 0, lus: 0, reddet: 0, plager: 0, plagerLoest: 0, vejr: 0, vejrKlaret: 0 },
+      stat: { hoest: 0, solgt: 0, tjent: 0, lus: 0, reddet: 0, plager: 0, plagerLoest: 0, vejr: 0, vejrKlaret: 0, raeve: 0, raeveJaget: 0, raevTog: 0 },
       plage: null, plageNext: 600000, plageSidst: '', forebyg: {},
-      vejr: null, vejrNext: null, vejrSidst: ''
+      vejr: null, vejrNext: null, vejrSidst: '',
+      raev: null, raevNext: null,
+      farve: { hus: '', lade: '' }
     };
   }
   function newPlot(id, open) {
@@ -209,7 +211,7 @@
     var pl = o.plage;
     if (pl && typeof pl === 'object' && KG.PLAGER && KG.PLAGER[pl.id]) {
       s.plage = { id: pl.id, left: num(pl.left, 0, 0, 3600000), tot: num(pl.tot, 900000, 1, 3600000),
-        maal: Array.isArray(pl.maal) ? pl.maal.filter(function (m) { return m && (m.k === 'p' || m.k === 't' || m.k === 'd'); }).map(function (m) { return { k: m.k, i: m.k === 'd' ? str(m.i, 20) : Math.floor(num(m.i, 0, 0, 99)) }; }) : [],
+        maal: Array.isArray(pl.maal) ? pl.maal.filter(function (m) { return m && (m.k === 'p' || m.k === 't' || m.k === 'd' || m.k === 'l'); }).map(function (m) { return { k: m.k, i: m.k === 'd' || m.k === 'l' ? str(m.i, 20) : Math.floor(num(m.i, 0, 0, 99)) }; }) : [],
         fix: Array.isArray(pl.fix) ? pl.fix.map(function (f) { return str(f, 24); }) : [], sikret: !!pl.sikret,
         styrke: Math.floor(num(pl.styrke, 1, 1, 3)), tryk: {} };
       if (pl.tryk && typeof pl.tryk === 'object') for (var tk in pl.tryk) s.plage.tryk[str(tk, 24)] = Math.floor(num(pl.tryk[tk], 0, 0, 9));
@@ -222,6 +224,17 @@
         marker: Array.isArray(w.marker) ? w.marker.map(function (i) { return Math.floor(num(i, 0, 0, 15)); }) : [],
         tab: Math.floor(num(w.tab, 0, 0, 99)), ok: Math.floor(num(w.ok, 0, 0, 99)), bonus: Math.floor(num(w.bonus, 0, 0, 99)) };
     }
+    /* ræven (v0.29) */
+    s.raevNext = o.raevNext == null ? null : num(o.raevNext, 720000, 0, 3600000);
+    var rv = o.raev;
+    if (rv && typeof rv === 'object' && KG.DYR && KG.DYR[rv.maal]) {
+      s.raev = { maal: rv.maal, left: num(rv.left, 0, 0, 3600000), tot: num(rv.tot, 75000, 1, 3600000), tryk: Math.floor(num(rv.tryk, 0, 0, 9)), behov: Math.floor(num(rv.behov, 1, 1, 3)), tab: Math.floor(num(rv.tab, 1, 1, 3)) };
+    }
+    /* farver på stuehus og lade (v0.29): kun en farve, man har købt */
+    if (o.farve && typeof o.farve === 'object') ['hus', 'lade'].forEach(function (d) {
+      var id = o.farve[d], it = KG.ITEM && KG.ITEM[id];
+      if (it && it.farve && it.farve.del === d && s.ejer.indexOf(id) >= 0) s.farve[d] = id;
+    });
     return s;
   }
 

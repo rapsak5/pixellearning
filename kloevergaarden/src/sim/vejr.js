@@ -179,6 +179,7 @@
     }
     if (!spiller || st.vejrFra === false || KG.VEJR_FRA || (typeof window !== 'undefined' && window.KG_VEJR === false)) return ev;
     if (SIM.plageAktiv && SIM.plageAktiv(st)) return ev;   // ét problem ad gangen: vejret venter, til plagen er klaret
+    if (SIM.raevAktiv && SIM.raevAktiv(st)) return ev;     // v0.29: og til ræven er væk
     st.vejrNext -= gap;
     if (st.vejrNext <= 0) {
       var e = start(st);

@@ -268,6 +268,7 @@
       svg: (m.egen ? TOM : o).svg, w: W * s, h: H * s, ax: ax, ay: ay,
       png: D.url(fil), fil: fil, bb: bb, mw: W, mh: H,
       skygge: m.slags === 'staa' ? (m.lille ? 0.5 : 1) : m.slags === 'afgroede' ? 0.35 : 0,
+      farve: p.farve || null,   /* v0.29: stuehus og lade males om i core.js (KG.omfarv) */
       flip: !!(p.flip || m.spejl)
     };
   }
