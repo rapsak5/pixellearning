@@ -1851,5 +1851,157 @@ window.STEMME_KLIP = [
 [
 "kg463.mp3",
 "To æblesorter giver flere æbler."
+],
+[
+"kg464.mp3",
+"Eng."
+],
+[
+"kg465.mp3",
+"Hjælpere."
+],
+[
+"kg466.mp3",
+"Regnsky, mariehøns og kasser, når du ikke vil vente."
+],
+[
+"kg467.mp3",
+"Regnsky ligger nu i dine ting nederst til venstre."
+],
+[
+"kg468.mp3",
+"Ting til gården."
+],
+[
+"kg469.mp3",
+"Samme afgrøde to gange gør jorden træt."
+],
+[
+"kg470.mp3",
+"Se ormemåleren."
+],
+[
+"kg471.mp3",
+"Så kløver, så bliver jorden glad igen."
+],
+[
+"kg472.mp3",
+"Dine ting."
+],
+[
+"kg473.mp3",
+"Tryk på en for at høre, hvad den gør."
+],
+[
+"kg474.mp3",
+"Regnskyen."
+],
+[
+"kg475.mp3",
+"Alt, der vokser her, bliver klar med det samme."
+],
+[
+"kg476.mp3",
+"Tomater kan du dyrke, når du har renoveret drivhuset."
+],
+[
+"kg477.mp3",
+"Bladlus!"
+],
+[
+"kg478.mp3",
+"Mariehønsene bor i blomsterstriberne og i insekthotellet."
+],
+[
+"kg479.mp3",
+"Så blomster i striberne, eller køb et insekthotel i butikken."
+],
+[
+"kg480.mp3",
+"Rap rap!"
+],
+[
+"kg481.mp3",
+"Ænderne svømmer i den lille sø."
+],
+[
+"kg482.mp3",
+"Såsæd og foder ligger stadig i laden."
+],
+[
+"kg483.mp3",
+"Fuglekasserne er færdige."
+],
+[
+"kg484.mp3",
+"Stuehuset."
+],
+[
+"kg485.mp3",
+"Her står bogen med alt, du har lært."
+],
+[
+"kg486.mp3",
+"Vælg en bærbusk."
+],
+[
+"kg487.mp3",
+"Prøv forskellige slags."
+],
+[
+"kg488.mp3",
+"Solbær er plantet."
+],
+[
+"kg489.mp3",
+"Et bistade giver flere bær."
+],
+[
+"kg490.mp3",
+"Her er dagens julegave."
+],
+[
+"kg491.mp3",
+"Leveret!"
+],
+[
+"kg492.mp3",
+"Pynt til gården."
+],
+[
+"kg493.mp3",
+"Hver ting får sin egen plads."
+],
+[
+"kg494.mp3",
+"En gammel hvedeart."
+],
+[
+"kg495.mp3",
+"Tåler meget regn."
+],
+[
+"kg496.mp3",
+"Giver mindre, men sælges dyrere."
+],
+[
+"kg497.mp3",
+"Solbær er fulde af C-vitamin."
+],
+[
+"kg498.mp3",
+"Hvede bliver til mel og brød."
+],
+[
+"kg499.mp3",
+"Første høst giver et kløverblad."
+],
+[
+"kg500.mp3",
+"Skift afgrøde bagefter, så jorden ikke bliver træt."
+],
+[
+"kg501.mp3",
+"Se den på gården."
 ]
 ];
