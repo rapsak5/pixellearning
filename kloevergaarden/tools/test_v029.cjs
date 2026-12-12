@@ -14,7 +14,7 @@ const { setup } = require('./testlib.cjs');
   const page = await T.newPage('?jul=0&grafik=1', { save });
   await tap(page, 'spil'); await waitScr(page, 'gaard'); await T.settle(page);
   await page.evaluate(() => { window.KG_PLAGER = false; window.KG.tip = () => {}; window.KG.G.tips = []; window.KG.G.tipNu = null; const KG = window.KG, st = KG.st, n = Date.now();
-    st.plots.forEach((p) => { p.open = true; }); st.strips.forEach((s) => { s.open = true; });
+    st.plots.forEach((p) => { p.open = true; }); st.strips.forEach((s) => { s.open = true; }); st.ejer.push('krukker');
     ['moelle', 'mosteri', 'bageri', 'mejeri', 'drivhus'].forEach((id) => { st.byg[id].lvl = 1; });
     st.afgr.push('tomat', 'jordbaer');
     ['hoens', 'loebeaender', 'faar', 'koeer', 'grise'].forEach((d) => { st.dyr[d] = st.dyr[d] || {}; st.dyr[d].n = 3; });
@@ -76,6 +76,7 @@ const { setup } = require('./testlib.cjs');
   }
   await page.evaluate((j) => window.KG.G.flyTo(j, 1), LIST.indexOf('marken')); await sleep(1800); await shot(page, 'v029_kort_marken_naer');
   await page.evaluate((j) => window.KG.G.flyTo(j, 1), LIST.indexOf('frugthaven')); await sleep(1800); await shot(page, 'v029_kort_frugthaven_naer');
+  await page.evaluate(() => { const G = window.KG.G, c = G.cam.marken; G.fly = null; c.tz = null; c.z = 0.45; c.cx = c.cx + 0; }); await sleep(900); await shot(page, 'v029_marken_ude');
   await page.evaluate(() => { const G = window.KG.G, c = G.cam.marken; G.fly = null; c.tz = null; c.z = 0.1; }); await sleep(900); await shot(page, 'v029_hele_kortet');
   /* ænderne flytter sig rundt */
   const a1 = await page.evaluate(() => window.KG.G.andPos ? null : 1);

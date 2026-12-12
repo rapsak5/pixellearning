@@ -26,7 +26,8 @@
     { id: 'biavler',  type: 'outfit', navn: 'Biavlerdragt', pris: { blade: 10 }, art: { name: 'item', params: { kind: 'biavler' } },
       tekst: 'Hvid dragt med slør.', siger: 'Biavlerdragt til din landmand.' },
     /* pynt (v0.7): giver mønterne et formål og gør gården til ens egen. Hver ting har sin plads på gården */
-    { id: 'krukker', type: 'pynt', navn: 'Blomsterkrukker', kort: 'Krukker', omraade: 'marken', sted: [11.7, 2.6], pris: { moenter: 300 }, art: { name: 'pynt', params: { kind: 'krukker' } },
+    /* v0.29 (Kaspers ønske 12/12): blomsterkrukkerne ("blomsterbordet") stod oven på møllen. Nu står de meget mindre oppe i hjørnet til venstre for markerne */
+    { id: 'krukker', type: 'pynt', navn: 'Blomsterkrukker', kort: 'Krukker', omraade: 'marken', sted: [-1.3, -1.6], k: 0.55, pris: { moenter: 300 }, art: { name: 'pynt', params: { kind: 'krukker' } },
       tekst: 'Blomster ved marken. Bier og sommerfugle kigger forbi.', siger: 'Blomsterkrukker. Bier og sommerfugle kigger forbi.' },
     { id: 'skraemsel', type: 'pynt', navn: 'Fugleskræmsel', omraade: 'marken', sted: [8.6, -1.5], pris: { moenter: 600 }, art: { name: 'pynt', params: { kind: 'skraemsel' } },
       tekst: 'Står vagt ved marken, så fuglene lader frøene være.', siger: 'Fugleskræmsel. Den står vagt, så fuglene lader frøene være.' },

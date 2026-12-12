@@ -37,11 +37,9 @@
     rows: ROWS,
     plots: ORDER.map(function (q, i) { return { id: i, gx: q[0] * STEP, gy: ROWS[q[1]], w: S, d: S, col: q[0], row: q[1] }; }),
     strips: [
-      /* v0.29 (Kaspers ønske 12/12): blomsterstriberne er meget mindre og står midt i gangen, ikke helt ude foran møllen */
-      /* virkningen er stadig hele gangen (vgx, vw), så bladlus-reglen er den samme som før */
-      { id: 0, gx: W / 2 - 0.8, gy: 4.5,  w: 1.6, d: 0.6, vgx: 0, vw: W },
-      { id: 1, gx: W / 2 - 0.8, gy: 10.0, w: 1.6, d: 0.6, vgx: 0, vw: W },
-      { id: 2, gx: W / 2 - 0.8, gy: -1.1, w: 1.6, d: 0.6, vgx: 0, vw: W }
+      { id: 0, gx: 0, gy: 4.45,  w: W, d: 0.8 },
+      { id: 1, gx: 0, gy: 9.95,  w: W, d: 0.8 },
+      { id: 2, gx: 0, gy: -1.15, w: W, d: 0.8 }
     ],
     /* det, der står på Marken, målt i u = gx - gy (vandret) og v = gx + gy (lodret): marker, ænder, mølle, fuglekasser og tårnfalk */
     ramme: { u: [-18.4, 11.3], v: [-4, 27] },

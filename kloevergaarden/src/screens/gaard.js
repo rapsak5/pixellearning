@@ -480,7 +480,7 @@
   /* pynt, man har købt, står på sin faste plads. Juletræet kun i december */
   function pyntItems(items, omr, snow) {
     const st = KG.st;
-    for (const it of KG.PYNT) if (it.omraade === omr && SIM.has(st, it.id) && (!it.jul || KG.XMAS)) items.push({ n: it.art.name, p: Object.assign({}, it.art.params, { snow }), gx: it.sted[0], gy: it.sted[1], k: it.id === 'juletrae' ? 1.1 : 1 });
+    for (const it of KG.PYNT) if (it.omraade === omr && SIM.has(st, it.id) && (!it.jul || KG.XMAS)) items.push({ n: it.art.name, p: Object.assign({}, it.art.params, { snow }), gx: it.sted[0], gy: it.sted[1], k: it.k || (it.id === 'juletrae' ? 1.1 : 1) });
   }
   /* gårdnissen løber rundt om Marken i december. Tryk på ham, så hopper han */
   function nissePos(t) {
