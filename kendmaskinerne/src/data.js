@@ -45,7 +45,7 @@ KD.nyGrafik = function (sti) { return KD.kvalitet(sti) === 'production_candidate
 // Fra v0.7 er en art med, naar helfiguren findes. Mangler portraettet, viser kortet helfiguren.
 KD.ARTER.forEach(function (d) {
   d.grafik = KD.findesBillede(d.hel) && !(KD.GRAFIK === null && d.planlagt);
-  if (!KD.findesBillede(d.portraet)) d.portraet = d.hel;
+  d.portraet = d.hel;   // 12/12: kun sidebilleder (helfigur) overalt; de skraa portraetter bruges ikke
   if (d.afventer && KD.nyGrafik(d.hel)) d.afventer = null;   // ny tegning er kommet
   d.aktiv = d.grafik && !d.afventer && !d.holdt;
 });

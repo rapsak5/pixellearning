@@ -96,6 +96,8 @@
   }
 
   // I scenen saettes maerket i den modsatte side af det dyr, der blev trykket paa
+  // Mærkerne (rigtigt / ikke helt rigtigt) hentes med det samme, så de vises uden forsinkelse ved første svar
+  var MAERKER = ['rigtigt', 'ikke_helt_rigtigt'].map(function (n) { var i = new Image(); i.src = KD.ASSETS + '06_feedback/' + n + '.svg'; return i; });
   function maerke(navn, knap) {
     var m = $('maerke');
     if (!navn) { m.hidden = true; return; }
@@ -478,7 +480,7 @@
       var f = visFakta(maal);
       if (f) klip = klip.concat([KD.replik('did_you_know'), f]);
       tal(klip, function () {
-        if (ind.auto) { var q = S.q; S.timer = setTimeout(function () { if (q === S.q && !S.pause) { $('fakta').hidden = true; nyOpgave(); } }, KD.TEST ? 10 : (f ? 700 : 300)); }
+        if (ind.auto) { var q = S.q; S.timer = setTimeout(function () { if (q === S.q && !S.pause) { $('fakta').hidden = true; nyOpgave(); } }, KD.TEST ? 10 : (f ? 400 : 120)); }
         else { S.status = 'NEXT'; $('naeste').hidden = false; }
       });
     } else {

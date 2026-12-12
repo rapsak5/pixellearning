@@ -78,7 +78,7 @@
     liste.forEach(function (ting, i) {
       p = p.then(function (ok) {
         if (!ok) return false;
-        return (i ? vent(KD.TEST ? 5 : 180, min) : Promise.resolve(true)).then(function (ok2) { return ok2 ? spilEn(ting, min) : false; });
+        return (i ? vent(KD.TEST ? 5 : 80, min) : Promise.resolve(true)).then(function (ok2) { return ok2 ? spilEn(ting, min) : false; });
       });
     });
     return p;

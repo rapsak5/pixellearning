@@ -22,7 +22,7 @@ Søsterspil til Kend Dyrene. Samme motor: barnet vælger en diskette, stemmen si
 
 ## Lyd
 
-Alle 1282 replikker har lyd på dansk, engelsk og tysk (12/12 2026), også maskiner, der endnu ikke er tegnet: spørgsmål, rigtigt svar, navn, disketter og Lær-bogen (fakta på dansk). ElevenLabs eleven_v4 with-timestamps, klippet i stilheden mellem sætningerne. Manuskriptet står i `assets/07_audio/LYDMANUS.md`.
+Alle 1282 replikker har lyd på dansk, engelsk og tysk (12/12 2026), også maskiner, der endnu ikke er tegnet: spørgsmål, rigtigt svar, navn, disketter og Lær-bogen (fakta på dansk). ElevenLabs eleven_v4 with-timestamps, klippet i stilheden mellem sætningerne. Fra 12/12 komprimeret til mono 32 kHz 40 kbit/s (36 % mindre, 12 MB i alt), så lyden hentes hurtigere. Manuskriptet står i `assets/07_audio/LYDMANUS.md`.
 
 ## Forhaandshentning (12/12 2026)
 
@@ -41,3 +41,9 @@ Saa snart startskaermen er vist, henter spillet alle aktive maskiner (helfigur, 
 * 116 af 121 maskiner er tegnet og med i spillet, og alle ti disketter er aktive. Nye i aften: hammer og skruetrækker (ChatGPT, hold 38) redningsbåd, akutlægebil, containerskib, færge og 32 maskiner mere fra Gemini (Havnen, Lufthavnen, Skinner og dele af Værktøj).
 * Mangler tegning: tang, haandsav, tommestok, boremaskine, skruemaskine. Mangler portræt (helfiguren bruges): vinkelsliber. Finalebaggrunde mangler til otte disketter (tegnet himmel og jord bruges).
 * Gemini-billeder hentes fra chatten "Børnespil Maskingrafik" ved at tegne billedet (blob) på et canvas og gemme det som PNG med et beskrivende filnavn (Chromes download-knap i Gemini virkede ikke), stages fra Overførsler, fritlægges (hvid baggrund, `huller` til lukkede hvide felter) og skaleres til 1296 px.
+
+## Ændringer 12/12 aften (Kaspers ønsker)
+
+* Kun sidebilleder (helfigur) bruges overalt: valg, Lær-bogen, dagens maskine og niveaukortet. De skrå portrætter bruges ikke længere, og nye portrætter tegnes ikke.
+* Runde ikoner (dagens maskine, niveaukort) viser hele maskinen med `object-fit: contain`, så intet beskæres eller strækkes.
+* Hurtigere tempo: 120 ms (før 300) fra "rigtigt" til næste opgave, 400 ms (før 700) efter "Vidste du det?", 80 ms (før 180) mellem replikker. Mærkerne "rigtigt" og "ikke helt rigtigt" hentes ved start, så de vises med det samme.
