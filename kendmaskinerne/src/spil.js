@@ -612,6 +612,7 @@
     klik(true);
     ind.sprog = id; KD.SPROG = id; gem();
     KD.lyd.stop(); tegnSprog(); bygHjem();
+    if (forhaand.sprog) forhaandshent();   // hent det nye sprogs lyd
     if (S.status === 'DAGENS') lukDagens();
     if (!$('indst').hidden) tegnIndst();
   }
@@ -691,7 +692,49 @@
     }).join('');
   }
 
-  bygHjem(); bind(); baggrund(null); tegnSprog(); bygStartdyr();
+  // Forhaandshentning (12/12): saa snart startskaermen er vist, hentes alle maskiner og al lyd paa det valgte sprog
+  // i baggrunden, fire filer ad gangen. Raekkefoelge: helfigurer, spoergsmaal og faelles replikker, portraetter, Laer-bogen.
+  // Skifter man sprog, hentes det nye sprogs lyd. Billederne ligger bagefter i browserens cache, lyden i KD.lyd.
+  var forhaand = { koe: [], i: 0, aktive: 0, sprog: null, billeder: false, hentet: 0 };
+  function lydListe(sp) {
+    var pre = sp === 'da' ? '' : sp + '/', alle = Object.keys(KD.LYDFILER || {});
+    var mine = alle.filter(function (k) { return sp === 'da' ? !/^(en|de)\//.test(k) : k.indexOf(pre) === 0; });
+    var vigtig = function (k) { return /\/lexicon\//.test(k) ? 1 : 0; };
+    return mine.sort(function (a, b) { return vigtig(a) - vigtig(b); }).map(function (k) { return { lyd: k }; });
+  }
+  function billedListe(felt) {
+    return KD.DYR.map(function (d) { return d[felt]; }).filter(function (sti) { return sti && KD.GRAFIK && KD.GRAFIK[sti]; })
+      .map(function (sti) { return { billede: KD.billede(sti) }; });
+  }
+  function hentNaeste() {
+    while (forhaand.aktive < 4 && forhaand.i < forhaand.koe.length) {
+      var t = forhaand.koe[forhaand.i++]; forhaand.aktive++;
+      var faerdig = function () { forhaand.aktive--; forhaand.hentet++; setTimeout(hentNaeste, 0); };
+      if (t.lyd) KD.lyd.hentEn(t.lyd).then(faerdig, faerdig);
+      else { var b = new Image(); b.onload = b.onerror = faerdig; b.src = t.billede; }
+    }
+  }
+  function forhaandshent() {
+    var sp = KD.SPROG || 'da';
+    if (forhaand.sprog === sp) return;
+    var ny = [];
+    if (!forhaand.billeder) ny = ny.concat(billedListe('hel'));
+    var lyd = lydListe(sp), fast = lyd.filter(function (t) { return !/\/lexicon\//.test(t.lyd); }), leks = lyd.filter(function (t) { return /\/lexicon\//.test(t.lyd); });
+    ny = ny.concat(fast);
+    if (!forhaand.billeder) ny = ny.concat(billedListe('portraet'));
+    ny = ny.concat(leks);
+    forhaand.billeder = true; forhaand.sprog = sp;
+    forhaand.koe = forhaand.koe.slice(forhaand.i).filter(function (t) { return !t.lyd; }).concat(ny); forhaand.i = 0;   // et gammelt sprogs lyd droppes
+    hentNaeste();
+  }
+  KD.forhaand = forhaand;
+  function startForhaand() {
+    if (KD.TEST && !/[?&]forhaand=1/.test(location.search)) return;   // testene maaler uden, medmindre de beder om det
+    var gaa = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(forhaandshent); };
+    if (document.readyState === 'complete') gaa(); else window.addEventListener('load', gaa);
+  }
+
+  bygHjem(); bind(); baggrund(null); tegnSprog(); bygStartdyr(); startForhaand();
   KD.dyr = dyr; KD.pulje = pulje; KD.vaelgSprog = vaelgSprog; KD.laegScene = laegScene; KD.startFinale = startFinale;
   KD.vaelgNiveau = vaelgNiveau; KD.visHjem = visHjem; KD.visDagens = visDagens;
 })();

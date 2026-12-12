@@ -95,20 +95,22 @@
     try { window.speechSynthesis && window.speechSynthesis.getVoices(); } catch (e) {}
   }
 
+  // Henter én lydfil ind i hukommelsen. Giver et promise, saa forhaandshentningen kan styre, hvor mange der hentes ad gangen.
+  function hentEn(k) {
+    if (!k || !findes(k) || cache[k] || henter[k]) return Promise.resolve();
+    henter[k] = 1;
+    if (!window.fetch || !window.URL || !URL.createObjectURL) { var a = new Audio(); a.preload = 'auto'; a.src = KD.LYDMAPPE + k; return Promise.resolve(); }
+    return fetch(KD.LYDMAPPE + k).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(function (b) { cache[k] = URL.createObjectURL(b); })
+      .catch(function () { henter[k] = 0; });
+  }
   function hentFrem(liste) {
-    liste.forEach(function (ting) {
-      var k = ting && ting.klip;
-      if (!k || !findes(k) || cache[k] || henter[k]) return;
-      henter[k] = 1;
-      if (!window.fetch || !window.URL || !URL.createObjectURL) { var a = new Audio(); a.preload = 'auto'; a.src = KD.LYDMAPPE + k; return; }
-      fetch(KD.LYDMAPPE + k).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
-        .then(function (b) { cache[k] = URL.createObjectURL(b); })
-        .catch(function () { henter[k] = 0; });
-    });
+    liste.forEach(function (ting) { hentEn(ting && ting.klip); });
   }
 
   KD.lyd = {
-    afspillet: 0, sig: sig, stop: stop, laasOp: laasOp, hentFrem: hentFrem, findes: findes,
+    afspillet: 0, sig: sig, stop: stop, laasOp: laasOp, hentFrem: hentFrem, hentEn: hentEn, findes: findes,
+    iCache: function (k) { return !!cache[k]; },
     sluk: function (ja) { slukket = !!ja; if (slukket) stop(); },
     erSlukket: function () { return slukket; },
     harIsabella: function () { return !!(KD.LYDFILER && Object.keys(KD.LYDFILER).length); }

@@ -115,6 +115,19 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
     tjek('sprog ' + sp + ': ingen konsolfejl', !pg.kons.length, pg.kons.join(' | '));
     await pg.close();
   }
+  // forhaandshentning (12/12): alle billeder og al lyd paa sproget hentes i baggrunden, og et sprogskift henter det nye sprog
+  {
+    const pg = await side(844, 390, '?test=1&forhaand=1');
+    await pg.waitForFunction(() => KD.forhaand.sprog && KD.forhaand.i >= KD.forhaand.koe.length && KD.forhaand.aktive === 0, null, { timeout: 60000 }).catch(() => {});
+    const f = await pg.evaluate(() => { const da = Object.keys(KD.LYDFILER).filter(k => !/^(en|de)\//.test(k)); return { n: KD.forhaand.koe.length, hentet: KD.forhaand.hentet, alleLyd: da.every(k => KD.lyd.iCache(k)), antalLyd: da.length }; });
+    tjek('forhaand: al dansk lyd er hentet (' + f.antalLyd + ' filer, ' + f.hentet + ' i alt)', f.alleLyd && f.hentet === f.n, JSON.stringify(f));
+    await pg.evaluate(() => KD.vaelgSprog('de'));
+    await pg.waitForFunction(() => KD.forhaand.sprog === 'de' && KD.forhaand.i >= KD.forhaand.koe.length && KD.forhaand.aktive === 0, null, { timeout: 60000 }).catch(() => {});
+    const de = await pg.evaluate(() => Object.keys(KD.LYDFILER).filter(k => /^de\//.test(k)).every(k => KD.lyd.iCache(k)));
+    tjek('forhaand: sprogskift til tysk henter den tyske lyd', de);
+    tjek('forhaand: ingen konsolfejl', !pg.kons.length, pg.kons.join(' | '));
+    await pg.close();
+  }
   await b.close(); srv.close();
   console.log(ok + ' tjek groenne, ' + fejl + ' fejl');
   process.exit(fejl ? 1 : 0);

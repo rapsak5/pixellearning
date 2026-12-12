@@ -23,3 +23,7 @@ Søsterspil til Kend Dyrene. Samme motor: barnet vælger en diskette, stemmen si
 ## Lyd
 
 Kun de seks fælles replikker fra Kend Dyrene findes (forkert svar, niveauer, Vidste du det?). ElevenLabs havde 0 credits 11/12 (nulstilles 12/12 kl. 05.43 dansk tid). Indtil filerne er lavet, læser telefonens stemme op på det valgte sprog. Manuskriptet står i `assets/07_audio/LYDMANUS.md`.
+
+## Forhaandshentning (12/12 2026)
+
+Saa snart startskaermen er vist, henter spillet alle aktive maskiner (helfigur, saa portraet) og al lyd paa det valgte sprog i baggrunden, fire filer ad gangen (`forhaandshent` i `src/spil.js`, `KD.lyd.hentEn` i `src/lyd.js`). Rækkefoelge: helfigurer, spoergsmaal og faelles replikker, portraetter, Laer-bogen. Et sprogskift henter det nye sprogs lyd. Med `?test=1` er den slaaet fra, medmindre `forhaand=1` staar i adressen. Dansk: 220 filer, ca. 9,8 MB.
