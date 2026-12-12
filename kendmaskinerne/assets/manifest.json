@@ -38,6 +38,15 @@
       "runtime": "optimized/machines/bondegaarden/gyllevogn_portraet.webp"
     },
     {
+      "path": "02_machines/bondegaarden/harve_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/bondegaarden/harve_helfigur.webp"
+    },
+    {
       "path": "02_machines/bondegaarden/mejetaersker_helfigur.png",
       "size_px": [
         1280,
@@ -146,6 +155,114 @@
       "runtime": "optimized/machines/byen/cykel_portraet.webp"
     },
     {
+      "path": "02_machines/byen/fejemaskine_helfigur.png",
+      "size_px": [
+        1280,
+        960
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/fejemaskine_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byen/fejemaskine_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/fejemaskine_portraet.webp"
+    },
+    {
+      "path": "02_machines/byen/knallert_helfigur.png",
+      "size_px": [
+        1280,
+        853
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/knallert_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byen/knallert_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/knallert_portraet.webp"
+    },
+    {
+      "path": "02_machines/byen/ladcykel_helfigur.png",
+      "size_px": [
+        1280,
+        960
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/ladcykel_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byen/ladcykel_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/ladcykel_portraet.webp"
+    },
+    {
+      "path": "02_machines/byen/lastbil_helfigur.png",
+      "size_px": [
+        1280,
+        546
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/lastbil_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byen/lastbil_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/lastbil_portraet.webp"
+    },
+    {
+      "path": "02_machines/byen/loebehjul_helfigur.png",
+      "size_px": [
+        1280,
+        853
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/loebehjul_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byen/loebehjul_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/loebehjul_portraet.webp"
+    },
+    {
+      "path": "02_machines/byen/motorcykel_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/motorcykel_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byen/motorcykel_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/motorcykel_portraet.webp"
+    },
+    {
       "path": "02_machines/byen/skraldebil_helfigur.png",
       "size_px": [
         1280,
@@ -164,6 +281,78 @@
       "runtime": "optimized/machines/byen/skraldebil_portraet.webp"
     },
     {
+      "path": "02_machines/byen/sneplov_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/sneplov_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byen/sneplov_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/sneplov_portraet.webp"
+    },
+    {
+      "path": "02_machines/byen/taxa_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/taxa_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byen/taxa_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/taxa_portraet.webp"
+    },
+    {
+      "path": "02_machines/byen/varevogn_helfigur.png",
+      "size_px": [
+        1280,
+        546
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/varevogn_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byen/varevogn_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byen/varevogn_portraet.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/asfaltudlaegger_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/asfaltudlaegger_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/asfaltudlaegger_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/asfaltudlaegger_portraet.webp"
+    },
+    {
       "path": "02_machines/byggepladsen/betonbil_helfigur.png",
       "size_px": [
         1280,
@@ -180,6 +369,24 @@
       ],
       "quality": "production_candidate",
       "runtime": "optimized/machines/byggepladsen/betonbil_portraet.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/betonpumpe_helfigur.png",
+      "size_px": [
+        1280,
+        960
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/betonpumpe_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/betonpumpe_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/betonpumpe_portraet.webp"
     },
     {
       "path": "02_machines/byggepladsen/bulldozer_helfigur.png",
@@ -290,6 +497,24 @@
       "runtime": "optimized/machines/byggepladsen/minigraver_portraet.webp"
     },
     {
+      "path": "02_machines/byggepladsen/mobilkran_helfigur.png",
+      "size_px": [
+        1280,
+        960
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/mobilkran_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/mobilkran_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/mobilkran_portraet.webp"
+    },
+    {
       "path": "02_machines/byggepladsen/rendegraver_helfigur.png",
       "size_px": [
         1280,
@@ -326,6 +551,24 @@
       "runtime": "optimized/machines/byggepladsen/taarnkran_portraet.webp"
     },
     {
+      "path": "02_machines/byggepladsen/teleskoplaesser_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/teleskoplaesser_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/teleskoplaesser_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/teleskoplaesser_portraet.webp"
+    },
+    {
       "path": "02_machines/byggepladsen/tipvogn_helfigur.png",
       "size_px": [
         1280,
@@ -342,6 +585,24 @@
       ],
       "quality": "production_candidate",
       "runtime": "optimized/machines/byggepladsen/tipvogn_portraet.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/vejtromle_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/vejtromle_helfigur.webp"
+    },
+    {
+      "path": "02_machines/byggepladsen/vejtromle_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/byggepladsen/vejtromle_portraet.webp"
     }
   ],
   "afvist_uden_alfa": []
