@@ -38,6 +38,24 @@
       "runtime": "optimized/03_backgrounds/oevelsesterraenet.webp"
     },
     {
+      "path": "02_machines/havnen/containerkran_helfigur.png",
+      "size_px": [
+        1296,
+        864
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/containerkran_helfigur.webp"
+    },
+    {
+      "path": "02_machines/havnen/containerkran_portraet.png",
+      "size_px": [
+        1296,
+        1296
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/containerkran_portraet.webp"
+    },
+    {
       "path": "02_machines/havnen/containerskib_helfigur.png",
       "size_px": [
         1296,
@@ -72,6 +90,276 @@
       ],
       "quality": "production_candidate",
       "runtime": "optimized/machines/havnen/faerge_portraet.webp"
+    },
+    {
+      "path": "02_machines/havnen/fiskekutter_helfigur.png",
+      "size_px": [
+        1296,
+        875
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/fiskekutter_helfigur.webp"
+    },
+    {
+      "path": "02_machines/havnen/fiskekutter_portraet.png",
+      "size_px": [
+        1296,
+        1254
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/fiskekutter_portraet.webp"
+    },
+    {
+      "path": "02_machines/havnen/gaffeltruck_helfigur.png",
+      "size_px": [
+        1296,
+        820
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/gaffeltruck_helfigur.webp"
+    },
+    {
+      "path": "02_machines/havnen/gaffeltruck_portraet.png",
+      "size_px": [
+        1296,
+        1184
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/gaffeltruck_portraet.webp"
+    },
+    {
+      "path": "02_machines/havnen/reachstacker_helfigur.png",
+      "size_px": [
+        1296,
+        873
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/reachstacker_helfigur.webp"
+    },
+    {
+      "path": "02_machines/havnen/reachstacker_portraet.png",
+      "size_px": [
+        1296,
+        1293
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/reachstacker_portraet.webp"
+    },
+    {
+      "path": "02_machines/havnen/sejlbaad_helfigur.png",
+      "size_px": [
+        1051,
+        1296
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/sejlbaad_helfigur.webp"
+    },
+    {
+      "path": "02_machines/havnen/sejlbaad_portraet.png",
+      "size_px": [
+        1021,
+        1296
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/sejlbaad_portraet.webp"
+    },
+    {
+      "path": "02_machines/havnen/slaebebaad_helfigur.png",
+      "size_px": [
+        1296,
+        843
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/slaebebaad_helfigur.webp"
+    },
+    {
+      "path": "02_machines/havnen/slaebebaad_portraet.png",
+      "size_px": [
+        1296,
+        1192
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/slaebebaad_portraet.webp"
+    },
+    {
+      "path": "02_machines/havnen/straddle_carrier_helfigur.png",
+      "size_px": [
+        1224,
+        1296
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/straddle_carrier_helfigur.webp"
+    },
+    {
+      "path": "02_machines/havnen/straddle_carrier_portraet.png",
+      "size_px": [
+        1183,
+        1296
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/straddle_carrier_portraet.webp"
+    },
+    {
+      "path": "02_machines/skinner/damplokomotiv_helfigur.png",
+      "size_px": [
+        1296,
+        620
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/damplokomotiv_helfigur.webp"
+    },
+    {
+      "path": "02_machines/skinner/damplokomotiv_portraet.png",
+      "size_px": [
+        1296,
+        1130
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/damplokomotiv_portraet.webp"
+    },
+    {
+      "path": "02_machines/skinner/diesellokomotiv_helfigur.png",
+      "size_px": [
+        1296,
+        580
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/diesellokomotiv_helfigur.webp"
+    },
+    {
+      "path": "02_machines/skinner/diesellokomotiv_portraet.png",
+      "size_px": [
+        1296,
+        1007
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/diesellokomotiv_portraet.webp"
+    },
+    {
+      "path": "02_machines/skinner/draesine_helfigur.png",
+      "size_px": [
+        1296,
+        844
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/draesine_helfigur.webp"
+    },
+    {
+      "path": "02_machines/skinner/draesine_portraet.png",
+      "size_px": [
+        1296,
+        1200
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/draesine_portraet.webp"
+    },
+    {
+      "path": "02_machines/skinner/godstog_helfigur.png",
+      "size_px": [
+        1296,
+        387
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/godstog_helfigur.webp"
+    },
+    {
+      "path": "02_machines/skinner/godstog_portraet.png",
+      "size_px": [
+        1296,
+        1042
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/godstog_portraet.webp"
+    },
+    {
+      "path": "02_machines/skinner/intercitytog_helfigur.png",
+      "size_px": [
+        1296,
+        394
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/intercitytog_helfigur.webp"
+    },
+    {
+      "path": "02_machines/skinner/intercitytog_portraet.png",
+      "size_px": [
+        1296,
+        826
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/intercitytog_portraet.webp"
+    },
+    {
+      "path": "02_machines/skinner/letbane_helfigur.png",
+      "size_px": [
+        1296,
+        690
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/letbane_helfigur.webp"
+    },
+    {
+      "path": "02_machines/skinner/letbane_portraet.png",
+      "size_px": [
+        1296,
+        1102
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/letbane_portraet.webp"
+    },
+    {
+      "path": "02_machines/skinner/metro_helfigur.png",
+      "size_px": [
+        1296,
+        408
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/metro_helfigur.webp"
+    },
+    {
+      "path": "02_machines/skinner/metro_portraet.png",
+      "size_px": [
+        1296,
+        789
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/metro_portraet.webp"
+    },
+    {
+      "path": "02_machines/skinner/s_tog_helfigur.png",
+      "size_px": [
+        1296,
+        553
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/s_tog_helfigur.webp"
+    },
+    {
+      "path": "02_machines/skinner/s_tog_portraet.png",
+      "size_px": [
+        1296,
+        929
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/s_tog_portraet.webp"
+    },
+    {
+      "path": "02_machines/skinner/skinnegraver_helfigur.png",
+      "size_px": [
+        1296,
+        836
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/skinnegraver_helfigur.webp"
+    },
+    {
+      "path": "02_machines/skinner/skinnegraver_portraet.png",
+      "size_px": [
+        1296,
+        1273
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/skinner/skinnegraver_portraet.webp"
     },
     {
       "path": "02_machines/bondegaarden/ballepresser_helfigur.png",
@@ -468,6 +756,204 @@
       ],
       "quality": "production_candidate",
       "runtime": "optimized/machines/udrykning/stigevogn_portraet.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/afisningsbil_helfigur.png",
+      "size_px": [
+        1296,
+        871
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/afisningsbil_helfigur.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/afisningsbil_portraet.png",
+      "size_px": [
+        1296,
+        1282
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/afisningsbil_portraet.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/baandvogn_helfigur.png",
+      "size_px": [
+        1296,
+        781
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/baandvogn_helfigur.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/baandvogn_portraet.png",
+      "size_px": [
+        1296,
+        1122
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/baandvogn_portraet.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/bagagetog_helfigur.png",
+      "size_px": [
+        1296,
+        469
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/bagagetog_helfigur.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/bagagetog_portraet.png",
+      "size_px": [
+        1296,
+        867
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/bagagetog_portraet.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/cateringbil_helfigur.png",
+      "size_px": [
+        1296,
+        879
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/cateringbil_helfigur.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/cateringbil_portraet.png",
+      "size_px": [
+        1296,
+        1137
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/cateringbil_portraet.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/fly_helfigur.png",
+      "size_px": [
+        1296,
+        553
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/fly_helfigur.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/fly_portraet.png",
+      "size_px": [
+        1296,
+        761
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/fly_portraet.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/flyslaeber_helfigur.png",
+      "size_px": [
+        1296,
+        667
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/flyslaeber_helfigur.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/flyslaeber_portraet.png",
+      "size_px": [
+        1296,
+        918
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/flyslaeber_portraet.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/helikopter_helfigur.png",
+      "size_px": [
+        1296,
+        613
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/helikopter_helfigur.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/helikopter_portraet.png",
+      "size_px": [
+        1296,
+        1112
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/helikopter_portraet.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/lufthavnsbrandbil_helfigur.png",
+      "size_px": [
+        1296,
+        684
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/lufthavnsbrandbil_helfigur.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/lufthavnsbrandbil_portraet.png",
+      "size_px": [
+        1296,
+        1035
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/lufthavnsbrandbil_portraet.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/lufthavnsbus_helfigur.png",
+      "size_px": [
+        1296,
+        449
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/lufthavnsbus_helfigur.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/lufthavnsbus_portraet.png",
+      "size_px": [
+        1296,
+        732
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/lufthavnsbus_portraet.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/tankbil_helfigur.png",
+      "size_px": [
+        1296,
+        637
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/tankbil_helfigur.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/tankbil_portraet.png",
+      "size_px": [
+        1296,
+        1032
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/tankbil_portraet.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/trappebil_helfigur.png",
+      "size_px": [
+        1296,
+        856
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/trappebil_helfigur.webp"
+    },
+    {
+      "path": "02_machines/lufthavnen/trappebil_portraet.png",
+      "size_px": [
+        1296,
+        1212
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/lufthavnen/trappebil_portraet.webp"
     },
     {
       "path": "02_machines/baade/gummibaad_helfigur.png",
@@ -1532,6 +2018,42 @@
       "runtime": "optimized/machines/vaerktoej/hammer_portraet.webp"
     },
     {
+      "path": "02_machines/vaerktoej/rundsav_helfigur.png",
+      "size_px": [
+        1296,
+        987
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/rundsav_helfigur.webp"
+    },
+    {
+      "path": "02_machines/vaerktoej/rundsav_portraet.png",
+      "size_px": [
+        1296,
+        1192
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/rundsav_portraet.webp"
+    },
+    {
+      "path": "02_machines/vaerktoej/skruenoegle_helfigur.png",
+      "size_px": [
+        1296,
+        441
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/skruenoegle_helfigur.webp"
+    },
+    {
+      "path": "02_machines/vaerktoej/skruenoegle_portraet.png",
+      "size_px": [
+        1296,
+        997
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/skruenoegle_portraet.webp"
+    },
+    {
       "path": "02_machines/vaerktoej/skruetraekker_helfigur.png",
       "size_px": [
         1280,
@@ -1548,6 +2070,51 @@
       ],
       "quality": "production_candidate",
       "runtime": "optimized/machines/vaerktoej/skruetraekker_portraet.webp"
+    },
+    {
+      "path": "02_machines/vaerktoej/stiksav_helfigur.png",
+      "size_px": [
+        1296,
+        1076
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/stiksav_helfigur.webp"
+    },
+    {
+      "path": "02_machines/vaerktoej/stiksav_portraet.png",
+      "size_px": [
+        1211,
+        1296
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/stiksav_portraet.webp"
+    },
+    {
+      "path": "02_machines/vaerktoej/vaterpas_helfigur.png",
+      "size_px": [
+        1296,
+        315
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/vaterpas_helfigur.webp"
+    },
+    {
+      "path": "02_machines/vaerktoej/vaterpas_portraet.png",
+      "size_px": [
+        1296,
+        930
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/vaterpas_portraet.webp"
+    },
+    {
+      "path": "02_machines/vaerktoej/vinkelsliber_helfigur.png",
+      "size_px": [
+        1296,
+        657
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/vinkelsliber_helfigur.webp"
     }
   ],
   "afvist_uden_alfa": []

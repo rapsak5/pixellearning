@@ -38,6 +38,6 @@ Saa snart startskaermen er vist, henter spillet alle aktive maskiner (helfigur, 
 
 ## Status 12/12 2026 aften
 
-* 84 af 121 maskiner er tegnet og med i spillet. Nye i aften: hammer og skruetrækker (ChatGPT, hold 38), redningsbåd, akutlægebil, containerskib og færge (Gemini).
-* Mangler stadig tegning: Værktøj 10, Havnen 5 (heraf sejlbåd og fiskekutter tegnet i Gemini, ikke hentet), Lufthavnen 11, Skinner 9 (skinnegraver, dræsine og letbane tegnet i Gemini, ikke hentet), plus finalebaggrunde til otte disketter.
-* Gemini-billeder hentes fra chatten med knappen "Download billede i fuld størrelse", fritlægges (hvid baggrund) og skaleres til 1296 px.
+* 116 af 121 maskiner er tegnet og med i spillet, og alle ti disketter er aktive. Nye i aften: hammer og skruetrækker (ChatGPT, hold 38) og 37 maskiner fra Gemini (Udrykning, Havnen, Lufthavnen, Skinner og dele af Værktøj).
+* Mangler tegning: tang, haandsav, tommestok, boremaskine, skruemaskine. Mangler portræt (helfiguren bruges): vinkelsliber. Finalebaggrunde mangler til otte disketter (tegnet himmel og jord bruges).
+* Gemini-billeder hentes fra chatten "Børnespil Maskingrafik" ved at tegne billedet (blob) på et canvas og gemme det som PNG med et beskrivende filnavn (Chromes download-knap i Gemini virkede ikke), stages fra Overførsler, fritlægges (hvid baggrund, `huller` til lukkede hvide felter) og skaleres til 1296 px.
