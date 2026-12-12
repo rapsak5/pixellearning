@@ -416,7 +416,7 @@ const { setup } = require('./testlib.cjs');
   await T.tapAt(page, gp[0], gp[1]); await sleep(200);
   check('tryk på græsset: landmanden går derhen', await page.evaluate((f) => Math.hypot(window.KG.G.farmer.tx - f[0], window.KG.G.farmer.ty - f[1]) > 0.5, f0));
   // pynt: butikkens anden fane
-  await page.evaluate(() => { window.KG.st.moenter = 5000; });
+  await page.evaluate(() => { window.KG.st.moenter = 5000; window.KG.st.ejer = window.KG.st.ejer.filter((x) => x !== 'krukker'); });
   await tap(page, 'butik'); await waitLayer(page, 'butik');
   await tap(page, 'fane_pynt'); await tap(page, 'vare_krukker');
   const xp0 = await G(page, 'st.xp');

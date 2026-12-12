@@ -8,7 +8,7 @@
 (() => {
   'use strict';
   const KG = window.KG = window.KG || {};
-  KG.VERSION = '0.27';   // 0.27: indstillinger, Frugthaven som investering, plager der vokser (bygger på 0.26 med vejret)
+  KG.VERSION = '0.28';   // 0.28: drivhus, 28 marker, længere tider, dyrere kløverblade. 0.27: indstillinger, Frugthaven som investering, plager der vokser (bygger på 0.26 med vejret)
   /* W er designbredden. Skærme, der ikke er brede, tegnes i 1920x1080 og centreres.
      LW er hele den logiske bredde, som følger telefonens format (op til WMAX). */
   const W = 1920, H = 1080, WMAX = 2880;   // v0.22: 2880 (før 2400), så brede telefoner med browserens bjælke også fyldes ud

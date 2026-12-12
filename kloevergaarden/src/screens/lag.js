@@ -1009,7 +1009,12 @@
   };
   const bygArt = (id, ruin) => (id === 'fuglekasser' ? { name: 'bygning', params: { kind: 'fuglekasse', fugl: true } } : id === 'faelder' ? { name: 'bygning', params: { kind: 'faelde' } } : id === 'insektnet' ? { name: 'item', params: { kind: 'kaal' } } : id === 'taarnfalk' ? { name: 'item', params: { kind: 'plage_taarnfalk' } } : id === 'regntag' ? { name: 'item', params: { kind: 'plage_regntag' } } : { name: 'bygning', params: ruin ? { kind: id, ruin: true } : { kind: id, lvl: 1 } });
   const durTxt = (s) => (s >= 3600 ? (s % 3600 ? (s / 3600).toFixed(1).replace('.', ',') : s / 3600) + ' t' : Math.round(s / 60) + ' min');
-  const sigTid = (s) => (s >= 3600 ? (s / 3600 === 1 ? 'en time' : String(s / 3600).replace('.', ',') + ' timer') : Math.round(s / 60) + ' minutter');
+  const sigTid = (s) => {
+    if (s < 3600) return Math.round(s / 60) + ' minutter';
+    const t = Math.floor(s / 3600), m = Math.round((s - t * 3600) / 60);
+    const tt = t === 1 ? 'en time' : t + ' timer';
+    return m === 0 ? tt : m === 60 ? (t + 1) + ' timer' : tt + ' og ' + m + ' minutter';
+  };
 
   /* ---------- laden (v0.14): store billeder og tal. Tryk på en vare, så deles den i tre
      kasser: så (frøpose), foder (dyret) og sælg (mønt). Stykkerne trækkes mellem kasserne,
