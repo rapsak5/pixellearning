@@ -6,60 +6,60 @@ ElevenLabs, model eleven_v4, mono mp3 64 kbit/s. Retter du en fil, saa behold fi
 * Engelsk: Jane (britisk, voice_id RILOU7YmBhvwJGDGjNmP), 
 * Tysk: Irene (voice_id 8wPhfH9uUzEMHTmRkoAR), 
 
-Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du det?) findes. Resten laves, naar ElevenLabs har credits igen. Indtil da laeser telefonens stemme op.
+Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegning faar lyd, naar tegningen er bygget ind; indtil da laeser telefonens stemme op.
 
 ## Dansk
 
-* **voice/system/welcome.mp3** Hej! Velkommen til Kend maskinerne. (MANGLER)
-* **voice/system/choose_category.mp3** Hvilke maskiner vil du finde? (MANGLER)
-* **voice/system/round_complete.mp3** Flot klaret! Vil du finde flere maskiner? (MANGLER)
-* **voice/system/learn.mp3** Tryk på en maskine. (MANGLER)
-* **voice/system/finale.mp3** Nu er alle maskinerne samlet. Kan du finde dem igen? (MANGLER)
+* **voice/system/welcome.mp3** Hej! Velkommen til Kend maskinerne.
+* **voice/system/choose_category.mp3** Hvilke maskiner vil du finde?
+* **voice/system/round_complete.mp3** Flot klaret! Vil du finde flere maskiner?
+* **voice/system/learn.mp3** Tryk på en maskine.
+* **voice/system/finale.mp3** Nu er alle maskinerne samlet. Kan du finde dem igen?
 * **voice/feedback/wrong_01.mp3** Det var ikke helt rigtigt. Prøv igen.
 * **voice/feedback/wrong_02.mp3** Prøv at lytte en gang til.
-* **voice/feedback/hint.mp3** Kan du se maskinen her? (MANGLER)
+* **voice/feedback/hint.mp3** Kan du se maskinen her?
 * **voice/system/choose_level.mp3** Hvor svært skal det være? Vælg et niveau.
 * **voice/system/level_done.mp3** Flot! Du har klaret niveauet og fået en stjerne.
 * **voice/system/locked.mp3** Den åbner, når du har klaret niveauet før.
-* **voice/system/try_language.mp3** Du er rigtig god! Vil du prøve at lære maskinernes navne på engelsk eller tysk? (MANGLER)
-* **voice/system/todays_machine.mp3** Dagens maskine. (MANGLER)
+* **voice/system/try_language.mp3** Du er rigtig god! Vil du prøve at lære maskinernes navne på engelsk eller tysk?
+* **voice/system/todays_machine.mp3** Dagens maskine.
 * **voice/system/did_you_know.mp3** Vidste du det?
-* **voice/categories/byggepladsen.mp3** Byggepladsen. (MANGLER)
-* **voice/categories/byen.mp3** Byen. (MANGLER)
-* **voice/categories/bondegaarden.mp3** Bondegården. (MANGLER)
-* **voice/categories/udrykning.mp3** Udrykning. (MANGLER)
-* **voice/categories/vaerktoej.mp3** Værktøj. (MANGLER)
-* **voice/categories/havnen.mp3** Havnen. (MANGLER)
-* **voice/categories/lufthavnen.mp3** Lufthavnen. (MANGLER)
-* **voice/categories/skinner.mp3** Skinner. (MANGLER)
-* **voice/questions/find_gravko.mp3** Find gravkoen. (MANGLER)
-* **voice/questions/find_taarnkran.mp3** Find tårnkranen. (MANGLER)
-* **voice/questions/find_betonbil.mp3** Find betonbilen. (MANGLER)
-* **voice/questions/find_bulldozer.mp3** Find bulldozeren. (MANGLER)
-* **voice/questions/find_tipvogn.mp3** Find tipvognen. (MANGLER)
-* **voice/questions/find_minigraver.mp3** Find minigraveren. (MANGLER)
-* **voice/questions/find_rendegraver.mp3** Find rendegraveren. (MANGLER)
-* **voice/questions/find_hjulgraver.mp3** Find hjulgraveren. (MANGLER)
-* **voice/questions/find_hjullaesser.mp3** Find hjullæsseren. (MANGLER)
-* **voice/questions/find_dumper.mp3** Find dumperen. (MANGLER)
-* **voice/questions/find_mobilkran.mp3** Find mobilkranen. (MANGLER)
-* **voice/questions/find_vejtromle.mp3** Find vejtromlen. (MANGLER)
-* **voice/questions/find_asfaltudlaegger.mp3** Find asfaltudlæggeren. (MANGLER)
-* **voice/questions/find_betonpumpe.mp3** Find betonpumpen. (MANGLER)
-* **voice/questions/find_teleskoplaesser.mp3** Find teleskoplæsseren. (MANGLER)
-* **voice/questions/find_bus.mp3** Find bussen. (MANGLER)
-* **voice/questions/find_bil.mp3** Find bilen. (MANGLER)
-* **voice/questions/find_cykel.mp3** Find cyklen. (MANGLER)
-* **voice/questions/find_skraldebil.mp3** Find skraldebilen. (MANGLER)
-* **voice/questions/find_lastbil.mp3** Find lastbilen. (MANGLER)
-* **voice/questions/find_taxa.mp3** Find taxaen. (MANGLER)
-* **voice/questions/find_ladcykel.mp3** Find ladcyklen. (MANGLER)
-* **voice/questions/find_varevogn.mp3** Find varevognen. (MANGLER)
-* **voice/questions/find_motorcykel.mp3** Find motorcyklen. (MANGLER)
-* **voice/questions/find_knallert.mp3** Find knallerten. (MANGLER)
-* **voice/questions/find_loebehjul.mp3** Find løbehjulet. (MANGLER)
-* **voice/questions/find_fejemaskine.mp3** Find fejemaskinen. (MANGLER)
-* **voice/questions/find_sneplov.mp3** Find sneploven. (MANGLER)
+* **voice/categories/byggepladsen.mp3** Byggepladsen.
+* **voice/categories/byen.mp3** Byen.
+* **voice/categories/bondegaarden.mp3** Bondegården.
+* **voice/categories/udrykning.mp3** Udrykning.
+* **voice/categories/vaerktoej.mp3** Værktøj.
+* **voice/categories/havnen.mp3** Havnen.
+* **voice/categories/lufthavnen.mp3** Lufthavnen.
+* **voice/categories/skinner.mp3** Skinner.
+* **voice/questions/find_gravko.mp3** Find gravkoen.
+* **voice/questions/find_taarnkran.mp3** Find tårnkranen.
+* **voice/questions/find_betonbil.mp3** Find betonbilen.
+* **voice/questions/find_bulldozer.mp3** Find bulldozeren.
+* **voice/questions/find_tipvogn.mp3** Find tipvognen.
+* **voice/questions/find_minigraver.mp3** Find minigraveren.
+* **voice/questions/find_rendegraver.mp3** Find rendegraveren.
+* **voice/questions/find_hjulgraver.mp3** Find hjulgraveren.
+* **voice/questions/find_hjullaesser.mp3** Find hjullæsseren.
+* **voice/questions/find_dumper.mp3** Find dumperen.
+* **voice/questions/find_mobilkran.mp3** Find mobilkranen.
+* **voice/questions/find_vejtromle.mp3** Find vejtromlen.
+* **voice/questions/find_asfaltudlaegger.mp3** Find asfaltudlæggeren.
+* **voice/questions/find_betonpumpe.mp3** Find betonpumpen.
+* **voice/questions/find_teleskoplaesser.mp3** Find teleskoplæsseren.
+* **voice/questions/find_bus.mp3** Find bussen.
+* **voice/questions/find_bil.mp3** Find bilen.
+* **voice/questions/find_cykel.mp3** Find cyklen.
+* **voice/questions/find_skraldebil.mp3** Find skraldebilen.
+* **voice/questions/find_lastbil.mp3** Find lastbilen.
+* **voice/questions/find_taxa.mp3** Find taxaen.
+* **voice/questions/find_ladcykel.mp3** Find ladcyklen.
+* **voice/questions/find_varevogn.mp3** Find varevognen.
+* **voice/questions/find_motorcykel.mp3** Find motorcyklen.
+* **voice/questions/find_knallert.mp3** Find knallerten.
+* **voice/questions/find_loebehjul.mp3** Find løbehjulet.
+* **voice/questions/find_fejemaskine.mp3** Find fejemaskinen.
+* **voice/questions/find_sneplov.mp3** Find sneploven.
 * **voice/questions/find_brandbil.mp3** Find brandbilen. (MANGLER)
 * **voice/questions/find_ambulance.mp3** Find ambulancen. (MANGLER)
 * **voice/questions/find_politibil.mp3** Find politibilen. (MANGLER)
@@ -69,11 +69,11 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **voice/questions/find_redningshelikopter.mp3** Find redningshelikopteren. (MANGLER)
 * **voice/questions/find_redningsbaad.mp3** Find redningsbåden. (MANGLER)
 * **voice/questions/find_akutlaegebil.mp3** Find akutlægebilen. (MANGLER)
-* **voice/questions/find_traktor.mp3** Find traktoren. (MANGLER)
-* **voice/questions/find_mejetaersker.mp3** Find mejetærskeren. (MANGLER)
-* **voice/questions/find_gyllevogn.mp3** Find gyllevognen. (MANGLER)
-* **voice/questions/find_plov.mp3** Find ploven. (MANGLER)
-* **voice/questions/find_harve.mp3** Find harven. (MANGLER)
+* **voice/questions/find_traktor.mp3** Find traktoren.
+* **voice/questions/find_mejetaersker.mp3** Find mejetærskeren.
+* **voice/questions/find_gyllevogn.mp3** Find gyllevognen.
+* **voice/questions/find_plov.mp3** Find ploven.
+* **voice/questions/find_harve.mp3** Find harven.
 * **voice/questions/find_saamaskine.mp3** Find såmaskinen. (MANGLER)
 * **voice/questions/find_marksproejte.mp3** Find marksprøjten. (MANGLER)
 * **voice/questions/find_ballepresser.mp3** Find ballepresseren. (MANGLER)
@@ -123,34 +123,34 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **voice/questions/find_letbane.mp3** Find letbanen. (MANGLER)
 * **voice/questions/find_draesine.mp3** Find dræsinen. (MANGLER)
 * **voice/questions/find_skinnegraver.mp3** Find skinnegraveren. (MANGLER)
-* **voice/correct/correct_gravko.mp3** Ja, det er rigtigt! Det er en gravko. (MANGLER)
-* **voice/correct/correct_taarnkran.mp3** Ja, det er rigtigt! Det er en tårnkran. (MANGLER)
-* **voice/correct/correct_betonbil.mp3** Ja, det er rigtigt! Det er en betonbil. (MANGLER)
-* **voice/correct/correct_bulldozer.mp3** Ja, det er rigtigt! Det er en bulldozer. (MANGLER)
-* **voice/correct/correct_tipvogn.mp3** Ja, det er rigtigt! Det er en tipvogn. (MANGLER)
-* **voice/correct/correct_minigraver.mp3** Ja, det er rigtigt! Det er en minigraver. (MANGLER)
-* **voice/correct/correct_rendegraver.mp3** Ja, det er rigtigt! Det er en rendegraver. (MANGLER)
-* **voice/correct/correct_hjulgraver.mp3** Ja, det er rigtigt! Det er en hjulgraver. (MANGLER)
-* **voice/correct/correct_hjullaesser.mp3** Ja, det er rigtigt! Det er en hjullæsser. (MANGLER)
-* **voice/correct/correct_dumper.mp3** Ja, det er rigtigt! Det er en dumper. (MANGLER)
-* **voice/correct/correct_mobilkran.mp3** Ja, det er rigtigt! Det er en mobilkran. (MANGLER)
-* **voice/correct/correct_vejtromle.mp3** Ja, det er rigtigt! Det er en vejtromle. (MANGLER)
-* **voice/correct/correct_asfaltudlaegger.mp3** Ja, det er rigtigt! Det er en asfaltudlægger. (MANGLER)
-* **voice/correct/correct_betonpumpe.mp3** Ja, det er rigtigt! Det er en betonpumpe. (MANGLER)
-* **voice/correct/correct_teleskoplaesser.mp3** Ja, det er rigtigt! Det er en teleskoplæsser. (MANGLER)
-* **voice/correct/correct_bus.mp3** Ja, det er rigtigt! Det er en bus. (MANGLER)
-* **voice/correct/correct_bil.mp3** Ja, det er rigtigt! Det er en bil. (MANGLER)
-* **voice/correct/correct_cykel.mp3** Ja, det er rigtigt! Det er en cykel. (MANGLER)
-* **voice/correct/correct_skraldebil.mp3** Ja, det er rigtigt! Det er en skraldebil. (MANGLER)
-* **voice/correct/correct_lastbil.mp3** Ja, det er rigtigt! Det er en lastbil. (MANGLER)
-* **voice/correct/correct_taxa.mp3** Ja, det er rigtigt! Det er en taxa. (MANGLER)
-* **voice/correct/correct_ladcykel.mp3** Ja, det er rigtigt! Det er en ladcykel. (MANGLER)
-* **voice/correct/correct_varevogn.mp3** Ja, det er rigtigt! Det er en varevogn. (MANGLER)
-* **voice/correct/correct_motorcykel.mp3** Ja, det er rigtigt! Det er en motorcykel. (MANGLER)
-* **voice/correct/correct_knallert.mp3** Ja, det er rigtigt! Det er en knallert. (MANGLER)
-* **voice/correct/correct_loebehjul.mp3** Ja, det er rigtigt! Det er et løbehjul. (MANGLER)
-* **voice/correct/correct_fejemaskine.mp3** Ja, det er rigtigt! Det er en fejemaskine. (MANGLER)
-* **voice/correct/correct_sneplov.mp3** Ja, det er rigtigt! Det er en sneplov. (MANGLER)
+* **voice/correct/correct_gravko.mp3** Ja, det er rigtigt! Det er en gravko.
+* **voice/correct/correct_taarnkran.mp3** Ja, det er rigtigt! Det er en tårnkran.
+* **voice/correct/correct_betonbil.mp3** Ja, det er rigtigt! Det er en betonbil.
+* **voice/correct/correct_bulldozer.mp3** Ja, det er rigtigt! Det er en bulldozer.
+* **voice/correct/correct_tipvogn.mp3** Ja, det er rigtigt! Det er en tipvogn.
+* **voice/correct/correct_minigraver.mp3** Ja, det er rigtigt! Det er en minigraver.
+* **voice/correct/correct_rendegraver.mp3** Ja, det er rigtigt! Det er en rendegraver.
+* **voice/correct/correct_hjulgraver.mp3** Ja, det er rigtigt! Det er en hjulgraver.
+* **voice/correct/correct_hjullaesser.mp3** Ja, det er rigtigt! Det er en hjullæsser.
+* **voice/correct/correct_dumper.mp3** Ja, det er rigtigt! Det er en dumper.
+* **voice/correct/correct_mobilkran.mp3** Ja, det er rigtigt! Det er en mobilkran.
+* **voice/correct/correct_vejtromle.mp3** Ja, det er rigtigt! Det er en vejtromle.
+* **voice/correct/correct_asfaltudlaegger.mp3** Ja, det er rigtigt! Det er en asfaltudlægger.
+* **voice/correct/correct_betonpumpe.mp3** Ja, det er rigtigt! Det er en betonpumpe.
+* **voice/correct/correct_teleskoplaesser.mp3** Ja, det er rigtigt! Det er en teleskoplæsser.
+* **voice/correct/correct_bus.mp3** Ja, det er rigtigt! Det er en bus.
+* **voice/correct/correct_bil.mp3** Ja, det er rigtigt! Det er en bil.
+* **voice/correct/correct_cykel.mp3** Ja, det er rigtigt! Det er en cykel.
+* **voice/correct/correct_skraldebil.mp3** Ja, det er rigtigt! Det er en skraldebil.
+* **voice/correct/correct_lastbil.mp3** Ja, det er rigtigt! Det er en lastbil.
+* **voice/correct/correct_taxa.mp3** Ja, det er rigtigt! Det er en taxa.
+* **voice/correct/correct_ladcykel.mp3** Ja, det er rigtigt! Det er en ladcykel.
+* **voice/correct/correct_varevogn.mp3** Ja, det er rigtigt! Det er en varevogn.
+* **voice/correct/correct_motorcykel.mp3** Ja, det er rigtigt! Det er en motorcykel.
+* **voice/correct/correct_knallert.mp3** Ja, det er rigtigt! Det er en knallert.
+* **voice/correct/correct_loebehjul.mp3** Ja, det er rigtigt! Det er et løbehjul.
+* **voice/correct/correct_fejemaskine.mp3** Ja, det er rigtigt! Det er en fejemaskine.
+* **voice/correct/correct_sneplov.mp3** Ja, det er rigtigt! Det er en sneplov.
 * **voice/correct/correct_brandbil.mp3** Ja, det er rigtigt! Det er en brandbil. (MANGLER)
 * **voice/correct/correct_ambulance.mp3** Ja, det er rigtigt! Det er en ambulance. (MANGLER)
 * **voice/correct/correct_politibil.mp3** Ja, det er rigtigt! Det er en politibil. (MANGLER)
@@ -160,11 +160,11 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **voice/correct/correct_redningshelikopter.mp3** Ja, det er rigtigt! Det er en redningshelikopter. (MANGLER)
 * **voice/correct/correct_redningsbaad.mp3** Ja, det er rigtigt! Det er en redningsbåd. (MANGLER)
 * **voice/correct/correct_akutlaegebil.mp3** Ja, det er rigtigt! Det er en akutlægebil. (MANGLER)
-* **voice/correct/correct_traktor.mp3** Ja, det er rigtigt! Det er en traktor. (MANGLER)
-* **voice/correct/correct_mejetaersker.mp3** Ja, det er rigtigt! Det er en mejetærsker. (MANGLER)
-* **voice/correct/correct_gyllevogn.mp3** Ja, det er rigtigt! Det er en gyllevogn. (MANGLER)
-* **voice/correct/correct_plov.mp3** Ja, det er rigtigt! Det er en plov. (MANGLER)
-* **voice/correct/correct_harve.mp3** Ja, det er rigtigt! Det er en harve. (MANGLER)
+* **voice/correct/correct_traktor.mp3** Ja, det er rigtigt! Det er en traktor.
+* **voice/correct/correct_mejetaersker.mp3** Ja, det er rigtigt! Det er en mejetærsker.
+* **voice/correct/correct_gyllevogn.mp3** Ja, det er rigtigt! Det er en gyllevogn.
+* **voice/correct/correct_plov.mp3** Ja, det er rigtigt! Det er en plov.
+* **voice/correct/correct_harve.mp3** Ja, det er rigtigt! Det er en harve.
 * **voice/correct/correct_saamaskine.mp3** Ja, det er rigtigt! Det er en såmaskine. (MANGLER)
 * **voice/correct/correct_marksproejte.mp3** Ja, det er rigtigt! Det er en marksprøjte. (MANGLER)
 * **voice/correct/correct_ballepresser.mp3** Ja, det er rigtigt! Det er en ballepresser. (MANGLER)
@@ -214,34 +214,34 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **voice/correct/correct_letbane.mp3** Ja, det er rigtigt! Det er en letbane. (MANGLER)
 * **voice/correct/correct_draesine.mp3** Ja, det er rigtigt! Det er en dræsine. (MANGLER)
 * **voice/correct/correct_skinnegraver.mp3** Ja, det er rigtigt! Det er en skinnegraver. (MANGLER)
-* **voice/names/gravko.mp3** Gravko. (MANGLER)
-* **voice/names/taarnkran.mp3** Tårnkran. (MANGLER)
-* **voice/names/betonbil.mp3** Betonbil. (MANGLER)
-* **voice/names/bulldozer.mp3** Bulldozer. (MANGLER)
-* **voice/names/tipvogn.mp3** Tipvogn. (MANGLER)
-* **voice/names/minigraver.mp3** Minigraver. (MANGLER)
-* **voice/names/rendegraver.mp3** Rendegraver. (MANGLER)
-* **voice/names/hjulgraver.mp3** Hjulgraver. (MANGLER)
-* **voice/names/hjullaesser.mp3** Hjullæsser. (MANGLER)
-* **voice/names/dumper.mp3** Dumper. (MANGLER)
-* **voice/names/mobilkran.mp3** Mobilkran. (MANGLER)
-* **voice/names/vejtromle.mp3** Vejtromle. (MANGLER)
-* **voice/names/asfaltudlaegger.mp3** Asfaltudlægger. (MANGLER)
-* **voice/names/betonpumpe.mp3** Betonpumpe. (MANGLER)
-* **voice/names/teleskoplaesser.mp3** Teleskoplæsser. (MANGLER)
-* **voice/names/bus.mp3** Bus. (MANGLER)
-* **voice/names/bil.mp3** Bil. (MANGLER)
-* **voice/names/cykel.mp3** Cykel. (MANGLER)
-* **voice/names/skraldebil.mp3** Skraldebil. (MANGLER)
-* **voice/names/lastbil.mp3** Lastbil. (MANGLER)
-* **voice/names/taxa.mp3** Taxa. (MANGLER)
-* **voice/names/ladcykel.mp3** Ladcykel. (MANGLER)
-* **voice/names/varevogn.mp3** Varevogn. (MANGLER)
-* **voice/names/motorcykel.mp3** Motorcykel. (MANGLER)
-* **voice/names/knallert.mp3** Knallert. (MANGLER)
-* **voice/names/loebehjul.mp3** Løbehjul. (MANGLER)
-* **voice/names/fejemaskine.mp3** Fejemaskine. (MANGLER)
-* **voice/names/sneplov.mp3** Sneplov. (MANGLER)
+* **voice/names/gravko.mp3** Gravko.
+* **voice/names/taarnkran.mp3** Tårnkran.
+* **voice/names/betonbil.mp3** Betonbil.
+* **voice/names/bulldozer.mp3** Bulldozer.
+* **voice/names/tipvogn.mp3** Tipvogn.
+* **voice/names/minigraver.mp3** Minigraver.
+* **voice/names/rendegraver.mp3** Rendegraver.
+* **voice/names/hjulgraver.mp3** Hjulgraver.
+* **voice/names/hjullaesser.mp3** Hjullæsser.
+* **voice/names/dumper.mp3** Dumper.
+* **voice/names/mobilkran.mp3** Mobilkran.
+* **voice/names/vejtromle.mp3** Vejtromle.
+* **voice/names/asfaltudlaegger.mp3** Asfaltudlægger.
+* **voice/names/betonpumpe.mp3** Betonpumpe.
+* **voice/names/teleskoplaesser.mp3** Teleskoplæsser.
+* **voice/names/bus.mp3** Bus.
+* **voice/names/bil.mp3** Bil.
+* **voice/names/cykel.mp3** Cykel.
+* **voice/names/skraldebil.mp3** Skraldebil.
+* **voice/names/lastbil.mp3** Lastbil.
+* **voice/names/taxa.mp3** Taxa.
+* **voice/names/ladcykel.mp3** Ladcykel.
+* **voice/names/varevogn.mp3** Varevogn.
+* **voice/names/motorcykel.mp3** Motorcykel.
+* **voice/names/knallert.mp3** Knallert.
+* **voice/names/loebehjul.mp3** Løbehjul.
+* **voice/names/fejemaskine.mp3** Fejemaskine.
+* **voice/names/sneplov.mp3** Sneplov.
 * **voice/names/brandbil.mp3** Brandbil. (MANGLER)
 * **voice/names/ambulance.mp3** Ambulance. (MANGLER)
 * **voice/names/politibil.mp3** Politibil. (MANGLER)
@@ -251,11 +251,11 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **voice/names/redningshelikopter.mp3** Redningshelikopter. (MANGLER)
 * **voice/names/redningsbaad.mp3** Redningsbåd. (MANGLER)
 * **voice/names/akutlaegebil.mp3** Akutlægebil. (MANGLER)
-* **voice/names/traktor.mp3** Traktor. (MANGLER)
-* **voice/names/mejetaersker.mp3** Mejetærsker. (MANGLER)
-* **voice/names/gyllevogn.mp3** Gyllevogn. (MANGLER)
-* **voice/names/plov.mp3** Plov. (MANGLER)
-* **voice/names/harve.mp3** Harve. (MANGLER)
+* **voice/names/traktor.mp3** Traktor.
+* **voice/names/mejetaersker.mp3** Mejetærsker.
+* **voice/names/gyllevogn.mp3** Gyllevogn.
+* **voice/names/plov.mp3** Plov.
+* **voice/names/harve.mp3** Harve.
 * **voice/names/saamaskine.mp3** Såmaskine. (MANGLER)
 * **voice/names/marksproejte.mp3** Marksprøjte. (MANGLER)
 * **voice/names/ballepresser.mp3** Ballepresser. (MANGLER)
@@ -305,34 +305,34 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **voice/names/letbane.mp3** Letbane. (MANGLER)
 * **voice/names/draesine.mp3** Dræsine. (MANGLER)
 * **voice/names/skinnegraver.mp3** Skinnegraver. (MANGLER)
-* **voice/lexicon/gravko.mp3** Gravkoen kører på larvefødder og graver med en stor skovl for enden af armen. (MANGLER)
-* **voice/lexicon/taarnkran.mp3** Tårnkranen er højere end husene. Føreren sidder helt oppe i et lille hus på toppen. (MANGLER)
-* **voice/lexicon/betonbil.mp3** Tromlen på betonbilen drejer hele tiden, så betonen ikke bliver hård på vejen. (MANGLER)
-* **voice/lexicon/bulldozer.mp3** Bulldozeren skubber jord og sten med det store blad foran. (MANGLER)
-* **voice/lexicon/tipvogn.mp3** Tipvognen kan løfte ladet, så jord og grus glider ud bagi. (MANGLER)
-* **voice/lexicon/minigraver.mp3** Minigraveren er så lille, at den kan komme ind i en have og grave. (MANGLER)
-* **voice/lexicon/rendegraver.mp3** Rendegraveren har en skovl foran og en gravearm bagpå. Føreren drejer sædet rundt. (MANGLER)
-* **voice/lexicon/hjulgraver.mp3** Hjulgraveren er en gravemaskine på hjul, så den kan køre på vejen. (MANGLER)
-* **voice/lexicon/hjullaesser.mp3** Hjullæsseren løfter grus og sand i en bred skovl. Den knækker på midten, når den drejer. (MANGLER)
-* **voice/lexicon/dumper.mp3** Dumperen kører med jord over mudrede byggepladser. Den knækker på midten, når den drejer. (MANGLER)
-* **voice/lexicon/mobilkran.mp3** Mobilkranen kører selv hen til byggepladsen og sætter støtteben ud, før den løfter. (MANGLER)
-* **voice/lexicon/vejtromle.mp3** Vejtromlen har store tunge tromler i stedet for hjul og gør asfalten flad. (MANGLER)
-* **voice/lexicon/asfaltudlaegger.mp3** Asfaltudlæggeren lægger varm asfalt ud i en jævn stribe bag sig. (MANGLER)
-* **voice/lexicon/betonpumpe.mp3** Betonpumpen har en lang foldet arm, der pumper beton højt op. (MANGLER)
-* **voice/lexicon/teleskoplaesser.mp3** Teleskoplæsseren kan skyde armen ud og løfte paller højt op. (MANGLER)
-* **voice/lexicon/bus.mp3** Bussen kører den samme rute og stopper ved stoppestederne. (MANGLER)
-* **voice/lexicon/bil.mp3** En bil har fire hjul og plads til hele familien. (MANGLER)
-* **voice/lexicon/cykel.mp3** Cyklen kører på dine ben. Der er ingen motor. (MANGLER)
-* **voice/lexicon/skraldebil.mp3** Skraldebilen tømmer skraldespandene og presser affaldet sammen bagi. (MANGLER)
-* **voice/lexicon/lastbil.mp3** Lastbilen kører varer ud til butikkerne. (MANGLER)
-* **voice/lexicon/taxa.mp3** Taxaen har et lille skilt på taget, der lyser, når den er ledig. (MANGLER)
-* **voice/lexicon/ladcykel.mp3** Ladcyklen har en stor kasse foran, hvor børn eller indkøb kan sidde. (MANGLER)
-* **voice/lexicon/varevogn.mp3** Varevognen har plads til pakker og værktøj bagi. (MANGLER)
-* **voice/lexicon/motorcykel.mp3** Motorcyklen har to hjul og en motor. Man skal have hjelm på. (MANGLER)
-* **voice/lexicon/knallert.mp3** Knallerten er en lille motorcykel, der kører langsommere. (MANGLER)
-* **voice/lexicon/loebehjul.mp3** På løbehjulet sparker man sig frem med den ene fod. (MANGLER)
-* **voice/lexicon/fejemaskine.mp3** Fejemaskinen har runde koste, der drejer rundt og fejer gaden ren. (MANGLER)
-* **voice/lexicon/sneplov.mp3** Sneploven skubber sne væk fra vejen og strør salt eller grus bagefter. (MANGLER)
+* **voice/lexicon/gravko.mp3** Gravkoen kører på larvefødder og graver med en stor skovl for enden af armen.
+* **voice/lexicon/taarnkran.mp3** Tårnkranen er højere end husene. Føreren sidder helt oppe i et lille hus på toppen.
+* **voice/lexicon/betonbil.mp3** Tromlen på betonbilen drejer hele tiden, så betonen ikke bliver hård på vejen.
+* **voice/lexicon/bulldozer.mp3** Bulldozeren skubber jord og sten med det store blad foran.
+* **voice/lexicon/tipvogn.mp3** Tipvognen kan løfte ladet, så jord og grus glider ud bagi.
+* **voice/lexicon/minigraver.mp3** Minigraveren er så lille, at den kan komme ind i en have og grave.
+* **voice/lexicon/rendegraver.mp3** Rendegraveren har en skovl foran og en gravearm bagpå. Føreren drejer sædet rundt.
+* **voice/lexicon/hjulgraver.mp3** Hjulgraveren er en gravemaskine på hjul, så den kan køre på vejen.
+* **voice/lexicon/hjullaesser.mp3** Hjullæsseren løfter grus og sand i en bred skovl. Den knækker på midten, når den drejer.
+* **voice/lexicon/dumper.mp3** Dumperen kører med jord over mudrede byggepladser. Den knækker på midten, når den drejer.
+* **voice/lexicon/mobilkran.mp3** Mobilkranen kører selv hen til byggepladsen og sætter støtteben ud, før den løfter.
+* **voice/lexicon/vejtromle.mp3** Vejtromlen har store tunge tromler i stedet for hjul og gør asfalten flad.
+* **voice/lexicon/asfaltudlaegger.mp3** Asfaltudlæggeren lægger varm asfalt ud i en jævn stribe bag sig.
+* **voice/lexicon/betonpumpe.mp3** Betonpumpen har en lang foldet arm, der pumper beton højt op.
+* **voice/lexicon/teleskoplaesser.mp3** Teleskoplæsseren kan skyde armen ud og løfte paller højt op.
+* **voice/lexicon/bus.mp3** Bussen kører den samme rute og stopper ved stoppestederne.
+* **voice/lexicon/bil.mp3** En bil har fire hjul og plads til hele familien.
+* **voice/lexicon/cykel.mp3** Cyklen kører på dine ben. Der er ingen motor.
+* **voice/lexicon/skraldebil.mp3** Skraldebilen tømmer skraldespandene og presser affaldet sammen bagi.
+* **voice/lexicon/lastbil.mp3** Lastbilen kører varer ud til butikkerne.
+* **voice/lexicon/taxa.mp3** Taxaen har et lille skilt på taget, der lyser, når den er ledig.
+* **voice/lexicon/ladcykel.mp3** Ladcyklen har en stor kasse foran, hvor børn eller indkøb kan sidde.
+* **voice/lexicon/varevogn.mp3** Varevognen har plads til pakker og værktøj bagi.
+* **voice/lexicon/motorcykel.mp3** Motorcyklen har to hjul og en motor. Man skal have hjelm på.
+* **voice/lexicon/knallert.mp3** Knallerten er en lille motorcykel, der kører langsommere.
+* **voice/lexicon/loebehjul.mp3** På løbehjulet sparker man sig frem med den ene fod.
+* **voice/lexicon/fejemaskine.mp3** Fejemaskinen har runde koste, der drejer rundt og fejer gaden ren.
+* **voice/lexicon/sneplov.mp3** Sneploven skubber sne væk fra vejen og strør salt eller grus bagefter.
 * **voice/lexicon/brandbil.mp3** Brandbilen har vand, slanger og stiger med, når den kører ud til en brand. (MANGLER)
 * **voice/lexicon/ambulance.mp3** Ambulancen kører syge og tilskadekomne hurtigt på hospitalet. (MANGLER)
 * **voice/lexicon/politibil.mp3** Politibilen har blå blink på taget og en sirene. (MANGLER)
@@ -342,11 +342,11 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **voice/lexicon/redningshelikopter.mp3** Redningshelikopteren kan lande tæt på der, hvor der er brug for hjælp. (MANGLER)
 * **voice/lexicon/redningsbaad.mp3** Redningsbåden sejler ud i storm og hjælper folk på havet. (MANGLER)
 * **voice/lexicon/akutlaegebil.mp3** Akutlægebilen kører en læge ud til syge, før ambulancen er fremme. (MANGLER)
-* **voice/lexicon/traktor.mp3** Traktoren har store baghjul og kan trække alle de andre maskiner på marken. (MANGLER)
-* **voice/lexicon/mejetaersker.mp3** Mejetærskeren høster kornet og skiller kernerne fra halmen. (MANGLER)
-* **voice/lexicon/gyllevogn.mp3** Gyllevognen kører gylle fra dyrene ud på marken som gødning. (MANGLER)
-* **voice/lexicon/plov.mp3** Ploven vender jorden, så den er klar til at blive sået. (MANGLER)
-* **voice/lexicon/harve.mp3** Harven gør jorden fin og jævn efter ploven. (MANGLER)
+* **voice/lexicon/traktor.mp3** Traktoren har store baghjul og kan trække alle de andre maskiner på marken.
+* **voice/lexicon/mejetaersker.mp3** Mejetærskeren høster kornet og skiller kernerne fra halmen.
+* **voice/lexicon/gyllevogn.mp3** Gyllevognen kører gylle fra dyrene ud på marken som gødning.
+* **voice/lexicon/plov.mp3** Ploven vender jorden, så den er klar til at blive sået.
+* **voice/lexicon/harve.mp3** Harven gør jorden fin og jævn efter ploven.
 * **voice/lexicon/saamaskine.mp3** Såmaskinen lægger frøene i lige rækker i jorden. (MANGLER)
 * **voice/lexicon/marksproejte.mp3** Marksprøjten har lange arme, der foldes ud over marken. (MANGLER)
 * **voice/lexicon/ballepresser.mp3** Ballepresseren samler halm og hø og ruller det til store baller. (MANGLER)
@@ -399,56 +399,56 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 
 ## English
 
-* **en/voice/system/welcome.mp3** Hello! Let's get to know the machines. (MANGLER)
-* **en/voice/system/choose_category.mp3** Which machines do you want to find? (MANGLER)
-* **en/voice/system/round_complete.mp3** Well done! Do you want to find more machines? (MANGLER)
-* **en/voice/system/learn.mp3** Tap a machine. (MANGLER)
-* **en/voice/system/finale.mp3** Now all the machines are together. Can you find them again? (MANGLER)
+* **en/voice/system/welcome.mp3** Hello! Let's get to know the machines.
+* **en/voice/system/choose_category.mp3** Which machines do you want to find?
+* **en/voice/system/round_complete.mp3** Well done! Do you want to find more machines?
+* **en/voice/system/learn.mp3** Tap a machine.
+* **en/voice/system/finale.mp3** Now all the machines are together. Can you find them again?
 * **en/voice/feedback/wrong_01.mp3** That's not quite right. Try again.
 * **en/voice/feedback/wrong_02.mp3** Try listening one more time.
-* **en/voice/feedback/hint.mp3** Can you see the machine here? (MANGLER)
+* **en/voice/feedback/hint.mp3** Can you see the machine here?
 * **en/voice/system/choose_level.mp3** How hard should it be? Choose a level.
 * **en/voice/system/level_done.mp3** Well done! You finished the level and got a star.
 * **en/voice/system/locked.mp3** This one opens when you finish the level before.
-* **en/voice/system/try_language.mp3** You're really good! Would you like to try the names in Danish or German? (MANGLER)
-* **en/voice/system/todays_machine.mp3** Machine of the day. (MANGLER)
+* **en/voice/system/try_language.mp3** You're really good! Would you like to try the names in Danish or German?
+* **en/voice/system/todays_machine.mp3** Machine of the day.
 * **en/voice/system/did_you_know.mp3** Did you know?
-* **en/voice/categories/byggepladsen.mp3** Building site. (MANGLER)
-* **en/voice/categories/byen.mp3** In town. (MANGLER)
-* **en/voice/categories/bondegaarden.mp3** On the farm. (MANGLER)
-* **en/voice/categories/udrykning.mp3** Emergency. (MANGLER)
-* **en/voice/categories/vaerktoej.mp3** Tools. (MANGLER)
-* **en/voice/categories/havnen.mp3** The harbour. (MANGLER)
-* **en/voice/categories/lufthavnen.mp3** The airport. (MANGLER)
-* **en/voice/categories/skinner.mp3** On the rails. (MANGLER)
-* **en/voice/questions/find_gravko.mp3** Find the excavator. (MANGLER)
-* **en/voice/questions/find_taarnkran.mp3** Find the tower crane. (MANGLER)
-* **en/voice/questions/find_betonbil.mp3** Find the cement mixer. (MANGLER)
-* **en/voice/questions/find_bulldozer.mp3** Find the bulldozer. (MANGLER)
-* **en/voice/questions/find_tipvogn.mp3** Find the dump truck. (MANGLER)
-* **en/voice/questions/find_minigraver.mp3** Find the mini excavator. (MANGLER)
-* **en/voice/questions/find_rendegraver.mp3** Find the backhoe loader. (MANGLER)
-* **en/voice/questions/find_hjulgraver.mp3** Find the wheeled excavator. (MANGLER)
-* **en/voice/questions/find_hjullaesser.mp3** Find the wheel loader. (MANGLER)
-* **en/voice/questions/find_dumper.mp3** Find the articulated dumper. (MANGLER)
-* **en/voice/questions/find_mobilkran.mp3** Find the mobile crane. (MANGLER)
-* **en/voice/questions/find_vejtromle.mp3** Find the road roller. (MANGLER)
-* **en/voice/questions/find_asfaltudlaegger.mp3** Find the asphalt paver. (MANGLER)
-* **en/voice/questions/find_betonpumpe.mp3** Find the concrete pump. (MANGLER)
-* **en/voice/questions/find_teleskoplaesser.mp3** Find the telehandler. (MANGLER)
-* **en/voice/questions/find_bus.mp3** Find the bus. (MANGLER)
-* **en/voice/questions/find_bil.mp3** Find the car. (MANGLER)
-* **en/voice/questions/find_cykel.mp3** Find the bicycle. (MANGLER)
-* **en/voice/questions/find_skraldebil.mp3** Find the bin lorry. (MANGLER)
-* **en/voice/questions/find_lastbil.mp3** Find the lorry. (MANGLER)
-* **en/voice/questions/find_taxa.mp3** Find the taxi. (MANGLER)
-* **en/voice/questions/find_ladcykel.mp3** Find the cargo bike. (MANGLER)
-* **en/voice/questions/find_varevogn.mp3** Find the van. (MANGLER)
-* **en/voice/questions/find_motorcykel.mp3** Find the motorbike. (MANGLER)
-* **en/voice/questions/find_knallert.mp3** Find the moped. (MANGLER)
-* **en/voice/questions/find_loebehjul.mp3** Find the scooter. (MANGLER)
-* **en/voice/questions/find_fejemaskine.mp3** Find the road sweeper. (MANGLER)
-* **en/voice/questions/find_sneplov.mp3** Find the snowplough. (MANGLER)
+* **en/voice/categories/byggepladsen.mp3** Building site.
+* **en/voice/categories/byen.mp3** In town.
+* **en/voice/categories/bondegaarden.mp3** On the farm.
+* **en/voice/categories/udrykning.mp3** Emergency.
+* **en/voice/categories/vaerktoej.mp3** Tools.
+* **en/voice/categories/havnen.mp3** The harbour.
+* **en/voice/categories/lufthavnen.mp3** The airport.
+* **en/voice/categories/skinner.mp3** On the rails.
+* **en/voice/questions/find_gravko.mp3** Find the excavator.
+* **en/voice/questions/find_taarnkran.mp3** Find the tower crane.
+* **en/voice/questions/find_betonbil.mp3** Find the cement mixer.
+* **en/voice/questions/find_bulldozer.mp3** Find the bulldozer.
+* **en/voice/questions/find_tipvogn.mp3** Find the dump truck.
+* **en/voice/questions/find_minigraver.mp3** Find the mini excavator.
+* **en/voice/questions/find_rendegraver.mp3** Find the backhoe loader.
+* **en/voice/questions/find_hjulgraver.mp3** Find the wheeled excavator.
+* **en/voice/questions/find_hjullaesser.mp3** Find the wheel loader.
+* **en/voice/questions/find_dumper.mp3** Find the articulated dumper.
+* **en/voice/questions/find_mobilkran.mp3** Find the mobile crane.
+* **en/voice/questions/find_vejtromle.mp3** Find the road roller.
+* **en/voice/questions/find_asfaltudlaegger.mp3** Find the asphalt paver.
+* **en/voice/questions/find_betonpumpe.mp3** Find the concrete pump.
+* **en/voice/questions/find_teleskoplaesser.mp3** Find the telehandler.
+* **en/voice/questions/find_bus.mp3** Find the bus.
+* **en/voice/questions/find_bil.mp3** Find the car.
+* **en/voice/questions/find_cykel.mp3** Find the bicycle.
+* **en/voice/questions/find_skraldebil.mp3** Find the bin lorry.
+* **en/voice/questions/find_lastbil.mp3** Find the lorry.
+* **en/voice/questions/find_taxa.mp3** Find the taxi.
+* **en/voice/questions/find_ladcykel.mp3** Find the cargo bike.
+* **en/voice/questions/find_varevogn.mp3** Find the van.
+* **en/voice/questions/find_motorcykel.mp3** Find the motorbike.
+* **en/voice/questions/find_knallert.mp3** Find the moped.
+* **en/voice/questions/find_loebehjul.mp3** Find the scooter.
+* **en/voice/questions/find_fejemaskine.mp3** Find the road sweeper.
+* **en/voice/questions/find_sneplov.mp3** Find the snowplough.
 * **en/voice/questions/find_brandbil.mp3** Find the fire engine. (MANGLER)
 * **en/voice/questions/find_ambulance.mp3** Find the ambulance. (MANGLER)
 * **en/voice/questions/find_politibil.mp3** Find the police car. (MANGLER)
@@ -458,11 +458,11 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **en/voice/questions/find_redningshelikopter.mp3** Find the rescue helicopter. (MANGLER)
 * **en/voice/questions/find_redningsbaad.mp3** Find the lifeboat. (MANGLER)
 * **en/voice/questions/find_akutlaegebil.mp3** Find the emergency doctor car. (MANGLER)
-* **en/voice/questions/find_traktor.mp3** Find the tractor. (MANGLER)
-* **en/voice/questions/find_mejetaersker.mp3** Find the combine harvester. (MANGLER)
-* **en/voice/questions/find_gyllevogn.mp3** Find the slurry tanker. (MANGLER)
-* **en/voice/questions/find_plov.mp3** Find the plough. (MANGLER)
-* **en/voice/questions/find_harve.mp3** Find the harrow. (MANGLER)
+* **en/voice/questions/find_traktor.mp3** Find the tractor.
+* **en/voice/questions/find_mejetaersker.mp3** Find the combine harvester.
+* **en/voice/questions/find_gyllevogn.mp3** Find the slurry tanker.
+* **en/voice/questions/find_plov.mp3** Find the plough.
+* **en/voice/questions/find_harve.mp3** Find the harrow.
 * **en/voice/questions/find_saamaskine.mp3** Find the seed drill. (MANGLER)
 * **en/voice/questions/find_marksproejte.mp3** Find the field sprayer. (MANGLER)
 * **en/voice/questions/find_ballepresser.mp3** Find the baler. (MANGLER)
@@ -512,34 +512,34 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **en/voice/questions/find_letbane.mp3** Find the tram. (MANGLER)
 * **en/voice/questions/find_draesine.mp3** Find the draisine. (MANGLER)
 * **en/voice/questions/find_skinnegraver.mp3** Find the road-rail excavator. (MANGLER)
-* **en/voice/correct/correct_gravko.mp3** Yes, that's right! It's an excavator. (MANGLER)
-* **en/voice/correct/correct_taarnkran.mp3** Yes, that's right! It's a tower crane. (MANGLER)
-* **en/voice/correct/correct_betonbil.mp3** Yes, that's right! It's a cement mixer. (MANGLER)
-* **en/voice/correct/correct_bulldozer.mp3** Yes, that's right! It's a bulldozer. (MANGLER)
-* **en/voice/correct/correct_tipvogn.mp3** Yes, that's right! It's a dump truck. (MANGLER)
-* **en/voice/correct/correct_minigraver.mp3** Yes, that's right! It's a mini excavator. (MANGLER)
-* **en/voice/correct/correct_rendegraver.mp3** Yes, that's right! It's a backhoe loader. (MANGLER)
-* **en/voice/correct/correct_hjulgraver.mp3** Yes, that's right! It's a wheeled excavator. (MANGLER)
-* **en/voice/correct/correct_hjullaesser.mp3** Yes, that's right! It's a wheel loader. (MANGLER)
-* **en/voice/correct/correct_dumper.mp3** Yes, that's right! It's an articulated dumper. (MANGLER)
-* **en/voice/correct/correct_mobilkran.mp3** Yes, that's right! It's a mobile crane. (MANGLER)
-* **en/voice/correct/correct_vejtromle.mp3** Yes, that's right! It's a road roller. (MANGLER)
-* **en/voice/correct/correct_asfaltudlaegger.mp3** Yes, that's right! It's an asphalt paver. (MANGLER)
-* **en/voice/correct/correct_betonpumpe.mp3** Yes, that's right! It's a concrete pump. (MANGLER)
-* **en/voice/correct/correct_teleskoplaesser.mp3** Yes, that's right! It's a telehandler. (MANGLER)
-* **en/voice/correct/correct_bus.mp3** Yes, that's right! It's a bus. (MANGLER)
-* **en/voice/correct/correct_bil.mp3** Yes, that's right! It's a car. (MANGLER)
-* **en/voice/correct/correct_cykel.mp3** Yes, that's right! It's a bicycle. (MANGLER)
-* **en/voice/correct/correct_skraldebil.mp3** Yes, that's right! It's a bin lorry. (MANGLER)
-* **en/voice/correct/correct_lastbil.mp3** Yes, that's right! It's a lorry. (MANGLER)
-* **en/voice/correct/correct_taxa.mp3** Yes, that's right! It's a taxi. (MANGLER)
-* **en/voice/correct/correct_ladcykel.mp3** Yes, that's right! It's a cargo bike. (MANGLER)
-* **en/voice/correct/correct_varevogn.mp3** Yes, that's right! It's a van. (MANGLER)
-* **en/voice/correct/correct_motorcykel.mp3** Yes, that's right! It's a motorbike. (MANGLER)
-* **en/voice/correct/correct_knallert.mp3** Yes, that's right! It's a moped. (MANGLER)
-* **en/voice/correct/correct_loebehjul.mp3** Yes, that's right! It's a scooter. (MANGLER)
-* **en/voice/correct/correct_fejemaskine.mp3** Yes, that's right! It's a road sweeper. (MANGLER)
-* **en/voice/correct/correct_sneplov.mp3** Yes, that's right! It's a snowplough. (MANGLER)
+* **en/voice/correct/correct_gravko.mp3** Yes, that's right! It's an excavator.
+* **en/voice/correct/correct_taarnkran.mp3** Yes, that's right! It's a tower crane.
+* **en/voice/correct/correct_betonbil.mp3** Yes, that's right! It's a cement mixer.
+* **en/voice/correct/correct_bulldozer.mp3** Yes, that's right! It's a bulldozer.
+* **en/voice/correct/correct_tipvogn.mp3** Yes, that's right! It's a dump truck.
+* **en/voice/correct/correct_minigraver.mp3** Yes, that's right! It's a mini excavator.
+* **en/voice/correct/correct_rendegraver.mp3** Yes, that's right! It's a backhoe loader.
+* **en/voice/correct/correct_hjulgraver.mp3** Yes, that's right! It's a wheeled excavator.
+* **en/voice/correct/correct_hjullaesser.mp3** Yes, that's right! It's a wheel loader.
+* **en/voice/correct/correct_dumper.mp3** Yes, that's right! It's an articulated dumper.
+* **en/voice/correct/correct_mobilkran.mp3** Yes, that's right! It's a mobile crane.
+* **en/voice/correct/correct_vejtromle.mp3** Yes, that's right! It's a road roller.
+* **en/voice/correct/correct_asfaltudlaegger.mp3** Yes, that's right! It's an asphalt paver.
+* **en/voice/correct/correct_betonpumpe.mp3** Yes, that's right! It's a concrete pump.
+* **en/voice/correct/correct_teleskoplaesser.mp3** Yes, that's right! It's a telehandler.
+* **en/voice/correct/correct_bus.mp3** Yes, that's right! It's a bus.
+* **en/voice/correct/correct_bil.mp3** Yes, that's right! It's a car.
+* **en/voice/correct/correct_cykel.mp3** Yes, that's right! It's a bicycle.
+* **en/voice/correct/correct_skraldebil.mp3** Yes, that's right! It's a bin lorry.
+* **en/voice/correct/correct_lastbil.mp3** Yes, that's right! It's a lorry.
+* **en/voice/correct/correct_taxa.mp3** Yes, that's right! It's a taxi.
+* **en/voice/correct/correct_ladcykel.mp3** Yes, that's right! It's a cargo bike.
+* **en/voice/correct/correct_varevogn.mp3** Yes, that's right! It's a van.
+* **en/voice/correct/correct_motorcykel.mp3** Yes, that's right! It's a motorbike.
+* **en/voice/correct/correct_knallert.mp3** Yes, that's right! It's a moped.
+* **en/voice/correct/correct_loebehjul.mp3** Yes, that's right! It's a scooter.
+* **en/voice/correct/correct_fejemaskine.mp3** Yes, that's right! It's a road sweeper.
+* **en/voice/correct/correct_sneplov.mp3** Yes, that's right! It's a snowplough.
 * **en/voice/correct/correct_brandbil.mp3** Yes, that's right! It's a fire engine. (MANGLER)
 * **en/voice/correct/correct_ambulance.mp3** Yes, that's right! It's an ambulance. (MANGLER)
 * **en/voice/correct/correct_politibil.mp3** Yes, that's right! It's a police car. (MANGLER)
@@ -549,11 +549,11 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **en/voice/correct/correct_redningshelikopter.mp3** Yes, that's right! It's a rescue helicopter. (MANGLER)
 * **en/voice/correct/correct_redningsbaad.mp3** Yes, that's right! It's a lifeboat. (MANGLER)
 * **en/voice/correct/correct_akutlaegebil.mp3** Yes, that's right! It's an emergency doctor car. (MANGLER)
-* **en/voice/correct/correct_traktor.mp3** Yes, that's right! It's a tractor. (MANGLER)
-* **en/voice/correct/correct_mejetaersker.mp3** Yes, that's right! It's a combine harvester. (MANGLER)
-* **en/voice/correct/correct_gyllevogn.mp3** Yes, that's right! It's a slurry tanker. (MANGLER)
-* **en/voice/correct/correct_plov.mp3** Yes, that's right! It's a plough. (MANGLER)
-* **en/voice/correct/correct_harve.mp3** Yes, that's right! It's a harrow. (MANGLER)
+* **en/voice/correct/correct_traktor.mp3** Yes, that's right! It's a tractor.
+* **en/voice/correct/correct_mejetaersker.mp3** Yes, that's right! It's a combine harvester.
+* **en/voice/correct/correct_gyllevogn.mp3** Yes, that's right! It's a slurry tanker.
+* **en/voice/correct/correct_plov.mp3** Yes, that's right! It's a plough.
+* **en/voice/correct/correct_harve.mp3** Yes, that's right! It's a harrow.
 * **en/voice/correct/correct_saamaskine.mp3** Yes, that's right! It's a seed drill. (MANGLER)
 * **en/voice/correct/correct_marksproejte.mp3** Yes, that's right! It's a field sprayer. (MANGLER)
 * **en/voice/correct/correct_ballepresser.mp3** Yes, that's right! It's a baler. (MANGLER)
@@ -603,34 +603,34 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **en/voice/correct/correct_letbane.mp3** Yes, that's right! It's a tram. (MANGLER)
 * **en/voice/correct/correct_draesine.mp3** Yes, that's right! It's a draisine. (MANGLER)
 * **en/voice/correct/correct_skinnegraver.mp3** Yes, that's right! It's a road-rail excavator. (MANGLER)
-* **en/voice/names/gravko.mp3** Excavator. (MANGLER)
-* **en/voice/names/taarnkran.mp3** Tower crane. (MANGLER)
-* **en/voice/names/betonbil.mp3** Cement mixer. (MANGLER)
-* **en/voice/names/bulldozer.mp3** Bulldozer. (MANGLER)
-* **en/voice/names/tipvogn.mp3** Dump truck. (MANGLER)
-* **en/voice/names/minigraver.mp3** Mini excavator. (MANGLER)
-* **en/voice/names/rendegraver.mp3** Backhoe loader. (MANGLER)
-* **en/voice/names/hjulgraver.mp3** Wheeled excavator. (MANGLER)
-* **en/voice/names/hjullaesser.mp3** Wheel loader. (MANGLER)
-* **en/voice/names/dumper.mp3** Articulated dumper. (MANGLER)
-* **en/voice/names/mobilkran.mp3** Mobile crane. (MANGLER)
-* **en/voice/names/vejtromle.mp3** Road roller. (MANGLER)
-* **en/voice/names/asfaltudlaegger.mp3** Asphalt paver. (MANGLER)
-* **en/voice/names/betonpumpe.mp3** Concrete pump. (MANGLER)
-* **en/voice/names/teleskoplaesser.mp3** Telehandler. (MANGLER)
-* **en/voice/names/bus.mp3** Bus. (MANGLER)
-* **en/voice/names/bil.mp3** Car. (MANGLER)
-* **en/voice/names/cykel.mp3** Bicycle. (MANGLER)
-* **en/voice/names/skraldebil.mp3** Bin lorry. (MANGLER)
-* **en/voice/names/lastbil.mp3** Lorry. (MANGLER)
-* **en/voice/names/taxa.mp3** Taxi. (MANGLER)
-* **en/voice/names/ladcykel.mp3** Cargo bike. (MANGLER)
-* **en/voice/names/varevogn.mp3** Van. (MANGLER)
-* **en/voice/names/motorcykel.mp3** Motorbike. (MANGLER)
-* **en/voice/names/knallert.mp3** Moped. (MANGLER)
-* **en/voice/names/loebehjul.mp3** Scooter. (MANGLER)
-* **en/voice/names/fejemaskine.mp3** Road sweeper. (MANGLER)
-* **en/voice/names/sneplov.mp3** Snowplough. (MANGLER)
+* **en/voice/names/gravko.mp3** Excavator.
+* **en/voice/names/taarnkran.mp3** Tower crane.
+* **en/voice/names/betonbil.mp3** Cement mixer.
+* **en/voice/names/bulldozer.mp3** Bulldozer.
+* **en/voice/names/tipvogn.mp3** Dump truck.
+* **en/voice/names/minigraver.mp3** Mini excavator.
+* **en/voice/names/rendegraver.mp3** Backhoe loader.
+* **en/voice/names/hjulgraver.mp3** Wheeled excavator.
+* **en/voice/names/hjullaesser.mp3** Wheel loader.
+* **en/voice/names/dumper.mp3** Articulated dumper.
+* **en/voice/names/mobilkran.mp3** Mobile crane.
+* **en/voice/names/vejtromle.mp3** Road roller.
+* **en/voice/names/asfaltudlaegger.mp3** Asphalt paver.
+* **en/voice/names/betonpumpe.mp3** Concrete pump.
+* **en/voice/names/teleskoplaesser.mp3** Telehandler.
+* **en/voice/names/bus.mp3** Bus.
+* **en/voice/names/bil.mp3** Car.
+* **en/voice/names/cykel.mp3** Bicycle.
+* **en/voice/names/skraldebil.mp3** Bin lorry.
+* **en/voice/names/lastbil.mp3** Lorry.
+* **en/voice/names/taxa.mp3** Taxi.
+* **en/voice/names/ladcykel.mp3** Cargo bike.
+* **en/voice/names/varevogn.mp3** Van.
+* **en/voice/names/motorcykel.mp3** Motorbike.
+* **en/voice/names/knallert.mp3** Moped.
+* **en/voice/names/loebehjul.mp3** Scooter.
+* **en/voice/names/fejemaskine.mp3** Road sweeper.
+* **en/voice/names/sneplov.mp3** Snowplough.
 * **en/voice/names/brandbil.mp3** Fire engine. (MANGLER)
 * **en/voice/names/ambulance.mp3** Ambulance. (MANGLER)
 * **en/voice/names/politibil.mp3** Police car. (MANGLER)
@@ -640,11 +640,11 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **en/voice/names/redningshelikopter.mp3** Rescue helicopter. (MANGLER)
 * **en/voice/names/redningsbaad.mp3** Lifeboat. (MANGLER)
 * **en/voice/names/akutlaegebil.mp3** Emergency doctor car. (MANGLER)
-* **en/voice/names/traktor.mp3** Tractor. (MANGLER)
-* **en/voice/names/mejetaersker.mp3** Combine harvester. (MANGLER)
-* **en/voice/names/gyllevogn.mp3** Slurry tanker. (MANGLER)
-* **en/voice/names/plov.mp3** Plough. (MANGLER)
-* **en/voice/names/harve.mp3** Harrow. (MANGLER)
+* **en/voice/names/traktor.mp3** Tractor.
+* **en/voice/names/mejetaersker.mp3** Combine harvester.
+* **en/voice/names/gyllevogn.mp3** Slurry tanker.
+* **en/voice/names/plov.mp3** Plough.
+* **en/voice/names/harve.mp3** Harrow.
 * **en/voice/names/saamaskine.mp3** Seed drill. (MANGLER)
 * **en/voice/names/marksproejte.mp3** Field sprayer. (MANGLER)
 * **en/voice/names/ballepresser.mp3** Baler. (MANGLER)
@@ -697,56 +697,56 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 
 ## Deutsch
 
-* **de/voice/system/welcome.mp3** Hallo! Komm, wir lernen die Maschinen kennen. (MANGLER)
-* **de/voice/system/choose_category.mp3** Welche Maschinen möchtest du finden? (MANGLER)
-* **de/voice/system/round_complete.mp3** Super gemacht! Möchtest du noch mehr Maschinen finden? (MANGLER)
-* **de/voice/system/learn.mp3** Tippe auf eine Maschine. (MANGLER)
-* **de/voice/system/finale.mp3** Jetzt sind alle Maschinen zusammen. Findest du sie wieder? (MANGLER)
+* **de/voice/system/welcome.mp3** Hallo! Komm, wir lernen die Maschinen kennen.
+* **de/voice/system/choose_category.mp3** Welche Maschinen möchtest du finden?
+* **de/voice/system/round_complete.mp3** Super gemacht! Möchtest du noch mehr Maschinen finden?
+* **de/voice/system/learn.mp3** Tippe auf eine Maschine.
+* **de/voice/system/finale.mp3** Jetzt sind alle Maschinen zusammen. Findest du sie wieder?
 * **de/voice/feedback/wrong_01.mp3** Das war nicht ganz richtig. Versuch es noch einmal.
 * **de/voice/feedback/wrong_02.mp3** Hör noch einmal genau hin.
-* **de/voice/feedback/hint.mp3** Siehst du die Maschine hier? (MANGLER)
+* **de/voice/feedback/hint.mp3** Siehst du die Maschine hier?
 * **de/voice/system/choose_level.mp3** Wie schwer soll es sein? Wähle eine Stufe.
 * **de/voice/system/level_done.mp3** Super! Du hast die Stufe geschafft und einen Stern bekommen.
 * **de/voice/system/locked.mp3** Die geht auf, wenn du die Stufe davor geschafft hast.
-* **de/voice/system/try_language.mp3** Du bist richtig gut! Möchtest du die Namen auf Dänisch oder Englisch ausprobieren? (MANGLER)
-* **de/voice/system/todays_machine.mp3** Die Maschine des Tages. (MANGLER)
+* **de/voice/system/try_language.mp3** Du bist richtig gut! Möchtest du die Namen auf Dänisch oder Englisch ausprobieren?
+* **de/voice/system/todays_machine.mp3** Die Maschine des Tages.
 * **de/voice/system/did_you_know.mp3** Wusstest du das?
-* **de/voice/categories/byggepladsen.mp3** Die Baustelle. (MANGLER)
-* **de/voice/categories/byen.mp3** In der Stadt. (MANGLER)
-* **de/voice/categories/bondegaarden.mp3** Auf dem Bauernhof. (MANGLER)
-* **de/voice/categories/udrykning.mp3** Im Einsatz. (MANGLER)
-* **de/voice/categories/vaerktoej.mp3** Werkzeug. (MANGLER)
-* **de/voice/categories/havnen.mp3** Der Hafen. (MANGLER)
-* **de/voice/categories/lufthavnen.mp3** Der Flughafen. (MANGLER)
-* **de/voice/categories/skinner.mp3** Auf Schienen. (MANGLER)
-* **de/voice/questions/find_gravko.mp3** Finde den Bagger. (MANGLER)
-* **de/voice/questions/find_taarnkran.mp3** Finde den Baukran. (MANGLER)
-* **de/voice/questions/find_betonbil.mp3** Finde den Betonmischer. (MANGLER)
-* **de/voice/questions/find_bulldozer.mp3** Finde die Planierraupe. (MANGLER)
-* **de/voice/questions/find_tipvogn.mp3** Finde den Kipplaster. (MANGLER)
-* **de/voice/questions/find_minigraver.mp3** Finde den Minibagger. (MANGLER)
-* **de/voice/questions/find_rendegraver.mp3** Finde den Baggerlader. (MANGLER)
-* **de/voice/questions/find_hjulgraver.mp3** Finde den Mobilbagger. (MANGLER)
-* **de/voice/questions/find_hjullaesser.mp3** Finde den Radlader. (MANGLER)
-* **de/voice/questions/find_dumper.mp3** Finde den Dumper. (MANGLER)
-* **de/voice/questions/find_mobilkran.mp3** Finde den Autokran. (MANGLER)
-* **de/voice/questions/find_vejtromle.mp3** Finde die Straßenwalze. (MANGLER)
-* **de/voice/questions/find_asfaltudlaegger.mp3** Finde den Straßenfertiger. (MANGLER)
-* **de/voice/questions/find_betonpumpe.mp3** Finde die Betonpumpe. (MANGLER)
-* **de/voice/questions/find_teleskoplaesser.mp3** Finde den Teleskoplader. (MANGLER)
-* **de/voice/questions/find_bus.mp3** Finde den Bus. (MANGLER)
-* **de/voice/questions/find_bil.mp3** Finde das Auto. (MANGLER)
-* **de/voice/questions/find_cykel.mp3** Finde das Fahrrad. (MANGLER)
-* **de/voice/questions/find_skraldebil.mp3** Finde das Müllauto. (MANGLER)
-* **de/voice/questions/find_lastbil.mp3** Finde den Lastwagen. (MANGLER)
-* **de/voice/questions/find_taxa.mp3** Finde das Taxi. (MANGLER)
-* **de/voice/questions/find_ladcykel.mp3** Finde das Lastenrad. (MANGLER)
-* **de/voice/questions/find_varevogn.mp3** Finde den Lieferwagen. (MANGLER)
-* **de/voice/questions/find_motorcykel.mp3** Finde das Motorrad. (MANGLER)
-* **de/voice/questions/find_knallert.mp3** Finde das Mofa. (MANGLER)
-* **de/voice/questions/find_loebehjul.mp3** Finde den Tretroller. (MANGLER)
-* **de/voice/questions/find_fejemaskine.mp3** Finde die Kehrmaschine. (MANGLER)
-* **de/voice/questions/find_sneplov.mp3** Finde den Schneepflug. (MANGLER)
+* **de/voice/categories/byggepladsen.mp3** Die Baustelle.
+* **de/voice/categories/byen.mp3** In der Stadt.
+* **de/voice/categories/bondegaarden.mp3** Auf dem Bauernhof.
+* **de/voice/categories/udrykning.mp3** Im Einsatz.
+* **de/voice/categories/vaerktoej.mp3** Werkzeug.
+* **de/voice/categories/havnen.mp3** Der Hafen.
+* **de/voice/categories/lufthavnen.mp3** Der Flughafen.
+* **de/voice/categories/skinner.mp3** Auf Schienen.
+* **de/voice/questions/find_gravko.mp3** Finde den Bagger.
+* **de/voice/questions/find_taarnkran.mp3** Finde den Baukran.
+* **de/voice/questions/find_betonbil.mp3** Finde den Betonmischer.
+* **de/voice/questions/find_bulldozer.mp3** Finde die Planierraupe.
+* **de/voice/questions/find_tipvogn.mp3** Finde den Kipplaster.
+* **de/voice/questions/find_minigraver.mp3** Finde den Minibagger.
+* **de/voice/questions/find_rendegraver.mp3** Finde den Baggerlader.
+* **de/voice/questions/find_hjulgraver.mp3** Finde den Mobilbagger.
+* **de/voice/questions/find_hjullaesser.mp3** Finde den Radlader.
+* **de/voice/questions/find_dumper.mp3** Finde den Dumper.
+* **de/voice/questions/find_mobilkran.mp3** Finde den Autokran.
+* **de/voice/questions/find_vejtromle.mp3** Finde die Straßenwalze.
+* **de/voice/questions/find_asfaltudlaegger.mp3** Finde den Straßenfertiger.
+* **de/voice/questions/find_betonpumpe.mp3** Finde die Betonpumpe.
+* **de/voice/questions/find_teleskoplaesser.mp3** Finde den Teleskoplader.
+* **de/voice/questions/find_bus.mp3** Finde den Bus.
+* **de/voice/questions/find_bil.mp3** Finde das Auto.
+* **de/voice/questions/find_cykel.mp3** Finde das Fahrrad.
+* **de/voice/questions/find_skraldebil.mp3** Finde das Müllauto.
+* **de/voice/questions/find_lastbil.mp3** Finde den Lastwagen.
+* **de/voice/questions/find_taxa.mp3** Finde das Taxi.
+* **de/voice/questions/find_ladcykel.mp3** Finde das Lastenrad.
+* **de/voice/questions/find_varevogn.mp3** Finde den Lieferwagen.
+* **de/voice/questions/find_motorcykel.mp3** Finde das Motorrad.
+* **de/voice/questions/find_knallert.mp3** Finde das Mofa.
+* **de/voice/questions/find_loebehjul.mp3** Finde den Tretroller.
+* **de/voice/questions/find_fejemaskine.mp3** Finde die Kehrmaschine.
+* **de/voice/questions/find_sneplov.mp3** Finde den Schneepflug.
 * **de/voice/questions/find_brandbil.mp3** Finde das Feuerwehrauto. (MANGLER)
 * **de/voice/questions/find_ambulance.mp3** Finde den Krankenwagen. (MANGLER)
 * **de/voice/questions/find_politibil.mp3** Finde das Polizeiauto. (MANGLER)
@@ -756,11 +756,11 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **de/voice/questions/find_redningshelikopter.mp3** Finde den Rettungshubschrauber. (MANGLER)
 * **de/voice/questions/find_redningsbaad.mp3** Finde das Seenotrettungsboot. (MANGLER)
 * **de/voice/questions/find_akutlaegebil.mp3** Finde das Notarztauto. (MANGLER)
-* **de/voice/questions/find_traktor.mp3** Finde den Traktor. (MANGLER)
-* **de/voice/questions/find_mejetaersker.mp3** Finde den Mähdrescher. (MANGLER)
-* **de/voice/questions/find_gyllevogn.mp3** Finde das Güllefass. (MANGLER)
-* **de/voice/questions/find_plov.mp3** Finde den Pflug. (MANGLER)
-* **de/voice/questions/find_harve.mp3** Finde die Egge. (MANGLER)
+* **de/voice/questions/find_traktor.mp3** Finde den Traktor.
+* **de/voice/questions/find_mejetaersker.mp3** Finde den Mähdrescher.
+* **de/voice/questions/find_gyllevogn.mp3** Finde das Güllefass.
+* **de/voice/questions/find_plov.mp3** Finde den Pflug.
+* **de/voice/questions/find_harve.mp3** Finde die Egge.
 * **de/voice/questions/find_saamaskine.mp3** Finde die Sämaschine. (MANGLER)
 * **de/voice/questions/find_marksproejte.mp3** Finde die Feldspritze. (MANGLER)
 * **de/voice/questions/find_ballepresser.mp3** Finde die Ballenpresse. (MANGLER)
@@ -810,34 +810,34 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **de/voice/questions/find_letbane.mp3** Finde die Straßenbahn. (MANGLER)
 * **de/voice/questions/find_draesine.mp3** Finde die Draisine. (MANGLER)
 * **de/voice/questions/find_skinnegraver.mp3** Finde den Zweiwegebagger. (MANGLER)
-* **de/voice/correct/correct_gravko.mp3** Ja, richtig! Das ist ein Bagger. (MANGLER)
-* **de/voice/correct/correct_taarnkran.mp3** Ja, richtig! Das ist ein Baukran. (MANGLER)
-* **de/voice/correct/correct_betonbil.mp3** Ja, richtig! Das ist ein Betonmischer. (MANGLER)
-* **de/voice/correct/correct_bulldozer.mp3** Ja, richtig! Das ist eine Planierraupe. (MANGLER)
-* **de/voice/correct/correct_tipvogn.mp3** Ja, richtig! Das ist ein Kipplaster. (MANGLER)
-* **de/voice/correct/correct_minigraver.mp3** Ja, richtig! Das ist ein Minibagger. (MANGLER)
-* **de/voice/correct/correct_rendegraver.mp3** Ja, richtig! Das ist ein Baggerlader. (MANGLER)
-* **de/voice/correct/correct_hjulgraver.mp3** Ja, richtig! Das ist ein Mobilbagger. (MANGLER)
-* **de/voice/correct/correct_hjullaesser.mp3** Ja, richtig! Das ist ein Radlader. (MANGLER)
-* **de/voice/correct/correct_dumper.mp3** Ja, richtig! Das ist ein Dumper. (MANGLER)
-* **de/voice/correct/correct_mobilkran.mp3** Ja, richtig! Das ist ein Autokran. (MANGLER)
-* **de/voice/correct/correct_vejtromle.mp3** Ja, richtig! Das ist eine Straßenwalze. (MANGLER)
-* **de/voice/correct/correct_asfaltudlaegger.mp3** Ja, richtig! Das ist ein Straßenfertiger. (MANGLER)
-* **de/voice/correct/correct_betonpumpe.mp3** Ja, richtig! Das ist eine Betonpumpe. (MANGLER)
-* **de/voice/correct/correct_teleskoplaesser.mp3** Ja, richtig! Das ist ein Teleskoplader. (MANGLER)
-* **de/voice/correct/correct_bus.mp3** Ja, richtig! Das ist ein Bus. (MANGLER)
-* **de/voice/correct/correct_bil.mp3** Ja, richtig! Das ist ein Auto. (MANGLER)
-* **de/voice/correct/correct_cykel.mp3** Ja, richtig! Das ist ein Fahrrad. (MANGLER)
-* **de/voice/correct/correct_skraldebil.mp3** Ja, richtig! Das ist ein Müllauto. (MANGLER)
-* **de/voice/correct/correct_lastbil.mp3** Ja, richtig! Das ist ein Lastwagen. (MANGLER)
-* **de/voice/correct/correct_taxa.mp3** Ja, richtig! Das ist ein Taxi. (MANGLER)
-* **de/voice/correct/correct_ladcykel.mp3** Ja, richtig! Das ist ein Lastenrad. (MANGLER)
-* **de/voice/correct/correct_varevogn.mp3** Ja, richtig! Das ist ein Lieferwagen. (MANGLER)
-* **de/voice/correct/correct_motorcykel.mp3** Ja, richtig! Das ist ein Motorrad. (MANGLER)
-* **de/voice/correct/correct_knallert.mp3** Ja, richtig! Das ist ein Mofa. (MANGLER)
-* **de/voice/correct/correct_loebehjul.mp3** Ja, richtig! Das ist ein Tretroller. (MANGLER)
-* **de/voice/correct/correct_fejemaskine.mp3** Ja, richtig! Das ist eine Kehrmaschine. (MANGLER)
-* **de/voice/correct/correct_sneplov.mp3** Ja, richtig! Das ist ein Schneepflug. (MANGLER)
+* **de/voice/correct/correct_gravko.mp3** Ja, richtig! Das ist ein Bagger.
+* **de/voice/correct/correct_taarnkran.mp3** Ja, richtig! Das ist ein Baukran.
+* **de/voice/correct/correct_betonbil.mp3** Ja, richtig! Das ist ein Betonmischer.
+* **de/voice/correct/correct_bulldozer.mp3** Ja, richtig! Das ist eine Planierraupe.
+* **de/voice/correct/correct_tipvogn.mp3** Ja, richtig! Das ist ein Kipplaster.
+* **de/voice/correct/correct_minigraver.mp3** Ja, richtig! Das ist ein Minibagger.
+* **de/voice/correct/correct_rendegraver.mp3** Ja, richtig! Das ist ein Baggerlader.
+* **de/voice/correct/correct_hjulgraver.mp3** Ja, richtig! Das ist ein Mobilbagger.
+* **de/voice/correct/correct_hjullaesser.mp3** Ja, richtig! Das ist ein Radlader.
+* **de/voice/correct/correct_dumper.mp3** Ja, richtig! Das ist ein Dumper.
+* **de/voice/correct/correct_mobilkran.mp3** Ja, richtig! Das ist ein Autokran.
+* **de/voice/correct/correct_vejtromle.mp3** Ja, richtig! Das ist eine Straßenwalze.
+* **de/voice/correct/correct_asfaltudlaegger.mp3** Ja, richtig! Das ist ein Straßenfertiger.
+* **de/voice/correct/correct_betonpumpe.mp3** Ja, richtig! Das ist eine Betonpumpe.
+* **de/voice/correct/correct_teleskoplaesser.mp3** Ja, richtig! Das ist ein Teleskoplader.
+* **de/voice/correct/correct_bus.mp3** Ja, richtig! Das ist ein Bus.
+* **de/voice/correct/correct_bil.mp3** Ja, richtig! Das ist ein Auto.
+* **de/voice/correct/correct_cykel.mp3** Ja, richtig! Das ist ein Fahrrad.
+* **de/voice/correct/correct_skraldebil.mp3** Ja, richtig! Das ist ein Müllauto.
+* **de/voice/correct/correct_lastbil.mp3** Ja, richtig! Das ist ein Lastwagen.
+* **de/voice/correct/correct_taxa.mp3** Ja, richtig! Das ist ein Taxi.
+* **de/voice/correct/correct_ladcykel.mp3** Ja, richtig! Das ist ein Lastenrad.
+* **de/voice/correct/correct_varevogn.mp3** Ja, richtig! Das ist ein Lieferwagen.
+* **de/voice/correct/correct_motorcykel.mp3** Ja, richtig! Das ist ein Motorrad.
+* **de/voice/correct/correct_knallert.mp3** Ja, richtig! Das ist ein Mofa.
+* **de/voice/correct/correct_loebehjul.mp3** Ja, richtig! Das ist ein Tretroller.
+* **de/voice/correct/correct_fejemaskine.mp3** Ja, richtig! Das ist eine Kehrmaschine.
+* **de/voice/correct/correct_sneplov.mp3** Ja, richtig! Das ist ein Schneepflug.
 * **de/voice/correct/correct_brandbil.mp3** Ja, richtig! Das ist ein Feuerwehrauto. (MANGLER)
 * **de/voice/correct/correct_ambulance.mp3** Ja, richtig! Das ist ein Krankenwagen. (MANGLER)
 * **de/voice/correct/correct_politibil.mp3** Ja, richtig! Das ist ein Polizeiauto. (MANGLER)
@@ -847,11 +847,11 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **de/voice/correct/correct_redningshelikopter.mp3** Ja, richtig! Das ist ein Rettungshubschrauber. (MANGLER)
 * **de/voice/correct/correct_redningsbaad.mp3** Ja, richtig! Das ist ein Seenotrettungsboot. (MANGLER)
 * **de/voice/correct/correct_akutlaegebil.mp3** Ja, richtig! Das ist ein Notarztauto. (MANGLER)
-* **de/voice/correct/correct_traktor.mp3** Ja, richtig! Das ist ein Traktor. (MANGLER)
-* **de/voice/correct/correct_mejetaersker.mp3** Ja, richtig! Das ist ein Mähdrescher. (MANGLER)
-* **de/voice/correct/correct_gyllevogn.mp3** Ja, richtig! Das ist ein Güllefass. (MANGLER)
-* **de/voice/correct/correct_plov.mp3** Ja, richtig! Das ist ein Pflug. (MANGLER)
-* **de/voice/correct/correct_harve.mp3** Ja, richtig! Das ist eine Egge. (MANGLER)
+* **de/voice/correct/correct_traktor.mp3** Ja, richtig! Das ist ein Traktor.
+* **de/voice/correct/correct_mejetaersker.mp3** Ja, richtig! Das ist ein Mähdrescher.
+* **de/voice/correct/correct_gyllevogn.mp3** Ja, richtig! Das ist ein Güllefass.
+* **de/voice/correct/correct_plov.mp3** Ja, richtig! Das ist ein Pflug.
+* **de/voice/correct/correct_harve.mp3** Ja, richtig! Das ist eine Egge.
 * **de/voice/correct/correct_saamaskine.mp3** Ja, richtig! Das ist eine Sämaschine. (MANGLER)
 * **de/voice/correct/correct_marksproejte.mp3** Ja, richtig! Das ist eine Feldspritze. (MANGLER)
 * **de/voice/correct/correct_ballepresser.mp3** Ja, richtig! Das ist eine Ballenpresse. (MANGLER)
@@ -901,34 +901,34 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **de/voice/correct/correct_letbane.mp3** Ja, richtig! Das ist eine Straßenbahn. (MANGLER)
 * **de/voice/correct/correct_draesine.mp3** Ja, richtig! Das ist eine Draisine. (MANGLER)
 * **de/voice/correct/correct_skinnegraver.mp3** Ja, richtig! Das ist ein Zweiwegebagger. (MANGLER)
-* **de/voice/names/gravko.mp3** Bagger. (MANGLER)
-* **de/voice/names/taarnkran.mp3** Baukran. (MANGLER)
-* **de/voice/names/betonbil.mp3** Betonmischer. (MANGLER)
-* **de/voice/names/bulldozer.mp3** Planierraupe. (MANGLER)
-* **de/voice/names/tipvogn.mp3** Kipplaster. (MANGLER)
-* **de/voice/names/minigraver.mp3** Minibagger. (MANGLER)
-* **de/voice/names/rendegraver.mp3** Baggerlader. (MANGLER)
-* **de/voice/names/hjulgraver.mp3** Mobilbagger. (MANGLER)
-* **de/voice/names/hjullaesser.mp3** Radlader. (MANGLER)
-* **de/voice/names/dumper.mp3** Dumper. (MANGLER)
-* **de/voice/names/mobilkran.mp3** Autokran. (MANGLER)
-* **de/voice/names/vejtromle.mp3** Straßenwalze. (MANGLER)
-* **de/voice/names/asfaltudlaegger.mp3** Straßenfertiger. (MANGLER)
-* **de/voice/names/betonpumpe.mp3** Betonpumpe. (MANGLER)
-* **de/voice/names/teleskoplaesser.mp3** Teleskoplader. (MANGLER)
-* **de/voice/names/bus.mp3** Bus. (MANGLER)
-* **de/voice/names/bil.mp3** Auto. (MANGLER)
-* **de/voice/names/cykel.mp3** Fahrrad. (MANGLER)
-* **de/voice/names/skraldebil.mp3** Müllauto. (MANGLER)
-* **de/voice/names/lastbil.mp3** Lastwagen. (MANGLER)
-* **de/voice/names/taxa.mp3** Taxi. (MANGLER)
-* **de/voice/names/ladcykel.mp3** Lastenrad. (MANGLER)
-* **de/voice/names/varevogn.mp3** Lieferwagen. (MANGLER)
-* **de/voice/names/motorcykel.mp3** Motorrad. (MANGLER)
-* **de/voice/names/knallert.mp3** Mofa. (MANGLER)
-* **de/voice/names/loebehjul.mp3** Tretroller. (MANGLER)
-* **de/voice/names/fejemaskine.mp3** Kehrmaschine. (MANGLER)
-* **de/voice/names/sneplov.mp3** Schneepflug. (MANGLER)
+* **de/voice/names/gravko.mp3** Bagger.
+* **de/voice/names/taarnkran.mp3** Baukran.
+* **de/voice/names/betonbil.mp3** Betonmischer.
+* **de/voice/names/bulldozer.mp3** Planierraupe.
+* **de/voice/names/tipvogn.mp3** Kipplaster.
+* **de/voice/names/minigraver.mp3** Minibagger.
+* **de/voice/names/rendegraver.mp3** Baggerlader.
+* **de/voice/names/hjulgraver.mp3** Mobilbagger.
+* **de/voice/names/hjullaesser.mp3** Radlader.
+* **de/voice/names/dumper.mp3** Dumper.
+* **de/voice/names/mobilkran.mp3** Autokran.
+* **de/voice/names/vejtromle.mp3** Straßenwalze.
+* **de/voice/names/asfaltudlaegger.mp3** Straßenfertiger.
+* **de/voice/names/betonpumpe.mp3** Betonpumpe.
+* **de/voice/names/teleskoplaesser.mp3** Teleskoplader.
+* **de/voice/names/bus.mp3** Bus.
+* **de/voice/names/bil.mp3** Auto.
+* **de/voice/names/cykel.mp3** Fahrrad.
+* **de/voice/names/skraldebil.mp3** Müllauto.
+* **de/voice/names/lastbil.mp3** Lastwagen.
+* **de/voice/names/taxa.mp3** Taxi.
+* **de/voice/names/ladcykel.mp3** Lastenrad.
+* **de/voice/names/varevogn.mp3** Lieferwagen.
+* **de/voice/names/motorcykel.mp3** Motorrad.
+* **de/voice/names/knallert.mp3** Mofa.
+* **de/voice/names/loebehjul.mp3** Tretroller.
+* **de/voice/names/fejemaskine.mp3** Kehrmaschine.
+* **de/voice/names/sneplov.mp3** Schneepflug.
 * **de/voice/names/brandbil.mp3** Feuerwehrauto. (MANGLER)
 * **de/voice/names/ambulance.mp3** Krankenwagen. (MANGLER)
 * **de/voice/names/politibil.mp3** Polizeiauto. (MANGLER)
@@ -938,11 +938,11 @@ Kun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du
 * **de/voice/names/redningshelikopter.mp3** Rettungshubschrauber. (MANGLER)
 * **de/voice/names/redningsbaad.mp3** Seenotrettungsboot. (MANGLER)
 * **de/voice/names/akutlaegebil.mp3** Notarztauto. (MANGLER)
-* **de/voice/names/traktor.mp3** Traktor. (MANGLER)
-* **de/voice/names/mejetaersker.mp3** Mähdrescher. (MANGLER)
-* **de/voice/names/gyllevogn.mp3** Güllefass. (MANGLER)
-* **de/voice/names/plov.mp3** Pflug. (MANGLER)
-* **de/voice/names/harve.mp3** Egge. (MANGLER)
+* **de/voice/names/traktor.mp3** Traktor.
+* **de/voice/names/mejetaersker.mp3** Mähdrescher.
+* **de/voice/names/gyllevogn.mp3** Güllefass.
+* **de/voice/names/plov.mp3** Pflug.
+* **de/voice/names/harve.mp3** Egge.
 * **de/voice/names/saamaskine.mp3** Sämaschine. (MANGLER)
 * **de/voice/names/marksproejte.mp3** Feldspritze. (MANGLER)
 * **de/voice/names/ballepresser.mp3** Ballenpresse. (MANGLER)

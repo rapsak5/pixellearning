@@ -10,7 +10,7 @@ Bag PixelLearning står Kasper Bergstrøm, læringsspecialist og e-læringskonsu
 - [Fodretid i Zoo](https://pixellearning.dk/zoo-spil): Dyrepasseren samler foder og giver det til det rigtige dyr. For børn på 3 til 7 år. Dansk. [Spil](https://pixellearning.dk/fodretid/)
 - [Kløvergården](https://pixellearning.dk/kloevergaarden-spil): Så, vent, høst og byg gården større. Reglerne kommer fra økologisk landbrug: jorden husker sidste års afgrøde, og kløver giver ekstra høst. Dansk. [Spil](https://pixellearning.dk/kloevergaarden/)
 - [Kend Dyrene](https://pixellearning.dk/kenddyrene-spil): Lyttespil for børn på 2 til 5 år. Lyt til stemmen og find dyret. 153 danske dyr, tolv temaer, tre niveauer. Dansk, engelsk og tysk.
-- [Kend maskinerne](https://pixellearning.dk/kendmaskinerne-spil): Lyttespil om gravkoen, traktoren, brandbilen og andre maskiner. Dansk, engelsk og tysk. På vej.
+- [Kend maskinerne](https://pixellearning.dk/kendmaskinerne-spil): Lyttespil om gravkoen, traktoren, brandbilen og andre maskiner. Dansk, engelsk og tysk med oplæsning. Prototype. [Spil](https://pixellearning.dk/kendmaskinerne/)
 - [Kend bogstaverne og tallene](https://pixellearning.dk/kendbogstaverne-spil): Lyttespil for de mindste om bogstaver, tal, de første ord og lidt regning. Dansk, engelsk og tysk med oplæsning. Prototype. [Spil](https://pixellearning.dk/kendbogstaverne/)
 
 ## Spil til voksne

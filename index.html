@@ -126,7 +126,7 @@ p{margin:0}
 .tile.soon .scr::after{content:"Snart";position:absolute;right:10px;top:10px;font:700 13px Silkscreen,monospace;background:var(--navy);color:var(--gold);padding:6px 9px;border-radius:8px}
 .tile.soon.paavej .scr::after{content:"På vej"}
 :root[lang=en] .tile.soon.paavej .scr::after{content:"On the way"}
-.tile[data-id="bog"] .scr::after{content:"Prototype";position:absolute;right:10px;top:10px;font:700 13px Silkscreen,monospace;background:var(--gold);color:var(--navy);padding:6px 9px;border-radius:8px}
+.tile[data-id="bog"] .scr::after,.tile[data-id="maskiner"] .scr::after{content:"Prototype";position:absolute;right:10px;top:10px;font:700 13px Silkscreen,monospace;background:var(--gold);color:var(--navy);padding:6px 9px;border-radius:8px}
 .egg{position:absolute;z-index:4;width:34px;height:34px;border:0;background:none;padding:5px;opacity:.5;transition:opacity .2s,transform .2s}
 .egg:hover{opacity:1;transform:scale(1.3) rotate(20deg)}
 .egg svg{width:100%;height:100%}
@@ -637,7 +637,7 @@ const GAMES=[
 {id:'kloever',slug:'kloevergaarden',name:'Kløvergården',img:'kloever-spil-gaard.jpg',smooth:true,say:'Dyrk din egen økologiske gård',aud:'born',url:'/kloevergaarden/',h:'landmand'},
 {id:'kend',slug:'kenddyrene',name:'Kend Dyrene',img:'kend-start.jpg',smooth:true,say:'Lyt og find de danske dyr',aud:'born',url:'/kenddyrene/',h:'fugl'},
 {id:'bog',slug:'kendbogstaverne',name:'Kend bogstaverne og tallene',img:'kendbog-start.jpg',smooth:true,say:'Lyt og find bogstaver, tal og ord',aud:'born',url:'/kendbogstaverne/',h:'klods',proto:true},
-{id:'maskiner',slug:'kendmaskinerne',name:'Kend maskinerne',img:'kendmaskinerne-start.jpg',smooth:true,say:'Lyt og find maskinerne',aud:'born',h:'gravko',paavej:true},
+{id:'maskiner',slug:'kendmaskinerne',name:'Kend maskinerne',img:'kendmaskinerne-start.jpg',smooth:true,say:'Lyt og find maskinerne',aud:'born',url:'/kendmaskinerne/',h:'gravko',proto:true},
 {id:'julefrokost',slug:'julefrokost',name:'Julefrokost på Amager',img:'jul-dragoer.png',say:'Løb gennem Amager med en kæmpe pokal',aud:'voksne',url:'/julefrokost',h:'fisker'},
 {id:'party',slug:'deloitte',name:'Late for the Party',img:'lfp-start.png',say:'Nå julefrokosten inden klokken 18',aud:'voksne',url:'/deloitte',h:'loeber'},
 {id:'frb',slug:'frb',name:'Nå julefrokosten',img:'frb-start.png',say:'Nå din plads ved bordet inden halv tre',aud:'voksne',url:'/frb',h:'kollega'}

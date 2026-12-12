@@ -26,7 +26,7 @@ const findes = {}, mangler = [];
 alle.forEach(r => { if (fs.existsSync(path.join(LYD, r.klip))) findes[r.klip] = 1; else mangler.push(r.klip); });
 fs.writeFileSync(path.join(LYD, 'lydfiler.js'), '// Lydfiler, der findes under 07_audio/. Laves af tools/lydliste.cjs.\nwindow.KD = window.KD || {}; KD.LYDFILER = ' + JSON.stringify(findes, null, 0) + ';\n');
 let md = '# Lydmanus: Kend maskinerne\n\nElevenLabs, model eleven_v4, mono mp3 64 kbit/s. Retter du en fil, saa behold filnavnet.\n\n' +
-  '* Dansk: Isabella (voice_id gIfqD5jrnhkFu8ENVbXC), \n* Engelsk: Jane (britisk, voice_id RILOU7YmBhvwJGDGjNmP), \n* Tysk: Irene (voice_id 8wPhfH9uUzEMHTmRkoAR), \n\nKun de seks faelles replikker fra Kend Dyrene (forkert svar, niveauer, Vidste du det?) findes. Resten laves, naar ElevenLabs har credits igen. Indtil da laeser telefonens stemme op.\n';
+  '* Dansk: Isabella (voice_id gIfqD5jrnhkFu8ENVbXC), \n* Engelsk: Jane (britisk, voice_id RILOU7YmBhvwJGDGjNmP), \n* Tysk: Irene (voice_id 8wPhfH9uUzEMHTmRkoAR), \n\nAlle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegning faar lyd, naar tegningen er bygget ind; indtil da laeser telefonens stemme op.\n';
 let sidst = null;
 alle.forEach(r => { if (r.sprog !== sidst) { sidst = r.sprog; md += '\n## ' + r.sprog.navn + '\n\n'; } md += '* **' + r.klip + '** ' + r.tekst + (findes[r.klip] ? '' : ' (MANGLER)') + '\n'; });
 fs.writeFileSync(path.join(LYD, 'LYDMANUS.md'), md);

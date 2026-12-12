@@ -817,7 +817,7 @@ PL.ord({
 "Havnen": "The harbour",
 "Skinner": "On the rails",
 "Kend maskinerne": "Know the Machines",
-"Gravkoen, traktoren og brandbilen. Søsterspil til Kend Dyrene. På vej": "The excavator, the tractor and the fire engine. Sister game to Know the Animals. On the way",
+"Gravkoen, traktoren og brandbilen. Søsterspil til Kend Dyrene": "The excavator, the tractor and the fire engine. Sister game to Know the Animals",
 "Gravkoen, traktoren og brandbilen. Søsterspil til Kend Dyrene. Prototype": "The excavator, the tractor and the fire engine. Sister game to Know the Animals. Prototype",
 "Spil Kend maskinerne": "Play Know the Machines",
 "Et lyttespil for børn, der elsker maskiner. Vælg en diskette, lyt til stemmen, og find gravkoen, traktoren eller brandbilen. 91 maskiner på dansk, engelsk og tysk.": "A listening game for children who love machines. Pick a floppy disk, listen to the voice, and find the excavator, the tractor or the fire engine. 91 machines in Danish, English and German.",
