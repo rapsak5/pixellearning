@@ -171,7 +171,8 @@
     for (var i = 0; i < st.strips.length; i++) {
       var s = st.strips[i], b = F.strips[i];
       if (!s.endAt || now < s.bloomAt || now >= s.endAt) continue;
-      var dx = Math.max(0, b.gx - (a.gx + a.w), a.gx - (b.gx + b.w));
+      var bx = b.vgx != null ? b.vgx : b.gx, bw = b.vw != null ? b.vw : b.w;   // v0.29: striben er lille, men virker langs hele gangen
+      var dx = Math.max(0, bx - (a.gx + a.w), a.gx - (bx + bw));
       var dy = Math.max(0, b.gy - (a.gy + a.d), a.gy - (b.gy + b.d));
       if (Math.max(dx, dy) <= R.blomstAfstand) return true;
     }

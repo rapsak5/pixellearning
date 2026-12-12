@@ -6,6 +6,21 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## v0.29 (12/12 aften): gårdbutik, syltehus, huse med flere pladser, kølerum, nyt hegn, frie ænder og mere luft i Frugthaven
+
+Kaspers ønsker 12/12 kl. 21.01. Billederne til de nye ting laves bagefter i Gemini og ChatGPT (se Billeder nederst i afsnittet). Indtil da tegnes de i kode.
+
+* **Huse med flere pladser** (`KG.UDVID` i `src/data/gaard.js`, `SIM.pladser`, `SIM.slot`, `SIM.slots` i `src/sim/gaard.js`): møllen, mosteriet, bageriet, drivhuset, mejeriet og syltehuset kan udvides tre gange. Hvert trin giver én plads mere, så huset laver flere ting på samme tid. Prisen er 3, 8 og 20 gange renoveringen plus 3, 8 og 15 kløverblade, og det tager 3, 8 og 16 timer (før tidstillægget). Plads 0 er `st.prod[id]` som før, de andre ligger i `st.prodX[id]`. Huset kører videre, mens det udvides. Panelet viser pladserne til venstre (hent, ur og gør færdig for hver) og Udvid nederst.
+* **Syltehuset** (`KG.BYG.syltehus`, niveau 5, 2.500 mønter) står lige ved siden af mosteriet. Jordbærsyltetøj (6 jordbær), hindbærsyltetøj (10 hindbær), solbærsyltetøj (10 solbær) og ribsgelé (12 ribs), 2 glas pr. gang, 3 til 5 timer. Nye varer i `KG.CROPS` (150 til 190 mønter). Glassene tegnes i kode.
+* **Gårdbutikken** (`KG.BYG.gaardbutik`, niveau 4, 2.000 mønter) nede ved vejen på Gården. Man stiller op til 5 stk. af én vare på hver hylde (brød, bacon, syltetøj, ost, smør, most, mælk, æg, mel og uld, `KG.BUTIK_VARER`). Kunderne køber ét stk. ad gangen til halvanden gang prisen, også mens man er væk (`SIM.butikTjek`). Jo dyrere varen er, jo længere går der: 10 min plus 8 sek. pr. mønt (bacon 26 min, ost 50 min). Pengene ligger i kassen, til man trykker på mønt-boblen over butikken. 3 hylder, udvides til 5, 7 og 9. Panel: `LAG.gaardbutik` i `src/screens/lag.js`.
+* **Kølerummet** (`KG.KOELERUM`): forædlede varer og bacon tæller ikke med i laden plads og bliver aldrig solgt af sig selv, så de kan gemmes til butikken og bestillingerne. Siloen har to trin mere (600 og 900 pladser).
+* **Blomsterstriberne** er meget mindre (1,6 x 0,6 flise) og står midt i gangen, ikke ude foran møllen. Mariehønsene virker stadig langs hele gangen (`vgx`, `vw`).
+* **Løbeænderne går frit** rundt i et net af stier mellem markrækkerne og på græsset ved huset, med små pauser (`andPos` i `src/screens/gaard.js`).
+* **Hegnet** har store stolper og to brede bjælker med god afstand, ikke et lavt stakit (`sFence` i `art.js`). Geminis gamle hegnstykke bruges ikke mere.
+* **Frugthaven:** mere luft mellem træerne (2,4 x 2,5 fliser) og buskene (1,45), og en række bærbuske mere (12 pladser, `KG.BUSK_PRIS`). Gamle træer og buske bliver matte og brunlige (`slidFilter`), og en lille bjælke under hver viser, hvor meget den giver nu (grøn, gul, orange, rød).
+* **Lyd:** 51 nye Isabella-filer (kg542 til kg592). Test: `test_sim` 223, `test_flow` 130, `test_lade` 12, `test_vejr` 14, `test_toej` 11, `test_v026` 10, `test_v028` 8, `test_guide` 27, `test_rundvisning` 29, `test_stemme` og ny `tools/test_v029.cjs` 15 tjek, alle grønne.
+* **Billeder, der mangler** (laves i Gemini eller ChatGPT): `hus_drivhus` og `hus_drivhus_ruin`, `hus_syltehus` og `hus_syltehus_ruin`, `hus_gaardbutik` og `hus_gaardbutik_ruin`, `hegn_bjaelke` (et stykke hegn med stolpe og to bjælker), `vare_bacon`, `vare_syltetoej_jordbaer`, `vare_syltetoej_hindbaer`, `vare_syltetoej_solbaer`, `vare_ribsgele`. Når de findes: læg dem i `HUS` og `IT` i `src/art/dybde.js` og slå `nytHegn` til igen med det nye navn.
+
 ## v0.28 (11/12 aften): dyrere kløverblade, længere tider, 28 marker, drivhus, mindre høst, gem til såning og bacon
 
 Kaspers ønsker 11/12 kl. 22.29 og 22.41.

@@ -504,6 +504,38 @@
     [a, b, c, e].forEach((q) => { ctx.moveTo(q[0], q[1]); ctx.lineTo(q[0], q[1] - up); });
     ctx.globalAlpha = 0.55; ctx.stroke(); ctx.restore();
   }
+  /* v0.29: ændernes stier. Søjler: græsset til venstre og mellem markerne. Rækker: gangene mellem markrækkerne */
+  let andNet = null;
+  const andNetOf = () => {
+    if (andNet) return andNet;
+    const F = KG.FIELD, S = 1.8, xs = [-2.9, -1.7, -0.25, 2.0, 4.25, 6.5], ys = [];
+    const R = F.rows; ys.push(R[0] - 0.4); for (let k = 0; k + 1 < R.length; k++) ys.push((R[k] + S + R[k + 1]) / 2);
+    const P = []; ys.forEach((y, j) => xs.forEach((x, i) => P.push({ i, j, gx: x, gy: y })));
+    /* græsset ved ænderhuset har et par punkter mere, så flokken tit er der */
+    const A = KG.ANDER; P.push({ i: 0, j: -1, gx: A.gx + 0.4, gy: A.gy + 0.6, hjem: true }, { i: 1, j: -1, gx: A.gx + 1.4, gy: A.gy + 1.6, hjem: true });
+    P.forEach((p, a) => { p.nab = []; P.forEach((q, b) => { if (a !== b && Math.hypot(p.gx - q.gx, p.gy - q.gy) < 3.6) p.nab.push(b); }); });
+    return (andNet = P);
+  };
+  const andHash = (a, b) => { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const andState = [];
+  function andPos(i, t) {
+    const P = andNetOf(), V = 0.55;
+    let s = andState[i];
+    if (!s || t < s.t0 - 1) { const st = P.findIndex((p) => p.hjem); s = andState[i] = { from: st + (i % 2), to: st + (i % 2), t0: t, dur: 0.1, step: i * 17 }; }
+    while (t >= s.t0 + s.dur) {
+      const a = P[s.to], nab = a.nab, r = andHash(i + 1, ++s.step), b = nab[Math.floor(r * nab.length)];
+      const ventT = andHash(i + 7, s.step) < 0.4 ? 1.5 + 3 * andHash(i + 3, s.step) : 0.2;
+      s.from = s.to; s.to = b; s.t0 = s.t0 + s.dur + ventT;
+      const B = P[b], off = (andHash(i, s.step) - 0.5) * 0.5;
+      s.ox = off; s.oy = (andHash(i + 9, s.step) - 0.5) * 0.4;
+      s.dur = Math.max(0.5, Math.hypot(B.gx - a.gx, B.gy - a.gy) / V);
+    }
+    const A = P[s.from], B = P[s.to], u = Math.max(0, Math.min(1, (t - s.t0) / s.dur)), e = u * u * (3 - 2 * u);
+    const gx = A.gx + (B.gx - A.gx) * e + (s.ox || 0), gy = A.gy + (B.gy - A.gy) * e + (s.oy || 0);
+    const dx = (B.gx - A.gx) - (B.gy - A.gy);   // skærmens vandrette retning i iso
+    if (u > 0 && u < 1 && Math.abs(dx) > 0.05) s.flip = dx < 0;
+    return { gx: gx + Math.sin(t * 5 + i) * 0.03, gy, flip: !!s.flip };
+  }
   function drawMarken(ctx, t, live) {
     setIso('marken');
     const st = KG.st, now = KG.now(), F = KG.FIELD, items = [], snow = KG.SNE;
@@ -529,7 +561,9 @@
       const A = KG.ANDER, n = st.dyr.loebeaender.n;
       /* v0.28 (Kaspers ønske 11/12): intet hegn om løbeænderne, kun et lille hus */
       items.push({ n: 'coop', p: { snow }, gx: A.hus[0], gy: A.hus[1], k: 0.6 });
-      for (let i = 0; i < n; i++) { const a = t * 0.35 + i * 1.3, x = A.gx + A.w / 2 + Math.cos(a + i) * A.w * 0.35, y = A.gy + A.d * (0.15 + 0.7 * ((i * 0.37 + t * 0.03) % 1)); items.push({ n: 'loebeand', p: { flip: Math.sin(a + i) > 0, seed: i, nisse: KG.XMAS }, gx: x, gy: y, k: 0.85 }); }
+      /* v0.29 (Kaspers ønske 12/12): ænderne går frit rundt mellem markerne og spiser snegle. Hver and går fra punkt til punkt
+         i et net af stier (græsset til venstre og gangene mellem rækkerne), holder en lille pause og vælger et nyt nabopunkt */
+      for (let i = 0; i < n; i++) { const q = andPos(i, t); items.push({ n: 'loebeand', p: { flip: q.flip, seed: i, nisse: KG.XMAS }, gx: q.gx, gy: q.gy, k: 0.85 }); }
     }
     bygItems(items, 'marken', t);
     midlerItems(items, 'marken');
@@ -593,6 +627,20 @@
   /* ---------- Frugthaven ---------- */
   /* pynt i siderne ud fra skærmpunkter: (andel af halv bredde, y) */
   const atScreen = (fx, y) => { const w = W2S(G.isoArea, KG.LW / 2 + fx * KG.LW / 2, y); return ISO.inv(w[0], w[1]); };
+  /* v0.29 (Kaspers ønske 12/12): man skal kunne se, hvor gamle og slidte træerne og buskene er.
+     Et gammelt træ bliver mat og brunligt, og en lille bjælke under det viser, hvor meget det giver nu */
+  const slidFilter = (alder, busk) => {
+    const A = KG.REGLER[busk ? 'alderBusk' : 'alderTrae'], x = alder >= 1 ? 0 : Math.min(1, (1 - alder) / (1 - A.min));
+    return x > 0 ? 'sepia(' + (x * 0.55).toFixed(2) + ') saturate(' + (1 - x * 0.5).toFixed(2) + ') brightness(' + (1 - x * 0.18).toFixed(2) + ')' : null;
+  };
+  function alderBar(ctx, x, y, alder, busk) {
+    const A = KG.REGLER[busk ? 'alderBusk' : 'alderTrae'], f = Math.max(0, Math.min(1, (alder - A.min) / (1 - A.min))), w = busk ? 90 : 120, h = 16;
+    const col = alder >= 1 ? '#5cb646' : alder >= 0.75 ? '#a8c640' : alder >= 0.5 ? '#e8a030' : '#d6453a';
+    ctx.save(); ctx.globalAlpha *= 0.92;
+    ctx.fillStyle = 'rgba(40,30,20,0.55)'; ctx.beginPath(); ctx.roundRect(x - w / 2 - 3, y - h / 2 - 3, w + 6, h + 6, 10); ctx.fill();
+    ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, Math.max(h, w * f), h, 8); ctx.fill();
+    ctx.restore();
+  }
   function drawFrugthaven(ctx, t, live) {
     setIso('frugthaven');
     const st = KG.st, now = KG.now(), O = KG.ORCHARD, items = [], snow = KG.SNE, open = !!st.omraader.frugthaven;
@@ -610,13 +658,13 @@
       /* v0.26: et dødt træ ligger som en væltet stamme, til det bliver fældet */
       if (v.doed) { items.push({ n: 'log', p: {}, gx: s.gx, gy: s.gy, k: 0.9 }); return; }
       const k = v.stage === 0 ? 0.55 : v.stage === 1 ? 0.85 : 1.2;
-      items.push({ n: 'tree', p: { kind: tr.sort, fruit: v.stage === 3, blossom: !!v.blossom, snow, seed: s.id }, gx: s.gx, gy: s.gy, k, alpha: v.gammel ? 0.85 : null });
+      items.push({ n: 'tree', p: { kind: tr.sort, fruit: v.stage === 3, blossom: !!v.blossom, snow, seed: s.id }, gx: s.gx, gy: s.gy, k, filter: slidFilter(v.alder, false) });
     });
     O.buske.forEach((s) => {
       const bu = st.buske[s.id], v = SIM.buskView(st, bu, now);
       const BB = O.buskBed || [0.7, 0.7]; items.push({ n: 'plot', p: { w: BB[0], d: BB[1], soil: 0.9 }, gx: s.gx - BB[0] / 2, gy: s.gy - BB[1] / 2, flat: true });
       if (!bu.sort) return;
-      items.push({ n: 'berrybush', p: { kind: bu.sort, stage: v.stage, snow, seed: s.id }, gx: s.gx, gy: s.gy, k: 1.25 });
+      items.push({ n: 'berrybush', p: { kind: bu.sort, stage: v.stage, snow, seed: s.id }, gx: s.gx, gy: s.gy, k: 1.25, filter: slidFilter(v.alder, true) });
     });
     if (SIM.has(st, 'bistade')) { items.push({ n: 'beehive', p: {}, gx: O.bistade[0], gy: O.bistade[1] }); if (open) R.flyers(items, 'bee', 3, O.bistade[0], O.bistade[1], 2.6, t, 3); }
     if (open) { pyntItems(items, 'frugthaven', snow); bygItems(items, 'frugthaven', t); midlerItems(items, 'frugthaven'); }
@@ -644,6 +692,7 @@
       /* v0.26: sygt træ (kræft) får et rødt mærke. Tryk og beskær det, før æblerne er modne */
       if (v.syg) { const my = top + 40 * K; ctx.save(); ctx.fillStyle = '#d6453a'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(c[0] + 40 * K, my, 26 + Math.sin(t * 5) * 3, 0, 7); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#fff'; ctx.fillRect(c[0] + 40 * K - 4, my - 15, 8, 18); ctx.fillRect(c[0] + 40 * K - 4, my + 7, 8, 8); ctx.restore(); }
+      if (v.stage >= 2) alderBar(ctx, c[0], c[1] + 24 * K, v.alder, false);
       if (v.ready) { small(ctx, c[0], top - 30 + bob, 0.9, () => ui.ready(ctx, 0, 0, 'aeble')); KG.ZC(c[0], top - 30, 64, () => G.tapTree(s.id), 'pluk' + s.id); }
       else small(ctx, c[0], top - 6, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
       plageMark(ctx, t, 't', s.id, c[0], top - 130);
@@ -655,6 +704,7 @@
       if (!bu.sort) { if (!tut()) { KG.plusBtn(ctx, c[0], c[1] - 8, () => G.tapBusk(s.id), 'buskplads' + s.id, 26); } return; }
       const top = c[1] - K * (v.stage === 0 ? 30 : 46);
       KG.Z(c[0] - 26 * K, top, 52 * K, c[1] - top + 16, () => G.tapBusk(s.id), 'busk_tap' + s.id);
+      if (bu.gen) alderBar(ctx, c[0], c[1] + 18 * K, v.alder, true);
       if (v.ready) { small(ctx, c[0], top - 30 + bob, 0.8, () => ui.ready(ctx, 0, 0, bu.sort)); KG.ZC(c[0], top - 30, 60, () => G.tapBusk(s.id), 'buskpluk' + s.id); }
       else small(ctx, c[0], top - 8, 0.7, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
     });
@@ -856,25 +906,45 @@
       const pv = SIM.prodView(st, id, now);
       if (pv.state === 'faerdig') { small(ctx, c[0], by + bob, 0.85, () => ui.ready(ctx, 0, 0, Object.keys(pv.ud)[0])); KG.ZC(c[0], by, 64, () => G.prodHent(id), 'hent_' + id); }
       else if (pv.state === 'laver') small(ctx, c[0], by + 20, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(pv.left)));
-      else { const r = KG.BYG[id].opskrift.findIndex((o, j) => SIM.kanLave(st, id, j)); if (r >= 0) bobbel(ctx, c[0], by + bob, { kind: Object.keys(KG.BYG[id].opskrift[r].ud)[0], gold: true }, () => G.tapByg(id), 'kan_' + id); }
+      else { const r = KG.BYG[id].opskrift.findIndex((o, j) => SIM.kanLave(st, id, j)); if (r >= 0) bobbel(ctx, c[0], by + bob, { kind: Object.keys(KG.BYG[id].opskrift[r].ud)[0], gold: true }, () => G.tapByg(id), 'kan_' + id);
+        else if (pv.laver) small(ctx, c[0], by + 20, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(pv.laver.left))); }
     });
+    if (area === 'gaarden') butikUI(ctx, t);
   }
+  /* v0.29: gårdbutikken. Penge i kassen giver en mønt-boble, tomme hylder en vare-boble */
+  function butikUI(ctx, t) {
+    const st = KG.st, now = KG.now(), q = KG.BYG_PLADS.gaardbutik; if (!q || !SIM.bygLvl(st, 'gaardbutik', now) || st.byg.gaardbutik.doneAt) return;
+    const c = ISO.iso(q[1], q[2]), k = (q[3] || 1.3) * ISO.K, by = c[1] - 70 * k - 20, bob = Math.sin(t * 3.2) * 5, v = SIM.butikView(st, now);
+    if (v.kasse > 0) { bobbel(ctx, c[0], by + bob, { kind: 'coin', gold: true }, () => G.butikKasse(), 'kasse'); return; }
+    const kan = SIM.butikKan(st);
+    if (v.tomme && kan.length) bobbel(ctx, c[0], by + bob, { kind: kan[0], gold: true }, () => G.tapByg('gaardbutik'), 'hylde_tom');
+  }
+  G.butikKasse = () => {
+    const st = KG.st, q = KG.BYG_PLADS.gaardbutik, r = SIM.butikKasse(st, KG.now()); if (!r.ok) return r;
+    let c = [KG.LW / 2, KG.H / 2 + 120]; if (q) { setIso(q[0]); c = ISO.iso(q[1], q[2]); } KG.sfx.moent(); G.farmer.hop = 1;
+    FX.fly('coin', c[0], c[1] - 120, Math.min(12, Math.max(2, Math.ceil(r.moenter / 60))), r.moenter);
+    if (!G.said.kasse) { G.said.kasse = 1; KG.say('Kunderne har købt dine varer. Du fik mønter fra kassen.'); }
+    KG.save(); return r;
+  };
   G.tapByg = (id) => {
     KG.sfx.tap();
     if (id === 'silo') KG.open(KG.LAG.lade());
+    else if (id === 'gaardbutik' && KG.st.byg.gaardbutik.lvl) KG.open(KG.LAG.gaardbutik());
     else if (id === 'vaerksted') KG.open(KG.LAG.vaerksted());
     else KG.open(KG.LAG.byg(id));
   };
-  G.prodHent = (id) => {
-    const st = KG.st, q = bygPlads(id), r = SIM.prodHent(st, id, KG.now()); if (!r.ok) return r;
-    setIso(q[0]); const c = ISO.iso(q[1], q[2]); KG.sfx.hoest(); G.farmer.hop = 1;
+  G.prodHent = (id, i) => {
+    const st = KG.st, q = bygPlads(id), r = SIM.prodHent(st, id, KG.now(), i); if (!r.ok) return r;
+    /* gårdens huse får først deres plads, når Gården er tegnet. Indtil da flyver varerne fra midten af skærmen */
+    let c = [KG.LW / 2, KG.H / 2 + 120]; if (q) { setIso(q[0]); c = ISO.iso(q[1], q[2]); } KG.sfx.hoest(); G.farmer.hop = 1;
     const u = r.ud[0]; SIM.sidstGemt = r.gemt; G.sale(u.vare, u.n, r.moenter, c[0], c[1] - 120, true);
     if (!G.said['prod_' + id]) { G.said['prod_' + id] = 1; KG.say(KG.CROPS[u.vare].navn + ' er færdig. Forædlede varer er meget mere værd.'); }
     KG.save(); return r;
   };
 
   /* 0.2c: med Geminis hegnstykke lægges hegnet som stykker af en halv flise */
-  const nytHegn = () => KG.DYBDE && !KG.DYBDE.off && KG.DYBDE.har && KG.DYBDE.har('hegn_stykke');
+  /* v0.29 (Kaspers ønske 12/12): hegnet med store stolper og bjælker tegnes i kode, til Gemini har tegnet det nye hegnstykke (hegn_bjaelke) */
+  const nytHegn = () => false;
   function hegn(items, len, dir, gx, gy, bias, snow) {
     if (!nytHegn()) { items.push({ n: 'fence', p: { len, dir, snow }, gx, gy, bias }); return; }
     const n = Math.max(1, Math.round(len * 2));
@@ -957,6 +1027,8 @@
     /* siloen ved laden, værkstedet og bageriet (v0.12) */
     { const g = atScreen(0.7, 560); KG.BYG_PLADS.silo = ['gaarden', g[0], g[1], 1.4, false]; }
     { const g = atScreen(-0.8, 850); KG.BYG_PLADS.bageri = ['gaarden', g[0], g[1], 1.4]; }
+    /* v0.29: gårdbutikken nede ved vejen */
+    { const g = atScreen(-0.56, 1010); KG.BYG_PLADS.gaardbutik = ['gaarden', g[0], g[1], 1.4]; }
     { const g = atScreen(0.52, 860); GD.vaerk = [g[0], g[1]]; items.push({ n: 'bygning', p: { kind: 'vaerksted' }, gx: g[0], gy: g[1], k: 1.4 }); }
     bygItems(items, 'gaarden', t);
     put('haybale', {}, 0.84, 700, 1.1); put('haybale', {}, 0.9, 740, 1.1);

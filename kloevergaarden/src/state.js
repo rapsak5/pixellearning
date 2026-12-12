@@ -31,7 +31,8 @@
       dyr: newDyr(),
       gem: {},
       byg: newByg(),
-      prod: {},
+      prod: {}, prodX: {},
+      butik: { hylder: [], kasse: 0, solgt: 0 },
       ved: { log: now, hotel: now },
       power: { regnsky: 0, kasse: 0, bog: 0 },
       afgr: KG.CROP_START.slice(),
@@ -118,6 +119,17 @@
       var pq = o.prod[pk], B = KG.BYG[pk]; if (!B || !B.opskrift || !pq || typeof pq !== 'object' || !(num(pq.readyAt, 0) > 0) || !B.opskrift[pq.r | 0]) continue;
       s.prod[pk] = { r: pq.r | 0, startAt: num(pq.startAt, now), readyAt: num(pq.readyAt, now) };
     }
+    /* v0.29: husenes ekstra pladser og gårdbutikkens hylder */
+    if (o.prodX && typeof o.prodX === 'object') for (var xk in o.prodX) {
+      var XB = KG.BYG[xk], xa = o.prodX[xk]; if (!XB || !XB.opskrift || !Array.isArray(xa)) continue;
+      s.prodX[xk] = xa.slice(0, 8).map(function (q) { return q && typeof q === 'object' && num(q.readyAt, 0) > 0 && XB.opskrift[q.r | 0] ? { r: q.r | 0, startAt: num(q.startAt, now), readyAt: num(q.readyAt, now) } : { r: 0, startAt: 0, readyAt: 0 }; });
+    }
+    if (o.butik && typeof o.butik === 'object') {
+      s.butik.kasse = Math.floor(num(o.butik.kasse, 0, 0, 9999999)); s.butik.solgt = Math.floor(num(o.butik.solgt, 0, 0, 99999999));
+      if (Array.isArray(o.butik.hylder)) s.butik.hylder = o.butik.hylder.slice(0, 12).map(function (h) {
+        return h && typeof h === 'object' && CROPS[h.vare] && num(h.n, 0) > 0 ? { vare: h.vare, n: Math.floor(num(h.n, 0, 0, 99)), next: num(h.next, now) } : { vare: null, n: 0, next: 0 };
+      });
+    }
     if (o.res && typeof o.res === 'object') for (var rk in o.res) {
       var rq = o.res[rk]; if (!CROPS[rk] || !rq || typeof rq !== 'object') continue;
       s.res[rk] = { saa: Math.floor(num(rq.saa, 0, 0, 99)), foder: Math.floor(num(rq.foder, 0, 0, 99)) };
@@ -127,8 +139,9 @@
       if ((o.v | 0) >= 3 && o.lagerV12) s.lager = {};   // et gemt lager erstatter startlageret
       for (var k in CROPS) {
         var n = Math.floor(num(o.lager[k], 0, 0, 99999)); if (!(n > 0) || !CROPS[k].pris) continue;
-        var keep = (o.v | 0) >= 3 && o.lagerV12 ? Math.min(n, plads - brugt) : 0;
-        if (keep > 0) { s.lager[k] = keep; brugt += keep; }
+        var kr = KG.KOELERUM && KG.KOELERUM[k];   // v0.29: kølerummet har sin egen plads
+        var keep = (o.v | 0) >= 3 && o.lagerV12 ? (kr ? n : Math.min(n, plads - brugt)) : 0;
+        if (keep > 0) { s.lager[k] = keep; if (!kr) brugt += keep; }
         if (n - keep > 0) s.moenter += (n - keep) * CROPS[k].pris;
       }
     }

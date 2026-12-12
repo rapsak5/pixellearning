@@ -2163,5 +2163,209 @@ window.STEMME_KLIP = [
 [
 "kg541.mp3",
 "Din bog. Du har samlet 39 af 39 kort."
+],
+[
+"kg542.mp3",
+"Jordbærsyltetøj."
+],
+[
+"kg543.mp3",
+"Du har ikke mønter nok til jordbærsyltetøj."
+],
+[
+"kg544.mp3",
+"Jordbærsyltetøj er færdig. Forædlede varer er meget mere værd."
+],
+[
+"kg545.mp3",
+"Hindbærsyltetøj."
+],
+[
+"kg546.mp3",
+"Du har ikke mønter nok til hindbærsyltetøj."
+],
+[
+"kg547.mp3",
+"Hindbærsyltetøj er færdig. Forædlede varer er meget mere værd."
+],
+[
+"kg548.mp3",
+"Solbærsyltetøj."
+],
+[
+"kg549.mp3",
+"Du har ikke mønter nok til solbærsyltetøj."
+],
+[
+"kg550.mp3",
+"Solbærsyltetøj er færdig. Forædlede varer er meget mere værd."
+],
+[
+"kg551.mp3",
+"Ribsgelé."
+],
+[
+"kg552.mp3",
+"Du har ikke mønter nok til ribsgelé."
+],
+[
+"kg553.mp3",
+"Ribsgelé er færdig. Forædlede varer er meget mere værd."
+],
+[
+"kg554.mp3",
+"Syltehuset koger bær til syltetøj. Syltetøjet sælges i gårdbutikken."
+],
+[
+"kg555.mp3",
+"Det gamle syltehus er slidt, og gryderne er kolde. Renovér det, så kan du lave syltetøj af bærrene."
+],
+[
+"kg556.mp3",
+"Gårdbutikken. Stil varer på hylderne. Kunderne køber dem lidt efter lidt og betaler godt. Hent pengene i kassen."
+],
+[
+"kg557.mp3",
+"Den gamle gårdbutik står tom. Renovér den, så kan du sælge brød, bacon, syltetøj og ost til folk, der kører forbi."
+],
+[
+"kg558.mp3",
+"Kunderne har købt dine varer. Du fik mønter fra kassen."
+],
+[
+"kg559.mp3",
+"Kassen er tom. Når kunderne køber noget, ligger pengene her."
+],
+[
+"kg560.mp3",
+"Laden har ingen varer til butikken. Lav brød, bacon, syltetøj, ost eller most, og gem dem i laden."
+],
+[
+"kg561.mp3",
+"Varerne er lagt tilbage i laden."
+],
+[
+"kg562.mp3",
+"Gårdbutikken har fået flere hylder."
+],
+[
+"kg563.mp3",
+"Gårdbutikken bliver udvidet med flere hylder."
+],
+[
+"kg564.mp3",
+"Alle pladser er i gang. Vent, eller udvid huset."
+],
+[
+"kg565.mp3",
+"Huset er i gang. Vent til det er færdigt, eller udvid huset."
+],
+[
+"kg566.mp3",
+"Det kræver et højere niveau."
+],
+[
+"kg567.mp3",
+"Forædlede varer ligger i kølerummet og fylder ikke."
+],
+[
+"kg568.mp3",
+"Nu er der en plads mere."
+],
+[
+"kg569.mp3",
+"Møllen er udvidet."
+],
+[
+"kg570.mp3",
+"Møllen bliver udvidet med en plads mere."
+],
+[
+"kg571.mp3",
+"Mosteriet er udvidet."
+],
+[
+"kg572.mp3",
+"Mosteriet bliver udvidet med en plads mere."
+],
+[
+"kg573.mp3",
+"Bageriet er udvidet."
+],
+[
+"kg574.mp3",
+"Bageriet bliver udvidet med en plads mere."
+],
+[
+"kg575.mp3",
+"Drivhuset er udvidet."
+],
+[
+"kg576.mp3",
+"Drivhuset bliver udvidet med en plads mere."
+],
+[
+"kg577.mp3",
+"Mejeriet er udvidet."
+],
+[
+"kg578.mp3",
+"Mejeriet bliver udvidet med en plads mere."
+],
+[
+"kg579.mp3",
+"Syltehuset er udvidet."
+],
+[
+"kg580.mp3",
+"Syltehuset bliver udvidet med en plads mere."
+],
+[
+"kg581.mp3",
+"Brød står nu på hylden."
+],
+[
+"kg582.mp3",
+"Bacon står nu på hylden."
+],
+[
+"kg583.mp3",
+"Jordbærsyltetøj står nu på hylden."
+],
+[
+"kg584.mp3",
+"Hindbærsyltetøj står nu på hylden."
+],
+[
+"kg585.mp3",
+"Solbærsyltetøj står nu på hylden."
+],
+[
+"kg586.mp3",
+"Ribsgelé står nu på hylden."
+],
+[
+"kg587.mp3",
+"Æblemost står nu på hylden."
+],
+[
+"kg588.mp3",
+"Smør står nu på hylden."
+],
+[
+"kg589.mp3",
+"Mælk står nu på hylden."
+],
+[
+"kg590.mp3",
+"Æg står nu på hylden."
+],
+[
+"kg591.mp3",
+"Mel står nu på hylden."
+],
+[
+"kg592.mp3",
+"Uld står nu på hylden."
 ]
 ];

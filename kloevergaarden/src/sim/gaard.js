@@ -92,7 +92,7 @@
 
   /* ---------- laden ---------- */
   SIM.plads = function (st, now) { var L = Math.max(1, SIM.bygLvl(st, 'silo', now)); return KG.BYG.silo.lvl[L - 1].plads; };
-  SIM.lagerN = function (st) { var n = 0; for (var k in st.lager) n += st.lager[k]; return n; };
+  SIM.lagerN = function (st) { var n = 0; for (var k in st.lager) if (!(KG.KOELERUM && KG.KOELERUM[k])) n += st.lager[k]; return n; };   // v0.29: kølerummet tæller ikke med
   SIM.fri = function (st) { return Math.max(0, SIM.plads(st, st.last) - SIM.lagerN(st)); };
   SIM.har = function (st, vare) { return st.lager[vare] || 0; };
   function tag(st, vare, n) { st.lager[vare] = (st.lager[vare] || 0) - n; if (st.lager[vare] <= 0) delete st.lager[vare]; }
@@ -109,7 +109,7 @@
   };
   SIM.earn = function (st, vare, n) {
     if (SIM.inTut(st)) { SIM.sidstGemt = 0; SIM.sidstSolgt = 0; return earn0(st, vare, n); }
-    var g = Math.min(n, SIM.fri(st)); laeg(st, vare, g);
+    var g = KG.KOELERUM && KG.KOELERUM[vare] ? n : Math.min(n, SIM.fri(st)); laeg(st, vare, g);
     SIM.sidstGemt = g; SIM.sidstSolgt = n - g;
     return SIM.salg(st, vare, n - g);
   };
@@ -184,39 +184,121 @@
     if (o.saeg && SIM.har(st, o.saeg) < 1 && st.moenter < o.froe) return false;
     return true;
   };
-  SIM.prodView = function (st, id, now) {
-    var p = st.prod[id];
-    if (!SIM.bygLvl(st, id, now)) return { state: st.byg[id].doneAt ? 'bygger' : 'tom' };
-    if (!p || !p.readyAt) return { state: 'klar_til' };
+  /* v0.29 (Kaspers ønske 12/12): et hus har en plads pr. trin. Plads 0 er st.prod[id], resten ligger i st.prodX[id] */
+  var TOM = function () { return { r: 0, startAt: 0, readyAt: 0 }; };
+  SIM.pladser = function (st, id, now) { return KG.BYG[id] && KG.BYG[id].opskrift ? Math.max(0, SIM.bygLvl(st, id, now)) : 0; };
+  SIM.slot = function (st, id, i) {
+    if (!i) return st.prod[id] || (st.prod[id] = TOM());
+    var X = st.prodX || (st.prodX = {}), a = X[id] || (X[id] = []);
+    while (a.length < i) a.push(TOM());
+    return a[i - 1];
+  };
+  SIM.slotView = function (st, id, i, now) {
+    var p = SIM.slot(st, id, i);
+    if (!p.readyAt) return { i: i, state: 'ledig' };
     var o = KG.BYG[id].opskrift[p.r];
-    if (now >= p.readyAt) return { state: 'faerdig', r: p.r, ud: o.ud };
-    return { state: 'laver', r: p.r, ud: o.ud, left: p.readyAt - now, frac: Math.max(0, Math.min(1, (now - p.startAt) / Math.max(1, p.readyAt - p.startAt))), blade: SIM.skyndPris(p.readyAt - now, SIM.SKYND.hus) };
+    if (now >= p.readyAt) return { i: i, state: 'faerdig', r: p.r, ud: o.ud };
+    return { i: i, state: 'laver', r: p.r, ud: o.ud, left: p.readyAt - now, frac: Math.max(0, Math.min(1, (now - p.startAt) / Math.max(1, p.readyAt - p.startAt))), blade: SIM.skyndPris(p.readyAt - now, SIM.SKYND.hus) };
+  };
+  SIM.slots = function (st, id, now) { var n = SIM.pladser(st, id, now), out = []; for (var i = 0; i < n; i++) out.push(SIM.slotView(st, id, i, now)); return out; };
+  /* samlet: færdig, hvis én plads er færdig. Laver, hvis alle er i gang. Ellers klar til at starte */
+  SIM.prodView = function (st, id, now) {
+    if (!SIM.bygLvl(st, id, now)) return { state: st.byg[id].doneAt ? 'bygger' : 'tom' };
+    var S = SIM.slots(st, id, now), f = null, l = null, ledige = 0;
+    S.forEach(function (v) { if (v.state === 'faerdig' && !f) f = v; else if (v.state === 'laver' && (!l || v.left < l.left)) l = v; else if (v.state === 'ledig') ledige++; });
+    if (f) return { state: 'faerdig', r: f.r, ud: f.ud, i: f.i, ledige: ledige, n: S.length };
+    if (ledige) return { state: 'klar_til', ledige: ledige, n: S.length, laver: l };
+    return { state: 'laver', r: l.r, ud: l.ud, i: l.i, left: l.left, frac: l.frac, blade: l.blade, ledige: 0, n: S.length };
   };
   SIM.prodStart = function (st, id, r, now) {
     var B = KG.BYG[id]; if (!B || !B.opskrift || !B.opskrift[r]) return { ok: false, why: 'ukendt' };
     SIM.bygTjek(st, now);
     if (!st.byg[id].lvl) return { ok: false, why: 'ikke_bygget' };
-    var p = st.prod[id]; if (p && p.readyAt) return { ok: false, why: 'travl' };
+    var n = SIM.pladser(st, id, now), i = -1;
+    for (var j = 0; j < n; j++) if (!SIM.slot(st, id, j).readyAt) { i = j; break; }
+    if (i < 0) return { ok: false, why: 'travl' };
     if (!SIM.kanLave(st, id, r)) return { ok: false, why: 'mangler' };
     var o = B.opskrift[r];
     for (var k in o.ind) tag(st, k, o.ind[k]);
     if (o.saeg) { if (SIM.har(st, o.saeg) >= 1) tag(st, o.saeg, 1); else st.moenter -= o.froe; }
-    st.prod[id] = { r: r, startAt: now, readyAt: now + o.tid * 1000 };
+    var p = SIM.slot(st, id, i); p.r = r; p.startAt = now; p.readyAt = now + o.tid * 1000;
     tael(st, 'prod_' + id);
-    return { ok: true, readyAt: st.prod[id].readyAt };
+    return { ok: true, readyAt: p.readyAt, i: i };
   };
-  SIM.prodHent = function (st, id, now) {
-    var p = st.prod[id]; if (!p || !p.readyAt || now < p.readyAt) return { ok: false, why: 'ikke_klar' };
-    var o = KG.BYG[id].opskrift[p.r], ud = [], moenter = 0, gemt = 0;
-    for (var k in o.ud) { moenter += SIM.earn(st, k, o.ud[k]); gemt += SIM.sidstGemt; ud.push({ vare: k, n: o.ud[k] }); tael(st, 'hoest_' + k, o.ud[k]); }
-    st.prod[id] = { r: 0, startAt: 0, readyAt: 0 };
-    return { ok: true, ud: ud, moenter: moenter, gemt: gemt };
+  /* henter én plads (i) eller alle færdige pladser */
+  SIM.prodHent = function (st, id, now, i) {
+    var n = SIM.pladser(st, id, now), idx = [];
+    for (var j = 0; j < Math.max(n, 1); j++) { if (i != null && j !== i) continue; var p = SIM.slot(st, id, j); if (p.readyAt && now >= p.readyAt) idx.push(j); }
+    if (!idx.length) return { ok: false, why: 'ikke_klar' };
+    var sum = {}, moenter = 0, gemt = 0;
+    idx.forEach(function (j) {
+      var p = SIM.slot(st, id, j), o = KG.BYG[id].opskrift[p.r];
+      for (var k in o.ud) { moenter += SIM.earn(st, k, o.ud[k]); gemt += SIM.sidstGemt; sum[k] = (sum[k] || 0) + o.ud[k]; tael(st, 'hoest_' + k, o.ud[k]); }
+      p.r = 0; p.startAt = 0; p.readyAt = 0;
+    });
+    return { ok: true, ud: Object.keys(sum).map(function (k) { return { vare: k, n: sum[k] }; }), moenter: moenter, gemt: gemt, antal: idx.length };
   };
-  SIM.prodSkynd = function (st, id, now) {
-    var p = st.prod[id]; if (!p || !p.readyAt || now >= p.readyAt) return { ok: false, why: 'ikke' };
+  /* gør én plads færdig med kløverblade (uden i: den, der er tættest på at blive færdig) */
+  SIM.prodSkynd = function (st, id, now, i) {
+    if (i == null) { var pv = SIM.prodView(st, id, now); i = pv.state === 'laver' ? pv.i : pv.laver ? pv.laver.i : -1; }
+    if (i < 0 || i >= SIM.pladser(st, id, now)) return { ok: false, why: 'ikke' };
+    var p = SIM.slot(st, id, i); if (!p.readyAt || now >= p.readyAt) return { ok: false, why: 'ikke' };
     var c = SIM.skyndPris(p.readyAt - now, SIM.SKYND.hus); if (st.blade < c) return { ok: false, why: 'raad', blade: c };
     st.blade -= c; p.readyAt = now;
     return { ok: true, blade: c };
+  };
+
+  /* ---------- gårdbutikken (v0.29) ----------
+     Hver hylde har én slags vare, højst HYLDE stk. Kunderne køber ét stk. ad gangen. Jo dyrere varen er, jo længere går der.
+     De betaler halvanden gang laden pris, og pengene ligger i kassen, til man henter dem. Det sker også, mens man er væk */
+  SIM.HYLDE = 5;
+  SIM.hylder = function (st, now) { var L = SIM.bygLvl(st, 'gaardbutik', now); return L ? KG.BYG.gaardbutik.lvl[L - 1].hylder : 0; };
+  SIM.butikTid = function (vare) { return 600 + KG.CROPS[vare].pris * 8; };
+  SIM.butikPris = function (vare) { return Math.round(KG.CROPS[vare].pris * 1.5); };
+  SIM.butikTjek = function (st, now) {
+    var B = st.butik, solgt = 0;
+    B.hylder.forEach(function (h) {
+      while (h.vare && h.n > 0 && h.next && now >= h.next) { h.n--; B.kasse += SIM.butikPris(h.vare); B.solgt++; solgt++; h.next += SIM.butikTid(h.vare) * 1000; }
+      if (h.vare && h.n <= 0) { h.vare = null; h.n = 0; h.next = 0; }
+    });
+    return solgt;
+  };
+  SIM.hylde = function (st, i) { var a = st.butik.hylder; while (a.length <= i) a.push({ vare: null, n: 0, next: 0 }); return a[i]; };
+  SIM.butikView = function (st, now) {
+    SIM.butikTjek(st, now);
+    var n = SIM.hylder(st, now), out = [];
+    for (var i = 0; i < n; i++) {
+      var h = SIM.hylde(st, i), v = { i: i, vare: h.vare, n: h.n };
+      if (h.vare) { var T = SIM.butikTid(h.vare) * 1000; v.left = Math.max(0, h.next - now); v.frac = Math.max(0, Math.min(1, 1 - v.left / T)); v.helt = v.left + (h.n - 1) * T; }
+      out.push(v);
+    }
+    return { hylder: out, kasse: st.butik.kasse, tomme: out.filter(function (v) { return !v.vare; }).length };
+  };
+  /* de varer i laden, der kan stå i butikken */
+  SIM.butikKan = function (st) { return KG.BUTIK_VARER.filter(function (k) { return KG.CROPS[k] && SIM.har(st, k) > 0; }); };
+  SIM.butikStil = function (st, i, vare, n, now) {
+    if (i >= SIM.hylder(st, now)) return { ok: false, why: 'ingen_hylde' };
+    if (KG.BUTIK_VARER.indexOf(vare) < 0 || !KG.CROPS[vare]) return { ok: false, why: 'ukendt' };
+    SIM.butikTjek(st, now);
+    var h = SIM.hylde(st, i); if (h.vare && h.vare !== vare) return { ok: false, why: 'optaget' };
+    n = Math.min(n == null ? SIM.HYLDE : n, SIM.HYLDE - h.n, SIM.har(st, vare)); if (n <= 0) return { ok: false, why: SIM.har(st, vare) ? 'fuld' : 'tom' };
+    tag(st, vare, n);
+    if (!h.vare) { h.vare = vare; h.next = now + SIM.butikTid(vare) * 1000; }
+    h.n += n; tael(st, 'butik_stil', n);
+    return { ok: true, n: n, vare: vare };
+  };
+  /* tag resten ned igen og læg det i laden */
+  SIM.butikTom = function (st, i, now) {
+    SIM.butikTjek(st, now);
+    var h = SIM.hylde(st, i); if (!h.vare) return { ok: false };
+    var v = h.vare, n = h.n; laeg(st, v, n); h.vare = null; h.n = 0; h.next = 0;
+    return { ok: true, vare: v, n: n };
+  };
+  SIM.butikKasse = function (st, now) {
+    SIM.butikTjek(st, now);
+    var m = st.butik.kasse; if (!m) return { ok: false, why: 'tom' };
+    st.moenter += m; st.stat.tjent += m; st.butik.kasse = 0; tael(st, 'butik_kasse');
+    return { ok: true, moenter: m };
   };
 
   /* ---------- bestillinger kan også bede om forædlede varer ---------- */
@@ -236,5 +318,5 @@
     SIM[name] = function (st) { var r = f.apply(this, arguments); if (r && r.ok && amount) { r.xp = amount; r.nyt = SIM.addXP(st, amount); } return r; };
   }
   var X = KG.XP;
-  xp('bygStart', X.byg); xp('prodStart', X.start); xp('prodHent', X.hent);
+  xp('bygStart', X.byg); xp('prodStart', X.start); xp('prodHent', X.hent); xp('butikKasse', X.hent);
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

@@ -166,7 +166,7 @@ console.log('--- bærbuske ---');
   check('uden bistade giver busken 70 %, og første pluk er en ny sort', r.ok && r.n === Math.round(KG.BUSKE.solbaer.udbytte * R.buskUdenBier) && r.nySort === R.nySort && SIM.har(s, 'solbaer') === r.n);
   s.ejer.push('bistade');
   check('med bistade giver den fuld høst', SIM.buskYield(s, s.buske[0]) === KG.BUSKE.solbaer.udbytte);
-  check('prisen stiger, og der er seks pladser', SIM.buskPris(s).moenter > KG.BUSK_PRIS[0] && s.buske.length === 6);
+  check('prisen stiger, og der er tolv pladser (v0.29: en række mere)', SIM.buskPris(s).moenter > KG.BUSK_PRIS[0] && s.buske.length === 12);
   check('der er 22 sorter at afprøve i alt, og opgaverne beder om højst så mange', Object.keys(KG.SORT).length + Object.keys(KG.TREES).length + Object.keys(KG.BUSKE).length === 22 && KG.OPGAVER.every((o) => o.maal.type !== 'sorter' || o.maal.n <= 22));
 }
 console.log('--- Skovkanten ---');

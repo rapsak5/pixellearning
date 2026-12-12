@@ -98,7 +98,9 @@
       if (!it.flat && (p[0] < -mx || p[0] > KG.LW + mx || p[1] < top || p[1] > bot)) continue;
       if (it.flat && (p[0] < -mx * 3 || p[0] > KG.LW + mx * 3 || p[1] < -mx * 2 || p[1] > KG.H + mx)) continue;
       const opt = (it.alpha != null || it.flip || it.rot || it.sx != null || it.sy != null) ? it : null;
-      KG.put(ctx, it.n, it.p, p[0], p[1], K * (it.k || 1), opt);
+      /* v0.29: et filter (fx gamle, slidte træer) */
+      if (it.filter) { ctx.save(); ctx.filter = it.filter; KG.put(ctx, it.n, it.p, p[0], p[1], K * (it.k || 1), opt); ctx.restore(); }
+      else KG.put(ctx, it.n, it.p, p[0], p[1], K * (it.k || 1), opt);
     }
   };
   /* en mark med afgrøder i celler på cirka 0.6 x 0.6 flise (def.cell). Afgrøderne på en mark

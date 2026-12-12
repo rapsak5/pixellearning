@@ -37,9 +37,11 @@
     rows: ROWS,
     plots: ORDER.map(function (q, i) { return { id: i, gx: q[0] * STEP, gy: ROWS[q[1]], w: S, d: S, col: q[0], row: q[1] }; }),
     strips: [
-      { id: 0, gx: 0, gy: 4.45,  w: W, d: 0.8 },
-      { id: 1, gx: 0, gy: 9.95,  w: W, d: 0.8 },
-      { id: 2, gx: 0, gy: -1.15, w: W, d: 0.8 }
+      /* v0.29 (Kaspers ønske 12/12): blomsterstriberne er meget mindre og står midt i gangen, ikke helt ude foran møllen */
+      /* virkningen er stadig hele gangen (vgx, vw), så bladlus-reglen er den samme som før */
+      { id: 0, gx: W / 2 - 0.8, gy: 4.5,  w: 1.6, d: 0.6, vgx: 0, vw: W },
+      { id: 1, gx: W / 2 - 0.8, gy: 10.0, w: 1.6, d: 0.6, vgx: 0, vw: W },
+      { id: 2, gx: W / 2 - 0.8, gy: -1.1, w: 1.6, d: 0.6, vgx: 0, vw: W }
     ],
     /* det, der står på Marken, målt i u = gx - gy (vandret) og v = gx + gy (lodret): marker, ænder, mølle, fuglekasser og tårnfalk */
     ramme: { u: [-18.4, 11.3], v: [-4, 27] },
@@ -55,17 +57,20 @@
      så det er tydeligt, hvad der hører sammen. Forreste række først (øvebanens træ står forrest) */
   var SL = [[1, 1], [2, 1], [0, 1], [3, 1], [1, 0], [2, 0], [0, 0], [3, 0]];
   KG.ORCHARD = {
-    slots: SL.map(function (q, i) { return { id: i, gx: q[0] * 2.1, gy: q[1] * 2.3 }; }),
+    /* v0.29 (Kaspers ønske 12/12): mere luft mellem træerne og buskene, så det er lettere at høste, og en række bærbuske mere */
+    slots: SL.map(function (q, i) { return { id: i, gx: q[0] * 2.4, gy: q[1] * 2.5 }; }),
     bed: 1.6,                 // kvadratisk bed under hvert træ
-    bistade: [8.2, 1.2],
-    buske: [0, 1, 2, 3, 4, 5].map(function (i) { return { id: i, gx: i * 1.32, gy: 4.5 }; }),
+    bistade: [9.2, 1.3],
+    buske: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (i) { return { id: i, gx: (i % 6) * 1.45, gy: i < 6 ? 5.1 : 6.5 }; }),
     buskBed: [1.12, 0.72],    // aflangt bed under hver busk
-    midt: [3.6, 2.6]
+    midt: [3.9, 3.4]
   };
 
   /* Skovkanten: hønsegård til venstre, kofold til højre, dødt ved og insekthotel foran */
   /* v0.12: hvor husene og dyrene står (områdets egne koordinater). Gårdens huse sættes i gaard.js */
   KG.BYG_PLADS = { moelle: ['marken', 11.3, 2.0], mosteri: ['frugthaven', -4.4, 1.6], mejeri: ['skovkanten', -1.8, 2.9],
+    /* v0.29: syltehuset står lige ved siden af mosteriet */
+    syltehus: ['frugthaven', -4.2, 4.6],
     /* v0.28: drivhuset står til højre for de nye marker */
     drivhus: ['marken', 11.6, 14.4, 2.0] };
   /* v0.24 (Kaspers ønske 11/12): løbeænderne har deres egen plads på græsset til venstre for markerne (v0.28: uden hegn, kun et lille hus).

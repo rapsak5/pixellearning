@@ -33,6 +33,8 @@
     if (ur) {
       for (var b in st.byg || {}) if (st.byg[b].doneAt) st.byg[b].doneAt += ms;
       for (var q in st.prod || {}) { var p = st.prod[q]; if (p.readyAt) { p.startAt += ms; p.readyAt += ms; } }
+      for (var qx in st.prodX || {}) st.prodX[qx].forEach(function (p) { if (p.readyAt) { p.startAt += ms; p.readyAt += ms; } });
+      ((st.butik && st.butik.hylder) || []).forEach(function (h) { if (h.next) h.next += ms; });
     }
   }
 

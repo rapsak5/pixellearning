@@ -22,7 +22,10 @@
         { plads: 60 },
         { plads: 120, pris: { moenter: 800 }, tid: 600 },
         { plads: 240, pris: { moenter: 2500 }, tid: 30 * 60 },
-        { plads: 400, pris: { moenter: 6000, blade: 2 }, tid: 2 * H }
+        { plads: 400, pris: { moenter: 6000, blade: 2 }, tid: 2 * H },
+        /* v0.29: plads til alle de forædlede varer (Kaspers ønske 12/12) */
+        { plads: 600, pris: { moenter: 12000, blade: 4 }, tid: 4 * H },
+        { plads: 900, pris: { moenter: 25000, blade: 8 }, tid: 8 * H }
       ],
       siger: 'Siloen. Her ligger det, du gemmer: foder til dyrene og varer til husene.'
     },
@@ -90,11 +93,50 @@
       lvl: [{ pris: { moenter: 4000 }, tid: H }],
       opskrift: [{ ind: { maelk: 4 }, ud: { smoer: 2 }, tid: 2 * H }, { ind: { maelk: 8 }, ud: { ost: 2 }, tid: 12 * H }],
       siger: 'Mejeriet laver smør og ost af mælk. Osten skal modne længe.', slidt: 'Det gamle mejeri er slidt. Renovér det, så kan det lave smør og ost.'
+    },
+    /* v0.29 (Kaspers ønske 12/12): syltehuset ved siden af mosteriet koger bærrene til syltetøj, som sælges i gårdbutikken */
+    syltehus: {
+      id: 'syltehus', navn: 'Syltehus', bestemt: 'Syltehuset', gammel: 'Det gamle syltehus', type: 'hus', sted: 'frugthaven', niveau: 5,
+      lvl: [{ pris: { moenter: 2500 }, tid: H }],
+      opskrift: [
+        { ind: { jordbaer: 6 }, ud: { syltetoej_jordbaer: 2 }, tid: 3 * H },
+        { ind: { hindbaer: 10 }, ud: { syltetoej_hindbaer: 2 }, tid: 3 * H },
+        { ind: { solbaer: 10 }, ud: { syltetoej_solbaer: 2 }, tid: 4 * H },
+        { ind: { ribs: 12 }, ud: { ribsgele: 2 }, tid: 5 * H }
+      ],
+      siger: 'Syltehuset koger bær til syltetøj. Syltetøjet sælges i gårdbutikken.',
+      slidt: 'Det gamle syltehus er slidt, og gryderne er kolde. Renovér det, så kan du lave syltetøj af bærrene.'
+    },
+    /* v0.29 (Kaspers ønske 12/12): gårdbutikken ved vejen. Man stiller varer på hylderne, og kunderne køber dem
+       lidt efter lidt, også mens man er væk. Pengene ligger i kassen, til man henter dem. Flere hylder for hvert trin */
+    gaardbutik: {
+      id: 'gaardbutik', navn: 'Gårdbutik', bestemt: 'Gårdbutikken', gammel: 'Den gamle gårdbutik', type: 'butik', sted: 'gaarden', niveau: 4,
+      lvl: [
+        { pris: { moenter: 2000 }, tid: H, hylder: 3 },
+        { pris: { moenter: 6000, blade: 3 }, tid: 3 * H, hylder: 5 },
+        { pris: { moenter: 15000, blade: 6 }, tid: 6 * H, hylder: 7 },
+        { pris: { moenter: 35000, blade: 12 }, tid: 12 * H, hylder: 9 }
+      ],
+      siger: 'Gårdbutikken. Stil varer på hylderne. Kunderne køber dem lidt efter lidt og betaler godt. Hent pengene i kassen.',
+      slidt: 'Den gamle gårdbutik står tom. Renovér den, så kan du sælge brød, bacon, syltetøj og ost til folk, der kører forbi.'
     }
   };
-  KG.BYG_ORDER = ['silo', 'fuglekasser', 'faelder', 'insektnet', 'taarnfalk', 'moelle', 'mosteri', 'bageri', 'drivhus', 'mejeri'];
+  /* v0.29 (Kaspers ønske 12/12): husene kan udvides, så de laver flere ting på samme tid. Hvert trin giver én plads mere
+     og koster meget mere end det forrige. Spillet skal kunne vare i måneder */
+  KG.UDVID = [{ x: 3, blade: 3, tid: 3 * H }, { x: 8, blade: 8, tid: 8 * H }, { x: 20, blade: 15, tid: 16 * H }];
+  ['moelle', 'mosteri', 'bageri', 'drivhus', 'mejeri', 'syltehus'].forEach(function (id) {
+    var B = KG.BYG[id], p = B.lvl[0].pris.moenter;
+    KG.UDVID.forEach(function (u) { B.lvl.push({ pris: { moenter: Math.round(p * u.x / 100) * 100, blade: u.blade }, tid: u.tid, udvid: true }); });
+  });
+  KG.BYG_ORDER = ['silo', 'fuglekasser', 'faelder', 'insektnet', 'taarnfalk', 'moelle', 'mosteri', 'bageri', 'drivhus', 'mejeri', 'syltehus', 'gaardbutik'];
   KG.MIDLER = ['fuglekasser', 'faelder', 'insektnet', 'taarnfalk', 'regntag'];
-  KG.HUSE = ['moelle', 'mosteri', 'bageri', 'drivhus', 'mejeri'];
+  KG.HUSE = ['moelle', 'mosteri', 'bageri', 'drivhus', 'mejeri', 'syltehus'];
+  /* v0.29 (Kaspers ønske 12/12): de forædlede varer har deres eget kølerum i laden. De tæller ikke med i laden plads
+     og bliver aldrig solgt af sig selv, så de kan gemmes til gårdbutikken og bestillingerne */
+  KG.KOELERUM = { bacon: 1 };
+  ['moelle', 'mosteri', 'bageri', 'mejeri', 'syltehus'].forEach(function (id) { KG.BYG[id].opskrift.forEach(function (o) { for (var k in o.ud) KG.KOELERUM[k] = 1; }); });
+  /* v0.29: det, der kan stå på gårdbutikkens hylder */
+  KG.BUTIK_VARER = ['broed', 'bacon', 'syltetoej_jordbaer', 'syltetoej_hindbaer', 'syltetoej_solbaer', 'ribsgele', 'ost', 'smoer', 'most', 'maelk', 'aeg', 'mel', 'uld'];
 
   /* v0.28 (Kaspers ønske 11/12): alt tager længere tid. Kløver er uændret, hvede 2,5 min mere,
      og alt andet en halv time mere plus 15 % (så de lange ting stiger mest), rundet op til hele 5 min.

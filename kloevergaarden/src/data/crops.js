@@ -51,7 +51,12 @@
     ost:       { id: 'ost',       navn: 'Ost',       pris: 300, sted: 'vare' },
     uld:       { id: 'uld',       navn: 'Uld',       pris: 150, sted: 'vare' },
     /* v0.28: grisene giver bacon (på en timer som de andre dyr) */
-    bacon:     { id: 'bacon',     navn: 'Bacon',     pris: 120, sted: 'vare' }
+    bacon:     { id: 'bacon',     navn: 'Bacon',     pris: 120, sted: 'vare' },
+    /* v0.29 (Kaspers ønske 12/12): syltetøj fra syltehuset ved siden af mosteriet */
+    syltetoej_jordbaer: { id: 'syltetoej_jordbaer', navn: 'Jordbærsyltetøj', pris: 190, sted: 'vare', farve: '#d8262e' },
+    syltetoej_hindbaer: { id: 'syltetoej_hindbaer', navn: 'Hindbærsyltetøj', pris: 170, sted: 'vare', farve: '#c8245a' },
+    syltetoej_solbaer:  { id: 'syltetoej_solbaer',  navn: 'Solbærsyltetøj',  pris: 160, sted: 'vare', farve: '#4a1a4a' },
+    ribsgele:           { id: 'ribsgele',           navn: 'Ribsgelé',        pris: 150, sted: 'vare', farve: '#e0303a' }
   };
 
   /* Sorter: hver afgrøde på marken har to sorter med hver sine fordele.
@@ -110,7 +115,8 @@
     hindbaer:     { id: 'hindbaer',     navn: 'Hindbær',     vokse: 5400, oeve: 5, frugt: 2700, udbytte: 12,  siger: 'Hindbær.', info: 'Hindbær vokser på lange skud. Hvert bær er mange små frugter.' }
   };
   KG.BUSK_ORDER = ['ribs', 'solbaer', 'stikkelsbaer', 'hindbaer'];
-  KG.BUSK_PRIS = [150, 250, 400, 600, 850, 1200];
+  /* v0.29: en række buske mere (12 pladser) */
+  KG.BUSK_PRIS = [150, 250, 400, 600, 850, 1200, 1600, 2100, { moenter: 2700, blade: 1 }, { moenter: 3400, blade: 2 }, { moenter: 4200, blade: 2 }, { moenter: 5000, blade: 3 }];
 
   KG.CROP_ORDER = ['kloever', 'korn', 'kartoffel', 'gulerod', 'loeg', 'kaal', 'tomat', 'jordbaer'];
   /* de afgrøder, man har fra start. Resten låses op med opgaver */

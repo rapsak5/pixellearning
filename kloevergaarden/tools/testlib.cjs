@@ -50,7 +50,7 @@ async function setup() {
     await page.setViewport({ ...vp, deviceScaleFactor: opt.dpr || 2, hasTouch: true, isMobile: true });
     if (opt.save !== undefined) await page.evaluateOnNewDocument((s) => { if (!sessionStorage.getItem('__seeded')) { sessionStorage.setItem('__seeded', '1'); localStorage.setItem('kloevergaarden_v1', s); } }, typeof opt.save === 'string' ? opt.save : JSON.stringify(opt.save));
     page.on('console', (m) => { if (m.type() !== 'error' && m.type() !== 'warning') return; const loc = m.location() && m.location().url || ''; if (/Failed to load resource/.test(m.text()) && artMissing(loc)) return; errors.push(m.type() + ': ' + m.text() + (loc ? ' (' + loc.replace(base, '') + ')' : '')); });
-    page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+    page.on('pageerror', (e) => errors.push('pageerror: ' + e.message + (process.env.STAK ? ' ' + e.stack : '')));
     page.on('requestfailed', (r) => { if (!artMissing(r.url()) && !/\/lyd\//.test(r.url())) errors.push('request: ' + r.url()); });
     await STEMME.attach(page, stemmeLog);
     page.on('response', (r) => { if (r.status() >= 400 && !/favicon/.test(r.url()) && !artMissing(r.url())) errors.push('http ' + r.status() + ': ' + r.url()); });
