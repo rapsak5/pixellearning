@@ -32,8 +32,8 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/categories/havnen.mp3** Havnen.
 * **voice/categories/lufthavnen.mp3** Lufthavnen.
 * **voice/categories/skinner.mp3** Skinner.
-* **voice/categories/baade.mp3** Både. (MANGLER)
-* **voice/categories/forsvaret.mp3** Forsvaret. (MANGLER)
+* **voice/categories/baade.mp3** Både.
+* **voice/categories/forsvaret.mp3** Forsvaret.
 * **voice/questions/find_gravko.mp3** Find gravkoen.
 * **voice/questions/find_taarnkran.mp3** Find tårnkranen.
 * **voice/questions/find_betonbil.mp3** Find betonbilen.
@@ -69,8 +69,8 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/questions/find_politimotorcykel.mp3** Find politimotorcyklen.
 * **voice/questions/find_kranbil.mp3** Find kranbilen.
 * **voice/questions/find_redningshelikopter.mp3** Find redningshelikopteren.
-* **voice/questions/find_redningsbaad.mp3** Find redningsbåden. (MANGLER)
-* **voice/questions/find_akutlaegebil.mp3** Find akutlægebilen. (MANGLER)
+* **voice/questions/find_redningsbaad.mp3** Find redningsbåden.
+* **voice/questions/find_akutlaegebil.mp3** Find akutlægebilen.
 * **voice/questions/find_traktor.mp3** Find traktoren.
 * **voice/questions/find_mejetaersker.mp3** Find mejetærskeren.
 * **voice/questions/find_gyllevogn.mp3** Find gyllevognen.
@@ -84,77 +84,77 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/questions/find_fodervogn.mp3** Find fodervognen.
 * **voice/questions/find_kartoffeloptager.mp3** Find kartoffeloptageren.
 * **voice/questions/find_malkerobot.mp3** Find malkerobotten.
-* **voice/questions/find_hammer.mp3** Find hammeren. (MANGLER)
-* **voice/questions/find_skruetraekker.mp3** Find skruetrækkeren. (MANGLER)
-* **voice/questions/find_tang.mp3** Find tangen. (MANGLER)
-* **voice/questions/find_haandsav.mp3** Find håndsaven. (MANGLER)
-* **voice/questions/find_tommestok.mp3** Find tommestokken. (MANGLER)
-* **voice/questions/find_boremaskine.mp3** Find boremaskinen. (MANGLER)
-* **voice/questions/find_skruemaskine.mp3** Find skruemaskinen. (MANGLER)
-* **voice/questions/find_vinkelsliber.mp3** Find vinkelsliberen. (MANGLER)
-* **voice/questions/find_stiksav.mp3** Find stiksaven. (MANGLER)
-* **voice/questions/find_rundsav.mp3** Find rundsaven. (MANGLER)
-* **voice/questions/find_vaterpas.mp3** Find vaterpasset. (MANGLER)
-* **voice/questions/find_skruenoegle.mp3** Find skruenøglen. (MANGLER)
-* **voice/questions/find_containerskib.mp3** Find containerskibet. (MANGLER)
-* **voice/questions/find_faerge.mp3** Find færgen. (MANGLER)
-* **voice/questions/find_sejlbaad.mp3** Find sejlbåden. (MANGLER)
-* **voice/questions/find_fiskekutter.mp3** Find fiskekutteren. (MANGLER)
-* **voice/questions/find_slaebebaad.mp3** Find slæbebåden. (MANGLER)
-* **voice/questions/find_containerkran.mp3** Find containerkranen. (MANGLER)
-* **voice/questions/find_straddle_carrier.mp3** Find straddle carrieren. (MANGLER)
-* **voice/questions/find_reachstacker.mp3** Find reachstackeren. (MANGLER)
-* **voice/questions/find_gaffeltruck.mp3** Find gaffeltrucken. (MANGLER)
-* **voice/questions/find_fly.mp3** Find flyet. (MANGLER)
-* **voice/questions/find_helikopter.mp3** Find helikopteren. (MANGLER)
-* **voice/questions/find_lufthavnsbrandbil.mp3** Find lufthavnsbrandbilen. (MANGLER)
-* **voice/questions/find_bagagetog.mp3** Find bagagetoget. (MANGLER)
-* **voice/questions/find_flyslaeber.mp3** Find flyslæberen. (MANGLER)
-* **voice/questions/find_trappebil.mp3** Find trappebilen. (MANGLER)
-* **voice/questions/find_cateringbil.mp3** Find cateringbilen. (MANGLER)
-* **voice/questions/find_tankbil.mp3** Find tankbilen. (MANGLER)
-* **voice/questions/find_afisningsbil.mp3** Find afisningsbilen. (MANGLER)
-* **voice/questions/find_lufthavnsbus.mp3** Find lufthavnsbussen. (MANGLER)
-* **voice/questions/find_baandvogn.mp3** Find båndvognen. (MANGLER)
-* **voice/questions/find_damplokomotiv.mp3** Find damplokomotivet. (MANGLER)
-* **voice/questions/find_intercitytog.mp3** Find intercitytoget. (MANGLER)
-* **voice/questions/find_metro.mp3** Find metroen. (MANGLER)
-* **voice/questions/find_godstog.mp3** Find godstoget. (MANGLER)
-* **voice/questions/find_diesellokomotiv.mp3** Find diesellokomotivet. (MANGLER)
-* **voice/questions/find_s_tog.mp3** Find S-toget. (MANGLER)
-* **voice/questions/find_letbane.mp3** Find letbanen. (MANGLER)
-* **voice/questions/find_draesine.mp3** Find dræsinen. (MANGLER)
-* **voice/questions/find_skinnegraver.mp3** Find skinnegraveren. (MANGLER)
-* **voice/questions/find_robaad.mp3** Find robåden. (MANGLER)
-* **voice/questions/find_motorbaad.mp3** Find motorbåden. (MANGLER)
-* **voice/questions/find_tankskib.mp3** Find tankskibet. (MANGLER)
-* **voice/questions/find_krydstogtskib.mp3** Find krydstogtskibet. (MANGLER)
-* **voice/questions/find_sejlskib.mp3** Find sejlskibet. (MANGLER)
-* **voice/questions/find_kajak.mp3** Find kajakken. (MANGLER)
-* **voice/questions/find_jolle.mp3** Find jollen. (MANGLER)
-* **voice/questions/find_katamaran.mp3** Find katamaranen. (MANGLER)
-* **voice/questions/find_gummibaad.mp3** Find gummibåden. (MANGLER)
-* **voice/questions/find_vandscooter.mp3** Find vandscooteren. (MANGLER)
-* **voice/questions/find_luftpudebaad.mp3** Find luftpudebåden. (MANGLER)
-* **voice/questions/find_isbryder.mp3** Find isbryderen. (MANGLER)
-* **voice/questions/find_hjuldamper.mp3** Find hjuldamperen. (MANGLER)
-* **voice/questions/find_sandsuger.mp3** Find sandsugeren. (MANGLER)
-* **voice/questions/find_vindmoelleskib.mp3** Find vindmølleskibet. (MANGLER)
-* **voice/questions/find_kampvogn.mp3** Find kampvognen. (MANGLER)
-* **voice/questions/find_jagerfly.mp3** Find jagerflyet. (MANGLER)
-* **voice/questions/find_transportfly.mp3** Find transportflyet. (MANGLER)
-* **voice/questions/find_militaerhelikopter.mp3** Find militærhelikopteren. (MANGLER)
-* **voice/questions/find_militaerlastbil.mp3** Find militærlastbilen. (MANGLER)
-* **voice/questions/find_mandskabsvogn.mp3** Find den pansrede mandskabsvogn. (MANGLER)
-* **voice/questions/find_minerydder.mp3** Find minerydderen. (MANGLER)
-* **voice/questions/find_bjaergningskampvogn.mp3** Find bjærgningskampvognen. (MANGLER)
-* **voice/questions/find_brolaegger.mp3** Find brolæggeren. (MANGLER)
-* **voice/questions/find_terraenbil.mp3** Find terrænbilen. (MANGLER)
-* **voice/questions/find_radarfly.mp3** Find radarflyet. (MANGLER)
-* **voice/questions/find_tankfly.mp3** Find tankflyet. (MANGLER)
-* **voice/questions/find_fregat.mp3** Find fregatten. (MANGLER)
-* **voice/questions/find_ubaad.mp3** Find ubåden. (MANGLER)
-* **voice/questions/find_militaerambulance.mp3** Find militærambulancen. (MANGLER)
+* **voice/questions/find_hammer.mp3** Find hammeren.
+* **voice/questions/find_skruetraekker.mp3** Find skruetrækkeren.
+* **voice/questions/find_tang.mp3** Find tangen.
+* **voice/questions/find_haandsav.mp3** Find håndsaven.
+* **voice/questions/find_tommestok.mp3** Find tommestokken.
+* **voice/questions/find_boremaskine.mp3** Find boremaskinen.
+* **voice/questions/find_skruemaskine.mp3** Find skruemaskinen.
+* **voice/questions/find_vinkelsliber.mp3** Find vinkelsliberen.
+* **voice/questions/find_stiksav.mp3** Find stiksaven.
+* **voice/questions/find_rundsav.mp3** Find rundsaven.
+* **voice/questions/find_vaterpas.mp3** Find vaterpasset.
+* **voice/questions/find_skruenoegle.mp3** Find skruenøglen.
+* **voice/questions/find_containerskib.mp3** Find containerskibet.
+* **voice/questions/find_faerge.mp3** Find færgen.
+* **voice/questions/find_sejlbaad.mp3** Find sejlbåden.
+* **voice/questions/find_fiskekutter.mp3** Find fiskekutteren.
+* **voice/questions/find_slaebebaad.mp3** Find slæbebåden.
+* **voice/questions/find_containerkran.mp3** Find containerkranen.
+* **voice/questions/find_straddle_carrier.mp3** Find straddle carrieren.
+* **voice/questions/find_reachstacker.mp3** Find reachstackeren.
+* **voice/questions/find_gaffeltruck.mp3** Find gaffeltrucken.
+* **voice/questions/find_fly.mp3** Find flyet.
+* **voice/questions/find_helikopter.mp3** Find helikopteren.
+* **voice/questions/find_lufthavnsbrandbil.mp3** Find lufthavnsbrandbilen.
+* **voice/questions/find_bagagetog.mp3** Find bagagetoget.
+* **voice/questions/find_flyslaeber.mp3** Find flyslæberen.
+* **voice/questions/find_trappebil.mp3** Find trappebilen.
+* **voice/questions/find_cateringbil.mp3** Find cateringbilen.
+* **voice/questions/find_tankbil.mp3** Find tankbilen.
+* **voice/questions/find_afisningsbil.mp3** Find afisningsbilen.
+* **voice/questions/find_lufthavnsbus.mp3** Find lufthavnsbussen.
+* **voice/questions/find_baandvogn.mp3** Find båndvognen.
+* **voice/questions/find_damplokomotiv.mp3** Find damplokomotivet.
+* **voice/questions/find_intercitytog.mp3** Find intercitytoget.
+* **voice/questions/find_metro.mp3** Find metroen.
+* **voice/questions/find_godstog.mp3** Find godstoget.
+* **voice/questions/find_diesellokomotiv.mp3** Find diesellokomotivet.
+* **voice/questions/find_s_tog.mp3** Find S-toget.
+* **voice/questions/find_letbane.mp3** Find letbanen.
+* **voice/questions/find_draesine.mp3** Find dræsinen.
+* **voice/questions/find_skinnegraver.mp3** Find skinnegraveren.
+* **voice/questions/find_robaad.mp3** Find robåden.
+* **voice/questions/find_motorbaad.mp3** Find motorbåden.
+* **voice/questions/find_tankskib.mp3** Find tankskibet.
+* **voice/questions/find_krydstogtskib.mp3** Find krydstogtskibet.
+* **voice/questions/find_sejlskib.mp3** Find sejlskibet.
+* **voice/questions/find_kajak.mp3** Find kajakken.
+* **voice/questions/find_jolle.mp3** Find jollen.
+* **voice/questions/find_katamaran.mp3** Find katamaranen.
+* **voice/questions/find_gummibaad.mp3** Find gummibåden.
+* **voice/questions/find_vandscooter.mp3** Find vandscooteren.
+* **voice/questions/find_luftpudebaad.mp3** Find luftpudebåden.
+* **voice/questions/find_isbryder.mp3** Find isbryderen.
+* **voice/questions/find_hjuldamper.mp3** Find hjuldamperen.
+* **voice/questions/find_sandsuger.mp3** Find sandsugeren.
+* **voice/questions/find_vindmoelleskib.mp3** Find vindmølleskibet.
+* **voice/questions/find_kampvogn.mp3** Find kampvognen.
+* **voice/questions/find_jagerfly.mp3** Find jagerflyet.
+* **voice/questions/find_transportfly.mp3** Find transportflyet.
+* **voice/questions/find_militaerhelikopter.mp3** Find militærhelikopteren.
+* **voice/questions/find_militaerlastbil.mp3** Find militærlastbilen.
+* **voice/questions/find_mandskabsvogn.mp3** Find den pansrede mandskabsvogn.
+* **voice/questions/find_minerydder.mp3** Find minerydderen.
+* **voice/questions/find_bjaergningskampvogn.mp3** Find bjærgningskampvognen.
+* **voice/questions/find_brolaegger.mp3** Find brolæggeren.
+* **voice/questions/find_terraenbil.mp3** Find terrænbilen.
+* **voice/questions/find_radarfly.mp3** Find radarflyet.
+* **voice/questions/find_tankfly.mp3** Find tankflyet.
+* **voice/questions/find_fregat.mp3** Find fregatten.
+* **voice/questions/find_ubaad.mp3** Find ubåden.
+* **voice/questions/find_militaerambulance.mp3** Find militærambulancen.
 * **voice/correct/correct_gravko.mp3** Ja, det er rigtigt! Det er en gravko.
 * **voice/correct/correct_taarnkran.mp3** Ja, det er rigtigt! Det er en tårnkran.
 * **voice/correct/correct_betonbil.mp3** Ja, det er rigtigt! Det er en betonbil.
@@ -190,8 +190,8 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/correct/correct_politimotorcykel.mp3** Ja, det er rigtigt! Det er en politimotorcykel.
 * **voice/correct/correct_kranbil.mp3** Ja, det er rigtigt! Det er en kranbil.
 * **voice/correct/correct_redningshelikopter.mp3** Ja, det er rigtigt! Det er en redningshelikopter.
-* **voice/correct/correct_redningsbaad.mp3** Ja, det er rigtigt! Det er en redningsbåd. (MANGLER)
-* **voice/correct/correct_akutlaegebil.mp3** Ja, det er rigtigt! Det er en akutlægebil. (MANGLER)
+* **voice/correct/correct_redningsbaad.mp3** Ja, det er rigtigt! Det er en redningsbåd.
+* **voice/correct/correct_akutlaegebil.mp3** Ja, det er rigtigt! Det er en akutlægebil.
 * **voice/correct/correct_traktor.mp3** Ja, det er rigtigt! Det er en traktor.
 * **voice/correct/correct_mejetaersker.mp3** Ja, det er rigtigt! Det er en mejetærsker.
 * **voice/correct/correct_gyllevogn.mp3** Ja, det er rigtigt! Det er en gyllevogn.
@@ -205,77 +205,77 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/correct/correct_fodervogn.mp3** Ja, det er rigtigt! Det er en fodervogn.
 * **voice/correct/correct_kartoffeloptager.mp3** Ja, det er rigtigt! Det er en kartoffeloptager.
 * **voice/correct/correct_malkerobot.mp3** Ja, det er rigtigt! Det er en malkerobot.
-* **voice/correct/correct_hammer.mp3** Ja, det er rigtigt! Det er en hammer. (MANGLER)
-* **voice/correct/correct_skruetraekker.mp3** Ja, det er rigtigt! Det er en skruetrækker. (MANGLER)
-* **voice/correct/correct_tang.mp3** Ja, det er rigtigt! Det er en tang. (MANGLER)
-* **voice/correct/correct_haandsav.mp3** Ja, det er rigtigt! Det er en håndsav. (MANGLER)
-* **voice/correct/correct_tommestok.mp3** Ja, det er rigtigt! Det er en tommestok. (MANGLER)
-* **voice/correct/correct_boremaskine.mp3** Ja, det er rigtigt! Det er en boremaskine. (MANGLER)
-* **voice/correct/correct_skruemaskine.mp3** Ja, det er rigtigt! Det er en skruemaskine. (MANGLER)
-* **voice/correct/correct_vinkelsliber.mp3** Ja, det er rigtigt! Det er en vinkelsliber. (MANGLER)
-* **voice/correct/correct_stiksav.mp3** Ja, det er rigtigt! Det er en stiksav. (MANGLER)
-* **voice/correct/correct_rundsav.mp3** Ja, det er rigtigt! Det er en rundsav. (MANGLER)
-* **voice/correct/correct_vaterpas.mp3** Ja, det er rigtigt! Det er et vaterpas. (MANGLER)
-* **voice/correct/correct_skruenoegle.mp3** Ja, det er rigtigt! Det er en skruenøgle. (MANGLER)
-* **voice/correct/correct_containerskib.mp3** Ja, det er rigtigt! Det er et containerskib. (MANGLER)
-* **voice/correct/correct_faerge.mp3** Ja, det er rigtigt! Det er en færge. (MANGLER)
-* **voice/correct/correct_sejlbaad.mp3** Ja, det er rigtigt! Det er en sejlbåd. (MANGLER)
-* **voice/correct/correct_fiskekutter.mp3** Ja, det er rigtigt! Det er en fiskekutter. (MANGLER)
-* **voice/correct/correct_slaebebaad.mp3** Ja, det er rigtigt! Det er en slæbebåd. (MANGLER)
-* **voice/correct/correct_containerkran.mp3** Ja, det er rigtigt! Det er en containerkran. (MANGLER)
-* **voice/correct/correct_straddle_carrier.mp3** Ja, det er rigtigt! Det er en straddle carrier. (MANGLER)
-* **voice/correct/correct_reachstacker.mp3** Ja, det er rigtigt! Det er en reachstacker. (MANGLER)
-* **voice/correct/correct_gaffeltruck.mp3** Ja, det er rigtigt! Det er en gaffeltruck. (MANGLER)
-* **voice/correct/correct_fly.mp3** Ja, det er rigtigt! Det er et fly. (MANGLER)
-* **voice/correct/correct_helikopter.mp3** Ja, det er rigtigt! Det er en helikopter. (MANGLER)
-* **voice/correct/correct_lufthavnsbrandbil.mp3** Ja, det er rigtigt! Det er en lufthavnsbrandbil. (MANGLER)
-* **voice/correct/correct_bagagetog.mp3** Ja, det er rigtigt! Det er et bagagetog. (MANGLER)
-* **voice/correct/correct_flyslaeber.mp3** Ja, det er rigtigt! Det er en flyslæber. (MANGLER)
-* **voice/correct/correct_trappebil.mp3** Ja, det er rigtigt! Det er en trappebil. (MANGLER)
-* **voice/correct/correct_cateringbil.mp3** Ja, det er rigtigt! Det er en cateringbil. (MANGLER)
-* **voice/correct/correct_tankbil.mp3** Ja, det er rigtigt! Det er en tankbil. (MANGLER)
-* **voice/correct/correct_afisningsbil.mp3** Ja, det er rigtigt! Det er en afisningsbil. (MANGLER)
-* **voice/correct/correct_lufthavnsbus.mp3** Ja, det er rigtigt! Det er en lufthavnsbus. (MANGLER)
-* **voice/correct/correct_baandvogn.mp3** Ja, det er rigtigt! Det er en båndvogn. (MANGLER)
-* **voice/correct/correct_damplokomotiv.mp3** Ja, det er rigtigt! Det er et damplokomotiv. (MANGLER)
-* **voice/correct/correct_intercitytog.mp3** Ja, det er rigtigt! Det er et intercitytog. (MANGLER)
-* **voice/correct/correct_metro.mp3** Ja, det er rigtigt! Det er en metro. (MANGLER)
-* **voice/correct/correct_godstog.mp3** Ja, det er rigtigt! Det er et godstog. (MANGLER)
-* **voice/correct/correct_diesellokomotiv.mp3** Ja, det er rigtigt! Det er et diesellokomotiv. (MANGLER)
-* **voice/correct/correct_s_tog.mp3** Ja, det er rigtigt! Det er et S-tog. (MANGLER)
-* **voice/correct/correct_letbane.mp3** Ja, det er rigtigt! Det er en letbane. (MANGLER)
-* **voice/correct/correct_draesine.mp3** Ja, det er rigtigt! Det er en dræsine. (MANGLER)
-* **voice/correct/correct_skinnegraver.mp3** Ja, det er rigtigt! Det er en skinnegraver. (MANGLER)
-* **voice/correct/correct_robaad.mp3** Ja, det er rigtigt! Det er en robåd. (MANGLER)
-* **voice/correct/correct_motorbaad.mp3** Ja, det er rigtigt! Det er en motorbåd. (MANGLER)
-* **voice/correct/correct_tankskib.mp3** Ja, det er rigtigt! Det er et tankskib. (MANGLER)
-* **voice/correct/correct_krydstogtskib.mp3** Ja, det er rigtigt! Det er et krydstogtskib. (MANGLER)
-* **voice/correct/correct_sejlskib.mp3** Ja, det er rigtigt! Det er et sejlskib. (MANGLER)
-* **voice/correct/correct_kajak.mp3** Ja, det er rigtigt! Det er en kajak. (MANGLER)
-* **voice/correct/correct_jolle.mp3** Ja, det er rigtigt! Det er en jolle. (MANGLER)
-* **voice/correct/correct_katamaran.mp3** Ja, det er rigtigt! Det er en katamaran. (MANGLER)
-* **voice/correct/correct_gummibaad.mp3** Ja, det er rigtigt! Det er en gummibåd. (MANGLER)
-* **voice/correct/correct_vandscooter.mp3** Ja, det er rigtigt! Det er en vandscooter. (MANGLER)
-* **voice/correct/correct_luftpudebaad.mp3** Ja, det er rigtigt! Det er en luftpudebåd. (MANGLER)
-* **voice/correct/correct_isbryder.mp3** Ja, det er rigtigt! Det er en isbryder. (MANGLER)
-* **voice/correct/correct_hjuldamper.mp3** Ja, det er rigtigt! Det er en hjuldamper. (MANGLER)
-* **voice/correct/correct_sandsuger.mp3** Ja, det er rigtigt! Det er en sandsuger. (MANGLER)
-* **voice/correct/correct_vindmoelleskib.mp3** Ja, det er rigtigt! Det er et vindmølleskib. (MANGLER)
-* **voice/correct/correct_kampvogn.mp3** Ja, det er rigtigt! Det er en kampvogn. (MANGLER)
-* **voice/correct/correct_jagerfly.mp3** Ja, det er rigtigt! Det er et jagerfly. (MANGLER)
-* **voice/correct/correct_transportfly.mp3** Ja, det er rigtigt! Det er et transportfly. (MANGLER)
-* **voice/correct/correct_militaerhelikopter.mp3** Ja, det er rigtigt! Det er en militærhelikopter. (MANGLER)
-* **voice/correct/correct_militaerlastbil.mp3** Ja, det er rigtigt! Det er en militærlastbil. (MANGLER)
-* **voice/correct/correct_mandskabsvogn.mp3** Ja, det er rigtigt! Det er en pansret mandskabsvogn. (MANGLER)
-* **voice/correct/correct_minerydder.mp3** Ja, det er rigtigt! Det er en minerydder. (MANGLER)
-* **voice/correct/correct_bjaergningskampvogn.mp3** Ja, det er rigtigt! Det er en bjærgningskampvogn. (MANGLER)
-* **voice/correct/correct_brolaegger.mp3** Ja, det er rigtigt! Det er en brolægger. (MANGLER)
-* **voice/correct/correct_terraenbil.mp3** Ja, det er rigtigt! Det er en terrænbil. (MANGLER)
-* **voice/correct/correct_radarfly.mp3** Ja, det er rigtigt! Det er et radarfly. (MANGLER)
-* **voice/correct/correct_tankfly.mp3** Ja, det er rigtigt! Det er et tankfly. (MANGLER)
-* **voice/correct/correct_fregat.mp3** Ja, det er rigtigt! Det er en fregat. (MANGLER)
-* **voice/correct/correct_ubaad.mp3** Ja, det er rigtigt! Det er en ubåd. (MANGLER)
-* **voice/correct/correct_militaerambulance.mp3** Ja, det er rigtigt! Det er en militærambulance. (MANGLER)
+* **voice/correct/correct_hammer.mp3** Ja, det er rigtigt! Det er en hammer.
+* **voice/correct/correct_skruetraekker.mp3** Ja, det er rigtigt! Det er en skruetrækker.
+* **voice/correct/correct_tang.mp3** Ja, det er rigtigt! Det er en tang.
+* **voice/correct/correct_haandsav.mp3** Ja, det er rigtigt! Det er en håndsav.
+* **voice/correct/correct_tommestok.mp3** Ja, det er rigtigt! Det er en tommestok.
+* **voice/correct/correct_boremaskine.mp3** Ja, det er rigtigt! Det er en boremaskine.
+* **voice/correct/correct_skruemaskine.mp3** Ja, det er rigtigt! Det er en skruemaskine.
+* **voice/correct/correct_vinkelsliber.mp3** Ja, det er rigtigt! Det er en vinkelsliber.
+* **voice/correct/correct_stiksav.mp3** Ja, det er rigtigt! Det er en stiksav.
+* **voice/correct/correct_rundsav.mp3** Ja, det er rigtigt! Det er en rundsav.
+* **voice/correct/correct_vaterpas.mp3** Ja, det er rigtigt! Det er et vaterpas.
+* **voice/correct/correct_skruenoegle.mp3** Ja, det er rigtigt! Det er en skruenøgle.
+* **voice/correct/correct_containerskib.mp3** Ja, det er rigtigt! Det er et containerskib.
+* **voice/correct/correct_faerge.mp3** Ja, det er rigtigt! Det er en færge.
+* **voice/correct/correct_sejlbaad.mp3** Ja, det er rigtigt! Det er en sejlbåd.
+* **voice/correct/correct_fiskekutter.mp3** Ja, det er rigtigt! Det er en fiskekutter.
+* **voice/correct/correct_slaebebaad.mp3** Ja, det er rigtigt! Det er en slæbebåd.
+* **voice/correct/correct_containerkran.mp3** Ja, det er rigtigt! Det er en containerkran.
+* **voice/correct/correct_straddle_carrier.mp3** Ja, det er rigtigt! Det er en straddle carrier.
+* **voice/correct/correct_reachstacker.mp3** Ja, det er rigtigt! Det er en reachstacker.
+* **voice/correct/correct_gaffeltruck.mp3** Ja, det er rigtigt! Det er en gaffeltruck.
+* **voice/correct/correct_fly.mp3** Ja, det er rigtigt! Det er et fly.
+* **voice/correct/correct_helikopter.mp3** Ja, det er rigtigt! Det er en helikopter.
+* **voice/correct/correct_lufthavnsbrandbil.mp3** Ja, det er rigtigt! Det er en lufthavnsbrandbil.
+* **voice/correct/correct_bagagetog.mp3** Ja, det er rigtigt! Det er et bagagetog.
+* **voice/correct/correct_flyslaeber.mp3** Ja, det er rigtigt! Det er en flyslæber.
+* **voice/correct/correct_trappebil.mp3** Ja, det er rigtigt! Det er en trappebil.
+* **voice/correct/correct_cateringbil.mp3** Ja, det er rigtigt! Det er en cateringbil.
+* **voice/correct/correct_tankbil.mp3** Ja, det er rigtigt! Det er en tankbil.
+* **voice/correct/correct_afisningsbil.mp3** Ja, det er rigtigt! Det er en afisningsbil.
+* **voice/correct/correct_lufthavnsbus.mp3** Ja, det er rigtigt! Det er en lufthavnsbus.
+* **voice/correct/correct_baandvogn.mp3** Ja, det er rigtigt! Det er en båndvogn.
+* **voice/correct/correct_damplokomotiv.mp3** Ja, det er rigtigt! Det er et damplokomotiv.
+* **voice/correct/correct_intercitytog.mp3** Ja, det er rigtigt! Det er et intercitytog.
+* **voice/correct/correct_metro.mp3** Ja, det er rigtigt! Det er en metro.
+* **voice/correct/correct_godstog.mp3** Ja, det er rigtigt! Det er et godstog.
+* **voice/correct/correct_diesellokomotiv.mp3** Ja, det er rigtigt! Det er et diesellokomotiv.
+* **voice/correct/correct_s_tog.mp3** Ja, det er rigtigt! Det er et S-tog.
+* **voice/correct/correct_letbane.mp3** Ja, det er rigtigt! Det er en letbane.
+* **voice/correct/correct_draesine.mp3** Ja, det er rigtigt! Det er en dræsine.
+* **voice/correct/correct_skinnegraver.mp3** Ja, det er rigtigt! Det er en skinnegraver.
+* **voice/correct/correct_robaad.mp3** Ja, det er rigtigt! Det er en robåd.
+* **voice/correct/correct_motorbaad.mp3** Ja, det er rigtigt! Det er en motorbåd.
+* **voice/correct/correct_tankskib.mp3** Ja, det er rigtigt! Det er et tankskib.
+* **voice/correct/correct_krydstogtskib.mp3** Ja, det er rigtigt! Det er et krydstogtskib.
+* **voice/correct/correct_sejlskib.mp3** Ja, det er rigtigt! Det er et sejlskib.
+* **voice/correct/correct_kajak.mp3** Ja, det er rigtigt! Det er en kajak.
+* **voice/correct/correct_jolle.mp3** Ja, det er rigtigt! Det er en jolle.
+* **voice/correct/correct_katamaran.mp3** Ja, det er rigtigt! Det er en katamaran.
+* **voice/correct/correct_gummibaad.mp3** Ja, det er rigtigt! Det er en gummibåd.
+* **voice/correct/correct_vandscooter.mp3** Ja, det er rigtigt! Det er en vandscooter.
+* **voice/correct/correct_luftpudebaad.mp3** Ja, det er rigtigt! Det er en luftpudebåd.
+* **voice/correct/correct_isbryder.mp3** Ja, det er rigtigt! Det er en isbryder.
+* **voice/correct/correct_hjuldamper.mp3** Ja, det er rigtigt! Det er en hjuldamper.
+* **voice/correct/correct_sandsuger.mp3** Ja, det er rigtigt! Det er en sandsuger.
+* **voice/correct/correct_vindmoelleskib.mp3** Ja, det er rigtigt! Det er et vindmølleskib.
+* **voice/correct/correct_kampvogn.mp3** Ja, det er rigtigt! Det er en kampvogn.
+* **voice/correct/correct_jagerfly.mp3** Ja, det er rigtigt! Det er et jagerfly.
+* **voice/correct/correct_transportfly.mp3** Ja, det er rigtigt! Det er et transportfly.
+* **voice/correct/correct_militaerhelikopter.mp3** Ja, det er rigtigt! Det er en militærhelikopter.
+* **voice/correct/correct_militaerlastbil.mp3** Ja, det er rigtigt! Det er en militærlastbil.
+* **voice/correct/correct_mandskabsvogn.mp3** Ja, det er rigtigt! Det er en pansret mandskabsvogn.
+* **voice/correct/correct_minerydder.mp3** Ja, det er rigtigt! Det er en minerydder.
+* **voice/correct/correct_bjaergningskampvogn.mp3** Ja, det er rigtigt! Det er en bjærgningskampvogn.
+* **voice/correct/correct_brolaegger.mp3** Ja, det er rigtigt! Det er en brolægger.
+* **voice/correct/correct_terraenbil.mp3** Ja, det er rigtigt! Det er en terrænbil.
+* **voice/correct/correct_radarfly.mp3** Ja, det er rigtigt! Det er et radarfly.
+* **voice/correct/correct_tankfly.mp3** Ja, det er rigtigt! Det er et tankfly.
+* **voice/correct/correct_fregat.mp3** Ja, det er rigtigt! Det er en fregat.
+* **voice/correct/correct_ubaad.mp3** Ja, det er rigtigt! Det er en ubåd.
+* **voice/correct/correct_militaerambulance.mp3** Ja, det er rigtigt! Det er en militærambulance.
 * **voice/names/gravko.mp3** Gravko.
 * **voice/names/taarnkran.mp3** Tårnkran.
 * **voice/names/betonbil.mp3** Betonbil.
@@ -311,8 +311,8 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/names/politimotorcykel.mp3** Politimotorcykel.
 * **voice/names/kranbil.mp3** Kranbil.
 * **voice/names/redningshelikopter.mp3** Redningshelikopter.
-* **voice/names/redningsbaad.mp3** Redningsbåd. (MANGLER)
-* **voice/names/akutlaegebil.mp3** Akutlægebil. (MANGLER)
+* **voice/names/redningsbaad.mp3** Redningsbåd.
+* **voice/names/akutlaegebil.mp3** Akutlægebil.
 * **voice/names/traktor.mp3** Traktor.
 * **voice/names/mejetaersker.mp3** Mejetærsker.
 * **voice/names/gyllevogn.mp3** Gyllevogn.
@@ -326,77 +326,77 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/names/fodervogn.mp3** Fodervogn.
 * **voice/names/kartoffeloptager.mp3** Kartoffeloptager.
 * **voice/names/malkerobot.mp3** Malkerobot.
-* **voice/names/hammer.mp3** Hammer. (MANGLER)
-* **voice/names/skruetraekker.mp3** Skruetrækker. (MANGLER)
-* **voice/names/tang.mp3** Tang. (MANGLER)
-* **voice/names/haandsav.mp3** Håndsav. (MANGLER)
-* **voice/names/tommestok.mp3** Tommestok. (MANGLER)
-* **voice/names/boremaskine.mp3** Boremaskine. (MANGLER)
-* **voice/names/skruemaskine.mp3** Skruemaskine. (MANGLER)
-* **voice/names/vinkelsliber.mp3** Vinkelsliber. (MANGLER)
-* **voice/names/stiksav.mp3** Stiksav. (MANGLER)
-* **voice/names/rundsav.mp3** Rundsav. (MANGLER)
-* **voice/names/vaterpas.mp3** Vaterpas. (MANGLER)
-* **voice/names/skruenoegle.mp3** Skruenøgle. (MANGLER)
-* **voice/names/containerskib.mp3** Containerskib. (MANGLER)
-* **voice/names/faerge.mp3** Færge. (MANGLER)
-* **voice/names/sejlbaad.mp3** Sejlbåd. (MANGLER)
-* **voice/names/fiskekutter.mp3** Fiskekutter. (MANGLER)
-* **voice/names/slaebebaad.mp3** Slæbebåd. (MANGLER)
-* **voice/names/containerkran.mp3** Containerkran. (MANGLER)
-* **voice/names/straddle_carrier.mp3** Straddle carrier. (MANGLER)
-* **voice/names/reachstacker.mp3** Reachstacker. (MANGLER)
-* **voice/names/gaffeltruck.mp3** Gaffeltruck. (MANGLER)
-* **voice/names/fly.mp3** Fly. (MANGLER)
-* **voice/names/helikopter.mp3** Helikopter. (MANGLER)
-* **voice/names/lufthavnsbrandbil.mp3** Lufthavnsbrandbil. (MANGLER)
-* **voice/names/bagagetog.mp3** Bagagetog. (MANGLER)
-* **voice/names/flyslaeber.mp3** Flyslæber. (MANGLER)
-* **voice/names/trappebil.mp3** Trappebil. (MANGLER)
-* **voice/names/cateringbil.mp3** Cateringbil. (MANGLER)
-* **voice/names/tankbil.mp3** Tankbil. (MANGLER)
-* **voice/names/afisningsbil.mp3** Afisningsbil. (MANGLER)
-* **voice/names/lufthavnsbus.mp3** Lufthavnsbus. (MANGLER)
-* **voice/names/baandvogn.mp3** Båndvogn. (MANGLER)
-* **voice/names/damplokomotiv.mp3** Damplokomotiv. (MANGLER)
-* **voice/names/intercitytog.mp3** Intercitytog. (MANGLER)
-* **voice/names/metro.mp3** Metro. (MANGLER)
-* **voice/names/godstog.mp3** Godstog. (MANGLER)
-* **voice/names/diesellokomotiv.mp3** Diesellokomotiv. (MANGLER)
-* **voice/names/s_tog.mp3** S-tog. (MANGLER)
-* **voice/names/letbane.mp3** Letbane. (MANGLER)
-* **voice/names/draesine.mp3** Dræsine. (MANGLER)
-* **voice/names/skinnegraver.mp3** Skinnegraver. (MANGLER)
-* **voice/names/robaad.mp3** Robåd. (MANGLER)
-* **voice/names/motorbaad.mp3** Motorbåd. (MANGLER)
-* **voice/names/tankskib.mp3** Tankskib. (MANGLER)
-* **voice/names/krydstogtskib.mp3** Krydstogtskib. (MANGLER)
-* **voice/names/sejlskib.mp3** Sejlskib. (MANGLER)
-* **voice/names/kajak.mp3** Kajak. (MANGLER)
-* **voice/names/jolle.mp3** Jolle. (MANGLER)
-* **voice/names/katamaran.mp3** Katamaran. (MANGLER)
-* **voice/names/gummibaad.mp3** Gummibåd. (MANGLER)
-* **voice/names/vandscooter.mp3** Vandscooter. (MANGLER)
-* **voice/names/luftpudebaad.mp3** Luftpudebåd. (MANGLER)
-* **voice/names/isbryder.mp3** Isbryder. (MANGLER)
-* **voice/names/hjuldamper.mp3** Hjuldamper. (MANGLER)
-* **voice/names/sandsuger.mp3** Sandsuger. (MANGLER)
-* **voice/names/vindmoelleskib.mp3** Vindmølleskib. (MANGLER)
-* **voice/names/kampvogn.mp3** Kampvogn. (MANGLER)
-* **voice/names/jagerfly.mp3** Jagerfly. (MANGLER)
-* **voice/names/transportfly.mp3** Transportfly. (MANGLER)
-* **voice/names/militaerhelikopter.mp3** Militærhelikopter. (MANGLER)
-* **voice/names/militaerlastbil.mp3** Militærlastbil. (MANGLER)
-* **voice/names/mandskabsvogn.mp3** Pansret mandskabsvogn. (MANGLER)
-* **voice/names/minerydder.mp3** Minerydder. (MANGLER)
-* **voice/names/bjaergningskampvogn.mp3** Bjærgningskampvogn. (MANGLER)
-* **voice/names/brolaegger.mp3** Brolægger. (MANGLER)
-* **voice/names/terraenbil.mp3** Terrænbil. (MANGLER)
-* **voice/names/radarfly.mp3** Radarfly. (MANGLER)
-* **voice/names/tankfly.mp3** Tankfly. (MANGLER)
-* **voice/names/fregat.mp3** Fregat. (MANGLER)
-* **voice/names/ubaad.mp3** Ubåd. (MANGLER)
-* **voice/names/militaerambulance.mp3** Militærambulance. (MANGLER)
+* **voice/names/hammer.mp3** Hammer.
+* **voice/names/skruetraekker.mp3** Skruetrækker.
+* **voice/names/tang.mp3** Tang.
+* **voice/names/haandsav.mp3** Håndsav.
+* **voice/names/tommestok.mp3** Tommestok.
+* **voice/names/boremaskine.mp3** Boremaskine.
+* **voice/names/skruemaskine.mp3** Skruemaskine.
+* **voice/names/vinkelsliber.mp3** Vinkelsliber.
+* **voice/names/stiksav.mp3** Stiksav.
+* **voice/names/rundsav.mp3** Rundsav.
+* **voice/names/vaterpas.mp3** Vaterpas.
+* **voice/names/skruenoegle.mp3** Skruenøgle.
+* **voice/names/containerskib.mp3** Containerskib.
+* **voice/names/faerge.mp3** Færge.
+* **voice/names/sejlbaad.mp3** Sejlbåd.
+* **voice/names/fiskekutter.mp3** Fiskekutter.
+* **voice/names/slaebebaad.mp3** Slæbebåd.
+* **voice/names/containerkran.mp3** Containerkran.
+* **voice/names/straddle_carrier.mp3** Straddle carrier.
+* **voice/names/reachstacker.mp3** Reachstacker.
+* **voice/names/gaffeltruck.mp3** Gaffeltruck.
+* **voice/names/fly.mp3** Fly.
+* **voice/names/helikopter.mp3** Helikopter.
+* **voice/names/lufthavnsbrandbil.mp3** Lufthavnsbrandbil.
+* **voice/names/bagagetog.mp3** Bagagetog.
+* **voice/names/flyslaeber.mp3** Flyslæber.
+* **voice/names/trappebil.mp3** Trappebil.
+* **voice/names/cateringbil.mp3** Cateringbil.
+* **voice/names/tankbil.mp3** Tankbil.
+* **voice/names/afisningsbil.mp3** Afisningsbil.
+* **voice/names/lufthavnsbus.mp3** Lufthavnsbus.
+* **voice/names/baandvogn.mp3** Båndvogn.
+* **voice/names/damplokomotiv.mp3** Damplokomotiv.
+* **voice/names/intercitytog.mp3** Intercitytog.
+* **voice/names/metro.mp3** Metro.
+* **voice/names/godstog.mp3** Godstog.
+* **voice/names/diesellokomotiv.mp3** Diesellokomotiv.
+* **voice/names/s_tog.mp3** S-tog.
+* **voice/names/letbane.mp3** Letbane.
+* **voice/names/draesine.mp3** Dræsine.
+* **voice/names/skinnegraver.mp3** Skinnegraver.
+* **voice/names/robaad.mp3** Robåd.
+* **voice/names/motorbaad.mp3** Motorbåd.
+* **voice/names/tankskib.mp3** Tankskib.
+* **voice/names/krydstogtskib.mp3** Krydstogtskib.
+* **voice/names/sejlskib.mp3** Sejlskib.
+* **voice/names/kajak.mp3** Kajak.
+* **voice/names/jolle.mp3** Jolle.
+* **voice/names/katamaran.mp3** Katamaran.
+* **voice/names/gummibaad.mp3** Gummibåd.
+* **voice/names/vandscooter.mp3** Vandscooter.
+* **voice/names/luftpudebaad.mp3** Luftpudebåd.
+* **voice/names/isbryder.mp3** Isbryder.
+* **voice/names/hjuldamper.mp3** Hjuldamper.
+* **voice/names/sandsuger.mp3** Sandsuger.
+* **voice/names/vindmoelleskib.mp3** Vindmølleskib.
+* **voice/names/kampvogn.mp3** Kampvogn.
+* **voice/names/jagerfly.mp3** Jagerfly.
+* **voice/names/transportfly.mp3** Transportfly.
+* **voice/names/militaerhelikopter.mp3** Militærhelikopter.
+* **voice/names/militaerlastbil.mp3** Militærlastbil.
+* **voice/names/mandskabsvogn.mp3** Pansret mandskabsvogn.
+* **voice/names/minerydder.mp3** Minerydder.
+* **voice/names/bjaergningskampvogn.mp3** Bjærgningskampvogn.
+* **voice/names/brolaegger.mp3** Brolægger.
+* **voice/names/terraenbil.mp3** Terrænbil.
+* **voice/names/radarfly.mp3** Radarfly.
+* **voice/names/tankfly.mp3** Tankfly.
+* **voice/names/fregat.mp3** Fregat.
+* **voice/names/ubaad.mp3** Ubåd.
+* **voice/names/militaerambulance.mp3** Militærambulance.
 * **voice/lexicon/gravko.mp3** Gravkoen kører på larvefødder og graver med en stor skovl for enden af armen.
 * **voice/lexicon/taarnkran.mp3** Tårnkranen er højere end husene. Føreren sidder helt oppe i et lille hus på toppen.
 * **voice/lexicon/betonbil.mp3** Tromlen på betonbilen drejer hele tiden, så betonen ikke bliver hård på vejen.
@@ -432,8 +432,8 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/lexicon/politimotorcykel.mp3** Politimotorcyklen kan komme hurtigt frem i tæt trafik.
 * **voice/lexicon/kranbil.mp3** Kranbilen hjælper biler, der er gået i stykker, og trækker dem på værksted.
 * **voice/lexicon/redningshelikopter.mp3** Redningshelikopteren kan lande tæt på der, hvor der er brug for hjælp.
-* **voice/lexicon/redningsbaad.mp3** Redningsbåden sejler ud i storm og hjælper folk på havet. (MANGLER)
-* **voice/lexicon/akutlaegebil.mp3** Akutlægebilen kører en læge ud til syge, før ambulancen er fremme. (MANGLER)
+* **voice/lexicon/redningsbaad.mp3** Redningsbåden sejler ud i storm og hjælper folk på havet.
+* **voice/lexicon/akutlaegebil.mp3** Akutlægebilen kører en læge ud til syge, før ambulancen er fremme.
 * **voice/lexicon/traktor.mp3** Traktoren har store baghjul og kan trække alle de andre maskiner på marken.
 * **voice/lexicon/mejetaersker.mp3** Mejetærskeren høster kornet og skiller kernerne fra halmen.
 * **voice/lexicon/gyllevogn.mp3** Gyllevognen kører gylle fra dyrene ud på marken som gødning.
@@ -447,77 +447,77 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **voice/lexicon/fodervogn.mp3** Fodervognen blander køernes foder og lægger det ud foran dem.
 * **voice/lexicon/kartoffeloptager.mp3** Kartoffeloptageren graver kartoflerne op og ryster jorden af.
 * **voice/lexicon/malkerobot.mp3** Køerne går selv ind i malkerobotten, når de vil malkes.
-* **voice/lexicon/hammer.mp3** Med hammeren slår man søm i træ. (MANGLER)
-* **voice/lexicon/skruetraekker.mp3** Skruetrækkeren drejer skruer i og ud. (MANGLER)
-* **voice/lexicon/tang.mp3** Tangen kan holde fast og klippe ståltråd over. (MANGLER)
-* **voice/lexicon/haandsav.mp3** Håndsaven har skarpe tænder og saver træ, når man trækker den frem og tilbage. (MANGLER)
-* **voice/lexicon/tommestok.mp3** Tommestokken kan foldes ud, så man kan måle, hvor langt noget er. (MANGLER)
-* **voice/lexicon/boremaskine.mp3** Boremaskinen laver huller i væggen med et bor, der drejer rundt. (MANGLER)
-* **voice/lexicon/skruemaskine.mp3** Skruemaskinen har et batteri og skruer skruer i meget hurtigt. (MANGLER)
-* **voice/lexicon/vinkelsliber.mp3** Vinkelsliberen har en rund skive, der drejer meget hurtigt og kan skære i metal. (MANGLER)
-* **voice/lexicon/stiksav.mp3** Stiksaven har en lille klinge, der går op og ned, så man kan save buede former. (MANGLER)
-* **voice/lexicon/rundsav.mp3** Rundsaven har en rund klinge med tænder og saver lige snit. (MANGLER)
-* **voice/lexicon/vaterpas.mp3** Vaterpasset har en lille luftboble, der viser, om noget hænger helt lige. (MANGLER)
-* **voice/lexicon/skruenoegle.mp3** Skruenøglen passer om en møtrik og kan skrue den fast. (MANGLER)
-* **voice/lexicon/containerskib.mp3** Containerskibet sejler tusindvis af containere over havet. (MANGLER)
-* **voice/lexicon/faerge.mp3** Færgen sejler biler og mennesker over vandet. (MANGLER)
-* **voice/lexicon/sejlbaad.mp3** Sejlbåden bliver skubbet frem af vinden i sejlet. (MANGLER)
-* **voice/lexicon/fiskekutter.mp3** Fiskekutteren sejler ud med net og kommer hjem med fisk. (MANGLER)
-* **voice/lexicon/slaebebaad.mp3** Slæbebåden er lille men meget stærk. Den trækker store skibe ind i havnen. (MANGLER)
-* **voice/lexicon/containerkran.mp3** Containerkranen løfter containere af og på skibene. (MANGLER)
-* **voice/lexicon/straddle_carrier.mp3** Straddle carrieren kører hen over en container på lange ben og løfter den op. (MANGLER)
-* **voice/lexicon/reachstacker.mp3** Reachstackeren griber en container med en lang arm og stabler den. (MANGLER)
-* **voice/lexicon/gaffeltruck.mp3** Gaffeltrucken løfter paller på to lange gafler. (MANGLER)
-* **voice/lexicon/fly.mp3** Flyet har vinger og motorer og flyver folk til andre lande. (MANGLER)
-* **voice/lexicon/helikopter.mp3** Helikopteren har en stor propel på taget og kan lette lige op. (MANGLER)
-* **voice/lexicon/lufthavnsbrandbil.mp3** Lufthavnsbrandbilen er ekstra stor og kan sprøjte skum langt ud. (MANGLER)
-* **voice/lexicon/bagagetog.mp3** Bagagetoget er en lille traktor med vogne, der kører kufferterne ud til flyet. (MANGLER)
-* **voice/lexicon/flyslaeber.mp3** Flyslæberen er lav og stærk og skubber flyet baglæns væk fra gaten. (MANGLER)
-* **voice/lexicon/trappebil.mp3** Trappebilen kører en trappe hen til flyets dør. (MANGLER)
-* **voice/lexicon/cateringbil.mp3** Cateringbilen løfter sin kasse op og bringer mad og drikke ind i flyet. (MANGLER)
-* **voice/lexicon/tankbil.mp3** Tankbilen fylder brændstof på flyet. (MANGLER)
-* **voice/lexicon/afisningsbil.mp3** Afisningsbilen sprøjter is og sne af flyets vinger om vinteren. (MANGLER)
-* **voice/lexicon/lufthavnsbus.mp3** Lufthavnsbussen er bred og lav og kører passagerer ud til flyet. (MANGLER)
-* **voice/lexicon/baandvogn.mp3** Båndvognen har et rullende bånd, der kører kufferterne op i flyets mave. (MANGLER)
-* **voice/lexicon/damplokomotiv.mp3** Damplokomotivet brænder kul og laver damp, der får hjulene til at dreje. (MANGLER)
-* **voice/lexicon/intercitytog.mp3** Intercitytoget kører hurtigt mellem de store byer. (MANGLER)
-* **voice/lexicon/metro.mp3** Metroen kører mest under jorden, og mange metrotog kører helt uden fører. (MANGLER)
-* **voice/lexicon/godstog.mp3** Godstoget trækker mange vogne med varer i stedet for passagerer. (MANGLER)
-* **voice/lexicon/diesellokomotiv.mp3** Diesellokomotivet har en stor motor og kan trække tunge vogne. (MANGLER)
-* **voice/lexicon/s_tog.mp3** S-toget kører ofte og stopper på mange små stationer. (MANGLER)
-* **voice/lexicon/letbane.mp3** Letbanen kører på skinner midt i byen og får strøm fra en ledning over sig. (MANGLER)
-* **voice/lexicon/draesine.mp3** Dræsinen er en lille vogn på skinner, som man selv pumper eller træder frem. (MANGLER)
-* **voice/lexicon/skinnegraver.mp3** Skinnegraveren har både hjul og små skinnehjul, så den kan køre på vejen og på sporet. (MANGLER)
-* **voice/lexicon/robaad.mp3** I robåden sidder man med ryggen fremad og trækker årerne gennem vandet. (MANGLER)
-* **voice/lexicon/motorbaad.mp3** Motorbåden har en motor bagpå og kan sejle så hurtigt, at det sprøjter. (MANGLER)
-* **voice/lexicon/tankskib.mp3** Tankskibet har store tanke inde i skroget og sejler olie og brændstof over havet. (MANGLER)
-* **voice/lexicon/krydstogtskib.mp3** Krydstogtskibet er som et flydende hotel med pool, restauranter og tusindvis af gæster. (MANGLER)
-* **voice/lexicon/sejlskib.mp3** Sejlskibet har tre høje master og mange sejl. Sådan så skibene ud i gamle dage. (MANGLER)
-* **voice/lexicon/kajak.mp3** I kajakken sidder man helt nede i båden og padler med en pagaj, der har blad i begge ender. (MANGLER)
-* **voice/lexicon/jolle.mp3** Jollen er en lille sejlbåd til én person. Mange børn lærer at sejle i en jolle. (MANGLER)
-* **voice/lexicon/katamaran.mp3** Katamaranen har to smalle skrog ved siden af hinanden, så den ligger meget roligt. (MANGLER)
-* **voice/lexicon/gummibaad.mp3** Gummibåden er fyldt med luft, så den bliver oven på vandet. (MANGLER)
-* **voice/lexicon/vandscooter.mp3** På vandscooteren sidder man som på en motorcykel og kører hen over vandet. (MANGLER)
-* **voice/lexicon/luftpudebaad.mp3** Luftpudebåden svæver på en pude af luft og kan køre både på vand og på land. (MANGLER)
-* **voice/lexicon/isbryder.mp3** Isbryderen har en tyk og stærk bov, der knuser isen, så andre skibe kan komme igennem. (MANGLER)
-* **voice/lexicon/hjuldamper.mp3** Hjuldamperen har store hjul med skovle på siden, der drejer rundt og skubber den frem. (MANGLER)
-* **voice/lexicon/sandsuger.mp3** Sandsugeren suger sand op fra havbunden gennem et langt rør. (MANGLER)
-* **voice/lexicon/vindmoelleskib.mp3** Vindmølleskibet stiller sig op på lange ben på havbunden og bygger vindmøller ude på havet. (MANGLER)
-* **voice/lexicon/kampvogn.mp3** Kampvognen kører på brede larvefødder og har tykke plader af stål, der beskytter dem, der sidder indeni. (MANGLER)
-* **voice/lexicon/jagerfly.mp3** Jagerflyet er så hurtigt, at det kan flyve hurtigere end lyden. (MANGLER)
-* **voice/lexicon/transportfly.mp3** Transportflyet har en stor klap bagi, så biler og lastbiler kan køre lige ind i flyet. (MANGLER)
-* **voice/lexicon/militaerhelikopter.mp3** Den store militærhelikopter har to propeller og kan løfte en bil i et reb under sig. (MANGLER)
-* **voice/lexicon/militaerlastbil.mp3** Militærlastbilen har store hjul og kan køre gennem mudder og dybe vandpytter. (MANGLER)
-* **voice/lexicon/mandskabsvogn.mp3** Den pansrede mandskabsvogn har otte hjul og kører soldater sikkert frem bag tykke plader. (MANGLER)
-* **voice/lexicon/minerydder.mp3** Minerydderen har en tromle med kæder foran, der slår på jorden og gør vejen sikker. (MANGLER)
-* **voice/lexicon/bjaergningskampvogn.mp3** Bjærgningskampvognen har en kran og et stærkt spil og trækker andre køretøjer fri, når de sidder fast. (MANGLER)
-* **voice/lexicon/brolaegger.mp3** Brolæggeren har en sammenfoldet bro på ryggen og kan lægge den ud over en å på få minutter. (MANGLER)
-* **voice/lexicon/terraenbil.mp3** Terrænbilen er lille og stærk og kan køre, hvor der ingen vej er. (MANGLER)
-* **voice/lexicon/radarfly.mp3** Radarflyet har en stor rund skive på ryggen, der drejer rundt og holder øje med himlen langt væk. (MANGLER)
-* **voice/lexicon/tankfly.mp3** Tankflyet kan fylde brændstof på andre fly, mens de flyver. (MANGLER)
-* **voice/lexicon/fregat.mp3** Fregatten er et stort gråt skib med radar på masten og plads til en helikopter bagpå. (MANGLER)
-* **voice/lexicon/ubaad.mp3** Ubåden kan dykke ned og sejle under vandet i mange dage. (MANGLER)
-* **voice/lexicon/militaerambulance.mp3** Militærambulancen har panser og kører syge og sårede hurtigt hen til en læge. (MANGLER)
+* **voice/lexicon/hammer.mp3** Med hammeren slår man søm i træ.
+* **voice/lexicon/skruetraekker.mp3** Skruetrækkeren drejer skruer i og ud.
+* **voice/lexicon/tang.mp3** Tangen kan holde fast og klippe ståltråd over.
+* **voice/lexicon/haandsav.mp3** Håndsaven har skarpe tænder og saver træ, når man trækker den frem og tilbage.
+* **voice/lexicon/tommestok.mp3** Tommestokken kan foldes ud, så man kan måle, hvor langt noget er.
+* **voice/lexicon/boremaskine.mp3** Boremaskinen laver huller i væggen med et bor, der drejer rundt.
+* **voice/lexicon/skruemaskine.mp3** Skruemaskinen har et batteri og skruer skruer i meget hurtigt.
+* **voice/lexicon/vinkelsliber.mp3** Vinkelsliberen har en rund skive, der drejer meget hurtigt og kan skære i metal.
+* **voice/lexicon/stiksav.mp3** Stiksaven har en lille klinge, der går op og ned, så man kan save buede former.
+* **voice/lexicon/rundsav.mp3** Rundsaven har en rund klinge med tænder og saver lige snit.
+* **voice/lexicon/vaterpas.mp3** Vaterpasset har en lille luftboble, der viser, om noget hænger helt lige.
+* **voice/lexicon/skruenoegle.mp3** Skruenøglen passer om en møtrik og kan skrue den fast.
+* **voice/lexicon/containerskib.mp3** Containerskibet sejler tusindvis af containere over havet.
+* **voice/lexicon/faerge.mp3** Færgen sejler biler og mennesker over vandet.
+* **voice/lexicon/sejlbaad.mp3** Sejlbåden bliver skubbet frem af vinden i sejlet.
+* **voice/lexicon/fiskekutter.mp3** Fiskekutteren sejler ud med net og kommer hjem med fisk.
+* **voice/lexicon/slaebebaad.mp3** Slæbebåden er lille men meget stærk. Den trækker store skibe ind i havnen.
+* **voice/lexicon/containerkran.mp3** Containerkranen løfter containere af og på skibene.
+* **voice/lexicon/straddle_carrier.mp3** Straddle carrieren kører hen over en container på lange ben og løfter den op.
+* **voice/lexicon/reachstacker.mp3** Reachstackeren griber en container med en lang arm og stabler den.
+* **voice/lexicon/gaffeltruck.mp3** Gaffeltrucken løfter paller på to lange gafler.
+* **voice/lexicon/fly.mp3** Flyet har vinger og motorer og flyver folk til andre lande.
+* **voice/lexicon/helikopter.mp3** Helikopteren har en stor propel på taget og kan lette lige op.
+* **voice/lexicon/lufthavnsbrandbil.mp3** Lufthavnsbrandbilen er ekstra stor og kan sprøjte skum langt ud.
+* **voice/lexicon/bagagetog.mp3** Bagagetoget er en lille traktor med vogne, der kører kufferterne ud til flyet.
+* **voice/lexicon/flyslaeber.mp3** Flyslæberen er lav og stærk og skubber flyet baglæns væk fra gaten.
+* **voice/lexicon/trappebil.mp3** Trappebilen kører en trappe hen til flyets dør.
+* **voice/lexicon/cateringbil.mp3** Cateringbilen løfter sin kasse op og bringer mad og drikke ind i flyet.
+* **voice/lexicon/tankbil.mp3** Tankbilen fylder brændstof på flyet.
+* **voice/lexicon/afisningsbil.mp3** Afisningsbilen sprøjter is og sne af flyets vinger om vinteren.
+* **voice/lexicon/lufthavnsbus.mp3** Lufthavnsbussen er bred og lav og kører passagerer ud til flyet.
+* **voice/lexicon/baandvogn.mp3** Båndvognen har et rullende bånd, der kører kufferterne op i flyets mave.
+* **voice/lexicon/damplokomotiv.mp3** Damplokomotivet brænder kul og laver damp, der får hjulene til at dreje.
+* **voice/lexicon/intercitytog.mp3** Intercitytoget kører hurtigt mellem de store byer.
+* **voice/lexicon/metro.mp3** Metroen kører mest under jorden, og mange metrotog kører helt uden fører.
+* **voice/lexicon/godstog.mp3** Godstoget trækker mange vogne med varer i stedet for passagerer.
+* **voice/lexicon/diesellokomotiv.mp3** Diesellokomotivet har en stor motor og kan trække tunge vogne.
+* **voice/lexicon/s_tog.mp3** S-toget kører ofte og stopper på mange små stationer.
+* **voice/lexicon/letbane.mp3** Letbanen kører på skinner midt i byen og får strøm fra en ledning over sig.
+* **voice/lexicon/draesine.mp3** Dræsinen er en lille vogn på skinner, som man selv pumper eller træder frem.
+* **voice/lexicon/skinnegraver.mp3** Skinnegraveren har både hjul og små skinnehjul, så den kan køre på vejen og på sporet.
+* **voice/lexicon/robaad.mp3** I robåden sidder man med ryggen fremad og trækker årerne gennem vandet.
+* **voice/lexicon/motorbaad.mp3** Motorbåden har en motor bagpå og kan sejle så hurtigt, at det sprøjter.
+* **voice/lexicon/tankskib.mp3** Tankskibet har store tanke inde i skroget og sejler olie og brændstof over havet.
+* **voice/lexicon/krydstogtskib.mp3** Krydstogtskibet er som et flydende hotel med pool, restauranter og tusindvis af gæster.
+* **voice/lexicon/sejlskib.mp3** Sejlskibet har tre høje master og mange sejl. Sådan så skibene ud i gamle dage.
+* **voice/lexicon/kajak.mp3** I kajakken sidder man helt nede i båden og padler med en pagaj, der har blad i begge ender.
+* **voice/lexicon/jolle.mp3** Jollen er en lille sejlbåd til én person. Mange børn lærer at sejle i en jolle.
+* **voice/lexicon/katamaran.mp3** Katamaranen har to smalle skrog ved siden af hinanden, så den ligger meget roligt.
+* **voice/lexicon/gummibaad.mp3** Gummibåden er fyldt med luft, så den bliver oven på vandet.
+* **voice/lexicon/vandscooter.mp3** På vandscooteren sidder man som på en motorcykel og kører hen over vandet.
+* **voice/lexicon/luftpudebaad.mp3** Luftpudebåden svæver på en pude af luft og kan køre både på vand og på land.
+* **voice/lexicon/isbryder.mp3** Isbryderen har en tyk og stærk bov, der knuser isen, så andre skibe kan komme igennem.
+* **voice/lexicon/hjuldamper.mp3** Hjuldamperen har store hjul med skovle på siden, der drejer rundt og skubber den frem.
+* **voice/lexicon/sandsuger.mp3** Sandsugeren suger sand op fra havbunden gennem et langt rør.
+* **voice/lexicon/vindmoelleskib.mp3** Vindmølleskibet stiller sig op på lange ben på havbunden og bygger vindmøller ude på havet.
+* **voice/lexicon/kampvogn.mp3** Kampvognen kører på brede larvefødder og har tykke plader af stål, der beskytter dem, der sidder indeni.
+* **voice/lexicon/jagerfly.mp3** Jagerflyet er så hurtigt, at det kan flyve hurtigere end lyden.
+* **voice/lexicon/transportfly.mp3** Transportflyet har en stor klap bagi, så biler og lastbiler kan køre lige ind i flyet.
+* **voice/lexicon/militaerhelikopter.mp3** Den store militærhelikopter har to propeller og kan løfte en bil i et reb under sig.
+* **voice/lexicon/militaerlastbil.mp3** Militærlastbilen har store hjul og kan køre gennem mudder og dybe vandpytter.
+* **voice/lexicon/mandskabsvogn.mp3** Den pansrede mandskabsvogn har otte hjul og kører soldater sikkert frem bag tykke plader.
+* **voice/lexicon/minerydder.mp3** Minerydderen har en tromle med kæder foran, der slår på jorden og gør vejen sikker.
+* **voice/lexicon/bjaergningskampvogn.mp3** Bjærgningskampvognen har en kran og et stærkt spil og trækker andre køretøjer fri, når de sidder fast.
+* **voice/lexicon/brolaegger.mp3** Brolæggeren har en sammenfoldet bro på ryggen og kan lægge den ud over en å på få minutter.
+* **voice/lexicon/terraenbil.mp3** Terrænbilen er lille og stærk og kan køre, hvor der ingen vej er.
+* **voice/lexicon/radarfly.mp3** Radarflyet har en stor rund skive på ryggen, der drejer rundt og holder øje med himlen langt væk.
+* **voice/lexicon/tankfly.mp3** Tankflyet kan fylde brændstof på andre fly, mens de flyver.
+* **voice/lexicon/fregat.mp3** Fregatten er et stort gråt skib med radar på masten og plads til en helikopter bagpå.
+* **voice/lexicon/ubaad.mp3** Ubåden kan dykke ned og sejle under vandet i mange dage.
+* **voice/lexicon/militaerambulance.mp3** Militærambulancen har panser og kører syge og sårede hurtigt hen til en læge.
 
 ## English
 
@@ -543,8 +543,8 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **en/voice/categories/havnen.mp3** The harbour.
 * **en/voice/categories/lufthavnen.mp3** The airport.
 * **en/voice/categories/skinner.mp3** On the rails.
-* **en/voice/categories/baade.mp3** Boats. (MANGLER)
-* **en/voice/categories/forsvaret.mp3** The military. (MANGLER)
+* **en/voice/categories/baade.mp3** Boats.
+* **en/voice/categories/forsvaret.mp3** The military.
 * **en/voice/questions/find_gravko.mp3** Find the excavator.
 * **en/voice/questions/find_taarnkran.mp3** Find the tower crane.
 * **en/voice/questions/find_betonbil.mp3** Find the cement mixer.
@@ -580,8 +580,8 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **en/voice/questions/find_politimotorcykel.mp3** Find the police motorbike.
 * **en/voice/questions/find_kranbil.mp3** Find the recovery truck.
 * **en/voice/questions/find_redningshelikopter.mp3** Find the rescue helicopter.
-* **en/voice/questions/find_redningsbaad.mp3** Find the lifeboat. (MANGLER)
-* **en/voice/questions/find_akutlaegebil.mp3** Find the emergency doctor car. (MANGLER)
+* **en/voice/questions/find_redningsbaad.mp3** Find the lifeboat.
+* **en/voice/questions/find_akutlaegebil.mp3** Find the emergency doctor car.
 * **en/voice/questions/find_traktor.mp3** Find the tractor.
 * **en/voice/questions/find_mejetaersker.mp3** Find the combine harvester.
 * **en/voice/questions/find_gyllevogn.mp3** Find the slurry tanker.
@@ -595,77 +595,77 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **en/voice/questions/find_fodervogn.mp3** Find the feed mixer wagon.
 * **en/voice/questions/find_kartoffeloptager.mp3** Find the potato harvester.
 * **en/voice/questions/find_malkerobot.mp3** Find the milking robot.
-* **en/voice/questions/find_hammer.mp3** Find the hammer. (MANGLER)
-* **en/voice/questions/find_skruetraekker.mp3** Find the screwdriver. (MANGLER)
-* **en/voice/questions/find_tang.mp3** Find the pliers. (MANGLER)
-* **en/voice/questions/find_haandsav.mp3** Find the handsaw. (MANGLER)
-* **en/voice/questions/find_tommestok.mp3** Find the folding rule. (MANGLER)
-* **en/voice/questions/find_boremaskine.mp3** Find the drill. (MANGLER)
-* **en/voice/questions/find_skruemaskine.mp3** Find the cordless screwdriver. (MANGLER)
-* **en/voice/questions/find_vinkelsliber.mp3** Find the angle grinder. (MANGLER)
-* **en/voice/questions/find_stiksav.mp3** Find the jigsaw. (MANGLER)
-* **en/voice/questions/find_rundsav.mp3** Find the circular saw. (MANGLER)
-* **en/voice/questions/find_vaterpas.mp3** Find the spirit level. (MANGLER)
-* **en/voice/questions/find_skruenoegle.mp3** Find the spanner. (MANGLER)
-* **en/voice/questions/find_containerskib.mp3** Find the container ship. (MANGLER)
-* **en/voice/questions/find_faerge.mp3** Find the ferry. (MANGLER)
-* **en/voice/questions/find_sejlbaad.mp3** Find the sailing boat. (MANGLER)
-* **en/voice/questions/find_fiskekutter.mp3** Find the fishing boat. (MANGLER)
-* **en/voice/questions/find_slaebebaad.mp3** Find the tugboat. (MANGLER)
-* **en/voice/questions/find_containerkran.mp3** Find the container crane. (MANGLER)
-* **en/voice/questions/find_straddle_carrier.mp3** Find the straddle carrier. (MANGLER)
-* **en/voice/questions/find_reachstacker.mp3** Find the reach stacker. (MANGLER)
-* **en/voice/questions/find_gaffeltruck.mp3** Find the forklift. (MANGLER)
-* **en/voice/questions/find_fly.mp3** Find the aeroplane. (MANGLER)
-* **en/voice/questions/find_helikopter.mp3** Find the helicopter. (MANGLER)
-* **en/voice/questions/find_lufthavnsbrandbil.mp3** Find the airport fire engine. (MANGLER)
-* **en/voice/questions/find_bagagetog.mp3** Find the baggage train. (MANGLER)
-* **en/voice/questions/find_flyslaeber.mp3** Find the pushback tug. (MANGLER)
-* **en/voice/questions/find_trappebil.mp3** Find the stair truck. (MANGLER)
-* **en/voice/questions/find_cateringbil.mp3** Find the catering truck. (MANGLER)
-* **en/voice/questions/find_tankbil.mp3** Find the fuel tanker. (MANGLER)
-* **en/voice/questions/find_afisningsbil.mp3** Find the de-icing truck. (MANGLER)
-* **en/voice/questions/find_lufthavnsbus.mp3** Find the apron bus. (MANGLER)
-* **en/voice/questions/find_baandvogn.mp3** Find the belt loader. (MANGLER)
-* **en/voice/questions/find_damplokomotiv.mp3** Find the steam locomotive. (MANGLER)
-* **en/voice/questions/find_intercitytog.mp3** Find the intercity train. (MANGLER)
-* **en/voice/questions/find_metro.mp3** Find the metro train. (MANGLER)
-* **en/voice/questions/find_godstog.mp3** Find the goods train. (MANGLER)
-* **en/voice/questions/find_diesellokomotiv.mp3** Find the diesel locomotive. (MANGLER)
-* **en/voice/questions/find_s_tog.mp3** Find the suburban train. (MANGLER)
-* **en/voice/questions/find_letbane.mp3** Find the tram. (MANGLER)
-* **en/voice/questions/find_draesine.mp3** Find the draisine. (MANGLER)
-* **en/voice/questions/find_skinnegraver.mp3** Find the road-rail excavator. (MANGLER)
-* **en/voice/questions/find_robaad.mp3** Find the rowing boat. (MANGLER)
-* **en/voice/questions/find_motorbaad.mp3** Find the motorboat. (MANGLER)
-* **en/voice/questions/find_tankskib.mp3** Find the tanker. (MANGLER)
-* **en/voice/questions/find_krydstogtskib.mp3** Find the cruise ship. (MANGLER)
-* **en/voice/questions/find_sejlskib.mp3** Find the tall ship. (MANGLER)
-* **en/voice/questions/find_kajak.mp3** Find the kayak. (MANGLER)
-* **en/voice/questions/find_jolle.mp3** Find the dinghy. (MANGLER)
-* **en/voice/questions/find_katamaran.mp3** Find the catamaran. (MANGLER)
-* **en/voice/questions/find_gummibaad.mp3** Find the inflatable boat. (MANGLER)
-* **en/voice/questions/find_vandscooter.mp3** Find the water scooter. (MANGLER)
-* **en/voice/questions/find_luftpudebaad.mp3** Find the hovercraft. (MANGLER)
-* **en/voice/questions/find_isbryder.mp3** Find the icebreaker. (MANGLER)
-* **en/voice/questions/find_hjuldamper.mp3** Find the paddle steamer. (MANGLER)
-* **en/voice/questions/find_sandsuger.mp3** Find the dredger. (MANGLER)
-* **en/voice/questions/find_vindmoelleskib.mp3** Find the wind turbine ship. (MANGLER)
-* **en/voice/questions/find_kampvogn.mp3** Find the tank. (MANGLER)
-* **en/voice/questions/find_jagerfly.mp3** Find the fighter jet. (MANGLER)
-* **en/voice/questions/find_transportfly.mp3** Find the transport plane. (MANGLER)
-* **en/voice/questions/find_militaerhelikopter.mp3** Find the transport helicopter. (MANGLER)
-* **en/voice/questions/find_militaerlastbil.mp3** Find the army truck. (MANGLER)
-* **en/voice/questions/find_mandskabsvogn.mp3** Find the armoured personnel carrier. (MANGLER)
-* **en/voice/questions/find_minerydder.mp3** Find the mine clearer. (MANGLER)
-* **en/voice/questions/find_bjaergningskampvogn.mp3** Find the recovery tank. (MANGLER)
-* **en/voice/questions/find_brolaegger.mp3** Find the bridge layer. (MANGLER)
-* **en/voice/questions/find_terraenbil.mp3** Find the army off-roader. (MANGLER)
-* **en/voice/questions/find_radarfly.mp3** Find the radar plane. (MANGLER)
-* **en/voice/questions/find_tankfly.mp3** Find the tanker plane. (MANGLER)
-* **en/voice/questions/find_fregat.mp3** Find the frigate. (MANGLER)
-* **en/voice/questions/find_ubaad.mp3** Find the submarine. (MANGLER)
-* **en/voice/questions/find_militaerambulance.mp3** Find the army ambulance. (MANGLER)
+* **en/voice/questions/find_hammer.mp3** Find the hammer.
+* **en/voice/questions/find_skruetraekker.mp3** Find the screwdriver.
+* **en/voice/questions/find_tang.mp3** Find the pliers.
+* **en/voice/questions/find_haandsav.mp3** Find the handsaw.
+* **en/voice/questions/find_tommestok.mp3** Find the folding rule.
+* **en/voice/questions/find_boremaskine.mp3** Find the drill.
+* **en/voice/questions/find_skruemaskine.mp3** Find the cordless screwdriver.
+* **en/voice/questions/find_vinkelsliber.mp3** Find the angle grinder.
+* **en/voice/questions/find_stiksav.mp3** Find the jigsaw.
+* **en/voice/questions/find_rundsav.mp3** Find the circular saw.
+* **en/voice/questions/find_vaterpas.mp3** Find the spirit level.
+* **en/voice/questions/find_skruenoegle.mp3** Find the spanner.
+* **en/voice/questions/find_containerskib.mp3** Find the container ship.
+* **en/voice/questions/find_faerge.mp3** Find the ferry.
+* **en/voice/questions/find_sejlbaad.mp3** Find the sailing boat.
+* **en/voice/questions/find_fiskekutter.mp3** Find the fishing boat.
+* **en/voice/questions/find_slaebebaad.mp3** Find the tugboat.
+* **en/voice/questions/find_containerkran.mp3** Find the container crane.
+* **en/voice/questions/find_straddle_carrier.mp3** Find the straddle carrier.
+* **en/voice/questions/find_reachstacker.mp3** Find the reach stacker.
+* **en/voice/questions/find_gaffeltruck.mp3** Find the forklift.
+* **en/voice/questions/find_fly.mp3** Find the aeroplane.
+* **en/voice/questions/find_helikopter.mp3** Find the helicopter.
+* **en/voice/questions/find_lufthavnsbrandbil.mp3** Find the airport fire engine.
+* **en/voice/questions/find_bagagetog.mp3** Find the baggage train.
+* **en/voice/questions/find_flyslaeber.mp3** Find the pushback tug.
+* **en/voice/questions/find_trappebil.mp3** Find the stair truck.
+* **en/voice/questions/find_cateringbil.mp3** Find the catering truck.
+* **en/voice/questions/find_tankbil.mp3** Find the fuel tanker.
+* **en/voice/questions/find_afisningsbil.mp3** Find the de-icing truck.
+* **en/voice/questions/find_lufthavnsbus.mp3** Find the apron bus.
+* **en/voice/questions/find_baandvogn.mp3** Find the belt loader.
+* **en/voice/questions/find_damplokomotiv.mp3** Find the steam locomotive.
+* **en/voice/questions/find_intercitytog.mp3** Find the intercity train.
+* **en/voice/questions/find_metro.mp3** Find the metro train.
+* **en/voice/questions/find_godstog.mp3** Find the goods train.
+* **en/voice/questions/find_diesellokomotiv.mp3** Find the diesel locomotive.
+* **en/voice/questions/find_s_tog.mp3** Find the suburban train.
+* **en/voice/questions/find_letbane.mp3** Find the tram.
+* **en/voice/questions/find_draesine.mp3** Find the draisine.
+* **en/voice/questions/find_skinnegraver.mp3** Find the road-rail excavator.
+* **en/voice/questions/find_robaad.mp3** Find the rowing boat.
+* **en/voice/questions/find_motorbaad.mp3** Find the motorboat.
+* **en/voice/questions/find_tankskib.mp3** Find the tanker.
+* **en/voice/questions/find_krydstogtskib.mp3** Find the cruise ship.
+* **en/voice/questions/find_sejlskib.mp3** Find the tall ship.
+* **en/voice/questions/find_kajak.mp3** Find the kayak.
+* **en/voice/questions/find_jolle.mp3** Find the dinghy.
+* **en/voice/questions/find_katamaran.mp3** Find the catamaran.
+* **en/voice/questions/find_gummibaad.mp3** Find the inflatable boat.
+* **en/voice/questions/find_vandscooter.mp3** Find the water scooter.
+* **en/voice/questions/find_luftpudebaad.mp3** Find the hovercraft.
+* **en/voice/questions/find_isbryder.mp3** Find the icebreaker.
+* **en/voice/questions/find_hjuldamper.mp3** Find the paddle steamer.
+* **en/voice/questions/find_sandsuger.mp3** Find the dredger.
+* **en/voice/questions/find_vindmoelleskib.mp3** Find the wind turbine ship.
+* **en/voice/questions/find_kampvogn.mp3** Find the tank.
+* **en/voice/questions/find_jagerfly.mp3** Find the fighter jet.
+* **en/voice/questions/find_transportfly.mp3** Find the transport plane.
+* **en/voice/questions/find_militaerhelikopter.mp3** Find the transport helicopter.
+* **en/voice/questions/find_militaerlastbil.mp3** Find the army truck.
+* **en/voice/questions/find_mandskabsvogn.mp3** Find the armoured personnel carrier.
+* **en/voice/questions/find_minerydder.mp3** Find the mine clearer.
+* **en/voice/questions/find_bjaergningskampvogn.mp3** Find the recovery tank.
+* **en/voice/questions/find_brolaegger.mp3** Find the bridge layer.
+* **en/voice/questions/find_terraenbil.mp3** Find the army off-roader.
+* **en/voice/questions/find_radarfly.mp3** Find the radar plane.
+* **en/voice/questions/find_tankfly.mp3** Find the tanker plane.
+* **en/voice/questions/find_fregat.mp3** Find the frigate.
+* **en/voice/questions/find_ubaad.mp3** Find the submarine.
+* **en/voice/questions/find_militaerambulance.mp3** Find the army ambulance.
 * **en/voice/correct/correct_gravko.mp3** Yes, that's right! It's an excavator.
 * **en/voice/correct/correct_taarnkran.mp3** Yes, that's right! It's a tower crane.
 * **en/voice/correct/correct_betonbil.mp3** Yes, that's right! It's a cement mixer.
@@ -701,8 +701,8 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **en/voice/correct/correct_politimotorcykel.mp3** Yes, that's right! It's a police motorbike.
 * **en/voice/correct/correct_kranbil.mp3** Yes, that's right! It's a recovery truck.
 * **en/voice/correct/correct_redningshelikopter.mp3** Yes, that's right! It's a rescue helicopter.
-* **en/voice/correct/correct_redningsbaad.mp3** Yes, that's right! It's a lifeboat. (MANGLER)
-* **en/voice/correct/correct_akutlaegebil.mp3** Yes, that's right! It's an emergency doctor car. (MANGLER)
+* **en/voice/correct/correct_redningsbaad.mp3** Yes, that's right! It's a lifeboat.
+* **en/voice/correct/correct_akutlaegebil.mp3** Yes, that's right! It's an emergency doctor car.
 * **en/voice/correct/correct_traktor.mp3** Yes, that's right! It's a tractor.
 * **en/voice/correct/correct_mejetaersker.mp3** Yes, that's right! It's a combine harvester.
 * **en/voice/correct/correct_gyllevogn.mp3** Yes, that's right! It's a slurry tanker.
@@ -716,77 +716,77 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **en/voice/correct/correct_fodervogn.mp3** Yes, that's right! It's a feed mixer wagon.
 * **en/voice/correct/correct_kartoffeloptager.mp3** Yes, that's right! It's a potato harvester.
 * **en/voice/correct/correct_malkerobot.mp3** Yes, that's right! It's a milking robot.
-* **en/voice/correct/correct_hammer.mp3** Yes, that's right! It's a hammer. (MANGLER)
-* **en/voice/correct/correct_skruetraekker.mp3** Yes, that's right! It's a screwdriver. (MANGLER)
-* **en/voice/correct/correct_tang.mp3** Yes, that's right! It's a pair of pliers. (MANGLER)
-* **en/voice/correct/correct_haandsav.mp3** Yes, that's right! It's a handsaw. (MANGLER)
-* **en/voice/correct/correct_tommestok.mp3** Yes, that's right! It's a folding rule. (MANGLER)
-* **en/voice/correct/correct_boremaskine.mp3** Yes, that's right! It's a drill. (MANGLER)
-* **en/voice/correct/correct_skruemaskine.mp3** Yes, that's right! It's a cordless screwdriver. (MANGLER)
-* **en/voice/correct/correct_vinkelsliber.mp3** Yes, that's right! It's an angle grinder. (MANGLER)
-* **en/voice/correct/correct_stiksav.mp3** Yes, that's right! It's a jigsaw. (MANGLER)
-* **en/voice/correct/correct_rundsav.mp3** Yes, that's right! It's a circular saw. (MANGLER)
-* **en/voice/correct/correct_vaterpas.mp3** Yes, that's right! It's a spirit level. (MANGLER)
-* **en/voice/correct/correct_skruenoegle.mp3** Yes, that's right! It's a spanner. (MANGLER)
-* **en/voice/correct/correct_containerskib.mp3** Yes, that's right! It's a container ship. (MANGLER)
-* **en/voice/correct/correct_faerge.mp3** Yes, that's right! It's a ferry. (MANGLER)
-* **en/voice/correct/correct_sejlbaad.mp3** Yes, that's right! It's a sailing boat. (MANGLER)
-* **en/voice/correct/correct_fiskekutter.mp3** Yes, that's right! It's a fishing boat. (MANGLER)
-* **en/voice/correct/correct_slaebebaad.mp3** Yes, that's right! It's a tugboat. (MANGLER)
-* **en/voice/correct/correct_containerkran.mp3** Yes, that's right! It's a container crane. (MANGLER)
-* **en/voice/correct/correct_straddle_carrier.mp3** Yes, that's right! It's a straddle carrier. (MANGLER)
-* **en/voice/correct/correct_reachstacker.mp3** Yes, that's right! It's a reach stacker. (MANGLER)
-* **en/voice/correct/correct_gaffeltruck.mp3** Yes, that's right! It's a forklift. (MANGLER)
-* **en/voice/correct/correct_fly.mp3** Yes, that's right! It's an aeroplane. (MANGLER)
-* **en/voice/correct/correct_helikopter.mp3** Yes, that's right! It's a helicopter. (MANGLER)
-* **en/voice/correct/correct_lufthavnsbrandbil.mp3** Yes, that's right! It's an airport fire engine. (MANGLER)
-* **en/voice/correct/correct_bagagetog.mp3** Yes, that's right! It's a baggage train. (MANGLER)
-* **en/voice/correct/correct_flyslaeber.mp3** Yes, that's right! It's a pushback tug. (MANGLER)
-* **en/voice/correct/correct_trappebil.mp3** Yes, that's right! It's a stair truck. (MANGLER)
-* **en/voice/correct/correct_cateringbil.mp3** Yes, that's right! It's a catering truck. (MANGLER)
-* **en/voice/correct/correct_tankbil.mp3** Yes, that's right! It's a fuel tanker. (MANGLER)
-* **en/voice/correct/correct_afisningsbil.mp3** Yes, that's right! It's a de-icing truck. (MANGLER)
-* **en/voice/correct/correct_lufthavnsbus.mp3** Yes, that's right! It's an apron bus. (MANGLER)
-* **en/voice/correct/correct_baandvogn.mp3** Yes, that's right! It's a belt loader. (MANGLER)
-* **en/voice/correct/correct_damplokomotiv.mp3** Yes, that's right! It's a steam locomotive. (MANGLER)
-* **en/voice/correct/correct_intercitytog.mp3** Yes, that's right! It's an intercity train. (MANGLER)
-* **en/voice/correct/correct_metro.mp3** Yes, that's right! It's a metro train. (MANGLER)
-* **en/voice/correct/correct_godstog.mp3** Yes, that's right! It's a goods train. (MANGLER)
-* **en/voice/correct/correct_diesellokomotiv.mp3** Yes, that's right! It's a diesel locomotive. (MANGLER)
-* **en/voice/correct/correct_s_tog.mp3** Yes, that's right! It's a suburban train. (MANGLER)
-* **en/voice/correct/correct_letbane.mp3** Yes, that's right! It's a tram. (MANGLER)
-* **en/voice/correct/correct_draesine.mp3** Yes, that's right! It's a draisine. (MANGLER)
-* **en/voice/correct/correct_skinnegraver.mp3** Yes, that's right! It's a road-rail excavator. (MANGLER)
-* **en/voice/correct/correct_robaad.mp3** Yes, that's right! It's a rowing boat. (MANGLER)
-* **en/voice/correct/correct_motorbaad.mp3** Yes, that's right! It's a motorboat. (MANGLER)
-* **en/voice/correct/correct_tankskib.mp3** Yes, that's right! It's a tanker. (MANGLER)
-* **en/voice/correct/correct_krydstogtskib.mp3** Yes, that's right! It's a cruise ship. (MANGLER)
-* **en/voice/correct/correct_sejlskib.mp3** Yes, that's right! It's a tall ship. (MANGLER)
-* **en/voice/correct/correct_kajak.mp3** Yes, that's right! It's a kayak. (MANGLER)
-* **en/voice/correct/correct_jolle.mp3** Yes, that's right! It's a dinghy. (MANGLER)
-* **en/voice/correct/correct_katamaran.mp3** Yes, that's right! It's a catamaran. (MANGLER)
-* **en/voice/correct/correct_gummibaad.mp3** Yes, that's right! It's an inflatable boat. (MANGLER)
-* **en/voice/correct/correct_vandscooter.mp3** Yes, that's right! It's a water scooter. (MANGLER)
-* **en/voice/correct/correct_luftpudebaad.mp3** Yes, that's right! It's a hovercraft. (MANGLER)
-* **en/voice/correct/correct_isbryder.mp3** Yes, that's right! It's an icebreaker. (MANGLER)
-* **en/voice/correct/correct_hjuldamper.mp3** Yes, that's right! It's a paddle steamer. (MANGLER)
-* **en/voice/correct/correct_sandsuger.mp3** Yes, that's right! It's a dredger. (MANGLER)
-* **en/voice/correct/correct_vindmoelleskib.mp3** Yes, that's right! It's a wind turbine ship. (MANGLER)
-* **en/voice/correct/correct_kampvogn.mp3** Yes, that's right! It's a tank. (MANGLER)
-* **en/voice/correct/correct_jagerfly.mp3** Yes, that's right! It's a fighter jet. (MANGLER)
-* **en/voice/correct/correct_transportfly.mp3** Yes, that's right! It's a transport plane. (MANGLER)
-* **en/voice/correct/correct_militaerhelikopter.mp3** Yes, that's right! It's a transport helicopter. (MANGLER)
-* **en/voice/correct/correct_militaerlastbil.mp3** Yes, that's right! It's an army truck. (MANGLER)
-* **en/voice/correct/correct_mandskabsvogn.mp3** Yes, that's right! It's an armoured personnel carrier. (MANGLER)
-* **en/voice/correct/correct_minerydder.mp3** Yes, that's right! It's a mine clearer. (MANGLER)
-* **en/voice/correct/correct_bjaergningskampvogn.mp3** Yes, that's right! It's a recovery tank. (MANGLER)
-* **en/voice/correct/correct_brolaegger.mp3** Yes, that's right! It's a bridge layer. (MANGLER)
-* **en/voice/correct/correct_terraenbil.mp3** Yes, that's right! It's an army off-roader. (MANGLER)
-* **en/voice/correct/correct_radarfly.mp3** Yes, that's right! It's a radar plane. (MANGLER)
-* **en/voice/correct/correct_tankfly.mp3** Yes, that's right! It's a tanker plane. (MANGLER)
-* **en/voice/correct/correct_fregat.mp3** Yes, that's right! It's a frigate. (MANGLER)
-* **en/voice/correct/correct_ubaad.mp3** Yes, that's right! It's a submarine. (MANGLER)
-* **en/voice/correct/correct_militaerambulance.mp3** Yes, that's right! It's an army ambulance. (MANGLER)
+* **en/voice/correct/correct_hammer.mp3** Yes, that's right! It's a hammer.
+* **en/voice/correct/correct_skruetraekker.mp3** Yes, that's right! It's a screwdriver.
+* **en/voice/correct/correct_tang.mp3** Yes, that's right! It's a pair of pliers.
+* **en/voice/correct/correct_haandsav.mp3** Yes, that's right! It's a handsaw.
+* **en/voice/correct/correct_tommestok.mp3** Yes, that's right! It's a folding rule.
+* **en/voice/correct/correct_boremaskine.mp3** Yes, that's right! It's a drill.
+* **en/voice/correct/correct_skruemaskine.mp3** Yes, that's right! It's a cordless screwdriver.
+* **en/voice/correct/correct_vinkelsliber.mp3** Yes, that's right! It's an angle grinder.
+* **en/voice/correct/correct_stiksav.mp3** Yes, that's right! It's a jigsaw.
+* **en/voice/correct/correct_rundsav.mp3** Yes, that's right! It's a circular saw.
+* **en/voice/correct/correct_vaterpas.mp3** Yes, that's right! It's a spirit level.
+* **en/voice/correct/correct_skruenoegle.mp3** Yes, that's right! It's a spanner.
+* **en/voice/correct/correct_containerskib.mp3** Yes, that's right! It's a container ship.
+* **en/voice/correct/correct_faerge.mp3** Yes, that's right! It's a ferry.
+* **en/voice/correct/correct_sejlbaad.mp3** Yes, that's right! It's a sailing boat.
+* **en/voice/correct/correct_fiskekutter.mp3** Yes, that's right! It's a fishing boat.
+* **en/voice/correct/correct_slaebebaad.mp3** Yes, that's right! It's a tugboat.
+* **en/voice/correct/correct_containerkran.mp3** Yes, that's right! It's a container crane.
+* **en/voice/correct/correct_straddle_carrier.mp3** Yes, that's right! It's a straddle carrier.
+* **en/voice/correct/correct_reachstacker.mp3** Yes, that's right! It's a reach stacker.
+* **en/voice/correct/correct_gaffeltruck.mp3** Yes, that's right! It's a forklift.
+* **en/voice/correct/correct_fly.mp3** Yes, that's right! It's an aeroplane.
+* **en/voice/correct/correct_helikopter.mp3** Yes, that's right! It's a helicopter.
+* **en/voice/correct/correct_lufthavnsbrandbil.mp3** Yes, that's right! It's an airport fire engine.
+* **en/voice/correct/correct_bagagetog.mp3** Yes, that's right! It's a baggage train.
+* **en/voice/correct/correct_flyslaeber.mp3** Yes, that's right! It's a pushback tug.
+* **en/voice/correct/correct_trappebil.mp3** Yes, that's right! It's a stair truck.
+* **en/voice/correct/correct_cateringbil.mp3** Yes, that's right! It's a catering truck.
+* **en/voice/correct/correct_tankbil.mp3** Yes, that's right! It's a fuel tanker.
+* **en/voice/correct/correct_afisningsbil.mp3** Yes, that's right! It's a de-icing truck.
+* **en/voice/correct/correct_lufthavnsbus.mp3** Yes, that's right! It's an apron bus.
+* **en/voice/correct/correct_baandvogn.mp3** Yes, that's right! It's a belt loader.
+* **en/voice/correct/correct_damplokomotiv.mp3** Yes, that's right! It's a steam locomotive.
+* **en/voice/correct/correct_intercitytog.mp3** Yes, that's right! It's an intercity train.
+* **en/voice/correct/correct_metro.mp3** Yes, that's right! It's a metro train.
+* **en/voice/correct/correct_godstog.mp3** Yes, that's right! It's a goods train.
+* **en/voice/correct/correct_diesellokomotiv.mp3** Yes, that's right! It's a diesel locomotive.
+* **en/voice/correct/correct_s_tog.mp3** Yes, that's right! It's a suburban train.
+* **en/voice/correct/correct_letbane.mp3** Yes, that's right! It's a tram.
+* **en/voice/correct/correct_draesine.mp3** Yes, that's right! It's a draisine.
+* **en/voice/correct/correct_skinnegraver.mp3** Yes, that's right! It's a road-rail excavator.
+* **en/voice/correct/correct_robaad.mp3** Yes, that's right! It's a rowing boat.
+* **en/voice/correct/correct_motorbaad.mp3** Yes, that's right! It's a motorboat.
+* **en/voice/correct/correct_tankskib.mp3** Yes, that's right! It's a tanker.
+* **en/voice/correct/correct_krydstogtskib.mp3** Yes, that's right! It's a cruise ship.
+* **en/voice/correct/correct_sejlskib.mp3** Yes, that's right! It's a tall ship.
+* **en/voice/correct/correct_kajak.mp3** Yes, that's right! It's a kayak.
+* **en/voice/correct/correct_jolle.mp3** Yes, that's right! It's a dinghy.
+* **en/voice/correct/correct_katamaran.mp3** Yes, that's right! It's a catamaran.
+* **en/voice/correct/correct_gummibaad.mp3** Yes, that's right! It's an inflatable boat.
+* **en/voice/correct/correct_vandscooter.mp3** Yes, that's right! It's a water scooter.
+* **en/voice/correct/correct_luftpudebaad.mp3** Yes, that's right! It's a hovercraft.
+* **en/voice/correct/correct_isbryder.mp3** Yes, that's right! It's an icebreaker.
+* **en/voice/correct/correct_hjuldamper.mp3** Yes, that's right! It's a paddle steamer.
+* **en/voice/correct/correct_sandsuger.mp3** Yes, that's right! It's a dredger.
+* **en/voice/correct/correct_vindmoelleskib.mp3** Yes, that's right! It's a wind turbine ship.
+* **en/voice/correct/correct_kampvogn.mp3** Yes, that's right! It's a tank.
+* **en/voice/correct/correct_jagerfly.mp3** Yes, that's right! It's a fighter jet.
+* **en/voice/correct/correct_transportfly.mp3** Yes, that's right! It's a transport plane.
+* **en/voice/correct/correct_militaerhelikopter.mp3** Yes, that's right! It's a transport helicopter.
+* **en/voice/correct/correct_militaerlastbil.mp3** Yes, that's right! It's an army truck.
+* **en/voice/correct/correct_mandskabsvogn.mp3** Yes, that's right! It's an armoured personnel carrier.
+* **en/voice/correct/correct_minerydder.mp3** Yes, that's right! It's a mine clearer.
+* **en/voice/correct/correct_bjaergningskampvogn.mp3** Yes, that's right! It's a recovery tank.
+* **en/voice/correct/correct_brolaegger.mp3** Yes, that's right! It's a bridge layer.
+* **en/voice/correct/correct_terraenbil.mp3** Yes, that's right! It's an army off-roader.
+* **en/voice/correct/correct_radarfly.mp3** Yes, that's right! It's a radar plane.
+* **en/voice/correct/correct_tankfly.mp3** Yes, that's right! It's a tanker plane.
+* **en/voice/correct/correct_fregat.mp3** Yes, that's right! It's a frigate.
+* **en/voice/correct/correct_ubaad.mp3** Yes, that's right! It's a submarine.
+* **en/voice/correct/correct_militaerambulance.mp3** Yes, that's right! It's an army ambulance.
 * **en/voice/names/gravko.mp3** Excavator.
 * **en/voice/names/taarnkran.mp3** Tower crane.
 * **en/voice/names/betonbil.mp3** Cement mixer.
@@ -822,8 +822,8 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **en/voice/names/politimotorcykel.mp3** Police motorbike.
 * **en/voice/names/kranbil.mp3** Recovery truck.
 * **en/voice/names/redningshelikopter.mp3** Rescue helicopter.
-* **en/voice/names/redningsbaad.mp3** Lifeboat. (MANGLER)
-* **en/voice/names/akutlaegebil.mp3** Emergency doctor car. (MANGLER)
+* **en/voice/names/redningsbaad.mp3** Lifeboat.
+* **en/voice/names/akutlaegebil.mp3** Emergency doctor car.
 * **en/voice/names/traktor.mp3** Tractor.
 * **en/voice/names/mejetaersker.mp3** Combine harvester.
 * **en/voice/names/gyllevogn.mp3** Slurry tanker.
@@ -837,77 +837,77 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **en/voice/names/fodervogn.mp3** Feed mixer wagon.
 * **en/voice/names/kartoffeloptager.mp3** Potato harvester.
 * **en/voice/names/malkerobot.mp3** Milking robot.
-* **en/voice/names/hammer.mp3** Hammer. (MANGLER)
-* **en/voice/names/skruetraekker.mp3** Screwdriver. (MANGLER)
-* **en/voice/names/tang.mp3** Pliers. (MANGLER)
-* **en/voice/names/haandsav.mp3** Handsaw. (MANGLER)
-* **en/voice/names/tommestok.mp3** Folding rule. (MANGLER)
-* **en/voice/names/boremaskine.mp3** Drill. (MANGLER)
-* **en/voice/names/skruemaskine.mp3** Cordless screwdriver. (MANGLER)
-* **en/voice/names/vinkelsliber.mp3** Angle grinder. (MANGLER)
-* **en/voice/names/stiksav.mp3** Jigsaw. (MANGLER)
-* **en/voice/names/rundsav.mp3** Circular saw. (MANGLER)
-* **en/voice/names/vaterpas.mp3** Spirit level. (MANGLER)
-* **en/voice/names/skruenoegle.mp3** Spanner. (MANGLER)
-* **en/voice/names/containerskib.mp3** Container ship. (MANGLER)
-* **en/voice/names/faerge.mp3** Ferry. (MANGLER)
-* **en/voice/names/sejlbaad.mp3** Sailing boat. (MANGLER)
-* **en/voice/names/fiskekutter.mp3** Fishing boat. (MANGLER)
-* **en/voice/names/slaebebaad.mp3** Tugboat. (MANGLER)
-* **en/voice/names/containerkran.mp3** Container crane. (MANGLER)
-* **en/voice/names/straddle_carrier.mp3** Straddle carrier. (MANGLER)
-* **en/voice/names/reachstacker.mp3** Reach stacker. (MANGLER)
-* **en/voice/names/gaffeltruck.mp3** Forklift. (MANGLER)
-* **en/voice/names/fly.mp3** Aeroplane. (MANGLER)
-* **en/voice/names/helikopter.mp3** Helicopter. (MANGLER)
-* **en/voice/names/lufthavnsbrandbil.mp3** Airport fire engine. (MANGLER)
-* **en/voice/names/bagagetog.mp3** Baggage train. (MANGLER)
-* **en/voice/names/flyslaeber.mp3** Pushback tug. (MANGLER)
-* **en/voice/names/trappebil.mp3** Stair truck. (MANGLER)
-* **en/voice/names/cateringbil.mp3** Catering truck. (MANGLER)
-* **en/voice/names/tankbil.mp3** Fuel tanker. (MANGLER)
-* **en/voice/names/afisningsbil.mp3** De-icing truck. (MANGLER)
-* **en/voice/names/lufthavnsbus.mp3** Apron bus. (MANGLER)
-* **en/voice/names/baandvogn.mp3** Belt loader. (MANGLER)
-* **en/voice/names/damplokomotiv.mp3** Steam locomotive. (MANGLER)
-* **en/voice/names/intercitytog.mp3** Intercity train. (MANGLER)
-* **en/voice/names/metro.mp3** Metro train. (MANGLER)
-* **en/voice/names/godstog.mp3** Goods train. (MANGLER)
-* **en/voice/names/diesellokomotiv.mp3** Diesel locomotive. (MANGLER)
-* **en/voice/names/s_tog.mp3** Suburban train. (MANGLER)
-* **en/voice/names/letbane.mp3** Tram. (MANGLER)
-* **en/voice/names/draesine.mp3** Draisine. (MANGLER)
-* **en/voice/names/skinnegraver.mp3** Road-rail excavator. (MANGLER)
-* **en/voice/names/robaad.mp3** Rowing boat. (MANGLER)
-* **en/voice/names/motorbaad.mp3** Motorboat. (MANGLER)
-* **en/voice/names/tankskib.mp3** Tanker. (MANGLER)
-* **en/voice/names/krydstogtskib.mp3** Cruise ship. (MANGLER)
-* **en/voice/names/sejlskib.mp3** Tall ship. (MANGLER)
-* **en/voice/names/kajak.mp3** Kayak. (MANGLER)
-* **en/voice/names/jolle.mp3** Dinghy. (MANGLER)
-* **en/voice/names/katamaran.mp3** Catamaran. (MANGLER)
-* **en/voice/names/gummibaad.mp3** Inflatable boat. (MANGLER)
-* **en/voice/names/vandscooter.mp3** Water scooter. (MANGLER)
-* **en/voice/names/luftpudebaad.mp3** Hovercraft. (MANGLER)
-* **en/voice/names/isbryder.mp3** Icebreaker. (MANGLER)
-* **en/voice/names/hjuldamper.mp3** Paddle steamer. (MANGLER)
-* **en/voice/names/sandsuger.mp3** Dredger. (MANGLER)
-* **en/voice/names/vindmoelleskib.mp3** Wind turbine ship. (MANGLER)
-* **en/voice/names/kampvogn.mp3** Tank. (MANGLER)
-* **en/voice/names/jagerfly.mp3** Fighter jet. (MANGLER)
-* **en/voice/names/transportfly.mp3** Transport plane. (MANGLER)
-* **en/voice/names/militaerhelikopter.mp3** Transport helicopter. (MANGLER)
-* **en/voice/names/militaerlastbil.mp3** Army truck. (MANGLER)
-* **en/voice/names/mandskabsvogn.mp3** Armoured personnel carrier. (MANGLER)
-* **en/voice/names/minerydder.mp3** Mine clearer. (MANGLER)
-* **en/voice/names/bjaergningskampvogn.mp3** Recovery tank. (MANGLER)
-* **en/voice/names/brolaegger.mp3** Bridge layer. (MANGLER)
-* **en/voice/names/terraenbil.mp3** Army off-roader. (MANGLER)
-* **en/voice/names/radarfly.mp3** Radar plane. (MANGLER)
-* **en/voice/names/tankfly.mp3** Tanker plane. (MANGLER)
-* **en/voice/names/fregat.mp3** Frigate. (MANGLER)
-* **en/voice/names/ubaad.mp3** Submarine. (MANGLER)
-* **en/voice/names/militaerambulance.mp3** Army ambulance. (MANGLER)
+* **en/voice/names/hammer.mp3** Hammer.
+* **en/voice/names/skruetraekker.mp3** Screwdriver.
+* **en/voice/names/tang.mp3** Pliers.
+* **en/voice/names/haandsav.mp3** Handsaw.
+* **en/voice/names/tommestok.mp3** Folding rule.
+* **en/voice/names/boremaskine.mp3** Drill.
+* **en/voice/names/skruemaskine.mp3** Cordless screwdriver.
+* **en/voice/names/vinkelsliber.mp3** Angle grinder.
+* **en/voice/names/stiksav.mp3** Jigsaw.
+* **en/voice/names/rundsav.mp3** Circular saw.
+* **en/voice/names/vaterpas.mp3** Spirit level.
+* **en/voice/names/skruenoegle.mp3** Spanner.
+* **en/voice/names/containerskib.mp3** Container ship.
+* **en/voice/names/faerge.mp3** Ferry.
+* **en/voice/names/sejlbaad.mp3** Sailing boat.
+* **en/voice/names/fiskekutter.mp3** Fishing boat.
+* **en/voice/names/slaebebaad.mp3** Tugboat.
+* **en/voice/names/containerkran.mp3** Container crane.
+* **en/voice/names/straddle_carrier.mp3** Straddle carrier.
+* **en/voice/names/reachstacker.mp3** Reach stacker.
+* **en/voice/names/gaffeltruck.mp3** Forklift.
+* **en/voice/names/fly.mp3** Aeroplane.
+* **en/voice/names/helikopter.mp3** Helicopter.
+* **en/voice/names/lufthavnsbrandbil.mp3** Airport fire engine.
+* **en/voice/names/bagagetog.mp3** Baggage train.
+* **en/voice/names/flyslaeber.mp3** Pushback tug.
+* **en/voice/names/trappebil.mp3** Stair truck.
+* **en/voice/names/cateringbil.mp3** Catering truck.
+* **en/voice/names/tankbil.mp3** Fuel tanker.
+* **en/voice/names/afisningsbil.mp3** De-icing truck.
+* **en/voice/names/lufthavnsbus.mp3** Apron bus.
+* **en/voice/names/baandvogn.mp3** Belt loader.
+* **en/voice/names/damplokomotiv.mp3** Steam locomotive.
+* **en/voice/names/intercitytog.mp3** Intercity train.
+* **en/voice/names/metro.mp3** Metro train.
+* **en/voice/names/godstog.mp3** Goods train.
+* **en/voice/names/diesellokomotiv.mp3** Diesel locomotive.
+* **en/voice/names/s_tog.mp3** Suburban train.
+* **en/voice/names/letbane.mp3** Tram.
+* **en/voice/names/draesine.mp3** Draisine.
+* **en/voice/names/skinnegraver.mp3** Road-rail excavator.
+* **en/voice/names/robaad.mp3** Rowing boat.
+* **en/voice/names/motorbaad.mp3** Motorboat.
+* **en/voice/names/tankskib.mp3** Tanker.
+* **en/voice/names/krydstogtskib.mp3** Cruise ship.
+* **en/voice/names/sejlskib.mp3** Tall ship.
+* **en/voice/names/kajak.mp3** Kayak.
+* **en/voice/names/jolle.mp3** Dinghy.
+* **en/voice/names/katamaran.mp3** Catamaran.
+* **en/voice/names/gummibaad.mp3** Inflatable boat.
+* **en/voice/names/vandscooter.mp3** Water scooter.
+* **en/voice/names/luftpudebaad.mp3** Hovercraft.
+* **en/voice/names/isbryder.mp3** Icebreaker.
+* **en/voice/names/hjuldamper.mp3** Paddle steamer.
+* **en/voice/names/sandsuger.mp3** Dredger.
+* **en/voice/names/vindmoelleskib.mp3** Wind turbine ship.
+* **en/voice/names/kampvogn.mp3** Tank.
+* **en/voice/names/jagerfly.mp3** Fighter jet.
+* **en/voice/names/transportfly.mp3** Transport plane.
+* **en/voice/names/militaerhelikopter.mp3** Transport helicopter.
+* **en/voice/names/militaerlastbil.mp3** Army truck.
+* **en/voice/names/mandskabsvogn.mp3** Armoured personnel carrier.
+* **en/voice/names/minerydder.mp3** Mine clearer.
+* **en/voice/names/bjaergningskampvogn.mp3** Recovery tank.
+* **en/voice/names/brolaegger.mp3** Bridge layer.
+* **en/voice/names/terraenbil.mp3** Army off-roader.
+* **en/voice/names/radarfly.mp3** Radar plane.
+* **en/voice/names/tankfly.mp3** Tanker plane.
+* **en/voice/names/fregat.mp3** Frigate.
+* **en/voice/names/ubaad.mp3** Submarine.
+* **en/voice/names/militaerambulance.mp3** Army ambulance.
 
 ## Deutsch
 
@@ -933,8 +933,8 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **de/voice/categories/havnen.mp3** Der Hafen.
 * **de/voice/categories/lufthavnen.mp3** Der Flughafen.
 * **de/voice/categories/skinner.mp3** Auf Schienen.
-* **de/voice/categories/baade.mp3** Boote. (MANGLER)
-* **de/voice/categories/forsvaret.mp3** Militär. (MANGLER)
+* **de/voice/categories/baade.mp3** Boote.
+* **de/voice/categories/forsvaret.mp3** Militär.
 * **de/voice/questions/find_gravko.mp3** Finde den Bagger.
 * **de/voice/questions/find_taarnkran.mp3** Finde den Baukran.
 * **de/voice/questions/find_betonbil.mp3** Finde den Betonmischer.
@@ -970,8 +970,8 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **de/voice/questions/find_politimotorcykel.mp3** Finde das Polizeimotorrad.
 * **de/voice/questions/find_kranbil.mp3** Finde den Abschleppwagen.
 * **de/voice/questions/find_redningshelikopter.mp3** Finde den Rettungshubschrauber.
-* **de/voice/questions/find_redningsbaad.mp3** Finde das Seenotrettungsboot. (MANGLER)
-* **de/voice/questions/find_akutlaegebil.mp3** Finde das Notarztauto. (MANGLER)
+* **de/voice/questions/find_redningsbaad.mp3** Finde das Seenotrettungsboot.
+* **de/voice/questions/find_akutlaegebil.mp3** Finde das Notarztauto.
 * **de/voice/questions/find_traktor.mp3** Finde den Traktor.
 * **de/voice/questions/find_mejetaersker.mp3** Finde den Mähdrescher.
 * **de/voice/questions/find_gyllevogn.mp3** Finde das Güllefass.
@@ -985,77 +985,77 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **de/voice/questions/find_fodervogn.mp3** Finde den Futtermischwagen.
 * **de/voice/questions/find_kartoffeloptager.mp3** Finde den Kartoffelroder.
 * **de/voice/questions/find_malkerobot.mp3** Finde den Melkroboter.
-* **de/voice/questions/find_hammer.mp3** Finde den Hammer. (MANGLER)
-* **de/voice/questions/find_skruetraekker.mp3** Finde den Schraubenzieher. (MANGLER)
-* **de/voice/questions/find_tang.mp3** Finde die Zange. (MANGLER)
-* **de/voice/questions/find_haandsav.mp3** Finde die Handsäge. (MANGLER)
-* **de/voice/questions/find_tommestok.mp3** Finde den Zollstock. (MANGLER)
-* **de/voice/questions/find_boremaskine.mp3** Finde die Bohrmaschine. (MANGLER)
-* **de/voice/questions/find_skruemaskine.mp3** Finde den Akkuschrauber. (MANGLER)
-* **de/voice/questions/find_vinkelsliber.mp3** Finde den Winkelschleifer. (MANGLER)
-* **de/voice/questions/find_stiksav.mp3** Finde die Stichsäge. (MANGLER)
-* **de/voice/questions/find_rundsav.mp3** Finde die Kreissäge. (MANGLER)
-* **de/voice/questions/find_vaterpas.mp3** Finde die Wasserwaage. (MANGLER)
-* **de/voice/questions/find_skruenoegle.mp3** Finde den Schraubenschlüssel. (MANGLER)
-* **de/voice/questions/find_containerskib.mp3** Finde das Containerschiff. (MANGLER)
-* **de/voice/questions/find_faerge.mp3** Finde die Fähre. (MANGLER)
-* **de/voice/questions/find_sejlbaad.mp3** Finde das Segelboot. (MANGLER)
-* **de/voice/questions/find_fiskekutter.mp3** Finde den Fischkutter. (MANGLER)
-* **de/voice/questions/find_slaebebaad.mp3** Finde den Schlepper. (MANGLER)
-* **de/voice/questions/find_containerkran.mp3** Finde die Containerbrücke. (MANGLER)
-* **de/voice/questions/find_straddle_carrier.mp3** Finde den Van Carrier. (MANGLER)
-* **de/voice/questions/find_reachstacker.mp3** Finde den Containerstapler. (MANGLER)
-* **de/voice/questions/find_gaffeltruck.mp3** Finde den Gabelstapler. (MANGLER)
-* **de/voice/questions/find_fly.mp3** Finde das Flugzeug. (MANGLER)
-* **de/voice/questions/find_helikopter.mp3** Finde den Hubschrauber. (MANGLER)
-* **de/voice/questions/find_lufthavnsbrandbil.mp3** Finde das Flughafen-Feuerwehrauto. (MANGLER)
-* **de/voice/questions/find_bagagetog.mp3** Finde den Gepäckzug. (MANGLER)
-* **de/voice/questions/find_flyslaeber.mp3** Finde den Flugzeugschlepper. (MANGLER)
-* **de/voice/questions/find_trappebil.mp3** Finde den Treppenwagen. (MANGLER)
-* **de/voice/questions/find_cateringbil.mp3** Finde den Cateringwagen. (MANGLER)
-* **de/voice/questions/find_tankbil.mp3** Finde den Tankwagen. (MANGLER)
-* **de/voice/questions/find_afisningsbil.mp3** Finde das Enteisungsfahrzeug. (MANGLER)
-* **de/voice/questions/find_lufthavnsbus.mp3** Finde den Vorfeldbus. (MANGLER)
-* **de/voice/questions/find_baandvogn.mp3** Finde den Förderbandwagen. (MANGLER)
-* **de/voice/questions/find_damplokomotiv.mp3** Finde die Dampflok. (MANGLER)
-* **de/voice/questions/find_intercitytog.mp3** Finde den Intercity. (MANGLER)
-* **de/voice/questions/find_metro.mp3** Finde die U-Bahn. (MANGLER)
-* **de/voice/questions/find_godstog.mp3** Finde den Güterzug. (MANGLER)
-* **de/voice/questions/find_diesellokomotiv.mp3** Finde die Diesellok. (MANGLER)
-* **de/voice/questions/find_s_tog.mp3** Finde die S-Bahn. (MANGLER)
-* **de/voice/questions/find_letbane.mp3** Finde die Straßenbahn. (MANGLER)
-* **de/voice/questions/find_draesine.mp3** Finde die Draisine. (MANGLER)
-* **de/voice/questions/find_skinnegraver.mp3** Finde den Zweiwegebagger. (MANGLER)
-* **de/voice/questions/find_robaad.mp3** Finde das Ruderboot. (MANGLER)
-* **de/voice/questions/find_motorbaad.mp3** Finde das Motorboot. (MANGLER)
-* **de/voice/questions/find_tankskib.mp3** Finde den Tanker. (MANGLER)
-* **de/voice/questions/find_krydstogtskib.mp3** Finde das Kreuzfahrtschiff. (MANGLER)
-* **de/voice/questions/find_sejlskib.mp3** Finde den Großsegler. (MANGLER)
-* **de/voice/questions/find_kajak.mp3** Finde den Kajak. (MANGLER)
-* **de/voice/questions/find_jolle.mp3** Finde die Jolle. (MANGLER)
-* **de/voice/questions/find_katamaran.mp3** Finde den Katamaran. (MANGLER)
-* **de/voice/questions/find_gummibaad.mp3** Finde das Schlauchboot. (MANGLER)
-* **de/voice/questions/find_vandscooter.mp3** Finde das Wassermotorrad. (MANGLER)
-* **de/voice/questions/find_luftpudebaad.mp3** Finde das Luftkissenboot. (MANGLER)
-* **de/voice/questions/find_isbryder.mp3** Finde den Eisbrecher. (MANGLER)
-* **de/voice/questions/find_hjuldamper.mp3** Finde den Raddampfer. (MANGLER)
-* **de/voice/questions/find_sandsuger.mp3** Finde den Saugbagger. (MANGLER)
-* **de/voice/questions/find_vindmoelleskib.mp3** Finde das Errichterschiff. (MANGLER)
-* **de/voice/questions/find_kampvogn.mp3** Finde den Kampfpanzer. (MANGLER)
-* **de/voice/questions/find_jagerfly.mp3** Finde den Kampfjet. (MANGLER)
-* **de/voice/questions/find_transportfly.mp3** Finde das Transportflugzeug. (MANGLER)
-* **de/voice/questions/find_militaerhelikopter.mp3** Finde den Transporthubschrauber. (MANGLER)
-* **de/voice/questions/find_militaerlastbil.mp3** Finde den Militärlaster. (MANGLER)
-* **de/voice/questions/find_mandskabsvogn.mp3** Finde den Schützenpanzer. (MANGLER)
-* **de/voice/questions/find_minerydder.mp3** Finde den Minenräumpanzer. (MANGLER)
-* **de/voice/questions/find_bjaergningskampvogn.mp3** Finde den Bergepanzer. (MANGLER)
-* **de/voice/questions/find_brolaegger.mp3** Finde den Brückenleger. (MANGLER)
-* **de/voice/questions/find_terraenbil.mp3** Finde den Geländewagen. (MANGLER)
-* **de/voice/questions/find_radarfly.mp3** Finde das Radarflugzeug. (MANGLER)
-* **de/voice/questions/find_tankfly.mp3** Finde das Tankflugzeug. (MANGLER)
-* **de/voice/questions/find_fregat.mp3** Finde die Fregatte. (MANGLER)
-* **de/voice/questions/find_ubaad.mp3** Finde das U-Boot. (MANGLER)
-* **de/voice/questions/find_militaerambulance.mp3** Finde das Sanitätsfahrzeug. (MANGLER)
+* **de/voice/questions/find_hammer.mp3** Finde den Hammer.
+* **de/voice/questions/find_skruetraekker.mp3** Finde den Schraubenzieher.
+* **de/voice/questions/find_tang.mp3** Finde die Zange.
+* **de/voice/questions/find_haandsav.mp3** Finde die Handsäge.
+* **de/voice/questions/find_tommestok.mp3** Finde den Zollstock.
+* **de/voice/questions/find_boremaskine.mp3** Finde die Bohrmaschine.
+* **de/voice/questions/find_skruemaskine.mp3** Finde den Akkuschrauber.
+* **de/voice/questions/find_vinkelsliber.mp3** Finde den Winkelschleifer.
+* **de/voice/questions/find_stiksav.mp3** Finde die Stichsäge.
+* **de/voice/questions/find_rundsav.mp3** Finde die Kreissäge.
+* **de/voice/questions/find_vaterpas.mp3** Finde die Wasserwaage.
+* **de/voice/questions/find_skruenoegle.mp3** Finde den Schraubenschlüssel.
+* **de/voice/questions/find_containerskib.mp3** Finde das Containerschiff.
+* **de/voice/questions/find_faerge.mp3** Finde die Fähre.
+* **de/voice/questions/find_sejlbaad.mp3** Finde das Segelboot.
+* **de/voice/questions/find_fiskekutter.mp3** Finde den Fischkutter.
+* **de/voice/questions/find_slaebebaad.mp3** Finde den Schlepper.
+* **de/voice/questions/find_containerkran.mp3** Finde die Containerbrücke.
+* **de/voice/questions/find_straddle_carrier.mp3** Finde den Van Carrier.
+* **de/voice/questions/find_reachstacker.mp3** Finde den Containerstapler.
+* **de/voice/questions/find_gaffeltruck.mp3** Finde den Gabelstapler.
+* **de/voice/questions/find_fly.mp3** Finde das Flugzeug.
+* **de/voice/questions/find_helikopter.mp3** Finde den Hubschrauber.
+* **de/voice/questions/find_lufthavnsbrandbil.mp3** Finde das Flughafen-Feuerwehrauto.
+* **de/voice/questions/find_bagagetog.mp3** Finde den Gepäckzug.
+* **de/voice/questions/find_flyslaeber.mp3** Finde den Flugzeugschlepper.
+* **de/voice/questions/find_trappebil.mp3** Finde den Treppenwagen.
+* **de/voice/questions/find_cateringbil.mp3** Finde den Cateringwagen.
+* **de/voice/questions/find_tankbil.mp3** Finde den Tankwagen.
+* **de/voice/questions/find_afisningsbil.mp3** Finde das Enteisungsfahrzeug.
+* **de/voice/questions/find_lufthavnsbus.mp3** Finde den Vorfeldbus.
+* **de/voice/questions/find_baandvogn.mp3** Finde den Förderbandwagen.
+* **de/voice/questions/find_damplokomotiv.mp3** Finde die Dampflok.
+* **de/voice/questions/find_intercitytog.mp3** Finde den Intercity.
+* **de/voice/questions/find_metro.mp3** Finde die U-Bahn.
+* **de/voice/questions/find_godstog.mp3** Finde den Güterzug.
+* **de/voice/questions/find_diesellokomotiv.mp3** Finde die Diesellok.
+* **de/voice/questions/find_s_tog.mp3** Finde die S-Bahn.
+* **de/voice/questions/find_letbane.mp3** Finde die Straßenbahn.
+* **de/voice/questions/find_draesine.mp3** Finde die Draisine.
+* **de/voice/questions/find_skinnegraver.mp3** Finde den Zweiwegebagger.
+* **de/voice/questions/find_robaad.mp3** Finde das Ruderboot.
+* **de/voice/questions/find_motorbaad.mp3** Finde das Motorboot.
+* **de/voice/questions/find_tankskib.mp3** Finde den Tanker.
+* **de/voice/questions/find_krydstogtskib.mp3** Finde das Kreuzfahrtschiff.
+* **de/voice/questions/find_sejlskib.mp3** Finde den Großsegler.
+* **de/voice/questions/find_kajak.mp3** Finde den Kajak.
+* **de/voice/questions/find_jolle.mp3** Finde die Jolle.
+* **de/voice/questions/find_katamaran.mp3** Finde den Katamaran.
+* **de/voice/questions/find_gummibaad.mp3** Finde das Schlauchboot.
+* **de/voice/questions/find_vandscooter.mp3** Finde das Wassermotorrad.
+* **de/voice/questions/find_luftpudebaad.mp3** Finde das Luftkissenboot.
+* **de/voice/questions/find_isbryder.mp3** Finde den Eisbrecher.
+* **de/voice/questions/find_hjuldamper.mp3** Finde den Raddampfer.
+* **de/voice/questions/find_sandsuger.mp3** Finde den Saugbagger.
+* **de/voice/questions/find_vindmoelleskib.mp3** Finde das Errichterschiff.
+* **de/voice/questions/find_kampvogn.mp3** Finde den Kampfpanzer.
+* **de/voice/questions/find_jagerfly.mp3** Finde den Kampfjet.
+* **de/voice/questions/find_transportfly.mp3** Finde das Transportflugzeug.
+* **de/voice/questions/find_militaerhelikopter.mp3** Finde den Transporthubschrauber.
+* **de/voice/questions/find_militaerlastbil.mp3** Finde den Militärlaster.
+* **de/voice/questions/find_mandskabsvogn.mp3** Finde den Schützenpanzer.
+* **de/voice/questions/find_minerydder.mp3** Finde den Minenräumpanzer.
+* **de/voice/questions/find_bjaergningskampvogn.mp3** Finde den Bergepanzer.
+* **de/voice/questions/find_brolaegger.mp3** Finde den Brückenleger.
+* **de/voice/questions/find_terraenbil.mp3** Finde den Geländewagen.
+* **de/voice/questions/find_radarfly.mp3** Finde das Radarflugzeug.
+* **de/voice/questions/find_tankfly.mp3** Finde das Tankflugzeug.
+* **de/voice/questions/find_fregat.mp3** Finde die Fregatte.
+* **de/voice/questions/find_ubaad.mp3** Finde das U-Boot.
+* **de/voice/questions/find_militaerambulance.mp3** Finde das Sanitätsfahrzeug.
 * **de/voice/correct/correct_gravko.mp3** Ja, richtig! Das ist ein Bagger.
 * **de/voice/correct/correct_taarnkran.mp3** Ja, richtig! Das ist ein Baukran.
 * **de/voice/correct/correct_betonbil.mp3** Ja, richtig! Das ist ein Betonmischer.
@@ -1091,8 +1091,8 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **de/voice/correct/correct_politimotorcykel.mp3** Ja, richtig! Das ist ein Polizeimotorrad.
 * **de/voice/correct/correct_kranbil.mp3** Ja, richtig! Das ist ein Abschleppwagen.
 * **de/voice/correct/correct_redningshelikopter.mp3** Ja, richtig! Das ist ein Rettungshubschrauber.
-* **de/voice/correct/correct_redningsbaad.mp3** Ja, richtig! Das ist ein Seenotrettungsboot. (MANGLER)
-* **de/voice/correct/correct_akutlaegebil.mp3** Ja, richtig! Das ist ein Notarztauto. (MANGLER)
+* **de/voice/correct/correct_redningsbaad.mp3** Ja, richtig! Das ist ein Seenotrettungsboot.
+* **de/voice/correct/correct_akutlaegebil.mp3** Ja, richtig! Das ist ein Notarztauto.
 * **de/voice/correct/correct_traktor.mp3** Ja, richtig! Das ist ein Traktor.
 * **de/voice/correct/correct_mejetaersker.mp3** Ja, richtig! Das ist ein Mähdrescher.
 * **de/voice/correct/correct_gyllevogn.mp3** Ja, richtig! Das ist ein Güllefass.
@@ -1106,77 +1106,77 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **de/voice/correct/correct_fodervogn.mp3** Ja, richtig! Das ist ein Futtermischwagen.
 * **de/voice/correct/correct_kartoffeloptager.mp3** Ja, richtig! Das ist ein Kartoffelroder.
 * **de/voice/correct/correct_malkerobot.mp3** Ja, richtig! Das ist ein Melkroboter.
-* **de/voice/correct/correct_hammer.mp3** Ja, richtig! Das ist ein Hammer. (MANGLER)
-* **de/voice/correct/correct_skruetraekker.mp3** Ja, richtig! Das ist ein Schraubenzieher. (MANGLER)
-* **de/voice/correct/correct_tang.mp3** Ja, richtig! Das ist eine Zange. (MANGLER)
-* **de/voice/correct/correct_haandsav.mp3** Ja, richtig! Das ist eine Handsäge. (MANGLER)
-* **de/voice/correct/correct_tommestok.mp3** Ja, richtig! Das ist ein Zollstock. (MANGLER)
-* **de/voice/correct/correct_boremaskine.mp3** Ja, richtig! Das ist eine Bohrmaschine. (MANGLER)
-* **de/voice/correct/correct_skruemaskine.mp3** Ja, richtig! Das ist ein Akkuschrauber. (MANGLER)
-* **de/voice/correct/correct_vinkelsliber.mp3** Ja, richtig! Das ist ein Winkelschleifer. (MANGLER)
-* **de/voice/correct/correct_stiksav.mp3** Ja, richtig! Das ist eine Stichsäge. (MANGLER)
-* **de/voice/correct/correct_rundsav.mp3** Ja, richtig! Das ist eine Kreissäge. (MANGLER)
-* **de/voice/correct/correct_vaterpas.mp3** Ja, richtig! Das ist eine Wasserwaage. (MANGLER)
-* **de/voice/correct/correct_skruenoegle.mp3** Ja, richtig! Das ist ein Schraubenschlüssel. (MANGLER)
-* **de/voice/correct/correct_containerskib.mp3** Ja, richtig! Das ist ein Containerschiff. (MANGLER)
-* **de/voice/correct/correct_faerge.mp3** Ja, richtig! Das ist eine Fähre. (MANGLER)
-* **de/voice/correct/correct_sejlbaad.mp3** Ja, richtig! Das ist ein Segelboot. (MANGLER)
-* **de/voice/correct/correct_fiskekutter.mp3** Ja, richtig! Das ist ein Fischkutter. (MANGLER)
-* **de/voice/correct/correct_slaebebaad.mp3** Ja, richtig! Das ist ein Schlepper. (MANGLER)
-* **de/voice/correct/correct_containerkran.mp3** Ja, richtig! Das ist eine Containerbrücke. (MANGLER)
-* **de/voice/correct/correct_straddle_carrier.mp3** Ja, richtig! Das ist ein Van Carrier. (MANGLER)
-* **de/voice/correct/correct_reachstacker.mp3** Ja, richtig! Das ist ein Containerstapler. (MANGLER)
-* **de/voice/correct/correct_gaffeltruck.mp3** Ja, richtig! Das ist ein Gabelstapler. (MANGLER)
-* **de/voice/correct/correct_fly.mp3** Ja, richtig! Das ist ein Flugzeug. (MANGLER)
-* **de/voice/correct/correct_helikopter.mp3** Ja, richtig! Das ist ein Hubschrauber. (MANGLER)
-* **de/voice/correct/correct_lufthavnsbrandbil.mp3** Ja, richtig! Das ist ein Flughafen-Feuerwehrauto. (MANGLER)
-* **de/voice/correct/correct_bagagetog.mp3** Ja, richtig! Das ist ein Gepäckzug. (MANGLER)
-* **de/voice/correct/correct_flyslaeber.mp3** Ja, richtig! Das ist ein Flugzeugschlepper. (MANGLER)
-* **de/voice/correct/correct_trappebil.mp3** Ja, richtig! Das ist ein Treppenwagen. (MANGLER)
-* **de/voice/correct/correct_cateringbil.mp3** Ja, richtig! Das ist ein Cateringwagen. (MANGLER)
-* **de/voice/correct/correct_tankbil.mp3** Ja, richtig! Das ist ein Tankwagen. (MANGLER)
-* **de/voice/correct/correct_afisningsbil.mp3** Ja, richtig! Das ist ein Enteisungsfahrzeug. (MANGLER)
-* **de/voice/correct/correct_lufthavnsbus.mp3** Ja, richtig! Das ist ein Vorfeldbus. (MANGLER)
-* **de/voice/correct/correct_baandvogn.mp3** Ja, richtig! Das ist ein Förderbandwagen. (MANGLER)
-* **de/voice/correct/correct_damplokomotiv.mp3** Ja, richtig! Das ist eine Dampflok. (MANGLER)
-* **de/voice/correct/correct_intercitytog.mp3** Ja, richtig! Das ist ein Intercity. (MANGLER)
-* **de/voice/correct/correct_metro.mp3** Ja, richtig! Das ist eine U-Bahn. (MANGLER)
-* **de/voice/correct/correct_godstog.mp3** Ja, richtig! Das ist ein Güterzug. (MANGLER)
-* **de/voice/correct/correct_diesellokomotiv.mp3** Ja, richtig! Das ist eine Diesellok. (MANGLER)
-* **de/voice/correct/correct_s_tog.mp3** Ja, richtig! Das ist eine S-Bahn. (MANGLER)
-* **de/voice/correct/correct_letbane.mp3** Ja, richtig! Das ist eine Straßenbahn. (MANGLER)
-* **de/voice/correct/correct_draesine.mp3** Ja, richtig! Das ist eine Draisine. (MANGLER)
-* **de/voice/correct/correct_skinnegraver.mp3** Ja, richtig! Das ist ein Zweiwegebagger. (MANGLER)
-* **de/voice/correct/correct_robaad.mp3** Ja, richtig! Das ist ein Ruderboot. (MANGLER)
-* **de/voice/correct/correct_motorbaad.mp3** Ja, richtig! Das ist ein Motorboot. (MANGLER)
-* **de/voice/correct/correct_tankskib.mp3** Ja, richtig! Das ist ein Tanker. (MANGLER)
-* **de/voice/correct/correct_krydstogtskib.mp3** Ja, richtig! Das ist ein Kreuzfahrtschiff. (MANGLER)
-* **de/voice/correct/correct_sejlskib.mp3** Ja, richtig! Das ist ein Großsegler. (MANGLER)
-* **de/voice/correct/correct_kajak.mp3** Ja, richtig! Das ist ein Kajak. (MANGLER)
-* **de/voice/correct/correct_jolle.mp3** Ja, richtig! Das ist eine Jolle. (MANGLER)
-* **de/voice/correct/correct_katamaran.mp3** Ja, richtig! Das ist ein Katamaran. (MANGLER)
-* **de/voice/correct/correct_gummibaad.mp3** Ja, richtig! Das ist ein Schlauchboot. (MANGLER)
-* **de/voice/correct/correct_vandscooter.mp3** Ja, richtig! Das ist ein Wassermotorrad. (MANGLER)
-* **de/voice/correct/correct_luftpudebaad.mp3** Ja, richtig! Das ist ein Luftkissenboot. (MANGLER)
-* **de/voice/correct/correct_isbryder.mp3** Ja, richtig! Das ist ein Eisbrecher. (MANGLER)
-* **de/voice/correct/correct_hjuldamper.mp3** Ja, richtig! Das ist ein Raddampfer. (MANGLER)
-* **de/voice/correct/correct_sandsuger.mp3** Ja, richtig! Das ist ein Saugbagger. (MANGLER)
-* **de/voice/correct/correct_vindmoelleskib.mp3** Ja, richtig! Das ist ein Errichterschiff. (MANGLER)
-* **de/voice/correct/correct_kampvogn.mp3** Ja, richtig! Das ist ein Kampfpanzer. (MANGLER)
-* **de/voice/correct/correct_jagerfly.mp3** Ja, richtig! Das ist ein Kampfjet. (MANGLER)
-* **de/voice/correct/correct_transportfly.mp3** Ja, richtig! Das ist ein Transportflugzeug. (MANGLER)
-* **de/voice/correct/correct_militaerhelikopter.mp3** Ja, richtig! Das ist ein Transporthubschrauber. (MANGLER)
-* **de/voice/correct/correct_militaerlastbil.mp3** Ja, richtig! Das ist ein Militärlaster. (MANGLER)
-* **de/voice/correct/correct_mandskabsvogn.mp3** Ja, richtig! Das ist ein Schützenpanzer. (MANGLER)
-* **de/voice/correct/correct_minerydder.mp3** Ja, richtig! Das ist ein Minenräumpanzer. (MANGLER)
-* **de/voice/correct/correct_bjaergningskampvogn.mp3** Ja, richtig! Das ist ein Bergepanzer. (MANGLER)
-* **de/voice/correct/correct_brolaegger.mp3** Ja, richtig! Das ist ein Brückenleger. (MANGLER)
-* **de/voice/correct/correct_terraenbil.mp3** Ja, richtig! Das ist ein Geländewagen. (MANGLER)
-* **de/voice/correct/correct_radarfly.mp3** Ja, richtig! Das ist ein Radarflugzeug. (MANGLER)
-* **de/voice/correct/correct_tankfly.mp3** Ja, richtig! Das ist ein Tankflugzeug. (MANGLER)
-* **de/voice/correct/correct_fregat.mp3** Ja, richtig! Das ist eine Fregatte. (MANGLER)
-* **de/voice/correct/correct_ubaad.mp3** Ja, richtig! Das ist ein U-Boot. (MANGLER)
-* **de/voice/correct/correct_militaerambulance.mp3** Ja, richtig! Das ist ein Sanitätsfahrzeug. (MANGLER)
+* **de/voice/correct/correct_hammer.mp3** Ja, richtig! Das ist ein Hammer.
+* **de/voice/correct/correct_skruetraekker.mp3** Ja, richtig! Das ist ein Schraubenzieher.
+* **de/voice/correct/correct_tang.mp3** Ja, richtig! Das ist eine Zange.
+* **de/voice/correct/correct_haandsav.mp3** Ja, richtig! Das ist eine Handsäge.
+* **de/voice/correct/correct_tommestok.mp3** Ja, richtig! Das ist ein Zollstock.
+* **de/voice/correct/correct_boremaskine.mp3** Ja, richtig! Das ist eine Bohrmaschine.
+* **de/voice/correct/correct_skruemaskine.mp3** Ja, richtig! Das ist ein Akkuschrauber.
+* **de/voice/correct/correct_vinkelsliber.mp3** Ja, richtig! Das ist ein Winkelschleifer.
+* **de/voice/correct/correct_stiksav.mp3** Ja, richtig! Das ist eine Stichsäge.
+* **de/voice/correct/correct_rundsav.mp3** Ja, richtig! Das ist eine Kreissäge.
+* **de/voice/correct/correct_vaterpas.mp3** Ja, richtig! Das ist eine Wasserwaage.
+* **de/voice/correct/correct_skruenoegle.mp3** Ja, richtig! Das ist ein Schraubenschlüssel.
+* **de/voice/correct/correct_containerskib.mp3** Ja, richtig! Das ist ein Containerschiff.
+* **de/voice/correct/correct_faerge.mp3** Ja, richtig! Das ist eine Fähre.
+* **de/voice/correct/correct_sejlbaad.mp3** Ja, richtig! Das ist ein Segelboot.
+* **de/voice/correct/correct_fiskekutter.mp3** Ja, richtig! Das ist ein Fischkutter.
+* **de/voice/correct/correct_slaebebaad.mp3** Ja, richtig! Das ist ein Schlepper.
+* **de/voice/correct/correct_containerkran.mp3** Ja, richtig! Das ist eine Containerbrücke.
+* **de/voice/correct/correct_straddle_carrier.mp3** Ja, richtig! Das ist ein Van Carrier.
+* **de/voice/correct/correct_reachstacker.mp3** Ja, richtig! Das ist ein Containerstapler.
+* **de/voice/correct/correct_gaffeltruck.mp3** Ja, richtig! Das ist ein Gabelstapler.
+* **de/voice/correct/correct_fly.mp3** Ja, richtig! Das ist ein Flugzeug.
+* **de/voice/correct/correct_helikopter.mp3** Ja, richtig! Das ist ein Hubschrauber.
+* **de/voice/correct/correct_lufthavnsbrandbil.mp3** Ja, richtig! Das ist ein Flughafen-Feuerwehrauto.
+* **de/voice/correct/correct_bagagetog.mp3** Ja, richtig! Das ist ein Gepäckzug.
+* **de/voice/correct/correct_flyslaeber.mp3** Ja, richtig! Das ist ein Flugzeugschlepper.
+* **de/voice/correct/correct_trappebil.mp3** Ja, richtig! Das ist ein Treppenwagen.
+* **de/voice/correct/correct_cateringbil.mp3** Ja, richtig! Das ist ein Cateringwagen.
+* **de/voice/correct/correct_tankbil.mp3** Ja, richtig! Das ist ein Tankwagen.
+* **de/voice/correct/correct_afisningsbil.mp3** Ja, richtig! Das ist ein Enteisungsfahrzeug.
+* **de/voice/correct/correct_lufthavnsbus.mp3** Ja, richtig! Das ist ein Vorfeldbus.
+* **de/voice/correct/correct_baandvogn.mp3** Ja, richtig! Das ist ein Förderbandwagen.
+* **de/voice/correct/correct_damplokomotiv.mp3** Ja, richtig! Das ist eine Dampflok.
+* **de/voice/correct/correct_intercitytog.mp3** Ja, richtig! Das ist ein Intercity.
+* **de/voice/correct/correct_metro.mp3** Ja, richtig! Das ist eine U-Bahn.
+* **de/voice/correct/correct_godstog.mp3** Ja, richtig! Das ist ein Güterzug.
+* **de/voice/correct/correct_diesellokomotiv.mp3** Ja, richtig! Das ist eine Diesellok.
+* **de/voice/correct/correct_s_tog.mp3** Ja, richtig! Das ist eine S-Bahn.
+* **de/voice/correct/correct_letbane.mp3** Ja, richtig! Das ist eine Straßenbahn.
+* **de/voice/correct/correct_draesine.mp3** Ja, richtig! Das ist eine Draisine.
+* **de/voice/correct/correct_skinnegraver.mp3** Ja, richtig! Das ist ein Zweiwegebagger.
+* **de/voice/correct/correct_robaad.mp3** Ja, richtig! Das ist ein Ruderboot.
+* **de/voice/correct/correct_motorbaad.mp3** Ja, richtig! Das ist ein Motorboot.
+* **de/voice/correct/correct_tankskib.mp3** Ja, richtig! Das ist ein Tanker.
+* **de/voice/correct/correct_krydstogtskib.mp3** Ja, richtig! Das ist ein Kreuzfahrtschiff.
+* **de/voice/correct/correct_sejlskib.mp3** Ja, richtig! Das ist ein Großsegler.
+* **de/voice/correct/correct_kajak.mp3** Ja, richtig! Das ist ein Kajak.
+* **de/voice/correct/correct_jolle.mp3** Ja, richtig! Das ist eine Jolle.
+* **de/voice/correct/correct_katamaran.mp3** Ja, richtig! Das ist ein Katamaran.
+* **de/voice/correct/correct_gummibaad.mp3** Ja, richtig! Das ist ein Schlauchboot.
+* **de/voice/correct/correct_vandscooter.mp3** Ja, richtig! Das ist ein Wassermotorrad.
+* **de/voice/correct/correct_luftpudebaad.mp3** Ja, richtig! Das ist ein Luftkissenboot.
+* **de/voice/correct/correct_isbryder.mp3** Ja, richtig! Das ist ein Eisbrecher.
+* **de/voice/correct/correct_hjuldamper.mp3** Ja, richtig! Das ist ein Raddampfer.
+* **de/voice/correct/correct_sandsuger.mp3** Ja, richtig! Das ist ein Saugbagger.
+* **de/voice/correct/correct_vindmoelleskib.mp3** Ja, richtig! Das ist ein Errichterschiff.
+* **de/voice/correct/correct_kampvogn.mp3** Ja, richtig! Das ist ein Kampfpanzer.
+* **de/voice/correct/correct_jagerfly.mp3** Ja, richtig! Das ist ein Kampfjet.
+* **de/voice/correct/correct_transportfly.mp3** Ja, richtig! Das ist ein Transportflugzeug.
+* **de/voice/correct/correct_militaerhelikopter.mp3** Ja, richtig! Das ist ein Transporthubschrauber.
+* **de/voice/correct/correct_militaerlastbil.mp3** Ja, richtig! Das ist ein Militärlaster.
+* **de/voice/correct/correct_mandskabsvogn.mp3** Ja, richtig! Das ist ein Schützenpanzer.
+* **de/voice/correct/correct_minerydder.mp3** Ja, richtig! Das ist ein Minenräumpanzer.
+* **de/voice/correct/correct_bjaergningskampvogn.mp3** Ja, richtig! Das ist ein Bergepanzer.
+* **de/voice/correct/correct_brolaegger.mp3** Ja, richtig! Das ist ein Brückenleger.
+* **de/voice/correct/correct_terraenbil.mp3** Ja, richtig! Das ist ein Geländewagen.
+* **de/voice/correct/correct_radarfly.mp3** Ja, richtig! Das ist ein Radarflugzeug.
+* **de/voice/correct/correct_tankfly.mp3** Ja, richtig! Das ist ein Tankflugzeug.
+* **de/voice/correct/correct_fregat.mp3** Ja, richtig! Das ist eine Fregatte.
+* **de/voice/correct/correct_ubaad.mp3** Ja, richtig! Das ist ein U-Boot.
+* **de/voice/correct/correct_militaerambulance.mp3** Ja, richtig! Das ist ein Sanitätsfahrzeug.
 * **de/voice/names/gravko.mp3** Bagger.
 * **de/voice/names/taarnkran.mp3** Baukran.
 * **de/voice/names/betonbil.mp3** Betonmischer.
@@ -1212,8 +1212,8 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **de/voice/names/politimotorcykel.mp3** Polizeimotorrad.
 * **de/voice/names/kranbil.mp3** Abschleppwagen.
 * **de/voice/names/redningshelikopter.mp3** Rettungshubschrauber.
-* **de/voice/names/redningsbaad.mp3** Seenotrettungsboot. (MANGLER)
-* **de/voice/names/akutlaegebil.mp3** Notarztauto. (MANGLER)
+* **de/voice/names/redningsbaad.mp3** Seenotrettungsboot.
+* **de/voice/names/akutlaegebil.mp3** Notarztauto.
 * **de/voice/names/traktor.mp3** Traktor.
 * **de/voice/names/mejetaersker.mp3** Mähdrescher.
 * **de/voice/names/gyllevogn.mp3** Güllefass.
@@ -1227,74 +1227,74 @@ Alle maskiner med tegning og alle faelles replikker har lyd. Maskiner uden tegni
 * **de/voice/names/fodervogn.mp3** Futtermischwagen.
 * **de/voice/names/kartoffeloptager.mp3** Kartoffelroder.
 * **de/voice/names/malkerobot.mp3** Melkroboter.
-* **de/voice/names/hammer.mp3** Hammer. (MANGLER)
-* **de/voice/names/skruetraekker.mp3** Schraubenzieher. (MANGLER)
-* **de/voice/names/tang.mp3** Zange. (MANGLER)
-* **de/voice/names/haandsav.mp3** Handsäge. (MANGLER)
-* **de/voice/names/tommestok.mp3** Zollstock. (MANGLER)
-* **de/voice/names/boremaskine.mp3** Bohrmaschine. (MANGLER)
-* **de/voice/names/skruemaskine.mp3** Akkuschrauber. (MANGLER)
-* **de/voice/names/vinkelsliber.mp3** Winkelschleifer. (MANGLER)
-* **de/voice/names/stiksav.mp3** Stichsäge. (MANGLER)
-* **de/voice/names/rundsav.mp3** Kreissäge. (MANGLER)
-* **de/voice/names/vaterpas.mp3** Wasserwaage. (MANGLER)
-* **de/voice/names/skruenoegle.mp3** Schraubenschlüssel. (MANGLER)
-* **de/voice/names/containerskib.mp3** Containerschiff. (MANGLER)
-* **de/voice/names/faerge.mp3** Fähre. (MANGLER)
-* **de/voice/names/sejlbaad.mp3** Segelboot. (MANGLER)
-* **de/voice/names/fiskekutter.mp3** Fischkutter. (MANGLER)
-* **de/voice/names/slaebebaad.mp3** Schlepper. (MANGLER)
-* **de/voice/names/containerkran.mp3** Containerbrücke. (MANGLER)
-* **de/voice/names/straddle_carrier.mp3** Van Carrier. (MANGLER)
-* **de/voice/names/reachstacker.mp3** Containerstapler. (MANGLER)
-* **de/voice/names/gaffeltruck.mp3** Gabelstapler. (MANGLER)
-* **de/voice/names/fly.mp3** Flugzeug. (MANGLER)
-* **de/voice/names/helikopter.mp3** Hubschrauber. (MANGLER)
-* **de/voice/names/lufthavnsbrandbil.mp3** Flughafen-Feuerwehrauto. (MANGLER)
-* **de/voice/names/bagagetog.mp3** Gepäckzug. (MANGLER)
-* **de/voice/names/flyslaeber.mp3** Flugzeugschlepper. (MANGLER)
-* **de/voice/names/trappebil.mp3** Treppenwagen. (MANGLER)
-* **de/voice/names/cateringbil.mp3** Cateringwagen. (MANGLER)
-* **de/voice/names/tankbil.mp3** Tankwagen. (MANGLER)
-* **de/voice/names/afisningsbil.mp3** Enteisungsfahrzeug. (MANGLER)
-* **de/voice/names/lufthavnsbus.mp3** Vorfeldbus. (MANGLER)
-* **de/voice/names/baandvogn.mp3** Förderbandwagen. (MANGLER)
-* **de/voice/names/damplokomotiv.mp3** Dampflok. (MANGLER)
-* **de/voice/names/intercitytog.mp3** Intercity. (MANGLER)
-* **de/voice/names/metro.mp3** U-Bahn. (MANGLER)
-* **de/voice/names/godstog.mp3** Güterzug. (MANGLER)
-* **de/voice/names/diesellokomotiv.mp3** Diesellok. (MANGLER)
-* **de/voice/names/s_tog.mp3** S-Bahn. (MANGLER)
-* **de/voice/names/letbane.mp3** Straßenbahn. (MANGLER)
-* **de/voice/names/draesine.mp3** Draisine. (MANGLER)
-* **de/voice/names/skinnegraver.mp3** Zweiwegebagger. (MANGLER)
-* **de/voice/names/robaad.mp3** Ruderboot. (MANGLER)
-* **de/voice/names/motorbaad.mp3** Motorboot. (MANGLER)
-* **de/voice/names/tankskib.mp3** Tanker. (MANGLER)
-* **de/voice/names/krydstogtskib.mp3** Kreuzfahrtschiff. (MANGLER)
-* **de/voice/names/sejlskib.mp3** Großsegler. (MANGLER)
-* **de/voice/names/kajak.mp3** Kajak. (MANGLER)
-* **de/voice/names/jolle.mp3** Jolle. (MANGLER)
-* **de/voice/names/katamaran.mp3** Katamaran. (MANGLER)
-* **de/voice/names/gummibaad.mp3** Schlauchboot. (MANGLER)
-* **de/voice/names/vandscooter.mp3** Wassermotorrad. (MANGLER)
-* **de/voice/names/luftpudebaad.mp3** Luftkissenboot. (MANGLER)
-* **de/voice/names/isbryder.mp3** Eisbrecher. (MANGLER)
-* **de/voice/names/hjuldamper.mp3** Raddampfer. (MANGLER)
-* **de/voice/names/sandsuger.mp3** Saugbagger. (MANGLER)
-* **de/voice/names/vindmoelleskib.mp3** Errichterschiff. (MANGLER)
-* **de/voice/names/kampvogn.mp3** Kampfpanzer. (MANGLER)
-* **de/voice/names/jagerfly.mp3** Kampfjet. (MANGLER)
-* **de/voice/names/transportfly.mp3** Transportflugzeug. (MANGLER)
-* **de/voice/names/militaerhelikopter.mp3** Transporthubschrauber. (MANGLER)
-* **de/voice/names/militaerlastbil.mp3** Militärlaster. (MANGLER)
-* **de/voice/names/mandskabsvogn.mp3** Schützenpanzer. (MANGLER)
-* **de/voice/names/minerydder.mp3** Minenräumpanzer. (MANGLER)
-* **de/voice/names/bjaergningskampvogn.mp3** Bergepanzer. (MANGLER)
-* **de/voice/names/brolaegger.mp3** Brückenleger. (MANGLER)
-* **de/voice/names/terraenbil.mp3** Geländewagen. (MANGLER)
-* **de/voice/names/radarfly.mp3** Radarflugzeug. (MANGLER)
-* **de/voice/names/tankfly.mp3** Tankflugzeug. (MANGLER)
-* **de/voice/names/fregat.mp3** Fregatte. (MANGLER)
-* **de/voice/names/ubaad.mp3** U-Boot. (MANGLER)
-* **de/voice/names/militaerambulance.mp3** Sanitätsfahrzeug. (MANGLER)
+* **de/voice/names/hammer.mp3** Hammer.
+* **de/voice/names/skruetraekker.mp3** Schraubenzieher.
+* **de/voice/names/tang.mp3** Zange.
+* **de/voice/names/haandsav.mp3** Handsäge.
+* **de/voice/names/tommestok.mp3** Zollstock.
+* **de/voice/names/boremaskine.mp3** Bohrmaschine.
+* **de/voice/names/skruemaskine.mp3** Akkuschrauber.
+* **de/voice/names/vinkelsliber.mp3** Winkelschleifer.
+* **de/voice/names/stiksav.mp3** Stichsäge.
+* **de/voice/names/rundsav.mp3** Kreissäge.
+* **de/voice/names/vaterpas.mp3** Wasserwaage.
+* **de/voice/names/skruenoegle.mp3** Schraubenschlüssel.
+* **de/voice/names/containerskib.mp3** Containerschiff.
+* **de/voice/names/faerge.mp3** Fähre.
+* **de/voice/names/sejlbaad.mp3** Segelboot.
+* **de/voice/names/fiskekutter.mp3** Fischkutter.
+* **de/voice/names/slaebebaad.mp3** Schlepper.
+* **de/voice/names/containerkran.mp3** Containerbrücke.
+* **de/voice/names/straddle_carrier.mp3** Van Carrier.
+* **de/voice/names/reachstacker.mp3** Containerstapler.
+* **de/voice/names/gaffeltruck.mp3** Gabelstapler.
+* **de/voice/names/fly.mp3** Flugzeug.
+* **de/voice/names/helikopter.mp3** Hubschrauber.
+* **de/voice/names/lufthavnsbrandbil.mp3** Flughafen-Feuerwehrauto.
+* **de/voice/names/bagagetog.mp3** Gepäckzug.
+* **de/voice/names/flyslaeber.mp3** Flugzeugschlepper.
+* **de/voice/names/trappebil.mp3** Treppenwagen.
+* **de/voice/names/cateringbil.mp3** Cateringwagen.
+* **de/voice/names/tankbil.mp3** Tankwagen.
+* **de/voice/names/afisningsbil.mp3** Enteisungsfahrzeug.
+* **de/voice/names/lufthavnsbus.mp3** Vorfeldbus.
+* **de/voice/names/baandvogn.mp3** Förderbandwagen.
+* **de/voice/names/damplokomotiv.mp3** Dampflok.
+* **de/voice/names/intercitytog.mp3** Intercity.
+* **de/voice/names/metro.mp3** U-Bahn.
+* **de/voice/names/godstog.mp3** Güterzug.
+* **de/voice/names/diesellokomotiv.mp3** Diesellok.
+* **de/voice/names/s_tog.mp3** S-Bahn.
+* **de/voice/names/letbane.mp3** Straßenbahn.
+* **de/voice/names/draesine.mp3** Draisine.
+* **de/voice/names/skinnegraver.mp3** Zweiwegebagger.
+* **de/voice/names/robaad.mp3** Ruderboot.
+* **de/voice/names/motorbaad.mp3** Motorboot.
+* **de/voice/names/tankskib.mp3** Tanker.
+* **de/voice/names/krydstogtskib.mp3** Kreuzfahrtschiff.
+* **de/voice/names/sejlskib.mp3** Großsegler.
+* **de/voice/names/kajak.mp3** Kajak.
+* **de/voice/names/jolle.mp3** Jolle.
+* **de/voice/names/katamaran.mp3** Katamaran.
+* **de/voice/names/gummibaad.mp3** Schlauchboot.
+* **de/voice/names/vandscooter.mp3** Wassermotorrad.
+* **de/voice/names/luftpudebaad.mp3** Luftkissenboot.
+* **de/voice/names/isbryder.mp3** Eisbrecher.
+* **de/voice/names/hjuldamper.mp3** Raddampfer.
+* **de/voice/names/sandsuger.mp3** Saugbagger.
+* **de/voice/names/vindmoelleskib.mp3** Errichterschiff.
+* **de/voice/names/kampvogn.mp3** Kampfpanzer.
+* **de/voice/names/jagerfly.mp3** Kampfjet.
+* **de/voice/names/transportfly.mp3** Transportflugzeug.
+* **de/voice/names/militaerhelikopter.mp3** Transporthubschrauber.
+* **de/voice/names/militaerlastbil.mp3** Militärlaster.
+* **de/voice/names/mandskabsvogn.mp3** Schützenpanzer.
+* **de/voice/names/minerydder.mp3** Minenräumpanzer.
+* **de/voice/names/bjaergningskampvogn.mp3** Bergepanzer.
+* **de/voice/names/brolaegger.mp3** Brückenleger.
+* **de/voice/names/terraenbil.mp3** Geländewagen.
+* **de/voice/names/radarfly.mp3** Radarflugzeug.
+* **de/voice/names/tankfly.mp3** Tankflugzeug.
+* **de/voice/names/fregat.mp3** Fregatte.
+* **de/voice/names/ubaad.mp3** U-Boot.
+* **de/voice/names/militaerambulance.mp3** Sanitätsfahrzeug.

@@ -22,7 +22,7 @@ Søsterspil til Kend Dyrene. Samme motor: barnet vælger en diskette, stemmen si
 
 ## Lyd
 
-Kun de seks fælles replikker fra Kend Dyrene findes (forkert svar, niveauer, Vidste du det?). ElevenLabs havde 0 credits 11/12 (nulstilles 12/12 kl. 05.43 dansk tid). Indtil filerne er lavet, læser telefonens stemme op på det valgte sprog. Manuskriptet står i `assets/07_audio/LYDMANUS.md`.
+Alle 1282 replikker har lyd på dansk, engelsk og tysk (12/12 2026), også maskiner, der endnu ikke er tegnet: spørgsmål, rigtigt svar, navn, disketter og Lær-bogen (fakta på dansk). ElevenLabs eleven_v4 with-timestamps, klippet i stilheden mellem sætningerne. Manuskriptet står i `assets/07_audio/LYDMANUS.md`.
 
 ## Forhaandshentning (12/12 2026)
 
@@ -34,4 +34,10 @@ Saa snart startskaermen er vist, henter spillet alle aktive maskiner (helfigur, 
   * **Både** (`baade`, finalescene `havet`): robåd, motorbåd, tankskib, krydstogtskib, sejlskib (niveau 1), kajak, jolle, katamaran, gummibåd, vandscooter, luftpudebåd, isbryder, hjuldamper, sandsuger, vindmølleskib (niveau 2). Sejlbåden bliver på Havnen.
   * **Forsvaret** (`forsvaret`, finalescene `oevelsesterraenet`): kampvogn, jagerfly, transportfly, militærhelikopter, militærlastbil (niveau 1), pansret mandskabsvogn, minerydder, bjærgningskampvogn, brolægger, terrænbil, radarfly, tankfly, fregat, ubåd, militærambulance (niveau 2). Store platforme, ingen droner, missiler eller bomber. Ingen nationale mærker, flag eller numre.
 * Kampvognens helfigur fra hold 32 er brugt. Hold 32b (ren profil) fik camouflage og passer ikke til portrættet.
-* Ingen lyd til de to disketter endnu. Telefonens stemme læser op.
+* Lyd til de to disketter blev lavet 12/12 sammen med resten.
+
+## Status 12/12 2026 aften
+
+* 84 af 121 maskiner er tegnet og med i spillet. Nye i aften: hammer og skruetrækker (ChatGPT, hold 38), redningsbåd, akutlægebil, containerskib og færge (Gemini).
+* Mangler stadig tegning: Værktøj 10, Havnen 5 (heraf sejlbåd og fiskekutter tegnet i Gemini, ikke hentet), Lufthavnen 11, Skinner 9 (skinnegraver, dræsine og letbane tegnet i Gemini, ikke hentet), plus finalebaggrunde til otte disketter.
+* Gemini-billeder hentes fra chatten med knappen "Download billede i fuld størrelse", fritlægges (hvid baggrund) og skaleres til 1296 px.

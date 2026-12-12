@@ -38,6 +38,42 @@
       "runtime": "optimized/03_backgrounds/oevelsesterraenet.webp"
     },
     {
+      "path": "02_machines/havnen/containerskib_helfigur.png",
+      "size_px": [
+        1296,
+        600
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/containerskib_helfigur.webp"
+    },
+    {
+      "path": "02_machines/havnen/containerskib_portraet.png",
+      "size_px": [
+        1296,
+        1141
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/containerskib_portraet.webp"
+    },
+    {
+      "path": "02_machines/havnen/faerge_helfigur.png",
+      "size_px": [
+        1296,
+        646
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/faerge_helfigur.webp"
+    },
+    {
+      "path": "02_machines/havnen/faerge_portraet.png",
+      "size_px": [
+        1296,
+        1080
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/havnen/faerge_portraet.webp"
+    },
+    {
       "path": "02_machines/bondegaarden/ballepresser_helfigur.png",
       "size_px": [
         1296,
@@ -272,6 +308,24 @@
       "runtime": "optimized/machines/bondegaarden/traktor_portraet.webp"
     },
     {
+      "path": "02_machines/udrykning/akutlaegebil_helfigur.png",
+      "size_px": [
+        1296,
+        625
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/akutlaegebil_helfigur.webp"
+    },
+    {
+      "path": "02_machines/udrykning/akutlaegebil_portraet.png",
+      "size_px": [
+        1296,
+        878
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/akutlaegebil_portraet.webp"
+    },
+    {
       "path": "02_machines/udrykning/ambulance_helfigur.png",
       "size_px": [
         1296,
@@ -360,6 +414,24 @@
       ],
       "quality": "production_candidate",
       "runtime": "optimized/machines/udrykning/politimotorcykel_portraet.webp"
+    },
+    {
+      "path": "02_machines/udrykning/redningsbaad_helfigur.png",
+      "size_px": [
+        1296,
+        869
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/redningsbaad_helfigur.webp"
+    },
+    {
+      "path": "02_machines/udrykning/redningsbaad_portraet.png",
+      "size_px": [
+        1296,
+        1111
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/udrykning/redningsbaad_portraet.webp"
     },
     {
       "path": "02_machines/udrykning/redningshelikopter_helfigur.png",
@@ -1440,6 +1512,42 @@
       ],
       "quality": "production_candidate",
       "runtime": "optimized/machines/forsvaret/ubaad_portraet.webp"
+    },
+    {
+      "path": "02_machines/vaerktoej/hammer_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/hammer_helfigur.webp"
+    },
+    {
+      "path": "02_machines/vaerktoej/hammer_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/hammer_portraet.webp"
+    },
+    {
+      "path": "02_machines/vaerktoej/skruetraekker_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/skruetraekker_helfigur.webp"
+    },
+    {
+      "path": "02_machines/vaerktoej/skruetraekker_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/skruetraekker_portraet.webp"
     }
   ],
   "afvist_uden_alfa": []
