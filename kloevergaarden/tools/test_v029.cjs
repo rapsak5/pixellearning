@@ -79,9 +79,9 @@ const B = require('./bot.cjs');
   await page.evaluate(() => { const KG = window.KG, G = KG.G; KG.SIM.raevNu(KG.st, 75, 'hoens'); G.flyTo(G.LIST ? G.LIST.indexOf('skovkanten') : 2, 1); });
   await sleep(1800); await T.settle(page); await shot(page, 'v029_06_raeven_kommer');
   const b2 = await G(page, 'st.blade'), behov = await G(page, 'st.raev ? st.raev.behov : 0');
-  check('ræven kan trykkes på', behov > 0 && await tap(page, 'raev', 400), 'behov ' + behov);
+  check('ræven kan trykkes på', behov > 0 && await tap(page, 'raev_boble', 400), 'behov ' + behov);
   if (behov > 1) check('første tryk: der mangler flere', await G(page, '!!st.raev && st.raev.tryk === 1'));
-  for (let i = 1; i < behov; i++) await tap(page, 'raev', 300);
+  for (let i = 1; i < behov; i++) await tap(page, 'raev_boble', 300);
   await sleep(300); await shot(page, 'v029_07_raeven_loeber');
   check('trykkene jager ræven væk (1 kløverblad), og ingen dyr er taget', await G(page, `!st.raev && st.blade === ${b2} + 1 && st.dyr.hoens.n === 4`), String(await G(page, 'st.dyr.hoens.n')));
   /* med gårdhund */
@@ -94,7 +94,7 @@ const B = require('./bot.cjs');
   await page.evaluate(() => { const KG = window.KG, st = KG.st; const own = st.ejer.slice(); st.ejer = st.ejer.filter((x) => KG.HUNDE.indexOf(x) < 0); KG.SIM.raevNu(st, 75, 'loebeaender'); st.ejer = own.filter((x) => KG.HUNDE.indexOf(x) < 0); const G = KG.G; G.flyTo(G.LIST ? G.LIST.indexOf('marken') : 0, 1); });
   await sleep(1800); await shot(page, 'v029_10_raev_loebeaender');
   check('banneret viser ræven', await G(page, "k.zones().includes('raev_banner')"));
-  for (let i = 0; i < 3 && await G(page, '!!st.raev'); i++) await tap(page, 'raev', 300);
+  for (let i = 0; i < 3 && await G(page, '!!st.raev'); i++) await tap(page, 'raev_boble', 300);
   check('ræven ved løbeænderne jages også med tryk', await G(page, '!st.raev'));
 
   /* ---------- pynt for kløverblade ---------- */
@@ -129,6 +129,15 @@ const B = require('./bot.cjs');
   await page.evaluate(() => { const G = window.KG.G; G.flyTo(G.LIST ? G.LIST.indexOf('gaarden') : 3, 1); }); await sleep(2200); await shot(page, 'v029_14_gaarden_pyntet');
   check('stuehuset og laden males om (pixels skiftet)', await page.evaluate(() => { const c = document.createElement('canvas'); c.width = c.height = 4; const g = c.getContext('2d'); g.fillStyle = '#d4363c'; g.fillRect(0, 0, 4, 4); const n = window.KG.omfarv(g, 4, 4, 'lade_blaa'); const d = g.getImageData(0, 0, 1, 1).data; return n === 16 && d[2] > d[0]; }));
   await page.evaluate(() => { const G = window.KG.G; G.flyTo(G.LIST ? G.LIST.indexOf('skovkanten') : 2, 1); }); await sleep(1800); await shot(page, 'v029_15_skovkanten_hund');
+  /* v0.29b: honning fra bistadet med biavlerdragten, og honningkager i bageriet */
+  const hon = await page.evaluate(() => { const KG = window.KG, SIM = KG.SIM, st = KG.st, n = Date.now();
+    st.ejer = st.ejer.filter((x) => x !== 'biavler'); if (!st.ejer.includes('bistade')) st.ejer.push('bistade'); st.ved.honning = n - 3 * KG.HONNING.hver * 1000; const h0 = st.lager.honning || 0;
+    const a = SIM.tagHonning(st, n); st.ejer.push('biavler'); const b = SIM.tagHonning(st, n); const c = SIM.tagHonning(st, n);
+    const op = KG.BYG.bageri.opskrift.find((o) => o.ud.honningkage);
+    return { a: a.why, b: b.ok && b.n === 6 && (st.lager.honning || 0) + (b.moenter ? b.moenter / KG.CROPS.honning.pris : 0) === h0 + 6, c: c.why, op: !!(op && op.ind.honning && op.ind.smoer && op.ind.maelk && op.ind.mel), dyr: KG.CROPS.honningkage.pris > KG.CROPS.broed.pris }; });
+  check('honning kræver biavlerdragten', hon.a === 'dragt', hon.a);
+  check('med dragten giver tre portioner 6 honning i laden, og så er bistadet tomt', hon.b && hon.c === 'ingen', JSON.stringify(hon));
+  check('bageriet laver honningkager af mel, honning, smør og mælk, og de er dyrere end brød', hon.op && hon.dyr);
   /* Vidste du og tid i replikker */
   check('tre nye Vidste du-kort om kat, hund og ræv', await G(page, "['kat_rotter','raev_middag','vagt_raev'].every((id) => window.KG.CARDS.some((c) => c.id === id))"));
   check('tider siges i minutter og sekunder', await G(page, "window.KG.sigTid(45) === '45 sekunder' && window.KG.sigTid(60) === 'et minut' && window.KG.sigTid(90) === '2 minutter' && window.KG.sigTid(7 * 3600 + 25 * 60) === '7 timer og 25 minutter'"), await G(page, '[45,60,90].map(window.KG.sigTid).join(" | ")'));

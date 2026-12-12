@@ -32,7 +32,7 @@
       gem: {},
       byg: newByg(),
       prod: {},
-      ved: { log: now, hotel: now },
+      ved: { log: now, hotel: now, honning: now },
       power: { regnsky: 0, kasse: 0, bog: 0 },
       afgr: KG.CROP_START.slice(),
       xp: 0, niveau: 1,
@@ -170,7 +170,7 @@
       var f = o.dyr[d]; if (!f || typeof f !== 'object') continue;
       s.dyr[d].n = Math.floor(num(f.n, 0, 0, KG.DYR[d].max)); s.dyr[d].fedAt = num(f.fedAt, 0, 0); s.dyr[d].readyAt = num(f.readyAt, 0, 0); s.dyr[d].plage = f.plage ? 1 : 0;
     }
-    if (o.ved && typeof o.ved === 'object') { s.ved.log = num(o.ved.log, now); s.ved.hotel = num(o.ved.hotel, now); }
+    if (o.ved && typeof o.ved === 'object') { s.ved.log = num(o.ved.log, now); s.ved.hotel = num(o.ved.hotel, now); s.ved.honning = num(o.ved.honning, now); }
     if (o.power && typeof o.power === 'object') for (var pw in s.power) s.power[pw] = Math.floor(num(o.power[pw], 0, 0, 999));
     if (Array.isArray(o.afgr)) s.afgr = KG.CROP_ORDER.filter(function (id) { return o.afgr.indexOf(id) >= 0 || KG.CROP_START.indexOf(id) >= 0; });
     if (o.opg && typeof o.opg === 'object') { s.opg.i = Math.floor(num(o.opg.i, 0, 0, KG.OPGAVER.length)); s.opg.base = num(o.opg.base, 0, 0); }

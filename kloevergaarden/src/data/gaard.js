@@ -71,7 +71,9 @@
     bageri: {
       id: 'bageri', navn: 'Bageri', bestemt: 'Bageriet', gammel: 'Det gamle bageri', type: 'hus', sted: 'gaarden', niveau: 4,
       lvl: [{ pris: { moenter: 3000 }, tid: H }],
-      opskrift: [{ ind: { mel: 4, aeg: 2 }, ud: { broed: 3 }, tid: 4 * H }],
+      opskrift: [{ ind: { mel: 4, aeg: 2 }, ud: { broed: 3 }, tid: 4 * H },
+        /* v0.29b: honningkager af mel, honning, smør og mælk. Dyrere end brød */
+        { ind: { mel: 3, honning: 2, smoer: 1, maelk: 1 }, ud: { honningkage: 2 }, tid: 6 * H }],
       siger: 'Bageriet bager brød af mel og æg.', slidt: 'Det gamle bageri er slidt, og ovnen er kold. Renovér det, så kan det bage brød.'
     },
     /* v0.28 (Kaspers ønske 11/12): drivhuset. Skal renoveres, før man kan dyrke tomater og jordbær.

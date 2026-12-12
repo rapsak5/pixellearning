@@ -1315,12 +1315,14 @@
             const y = py + 190 + r * 260, ow = w0 - 40, aktiv = pv.r === r && (pv.state === 'laver' || pv.state === 'faerdig');
             ui.card(ctx, x0 - 20, y, ow + 40, 230, { green: aktiv });
             let x = x0 + 40;
+            /* v0.29b: honningkager har fire varer. Så står de tættere, og tiden står over knappen */
+            const tæt = Object.keys(o.ind).length >= 4, trin = tæt ? 88 : 130, iz = tæt ? 72 : 90;
             Object.keys(o.ind).forEach((k) => {
               const har = SIM.har(st, k), ok = har >= o.ind[k];
-              KG.putFit(ctx, 'item', { kind: k }, x + 30, y + 80, 90, 90);
-              ui.text(ctx, x + 30, y + 160, Math.min(har, 999) + '/' + o.ind[k], 34, { fill: ok ? COL.green : '#c0503a', weight: 700 });
-              KG.Z(x - 20, y + 20, 100, 170, () => KG.say(KG.CROPS[k].navn + '. Du har ' + har + ' i laden og skal bruge ' + o.ind[k] + '.'), 'ind_' + r + '_' + k);
-              x += 130;
+              KG.putFit(ctx, 'item', { kind: k }, x + 30, y + 80, iz, iz);
+              ui.text(ctx, x + 30, y + 160, Math.min(har, 999) + '/' + o.ind[k], tæt ? 30 : 34, { fill: ok ? COL.green : '#c0503a', weight: 700 });
+              KG.Z(x - 10, y + 20, trin - 8, 170, () => KG.say(KG.CROPS[k].navn + '. Du har ' + har + ' i laden og skal bruge ' + o.ind[k] + '.'), 'ind_' + r + '_' + k);
+              x += trin;
             });
             if (o.saeg) {
               /* v0.28: drivhuset. Egen såsæd fra laden, ellers købes den */
@@ -1331,8 +1333,8 @@
               KG.Z(x - 20, y + 20, 100, 170, () => KG.say(egen ? 'Du sår med en af dine egne ' + KG.CROPS[o.saeg].navn.toLowerCase() + ' fra laden. Det er gratis.' : 'Du har ingen ' + KG.CROPS[o.saeg].navn.toLowerCase() + ' i laden. Så køber du frø for ' + o.froe + ' mønter.'), 'ind_' + r + '_' + o.saeg);
               x += 130;
             }
-            KG.putFit(ctx, 'icon', { kind: 'next' }, x + 10, y + 90, 60, 60); x += 80;
-            Object.keys(o.ud).forEach((k) => { KG.putFit(ctx, 'item', { kind: k }, x + 40, y + 80, 100, 100); ui.text(ctx, x + 40, y + 160, '+' + o.ud[k], 36, { fill: COL.green, weight: 700 }); x += 140; });
+            KG.putFit(ctx, 'icon', { kind: 'next' }, x + 10, y + 90, tæt ? 48 : 60, tæt ? 48 : 60); x += tæt ? 56 : 80;
+            Object.keys(o.ud).forEach((k) => { KG.putFit(ctx, 'item', { kind: k }, x + 40, y + 80, tæt ? 84 : 100, tæt ? 84 : 100); ui.text(ctx, x + 40, y + 160, '+' + o.ud[k], 36, { fill: COL.green, weight: 700 }); x += 140; });
             const bx = x0 + ow - 400;
             if (aktiv && pv.state === 'faerdig') KG.pillBtn(ctx, bx, y + 60, 400, 110, 'Hent', () => { KG.close(L); KG.G.prodHent(id); }, 'prod_hent', { gold: true, size: 46, art: { name: 'item', params: { kind: Object.keys(o.ud)[0] } } });
             else if (aktiv) {
@@ -1340,7 +1342,7 @@
               KG.pillBtn(ctx, bx + 230, y + 100, 170, 70, String(pv.blade), () => { const res = SIM.prodSkynd(st, id, KG.now()); if (!res.ok) { KG.sfx.laast(); KG.say('Du mangler kløverblade.'); return; } KG.sfx.koeb(); KG.save(); }, 'prod_skynd', { gold: st.blade >= pv.blade, size: 34, art: { name: 'item', params: { kind: 'kloeverblad' } } });
             } else {
               const kan = SIM.kanLave(st, id, r) && pv.state === 'klar_til';
-              ui.text(ctx, bx - 60, y + 115, durTxt(o.tid), 36, { fill: COL.ink, weight: 700 });
+              ui.text(ctx, tæt ? bx + 200 : bx - 60, tæt ? y + 34 : y + 115, durTxt(o.tid), tæt ? 30 : 36, { fill: COL.ink, weight: 700 });
               KG.pillBtn(ctx, bx + 40, y + 60, 360, 110, 'Start', () => {
                 const res = SIM.prodStart(st, id, r, KG.now());
                 if (!res.ok) { KG.sfx.laast(); KG.say(res.why === 'travl' ? 'Huset er i gang. Vent til det er færdigt.' : 'Du mangler noget i laden. Gem det, når du høster.'); return; }

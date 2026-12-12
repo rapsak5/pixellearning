@@ -1107,6 +1107,35 @@
     }
     return b.done();
   }
+  /* v0.29b (Kaspers ønske 12/12): hegn med en stolpe i hvert hjørne og hver halvanden flise,
+     og to brede rafter mellem stolperne (i stedet for stakittet). Anker i startpunktet. len fliser, dir 'x' eller 'y' */
+  function sRaft(p) {
+    var len = p.len || 2, dir = p.dir || 'x', b = new B('raft' + stab(p)), n = Math.max(1, Math.round(len / 1.5)), i, T = 0.07;
+    function P3(t, o, z) { return dir === 'x' ? [t, o, z] : [o, t, z]; }
+    function pts(arr) { return arr.map(function (q) { var r = P3(q[0], q[1], q[2]); return I(r[0], r[1], r[2]); }); }
+    /* skygge på jorden */
+    b.poly(pts([[0, 0.05, 0], [len, 0.05, 0], [len, 0.3, 0], [0, 0.3, 0]]), '#20380c', { op: 0.16 });
+    /* to brede rafter */
+    [[6, 11], [14, 19]].forEach(function (zz) {
+      var lys = dir === 'x' ? '#c8935a' : '#b07a44', mork = dir === 'x' ? '#9a6838' : '#8a5a30';
+      b.poly(pts([[0, T * 0.4, zz[0]], [len, T * 0.4, zz[0]], [len, T * 0.4, zz[1]], [0, T * 0.4, zz[1]]]), b.linU([[0, lys], [1, mork]], 0, -zz[1], 0, -zz[0]), { s: '#5a3a1e', w: 0.5 });
+      b.poly(pts([[0, T * 0.4, zz[1]], [len, T * 0.4, zz[1]], [len, -T * 0.4, zz[1]], [0, -T * 0.4, zz[1]]]), '#e0b07a');
+      /* årer i træet */
+      var a0 = pts([[0.1, T * 0.4, (zz[0] + zz[1]) / 2]])[0], a1 = pts([[len - 0.1, T * 0.4, (zz[0] + zz[1]) / 2 + 0.6]])[0];
+      b.line([a0, a1], '#7a4a24', 0.5, { op: 0.45 });
+      if (p.snow) b.poly(pts([[0, T * 0.4, zz[1] + 1.2], [len, T * 0.4, zz[1] + 1.2], [len, -T * 0.4, zz[1] + 1.2], [len, -T * 0.4, zz[1]], [0, -T * 0.4, zz[1]]]), '#fff', { op: 0.95 });
+    });
+    /* stolper: firkantede, lidt højere end rafterne, med en skrå top */
+    for (i = 0; i <= n; i++) {
+      var t = i / n * len, H = 22;
+      var f1 = pts([[t - T, T, 0], [t + T, T, 0], [t + T, T, H], [t - T, T, H]]), f2 = pts([[t + T, T, 0], [t + T, -T, 0], [t + T, -T, H], [t + T, T, H]]);
+      b.ell(f1[0][0] + 2, f1[0][1] + 0.6, 4, 1.4, '#20380c', { op: 0.25 });
+      b.poly(dir === 'x' ? f1 : f2, '#8a5a30', { s: '#4a2e16', w: 0.5 });
+      b.poly(dir === 'x' ? f2 : f1, '#6a4224', { s: '#4a2e16', w: 0.5 });
+      b.poly(pts([[t - T, T, H], [t + T, T, H], [t + T, -T, H + 1.4], [t - T, -T, H + 1.4]]), p.snow ? '#fff' : '#c8945a', { s: '#4a2e16', w: 0.4 });
+    }
+    return b.done();
+  }
   function sVine(p) {
     var b = new B('vine' + stab(p)), r = rng('vine' + (p.seed || 0)), i;
     b.shadow(0, 1, 14, 4, 0.25);
@@ -1805,6 +1834,15 @@
         });
         b.path(b.P().M(-8, 12).L(8, 12).L(4, 24).L(-4, 24).Z(), '#d8b878', { s: '#8a6a3a', w: 1 });
         break;
+      case 'honningkage':
+        /* v0.29b: tre honningkager med hvid glasur og et hjerte */
+        [[-12, 8], [12, 8], [0, -6]].forEach(function (q, j) {
+          b.ell(q[0], q[1] + 3, 13, 5, '#5a2e14');
+          b.ell(q[0], q[1], 13, 9, b.rad([[0, '#c8783a'], [1, '#8a4a1e']], 0.4, 0.35, 0.8), { s: '#5a2e14', w: 0.9 });
+          b.path(b.P().M(q[0] - 8, q[1]).Q(q[0] - 4, q[1] - 4, q[0], q[1]).Q(q[0] + 4, q[1] + 4, q[0] + 8, q[1]), 'none', { s: '#fff', w: 1.6 });
+          if (j === 2) b.path(b.P().M(q[0], q[1] + 3).L(q[0] - 3.4, q[1] - 0.6).Q(q[0] - 3.4, q[1] - 3.6, q[0], q[1] - 1.6).Q(q[0] + 3.4, q[1] - 3.6, q[0] + 3.4, q[1] - 0.6).Z(), '#e0405a');
+        });
+        break;
       case 'rotte':
         /* v0.29: rotte og mus (plagen i laden) */
         rotte(b, 0, 16, 1.5, '#8a7464'); rotte(b, 6, -8, 0.9, '#a8988a');
@@ -2376,7 +2414,7 @@
     farmer: sFarmer, farmer_head: sFarmerHead, boots: sBoots, shirt: sShirt, overalls: sOveralls,
     otto: sOtto, icon: sIcon, item: sItem, tab: sTab,
     fence: sFence, coop: sCoop, berrybush: sBerrybush, vine: sVine, birdhouse: sBirdhouse, pond: sPond, pynt: sPynt, duck: sDuck, nisse: sNisse, bygning: sBygning, faar: sFaar, gris: sGris, loebeand: sLoebeand,
-    kat: sKat, hund: sHund, raev: sRaev, rotte: sRotte
+    kat: sKat, hund: sHund, raev: sRaev, rotte: sRotte, raft: sRaft
   };
   ART.names = Object.keys(SPR);
   var cache = {};

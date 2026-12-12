@@ -19,8 +19,8 @@ const { setup } = require('./testlib.cjs');
     st.plots.forEach((p, i) => { if (i % 3 === 0) { p.crop = 'korn'; p.sownAt = n - 9e5; p.readyAt = n - 1000; } });
     KG.save(); });
   const N = await G(page, 'st.plots.length');
-  check('Marken har 28 marker (7 rækker af 4)', N === 28, String(N));
-  check('de nye marker er med i kortet', await G(page, 'window.KG.FIELD.plots.length === 28'));
+  check('Marken har 42 marker (7 rækker af 6, v0.29b)', N === 42, String(N));
+  check('de nye marker er med i kortet', await G(page, 'window.KG.FIELD.plots.length === 42'));
   /* møllen: samme størrelse og plads hele tiden, mens den maler */
   const mo = await page.evaluate(async () => { const A = window.KG.ART || window.KG.A || null; const out = [];
     for (let r = 0; r < 8; r++) { const s = window.KG.sprite ? window.KG.sprite('bygning', { kind: 'moelle', lvl: 1, rot: r }) : null; if (s) out.push([s.w, s.h, s.ax, s.ay].map((x) => Math.round(x * 10) / 10).join(',')); }

@@ -51,7 +51,10 @@
     ost:       { id: 'ost',       navn: 'Ost',       pris: 300, sted: 'vare' },
     uld:       { id: 'uld',       navn: 'Uld',       pris: 150, sted: 'vare' },
     /* v0.28: grisene giver bacon (på en timer som de andre dyr) */
-    bacon:     { id: 'bacon',     navn: 'Bacon',     pris: 120, sted: 'vare' }
+    bacon:     { id: 'bacon',     navn: 'Bacon',     pris: 120, sted: 'vare' },
+    /* v0.29b (Kaspers ønske 12/12): honning fra bistadet (kræver biavlerdragten) og honningkager fra bageriet */
+    honning:   { id: 'honning',   navn: 'Honning',   pris: 90, sted: 'vare' },
+    honningkage: { id: 'honningkage', navn: 'Honningkager', pris: 340, sted: 'vare' }
   };
 
   /* Sorter: hver afgrøde på marken har to sorter med hver sine fordele.
@@ -184,13 +187,10 @@
     bladHver: 600,         // sekunder mellem kløverblade fra en stribe i blomst
     bladMax: 3,            // så mange kløverblade kan vente på striben
     stribeM2: 8,           // m² blomster pr. såning
-    /* marker: de første fire er gratis. Prisen for mark nr. 5, 6 ... 28 */
-    markPris: [{ moenter: 125 }, { moenter: 250 }, { moenter: 400 }, { moenter: 600 }, { moenter: 850 }, { moenter: 1100 }, { moenter: 1500 },
-      { moenter: 2000 }, { moenter: 2600, blade: 1 }, { moenter: 3400, blade: 2 }, { moenter: 4400, blade: 3 }, { moenter: 6000, blade: 4 },
-      /* v0.28: de tre nye rækker (mark nr. 17 til 28) */
-      { moenter: 7500, blade: 4 }, { moenter: 8500, blade: 4 }, { moenter: 9500, blade: 5 }, { moenter: 10500, blade: 5 },
-      { moenter: 12000, blade: 5 }, { moenter: 13500, blade: 6 }, { moenter: 15000, blade: 6 }, { moenter: 16500, blade: 6 },
-      { moenter: 18500, blade: 7 }, { moenter: 20500, blade: 7 }, { moenter: 22500, blade: 8 }, { moenter: 25000, blade: 8 }],
+    /* marker: de første fire er gratis. Prisen for mark nr. 5, 6 ... 42.
+       v0.29b (Kaspers ønske 12/12): 42 marker og lavere priser, så der er mange marker i gang. 100 + 30 * i^1,7 mønter (rundet til 50),
+       kløverblade fra mark nr. 13 (1, stiger med 1 for hver sjette, højst 6). Før kostede mark nr. 16 6.000 mønter og 4 kløverblade */
+    markPris: [{ moenter: 100 }, { moenter: 150 }, { moenter: 200 }, { moenter: 300 }, { moenter: 400 }, { moenter: 550 }, { moenter: 750 }, { moenter: 900 }, { moenter: 1150, blade: 1 }, { moenter: 1350, blade: 1 }, { moenter: 1600, blade: 1 }, { moenter: 1850, blade: 1 }, { moenter: 2150, blade: 1 }, { moenter: 2450, blade: 1 }, { moenter: 2750, blade: 2 }, { moenter: 3100, blade: 2 }, { moenter: 3450, blade: 2 }, { moenter: 3800, blade: 2 }, { moenter: 4200, blade: 2 }, { moenter: 4600, blade: 2 }, { moenter: 5000, blade: 3 }, { moenter: 5400, blade: 3 }, { moenter: 5850, blade: 3 }, { moenter: 6300, blade: 3 }, { moenter: 6750, blade: 3 }, { moenter: 7250, blade: 3 }, { moenter: 7750, blade: 4 }, { moenter: 8250, blade: 4 }, { moenter: 8750, blade: 4 }, { moenter: 9300, blade: 4 }, { moenter: 9850, blade: 4 }, { moenter: 10400, blade: 4 }, { moenter: 10950, blade: 5 }, { moenter: 11550, blade: 5 }, { moenter: 12150, blade: 5 }, { moenter: 12750, blade: 5 }, { moenter: 13350, blade: 5 }, { moenter: 14000, blade: 5 }],
     stribePris: [null, { moenter: 500 }, { moenter: 1200, blade: 2 }],
     /* æbler: bestøvning. Én sort alene giver lidt. To sorter giver mere. Bier giver fuld høst */
     enSort: 0.4, toSorter: 0.75,
@@ -227,22 +227,34 @@
   KG.NIVEAU_STEP = 1100;
   /* det, der låses op på hvert niveau. marker = så mange marker må man have i alt */
   KG.NIVEAU = {
+    /* v0.29b: 42 marker, flere marker tidligere (før 28, den sidste på niveau 26) */
     1: { marker: 5 },
     2: { afgroede: 'kartoffel', marker: 6, byg: ['fuglekasser'] },
-    3: { afgroede: 'gulerod', marker: 7, dyr: 'faar', byg: ['moelle', 'mosteri', 'faelder'] },
-    4: { afgroede: 'kaal', dyr: 'loebeaender', byg: ['bageri', 'insektnet'] },
-    5: { afgroede: 'loeg', marker: 8, dyr: 'koeer' },
-    6: { marker: 9, byg: ['mejeri', 'drivhus'] },
-    7: { marker: 10, dyr: 'grise' },
-    9: { marker: 11 },
-    10: { marker: 12 },
-    11: { marker: 13 },
-    12: { marker: 14 },
-    13: { marker: 15 },
-    14: { marker: 16 },
-    /* v0.28: de tre nye rækker, én mark pr. niveau */
-    15: { marker: 17 }, 16: { marker: 18 }, 17: { marker: 19 }, 18: { marker: 20 }, 19: { marker: 21 }, 20: { marker: 22 },
-    21: { marker: 23 }, 22: { marker: 24 }, 23: { marker: 25 }, 24: { marker: 26 }, 25: { marker: 27 }, 26: { marker: 28 }
+    3: { afgroede: 'gulerod', marker: 8, dyr: 'faar', byg: ['moelle', 'mosteri', 'faelder'] },
+    4: { afgroede: 'kaal', marker: 9, dyr: 'loebeaender', byg: ['bageri', 'insektnet'] },
+    5: { afgroede: 'loeg', marker: 10, dyr: 'koeer' },
+    6: { marker: 12, byg: ['mejeri', 'drivhus'] },
+    7: { marker: 13, dyr: 'grise' },
+    8: { marker: 14 },
+    9: { marker: 16 },
+    10: { marker: 17 },
+    11: { marker: 18 },
+    12: { marker: 20 },
+    13: { marker: 21 },
+    14: { marker: 22 },
+    15: { marker: 24 },
+    16: { marker: 25 },
+    17: { marker: 26 },
+    18: { marker: 28 },
+    19: { marker: 29 },
+    20: { marker: 31 },
+    21: { marker: 32 },
+    22: { marker: 34 },
+    23: { marker: 35 },
+    24: { marker: 37 },
+    25: { marker: 38 },
+    26: { marker: 40 },
+    27: { marker: 42 }
   };
 
   /* Ottos daglige gave (v0.7). Én gave pr. dag, man kigger forbi. Ingen stribe, der kan brydes

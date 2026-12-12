@@ -222,6 +222,7 @@
     st.ejer.push(itemId);
     if (itemId === 'kompost') st.kompost = Math.max(st.kompost, 1);          // den første skovlfuld følger med
     if (itemId === 'hotel') st.ved.hotel = st.last;
+    if (itemId === 'bistade') st.ved.honning = st.last;   // v0.29b: honningen begynder, når bistadet står der
     if (it.farve) { st.farve = st.farve || {}; st.farve[it.farve.del] = itemId; }   // v0.29: en ny farve males på med det samme
     return { ok: true, item: it };
   };

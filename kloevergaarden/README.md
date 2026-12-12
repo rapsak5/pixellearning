@@ -6,6 +6,18 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## v0.29b (12/12 formiddag): mere luft, 42 marker, større folde og nyt hegn
+
+Kaspers ønsker 12/12 (dikteret, med tre skærmbilleder fra live).
+
+* **Gården:** mere luft mellem stuehus, bageri, sø, lade og værksted. Bageriet står længere fra huset, og træet foran det er flyttet ud (`sideTrees` kan få egne pladser). Silo, høballer og hegn er rykket med.
+* **Marken: 6 x 7 = 42 marker** (`KG.FIELD.cols`, to kolonner mere mod møllen). Møllen, drivhuset, komposten, fuglekassen og blomsterkrukkerne er flyttet til højre, så krukkerne ikke står oven på møllen. Vejrets mønstre regner med 6 kolonner.
+* **Billigere marker og flere tidligere:** `REGLER.markPris` er 100 + 30 * i^1,7 mønter (rundet til 50), kløverblade fra mark nr. 13 (1 til 6). Mark nr. 16 koster 1.850 mønter og 1 kløverblad (før 6.000 og 4). `KG.NIVEAU` giver 42 marker på niveau 27 (før 28 på niveau 26), fx 12 marker på niveau 6.
+* **Større folde med hytterne igen:** grisestien og fårefolden er større, kofolden lidt større, og grisehytten og fåreshelteret står inde bagerst i foldene. Bænken og insekthotellet er flyttet.
+* **Honning** (`KG.HONNING`, `SIM.tagHonning` i `src/sim/have.js`): bistadet i Frugthaven laver en portion honning (2 krukker) hver halvanden time, højst tre portioner venter. Man skal have biavlerdragten for at tage honningen. Uden den åbner butikken med dragten valgt. Honningen går i laden (90 mønter stk.).
+* **Honningkager** i bageriet: 3 mel, 2 honning, 1 smør og 1 mælk giver 2 honningkager (340 mønter stk., brød 110). Tid 6 t før tillægget. Opskrifter med fire varer står tættere i husets panel. Nyt Vidste du-kort om bier og honning.
+* **Nyt hegn** (`raft` i `art.js`): en firkantet stolpe i hvert hjørne og ca. hver halvanden flise, og to brede rafter imellem. Tegnet i kode. `?hegn=gammelt` viser det gamle stakit.
+
 ## v0.29 (12/12): gårdkat mod rotter og mus, ræven og gårdhunden, pynt for kløverblade
 
 Kaspers idéer 12/12 kl. 06.33 og afgørelser kl. 06.50 (pynt koster kløverblade, ræven må tage dyr).

@@ -179,6 +179,24 @@
     return { ok: true, n: n };
   };
 
+  /* ---------- honning (v0.29b, Kaspers ønske 12/12) ----------
+     Bistadet laver en portion honning hvert halvanden time (højst tre venter). Man skal have biavlerdragten for at tage den */
+  KG.HONNING = { hver: 5400, portion: 2, max: 3 };
+  SIM.honningKlar = function (st, now) {
+    if (!has(st, 'bistade')) return 0;
+    var H = KG.HONNING; return Math.max(0, Math.min(H.max, Math.floor((now - (st.ved.honning || now)) / (H.hver * 1000))));
+  };
+  SIM.honningLeft = function (st, now) { var h = KG.HONNING.hver * 1000; return h - ((now - (st.ved.honning || now)) % h); };
+  SIM.tagHonning = function (st, now) {
+    if (!has(st, 'bistade')) return { ok: false, why: 'bistade' };
+    var n = SIM.honningKlar(st, now); if (n < 1) return { ok: false, why: 'ingen' };
+    if (!has(st, 'biavler')) return { ok: false, why: 'dragt', n: n };
+    var H = KG.HONNING, k = n * H.portion;
+    st.ved.honning = n >= H.max ? now : st.ved.honning + n * H.hver * 1000;
+    var v = SIM.earn(st, 'honning', k); tael(st, 'hoest_honning', k); st.stat.hoest++;
+    return { ok: true, n: k, moenter: v, gemt: SIM.sidstGemt || 0 };
+  };
+
   /* ---------- powerups ---------- */
   SIM.usePower = function (st, id, area, now) { var kv = 0;
     if (!(st.power[id] > 0)) return { ok: false, why: 'ingen' };

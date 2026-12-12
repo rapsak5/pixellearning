@@ -33,10 +33,10 @@
   /* mønster: hvilke marker (kolonne 0 til 3, række 0 til 3) rammes. v er 0 eller 1 (spejlet) */
   var MONSTER = {
     /* v0.28: Marken har 7 rækker. NR er antallet af rækker, så mønstrene passer til begge */
-    kolonner: function (c, r, v) { return v ? c >= 2 : c <= 1; },          // venstre eller højre halvdel
+    kolonner: function (c, r, v) { var NC = KG.FIELD.cols || 4; return v ? c >= NC / 2 : c < NC / 2; },          // venstre eller højre halvdel (v0.29b: 6 kolonner)
     raekker:  function (c, r, v) { var NR = KG.FIELD.rows ? KG.FIELD.rows.length : 4; return v ? r >= NR / 2 : r < NR / 2; },   // øverste eller nederste halvdel
-    midte:    function (c, r, v) { var NR = KG.FIELD.rows ? KG.FIELD.rows.length : 4; return v ? (c === 1 || c === 2) : Math.abs(r - (NR - 1) / 2) < NR / 4; },   // et bælte gennem midten
-    kryds:    function (c, r) { r = r % 4; return c === r || c + r === 3; }  // diagonalerne (gentaget for hver fjerde række)
+    midte:    function (c, r, v) { var NR = KG.FIELD.rows ? KG.FIELD.rows.length : 4, NC = KG.FIELD.cols || 4; return v ? Math.abs(c - (NC - 1) / 2) < NC / 4 : Math.abs(r - (NR - 1) / 2) < NR / 4; },   // et bælte gennem midten
+    kryds:    function (c, r) { r = r % 4; c = c % 4; return c === r || c + r === 3; }  // diagonalerne (gentaget for hver fjerde række)
   };
 
   KG.VEJR = {
