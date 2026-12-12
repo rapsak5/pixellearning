@@ -45,8 +45,8 @@ const vent = ms => new Promise(r => setTimeout(r, ms));
     const d = await pg.evaluate(() => ({ arter: KD.ARTER.length, aktive: KD.DYR.map(x => x.id), disk: KD.DISKETTER.filter(k => k.aktiv).map(k => k.id), kat: KD.KAT.length,
       tankestreg: JSON.stringify([KD.RAA, KD.REPLIK, KD.REPLIK_SPROG]).match(/[–—]| - /g) }));
     if (navn === 'tvaers') {
-      tjek('91 maskiner i registret', d.arter === 91, String(d.arter));
-      tjek('otte kategorier', d.kat === 8);
+      tjek('121 maskiner i registret', d.arter === 121, String(d.arter));
+      tjek('ti kategorier', d.kat === 10);
       tjek('ingen tankestreger i tekster', !d.tankestreg, String(d.tankestreg));
       console.log('aktive maskiner:', d.aktive.length, d.aktive.join(', '));
       console.log('aktive disketter:', d.disk.join(', '));

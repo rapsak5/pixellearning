@@ -1,8 +1,8 @@
-# Kend maskinerne (prototype 0.2, 11/12 2026)
+# Kend maskinerne (prototype 0.3, 12/12 2026)
 
-Søsterspil til Kend Dyrene. Samme motor: barnet vælger en diskette, stemmen siger "Find gravkoen", og barnet trykker. Otte disketter med 91 maskiner (Byggepladsen, Byen, Bondegården, Udrykning, Værktøj, Havnen, Lufthavnen, Skinner). Dansk, engelsk og tysk.
+Søsterspil til Kend Dyrene. Samme motor: barnet vælger en diskette, stemmen siger "Find gravkoen", og barnet trykker. Ti disketter med 121 maskiner (Byggepladsen, Byen, Bondegården, Udrykning, Værktøj, Havnen, Lufthavnen, Skinner, Både, Forsvaret). Dansk, engelsk og tysk.
 
-**Live som prototype på pixellearning.dk/kendmaskinerne/ (11/12).** Flisen på forsiden er mærket Prototype og linker hertil. Spillet har noindex som Kend Dyrene. 18 af 91 maskiner er tegnet (hold 1 til 6).
+**Live som prototype på pixellearning.dk/kendmaskinerne/ (11/12).** Flisen på forsiden er mærket Prototype og linker hertil. Spillet har noindex som Kend Dyrene. Se tegnestatus nedenfor og i manifest.json.
 
 ## Niveauer
 
@@ -27,3 +27,11 @@ Kun de seks fælles replikker fra Kend Dyrene findes (forkert svar, niveauer, Vi
 ## Forhaandshentning (12/12 2026)
 
 Saa snart startskaermen er vist, henter spillet alle aktive maskiner (helfigur, saa portraet) og al lyd paa det valgte sprog i baggrunden, fire filer ad gangen (`forhaandshent` i `src/spil.js`, `KD.lyd.hentEn` i `src/lyd.js`). Rækkefoelge: helfigurer, spoergsmaal og faelles replikker, portraetter, Laer-bogen. Et sprogskift henter det nye sprogs lyd. Med `?test=1` er den slaaet fra, medmindre `forhaand=1` staar i adressen. Dansk: 220 filer, ca. 9,8 MB.
+
+## Både og Forsvaret (12/12 2026)
+
+* To nye disketter med 15 maskiner hver, alle 30 tegnet i ChatGPT (hold 27 til 37, plus 30b).
+  * **Både** (`baade`, finalescene `havet`): robåd, motorbåd, tankskib, krydstogtskib, sejlskib (niveau 1), kajak, jolle, katamaran, gummibåd, vandscooter, luftpudebåd, isbryder, hjuldamper, sandsuger, vindmølleskib (niveau 2). Sejlbåden bliver på Havnen.
+  * **Forsvaret** (`forsvaret`, finalescene `oevelsesterraenet`): kampvogn, jagerfly, transportfly, militærhelikopter, militærlastbil (niveau 1), pansret mandskabsvogn, minerydder, bjærgningskampvogn, brolægger, terrænbil, radarfly, tankfly, fregat, ubåd, militærambulance (niveau 2). Store platforme, ingen droner, missiler eller bomber. Ingen nationale mærker, flag eller numre.
+* Kampvognens helfigur fra hold 32 er brugt. Hold 32b (ren profil) fik camouflage og passer ikke til portrættet.
+* Ingen lyd til de to disketter endnu. Telefonens stemme læser op.

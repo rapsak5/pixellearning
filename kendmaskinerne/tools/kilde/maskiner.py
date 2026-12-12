@@ -12,6 +12,8 @@ KAT = [
  ('havnen','Havnen','The harbour','Der Hafen','havnen'),
  ('lufthavnen','Lufthavnen','The airport','Der Flughafen','lufthavnen'),
  ('skinner','Skinner','On the rails','Auf Schienen','banegaarden'),
+ ('baade','Både','Boats','Boote','havet'),
+ ('forsvaret','Forsvaret','The military','Militär','oevelsesterraenet'),
 ]
 
 B='byggepladsen'
@@ -120,3 +122,37 @@ m(B,'s_tog','S-tog','S-toget','et S-tog','Suburban train','a suburban train','S-
 m(B,'letbane','Letbane','letbanen','en letbane','Tram','a tram','Straßenbahn','die Straßenbahn','eine Straßenbahn',2,'stor','jord','Letbanen kører på skinner midt i byen og får strøm fra en ledning over sig.')
 m(B,'draesine','Dræsine','dræsinen','en dræsine','Draisine','a draisine','Draisine','die Draisine','eine Draisine',2,'lille','jord','Dræsinen er en lille vogn på skinner, som man selv pumper eller træder frem.')
 m(B,'skinnegraver','Skinnegraver','skinnegraveren','en skinnegraver','Road-rail excavator','a road-rail excavator','Zweiwegebagger','den Zweiwegebagger','ein Zweiwegebagger',2,'stor','jord','Skinnegraveren har både hjul og små skinnehjul, så den kan køre på vejen og på sporet.')
+
+B='baade'
+m(B,'robaad','Robåd','robåden','en robåd','Rowing boat','a rowing boat','Ruderboot','das Ruderboot','ein Ruderboot',1,'mellem','vand','I robåden sidder man med ryggen fremad og trækker årerne gennem vandet.')
+m(B,'motorbaad','Motorbåd','motorbåden','en motorbåd','Motorboat','a motorboat','Motorboot','das Motorboot','ein Motorboot',1,'stor','vand','Motorbåden har en motor bagpå og kan sejle så hurtigt, at det sprøjter.')
+m(B,'tankskib','Tankskib','tankskibet','et tankskib','Tanker','a tanker','Tanker','den Tanker','ein Tanker',1,'kaempe','vand','Tankskibet har store tanke inde i skroget og sejler olie og brændstof over havet.')
+m(B,'krydstogtskib','Krydstogtskib','krydstogtskibet','et krydstogtskib','Cruise ship','a cruise ship','Kreuzfahrtschiff','das Kreuzfahrtschiff','ein Kreuzfahrtschiff',1,'kaempe','vand','Krydstogtskibet er som et flydende hotel med pool, restauranter og tusindvis af gæster.')
+m(B,'sejlskib','Sejlskib','sejlskibet','et sejlskib','Tall ship','a tall ship','Großsegler','den Großsegler','ein Großsegler',1,'kaempe','vand','Sejlskibet har tre høje master og mange sejl. Sådan så skibene ud i gamle dage.')
+m(B,'kajak','Kajak','kajakken','en kajak','Kayak','a kayak','Kajak','den Kajak','ein Kajak',2,'lille','vand','I kajakken sidder man helt nede i båden og padler med en pagaj, der har blad i begge ender.')
+m(B,'jolle','Jolle','jollen','en jolle','Dinghy','a dinghy','Jolle','die Jolle','eine Jolle',2,'lille','vand','Jollen er en lille sejlbåd til én person. Mange børn lærer at sejle i en jolle.')
+m(B,'katamaran','Katamaran','katamaranen','en katamaran','Catamaran','a catamaran','Katamaran','den Katamaran','ein Katamaran',2,'stor','vand','Katamaranen har to smalle skrog ved siden af hinanden, så den ligger meget roligt.')
+m(B,'gummibaad','Gummibåd','gummibåden','en gummibåd','Inflatable boat','an inflatable boat','Schlauchboot','das Schlauchboot','ein Schlauchboot',2,'mellem','vand','Gummibåden er fyldt med luft, så den bliver oven på vandet.')
+m(B,'vandscooter','Vandscooter','vandscooteren','en vandscooter','Water scooter','a water scooter','Wassermotorrad','das Wassermotorrad','ein Wassermotorrad',2,'lille','vand','På vandscooteren sidder man som på en motorcykel og kører hen over vandet.')
+m(B,'luftpudebaad','Luftpudebåd','luftpudebåden','en luftpudebåd','Hovercraft','a hovercraft','Luftkissenboot','das Luftkissenboot','ein Luftkissenboot',2,'stor','vand','Luftpudebåden svæver på en pude af luft og kan køre både på vand og på land.')
+m(B,'isbryder','Isbryder','isbryderen','en isbryder','Icebreaker','an icebreaker','Eisbrecher','den Eisbrecher','ein Eisbrecher',2,'kaempe','vand','Isbryderen har en tyk og stærk bov, der knuser isen, så andre skibe kan komme igennem.')
+m(B,'hjuldamper','Hjuldamper','hjuldamperen','en hjuldamper','Paddle steamer','a paddle steamer','Raddampfer','den Raddampfer','ein Raddampfer',2,'stor','vand','Hjuldamperen har store hjul med skovle på siden, der drejer rundt og skubber den frem.')
+m(B,'sandsuger','Sandsuger','sandsugeren','en sandsuger','Dredger','a dredger','Saugbagger','den Saugbagger','ein Saugbagger',2,'stor','vand','Sandsugeren suger sand op fra havbunden gennem et langt rør.')
+m(B,'vindmoelleskib','Vindmølleskib','vindmølleskibet','et vindmølleskib','Wind turbine ship','a wind turbine ship','Errichterschiff','das Errichterschiff','ein Errichterschiff',2,'kaempe','vand','Vindmølleskibet stiller sig op på lange ben på havbunden og bygger vindmøller ude på havet.')
+
+B='forsvaret'
+m(B,'kampvogn','Kampvogn','kampvognen','en kampvogn','Tank','a tank','Kampfpanzer','den Kampfpanzer','ein Kampfpanzer',1,'stor','jord','Kampvognen kører på brede larvefødder og har tykke plader af stål, der beskytter dem, der sidder indeni.')
+m(B,'jagerfly','Jagerfly','jagerflyet','et jagerfly','Fighter jet','a fighter jet','Kampfjet','den Kampfjet','ein Kampfjet',1,'stor','luft','Jagerflyet er så hurtigt, at det kan flyve hurtigere end lyden.')
+m(B,'transportfly','Transportfly','transportflyet','et transportfly','Transport plane','a transport plane','Transportflugzeug','das Transportflugzeug','ein Transportflugzeug',1,'kaempe','jord','Transportflyet har en stor klap bagi, så biler og lastbiler kan køre lige ind i flyet.')
+m(B,'militaerhelikopter','Militærhelikopter','militærhelikopteren','en militærhelikopter','Transport helicopter','a transport helicopter','Transporthubschrauber','den Transporthubschrauber','ein Transporthubschrauber',1,'stor','luft','Den store militærhelikopter har to propeller og kan løfte en bil i et reb under sig.')
+m(B,'militaerlastbil','Militærlastbil','militærlastbilen','en militærlastbil','Army truck','an army truck','Militärlaster','den Militärlaster','ein Militärlaster',1,'stor','jord','Militærlastbilen har store hjul og kan køre gennem mudder og dybe vandpytter.')
+m(B,'mandskabsvogn','Pansret mandskabsvogn','den pansrede mandskabsvogn','en pansret mandskabsvogn','Armoured personnel carrier','an armoured personnel carrier','Schützenpanzer','den Schützenpanzer','ein Schützenpanzer',2,'stor','jord','Den pansrede mandskabsvogn har otte hjul og kører soldater sikkert frem bag tykke plader.')
+m(B,'minerydder','Minerydder','minerydderen','en minerydder','Mine clearer','a mine clearer','Minenräumpanzer','den Minenräumpanzer','ein Minenräumpanzer',2,'stor','jord','Minerydderen har en tromle med kæder foran, der slår på jorden og gør vejen sikker.')
+m(B,'bjaergningskampvogn','Bjærgningskampvogn','bjærgningskampvognen','en bjærgningskampvogn','Recovery tank','a recovery tank','Bergepanzer','den Bergepanzer','ein Bergepanzer',2,'stor','jord','Bjærgningskampvognen har en kran og et stærkt spil og trækker andre køretøjer fri, når de sidder fast.')
+m(B,'brolaegger','Brolægger','brolæggeren','en brolægger','Bridge layer','a bridge layer','Brückenleger','den Brückenleger','ein Brückenleger',2,'stor','jord','Brolæggeren har en sammenfoldet bro på ryggen og kan lægge den ud over en å på få minutter.')
+m(B,'terraenbil','Terrænbil','terrænbilen','en terrænbil','Army off-roader','an army off-roader','Geländewagen','den Geländewagen','ein Geländewagen',2,'mellem','jord','Terrænbilen er lille og stærk og kan køre, hvor der ingen vej er.')
+m(B,'radarfly','Radarfly','radarflyet','et radarfly','Radar plane','a radar plane','Radarflugzeug','das Radarflugzeug','ein Radarflugzeug',2,'kaempe','luft','Radarflyet har en stor rund skive på ryggen, der drejer rundt og holder øje med himlen langt væk.')
+m(B,'tankfly','Tankfly','tankflyet','et tankfly','Tanker plane','a tanker plane','Tankflugzeug','das Tankflugzeug','ein Tankflugzeug',2,'kaempe','luft','Tankflyet kan fylde brændstof på andre fly, mens de flyver.')
+m(B,'fregat','Fregat','fregatten','en fregat','Frigate','a frigate','Fregatte','die Fregatte','eine Fregatte',2,'kaempe','vand','Fregatten er et stort gråt skib med radar på masten og plads til en helikopter bagpå.')
+m(B,'ubaad','Ubåd','ubåden','en ubåd','Submarine','a submarine','U-Boot','das U-Boot','ein U-Boot',2,'kaempe','vand','Ubåden kan dykke ned og sejle under vandet i mange dage.')
+m(B,'militaerambulance','Militærambulance','militærambulancen','en militærambulance','Army ambulance','an army ambulance','Sanitätsfahrzeug','das Sanitätsfahrzeug','ein Sanitätsfahrzeug',2,'stor','jord','Militærambulancen har panser og kører syge og sårede hurtigt hen til en læge.')

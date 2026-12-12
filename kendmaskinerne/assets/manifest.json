@@ -20,6 +20,24 @@
       "runtime": "optimized/01_start/startskaerm.webp"
     },
     {
+      "path": "03_backgrounds/havet.png",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/03_backgrounds/havet.webp"
+    },
+    {
+      "path": "03_backgrounds/oevelsesterraenet.png",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/03_backgrounds/oevelsesterraenet.webp"
+    },
+    {
       "path": "02_machines/bondegaarden/ballepresser_helfigur.png",
       "size_px": [
         1296,
@@ -378,6 +396,276 @@
       ],
       "quality": "production_candidate",
       "runtime": "optimized/machines/udrykning/stigevogn_portraet.webp"
+    },
+    {
+      "path": "02_machines/baade/gummibaad_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/gummibaad_helfigur.webp"
+    },
+    {
+      "path": "02_machines/baade/gummibaad_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/gummibaad_portraet.webp"
+    },
+    {
+      "path": "02_machines/baade/hjuldamper_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/hjuldamper_helfigur.webp"
+    },
+    {
+      "path": "02_machines/baade/hjuldamper_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/hjuldamper_portraet.webp"
+    },
+    {
+      "path": "02_machines/baade/isbryder_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/isbryder_helfigur.webp"
+    },
+    {
+      "path": "02_machines/baade/isbryder_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/isbryder_portraet.webp"
+    },
+    {
+      "path": "02_machines/baade/jolle_helfigur.png",
+      "size_px": [
+        1280,
+        853
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/jolle_helfigur.webp"
+    },
+    {
+      "path": "02_machines/baade/jolle_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/jolle_portraet.webp"
+    },
+    {
+      "path": "02_machines/baade/kajak_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/kajak_helfigur.webp"
+    },
+    {
+      "path": "02_machines/baade/kajak_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/kajak_portraet.webp"
+    },
+    {
+      "path": "02_machines/baade/katamaran_helfigur.png",
+      "size_px": [
+        1280,
+        853
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/katamaran_helfigur.webp"
+    },
+    {
+      "path": "02_machines/baade/katamaran_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/katamaran_portraet.webp"
+    },
+    {
+      "path": "02_machines/baade/krydstogtskib_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/krydstogtskib_helfigur.webp"
+    },
+    {
+      "path": "02_machines/baade/krydstogtskib_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/krydstogtskib_portraet.webp"
+    },
+    {
+      "path": "02_machines/baade/luftpudebaad_helfigur.png",
+      "size_px": [
+        1280,
+        853
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/luftpudebaad_helfigur.webp"
+    },
+    {
+      "path": "02_machines/baade/luftpudebaad_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/luftpudebaad_portraet.webp"
+    },
+    {
+      "path": "02_machines/baade/motorbaad_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/motorbaad_helfigur.webp"
+    },
+    {
+      "path": "02_machines/baade/motorbaad_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/motorbaad_portraet.webp"
+    },
+    {
+      "path": "02_machines/baade/robaad_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/robaad_helfigur.webp"
+    },
+    {
+      "path": "02_machines/baade/robaad_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/robaad_portraet.webp"
+    },
+    {
+      "path": "02_machines/baade/sandsuger_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/sandsuger_helfigur.webp"
+    },
+    {
+      "path": "02_machines/baade/sandsuger_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/sandsuger_portraet.webp"
+    },
+    {
+      "path": "02_machines/baade/sejlskib_helfigur.png",
+      "size_px": [
+        1280,
+        853
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/sejlskib_helfigur.webp"
+    },
+    {
+      "path": "02_machines/baade/sejlskib_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/sejlskib_portraet.webp"
+    },
+    {
+      "path": "02_machines/baade/tankskib_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/tankskib_helfigur.webp"
+    },
+    {
+      "path": "02_machines/baade/tankskib_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/tankskib_portraet.webp"
+    },
+    {
+      "path": "02_machines/baade/vandscooter_helfigur.png",
+      "size_px": [
+        1280,
+        960
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/vandscooter_helfigur.webp"
+    },
+    {
+      "path": "02_machines/baade/vandscooter_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/vandscooter_portraet.webp"
+    },
+    {
+      "path": "02_machines/baade/vindmoelleskib_helfigur.png",
+      "size_px": [
+        1280,
+        853
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/vindmoelleskib_helfigur.webp"
+    },
+    {
+      "path": "02_machines/baade/vindmoelleskib_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/baade/vindmoelleskib_portraet.webp"
     },
     {
       "path": "02_machines/byen/bil_helfigur.png",
@@ -882,6 +1170,276 @@
       ],
       "quality": "production_candidate",
       "runtime": "optimized/machines/byggepladsen/vejtromle_portraet.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/bjaergningskampvogn_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/bjaergningskampvogn_helfigur.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/bjaergningskampvogn_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/bjaergningskampvogn_portraet.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/brolaegger_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/brolaegger_helfigur.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/brolaegger_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/brolaegger_portraet.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/fregat_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/fregat_helfigur.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/fregat_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/fregat_portraet.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/jagerfly_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/jagerfly_helfigur.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/jagerfly_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/jagerfly_portraet.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/kampvogn_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/kampvogn_helfigur.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/kampvogn_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/kampvogn_portraet.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/mandskabsvogn_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/mandskabsvogn_helfigur.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/mandskabsvogn_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/mandskabsvogn_portraet.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/militaerambulance_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/militaerambulance_helfigur.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/militaerambulance_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/militaerambulance_portraet.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/militaerhelikopter_helfigur.png",
+      "size_px": [
+        1280,
+        960
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/militaerhelikopter_helfigur.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/militaerhelikopter_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/militaerhelikopter_portraet.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/militaerlastbil_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/militaerlastbil_helfigur.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/militaerlastbil_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/militaerlastbil_portraet.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/minerydder_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/minerydder_helfigur.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/minerydder_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/minerydder_portraet.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/radarfly_helfigur.png",
+      "size_px": [
+        1280,
+        960
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/radarfly_helfigur.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/radarfly_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/radarfly_portraet.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/tankfly_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/tankfly_helfigur.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/tankfly_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/tankfly_portraet.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/terraenbil_helfigur.png",
+      "size_px": [
+        1280,
+        640
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/terraenbil_helfigur.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/terraenbil_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/terraenbil_portraet.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/transportfly_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/transportfly_helfigur.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/transportfly_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/transportfly_portraet.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/ubaad_helfigur.png",
+      "size_px": [
+        1280,
+        427
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/ubaad_helfigur.webp"
+    },
+    {
+      "path": "02_machines/forsvaret/ubaad_portraet.png",
+      "size_px": [
+        1280,
+        1280
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/forsvaret/ubaad_portraet.webp"
     }
   ],
   "afvist_uden_alfa": []
