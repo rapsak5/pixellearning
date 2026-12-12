@@ -2003,5 +2003,165 @@ window.STEMME_KLIP = [
 [
 "kg501.mp3",
 "Se den på gården."
+],
+[
+"kg502.mp3",
+"Din bog. Du har samlet 0 af 39 kort."
+],
+[
+"kg503.mp3",
+"Din bog. Du har samlet 1 af 39 kort."
+],
+[
+"kg504.mp3",
+"Din bog. Du har samlet 2 af 39 kort."
+],
+[
+"kg505.mp3",
+"Din bog. Du har samlet 3 af 39 kort."
+],
+[
+"kg506.mp3",
+"Din bog. Du har samlet 4 af 39 kort."
+],
+[
+"kg507.mp3",
+"Din bog. Du har samlet 5 af 39 kort."
+],
+[
+"kg508.mp3",
+"Din bog. Du har samlet 6 af 39 kort."
+],
+[
+"kg509.mp3",
+"Din bog. Du har samlet 7 af 39 kort."
+],
+[
+"kg510.mp3",
+"Din bog. Du har samlet 8 af 39 kort."
+],
+[
+"kg511.mp3",
+"Din bog. Du har samlet 9 af 39 kort."
+],
+[
+"kg512.mp3",
+"Din bog. Du har samlet 10 af 39 kort."
+],
+[
+"kg513.mp3",
+"Din bog. Du har samlet 11 af 39 kort."
+],
+[
+"kg514.mp3",
+"Din bog. Du har samlet 12 af 39 kort."
+],
+[
+"kg515.mp3",
+"Din bog. Du har samlet 13 af 39 kort."
+],
+[
+"kg516.mp3",
+"Din bog. Du har samlet 14 af 39 kort."
+],
+[
+"kg517.mp3",
+"Din bog. Du har samlet 15 af 39 kort."
+],
+[
+"kg518.mp3",
+"Din bog. Du har samlet 16 af 39 kort."
+],
+[
+"kg519.mp3",
+"Din bog. Du har samlet 17 af 39 kort."
+],
+[
+"kg520.mp3",
+"Din bog. Du har samlet 18 af 39 kort."
+],
+[
+"kg521.mp3",
+"Din bog. Du har samlet 19 af 39 kort."
+],
+[
+"kg522.mp3",
+"Din bog. Du har samlet 20 af 39 kort."
+],
+[
+"kg523.mp3",
+"Din bog. Du har samlet 21 af 39 kort."
+],
+[
+"kg524.mp3",
+"Din bog. Du har samlet 22 af 39 kort."
+],
+[
+"kg525.mp3",
+"Din bog. Du har samlet 23 af 39 kort."
+],
+[
+"kg526.mp3",
+"Din bog. Du har samlet 24 af 39 kort."
+],
+[
+"kg527.mp3",
+"Din bog. Du har samlet 25 af 39 kort."
+],
+[
+"kg528.mp3",
+"Din bog. Du har samlet 26 af 39 kort."
+],
+[
+"kg529.mp3",
+"Din bog. Du har samlet 27 af 39 kort."
+],
+[
+"kg530.mp3",
+"Din bog. Du har samlet 28 af 39 kort."
+],
+[
+"kg531.mp3",
+"Din bog. Du har samlet 29 af 39 kort."
+],
+[
+"kg532.mp3",
+"Din bog. Du har samlet 30 af 39 kort."
+],
+[
+"kg533.mp3",
+"Din bog. Du har samlet 31 af 39 kort."
+],
+[
+"kg534.mp3",
+"Din bog. Du har samlet 32 af 39 kort."
+],
+[
+"kg535.mp3",
+"Din bog. Du har samlet 33 af 39 kort."
+],
+[
+"kg536.mp3",
+"Din bog. Du har samlet 34 af 39 kort."
+],
+[
+"kg537.mp3",
+"Din bog. Du har samlet 35 af 39 kort."
+],
+[
+"kg538.mp3",
+"Din bog. Du har samlet 36 af 39 kort."
+],
+[
+"kg539.mp3",
+"Din bog. Du har samlet 37 af 39 kort."
+],
+[
+"kg540.mp3",
+"Din bog. Du har samlet 38 af 39 kort."
+],
+[
+"kg541.mp3",
+"Din bog. Du har samlet 39 af 39 kort."
 ]
 ];
