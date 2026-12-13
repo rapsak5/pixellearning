@@ -21,9 +21,19 @@ check('fuglekasser 20 % billigere', KG.BYG.fuglekasser.lvl[0].pris.moenter === 2
 /* tiderne: sammenlign med v0.35's tider (TID_OP) */
 const v35 = s => KG.TID_OP(s);
 check('renovering tager 20 % kortere tid', Math.abs(KG.BYG.mosteri.lvl[0].tid - v35(foer.mosteri[0].t) * 0.8) <= 150, KG.BYG.mosteri.lvl[0].tid);
-check('udvidelse tager 30 % kortere tid', Math.abs(KG.BYG.mosteri.lvl[1].tid - v35(foer.mosteri[1].t) * 0.7) <= 150, KG.BYG.mosteri.lvl[1].tid);
-check('æblemost tager det halve (under 5 t)', nuOp <= 5 * 3600 && Math.abs(nuOp - v35(foerOp) * 0.5) <= 150, nuOp);
-check('mel tager en fjerdedel kortere', Math.abs(nuMel - v35(foerMel) * 0.75) <= 150, nuMel);
+const halv = (s) => s >= 3600 ? Math.min(6 * 3600, Math.floor(s / 1800) * 1800) : s;   // v0.36b
+check('udvidelse tager 30 % kortere tid, rundet ned til halve timer', KG.BYG.mosteri.lvl[1].tid === halv(v35(foer.mosteri[1].t) * 0.7), KG.BYG.mosteri.lvl[1].tid);
+check('æblemost tager det halve, rundet ned (4 t 30)', nuOp === 4.5 * 3600, nuOp);
+check('mel tager en fjerdedel kortere, rundet ned (3 t 30)', nuMel === 3.5 * 3600, nuMel);
+/* v0.36b: intet over 6 timer */
+const alle = [];
+Object.values(KG.CROPS).forEach((c) => alle.push(c.tid || 0));
+[KG.TREES, KG.BUSKE].forEach((M) => Object.values(M).forEach((x) => alle.push(x.vokse || 0, x.frugt || 0)));
+Object.values(KG.DYR).forEach((d) => alle.push(d.tid || 0));
+Object.values(KG.BYG).forEach((B) => { B.lvl.forEach((l) => alle.push(l.tid || 0)); (B.opskrift || []).forEach((o) => alle.push(o.tid || 0)); });
+check('intet tager over 6 timer', Math.max(...alle) <= 6 * 3600, Math.max(...alle));
+check('alt fra 1 time er hele halve timer', alle.every((s) => s < 3600 || s % 1800 === 0), alle.filter((s) => s >= 3600 && s % 1800).join());
+check('osten tager 6 t (før 14 t 20)', KG.BYG.mejeri.opskrift[1].tid === 6 * 3600, KG.BYG.mejeri.opskrift[1].tid);
 KG.tider('foer'); check('KG.tider(foer) giver de gamle priser og tider', KG.BYG.mosteri.lvl[0].pris.moenter === 2000 && KG.BYG.mosteri.opskrift[0].tid === foerOp); KG.tider('nu');
 
 /* gårdbutikken */

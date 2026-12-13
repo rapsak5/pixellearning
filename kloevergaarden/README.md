@@ -247,3 +247,13 @@ Kaspers ønske 13/12 kl. 20.52: forædling og æblemost skal tage kortere tid, b
 * **Kortere forædling:** alle opskrifter en fjerdedel kortere, æblemost det halve (4 t 55, før 9 t 45). Mel og brød 3 t 55, smør 2 t 10, ost 10 t 45, honningkager 5 t 35, syltetøj 3 til 4 t 40. Drivhuset følger med (tomater 3 t 55, jordbær 5 t 35).
 * **Gårdbutikken:** 5 hylder fra start, derefter 7 og 9 (vinduet har plads til 9). Gamle gem rykker op: 5 hylder bliver 7, 7 bliver 9.
 * `KG.tider('foer')` giver stadig de gamle tal (testene). Ny `tools/test_v036.cjs` (14 tjek, uden browser). `test_sim` er rettet til de nye tider.
+
+## v0.36b (13/12 kl. 21.22): intet over 6 timer
+
+Kaspers ønske: intet over 6 timer, og rund ned for resten. `KG.TID_MAX` og linjen før `KG.tider` i `src/data/gaard.js`: alle tider fra 1 time og op rundes ned til hele halve timer og højst 6 timer. Gælder afgrøder, træer, buske, dyr, byggeri og forædling. Under 1 time er uændret.
+
+* Afgrøder: gulerødder 1 t, løg 2 t, kål 3 t, tomater 4 t, jordbær 6 t (før 6 t 15).
+* Dyr: får 6 t (før 9 t 45), grise 4 t.
+* Forædling: mel og brød 3 t 30, æblemost 4 t 30, ost 6 t (før 14 t 20), honningkager 5 t 30, smør 2 t.
+* Byggeri: renovering 50 min til 1 t, første udvidelse 2 t 30, de næste 6 t. Siloens sidste trin 6 t. Gårdbutikken 1 t, 2 t 30 og 5 t.
+* `test_v036` har 17 tjek (bl.a. "intet tager over 6 timer"). `test_sim` er rettet til de nye tider.

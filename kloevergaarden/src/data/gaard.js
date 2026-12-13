@@ -176,6 +176,10 @@
       });
       (B.opskrift || []).forEach(function (o) { if (o.tid) felter.push([o, 'tid', o.tid, fem(KG.TID_OP(o.tid) * (o.ud.most ? 0.5 : 0.75))]); });
     });
+    /* v0.36b (Kaspers ønske 13/12 kl. 21.22): intet tager over 6 timer, og alt fra 1 time og op rundes ned til hele
+       halve timer. Gælder alle tider her: afgrøder, træer, buske, dyr, byggeri og forædling. Under 1 time er uændret */
+    KG.TID_MAX = 6 * H;
+    felter.forEach(function (f) { if (f[3] >= H) f[3] = Math.min(KG.TID_MAX, Math.floor(f[3] / 1800) * 1800); });
     KG.tider = function (hvilke) {
       felter.forEach(function (f) { f[0][f[1]] = hvilke === 'foer' ? f[2] : f[3]; }); KG.TIDER = hvilke;
       prisFelter.forEach(function (f) { f[0].moenter = hvilke === 'foer' ? f[1] : f[2]; });
