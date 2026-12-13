@@ -871,3 +871,12 @@ Flere replikker, som test_flow fandt (hjælpere, dine ting, plager, bær, sorter
   * I spillet: Late for the Party
 * **pl007.mp3** Nå julefrokosten
 * **pl008.mp3** Kommer snart.
+
+## v0.32 (13/12): ikke plads i laden
+kg691 Ups, ikke plads i laden.
+kg692 Sælg noget i laden, eller byg siloen større.
+kg693 Så kan du høste.
+kg694 Laden er fuld.
+kg695 Sælg noget, eller tryk på Større og byg siloen større.
+kg696 Så er der plads til mere høst.
+kg697 Siloen er allerede så stor, den kan blive.

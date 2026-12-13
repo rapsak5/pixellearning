@@ -122,6 +122,7 @@
     var p = st.plots[plotId]; if (!p || !p.crop) return { ok: false, why: 'tom' };
     if (now < p.readyAt) return { ok: false, why: 'vokser' };
     var R = KG.REGLER, id = p.crop, so = KG.SORT[p.sort] || KG.SORTER[id][0], n = SIM.yieldOf(st, p, now), vare = SIM.vareOf(id, so);
+    if (SIM.kanGemme && !SIM.kanGemme(st, vare, n)) return SIM.ikkePlads(st, vare, n);
     var res = { ok: true, crop: id, vare: vare, sort: so.id, n: n, normal: KG.CROPS[id].udbytte, bonus: p.bonus, traet: p.traet, sick: p.sick, kompost: false,
       uBier: !!KG.CROPS[id].bestoev && !SIM.bestoevet(st, plotId, now) };
     res.moenter = SIM.earn(st, vare, n);

@@ -82,6 +82,7 @@
     if (SIM.treeTjek(st, slot, now)) return { ok: false, why: 'doed' };
     if (now < t.readyAt) return { ok: false, why: 'vokser' };
     var d = KG.TREES[t.sort], n = SIM.pickYield(st, t), pol = SIM.pollination(st);
+    if (!SIM.kanGemme(st, 'aeble', n)) return SIM.ikkePlads(st, 'aeble', n);
     var v = SIM.earn(st, 'aeble', n);
     t.readyAt = now + d.frugt * 1000; t.gen++; t.plage = 0;
     /* v0.26: kræft. Kun uden for øvebanen */
@@ -121,6 +122,7 @@
     var t = st.buske[slot]; if (!t || !t.sort) return { ok: false, why: 'tom' };
     if (now < t.readyAt) return { ok: false, why: 'vokser' };
     var d = KG.BUSKE[t.sort], n = SIM.buskYield(st, t);
+    if (!SIM.kanGemme(st, t.sort, n)) return SIM.ikkePlads(st, t.sort, n);
     var v = SIM.earn(st, t.sort, n);
     t.readyAt = now + d.frugt * 1000; t.gen++;
     tael(st, 'pluk_busk'); tael(st, 'hoest_' + t.sort, n); st.stat.hoest++;
@@ -159,6 +161,7 @@
   SIM.collect = function (st, id, now) {
     var D = KG.DYR[id], f = st.dyr[id]; if (!f || !f.readyAt || now < f.readyAt) return { ok: false, why: 'ikke_klar' };
     var n = D.antal * f.n, g = 0;
+    if (D.giver && n && !SIM.kanGemme(st, D.giver, f.plage && KG.PLAGE_R ? Math.max(1, Math.round(n * KG.PLAGE_R.tab)) : n)) return SIM.ikkePlads(st, D.giver, n);
     if (f.plage && KG.PLAGE_R) { n = Math.max(1, Math.round(n * KG.PLAGE_R.tab)); f.plage = 0; }   // mider uden rengøring (v0.21)
     var v = 0; if (D.giver && n) { v = SIM.earn(st, D.giver, n); tael(st, 'hoest_' + D.giver, n); }
     if (D.goedning) { var before = st.kompost; st.kompost = Math.min(KG.REGLER.kompostMax, st.kompost + D.goedning * f.n); g = st.kompost - before; }
@@ -192,6 +195,7 @@
     var n = SIM.honningKlar(st, now); if (n < 1) return { ok: false, why: 'ingen' };
     if (!has(st, 'biavler')) return { ok: false, why: 'dragt', n: n };
     var H = KG.HONNING, k = n * H.portion;
+    if (!SIM.kanGemme(st, 'honning', k)) return SIM.ikkePlads(st, 'honning', k);
     st.ved.honning = n >= H.max ? now : st.ved.honning + n * H.hver * 1000;
     var v = SIM.earn(st, 'honning', k); tael(st, 'hoest_honning', k); st.stat.hoest++;
     return { ok: true, n: k, moenter: v, gemt: SIM.sidstGemt || 0 };

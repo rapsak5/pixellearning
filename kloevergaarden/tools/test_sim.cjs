@@ -108,7 +108,7 @@ console.log('--- Frugthaven: alder, kræft og fæld (v0.26) ---');
 {
   const s = done(T0); s.moenter = 99999; s.ejer.push('bistade'); const A = R.alderTrae, K = R.kraeft, H = 60 * MIN;
   SIM.plant(s, 0, 'aeble', T0); SIM.plant(s, 1, 'aeble2', T0);
-  check('intet sås om og intet foder: et træ giver igen og igen uden at koste noget', (() => { const m = s.moenter; let ok = true, now = T0 + 4 * H; for (let i = 0; i < 6; i++) { s.trees[0].syg = false; ok = ok && SIM.pick(s, 0, now).ok; now += 2 * H; } return ok && s.moenter >= m; })());
+  check('intet sås om og intet foder: et træ giver igen og igen uden at koste noget', (() => { const m = s.moenter; let ok = true, now = T0 + 4 * H; for (let i = 0; i < 6; i++) { s.trees[0].syg = false; s.lager = {}; ok = ok && SIM.pick(s, 0, now).ok; now += 2 * H; } return ok && s.moenter >= m; })());
   const t = s.trees[0];
   t.gen = A.fuld; check('fuld høst de første ' + A.fuld + ' gange', SIM.alder(t) === 1 && !SIM.gammel(t));
   t.gen = A.fuld + 5; check('derefter giver træet færre æbler', SIM.alder(t) < 1 && SIM.pickYield(s, t) < KG.TREES.aeble.udbytte, `${SIM.pickYield(s, t)} æbler`);
@@ -304,7 +304,12 @@ console.log('--- laden, huse og værksted (v0.12) ---');
   check('høsten havner i laden', SIM.har(s, 'korn') === g.h.n && g.h.moenter === 0);
   s.lager = { kloever: SIM.plads(s, T0) - 1 };
   g = grow(s, 0, 'korn', g.t + 1000);
-  check('er laden fuld, sælges resten', SIM.lagerN(s) === SIM.plads(s, T0) && g.h.moenter === (g.h.n - 1) * C.korn.pris);
+  { /* v0.32 (Kaspers ønske 13/12): er der ikke plads i laden, kan der ikke høstes. Afgrøden bliver stående */
+    const sl = done(T0); sl.lager = { kloever: SIM.plads(sl, T0) - 1 }; SIM.sow(sl, 0, 'korn', T0); const rt = sl.plots[0].readyAt, h = SIM.harvest(sl, 0, rt + 1);
+    check('er laden fuld, kan der ikke høstes, og kornet bliver stående', !h.ok && h.why === 'plads' && sl.plots[0].crop === 'korn' && SIM.lagerN(sl) === SIM.plads(sl, T0) - 1, JSON.stringify(h));
+    SIM.saelg(sl, 'kloever', 10); check('når der er solgt noget, kan der høstes igen', SIM.harvest(sl, 0, rt + 2).ok);
+    sl.lager = { kloever: SIM.plads(sl, T0) }; sl.trees[0].sort = 'aeble'; sl.trees[0].readyAt = T0; check('æbler kan heller ikke plukkes i en fuld lade', SIM.pick(sl, 0, T0 + 1).why === 'plads');
+    sl.lager = { bacon: 500, kloever: SIM.plads(sl, T0) - 5 }; check('bacon i kølerummet fylder ikke i laden', SIM.fri(sl) === 5); }
   s.lager = { korn: SIM.plads(s, T0) - 1 };
   SIM.setRes(s, 'korn', 'saa', 3); SIM.setRes(s, 'korn', 'foder', 4);
   check('gemt til såning og foder trækkes fra overskuddet', SIM.overskud(s, 'korn') === SIM.plads(s, T0) - 8);

@@ -11,7 +11,19 @@
   const LAG = KG.LAG = {};
   const tut = () => KG.TUT && KG.TUT.active();
   const closeBtn = (ctx, x, y, layer, name) => KG.btn(ctx, x, y, 46, 'close', () => KG.close(layer), name || 'luk');
-  const title = (ctx, x, y, s, size) => ui.text(ctx, x, y, s, size || 60, { fill: COL.ink, weight: 700 });
+  /* v0.32 (Kaspers ønske 13/12): introen til et sted (laden, husene, butikken ...) siges kun første gang.
+     Derefter kun det, der er nyt lige nu (fx at laden er fuld). Trykker man på overskriften, siges introen igen */
+  const INTRO = {};
+  KG.intro = (key, tekst, titel, nu) => {
+    const st = KG.st; if (titel) INTRO[titel] = tekst + (nu ? ' ' + nu : '');
+    if (!st.sete['intro_' + key]) { st.sete['intro_' + key] = 1; KG.say(tekst + (nu ? ' ' + nu : '')); return true; }
+    if (nu) KG.say(nu);
+    return false;
+  };
+  const title = (ctx, x, y, s, size) => {
+    ui.text(ctx, x, y, s, size || 60, { fill: COL.ink, weight: 700 });
+    if (INTRO[s]) { const w = Math.max(200, s.length * (size || 60) * 0.56), h = (size || 60) * 1.1; KG.Z(x - w / 2, y - h / 2, w, h, () => { KG.sfx.tap(); KG.say(INTRO[s]); }, 'titel_intro'); }
+  };
   const art = (ctx, a, cx, cy, w, h, o) => (a && a.name ? KG.putFit(ctx, a.name, a.params || {}, cx, cy, w, h, o) : false);
 
   /* ---------- så-menuen: vælg afgrøde, og derefter sort, med billeder, pris og info ---------- */
@@ -34,7 +46,7 @@
     const isStrip = target.type === 'strip';
     const L = {
       name: 'saa', target, valg: null, info: null,
-      enter() { KG.say(isStrip ? 'Blomsterstriben. Tryk for at så blomster.' : 'Hvad vil du så?'); },
+      enter() { if (tut()) { KG.say(isStrip ? 'Blomsterstriben. Tryk for at så blomster.' : 'Hvad vil du så?'); return; } KG.intro(isStrip ? 'stribe' : 'saa', isStrip ? 'Blomsterstriben. Tryk for at så blomster.' : 'Hvad vil du så?', isStrip ? 'Blomsterstribe' : 'Hvad vil du så?'); },
       pick(id) {
         const st = KG.st, c = KG.CROPS[id], open = tut() || isStrip || SIM.cropOpen(st, id);
         const can = open && (tut() || minKost(st, id).kan) && (!tut() || KG.TUT.allow('crop', id));
@@ -365,7 +377,7 @@
   LAG.busk = (slot) => {
     const L = {
       name: 'busk', slot, info: null,
-      enter() { KG.say('Vælg en bærbusk. Prøv forskellige slags.'); },
+      enter() { KG.intro('busk', 'Vælg en bærbusk. Prøv forskellige slags.', 'Plant en bærbusk'); },
       draw(ctx, t) {
         const st = KG.st, s = KG.slideIn(L, t), pw = 1500, ph = 760, px = (KG.W - pw) / 2, py = 150 + (1 - s) * 60, pr = SIM.buskPris(st), ok = pr && SIM.afford(st, pr);
         KG.dim(ctx, 0.45 * s, () => KG.close(L)); ctx.globalAlpha = s;
@@ -427,7 +439,7 @@
     const D = KG.DYR[id];
     const L = {
       name: 'dyr', id,
-      enter() { const f = KG.st.dyr[id]; KG.say(f.n ? D.siger : D.siger + ' Køb ' + D.en + '.'); },
+      enter() { const f = KG.st.dyr[id]; if (!f.n) KG.say(D.siger + ' Køb ' + D.en + '.'); else KG.intro('dyr_' + id, D.siger, D.navn); },
       draw(ctx, t) {
         const st = KG.st, s = KG.slideIn(L, t), f = st.dyr[id], now = KG.now(), v = SIM.flokView(st, id, now), pw = 1200, ph = 700, px = (KG.W - pw) / 2, py = 170 + (1 - s) * 60;
         KG.dim(ctx, 0.45 * s, () => KG.close(L)); ctx.globalAlpha = s;
@@ -479,7 +491,7 @@
        så man ved, hvad den gør, før man bruger den. Mangler man en, kan den købes i butikken */
     const L = {
       name: 'power', pick: null,
-      enter() { KG.say('Dine ting. Tryk på en for at høre, hvad den gør.'); },
+      enter() { KG.intro('ting', 'Dine ting. Tryk på en for at høre, hvad den gør.', 'Dine ting'); },
       draw(ctx, t) {
         const st = KG.st, s = KG.slideIn(L, t), pw = 1600, ph = 780, px = (KG.W - pw) / 2, py = 140 + (1 - s) * 60;
         KG.dim(ctx, 0.45 * s, tut() ? null : () => KG.close(L)); ctx.globalAlpha = s;
@@ -519,7 +531,7 @@
   LAG.butik = () => {
     const L = {
       name: 'butik', pick: null, fane: 'ting', side: 0,
-      enter() { KG.say('Butikken. Her køber du ting og pynt til gården for mønter og kløverblade.'); KG.trigger('butik'); },
+      enter() { KG.intro('butik', 'Butikken. Her køber du ting og pynt til gården for mønter og kløverblade.', 'Butikken'); KG.trigger('butik'); },
       draw(ctx, t) {
         const st = KG.st, s = KG.slideIn(L, t);
         const alle = L.fane === 'pynt' ? KG.PYNT.filter((i) => !i.jul || KG.XMAS || SIM.has(st, i.id)) : L.fane === 'hjaelp' ? KG.SHOP.filter((i) => i.type === 'power') : KG.SHOP.filter((i) => i.type !== 'pynt' && i.type !== 'power');
@@ -966,7 +978,7 @@
   LAG.bestil = () => {
     const L = {
       name: 'bestil', vis: {}, sidst: 0,
-      enter() { const st = KG.st; SIM.bestTjek(st); const n = st.best.filter((b) => SIM.bestKlar(b, st)).length; KG.say('Bestillinger. Det, der ligger i laden, tæller med på sedlerne.' + (n ? ' En seddel er klar. Tryk på lever.' : '')); },
+      enter() { const st = KG.st; SIM.bestTjek(st); const n = st.best.filter((b) => SIM.bestKlar(b, st)).length; KG.intro('best', 'Bestillinger. Det, der ligger i laden, tæller med på sedlerne.', 'Bestillinger', n ? 'En seddel er klar. Tryk på lever.' : ''); },
       lever(i) {
         const st = KG.st, r = SIM.lever(st, i); if (!r.ok) { KG.sfx.laast(); KG.say('Sedlen er ikke fuld endnu.'); return; }
         KG.sfx.koeb(); FX.fly('coin', KG.W / 2, 600, Math.min(10, Math.ceil(r.moenter / 30)), r.moenter);
@@ -1066,7 +1078,9 @@
     };
     const L = {
       name: 'lade', side: 0, valgt: null, boxes: [], fly: [], hop: {}, drag: null, ryst: {},
-      enter() { KG.say('Laden. Her ligger alt, du høster. Gem noget til at så igen og til dyrene. Resten kan du sælge.'); },
+      enter() { const st = KG.st, sv = SIM.bygView(st, 'silo', KG.now());
+        const fuld = SIM.fri(st) <= 0 ? 'Laden er fuld. Sælg noget, eller tryk på Større og byg siloen større. Så er der plads til mere høst.' + (sv.naeste ? '' : ' Siloen er allerede så stor, den kan blive.') : '';
+        KG.intro('lade', 'Laden. Her ligger alt, du høster. Gem noget til at så igen og til dyrene. Resten kan du sælge.', 'Laden', fuld); },
       vaelg(v) { L.valgt = v; L.t1 = KG.time; L.fly = []; L.drag = null; KG.sfx.tap(); KG.say(L.brugTxt(v)); },
       /* v0.26 (Kaspers ønske 11/12): sig præcis, hvad varen kan bruges til */
       brugTxt(v) {
@@ -1176,6 +1190,8 @@
           KG.pillBtn(ctx, px + 390, by, 300, 120, String(sv.blade), () => { const r = SIM.bygSkynd(st, 'silo', KG.now()); if (!r.ok) { KG.sfx.laast(); KG.say('Du mangler kløverblade.'); return; } KG.sfx.koeb(); KG.say('Laden er større nu.'); KG.save(); }, 'silo_skynd', { gold: st.blade >= sv.blade, size: 48, art: { name: 'item', params: { kind: 'kloeverblad' } } }); }
         else if (sv.naeste) {
           const ok = SIM.afford(st, sv.naeste.pris);
+          /* v0.32: er laden fuld, blinker Større-knappen */
+          if (SIM.fri(st) <= 0 && ok) { ctx.save(); ctx.globalAlpha = 0.35 + 0.3 * Math.sin(t * 5); ctx.fillStyle = '#ffe27a'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(px + 48, by - 12, 424, 144, 70) : ctx.rect(px + 48, by - 12, 424, 144); ctx.fill(); ctx.restore(); }
           KG.pillBtn(ctx, px + 60, by, 400, 120, 'Større', () => {
             const r = SIM.bygStart(st, 'silo', KG.now()); if (!r.ok) { KG.sfx.laast(); KG.say('Du mangler lidt endnu.'); return; }
             KG.sfx.koeb(); KG.say('Laden bliver større. Det tager ' + sigTid(sv.naeste.tid) + '.'); KG.save();
@@ -1271,7 +1287,7 @@
     const B = KG.BYG[id];
     const L = {
       name: 'byg', id,
-      enter() { const b = KG.st.byg[id]; KG.say(B.slidt && !b.lvl && !b.doneAt ? B.slidt : B.siger); },
+      enter() { const b = KG.st.byg[id], ruin = B.slidt && !b.lvl && !b.doneAt; KG.intro('byg_' + id + (ruin ? '_ruin' : ''), ruin ? B.slidt : B.siger, ruin ? B.gammel : B.navn); },
       draw(ctx, t) {
         const st = KG.st, now = KG.now(), s = KG.slideIn(L, t), v = SIM.bygView(st, id, now), ruin = !!B.slidt && !v.lvl, husAaben = B.type === 'hus' && v.lvl > 0;
         /* v0.29: et bygget hus har pladser og en udvid-knap, så panelet er højere */
@@ -1394,7 +1410,7 @@
     const B = KG.BYG.gaardbutik;
     const L = {
       name: 'gaardbutik', valg: -1,
-      enter() { KG.say(B.siger); },
+      enter() { KG.intro('byg_gaardbutik', B.siger, B.navn); },
       draw(ctx, t) {
         const st = KG.st, now = KG.now(), s = KG.slideIn(L, t), v = SIM.butikView(st, now), bv = SIM.bygView(st, 'gaardbutik', now);
         const pw = 1500, ph = 880, px = (KG.W - pw) / 2, py = 100 + (1 - s) * 60;
@@ -1470,7 +1486,7 @@
   LAG.vaerksted = () => {
     const L = {
       name: 'vaerksted',
-      enter() { KG.say('Værkstedet. Her bygger du hjælpere, der passer på afgrøderne uden gift. Det tager tid, og der bygges én ting ad gangen.'); },
+      enter() { KG.intro('vaerksted', 'Værkstedet. Her bygger du hjælpere, der passer på afgrøderne uden gift. Det tager tid, og der bygges én ting ad gangen.', 'Værkstedet'); },
       draw(ctx, t) {
         const st = KG.st, now = KG.now(), s = KG.slideIn(L, t), ids = KG.MIDLER, n = ids.length;
         const pw = 1500, ph = 800, px = (KG.W - pw) / 2, py = 140 + (1 - s) * 60;

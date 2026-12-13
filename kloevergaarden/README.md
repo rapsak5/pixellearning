@@ -212,3 +212,10 @@ Kræver `puppeteer-core` og en Chrome (`CHROME=/sti`, standard `/usr/bin/google-
 
 Replikkerne læses op med færdige lydfiler fra ElevenLabs (stemmen Isabella, eleven_v4), ikke telefonens stemme. `src/stemme.js` afspiller dem, og `src/stemme-klip.js` kobler tekst til fil. Filerne og manuskriptet ligger i `lyd/` (`lyd/LYDMANUS.md`). En replik deles i sætninger, og de stykker, der har en fil, spilles efter hinanden. Telefonens stemme bruges ikke, så navne, man selv skriver, læses aldrig op. Faste navne, vi selv har lavet (fx Ormen Otto og navneforslagene), har egne filer. Lyd slået fra stopper også filerne. `tools/test_stemme.cjs` tjekker, at alle replikker har en fil, og at en fil kan spilles.
 
+## v0.32 (13/12)
+- Ikke plads i laden: høsten kan ikke tages og bliver stående. Rødt udråbstegn over det, der ikke kan være i laden, og "Ups, ikke plads i laden" ved tryk. Gælder marker, træer, buske, dyr og honning. Kølerummets varer tæller ikke.
+- Siloen er rykket ind, så den kan ses og trykkes på. Er laden fuld, blinker "Større" i laden.
+- Gårdbutikken står midt på Gården mellem stuehuset og laden.
+- Hunde og katte fra Gemini (brun, sort og plettet hund, rød, sort og grå kat, og jul med nissehue).
+- Introen til laden, husene, butikken, værkstedet, dyrene og bestillinger siges kun første gang. Tryk på overskriften for at høre den igen.
+- 7 nye Isabella-filer (kg691 til kg697). Ny test: tools/test_v032.cjs.

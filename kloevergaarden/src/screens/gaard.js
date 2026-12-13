@@ -181,10 +181,19 @@
     if (!tut() && !KG.st.sete.foerste_salg) KG.trigger('foerste_salg');
   };
 
+  /* v0.32 (Kaspers ønske 13/12): ikke plads i laden. Høsten bliver stående, og man får besked */
+  G.ikkePlads = (x, y, r) => {
+    KG.sfx.laast(); FX.text(x, y - 150, 'Kan ikke høstes', { size: 42, fill: '#ffb0a0', dur: 1.6 });
+    FX.text(x, y - 100, 'Ikke plads i laden', { size: 34, fill: '#ffd0a0', dur: 1.6 });
+    if (!G.sagtPlads || KG.time - G.sagtPlads > 6) { G.sagtPlads = KG.time; KG.say('Ups, ikke plads i laden. Sælg noget i laden, eller byg siloen større. Så kan du høste.'); }
+    return r;
+  };
+  /* kan høsten være i laden? Bruges til et rødt udråbstegn over det, der er klar */
+  G.pladsTil = (vare, n) => SIM.kanGemme(KG.st, vare, n);
   /* ---------- handlinger: Marken ---------- */
   G.harvest = (id) => {
     setIso('marken');
-    const st = KG.st, d = KG.FIELD.plots[id], r = SIM.harvest(st, id, KG.now()); if (!r.ok) return r;
+    const st = KG.st, d = KG.FIELD.plots[id], r = SIM.harvest(st, id, KG.now()); if (!r.ok) { if (r.why === 'plads') { const c = center(d); G.ikkePlads(c[0], c[1] - 50, r); } return r; }
     const c = center(d); KG.sfx.hoest(); G.farmer.hop = 1; walkPlot(d);
     G.sale(r.vare, r.n, r.moenter, c[0], c[1] - 50, r.bonus);
     G.nySort(r, c);
@@ -320,7 +329,7 @@
     return r;
   };
   G.pick = (slot) => {
-    const st = KG.st, r = SIM.pick(st, slot, KG.now()); if (!r.ok) return r;
+    const st = KG.st, r = SIM.pick(st, slot, KG.now()); if (!r.ok) { if (r.why === 'plads') { const c = treePt(slot); G.ikkePlads(c[0], c[1] - 140, r); } return r; }
     const c = treePt(slot); KG.sfx.hoest(); G.farmer.hop = 1;
     G.sale('aeble', r.n, r.moenter, c[0], c[1] - 140, r.pol >= 1);
     if (!tut()) G.nySort(Object.assign({ sort: st.trees[slot].sort }, r), [c[0], c[1] - 100]);
@@ -368,7 +377,7 @@
     KG.say(KG.BUSKE[kind].navn + ' er plantet.'); KG.save(); return r;
   };
   G.pickBusk = (slot) => {
-    const st = KG.st, sort = st.buske[slot].sort, r = SIM.pickBusk(st, slot, KG.now()); if (!r.ok) return r;
+    const st = KG.st, sort = st.buske[slot].sort, r = SIM.pickBusk(st, slot, KG.now()); if (!r.ok) { if (r.why === 'plads') { const c = buskPt(slot); G.ikkePlads(c[0], c[1] - 80, r); } return r; }
     const c = buskPt(slot); KG.sfx.hoest(); G.farmer.hop = 1;
     G.sale(r.vare, r.n, r.moenter, c[0], c[1] - 80, r.bier);
     if (!r.bier && !G.said.buskbi) { G.said.buskbi = 1; KG.say('Et bistade giver flere bær.'); }
@@ -390,7 +399,7 @@
   const flokPt = (id) => { const f = flokSted(id); setIso(f[0]); const w = f[1]; return ISO.iso(w.gx + w.w / 2, w.gy + w.d / 2); };
   G.flokPt = flokPt;
   G.collect = (id) => {
-    const st = KG.st, r = SIM.collect(st, id, KG.now()); if (!r.ok) return r;
+    const st = KG.st, r = SIM.collect(st, id, KG.now()); if (!r.ok) { if (r.why === 'plads') { const c = flokPt(id); G.ikkePlads(c[0], c[1] - 80, r); } return r; }
     const c = flokPt(id); KG.sfx.hoest(); G.farmer.hop = 1;
     if (r.vare) G.sale(r.vare, r.n, r.moenter, c[0], c[1] - 80, false);
     if (r.goedning) { FX.text(c[0], c[1] - 190, '+' + r.goedning + ' gødning til jorden', { size: 34, fill: '#e9d2a8', dur: 2.2 }); if (!G.said.goed) { G.said.goed = 1; KG.say(KG.DYR[id].navn + ' gav gødning. Den løfter en træt mark.'); } }
@@ -421,7 +430,8 @@
   G.tagHonning = () => {
     const st = KG.st, now = KG.now(), r = SIM.tagHonning(st, now);
     if (!r.ok) {
-      if (r.why === 'dragt') { KG.sfx.laast(); KG.say('Bierne har lavet honning. Du skal have en biavlerdragt for at tage den, så bierne ikke stikker. Køb den i butikken.'); const B = KG.LAG.butik(); B.fane = 'ting'; B.pick = 'biavler'; KG.open(B); }
+      if (r.why === 'plads') { setIso('frugthaven'); const O = KG.ORCHARD, c = ISO.iso(O.bistade[0], O.bistade[1]); G.ikkePlads(c[0], c[1] - 120, r); }
+      else if (r.why === 'dragt') { KG.sfx.laast(); KG.say('Bierne har lavet honning. Du skal have en biavlerdragt for at tage den, så bierne ikke stikker. Køb den i butikken.'); const B = KG.LAG.butik(); B.fane = 'ting'; B.pick = 'biavler'; KG.open(B); }
       else if (r.why === 'ingen') { KG.sfx.tap(); KG.say('Bierne samler nektar i blomsterne. Honningen er klar om ' + KG.sigTid(Math.ceil(SIM.honningLeft(st, now) / 1000)) + '.'); }
       return r;
     }
@@ -632,7 +642,7 @@
       if (!p.open) return;
       const v = SIM.plotView(st, p, now), by = c[1] - 150;
       small(ctx, c[0], c[1] - 96, 0.78, () => ui.wormbar(ctx, 0, 0, G.soil[d.id], 160));
-      if (v.ready) { small(ctx, c[0], by + bob, 0.85, () => { ui.ready(ctx, 0, 0, v.crop); if (v.sick) ui.warn(ctx, 52, -30, 24); }); KG.ZC(c[0], by, 64, () => G.tapPlot(d.id), 'klar' + d.id); }
+      if (v.ready) { const fuld = !G.pladsTil(SIM.vareOf(p.crop, KG.SORT[p.sort] || KG.SORTER[p.crop][0]), SIM.yieldOf(st, p, KG.now())); small(ctx, c[0], by + bob, 0.85, () => { ui.ready(ctx, 0, 0, v.crop); if (v.sick || fuld) ui.warn(ctx, 52, -30, 24); }); KG.ZC(c[0], by, 64, () => G.tapPlot(d.id), 'klar' + d.id); }
       else if (v.crop && v.sick) { ui.warn(ctx, c[0], by + bob, 30); KG.ZC(c[0], by, 50, () => G.tapPlot(d.id), 'lus' + d.id); }
       else if (v.crop) small(ctx, c[0], by + 20, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
       plageMark(ctx, t, 'p', d.id, c[0], c[1] - 250);
@@ -718,7 +728,7 @@
       if (v.syg) { const my = top + 40 * K; ctx.save(); ctx.fillStyle = '#d6453a'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(c[0] + 40 * K, my, 26 + Math.sin(t * 5) * 3, 0, 7); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#fff'; ctx.fillRect(c[0] + 40 * K - 4, my - 15, 8, 18); ctx.fillRect(c[0] + 40 * K - 4, my + 7, 8, 8); ctx.restore(); }
       if (v.stage >= 2) alderBar(ctx, c[0], c[1] + 24 * K, v.alder, false);
-      if (v.ready) { small(ctx, c[0], top - 30 + bob, 0.9, () => ui.ready(ctx, 0, 0, 'aeble')); KG.ZC(c[0], top - 30, 64, () => G.tapTree(s.id), 'pluk' + s.id); }
+      if (v.ready) { const fuld = !G.pladsTil('aeble', SIM.pickYield(st, st.trees[s.id])); small(ctx, c[0], top - 30 + bob, 0.9, () => { ui.ready(ctx, 0, 0, 'aeble'); if (fuld) ui.warn(ctx, 52, -30, 24); }); KG.ZC(c[0], top - 30, 64, () => G.tapTree(s.id), 'pluk' + s.id); }
       else small(ctx, c[0], top - 6, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
       plageMark(ctx, t, 't', s.id, c[0], top - 130);
     });
@@ -730,7 +740,7 @@
       const top = c[1] - K * (v.stage === 0 ? 30 : 46);
       KG.Z(c[0] - 26 * K, top, 52 * K, c[1] - top + 16, () => G.tapBusk(s.id), 'busk_tap' + s.id);
       if (bu.gen) alderBar(ctx, c[0], c[1] + 18 * K, v.alder, true);
-      if (v.ready) { small(ctx, c[0], top - 30 + bob, 0.8, () => ui.ready(ctx, 0, 0, bu.sort)); KG.ZC(c[0], top - 30, 60, () => G.tapBusk(s.id), 'buskpluk' + s.id); }
+      if (v.ready) { const fuld = !G.pladsTil(bu.sort, SIM.buskYield(st, bu)); small(ctx, c[0], top - 30 + bob, 0.8, () => { ui.ready(ctx, 0, 0, bu.sort); if (fuld) ui.warn(ctx, 52, -30, 24); }); KG.ZC(c[0], top - 30, 60, () => G.tapBusk(s.id), 'buskpluk' + s.id); }
       else small(ctx, c[0], top - 8, 0.7, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
     });
     /* v0.29b: honning ved bistadet. Krukken over bistadet, når der er honning, ellers et ur */
@@ -761,7 +771,7 @@
     KG.Z(c[0] - 200, c[1] - 120, 400, 220, () => G.tapFlok(id), 'flok_tap_' + id);
     if (v.state === 'tom' && st.niveau < (D.niveau || 1)) { ui.pill(ctx, c[0] - 110, c[1] - 70, 220, 70, { gold: false }); KG.putFit(ctx, 'icon', { kind: 'star' }, c[0] - 62, c[1] - 35, 50, 50); ui.text(ctx, c[0] + 18, c[1] - 33, 'Niv. ' + D.niveau, 36, { fill: KG.COL.ink, weight: 700 }); }
     else if (v.state === 'tom') KG.plusBtn(ctx, c[0], c[1] - 40, () => G.tapFlok(id), 'dyr_' + id, 30);
-    else if (v.state === 'klar') { small(ctx, c[0], by + bob, 0.85, () => ui.ready(ctx, 0, 0, D.giver || 'regnorm')); KG.ZC(c[0], by, 64, () => G.tapFlok(id), 'saml_' + id); }
+    else if (v.state === 'klar') { const fuld = D.giver && !G.pladsTil(D.giver, D.antal * v.n); small(ctx, c[0], by + bob, 0.85, () => { ui.ready(ctx, 0, 0, D.giver || 'regnorm'); if (fuld) ui.warn(ctx, 48, -30, 22); }); KG.ZC(c[0], by, 64, () => G.tapFlok(id), 'saml_' + id); }
     else if (v.state === 'sulten') { small(ctx, c[0], by + bob, 0.85, () => { ui.ready(ctx, 0, 0, D.foder); if (!v.kan) ui.warn(ctx, 48, -30, 22); }); KG.ZC(c[0], by, 64, () => G.tapFlok(id), 'fodr_' + id); }
     else small(ctx, c[0], by + 20, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
     if (id === 'hoens') plageMark(ctx, KG.time || 0, 'd', 'hoens', c[0] + 150, by - 40);
@@ -1161,15 +1171,15 @@
     if (!snow) for (let i = 0; i < 3; i++) { const a = t * 0.08 + i * 2.1, q = G.rap > 0 ? Math.sin(t * 30) * 0.05 : 0; items.push({ n: 'duck', p: { flip: Math.cos(a) < 0, seed: i, nisse: KG.XMAS }, gx: GD.soe[0] + GD.soe[2] / 2 + Math.cos(a) * GD.soe[2] * 0.2 + q, gy: GD.soe[1] + GD.soe[3] / 2 + Math.sin(a) * GD.soe[3] * 0.18, k: 0.45 }); }
     const put = (n, p, fx, y, k) => { const g = atScreen(fx, y); items.push({ n, p, gx: g[0], gy: g[1], k: k || 1 }); };
     /* siloen ved laden, værkstedet og bageriet (v0.12) */
-    { const g = atScreen(0.82, 540); KG.BYG_PLADS.silo = ['gaarden', g[0], g[1], 1.4, false]; }
+    { const g = atScreen(0.69, 590); KG.BYG_PLADS.silo = ['gaarden', g[0], g[1], 1.4, false]; }   // v0.32: rykket ind, så den kan ses og trykkes på
     { const g = atScreen(-0.8, 1010); KG.BYG_PLADS.bageri = ['gaarden', g[0], g[1], 1.4]; }
-    /* v0.29: gårdbutikken nede ved vejen */
-    { const g = atScreen(-0.3, 1020); KG.BYG_PLADS.gaardbutik = ['gaarden', g[0], g[1], 1.4]; }
+    /* v0.32 (Kaspers ønske 13/12): gårdbutikken står midt på gården mellem huset og laden, så den kan nås */
+    { const g = atScreen(0.02, 500); KG.BYG_PLADS.gaardbutik = ['gaarden', g[0], g[1], 1.4]; }
     { const g = atScreen(0.62, 830); GD.vaerk = [g[0], g[1]]; items.push({ n: 'bygning', p: { kind: 'vaerksted' }, gx: g[0], gy: g[1], k: 1.4 }); }
     bygItems(items, 'gaarden', t);
     put('haybale', {}, 0.92, 740, 1.1); put('haybale', {}, 0.98, 780, 1.1);
     put('tree', { kind: 'skov', seed: 61, snow, fruit: false, blossom: false }, -0.98, 640, 1.1); put('tree', { kind: 'skov2', seed: 62, snow, fruit: false, blossom: false }, 0.84, 820, 1.1);
-    put('bush', { seed: 3, snow }, -0.12, 520); put('bush', { seed: 4, snow }, 0.1, 930);
+    put('bush', { seed: 3, snow }, -0.42, 560); put('bush', { seed: 4, snow }, 0.1, 930);
     { const g = atScreen(0.3, 950); hegn(items, 4, 'x', g[0] - 2, g[1], 0.3, snow); }
     if (snow) put('snowman', {}, 0.12, 700);
     pyntItems(items, 'gaarden', snow);
@@ -1185,15 +1195,16 @@
     { const c = G.ladePt(); plageMark(ctx, t, 'l', 'lade', c[0] + 40, c[1] - 330); }
     if (GD.kat) { const c = ISO.iso(GD.kat[0], GD.kat[1]); KG.Z(c[0] - 40, c[1] - 90, 80, 96, () => { KG.sfx.tap(); KG.say('Gårdkatten. Den bor i laden og holder rotter og mus væk.'); }, 'gaardkat'); }
     /* siloen åbner også laden. Er laden fuld, blinker en advarsel */
-    { const s = KG.BYG_PLADS.silo, c = ISO.iso(s[1], s[2]), K = ISO.K * s[3]; KG.Z(c[0] - 30 * K, c[1] - 90 * K, 60 * K, 96 * K, () => G.tapByg('silo'), 'silo');
+    /* v0.32: zonen og advarslen passer til Geminis silo (ca. 70 enheder høj) */
+    { const s = KG.BYG_PLADS.silo, c = ISO.iso(s[1], s[2]), K = ISO.K * s[3]; KG.mark('silo', c[0], c[1] - 28 * K); KG.Z(c[0] - 22 * K, c[1] - 55 * K, 44 * K, 62 * K, () => G.tapByg('silo'), 'silo');
       const v = SIM.bygView(st, 'silo', KG.now());
-      if (v.bygger) small(ctx, c[0], c[1] - 110 * K, 0.8, () => { ui.timer(ctx, 0, 0, SIM.clock(v.left)); KG.putFit(ctx, 'icon', { kind: 'hammer' }, -110, 0, 50, 50); });
-      else if (SIM.fri(st) <= 0) ui.warn(ctx, c[0], c[1] - 110 * K + Math.sin(t * 3.2) * 5, 30); }
+      if (v.bygger) small(ctx, c[0], c[1] - 42 * K, 0.8, () => { ui.timer(ctx, 0, 0, SIM.clock(v.left)); KG.putFit(ctx, 'icon', { kind: 'hammer' }, -110, 0, 50, 50); });
+      else if (SIM.fri(st) <= 0) { ui.warn(ctx, c[0], c[1] - 42 * K + Math.sin(t * 3.2) * 5, 30); KG.ZC(c[0], c[1] - 42 * K, 60, () => G.tapByg('silo'), 'silo_fuld'); } }
     /* værkstedet: ur, når der bygges, og et gult plus, når der er noget at bygge */
     { const c = ISO.iso(GD.vaerk[0], GD.vaerk[1]), K = ISO.K * 1.4, now = KG.now(), travl = SIM.vaerkTravl(st, now);
       KG.mark('vaerksted', c[0], c[1]);
       KG.Z(c[0] - 40 * K, c[1] - 60 * K, 80 * K, 70 * K, () => G.tapByg('vaerksted'), 'vaerksted');
-      if (travl) { const v = SIM.bygView(st, travl, now); small(ctx, c[0], c[1] - 80 * K, 0.8, () => { ui.timer(ctx, 0, 0, SIM.clock(v.left)); KG.putFit(ctx, 'icon', { kind: 'hammer' }, -110, 0, 50, 50); }); }
+      if (travl) { const v = SIM.bygView(st, travl, now); small(ctx, c[0], c[1] - 42 * K, 0.8, () => { ui.timer(ctx, 0, 0, SIM.clock(v.left)); KG.putFit(ctx, 'icon', { kind: 'hammer' }, -110, 0, 50, 50); }); }
       else if (KG.MIDLER.some((id) => { const v = SIM.bygView(st, id, now); return !v.laast && v.naeste && SIM.afford(st, v.naeste.pris); })) bobbel(ctx, c[0], c[1] - 70 * K - 20 + Math.sin(t * 3.2) * 5, { icon: 'hammer', gold: true }, () => G.tapByg('vaerksted'), 'vaerk_plus'); }
     bygUI(ctx, t, 'gaarden');
     { const c = ISO.iso(GD.soe[0] + GD.soe[2] / 2, GD.soe[1] + GD.soe[3] / 2), w = GD.soe[2] * ISO.tw * 0.8; KG.Z(c[0] - w / 2, c[1] - w / 4, w, w / 2, () => { G.rap = 1.2; KG.sfx.tap(); KG.say('Rap rap! Ænderne svømmer i den lille sø.'); }, 'soe'); }

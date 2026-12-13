@@ -2759,5 +2759,33 @@ window.STEMME_KLIP = [
 [
 "kg690.mp3",
 "Du fik sort lade til gården."
+],
+[
+"kg691.mp3",
+"Ups, ikke plads i laden."
+],
+[
+"kg692.mp3",
+"Sælg noget i laden, eller byg siloen større."
+],
+[
+"kg693.mp3",
+"Så kan du høste."
+],
+[
+"kg694.mp3",
+"Laden er fuld."
+],
+[
+"kg695.mp3",
+"Sælg noget, eller tryk på Større og byg siloen større."
+],
+[
+"kg696.mp3",
+"Så er der plads til mere høst."
+],
+[
+"kg697.mp3",
+"Siloen er allerede så stor, den kan blive."
 ]
 ];

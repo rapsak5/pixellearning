@@ -8,7 +8,7 @@
 (() => {
   'use strict';
   const KG = window.KG = window.KG || {};
-  KG.VERSION = '0.31';   // 0.31: afgrøder lidt hurtigere, salgspriser 40 % lavere, mindre julegaver med gratis pynt. 0.30: v0.29 og v0.29b flettet: gårdbutik, syltehus, udvidede huse, kølerum (v0.29) og gårdkat, ræv og gårdhund, pynt for kløverblade, 42 marker, honning (v0.29b). 0.28: drivhus, 28 marker, længere tider, dyrere kløverblade.
+  KG.VERSION = '0.32';   // 0.32: ingen høst uden plads i laden, siloen og gårdbutikken flyttet frem, Gemini-hunde og -katte, intro kun første gang. 0.31: afgrøder lidt hurtigere, salgspriser 40 % lavere, mindre julegaver med gratis pynt. 0.30: v0.29 og v0.29b flettet: gårdbutik, syltehus, udvidede huse, kølerum (v0.29) og gårdkat, ræv og gårdhund, pynt for kløverblade, 42 marker, honning (v0.29b). 0.28: drivhus, 28 marker, længere tider, dyrere kløverblade.
   /* W er designbredden. Skærme, der ikke er brede, tegnes i 1920x1080 og centreres.
      LW er hele den logiske bredde, som følger telefonens format (op til WMAX). */
   const W = 1920, H = 1080, WMAX = 2880;   // v0.22: 2880 (før 2400), så brede telefoner med browserens bjælke også fyldes ud

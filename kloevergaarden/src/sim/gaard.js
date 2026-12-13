@@ -95,6 +95,9 @@
   SIM.lagerN = function (st) { var n = 0; for (var k in st.lager) if (!(KG.KOELERUM && KG.KOELERUM[k])) n += st.lager[k]; return n; };   // v0.29: kølerummet tæller ikke med
   SIM.fri = function (st) { return Math.max(0, SIM.plads(st, st.last) - SIM.lagerN(st)); };
   SIM.har = function (st, vare) { return st.lager[vare] || 0; };
+  /* v0.32 (Kaspers ønske 13/12): kan høsten være i laden? Ellers kan den ikke høstes. Kølerummets varer og øvebanen tæller ikke */
+  SIM.kanGemme = function (st, vare, n) { if (SIM.inTut && SIM.inTut(st)) return true; if (!vare || (KG.KOELERUM && KG.KOELERUM[vare])) return true; return SIM.fri(st) >= n; };
+  SIM.ikkePlads = function (st, vare, n) { return { ok: false, why: 'plads', vare: vare, n: n, fri: SIM.fri(st) }; };
   function tag(st, vare, n) { st.lager[vare] = (st.lager[vare] || 0) - n; if (st.lager[vare] <= 0) delete st.lager[vare]; }
   function laeg(st, vare, n) { if (n > 0) st.lager[vare] = (st.lager[vare] || 0) + n; }
   /* v0.13: al høst går i laden (undtagen i øvebanen, hvor den sælges som før).

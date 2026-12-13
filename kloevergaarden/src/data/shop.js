@@ -63,13 +63,13 @@
       tekst: 'En bue med roser mellem huset og laden.', siger: 'Rosenbue. Roserne klatrer op ad buen.' },
     { id: 'hundehus', type: 'pynt', navn: 'Hundehus', omraade: 'skovkanten', sted: [4.1, 3.0], pris: { blade: 5 }, art: { name: 'pynt', params: { kind: 'hundehus' } },
       tekst: 'Et rødt hundehus ved hønsene.', siger: 'Hundehus. Her kan gårdhunden sove, når den har holdt vagt.' },
-    { id: 'kat_sort', type: 'pynt', navn: 'Sort kat', omraade: 'gaarden', skaerm: [0.03, 830], pris: { blade: 6 }, art: { name: 'kat', params: { col: 'sort' } },
+    { id: 'kat_sort', type: 'pynt', navn: 'Sort kat', omraade: 'gaarden', skaerm: [-0.5, 760], pris: { blade: 6 }, art: { name: 'kat', params: { col: 'sort' } },
       tekst: 'En sort kat på gården. Den jager også rotter.', siger: 'Sort kat. Den bor på gården og jager også rotter og mus.' },
     { id: 'kat_graa', type: 'pynt', navn: 'Grå kat', omraade: 'gaarden', skaerm: [-0.3, 800], pris: { blade: 6 }, art: { name: 'kat', params: { col: 'graa' } },
       tekst: 'En grå kat ved søen. Den jager også rotter.', siger: 'Grå kat. Den sidder ved søen og jager også rotter og mus.' },
     { id: 'hund_sort', type: 'pynt', navn: 'Sort hund', omraade: 'gaarden', skaerm: [-0.2, 620], pris: { blade: 8 }, art: { name: 'hund', params: { col: 'sort' } },
       tekst: 'En sort hund på gården. Den holder også vagt.', siger: 'Sort hund. Den løber rundt på gården og holder også vagt mod ræven.' },
-    { id: 'hund_plet', type: 'pynt', navn: 'Plettet hund', omraade: 'gaarden', skaerm: [0.62, 640], pris: { blade: 8 }, art: { name: 'hund', params: { col: 'plet' } },
+    { id: 'hund_plet', type: 'pynt', navn: 'Plettet hund', omraade: 'gaarden', skaerm: [0.22, 930], pris: { blade: 8 }, art: { name: 'hund', params: { col: 'plet' } },
       tekst: 'En hvid hund med sorte pletter. Den holder også vagt.', siger: 'Plettet hund. Den er hvid med sorte pletter og holder også vagt mod ræven.' }
   ];
   KG.ITEM = {};

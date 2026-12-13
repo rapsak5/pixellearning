@@ -36,6 +36,7 @@
     /* 0.2c: quizzen fylder nu sin kasse selv, så hønsene har normal størrelse på gården igen */
     dyr_hoene_brun: { f: 0.6 }, dyr_hoene_hvid: { f: 0.6 }, dyr_hoene_sort: { f: 0.6 }, dyr_hoene_spiser: { f: 0.6 }, jul_hoene: { f: 0.5 },
     dyr_ko_sortbroget: { f: 0.85 }, dyr_ko_roed: { f: 0.85 }, dyr_ko_ligger: { f: 0.85 }, jul_ko: { f: 0.78 }, dyr_gris_1: { f: 0.85 }, dyr_gris_mudder: { f: 0.85 }, jul_gris: { f: 0.8 },
+    dyr_kat_roed: { f: 0.72 }, dyr_kat_sort: { f: 0.72 }, dyr_kat_graa: { f: 0.72 }, jul_kat: { f: 0.72 },   // v0.32: kattene lidt mindre end hundene
     hus_moelle: { f: 1.05 }, hus_bageri: { f: 1.0 }, hus_mosteri: { f: 1.0 }, hus_mejeri: { f: 1.0 },
     trae_aeble_roed: { f: 0.86 }, trae_aeble_gul: { f: 0.86 },
     afgroede: { f: 1.15 }
@@ -149,6 +150,9 @@
       case 'faar': { var ff = p.klippet ? 'dyr_faar_klippet' : 'dyr_faar_uld'; return { filer: jul ? ['jul_faar', ff] : [ff], slags: 'staa' }; }
       case 'gris': { var gf = p.mudder ? 'dyr_gris_mudder' : 'dyr_gris_1'; return { filer: jul ? ['jul_gris', gf] : [gf], slags: 'staa' }; }
       case 'loebeand': { var lf = (p.seed | 0) % 2 ? 'dyr_loebeand_2' : 'dyr_loebeand_1'; return { filer: jul ? ['jul_loebeand', lf] : [lf], slags: 'staa', lille: true }; }
+      /* v0.32 (Kaspers ønske 13/12): gårdkatten og gårdhunden fra Gemini. Julehuen kun på den røde kat og den brune hund */
+      case 'kat': { var kf = 'dyr_kat_' + ({ sort: 'sort', graa: 'graa' }[p.col] || 'roed'); return { filer: jul && kf === 'dyr_kat_roed' ? ['jul_kat', kf] : [kf], slags: 'staa', lille: true }; }
+      case 'hund': { var hf = 'dyr_hund_' + ({ sort: 'sort', plet: 'plet' }[p.col] || 'brun'); return { filer: jul && hf === 'dyr_hund_brun' ? ['jul_hund', hf] : [hf], slags: 'staa', lille: true }; }
       case 'bee': return { filer: ['dyr_bi_flyver'], slags: 'luft', lille: true };
       case 'butterfly': return { filer: ['dyr_sommerfugl_gul'], slags: 'luft', lille: true };
       case 'ladybug': return { filer: ['dyr_mariehoene'], slags: 'luft', lille: true };

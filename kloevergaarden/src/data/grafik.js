@@ -8,7 +8,7 @@
   'use strict';
   KG.GRAFIK = {
     base: 'assets/grafik/', ext: 'webp', skala: 0.625,
-    stat: {"missing": 7, "available": 292},
+    stat: {"missing": 7, "available": 300},
     filer: {
       stilark: {"b":0,"dir":"reference","w":1536,"h":1024,"opaque":1,"bb":[0,0,1536,1024],"s":"missing","ref":1},
       bygning_stuehus: {"b":1,"dir":"buildings","w":1024,"h":1024,"bb":[77,163,946,962],"s":"available"},
@@ -308,7 +308,15 @@
       vare_syltetoej_jordbaer: {"b":29,"dir":"goods","w":1024,"h":1024,"s":"available","bb":[217,177,806,867]},
       vare_syltetoej_hindbaer: {"b":29,"dir":"goods","w":1024,"h":1024,"s":"available","bb":[217,177,806,867]},
       vare_syltetoej_solbaer: {"b":29,"dir":"goods","w":1024,"h":1024,"s":"available","bb":[217,177,806,867]},
-      vare_ribsgele: {"b":29,"dir":"goods","w":1024,"h":1024,"s":"available","bb":[217,177,806,867]}
+      vare_ribsgele: {"b":29,"dir":"goods","w":1024,"h":1024,"s":"available","bb":[217,177,806,867]},
+      dyr_hund_brun: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[222,182,810,886]},
+      dyr_hund_sort: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[222,182,810,886]},
+      dyr_hund_plet: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[232,178,808,890]},
+      dyr_kat_roed: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[302,166,776,885]},
+      dyr_kat_sort: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[302,166,776,885]},
+      dyr_kat_graa: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[302,166,776,885]},
+      jul_hund: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[232,122,807,890]},
+      jul_kat: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[302,133,776,885]}
     }
   };
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));
