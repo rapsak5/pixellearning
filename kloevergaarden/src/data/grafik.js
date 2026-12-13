@@ -8,7 +8,7 @@
   'use strict';
   KG.GRAFIK = {
     base: 'assets/grafik/', ext: 'webp', skala: 0.625,
-    stat: {"missing": 7, "available": 300},
+    stat: {"missing": 7, "available": 303},
     filer: {
       stilark: {"b":0,"dir":"reference","w":1536,"h":1024,"opaque":1,"bb":[0,0,1536,1024],"s":"missing","ref":1},
       bygning_stuehus: {"b":1,"dir":"buildings","w":1024,"h":1024,"bb":[77,163,946,962],"s":"available"},
@@ -317,6 +317,9 @@
       dyr_kat_graa: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[302,166,776,885]},
       jul_hund: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[232,122,807,890]},
       jul_kat: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[302,133,776,885]},
+      dyr_raev: {"b":34,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[147,241,952,820]},
+      dyr_raev_loeb: {"b":34,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[95,281,957,768]},
+      dyr_hund_loeb: {"b":34,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[124,258,909,789]}
     }
   };
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

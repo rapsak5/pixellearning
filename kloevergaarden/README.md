@@ -230,5 +230,5 @@ Replikkerne læses op med færdige lydfiler fra ElevenLabs (stemmen Isabella, el
 - Æbletræer går ud efter 20 høster og bærbuske efter 24. Udbyttet falder fra 10. og 12. høst. Infoboksen viser, hvor mange høster der er tilbage. Et træ, der er gået ud, skal fældes. En busk, der er gået ud, er grå og skal graves op.
 - Forædling kan betale sig: prisen på det, husene laver, regnes ud fra råvarerne (KG.FORAEDL). Mel x2,5, brød x3 og de andre x2,4 til x2,8. 10 korn (50) bliver til 3 brød (426).
 - "Sælg overskud" gemmer det, bestillingerne mangler, og råvarer til ét hold i hvert hus, man har bygget. Forædlede varer sælges aldrig her. Vil man sælge mere, vælger man varen og sælger 1, 5, 10 eller alle.
-- Ræven og hunden på jagt er klar til Gemini-billeder (dyr_raev, dyr_raev_loeb, dyr_hund_loeb). Indtil de findes, tegnes den gamle ræv.
+- Ræven fra Gemini: den lister (dyr_raev) og løber tilbage i skoven (dyr_raev_loeb). Gårdhunden løber efter den (dyr_hund_loeb). Også på Vidste du-kortet.
 - Ny test: tools/test_v034.cjs.
