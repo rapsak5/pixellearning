@@ -2367,5 +2367,357 @@ window.STEMME_KLIP = [
 [
 "kg592.mp3",
 "Uld står nu på hylden."
+],
+[
+"kg593.mp3",
+"Du har ikke mønter nok til honning."
+],
+[
+"kg594.mp3",
+"Honning."
+],
+[
+"kg595.mp3",
+"Du har ikke mønter nok til honningkager."
+],
+[
+"kg596.mp3",
+"Honningkager."
+],
+[
+"kg597.mp3",
+"Bistade. Bierne bestøver æbletræerne og jordbærrene, så du får fuld høst. Med biavlerdragten kan du tage honningen."
+],
+[
+"kg598.mp3",
+"Gårdkat. Katten bor i laden og jager rotter og mus, så de ikke spiser af kornet."
+],
+[
+"kg599.mp3",
+"Gårdkat står nu på gården."
+],
+[
+"kg600.mp3",
+"Gårdhund. Hunden står vagt ved hønsene og jager ræven væk."
+],
+[
+"kg601.mp3",
+"Gårdhund står nu på gården."
+],
+[
+"kg602.mp3",
+"Biavlerdragt til din landmand. Med den kan du tage honningen fra bistadet uden at blive stukket."
+],
+[
+"kg603.mp3",
+"Gult stuehus. Murene bliver kalket gule."
+],
+[
+"kg604.mp3",
+"Gult stuehus står nu på gården."
+],
+[
+"kg605.mp3",
+"Rødt stuehus. Murene bliver kalket røde."
+],
+[
+"kg606.mp3",
+"Rødt stuehus står nu på gården."
+],
+[
+"kg607.mp3",
+"Blåt stuehus. Murene bliver lyseblå."
+],
+[
+"kg608.mp3",
+"Blåt stuehus står nu på gården."
+],
+[
+"kg609.mp3",
+"Blå lade. Laden bliver malet blå."
+],
+[
+"kg610.mp3",
+"Blå lade står nu på gården."
+],
+[
+"kg611.mp3",
+"Grøn lade. Laden bliver malet grøn."
+],
+[
+"kg612.mp3",
+"Grøn lade står nu på gården."
+],
+[
+"kg613.mp3",
+"Sort lade. Laden bliver tjæret sort, som de gamle lader."
+],
+[
+"kg614.mp3",
+"Sort lade står nu på gården."
+],
+[
+"kg615.mp3",
+"Hvidt stakit. Det står foran stuehuset."
+],
+[
+"kg616.mp3",
+"Hvidt stakit står nu på gården."
+],
+[
+"kg617.mp3",
+"Rosenbue. Roserne klatrer op ad buen."
+],
+[
+"kg618.mp3",
+"Rosenbue står nu på gården."
+],
+[
+"kg619.mp3",
+"Hundehus. Her kan gårdhunden sove, når den har holdt vagt."
+],
+[
+"kg620.mp3",
+"Hundehus står nu på gården."
+],
+[
+"kg621.mp3",
+"Sort kat. Den bor på gården og jager også rotter og mus."
+],
+[
+"kg622.mp3",
+"Sort kat står nu på gården."
+],
+[
+"kg623.mp3",
+"Grå kat. Den sidder ved søen og jager også rotter og mus."
+],
+[
+"kg624.mp3",
+"Grå kat står nu på gården."
+],
+[
+"kg625.mp3",
+"Sort hund. Den løber rundt på gården og holder også vagt mod ræven."
+],
+[
+"kg626.mp3",
+"Sort hund står nu på gården."
+],
+[
+"kg627.mp3",
+"Plettet hund. Den er hvid med sorte pletter og holder også vagt mod ræven."
+],
+[
+"kg628.mp3",
+"Plettet hund står nu på gården."
+],
+[
+"kg629.mp3",
+"Bierne laver honning af nektar fra blomsterne. Passer det? Ja eller nej?"
+],
+[
+"kg630.mp3",
+"Bierne suger nektar fra blomsterne og laver den om til honning i bistadet. Biavleren har en dragt på, så bierne ikke stikker."
+],
+[
+"kg631.mp3",
+"Katte på en gård fanger mus og rotter. Passer det? Ja eller nej?"
+],
+[
+"kg632.mp3",
+"Gårdkatte holder mus og rotter nede, især i laden og foderrummet."
+],
+[
+"kg633.mp3",
+"Ræven går mest på jagt midt på dagen. Passer det? Ja eller nej?"
+],
+[
+"kg634.mp3",
+"Ræven jager mest i skumringen og om natten. Den tager gerne høns og ænder, hvis den kan komme til dem."
+],
+[
+"kg635.mp3",
+"Hvem kan holde vagt, når ræven kommer?"
+],
+[
+"kg636.mp3",
+"En gårdhund kan holde vagt. Den gør, når ræven kommer, og så holder ræven sig væk fra hønsene."
+],
+[
+"kg637.mp3",
+"Din bog. Du har samlet 0 af 43 kort."
+],
+[
+"kg638.mp3",
+"Din bog. Du har samlet 1 af 43 kort."
+],
+[
+"kg639.mp3",
+"Din bog. Du har samlet 2 af 43 kort."
+],
+[
+"kg640.mp3",
+"Din bog. Du har samlet 3 af 43 kort."
+],
+[
+"kg641.mp3",
+"Din bog. Du har samlet 4 af 43 kort."
+],
+[
+"kg642.mp3",
+"Din bog. Du har samlet 5 af 43 kort."
+],
+[
+"kg643.mp3",
+"Din bog. Du har samlet 6 af 43 kort."
+],
+[
+"kg644.mp3",
+"Din bog. Du har samlet 7 af 43 kort."
+],
+[
+"kg645.mp3",
+"Din bog. Du har samlet 8 af 43 kort."
+],
+[
+"kg646.mp3",
+"Din bog. Du har samlet 9 af 43 kort."
+],
+[
+"kg647.mp3",
+"Din bog. Du har samlet 10 af 43 kort."
+],
+[
+"kg648.mp3",
+"Din bog. Du har samlet 11 af 43 kort."
+],
+[
+"kg649.mp3",
+"Din bog. Du har samlet 12 af 43 kort."
+],
+[
+"kg650.mp3",
+"Din bog. Du har samlet 13 af 43 kort."
+],
+[
+"kg651.mp3",
+"Din bog. Du har samlet 14 af 43 kort."
+],
+[
+"kg652.mp3",
+"Din bog. Du har samlet 15 af 43 kort."
+],
+[
+"kg653.mp3",
+"Din bog. Du har samlet 16 af 43 kort."
+],
+[
+"kg654.mp3",
+"Din bog. Du har samlet 17 af 43 kort."
+],
+[
+"kg655.mp3",
+"Din bog. Du har samlet 18 af 43 kort."
+],
+[
+"kg656.mp3",
+"Din bog. Du har samlet 19 af 43 kort."
+],
+[
+"kg657.mp3",
+"Din bog. Du har samlet 20 af 43 kort."
+],
+[
+"kg658.mp3",
+"Din bog. Du har samlet 21 af 43 kort."
+],
+[
+"kg659.mp3",
+"Din bog. Du har samlet 22 af 43 kort."
+],
+[
+"kg660.mp3",
+"Din bog. Du har samlet 23 af 43 kort."
+],
+[
+"kg661.mp3",
+"Din bog. Du har samlet 24 af 43 kort."
+],
+[
+"kg662.mp3",
+"Din bog. Du har samlet 25 af 43 kort."
+],
+[
+"kg663.mp3",
+"Din bog. Du har samlet 26 af 43 kort."
+],
+[
+"kg664.mp3",
+"Din bog. Du har samlet 27 af 43 kort."
+],
+[
+"kg665.mp3",
+"Din bog. Du har samlet 28 af 43 kort."
+],
+[
+"kg666.mp3",
+"Din bog. Du har samlet 29 af 43 kort."
+],
+[
+"kg667.mp3",
+"Din bog. Du har samlet 30 af 43 kort."
+],
+[
+"kg668.mp3",
+"Din bog. Du har samlet 31 af 43 kort."
+],
+[
+"kg669.mp3",
+"Din bog. Du har samlet 32 af 43 kort."
+],
+[
+"kg670.mp3",
+"Din bog. Du har samlet 33 af 43 kort."
+],
+[
+"kg671.mp3",
+"Din bog. Du har samlet 34 af 43 kort."
+],
+[
+"kg672.mp3",
+"Din bog. Du har samlet 35 af 43 kort."
+],
+[
+"kg673.mp3",
+"Din bog. Du har samlet 36 af 43 kort."
+],
+[
+"kg674.mp3",
+"Din bog. Du har samlet 37 af 43 kort."
+],
+[
+"kg675.mp3",
+"Din bog. Du har samlet 38 af 43 kort."
+],
+[
+"kg676.mp3",
+"Din bog. Du har samlet 39 af 43 kort."
+],
+[
+"kg677.mp3",
+"Din bog. Du har samlet 40 af 43 kort."
+],
+[
+"kg678.mp3",
+"Din bog. Du har samlet 41 af 43 kort."
+],
+[
+"kg679.mp3",
+"Din bog. Du har samlet 42 af 43 kort."
+],
+[
+"kg680.mp3",
+"Din bog. Du har samlet 43 af 43 kort."
 ]
 ];
