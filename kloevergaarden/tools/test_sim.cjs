@@ -24,7 +24,7 @@ const grow = (s, plot, crop, now) => { const r = SIM.sow(s, plot, crop, now); s.
 console.log('--- marker og sædskifte ---');
 {
   const s = ny(T0);
-  check('ny gård: 150 mønter, 0 kløverblade, 28 marker (v0.28) hvoraf 4 er åbne', s.moenter === 150 && s.blade === 0 && s.plots.length === 28 && SIM.openPlots(s) === 4);
+  check('ny gård: 150 mønter, 0 kløverblade, 42 marker (v0.29b) hvoraf 4 er åbne', s.moenter === 150 && s.blade === 0 && s.plots.length === 42 && SIM.openPlots(s) === 4);
   check('fra start kan man så kløver og hvede, resten låses op', SIM.cropOpen(s, 'kloever') && SIM.cropOpen(s, 'korn') && !SIM.cropOpen(s, 'kartoffel') && SIM.canSow(s, 0, 'kartoffel').why === 'afgroede');
   check('væksttider: kløver 30 sek og hvede 45 giver småpenge, de store grøntsager tager timer', C.kloever.tid === 30 && C.korn.tid === 45 && C.kartoffel.tid === 1200 && C.gulerod.tid === 3600 && C.kaal.tid === 3 * 3600 && C.tomat.tid === 4 * 3600 && C.jordbaer.tid === 6 * 3600);
   check('en lukket mark kan ikke sås', SIM.sow(s, 5, 'korn', T0).why === 'laast');
@@ -53,11 +53,11 @@ console.log('--- marker og sædskifte ---');
 }
 {
   const s = done(T0); s.moenter = 0;
-  check('mark nr. 5 koster 125 mønter', JSON.stringify(SIM.plotPrice(s)) === '{"moenter":125}');
+  check('mark nr. 5 koster 100 mønter (v0.29b)', JSON.stringify(SIM.plotPrice(s)) === '{"moenter":100}');
   check('uden råd kan man ikke købe en mark', SIM.buyPlot(s, 4).why === 'raad');
   s.moenter = 999999; s.blade = 999;
-  const prices = []; for (let i = 4; i < 28; i++) { prices.push(SIM.plotPrice(s)); SIM.buyPlot(s, i); }
-  check('alle 28 marker kan købes, prisen stiger, og de sidste koster kløverblade', SIM.openPlots(s) === 28 && prices.every((p, i) => !i || p.moenter > prices[i - 1].moenter) && prices[23].blade > 0, prices.map((p) => p.moenter).join(' '));
+  const prices = []; for (let i = 4; i < 42; i++) { prices.push(SIM.plotPrice(s)); SIM.buyPlot(s, i); }
+  check('alle 42 marker kan købes, prisen stiger, og de sidste koster kløverblade', SIM.openPlots(s) === 42 && prices.every((p, i) => !i || p.moenter > prices[i - 1].moenter) && prices[37].blade > 0, prices.map((p) => p.moenter).join(' '));
   check('en åben mark kan ikke købes igen, og der er ikke flere', SIM.buyPlot(s, 3).why === 'ejer' && SIM.plotPrice(s) === null);
   check('blomsterstribe nr. 2 og 3 kan købes', SIM.buyStrip(s, 1).ok && SIM.buyStrip(s, 2).ok && SIM.buyStrip(s, 1).why === 'ejer');
 }
@@ -289,7 +289,9 @@ console.log('--- pynt ---');
   const r = SIM.buy(s, 'skraemsel');
   check('pynt købes for mønter og giver erfaring', r.ok && SIM.has(s, 'skraemsel') && s.moenter === 5000 - KG.ITEM.skraemsel.pris.moenter && s.xp === xp0 + KG.XP.pynt);
   check('pynt kan kun købes én gang', SIM.buy(s, 'skraemsel').why === 'ejer');
-  check('hver ting i pynten har et område og en plads', KG.PYNT.length >= 5 && KG.PYNT.every((i) => KG.AREA[i.omraade] && i.sted.length === 2 && i.pris.moenter > 0));
+  /* v0.29: pynt for kløverblade. En farve maler stuehuset eller laden, resten står på en plads (sted) eller en plads på skærmen (skaerm) */
+  check('hver ting i pynten har et område og en plads, eller er en farve', KG.PYNT.length >= 5 && KG.PYNT.every((i) => (i.farve ? ['hus', 'lade'].includes(i.farve.del) : (KG.AREA[i.omraade] || i.omraade === 'gaarden') && ((i.sted || i.skaerm || []).length === 2)) && (i.pris.moenter > 0 || i.pris.blade > 0)), KG.PYNT.filter((i) => !(i.farve || ((KG.AREA[i.omraade] || i.omraade === 'gaarden') && (i.sted || i.skaerm)))).map((i) => i.id).join(','));
+  check('den gamle pynt koster stadig mønter, den nye kløverblade (v0.29)', ['krukker', 'skraemsel', 'fuglebad', 'baenk', 'juletrae'].every((id) => KG.ITEM[id].pris.moenter > 0 && !KG.ITEM[id].pris.blade) && KG.PYNT.filter((i) => !['krukker', 'skraemsel', 'fuglebad', 'baenk', 'juletrae'].includes(i.id)).every((i) => i.pris.blade > 0 && !i.pris.moenter));
   const b0 = s.xp; SIM.buy(s, 'kompost');
   check('ting, der ikke er pynt, giver ingen ekstra erfaring', s.xp === b0);
 }
@@ -381,7 +383,7 @@ console.log('--- tid og gem ---');
   const v2 = { v: 2, navn: 'Ida', gaard: 'Engly', figur: true, moenter: 77, blade: 4, lager: { korn: 3 }, plots: [{ crop: 'korn', sownAt: T0, readyAt: T0 + MIN, soil: 0.7 }, {}, {}, {}], strips: [{}, {}], ejer: ['kompost', 'stribe2'], omraader: { marken: true }, kort: { kloever: 1 }, tut: 7, m2: 16 };
   const m = KG.STATE.migrate(v2, T0);
   check('gem fra v0.3 (version 2) flyttes med: øvebanen er klaret, Frugthaven åben, kål låst op, stribe 2 åben, lageret solgt', m.v === 3 && m.tut === KG.STATE.TUT_DONE && m.omraader.frugthaven && SIM.openPlots(m) === 4 && m.plots[0].crop === 'korn' && SIM.cropOpen(m, 'kaal') && m.niveau >= 4 && m.strips[1].open && m.ejer.join() === 'kompost' && m.moenter === 77 + 3 * C.korn.pris);
-  check('et ødelagt gem giver en ny gård', KG.STATE.migrate({ v: 3, plots: 'x', trees: 5, dyr: 'nej', power: [1] }, T0).plots.length === 28);
+  check('et ødelagt gem giver en ny gård', KG.STATE.migrate({ v: 3, plots: 'x', trees: 5, dyr: 'nej', power: [1] }, T0).plots.length === 42);
 }
 
 console.log('\n--- v0.28: længere tider og dyrere kløverblade ---');
@@ -512,7 +514,7 @@ console.log('\n--- vejret (v0.25) ---');
   check('rødkløver tåler tørke, hvidkløver gør ikke', SIM.taaler('kloever', 'roedkloever', 'hede') && !SIM.taaler('kloever', 'hvidkloever', 'hede'));
   check('hvede tåler ikke storm (lejesæd)', !SIM.taaler('korn', 'vaarhvede', 'storm'));
   const m = KG.VEJR_ORDER.map((id) => [SIM.vejrMarker(id, 0).length, SIM.vejrMarker(id, 1).length]);
-  check('hvert vejr rammer omkring halvdelen af de 28 marker i et fast mønster (v0.28)', m.every((q) => q[0] >= 12 && q[0] <= 16 && q[1] >= 12 && q[1] <= 16), JSON.stringify(m));
+  check('hvert vejr rammer omkring halvdelen af de 42 marker i et fast mønster (v0.29b)', m.every((q) => q[0] >= 14 && q[0] <= 24 && q[1] >= 14 && q[1] <= 24), JSON.stringify(m));
   check('kolonner, rækker og kryds er forskellige mønstre', SIM.vejrMarker('frost', 0).join() !== SIM.vejrMarker('regn', 0).join() && SIM.vejrMarker('storm', 0).join() !== SIM.vejrMarker('regn', 0).join());
   let s = mk(); SIM.sow(s, 0, 'kartoffel', T0); s.plots[0].lusAt = 0; let r = step(s, T0, 2, 1);
   check('et varsel kommer, mens man spiller', s.vejr && s.vejr.fase === 'varsel' && r.ev.some((e) => e.type === 'vejr_varsel'), JSON.stringify(s.vejr));

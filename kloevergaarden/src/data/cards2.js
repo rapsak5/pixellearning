@@ -15,7 +15,15 @@
     bi = art('bee'), mariehoene = art('ladybug'), sommerfugl = art('butterfly'), orm = art('item', { kind: 'regnorm' }),
     vare = function (k) { return art('item', { kind: k }); };
 
+  var kat = art('kat'), hund = art('hund'), raev = art('raev');
   var NYE = [
+    /* v0.29: katten, hunden og ræven (Kaspers ønske 12/12) */
+    janej('bier_honning', 'Bierne laver honning af nektar fra blomsterne.', true, 'Bierne suger nektar fra blomsterne og laver den om til honning i bistadet. Biavleren har en dragt på, så bierne ikke stikker.', ''),
+    janej('kat_rotter', 'Katte på en gård fanger mus og rotter.', true, 'Gårdkatte holder mus og rotter nede, især i laden og foderrummet.', ''),
+    janej('raev_middag', 'Ræven går mest på jagt midt på dagen.', false, 'Ræven jager mest i skumringen og om natten. Den tager gerne høns og ænder, hvis den kan komme til dem.', ''),
+    { id: 'vagt_raev', trigger: 'tid', type: 'fire', q: 'Hvem kan holde vagt, når ræven kommer?', say: 'Hvem kan holde vagt, når ræven kommer?',
+      svar: [{ t: 'Kat', art: kat }, { t: 'Høne', art: hoene }, { t: 'Hund', art: hund }, { t: 'Ræv', art: raev }], rigtig: 2,
+      fakta: 'En gårdhund kan holde vagt. Den gør, når ræven kommer, og så holder ræven sig væk fra hønsene.', kilde: '', blade: 3 },
     /* ja eller nej */
     janej('drov', 'Koen tygger sin mad to gange.', true, 'Koen sluger græsset, sender det op igen og tygger en gang til. Det hedder at tygge drøv.', 'lex.dk'),
     janej('aeg_hane', 'En høne kan lægge æg, selv om der ingen hane er.', true, 'Hønen lægger æg uden hane. Men så kommer der ingen kyllinger ud af æggene.', 'lex.dk'),

@@ -6,6 +6,10 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## v0.30 (13/12): v0.29 og v0.29b flettet sammen
+
+To chats lavede hver sin v0.29 den 12/12. v0.29b (gårdkat, ræv og gårdhund, pynt for kløverblade, 42 marker, honning) lå kun i en planlagt kørsel uden adgang til repoet og blev hentet som patch, lagt på grenen `kloever-v029` og flettet ind her. Testen fra v0.29b hedder nu `tools/test_v030.cjs`.
+
 ## v0.29 (12/12 aften): gårdbutik, syltehus, huse med flere pladser, kølerum, nyt hegn, frie ænder og mere luft i Frugthaven
 
 Kaspers ønsker 12/12 kl. 21.01. Billederne til de nye ting laves bagefter i Gemini og ChatGPT (se Billeder nederst i afsnittet). Indtil da tegnes de i kode.
@@ -20,6 +24,31 @@ Kaspers ønsker 12/12 kl. 21.01. Billederne til de nye ting laves bagefter i Gem
 * **Frugthaven:** mere luft mellem træerne (2,4 x 2,5 fliser) og buskene (1,45), og en række bærbuske mere (12 pladser, `KG.BUSK_PRIS`). Gamle træer og buske bliver matte og brunlige (`slidFilter`), og en lille bjælke under hver viser, hvor meget den giver nu (grøn, gul, orange, rød).
 * **Lyd:** 51 nye Isabella-filer (kg542 til kg592). Test: `test_sim` 223, `test_flow` 130, `test_lade` 12, `test_vejr` 14, `test_toej` 11, `test_v026` 10, `test_v028` 8, `test_guide` 27, `test_rundvisning` 29, `test_stemme` og ny `tools/test_v029.cjs` 15 tjek, alle grønne.
 * **Billeder, der mangler** (laves i Gemini eller ChatGPT): `hus_drivhus` og `hus_drivhus_ruin`, `hus_syltehus` og `hus_syltehus_ruin`, `hus_gaardbutik` og `hus_gaardbutik_ruin`, `hegn_bjaelke` (et stykke hegn med stolpe og to bjælker), `vare_bacon`, `vare_syltetoej_jordbaer`, `vare_syltetoej_hindbaer`, `vare_syltetoej_solbaer`, `vare_ribsgele`. Når de findes: læg dem i `HUS` og `IT` i `src/art/dybde.js` og slå `nytHegn` til igen med det nye navn.
+
+## v0.29b (12/12 formiddag): mere luft, 42 marker, større folde og nyt hegn
+
+Kaspers ønsker 12/12 (dikteret, med tre skærmbilleder fra live).
+
+* **Gården:** mere luft mellem stuehus, bageri, sø, lade og værksted. Bageriet står længere fra huset, og træet foran det er flyttet ud (`sideTrees` kan få egne pladser). Silo, høballer og hegn er rykket med.
+* **Marken: 6 x 7 = 42 marker** (`KG.FIELD.cols`, to kolonner mere mod møllen). Møllen, drivhuset, komposten, fuglekassen og blomsterkrukkerne er flyttet til højre, så krukkerne ikke står oven på møllen. Vejrets mønstre regner med 6 kolonner.
+* **Billigere marker og flere tidligere:** `REGLER.markPris` er 100 + 30 * i^1,7 mønter (rundet til 50), kløverblade fra mark nr. 13 (1 til 6). Mark nr. 16 koster 1.850 mønter og 1 kløverblad (før 6.000 og 4). `KG.NIVEAU` giver 42 marker på niveau 27 (før 28 på niveau 26), fx 12 marker på niveau 6.
+* **Større folde med hytterne igen:** grisestien og fårefolden er større, kofolden lidt større, og grisehytten og fåreshelteret står inde bagerst i foldene. Bænken og insekthotellet er flyttet.
+* **Honning** (`KG.HONNING`, `SIM.tagHonning` i `src/sim/have.js`): bistadet i Frugthaven laver en portion honning (2 krukker) hver halvanden time, højst tre portioner venter. Man skal have biavlerdragten for at tage honningen. Uden den åbner butikken med dragten valgt. Honningen går i laden (90 mønter stk.).
+* **Honningkager** i bageriet: 3 mel, 2 honning, 1 smør og 1 mælk giver 2 honningkager (340 mønter stk., brød 110). Tid 6 t før tillægget. Opskrifter med fire varer står tættere i husets panel. Nyt Vidste du-kort om bier og honning.
+* **Nyt hegn** (`raft` i `art.js`): en firkantet stolpe i hvert hjørne og ca. hver halvanden flise, og to brede rafter imellem. Tegnet i kode. `?hegn=gammelt` viser det gamle stakit.
+
+## v0.29 (12/12): gårdkat mod rotter og mus, ræven og gårdhunden, pynt for kløverblade
+
+Kaspers idéer 12/12 kl. 06.33 og afgørelser kl. 06.50 (pynt koster kløverblade, ræven må tage dyr).
+
+* **Rotter og mus i laden** (`KG.PLAGER.rotter` i `src/sim/plager.js`): ny plage fra niveau 3. Den rammer laden (mål `k: 'l'`), og løber uret ud, spiser rotterne 20, 30 eller 40 % (styrke 1 til 3, mindst 1) af korn, mel og det, der er gemt til foder (`SIM.rotteMad`, `SIM.rotterSpiser`). Det gemte til såning og foder skæres ned, så det aldrig er mere, end der ligger. Kuren er en gårdkat (`kur: { ting: 'kat' }`): har man en kat, bliver plagen afværget (1 kløverblad), købes den, mens plagen er der, er den klaret (2 kløverblade). Plagepanelet har en Køb-knap, der åbner butikken med katten valgt. Markmusene på Marken har stadig tårnfalkekassen.
+* **Gårdkat og gårdhund** i butikkens fane Ting (`kat` 600 mønter, `hund` 1.000 mønter). Katten sidder foran laden og i Ladens vindue, hunden står vagt mellem hønsene og kofolden. Alle katte og hunde tæller (`KG.KATTE`, `KG.HUNDE`, `SIM.harKat`, `SIM.harHund`). Ottos tip forklarer katten og hunden første gang.
+* **Ræven kommer** (`src/sim/raev.js`, `KG.RAEV_R`): fra niveau 2, første gang efter 12 minutters spil, derefter ca. hvert 25. minut (plus/minus 5). Venter, mens en plage eller vejr er i gang, og vejret venter på ræven. Banner med ræv, nedtælling (60 til 90 sek. spil) og målet (høns eller løbeænder). Ræven lister fra kanten mod dyrene. Med gårdhund jager hunden den væk med det samme (1 kløverblad). Uden hund: tryk på ræven (1 tryk, 2 fra niveau 6, 3 fra niveau 12), så løber den (1 kløverblad). Når uret er nede, tager den 1 dyr (2 fra niveau 10). Uret står stille, når man er væk. `?raev=1` eller `#raev` (`#raev-and` for løbeænderne) sender ræven med det samme.
+* **Pynt for kløverblade** (`src/data/shop.js`): farver på stuehuset (gul, rød, blå) og laden (blå, grøn, sort), hvidt stakit, rosenbue, hundehus, sort og grå kat, sort og plettet hund. Den gamle pynt koster stadig mønter. Pynten har nu flere sider i butikken (syv kort pr. side). Farverne males på billedet én gang, når det hentes (`KG.omfarv`, `KG.OMFARV` i `core.js`): de hvide mure på stuehuset og de røde brædder på laden. En farve, man ejer, kan males på eller tages af igen (`SIM.brugFarve`, `st.farve`). Pynt på Gården står på en plads på skærmen (`skaerm`).
+* **Grafik i kode** (`src/art/art.js`): `kat`, `hund`, `raev`, `rotte`, varen `rotte` og pynten `stakit`, `rosenbue`, `hundehus`.
+* **Vidste du:** tre nye kort (katte fanger mus og rotter, ræven jager mest i skumringen og om natten, hunden holder vagt). `sigTid` siger nu "et minut" og sekunder under et minut (`KG.sigTid`).
+* **Gem:** `st.farve`, `st.raev`, `st.raevNext` og tre nye tællere. Gem fra v0.28 indlæses (testet).
+* **Test:** ny `tools/test_v029.cjs` (39 tjek). `test_sim` 224, `test_flow` 130, `test_lade` 12, `test_vejr` 14, `test_toej` 11, `test_rundvisning` 29, `test_guide` 27, `test_v026` 10, `test_v028` 8 grønne. `test_play` fejler kun den kendte "Marken tegnes hurtigt nok" (20 ms). Robotten (`bot.cjs`) har ræven slået fra som plager og vejr.
 
 ## v0.28 (11/12 aften): dyrere kløverblade, længere tider, 28 marker, drivhus, mindre høst, gem til såning og bacon
 
