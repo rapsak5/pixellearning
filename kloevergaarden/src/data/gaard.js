@@ -113,11 +113,11 @@
        lidt efter lidt, også mens man er væk. Pengene ligger i kassen, til man henter dem. Flere hylder for hvert trin */
     gaardbutik: {
       id: 'gaardbutik', navn: 'Gårdbutik', bestemt: 'Gårdbutikken', gammel: 'Den gamle gårdbutik', type: 'butik', sted: 'gaarden', niveau: 4,
+      /* v0.36 (Kaspers ønske 13/12): 5 hylder fra start, derefter 7 og 9 (vinduet har plads til 9) */
       lvl: [
-        { pris: { moenter: 2000 }, tid: H, hylder: 3 },
-        { pris: { moenter: 6000, blade: 3 }, tid: 3 * H, hylder: 5 },
-        { pris: { moenter: 15000, blade: 6 }, tid: 6 * H, hylder: 7 },
-        { pris: { moenter: 35000, blade: 12 }, tid: 12 * H, hylder: 9 }
+        { pris: { moenter: 2000 }, tid: H, hylder: 5 },
+        { pris: { moenter: 6000, blade: 3 }, tid: 3 * H, hylder: 7 },
+        { pris: { moenter: 15000, blade: 6 }, tid: 6 * H, hylder: 9 }
       ],
       siger: 'Gårdbutikken. Stil varer på hylderne. Kunderne køber dem lidt efter lidt og betaler godt. Hent pengene i kassen.',
       slidt: 'Den gamle gårdbutik står tom. Renovér den, så kan du sælge brød, bacon, syltetøj og ost til folk, der kører forbi.'
@@ -162,9 +162,23 @@
     Object.keys(KG.CROPS).forEach(function (id) { var c = KG.CROPS[id]; if (id !== 'kloever' && c.tid) op(c, 'tid', id === 'korn' ? c.tid + 150 : Math.ceil((c.tid + 900) / 300) * 300); });
     [KG.TREES, KG.BUSKE].forEach(function (M) { Object.keys(M).forEach(function (id) { op(M[id], 'vokse'); op(M[id], 'frugt'); }); });
     Object.keys(KG.DYR).forEach(function (id) { op(KG.DYR[id], 'tid'); });
-    Object.keys(KG.BYG).forEach(function (id) { KG.BYG[id].lvl.forEach(function (l) { op(l, 'tid'); }); (KG.BYG[id].opskrift || []).forEach(function (o) { op(o, 'tid'); }); });
+    /* v0.36 (Kaspers ønske 13/12): bygninger og udvidelser er billigere og hurtigere. Første trin (byg eller renovér)
+       20 % billigere og hurtigere, alle opgraderinger og udvidelser 30 %. Kun mønterne, kløverbladene er de samme.
+       Forædling tager en fjerdedel kortere tid, og æblemost det halve. Rundet til hele 5 min og hele 50 mønter */
+    var fem = function (s) { return Math.max(300, Math.round(s / 300) * 300); };
+    var prisFelter = [];   // [pris, gammel, ny]
+    Object.keys(KG.BYG).forEach(function (id) {
+      var B = KG.BYG[id];
+      B.lvl.forEach(function (l, i) {
+        var f = i === 0 ? 0.8 : 0.7;   // siloens trin 0 er gratis fra start, så alle dens trin er opgraderinger
+        if (l.tid) felter.push([l, 'tid', l.tid, fem(KG.TID_OP(l.tid) * f)]);
+        if (l.pris && l.pris.moenter) prisFelter.push([l.pris, l.pris.moenter, Math.max(50, Math.round(l.pris.moenter * f / 50) * 50)]);
+      });
+      (B.opskrift || []).forEach(function (o) { if (o.tid) felter.push([o, 'tid', o.tid, fem(KG.TID_OP(o.tid) * (o.ud.most ? 0.5 : 0.75))]); });
+    });
     KG.tider = function (hvilke) {
       felter.forEach(function (f) { f[0][f[1]] = hvilke === 'foer' ? f[2] : f[3]; }); KG.TIDER = hvilke;
+      prisFelter.forEach(function (f) { f[0].moenter = hvilke === 'foer' ? f[1] : f[2]; });
       /* v0.31: salgspriserne følger med (de gamle bruges af testene) */
       if (KG.PRIS_FOER) Object.keys(KG.PRIS_FOER).forEach(function (k) { var c = KG.CROPS[k]; if (c) c.pris = hvilke === 'foer' ? KG.PRIS_FOER[k] : Math.max(1, Math.round(KG.PRIS_FOER[k] * KG.PRIS_FAKTOR)); });
       if (hvilke !== 'foer' && KG.foraedlPriser) KG.foraedlPriser();   // v0.34: forædlingen skal kunne betale sig

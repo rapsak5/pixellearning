@@ -238,3 +238,12 @@ Replikkerne læses op med færdige lydfiler fra ElevenLabs (stemmen Isabella, el
 - Ottos opgaver: 34 nye (o29 til o62) om møllen, bageriet, mosteriet, mejeriet, syltehuset, drivhuset, gårdbutikken, dyrene og kortene. Nye typer: byg, lav, pluk_busk og butik.
 - Når listen er klaret, kører 12 opgaver på skift for altid (KG.OPGAVER_IGEN), så der altid er en opgave.
 - 80 nye Isabella-filer (kg983 til kg1062): alle opgaverne og beskederne om træer og buske, der går ud. Ny test: tools/test_v035.cjs.
+
+## v0.36 (13/12 aften)
+
+Kaspers ønske 13/12 kl. 20.52: forædling og æblemost skal tage kortere tid, bygninger og udvidelser skal være billigere og hurtigere, og gårdbutikken skal have 5 hylder fra start.
+
+* **Billigere og hurtigere at bygge** (`prisFelter` og `felter` i `KG.tider` nederst i `src/data/gaard.js`): første trin (byg eller renovér) 20 % billigere og 20 % hurtigere, alle opgraderinger og udvidelser 30 %. Gælder husene, siloen, værkstedets hjælpere og gårdbutikken. Kun mønterne, kløverbladene er de samme. Fx mosteriet 1.600 (før 2.000) og 50 min (før 1 t 05), første udvidelse 4.200 og 2 t 50 (før 6.000 og 4 t), siloens første trin 550 og 35 min.
+* **Kortere forædling:** alle opskrifter en fjerdedel kortere, æblemost det halve (4 t 55, før 9 t 45). Mel og brød 3 t 55, smør 2 t 10, ost 10 t 45, honningkager 5 t 35, syltetøj 3 til 4 t 40. Drivhuset følger med (tomater 3 t 55, jordbær 5 t 35).
+* **Gårdbutikken:** 5 hylder fra start, derefter 7 og 9 (vinduet har plads til 9). Gamle gem rykker op: 5 hylder bliver 7, 7 bliver 9.
+* `KG.tider('foer')` giver stadig de gamle tal (testene). Ny `tools/test_v036.cjs` (14 tjek, uden browser). `test_sim` er rettet til de nye tider.

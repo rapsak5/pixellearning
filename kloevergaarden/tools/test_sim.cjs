@@ -398,7 +398,7 @@ KG.tider('nu');
   const F = (s) => s / 60;
   check('kløver er uændret 30 sek, hvede 2,5 min mere', C.kloever.tid === 30 && C.korn.tid === 195);
   check('afgrøderne et kvarter mere (v0.31), træer og dyr en halv time mere plus 15 %', C.kartoffel.tid === 2100 && C.gulerod.tid === 4500 && C.kaal.tid === 11700 && C.jordbaer.tid === 22500 && KG.TREES.aeble.vokse === 14400 && KG.DYR.hoens.tid === 2100 && KG.DYR.faar.tid === 35100);
-  check('byggeri og huse tager også længere', KG.BYG.moelle.lvl[0].tid === 3900 && KG.BYG.moelle.opskrift[0].tid === 18600 && KG.BYG.fuglekasser.lvl[0].tid === 2700);
+  check('byggeri og huse: v0.28-tillægget, så 20 % kortere at bygge og en fjerdedel kortere at forædle (v0.36)', KG.BYG.moelle.lvl[0].tid === 3000 && KG.BYG.moelle.opskrift[0].tid === 14100 && KG.BYG.fuglekasser.lvl[0].tid === 2100, [KG.BYG.moelle.lvl[0].tid, KG.BYG.moelle.opskrift[0].tid, KG.BYG.fuglekasser.lvl[0].tid].join());
   check('øvebanen er uændret', C.kartoffel.oeve === 6 && C.korn.oeve === 5);
   check('at gøre noget færdigt koster mindst 25 kløverblade', SIM.skyndPris(60 * 1000) === 25 && SIM.skyndPris(59 * 60 * 1000) === 25);
   check('lang tid tilbage koster mere (30, 35, 40, 45)', SIM.skyndPris(2 * 3600e3) === 30 && SIM.skyndPris(5 * 3600e3) === 35 && SIM.skyndPris(10 * 3600e3) === 40 && SIM.skyndPris(20 * 3600e3) === 45);
@@ -406,7 +406,7 @@ KG.tider('nu');
   SIM.bygStart(v, 'fuglekasser', T0);
   check('højere trin og huse er dyrere at gøre færdige', SIM.bygView(v, 'fuglekasser', T0 + 1000).blade === 30 + 10, String(SIM.bygView(v, 'fuglekasser', T0 + 1000).blade));
   v.byg.mejeri.lvl = 1; v.lager = { maelk: 8 }; SIM.prodStart(v, 'mejeri', 1, T0);
-  check('osten (14 t) koster 50 kløverblade at gøre færdig', SIM.prodView(v, 'mejeri', T0 + 1000).blade === 50, String(SIM.prodView(v, 'mejeri', T0 + 1000).blade));
+  check('osten (10 t 45, v0.36) koster 45 kløverblade at gøre færdig', SIM.prodView(v, 'mejeri', T0 + 1000).blade === 45, String(SIM.prodView(v, 'mejeri', T0 + 1000).blade));
   check('en regnsky koster 30 kløverblade', KG.ITEM.regnsky.pris.blade === 30);
   /* drivhuset */
   const d = niv(done(T0), 6); d.moenter = 99999; d.lager = {}; d.afgr = d.afgr.filter((c) => c !== 'tomat' && c !== 'jordbaer');

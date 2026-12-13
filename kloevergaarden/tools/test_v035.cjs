@@ -28,6 +28,6 @@ const { setup } = require('./testlib.cjs');
   /* løbeænderne: to billeder med et halvt sekunds mellemrum, ænderne må ikke hoppe */
   await page.evaluate(() => { window.KG.st.dyr.loebeaender.n = 3; window.KG.G.flyTo(0, 1); }); await sleep(2500);
   await shot(page, 'v035_01_aender');
-  check('version 0.35', await G(page, "window.KG.VERSION === '0.35'"));
+  check('version 0.36', await G(page, "window.KG.VERSION === '0.36'"));
   await T.finish();
 })();

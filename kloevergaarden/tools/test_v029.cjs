@@ -52,7 +52,7 @@ const { setup } = require('./testlib.cjs');
     const h = S.hylder(st, n), b = S.butikStil(st, 0, 'bacon', null, n), c = S.butikStil(st, 1, 'syltetoej_jordbaer', null, n), baconLade = S.har(st, 'bacon');
     const T1 = S.butikTid('bacon') * 1000, solgt = S.butikTjek(st, n + T1 * 2 + 10), kasse = st.butik.kasse, m0 = st.moenter, k = S.butikKasse(st, n + T1 * 2 + 10);
     return { a: a.ok, h, b: b.n, c: c.n, baconLade, solgt, kasse, pris: S.butikPris('bacon'), bp: KG.CROPS.bacon.pris, k: k.ok, mere: st.moenter - m0, tom: st.butik.kasse }; });
-  check('gårdbutikken har 3 hylder', gb.a && gb.h === 3, JSON.stringify(gb));
+  check('gårdbutikken har 5 hylder', gb.a && gb.h === 5, JSON.stringify(gb));
   check('man stiller bacon og syltetøj på hylderne fra laden', gb.b === 5 && gb.c === 2 && gb.baconLade === 3, JSON.stringify(gb));
   check('kunderne køber lidt efter lidt til halvanden gang prisen', gb.solgt >= 2 && gb.kasse >= 2 * gb.pris && gb.pris === Math.round(gb.bp * 1.5), JSON.stringify(gb));
   check('kassen tømmes og giver mønterne', gb.k && gb.mere === gb.kasse && gb.tom === 0, JSON.stringify(gb));
