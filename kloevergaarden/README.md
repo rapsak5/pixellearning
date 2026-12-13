@@ -225,3 +225,10 @@ Replikkerne læses op med færdige lydfiler fra ElevenLabs (stemmen Isabella, el
 - Kilder pr. kort står på kortet og samlet øverst i cards3.js: Danmarks Statistik, lex.dk, Danmarks Biavlerforening, Naturhistorisk Museum, Mejeriforeningen, Landbrug & Fødevarer, Fødevarestyrelsen, Pometet (KU), Aarhus Universitet m.fl.
 - Delsalg i laden: salgskassen har knapper til 1, 5 og 10 og "Alle". Så kan man sælge lidt og gemme resten til en bestilling.
 - 285 nye Isabella-filer (kg698 til kg982): de nye kort og "Du har samlet N af 100 kort". Ny test: tools/test_v033.cjs.
+
+## v0.34 (13/12)
+- Æbletræer går ud efter 20 høster og bærbuske efter 24. Udbyttet falder fra 10. og 12. høst. Infoboksen viser, hvor mange høster der er tilbage. Et træ, der er gået ud, skal fældes. En busk, der er gået ud, er grå og skal graves op.
+- Forædling kan betale sig: prisen på det, husene laver, regnes ud fra råvarerne (KG.FORAEDL). Mel x2,5, brød x3 og de andre x2,4 til x2,8. 10 korn (50) bliver til 3 brød (426).
+- "Sælg overskud" gemmer det, bestillingerne mangler, og råvarer til ét hold i hvert hus, man har bygget. Forædlede varer sælges aldrig her. Vil man sælge mere, vælger man varen og sælger 1, 5, 10 eller alle.
+- Ræven og hunden på jagt er klar til Gemini-billeder (dyr_raev, dyr_raev_loeb, dyr_hund_loeb). Indtil de findes, tegnes den gamle ræv.
+- Ny test: tools/test_v034.cjs.

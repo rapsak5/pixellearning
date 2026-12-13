@@ -31,9 +31,11 @@ function act(s, now, log, lang) {
   const q = SIM.opgNu(s);
   if (q && q.done) { const r = SIM.opgHent(s); return 'opgave ' + r.o.id; }
   /* 2 høst og saml */
-  for (const p of s.plots) if (p.open && p.crop && now >= p.readyAt) { if (p.sick && SIM.canCure(s, p.id, now)) { SIM.cure(s, p.id, now); return 'mariehøns'; } const c = p.crop; if (SIM.harvest(s, p.id, now).why === 'plads') { SIM.saelgOverskud(s); return 'sælg (fuld lade)'; } return 'høst ' + c; }
-  for (const t of s.trees) if (t.sort && now >= t.readyAt) { if (SIM.pick(s, t.id, now).why === 'plads') { SIM.saelgOverskud(s); return 'sælg (fuld lade)'; } return 'pluk'; }
-  for (const t of s.buske) if (t.sort && now >= t.readyAt) { if (SIM.pickBusk(s, t.id, now).why === 'plads') { SIM.saelgOverskud(s); return 'sælg (fuld lade)'; } return 'pluk busk'; }
+  for (const p of s.plots) if (p.open && p.crop && now >= p.readyAt) { if (p.sick && SIM.canCure(s, p.id, now)) { SIM.cure(s, p.id, now); return 'mariehøns'; } const c = p.crop; if (SIM.harvest(s, p.id, now).why === 'plads') { Object.keys(s.lager).forEach((k) => SIM.saelg(s, k)); return 'sælg (fuld lade)'; } return 'høst ' + c; }
+  for (const t of s.trees) if (t.sort && t.doed) { SIM.faeld(s, t.id); return 'fæld'; }   // v0.34: træer går ud af alder
+  for (const t of s.buske) if (t.sort && t.doed) { SIM.fjernBusk(s, t.id); return 'grav op'; }
+  for (const t of s.trees) if (t.sort && now >= t.readyAt) { if (SIM.pick(s, t.id, now).why === 'plads') { Object.keys(s.lager).forEach((k) => SIM.saelg(s, k)); return 'sælg (fuld lade)'; } return 'pluk'; }
+  for (const t of s.buske) if (t.sort && now >= t.readyAt) { if (SIM.pickBusk(s, t.id, now).why === 'plads') { Object.keys(s.lager).forEach((k) => SIM.saelg(s, k)); return 'sælg (fuld lade)'; } return 'pluk busk'; }
   for (const id in s.dyr) if (SIM.flokView(s, id, now).state === 'klar') { SIM.collect(s, id, now); return 'saml ' + id; }
   for (let i = 0; i < s.strips.length; i++) if (SIM.stripBlade(s, s.strips[i], now) > 0) { SIM.claimStrip(s, i, now); return 'blad'; }
   for (const k of ['log', 'hotel']) if (SIM.vedBlade(s, k, now) > 0) { SIM.claimVed(s, k, now); return 'ved'; }

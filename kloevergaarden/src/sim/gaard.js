@@ -136,12 +136,22 @@
     return { ok: true, vare: vare, n: n, moenter: v };
   };
   /* sælg alt overskud på én gang */
+  /* v0.34 (Kaspers ønske 13/12): "Sælg overskud" gemmer det, der skal bruges. Det, bestillingerne mangler,
+     og råvarer til ét hold i de huse, man har bygget. Forædlede varer sælges aldrig her, de gemmes til butikken.
+     Vil man sælge mere, vælger man varen og sælger 1, 5, 10 eller alle */
+  SIM.behold = function (st, vare) {
+    var n = 0;
+    (st.best || []).forEach(function (b) { if (b && b.varer && b.varer[vare]) n += Math.max(0, b.varer[vare] - ((b.har && b.har[vare]) || 0)); });
+    var hus = 0; (KG.HUSE || []).forEach(function (id) { if (st.byg[id] && st.byg[id].lvl) KG.BYG[id].opskrift.forEach(function (o) { if (o.ind[vare]) hus = Math.max(hus, o.ind[vare]); }); });
+    return n + hus;
+  };
+  SIM.overskudSalg = function (st, vare) { if (KG.KOELERUM && KG.KOELERUM[vare]) return 0; return Math.max(0, SIM.overskud(st, vare) - SIM.behold(st, vare)); };
   SIM.saelgOverskud = function (st) {
     var m = 0, n = 0;
-    Object.keys(st.lager).forEach(function (k) { var r = SIM.saelg(st, k); if (r.ok) { m += r.moenter; n += r.n; } });
+    Object.keys(st.lager).forEach(function (k) { var x = SIM.overskudSalg(st, k); if (x > 0) { var r = SIM.saelg(st, k, x); if (r.ok) { m += r.moenter; n += r.n; } } });
     return n ? { ok: true, n: n, moenter: m } : { ok: false, why: 'tom' };
   };
-  SIM.overskudI = function (st) { var m = 0; for (var k in st.lager) m += SIM.overskud(st, k) * KG.CROPS[k].pris; return m; };
+  SIM.overskudI = function (st) { var m = 0; for (var k in st.lager) m += SIM.overskudSalg(st, k) * KG.CROPS[k].pris; return m; };
   /* de varer, laden kender: alt, man kan gemme lige nu, og alt, der ligger der */
   SIM.ladeVarer = function (st) {
     var v = SIM.bestVarer(st).slice();

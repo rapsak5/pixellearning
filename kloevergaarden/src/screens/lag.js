@@ -335,7 +335,7 @@
     const L = {
       name: 'traeinfo',
       enter() { const st = KG.st, v = SIM.treeView(st, st.trees[slot], KG.now());
-        KG.say(v.doed ? 'Æbletræet er dødt af kræft. Fæld det, så kan du plante et nyt.' : v.syg ? 'Æbletræet har kræft. Beskær de syge grene, før æblerne er modne, ellers dør træet.' : v.gammel ? 'Æbletræet er blevet gammelt og giver færre æbler. Du kan fælde det og plante et nyt.' : v.gen ? 'Æblerne vokser.' : 'Træet vokser. Det giver æbler, når det er stort.'); },
+        KG.say(v.udtjent ? 'Æbletræet er blevet for gammelt og er gået ud. Fæld det, så kan du plante et nyt.' : v.doed ? 'Æbletræet er dødt af kræft. Fæld det, så kan du plante et nyt.' : v.syg ? 'Æbletræet har kræft. Beskær de syge grene, før æblerne er modne, ellers dør træet.' : v.gammel ? 'Æbletræet er blevet gammelt og giver færre æbler. Du kan fælde det og plante et nyt.' : v.gen ? 'Æblerne vokser.' : 'Træet vokser. Det giver æbler, når det er stort.'); },
       draw(ctx, t) {
         const st = KG.st, tr = st.trees[slot], now = KG.now(), v = SIM.treeView(st, tr, now), s = KG.slideIn(L, t);
         if (!tr.sort || v.ready) { KG.close(L); return; }
@@ -347,12 +347,14 @@
         if (v.doed) {
           art(ctx, { name: 'log', params: {} }, px + 190, py + 280, 260, 200);
           ui.text(ctx, px + 360, py + 110, 'Træet er dødt', 56, { fill: COL.red, anchor: 'left', weight: 700 });
-          KG.lines(ctx, px + 360, py + 230, 'Kræft i grenene. Fæld træet, så kan du plante et nyt.', 38, pw - 420, { fill: COL.ink, anchor: 'left', weight: 500 });
+          KG.lines(ctx, px + 360, py + 230, v.udtjent ? 'Træet er blevet for gammelt. Fæld det, så kan du plante et nyt.' : 'Kræft i grenene. Fæld træet, så kan du plante et nyt.', 38, pw - 420, { fill: COL.ink, anchor: 'left', weight: 500 });
           KG.pillBtn(ctx, KG.W / 2 - 230, py + ph - 150, 460, 110, 'Fæld', () => { KG.G.faeld(slot); KG.close(L); }, 'faeld', { art: { name: 'icon', params: { kind: 'hammer' } } });
           ctx.globalAlpha = 1; return;
         }
         art(ctx, { name: 'tree', params: { kind: tr.sort, fruit: false, blossom: !!v.blossom, seed: slot } }, px + 190, py + 250, 260, 300);
         ui.text(ctx, px + 360, py + 100, KG.TREES[tr.sort].kort, 56, { fill: COL.ink, anchor: 'left', weight: 700 });
+        /* v0.34: hvor mange høster træet har tilbage */
+        ui.text(ctx, px + 360, py + 240, v.tilbage + (v.tilbage === 1 ? ' høst tilbage' : ' høster tilbage'), 34, { fill: v.tilbage <= 3 ? COL.red : COL.soft, anchor: 'left', weight: 600 });
         if (v.syg) ui.text(ctx, px + pw - 90, py + 100, 'Syg', 46, { fill: COL.red, anchor: 'right', weight: 700 });
         else if (v.gammel) ui.text(ctx, px + pw - 90, py + 100, 'Gammel', 46, { fill: COL.soft, anchor: 'right', weight: 700 });
         ui.timer(ctx, px + 470, py + 180, SIM.clock(v.left));
@@ -413,7 +415,7 @@
   LAG.buskInfo = (slot) => {
     const L = {
       name: 'buskinfo',
-      enter() { const b = KG.st.buske[slot]; if (b.sort) KG.say(SIM.gammel(b, true) ? 'Busken er blevet gammel og giver færre bær. Du kan grave den op og plante en ny.' : KG.BUSKE[b.sort].siger + ' ' + KG.BUSKE[b.sort].info); },
+      enter() { const b = KG.st.buske[slot]; if (b.sort && b.doed) KG.say('Busken er blevet for gammel og er gået ud. Grav den op, så kan du plante en ny.'); else if (b.sort) KG.say(SIM.gammel(b, true) ? 'Busken er blevet gammel og giver færre bær. Du kan grave den op og plante en ny.' : KG.BUSKE[b.sort].siger + ' ' + KG.BUSKE[b.sort].info); },
       draw(ctx, t) {
         const st = KG.st, bu = st.buske[slot], now = KG.now(), v = SIM.buskView(st, bu, now), s = KG.slideIn(L, t);
         if (!bu.sort || v.ready) { KG.close(L); return; }
@@ -421,8 +423,16 @@
         KG.dim(ctx, 0.45 * s, () => KG.close(L)); ctx.globalAlpha = s;
         ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
         closeBtn(ctx, px + pw - 30, py + 30, L);
+        if (v.doed) {   // v0.34: gået ud af alder
+          ctx.save(); ctx.filter = 'grayscale(0.9) sepia(0.6) brightness(0.62)'; art(ctx, { name: 'berrybush', params: { kind: bu.sort, stage: 1, seed: slot } }, px + 190, py + 230, 260, 260); ctx.restore();
+          ui.text(ctx, px + 360, py + 110, 'Busken er gået ud', 56, { fill: COL.red, anchor: 'left', weight: 700 });
+          KG.lines(ctx, px + 360, py + 230, 'Den er blevet for gammel. Grav den op, så kan du plante en ny.', 38, pw - 420, { fill: COL.ink, anchor: 'left', weight: 500 });
+          KG.pillBtn(ctx, KG.W / 2 - 230, py + ph - 150, 460, 110, 'Grav op', () => { KG.G.fjernBusk(slot); KG.close(L); }, 'fjern_busk', { art: { name: 'icon', params: { kind: 'hammer' } } });
+          ctx.globalAlpha = 1; return;
+        }
         art(ctx, { name: 'berrybush', params: { kind: bu.sort, stage: v.stage, seed: slot } }, px + 190, py + 230, 260, 260);
         ui.text(ctx, px + 360, py + 100, d.navn, 56, { fill: COL.ink, anchor: 'left', weight: 700 });
+        ui.text(ctx, px + 760, py + 180, v.tilbage + (v.tilbage === 1 ? ' høst tilbage' : ' høster tilbage'), 32, { fill: v.tilbage <= 3 ? COL.red : COL.soft, anchor: 'left', weight: 600 });
         ui.timer(ctx, px + 470, py + 180, SIM.clock(v.left));
         const n = SIM.buskYield(st, bu);
         for (let i = 0; i < Math.min(n, 10); i++) KG.putFit(ctx, 'item', { kind: bu.sort }, px + 380 + (i % 5) * 70, py + 270 + Math.floor(i / 5) * 66, 60, 60);
@@ -1204,7 +1214,7 @@
         }
         KG.pillBtn(ctx, KG.W / 2 - 230 + 110, by - 4, 460, 128, alt ? KG.fmt(alt) : '', () => {
           const r = SIM.saelgOverskud(st); if (!r.ok) { KG.sfx.laast(); KG.say('Der er intet til salg. Det hele er gemt.'); return; }
-          KG.sfx.koeb(); FX.fly('coin', KG.W / 2 + 110, by + 40, Math.min(10, Math.ceil(r.moenter / 40)), r.moenter); KG.say('Du solgte overskuddet for ' + KG.fmt(r.moenter) + ' mønter. Såsæd og foder ligger stadig i laden.'); KG.save();
+          KG.sfx.koeb(); FX.fly('coin', KG.W / 2 + 110, by + 40, Math.min(10, Math.ceil(r.moenter / 40)), r.moenter); KG.say('Du solgte overskuddet for ' + KG.fmt(r.moenter) + ' mønter. Såsæd, foder og det, du skal bruge til bestillinger og husene, ligger stadig i laden.'); KG.save();
         }, 'saelg_alt', { gold: alt > 0, disabled: !alt, size: 58, art: { name: 'item', params: { kind: 'coin' } } });
         KG.pillBtn(ctx, px + pw - 380, by, 320, 120, 'Butik', () => { KG.close(L); KG.open(LAG.butik()); }, 'til_butik', { size: 48, art: { name: 'icon', params: { kind: 'shop' } } });
       },

@@ -66,7 +66,7 @@
   function newStrip(id, open) {
     return { id: id, open: !!open, sownAt: 0, bloomAt: 0, endAt: 0, taget: 0 };
   }
-  function newTree(id) { return { id: id, sort: null, plantet: 0, readyAt: 0, gen: 0, plage: 0, syg: false, doed: false }; }
+  function newTree(id) { return { id: id, sort: null, plantet: 0, readyAt: 0, gen: 0, plage: 0, syg: false, doed: false, udtjent: false }; }
   function newFlok() { return { n: 0, fedAt: 0, readyAt: 0, plage: 0 }; }
   /* fra start gemmes lidt såsæd af det, der kan sås igen (v0.13) */
   function newRes() { var r = {}; for (var k in KG.CROPS) if (KG.CROPS[k].saeg) r[k] = { saa: (KG.REGLER.resSaa || 0) * KG.CROPS[k].saeg, foder: 0 }; return r; }
@@ -168,13 +168,13 @@
     s.trees.forEach(function (t, i) {
       var q = Array.isArray(o.trees) ? o.trees[i] : null; if (!q || typeof q !== 'object' || !TREES[q.sort]) return;
       t.sort = q.sort; t.plantet = num(q.plantet, now); t.readyAt = num(q.readyAt, now); t.gen = Math.floor(num(q.gen, 0, 0, 99999)); t.plage = q.plage ? 1 : 0;
-      t.syg = !!q.syg; t.doed = !!q.doed;
+      t.syg = !!q.syg; t.doed = !!q.doed; t.udtjent = !!q.udtjent;
       /* v0.26: før gik der 5 min mellem høsterne, så gamle gem har mange høster. De tæller ikke med i træets alder */
       if (!o.haveV26) t.gen = Math.min(t.gen, 1);
     });
     s.buske.forEach(function (t, i) {
       var q = Array.isArray(o.buske) ? o.buske[i] : null; if (!q || typeof q !== 'object' || !KG.BUSKE[q.sort]) return;
-      t.sort = q.sort; t.plantet = num(q.plantet, now); t.readyAt = num(q.readyAt, now); t.gen = Math.floor(num(q.gen, 0, 0, 99999));
+      t.sort = q.sort; t.plantet = num(q.plantet, now); t.readyAt = num(q.readyAt, now); t.gen = Math.floor(num(q.gen, 0, 0, 99999)); t.doed = !!q.doed;
       if (!o.haveV26) t.gen = Math.min(t.gen, 1);
     });
     if (o.valg && typeof o.valg === 'object') for (var vc in KG.SORTER) if (KG.SORT[o.valg[vc]] && KG.SORT[o.valg[vc]].crop === vc) s.valg[vc] = o.valg[vc];

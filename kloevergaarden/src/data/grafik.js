@@ -316,7 +316,7 @@
       dyr_kat_sort: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[302,166,776,885]},
       dyr_kat_graa: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[302,166,776,885]},
       jul_hund: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[232,122,807,890]},
-      jul_kat: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[302,133,776,885]}
+      jul_kat: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[302,133,776,885]},
     }
   };
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

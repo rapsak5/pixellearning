@@ -265,8 +265,9 @@ const { setup } = require('./testlib.cjs');
     check('og et til, så der kun er én gemt til at så', await G(page, 'st.res.korn.saa === 1')); }
   await sleep(200); await shot(page, tag + '34c_laden_trukket');
   await tap(page, 'tilbage'); check('tilbage til alle varer', await waitFor(page, "k.zones().includes('saelg_alt')", 3000));
-  { const m = await G(page, 'st.moenter'), ov = await G(page, 'window.KG.SIM.overskudI(st)');
-    await tap(page, 'saelg_alt'); check('sælg alt sælger overskuddet, og såsæden bliver liggende', await G(page, `st.moenter === ${m} + ${ov} && st.lager.korn === 1`)); }
+  { const m = await G(page, 'st.moenter'), ov = await G(page, 'window.KG.SIM.overskudI(st)'), bh = await G(page, "Math.min(window.KG.SIM.behold(st, 'korn'), st.lager.korn - 1)");
+    /* v0.34: det, bestillingerne skal bruge, bliver også liggende */
+    await tap(page, 'saelg_alt'); check('sælg alt sælger overskuddet, og såsæden og det til bestillingerne bliver liggende', await G(page, `st.moenter === ${m} + ${ov} && st.lager.korn === 1 + ${bh}`)); }
   await tap(page, 'til_butik'); check('fra laden kommer man til butikken', await waitLayer(page, 'butik')); await tap(page, 'luk');
   await tap(page, 'silo'); check('siloen åbner også laden', await waitLayer(page, 'lade')); await tap(page, 'luk');
   await tap(page, 'vaerksted'); check('værkstedet åbner', await waitLayer(page, 'vaerksted'));

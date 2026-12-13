@@ -212,8 +212,9 @@
     mangfoldMin: 0.5,      // men højst det halve
     buskUdenBier: 0.7,     // bærbuske uden bistade giver 70 %
     /* v0.26: alder. Fuld høst de første <fuld> høster, derefter <fald> mindre pr. høst, aldrig under <min> */
-    alderTrae: { fuld: 12, fald: 0.06, min: 0.3 },
-    alderBusk: { fuld: 16, fald: 0.05, min: 0.3 },
+    /* v0.34 (Kaspers ønske 13/12): træer og buske er ikke evige. Efter 'doed' høster går de ud og skal fældes eller graves op */
+    alderTrae: { fuld: 10, fald: 0.07, min: 0.3, doed: 20 },
+    alderBusk: { fuld: 12, fald: 0.06, min: 0.3, doed: 24 },
     /* v0.26: frugttræskræft. Chancen pr. høst er <start> og stiger med <pr> pr. høst over <fra>. Et sygt træ giver halvt,
        og beskæres det ikke, før æblerne er modne, dør det. Beskæring koster <beskaer> mønter */
     kraeft: { start: 0.02, fra: 12, pr: 0.01, max: 0.2, hoest: 0.5, beskaer: 40 },

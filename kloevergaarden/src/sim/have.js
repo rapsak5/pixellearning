@@ -50,11 +50,14 @@
     var tot = Math.max(1, t.readyAt - start), frac = Math.max(0, Math.min(1, (now - start) / tot)), ready = now >= t.readyAt;
     var stage = ready ? 3 : t.gen ? 2 : frac < 0.5 ? 0 : 1;
     var doed = !!t.doed || (!!t.syg && ready);
-    return { sort: t.sort, ready: ready && !doed, stage: stage, left: Math.max(0, t.readyAt - now), frac: frac, blossom: !ready && t.gen > 0 && frac < 0.45, gen: t.gen, syg: !!t.syg && !doed, doed: doed, gammel: SIM.gammel(t), alder: SIM.alder(t) };
+    return { sort: t.sort, ready: ready && !doed, stage: stage, left: Math.max(0, t.readyAt - now), frac: frac, blossom: !ready && t.gen > 0 && frac < 0.45, gen: t.gen, syg: !!t.syg && !doed, doed: doed, udtjent: !!t.udtjent, gammel: SIM.gammel(t), alder: SIM.alder(t), tilbage: SIM.hoestTilbage(t) };
   };
   /* v0.26: alder. 1 er fuld høst, og tallet falder, jo flere gange træet eller busken er høstet */
   SIM.alder = function (t, busk) { var A = KG.REGLER[busk ? 'alderBusk' : 'alderTrae'], g = t.gen || 0; return g <= A.fuld ? 1 : Math.max(A.min, 1 - (g - A.fuld) * A.fald); };
   SIM.gammel = function (t, busk) { return SIM.alder(t, busk) < 0.75; };
+  /* v0.34: udtjent. Så mange høster, og så går træet eller busken ud */
+  SIM.udtjent = function (t, busk) { var A = KG.REGLER[busk ? 'alderBusk' : 'alderTrae']; return !!A.doed && (t.gen || 0) >= A.doed; };
+  SIM.hoestTilbage = function (t, busk) { var A = KG.REGLER[busk ? 'alderBusk' : 'alderTrae']; return Math.max(0, (A.doed || 99) - (t.gen || 0)); };
   /* fast tilfældighed pr. træ og høst, så testene giver samme resultat hver gang */
   var hash = function (a, b, c) { var h = (a * 374761393 + b * 668265263 + (c | 0)) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   SIM.kraeftChance = function (t) { var K = KG.REGLER.kraeft, g = t.gen || 0; return Math.min(K.max, K.start + Math.max(0, g - K.fra) * K.pr); };
@@ -73,7 +76,7 @@
   /* fæld et gammelt eller dødt træ, så pladsen kan plantes igen */
   SIM.faeld = function (st, slot) {
     var t = st.trees[slot]; if (!t || !t.sort) return { ok: false, why: 'tom' };
-    var sort = t.sort; t.sort = null; t.plantet = t.readyAt = 0; t.gen = 0; t.syg = t.doed = false; t.plage = 0;
+    var sort = t.sort; t.sort = null; t.plantet = t.readyAt = 0; t.gen = 0; t.syg = t.doed = t.udtjent = false; t.plage = 0;
     tael(st, 'faeld'); return { ok: true, sort: sort };
   };
   SIM.pickYield = function (st, t) { return Math.max(1, Math.round(KG.TREES[t.sort].udbytte * SIM.pollination(st) * SIM.alder(t) * (t.syg ? KG.REGLER.kraeft.hoest : 1) * (SIM.aebleFaktor ? SIM.aebleFaktor(st, st.last) : 1) * (t.plage && KG.PLAGE_R ? KG.PLAGE_R.tab : 1))); };
@@ -85,6 +88,9 @@
     if (!SIM.kanGemme(st, 'aeble', n)) return SIM.ikkePlads(st, 'aeble', n);
     var v = SIM.earn(st, 'aeble', n);
     t.readyAt = now + d.frugt * 1000; t.gen++; t.plage = 0;
+    /* v0.34: for gammelt. Træet går ud efter sidste høst */
+    if (!SIM.inTut(st) && SIM.udtjent(t)) { t.doed = true; t.udtjent = true; t.syg = false; tael(st, 'trae_udtjent'); tael(st, 'pluk'); tael(st, 'hoest_aeble', n); st.stat.hoest++;
+      return { ok: true, n: n, moenter: v, pol: pol, sorter: SIM.treeSorts(st), nySort: SIM.nySort(st, t.sort), syg: false, gammel: true, udtjent: true }; }
     /* v0.26: kræft. Kun uden for øvebanen */
     var syg = false;
     if (!SIM.inTut(st) && !t.syg && hash(slot + 1, t.gen, Math.floor((t.plantet || 0) / 1000)) < SIM.kraeftChance(t)) { t.syg = true; syg = true; tael(st, 'kraeft'); }
@@ -110,23 +116,26 @@
   SIM.buskView = function (st, t, now) {
     if (!t.sort) return { sort: null, ready: false, stage: -1, left: 0, frac: 0 };
     var d = KG.BUSKE[t.sort], start = t.gen ? t.readyAt - d.frugt * 1000 : t.plantet;
-    var tot = Math.max(1, t.readyAt - start), frac = Math.max(0, Math.min(1, (now - start) / tot)), ready = now >= t.readyAt;
-    return { sort: t.sort, ready: ready, stage: ready ? 3 : t.gen ? (frac < 0.45 ? 2 : 1) : frac < 0.5 ? 0 : 1, left: Math.max(0, t.readyAt - now), frac: frac, gen: t.gen, gammel: SIM.gammel(t, true), alder: SIM.alder(t, true) };
+    var tot = Math.max(1, t.readyAt - start), frac = Math.max(0, Math.min(1, (now - start) / tot)), ready = now >= t.readyAt && !t.doed;
+    if (t.doed) return { sort: t.sort, ready: false, doed: true, stage: 1, left: 0, frac: 0, gen: t.gen, gammel: true, alder: 0, tilbage: 0 };
+    return { sort: t.sort, ready: ready, stage: ready ? 3 : t.gen ? (frac < 0.45 ? 2 : 1) : frac < 0.5 ? 0 : 1, left: Math.max(0, t.readyAt - now), frac: frac, gen: t.gen, gammel: SIM.gammel(t, true), alder: SIM.alder(t, true), tilbage: SIM.hoestTilbage(t, true) };
   };
   SIM.buskYield = function (st, t) { return Math.max(1, Math.round(KG.BUSKE[t.sort].udbytte * SIM.alder(t, true) * (has(st, 'bistade') ? 1 : KG.REGLER.buskUdenBier))); };
   SIM.fjernBusk = function (st, slot) {
     var t = st.buske[slot]; if (!t || !t.sort) return { ok: false, why: 'tom' };
-    var sort = t.sort; t.sort = null; t.plantet = t.readyAt = 0; t.gen = 0; tael(st, 'fjern_busk'); return { ok: true, sort: sort };
+    var sort = t.sort; t.sort = null; t.plantet = t.readyAt = 0; t.gen = 0; t.doed = false; tael(st, 'fjern_busk'); return { ok: true, sort: sort };
   };
   SIM.pickBusk = function (st, slot, now) {
     var t = st.buske[slot]; if (!t || !t.sort) return { ok: false, why: 'tom' };
+    if (t.doed) return { ok: false, why: 'doed' };
     if (now < t.readyAt) return { ok: false, why: 'vokser' };
     var d = KG.BUSKE[t.sort], n = SIM.buskYield(st, t);
     if (!SIM.kanGemme(st, t.sort, n)) return SIM.ikkePlads(st, t.sort, n);
     var v = SIM.earn(st, t.sort, n);
     t.readyAt = now + d.frugt * 1000; t.gen++;
+    var udt = !SIM.inTut(st) && SIM.udtjent(t, true); if (udt) { t.doed = true; tael(st, 'busk_udtjent'); }   // v0.34: busken går ud efter sidste høst
     tael(st, 'pluk_busk'); tael(st, 'hoest_' + t.sort, n); st.stat.hoest++;
-    return { ok: true, n: n, moenter: v, vare: t.sort, bier: has(st, 'bistade'), nySort: SIM.nySort(st, t.sort) };
+    return { ok: true, n: n, moenter: v, vare: t.sort, bier: has(st, 'bistade'), nySort: SIM.nySort(st, t.sort), udtjent: udt };
   };
 
   /* ---------- Skovkanten ---------- */

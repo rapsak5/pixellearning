@@ -333,7 +333,8 @@
     const c = treePt(slot); KG.sfx.hoest(); G.farmer.hop = 1;
     G.sale('aeble', r.n, r.moenter, c[0], c[1] - 140, r.pol >= 1);
     if (!tut()) G.nySort(Object.assign({ sort: st.trees[slot].sort }, r), [c[0], c[1] - 100]);
-    if (r.syg) { FX.text(c[0], c[1] - 300, 'Træet er blevet sygt', { size: 38, fill: '#ffb0a0', dur: 2.6 }); KG.say('Æbletræet har fået kræft. Tryk på træet og beskær det, før æblerne er modne igen.'); }
+    if (r.udtjent) { FX.text(c[0], c[1] - 300, 'Træet er gået ud', { size: 40, fill: '#ffb0a0', dur: 2.8 }); KG.say('Det var æbletræets sidste høst. Det er blevet for gammelt og er gået ud. Fæld det, og plant et nyt.'); }
+    else if (r.syg) { FX.text(c[0], c[1] - 300, 'Træet er blevet sygt', { size: 38, fill: '#ffb0a0', dur: 2.6 }); KG.say('Æbletræet har fået kræft. Tryk på træet og beskær det, før æblerne er modne igen.'); }
     else if (r.gammel && !G.said['gammel' + slot]) { G.said['gammel' + slot] = 1; FX.text(c[0], c[1] - 300, 'Træet er ved at blive gammelt', { size: 34, fill: '#ffd0a0', dur: 2.4 }); }
     if (!tut() && r.pol < KG.REGLER.toSorter) { FX.text(c[0], c[1] - 250, 'Træet mangler en anden sort', { size: 34, fill: '#ffd0a0', dur: 2.2 }); if (!G.said.pol) { G.said.pol = 1; KG.say('Æbletræet vil have en anden sort i nærheden. Så får du flere æbler.'); } }
     KG.save(); if (tut()) KG.TUT.on('pick', r);
@@ -380,7 +381,8 @@
     const st = KG.st, sort = st.buske[slot].sort, r = SIM.pickBusk(st, slot, KG.now()); if (!r.ok) { if (r.why === 'plads') { const c = buskPt(slot); G.ikkePlads(c[0], c[1] - 80, r); } return r; }
     const c = buskPt(slot); KG.sfx.hoest(); G.farmer.hop = 1;
     G.sale(r.vare, r.n, r.moenter, c[0], c[1] - 80, r.bier);
-    if (!r.bier && !G.said.buskbi) { G.said.buskbi = 1; KG.say('Et bistade giver flere bær.'); }
+    if (r.udtjent) { FX.text(c[0], c[1] - 220, 'Busken er gået ud', { size: 38, fill: '#ffb0a0', dur: 2.8 }); KG.say('Det var buskens sidste høst. Den er blevet for gammel og er gået ud. Grav den op, og plant en ny.'); }
+    else if (!r.bier && !G.said.buskbi) { G.said.buskbi = 1; KG.say('Et bistade giver flere bær.'); }
     G.nySort(Object.assign({ sort }, r), [c[0], c[1] - 60]);
     KG.save(); return r;
   };
@@ -699,7 +701,7 @@
       const bu = st.buske[s.id], v = SIM.buskView(st, bu, now);
       const BB = O.buskBed || [0.7, 0.7]; items.push({ n: 'plot', p: { w: BB[0], d: BB[1], soil: 0.9 }, gx: s.gx - BB[0] / 2, gy: s.gy - BB[1] / 2, flat: true });
       if (!bu.sort) return;
-      items.push({ n: 'berrybush', p: { kind: bu.sort, stage: v.stage, snow, seed: s.id }, gx: s.gx, gy: s.gy, k: 1.25, filter: slidFilter(v.alder, true) });
+      items.push({ n: 'berrybush', p: { kind: bu.sort, stage: v.doed ? 1 : v.stage, snow, seed: s.id }, gx: s.gx, gy: s.gy, k: v.doed ? 1.05 : 1.25, filter: v.doed ? 'grayscale(0.9) sepia(0.6) brightness(0.62)' : slidFilter(v.alder, true) });
     });
     if (SIM.has(st, 'bistade')) { items.push({ n: 'beehive', p: {}, gx: O.bistade[0], gy: O.bistade[1] }); if (open) R.flyers(items, 'bee', 3, O.bistade[0], O.bistade[1], 2.6, t, 3); }
     if (open) { pyntItems(items, 'frugthaven', snow); bygItems(items, 'frugthaven', t); midlerItems(items, 'frugthaven'); }
@@ -739,6 +741,7 @@
       if (!bu.sort) { if (!tut()) { KG.plusBtn(ctx, c[0], c[1] - 8, () => G.tapBusk(s.id), 'buskplads' + s.id, 26); } return; }
       const top = c[1] - K * (v.stage === 0 ? 30 : 46);
       KG.Z(c[0] - 26 * K, top, 52 * K, c[1] - top + 16, () => G.tapBusk(s.id), 'busk_tap' + s.id);
+      if (v.doed) { small(ctx, c[0], top - 20 + bob, 0.7, () => KG.putFit(ctx, 'icon', { kind: 'hammer' }, 0, 0, 70, 70)); return; }   // v0.34: gået ud, grav op
       if (bu.gen) alderBar(ctx, c[0], c[1] + 18 * K, v.alder, true);
       if (v.ready) { const fuld = !G.pladsTil(bu.sort, SIM.buskYield(st, bu)); small(ctx, c[0], top - 30 + bob, 0.8, () => { ui.ready(ctx, 0, 0, bu.sort); if (fuld) ui.warn(ctx, 52, -30, 24); }); KG.ZC(c[0], top - 30, 60, () => G.tapBusk(s.id), 'buskpluk' + s.id); }
       else small(ctx, c[0], top - 8, 0.7, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
@@ -951,7 +954,7 @@
       const v = raevVej(F.maal), f = Math.min(1, (KG.time - F.t0) / F.dur), e = f * f, a = F.fra || v.til;
       const x = a[0] + (v.fra[0] - 1.5 - a[0]) * e, y = a[1] + (v.fra[1] + 0.5 - a[1]) * e, ret = (v.fra[0] - a[0]) - (v.fra[1] - a[1]) > 0;
       if (f < 1) items.push({ n: 'raev', p: { loeb: true, flip: ret }, gx: x, gy: y, k: 1.2 });
-      if (F.hund && f < 1) { const lag = Math.max(0, e - 0.12); items.push({ n: 'hund', p: { goer: Math.sin(t * 14) > 0, flip: ret }, gx: a[0] + 0.6 + (v.fra[0] - 1.5 - a[0]) * lag, gy: a[1] + 0.6 + (v.fra[1] + 0.5 - a[1]) * lag, k: 0.85 }); }
+      if (F.hund && f < 1) { const lag = Math.max(0, e - 0.12); items.push({ n: 'hund', p: { goer: Math.sin(t * 14) > 0, loeb: true, flip: ret }, gx: a[0] + 0.6 + (v.fra[0] - 1.5 - a[0]) * lag, gy: a[1] + 0.6 + (v.fra[1] + 0.5 - a[1]) * lag, k: 0.85 }); }
       if (F.bytte && f < 1) items.push({ n: F.maal === 'loebeaender' ? 'loebeand' : 'hen', p: { flip: ret, col: 'hvid' }, gx: x + 0.15, gy: y - 0.2, k: 0.7 });
     }
   }

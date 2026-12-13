@@ -152,7 +152,9 @@
       case 'loebeand': { var lf = (p.seed | 0) % 2 ? 'dyr_loebeand_2' : 'dyr_loebeand_1'; return { filer: jul ? ['jul_loebeand', lf] : [lf], slags: 'staa', lille: true }; }
       /* v0.32 (Kaspers ønske 13/12): gårdkatten og gårdhunden fra Gemini. Julehuen kun på den røde kat og den brune hund */
       case 'kat': { var kf = 'dyr_kat_' + ({ sort: 'sort', graa: 'graa' }[p.col] || 'roed'); return { filer: jul && kf === 'dyr_kat_roed' ? ['jul_kat', kf] : [kf], slags: 'staa', lille: true }; }
-      case 'hund': { var hf = 'dyr_hund_' + ({ sort: 'sort', plet: 'plet' }[p.col] || 'brun'); return { filer: jul && hf === 'dyr_hund_brun' ? ['jul_hund', hf] : [hf], slags: 'staa', lille: true }; }
+      case 'hund': { var hf = 'dyr_hund_' + ({ sort: 'sort', plet: 'plet' }[p.col] || 'brun'); return { filer: p.loeb && hf === 'dyr_hund_brun' && G.filer.dyr_hund_loeb ? ['dyr_hund_loeb', hf] : jul && hf === 'dyr_hund_brun' ? ['jul_hund', hf] : [hf], slags: 'staa', lille: true }; }
+      /* v0.34: ræven fra Gemini. Den lister, eller den løber tilbage i skoven */
+      case 'raev': if (!G.filer.dyr_raev) return null; return { filer: p.loeb && G.filer.dyr_raev_loeb ? ['dyr_raev_loeb', 'dyr_raev'] : ['dyr_raev'], slags: 'staa', lille: true };   // indtil billederne findes, tegnes den gamle ræv
       case 'bee': return { filer: ['dyr_bi_flyver'], slags: 'luft', lille: true };
       case 'butterfly': return { filer: ['dyr_sommerfugl_gul'], slags: 'luft', lille: true };
       case 'ladybug': return { filer: ['dyr_mariehoene'], slags: 'luft', lille: true };

@@ -137,6 +137,17 @@
      og bliver aldrig solgt af sig selv, så de kan gemmes til gårdbutikken og bestillingerne */
   KG.KOELERUM = { bacon: 1 };
   ['moelle', 'mosteri', 'bageri', 'mejeri', 'syltehus'].forEach(function (id) { KG.BYG[id].opskrift.forEach(function (o) { for (var k in o.ud) KG.KOELERUM[k] = 1; }); });
+  /* v0.34 (Kaspers ønske 13/12): hvert led i forædlingen skal kunne betale sig. Prisen på det, et hus laver,
+     regnes ud fra råvarerne gange en faktor. Korn bliver til mel (x2,5), og mel og æg bliver til brød (x3).
+     Så er brød 7 til 8 gange så meget værd som det korn, der gik til det */
+  KG.FORAEDL = { mel: 2.5, most: 2.6, smoer: 2.4, ost: 2.8, syltetoej_jordbaer: 2.6, syltetoej_hindbaer: 2.8, syltetoej_solbaer: 2.8, ribsgele: 2.8, broed: 3, honningkage: 3 };
+  KG.foraedlPriser = function () {
+    var huse = ['moelle', 'mosteri', 'mejeri', 'syltehus', 'bageri'];   // møllen først, for bageriet bruger mel
+    huse.forEach(function (id) { KG.BYG[id].opskrift.forEach(function (o) {
+      var ind = 0, ud = 0, k; for (k in o.ind) ind += o.ind[k] * KG.CROPS[k].pris; for (k in o.ud) ud += o.ud[k];
+      for (k in o.ud) if (KG.FORAEDL[k]) KG.CROPS[k].pris = Math.max(KG.CROPS[k].pris || 0, Math.round(ind * KG.FORAEDL[k] / ud));
+    }); });
+  };
   /* v0.29: det, der kan stå på gårdbutikkens hylder */
   KG.BUTIK_VARER = ['broed', 'bacon', 'syltetoej_jordbaer', 'syltetoej_hindbaer', 'syltetoej_solbaer', 'ribsgele', 'ost', 'smoer', 'most', 'maelk', 'aeg', 'mel', 'uld'];
 
@@ -156,6 +167,7 @@
       felter.forEach(function (f) { f[0][f[1]] = hvilke === 'foer' ? f[2] : f[3]; }); KG.TIDER = hvilke;
       /* v0.31: salgspriserne følger med (de gamle bruges af testene) */
       if (KG.PRIS_FOER) Object.keys(KG.PRIS_FOER).forEach(function (k) { var c = KG.CROPS[k]; if (c) c.pris = hvilke === 'foer' ? KG.PRIS_FOER[k] : Math.max(1, Math.round(KG.PRIS_FOER[k] * KG.PRIS_FAKTOR)); });
+      if (hvilke !== 'foer' && KG.foraedlPriser) KG.foraedlPriser();   // v0.34: forædlingen skal kunne betale sig
     };
     KG.tider('nu');
   }
