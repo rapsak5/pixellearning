@@ -24,7 +24,11 @@
     ui.text(ctx, x, y, s, size || 60, { fill: COL.ink, weight: 700 });
     if (INTRO[s]) { const w = Math.max(200, s.length * (size || 60) * 0.56), h = (size || 60) * 1.1; KG.Z(x - w / 2, y - h / 2, w, h, () => { KG.sfx.tap(); KG.say(INTRO[s]); }, 'titel_intro'); }
   };
-  const art = (ctx, a, cx, cy, w, h, o) => (a && a.name ? KG.putFit(ctx, a.name, a.params || {}, cx, cy, w, h, o) : false);
+  /* v0.33: et svar kan være et stort tal i stedet for et billede (art: { stor: '21' }) */
+  const art = (ctx, a, cx, cy, w, h, o) => {
+    if (a && a.stor) { const t = String(a.stor), sz = Math.min(h * 0.62, w * 1.7 / Math.max(1.2, t.length)); ui.text(ctx, cx, cy + sz * 0.05, t, sz, { fill: COL.green, weight: 800 }); return true; }
+    return a && a.name ? KG.putFit(ctx, a.name, a.params || {}, cx, cy, w, h, o) : false;
+  };
 
   /* ---------- så-menuen: vælg afgrøde, og derefter sort, med billeder, pris og info ---------- */
   /* hvornår låses en afgrøde op? Kort tekst til kortet og en sætning til oplæsning */
@@ -1233,7 +1237,7 @@
           ui.text(ctx, bw - 130, 170, K.navn, 36, { fill: K.edge, weight: 700, stroke: '#fff', sw: 8 });
           ui.text(ctx, bw - 130, 104, String(f[id]), 96, { fill: COL.ink, weight: 700, stroke: '#fff', sw: 12 });
           /* stykkerne i kassen */
-          const vis = Math.max(0, f[id] - (inFly[id] || 0) - (L.drag && L.drag.from === id && L.drag.moved ? L.drag.n : 0)), cols = 5, sz = 92, gx = (bw - cols * 96) / 2 + 48, gy = 240, maks = id === 'saelg' ? 10 : 15;
+          const vis = Math.max(0, f[id] - (inFly[id] || 0) - (L.drag && L.drag.from === id && L.drag.moved ? L.drag.n : 0)), cols = 5, sz = 92, gx = (bw - cols * 96) / 2 + 48, gy = 240, maks = id === 'saelg' ? 5 : 15;
           for (let j = 0; j < Math.min(vis, maks); j++) {
             const c = j % cols, r = Math.floor(j / cols), w = Math.sin(t * 3 + j * 1.7) * 0.04;
             ctx.save(); ctx.translate(gx + c * 96, gy + r * 100); ctx.rotate(w); KG.putFit(ctx, 'item', { kind: v }, 0, 0, sz, sz); ctx.restore();
@@ -1243,12 +1247,19 @@
           /* trykzone til kassen og sælg-knappen i salgskassen */
           KG.Z(bx, by, bw, bh, () => L.tapKasse(id), 'boks_' + id);
           if (id === 'saelg') {
-            const sx = bx + 30, sy = by + bh - 130, sw = bw - 60; B.btn = [sx, sy, sw, 110];
-            KG.pillBtn(ctx, sx, sy, sw, 110, f.saelg ? KG.fmt(f.saelg * C.pris) : '', () => {
-              const res = SIM.saelg(st, v); if (!res.ok) { KG.sfx.laast(); L.ryst.saelg = KG.time; return; }
+            /* v0.33 (Kaspers ønske 13/12): sælg 1, 5 eller 10, eller det hele. Så kan man gemme resten til en bestilling */
+            const sx = bx + 30, sy = by + bh - 130, sw = bw - 60; B.btn = [sx, sy - 130, sw, 240];
+            const saelgN = (n) => {
+              const res = SIM.saelg(st, v, n); if (!res.ok) { KG.sfx.laast(); L.ryst.saelg = KG.time; return; }
               KG.sfx.koeb(); FX.fly('coin', bx + bw / 2, sy + 40, Math.min(10, Math.max(2, Math.ceil(res.moenter / 30))), res.moenter);
               KG.say('Du solgte ' + res.n + ' ' + C.navn.toLowerCase() + '.'); KG.save(); if (KG.RUND) KG.RUND.on('saelg');
-            }, 'saelg_' + v, { gold: f.saelg > 0, disabled: !f.saelg, size: 56, art: { name: 'item', params: { kind: 'coin' } } });
+            };
+            const bwN = (sw - 2 * 20) / 3;
+            [1, 5, 10].forEach((n, k) => {
+              const ok = f.saelg >= n;
+              KG.pillBtn(ctx, sx + k * (bwN + 20), sy - 125, bwN, 100, String(n), () => saelgN(n), 'saelg' + n + '_' + v, { gold: ok, disabled: !ok, size: 50 });
+            });
+            KG.pillBtn(ctx, sx, sy, sw, 110, f.saelg ? 'Alle ' + KG.fmt(f.saelg * C.pris) : '', () => saelgN(), 'saelg_' + v, { gold: f.saelg > 0, disabled: !f.saelg, size: 50, art: { name: 'item', params: { kind: 'coin' } } });
           }
         });
         /* stykker, der flyver ind i en kasse. Kassen hopper, når de lander */

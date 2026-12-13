@@ -880,3 +880,290 @@ kg694 Laden er fuld.
 kg695 Sælg noget, eller tryk på Større og byg siloen større.
 kg696 Så er der plads til mere høst.
 kg697 Siloen er allerede så stor, den kan blive.
+
+## v0.33 (13/12): 57 nye Vidste du-kort og bogen med 100 kort
+kg698 Hvad hedder koens unge?
+kg699 Koens unge hedder en kalv.
+kg700 Fårets unge hedder et lam, og hønens unge er en kylling.
+kg701 Grisens unger hedder pattegrise.
+kg702 Passer det?
+kg703 Ja eller nej?
+kg704 De dier hos soen, til de er nogle uger gamle.
+kg705 Anden har svømmehud mellem tæerne.
+kg706 Svømmehuden virker som små padler.
+kg707 Så kan anden svømme hurtigt.
+kg708 Hvad er hø?
+kg709 Tørret græs, sne eller mel?
+kg710 Hø er græs, der er slået og tørret i solen.
+kg711 Køer og får spiser det om vinteren.
+kg712 Hvad laver man smør af?
+kg713 Fløde, æg eller honning?
+kg714 Smør laves af fløden fra mælken.
+kg715 Fløden bliver rørt, til den bliver til smør.
+kg716 De fleste ugler jager om natten.
+kg717 De fleste ugler jager i mørket.
+kg718 De fanger mus og andre små dyr.
+kg719 Det er hanen, der galer.
+kg720 Hanen galer, især tidligt om morgenen.
+kg721 Hønen galer ikke, men den kagler, når den har lagt et æg.
+kg722 De fleste lam bliver født om foråret.
+kg723 De fleste lam bliver født om foråret, når græsset begynder at gro.
+kg724 Hvad er halm?
+kg725 Kornets tørre stængler, græs eller uld?
+kg726 Halm er de tørre stængler fra kornet, når kernerne er høstet.
+kg727 Dyrene ligger blødt på halm.
+kg728 Brød hæver, fordi der er gær i dejen.
+kg729 Gær er små svampe, der laver luftbobler i dejen.
+kg730 Så bliver brødet luftigt.
+kg731 Inde i et æble er der kerner.
+kg732 Kernerne er æbletræets frø.
+kg733 Planter man en kerne, kan der vokse et nyt træ op.
+kg734 Hvilken tomat er moden?
+kg735 Den lille, den grønne eller den røde?
+kg736 Tomaten er moden, når den er rød.
+kg737 Grønne tomater er ikke færdige endnu.
+kg738 Regnormen hjælper jorden.
+kg739 Regnormen graver gange, så luft og vand kommer ned i jorden.
+kg740 Den spiser gamle blade og gør dem til muld.
+kg741 Bierne kan godt lide kløverblomster.
+kg742 Kløveren har masser af nektar.
+kg743 Derfor summer det af bier på en mark med kløver i blomst.
+kg744 Svalen bygger sin rede inde i stalden.
+kg745 Landsvalen bygger en rede af mudder og strå oppe under loftet i stalde og lader.
+kg746 Hvad hedder hundens unge?
+kg747 Hundens unge hedder en hvalp.
+kg748 Kattens unge hedder en killing.
+kg749 Hvilken del af kartoffelplanten spiser vi?
+kg750 Blomsten, knolden eller bladene?
+kg751 Vi spiser knolden, der vokser nede i jorden.
+kg752 Resten af kartoffelplanten må man ikke spise.
+kg753 Hvor bor honningbierne?
+kg754 I et bistade, i hønsehuset eller i insekthotellet?
+kg755 Honningbierne bor i et bistade.
+kg756 Biavleren passer på dem og tager noget af honningen.
+kg757 Hvor mange maver har koen?
+kg758 En, to eller fire?
+kg759 Koen har fire maver.
+kg760 Den største hedder vommen, og her laver bakterier græsset om til mad.
+kg761 Hvor mange dage skal et hønseæg ruges?
+kg762 Syv, enogtyve eller hundrede?
+kg763 Hønen ruger på ægget i 21 dage.
+kg764 Så pikker kyllingen hul i skallen og kommer ud.
+kg765 I et bistade er der kun én dronning.
+kg766 Der er kun én dronning, og det er kun hende, der lægger æg.
+kg767 Om sommeren kan hun lægge op til 2.000 æg om dagen.
+kg768 Find den, der ikke er en fugl.
+kg769 Bien er et insekt.
+kg770 Hønen, anden og løbeanden er fugle med fjer og næb.
+kg771 Svalen flyver til Afrika om vinteren.
+kg772 Svalerne flyver til det sydlige Afrika, hvor der er insekter om vinteren.
+kg773 I foråret kommer de tilbage.
+kg774 Tårnfalken kan stå næsten stille i luften.
+kg775 Tårnfalken basker med vingerne og står stille over marken, mens den kigger efter mus.
+kg776 Så styrtdykker den.
+kg777 Hvor meget mælk giver en dansk malkeko om dagen?
+kg778 Tre liter, tredive liter eller tre hundrede liter?
+kg779 En dansk malkeko giver omkring 30 liter mælk om dagen.
+kg780 Det er over 11.000 kilo på et år.
+kg781 En mariehøne kan spise næsten en bladlus i minuttet.
+kg782 En voksen mariehøne kan spise op mod en bladlus i minuttet.
+kg783 Derfor er den god at have i marken.
+kg784 Hønen har tænder.
+kg785 Hønen har ingen tænder.
+kg786 Den sluger små sten, der knuser maden i kråsen.
+kg787 En honningbi dør, når den stikker et menneske.
+kg788 Biens brod har modhager og sidder fast i huden.
+kg789 Derfor dør bien.
+kg790 Hvepse og humlebier kan stikke flere gange.
+kg791 Hvor mange øjne har en bi?
+kg792 To, fem eller otte?
+kg793 Bien har fem øjne.
+kg794 To store på siden af hovedet og tre små oppe på toppen.
+kg795 Hvor mange liter mælk skal der til et kilo ost?
+kg796 En, ti eller halvtreds?
+kg797 Der skal cirka 10 liter mælk til at lave et kilo ost.
+kg798 Der skal omkring 20 liter mælk til et kilo smør.
+kg799 Smørret laves af fløden.
+kg800 Fra 20 liter mælk får man fløde nok til et kilo smør.
+kg801 Koen bruger mange timer om dagen på at tygge drøv.
+kg802 En ko tygger drøv 5 til 8 timer om dagen.
+kg803 Det gør den tit, mens den ligger ned.
+kg804 De små prikker uden på jordbærret er nødder.
+kg805 Jordbærret er ikke et rigtigt bær.
+kg806 De små prikker udenpå er nødder, og det røde er en opsvulmet blomsterbund.
+kg807 Tomaten er et bær.
+kg808 Tomaten er et bær, fordi den har saftigt frugtkød med mange frø indeni.
+kg809 Grønne kartofler er sunde at spise.
+kg810 Kartofler, der har ligget i lys, bliver grønne og giftige.
+kg811 Smid dem ud, og gem kartofler et mørkt sted.
+kg812 Hvad laver man havregryn af?
+kg813 Havre, rug eller byg?
+kg814 Havregryn er havrekerner, der er valset flade.
+kg815 Af rug bager vi rugbrød.
+kg816 Dansk holstein er en sort og hvid ko.
+kg817 Dansk holstein er sortbroget, altså sort og hvid.
+kg818 Det er den mest almindelige malkeko i Danmark.
+kg819 Der er flere grise end mennesker i Danmark.
+kg820 Der er omkring 12 millioner grise i Danmark.
+kg821 Det er dobbelt så mange som mennesker.
+kg822 En so går med sine unger i tre måneder, tre uger og tre dage.
+kg823 Det er omkring 115 dage.
+kg824 Så føder soen mange pattegrise på én gang.
+kg825 Hvem lærte danskerne at dyrke kartofler?
+kg826 Tyske bønder, vikinger eller romere?
+kg827 Omkring 1759 kom tyske familier til den jyske hede.
+kg828 De lærte danskerne at dyrke kartofler og blev kaldt kartoffeltyskere.
+kg829 Gulerødder har altid været orange.
+kg830 Før i tiden var mange gulerødder lilla, gule eller hvide.
+kg831 De orange blev først almindelige for nogle hundrede år siden.
+kg832 Hvor kommer æblet Ingrid Marie fra?
+kg833 Fyn, England eller Amerika?
+kg834 Ingrid Marie blev fundet på Fyn i 1910 og er opkaldt efter en lille pige.
+kg835 Det er et af de mest kendte danske æbler.
+kg836 Den ældste kendte danske æblesort hedder Gråsten.
+kg837 Gråsten er over 300 år gammel og kommer fra Gråsten Slot i Sønderjylland.
+kg838 Hvor meget af Danmark er landbrug?
+kg839 En tiendedel, over halvdelen eller det hele?
+kg840 Omkring 60 procent af Danmark er landbrug.
+kg841 Det er mere end i noget andet nordisk land.
+kg842 Hvor mange bier kan der bo i et bistade om sommeren?
+kg843 Hundrede, fem tusind eller tres tusind?
+kg844 Om sommeren kan der være op til 60.000 bier i et bistade.
+kg845 Om vinteren er der omkring 20.000.
+kg846 En arbejderbi lever kun nogle få uger om sommeren.
+kg847 Om sommeren lever en arbejderbi kun 3 til 6 uger.
+kg848 Bierne fra efteråret kan leve hele vinteren.
+kg849 Bierne danser for at vise hinanden, hvor blomsterne er.
+kg850 Bien laver en logredans i bistadet.
+kg851 Dansen viser de andre bier vej til maden.
+kg852 Sommerfuglen smager med fødderne.
+kg853 Sommerfuglen har smagssanser på benene.
+kg854 Når den lander, kan den smage, om bladet er godt at lægge æg på.
+kg855 Koen har fortænder i overmunden.
+kg856 Koen har ingen fortænder foroven, kun en hård plade.
+kg857 Sådan er det hos alle drøvtyggere undtagen kamelerne.
+kg858 Hvor mange regnorme kan der være under en kvadratmeter græsmark?
+kg859 Tre, tredive eller tusind?
+kg860 I en økologisk græsmark kan der være op til 1.000 regnorme under en kvadratmeter.
+kg861 De vejer mere end alle andre dyr i jorden.
+kg862 Tårnfalken kan se, hvor musene har tisset.
+kg863 Musetis lyser i ultraviolet lys, som tårnfalken kan se.
+kg864 Så ved den, hvor musene løber.
+kg865 Ost bliver lavet med noget, der hedder løbe.
+kg866 Løbe får mælken til at stivne, så den kan blive til ost.
+kg867 Den kommer oprindeligt fra kalvens mave.
+kg868 Meget af hveden bliver sået om efteråret.
+kg869 Vinterhvede sås om efteråret og spirer før vinteren.
+kg870 Den bliver høstet næste sommer.
+kg871 Danske malkekøer giver mere mælk end køer i resten af EU.
+kg872 I 2024 gav en dansk ko i snit over 10.000 kilo mælk.
+kg873 Det er mest i hele EU.
+kg874 En dansk malkeko giver mælk i omkring tre år.
+kg875 En dansk malkeko bliver i snit omkring fem år og giver mælk i cirka tre af dem.
+kg876 Honningen er færdig, når der er under 20 procent vand i den.
+kg877 Bierne vifter med vingerne, så vandet fordamper fra nektaren.
+kg878 Når der er under 20 procent vand tilbage, er honningen færdig.
+kg879 Omkring hver tiende ko og kalv i Danmark er økologisk.
+kg880 I 2025 var cirka hver tiende ko og kalv i Danmark økologisk.
+kg881 Økologiske køer skal på græs om sommeren.
+kg882 Du har samlet 0 af 100 kort.
+kg883 Du har samlet 1 af 100 kort.
+kg884 Du har samlet 2 af 100 kort.
+kg885 Du har samlet 3 af 100 kort.
+kg886 Du har samlet 4 af 100 kort.
+kg887 Du har samlet 5 af 100 kort.
+kg888 Du har samlet 6 af 100 kort.
+kg889 Du har samlet 7 af 100 kort.
+kg890 Du har samlet 8 af 100 kort.
+kg891 Du har samlet 9 af 100 kort.
+kg892 Du har samlet 10 af 100 kort.
+kg893 Du har samlet 11 af 100 kort.
+kg894 Du har samlet 12 af 100 kort.
+kg895 Du har samlet 13 af 100 kort.
+kg896 Du har samlet 14 af 100 kort.
+kg897 Du har samlet 15 af 100 kort.
+kg898 Du har samlet 16 af 100 kort.
+kg899 Du har samlet 17 af 100 kort.
+kg900 Du har samlet 18 af 100 kort.
+kg901 Du har samlet 19 af 100 kort.
+kg902 Du har samlet 20 af 100 kort.
+kg903 Du har samlet 21 af 100 kort.
+kg904 Du har samlet 22 af 100 kort.
+kg905 Du har samlet 23 af 100 kort.
+kg906 Du har samlet 24 af 100 kort.
+kg907 Du har samlet 25 af 100 kort.
+kg908 Du har samlet 26 af 100 kort.
+kg909 Du har samlet 27 af 100 kort.
+kg910 Du har samlet 28 af 100 kort.
+kg911 Du har samlet 29 af 100 kort.
+kg912 Du har samlet 30 af 100 kort.
+kg913 Du har samlet 31 af 100 kort.
+kg914 Du har samlet 32 af 100 kort.
+kg915 Du har samlet 33 af 100 kort.
+kg916 Du har samlet 34 af 100 kort.
+kg917 Du har samlet 35 af 100 kort.
+kg918 Du har samlet 36 af 100 kort.
+kg919 Du har samlet 37 af 100 kort.
+kg920 Du har samlet 38 af 100 kort.
+kg921 Du har samlet 39 af 100 kort.
+kg922 Du har samlet 40 af 100 kort.
+kg923 Du har samlet 41 af 100 kort.
+kg924 Du har samlet 42 af 100 kort.
+kg925 Du har samlet 43 af 100 kort.
+kg926 Du har samlet 44 af 100 kort.
+kg927 Du har samlet 45 af 100 kort.
+kg928 Du har samlet 46 af 100 kort.
+kg929 Du har samlet 47 af 100 kort.
+kg930 Du har samlet 48 af 100 kort.
+kg931 Du har samlet 49 af 100 kort.
+kg932 Du har samlet 50 af 100 kort.
+kg933 Du har samlet 51 af 100 kort.
+kg934 Du har samlet 52 af 100 kort.
+kg935 Du har samlet 53 af 100 kort.
+kg936 Du har samlet 54 af 100 kort.
+kg937 Du har samlet 55 af 100 kort.
+kg938 Du har samlet 56 af 100 kort.
+kg939 Du har samlet 57 af 100 kort.
+kg940 Du har samlet 58 af 100 kort.
+kg941 Du har samlet 59 af 100 kort.
+kg942 Du har samlet 60 af 100 kort.
+kg943 Du har samlet 61 af 100 kort.
+kg944 Du har samlet 62 af 100 kort.
+kg945 Du har samlet 63 af 100 kort.
+kg946 Du har samlet 64 af 100 kort.
+kg947 Du har samlet 65 af 100 kort.
+kg948 Du har samlet 66 af 100 kort.
+kg949 Du har samlet 67 af 100 kort.
+kg950 Du har samlet 68 af 100 kort.
+kg951 Du har samlet 69 af 100 kort.
+kg952 Du har samlet 70 af 100 kort.
+kg953 Du har samlet 71 af 100 kort.
+kg954 Du har samlet 72 af 100 kort.
+kg955 Du har samlet 73 af 100 kort.
+kg956 Du har samlet 74 af 100 kort.
+kg957 Du har samlet 75 af 100 kort.
+kg958 Du har samlet 76 af 100 kort.
+kg959 Du har samlet 77 af 100 kort.
+kg960 Du har samlet 78 af 100 kort.
+kg961 Du har samlet 79 af 100 kort.
+kg962 Du har samlet 80 af 100 kort.
+kg963 Du har samlet 81 af 100 kort.
+kg964 Du har samlet 82 af 100 kort.
+kg965 Du har samlet 83 af 100 kort.
+kg966 Du har samlet 84 af 100 kort.
+kg967 Du har samlet 85 af 100 kort.
+kg968 Du har samlet 86 af 100 kort.
+kg969 Du har samlet 87 af 100 kort.
+kg970 Du har samlet 88 af 100 kort.
+kg971 Du har samlet 89 af 100 kort.
+kg972 Du har samlet 90 af 100 kort.
+kg973 Du har samlet 91 af 100 kort.
+kg974 Du har samlet 92 af 100 kort.
+kg975 Du har samlet 93 af 100 kort.
+kg976 Du har samlet 94 af 100 kort.
+kg977 Du har samlet 95 af 100 kort.
+kg978 Du har samlet 96 af 100 kort.
+kg979 Du har samlet 97 af 100 kort.
+kg980 Du har samlet 98 af 100 kort.
+kg981 Du har samlet 99 af 100 kort.
+kg982 Du har samlet 100 af 100 kort.

@@ -2787,5 +2787,1145 @@ window.STEMME_KLIP = [
 [
 "kg697.mp3",
 "Siloen er allerede så stor, den kan blive."
+],
+[
+"kg698.mp3",
+"Hvad hedder koens unge?"
+],
+[
+"kg699.mp3",
+"Koens unge hedder en kalv."
+],
+[
+"kg700.mp3",
+"Fårets unge hedder et lam, og hønens unge er en kylling."
+],
+[
+"kg701.mp3",
+"Grisens unger hedder pattegrise."
+],
+[
+"kg702.mp3",
+"Passer det?"
+],
+[
+"kg703.mp3",
+"Ja eller nej?"
+],
+[
+"kg704.mp3",
+"De dier hos soen, til de er nogle uger gamle."
+],
+[
+"kg705.mp3",
+"Anden har svømmehud mellem tæerne."
+],
+[
+"kg706.mp3",
+"Svømmehuden virker som små padler."
+],
+[
+"kg707.mp3",
+"Så kan anden svømme hurtigt."
+],
+[
+"kg708.mp3",
+"Hvad er hø?"
+],
+[
+"kg709.mp3",
+"Tørret græs, sne eller mel?"
+],
+[
+"kg710.mp3",
+"Hø er græs, der er slået og tørret i solen."
+],
+[
+"kg711.mp3",
+"Køer og får spiser det om vinteren."
+],
+[
+"kg712.mp3",
+"Hvad laver man smør af?"
+],
+[
+"kg713.mp3",
+"Fløde, æg eller honning?"
+],
+[
+"kg714.mp3",
+"Smør laves af fløden fra mælken."
+],
+[
+"kg715.mp3",
+"Fløden bliver rørt, til den bliver til smør."
+],
+[
+"kg716.mp3",
+"De fleste ugler jager om natten."
+],
+[
+"kg717.mp3",
+"De fleste ugler jager i mørket."
+],
+[
+"kg718.mp3",
+"De fanger mus og andre små dyr."
+],
+[
+"kg719.mp3",
+"Det er hanen, der galer."
+],
+[
+"kg720.mp3",
+"Hanen galer, især tidligt om morgenen."
+],
+[
+"kg721.mp3",
+"Hønen galer ikke, men den kagler, når den har lagt et æg."
+],
+[
+"kg722.mp3",
+"De fleste lam bliver født om foråret."
+],
+[
+"kg723.mp3",
+"De fleste lam bliver født om foråret, når græsset begynder at gro."
+],
+[
+"kg724.mp3",
+"Hvad er halm?"
+],
+[
+"kg725.mp3",
+"Kornets tørre stængler, græs eller uld?"
+],
+[
+"kg726.mp3",
+"Halm er de tørre stængler fra kornet, når kernerne er høstet."
+],
+[
+"kg727.mp3",
+"Dyrene ligger blødt på halm."
+],
+[
+"kg728.mp3",
+"Brød hæver, fordi der er gær i dejen."
+],
+[
+"kg729.mp3",
+"Gær er små svampe, der laver luftbobler i dejen."
+],
+[
+"kg730.mp3",
+"Så bliver brødet luftigt."
+],
+[
+"kg731.mp3",
+"Inde i et æble er der kerner."
+],
+[
+"kg732.mp3",
+"Kernerne er æbletræets frø."
+],
+[
+"kg733.mp3",
+"Planter man en kerne, kan der vokse et nyt træ op."
+],
+[
+"kg734.mp3",
+"Hvilken tomat er moden?"
+],
+[
+"kg735.mp3",
+"Den lille, den grønne eller den røde?"
+],
+[
+"kg736.mp3",
+"Tomaten er moden, når den er rød."
+],
+[
+"kg737.mp3",
+"Grønne tomater er ikke færdige endnu."
+],
+[
+"kg738.mp3",
+"Regnormen hjælper jorden."
+],
+[
+"kg739.mp3",
+"Regnormen graver gange, så luft og vand kommer ned i jorden."
+],
+[
+"kg740.mp3",
+"Den spiser gamle blade og gør dem til muld."
+],
+[
+"kg741.mp3",
+"Bierne kan godt lide kløverblomster."
+],
+[
+"kg742.mp3",
+"Kløveren har masser af nektar."
+],
+[
+"kg743.mp3",
+"Derfor summer det af bier på en mark med kløver i blomst."
+],
+[
+"kg744.mp3",
+"Svalen bygger sin rede inde i stalden."
+],
+[
+"kg745.mp3",
+"Landsvalen bygger en rede af mudder og strå oppe under loftet i stalde og lader."
+],
+[
+"kg746.mp3",
+"Hvad hedder hundens unge?"
+],
+[
+"kg747.mp3",
+"Hundens unge hedder en hvalp."
+],
+[
+"kg748.mp3",
+"Kattens unge hedder en killing."
+],
+[
+"kg749.mp3",
+"Hvilken del af kartoffelplanten spiser vi?"
+],
+[
+"kg750.mp3",
+"Blomsten, knolden eller bladene?"
+],
+[
+"kg751.mp3",
+"Vi spiser knolden, der vokser nede i jorden."
+],
+[
+"kg752.mp3",
+"Resten af kartoffelplanten må man ikke spise."
+],
+[
+"kg753.mp3",
+"Hvor bor honningbierne?"
+],
+[
+"kg754.mp3",
+"I et bistade, i hønsehuset eller i insekthotellet?"
+],
+[
+"kg755.mp3",
+"Honningbierne bor i et bistade."
+],
+[
+"kg756.mp3",
+"Biavleren passer på dem og tager noget af honningen."
+],
+[
+"kg757.mp3",
+"Hvor mange maver har koen?"
+],
+[
+"kg758.mp3",
+"En, to eller fire?"
+],
+[
+"kg759.mp3",
+"Koen har fire maver."
+],
+[
+"kg760.mp3",
+"Den største hedder vommen, og her laver bakterier græsset om til mad."
+],
+[
+"kg761.mp3",
+"Hvor mange dage skal et hønseæg ruges?"
+],
+[
+"kg762.mp3",
+"Syv, enogtyve eller hundrede?"
+],
+[
+"kg763.mp3",
+"Hønen ruger på ægget i 21 dage."
+],
+[
+"kg764.mp3",
+"Så pikker kyllingen hul i skallen og kommer ud."
+],
+[
+"kg765.mp3",
+"I et bistade er der kun én dronning."
+],
+[
+"kg766.mp3",
+"Der er kun én dronning, og det er kun hende, der lægger æg."
+],
+[
+"kg767.mp3",
+"Om sommeren kan hun lægge op til 2.000 æg om dagen."
+],
+[
+"kg768.mp3",
+"Find den, der ikke er en fugl."
+],
+[
+"kg769.mp3",
+"Bien er et insekt."
+],
+[
+"kg770.mp3",
+"Hønen, anden og løbeanden er fugle med fjer og næb."
+],
+[
+"kg771.mp3",
+"Svalen flyver til Afrika om vinteren."
+],
+[
+"kg772.mp3",
+"Svalerne flyver til det sydlige Afrika, hvor der er insekter om vinteren."
+],
+[
+"kg773.mp3",
+"I foråret kommer de tilbage."
+],
+[
+"kg774.mp3",
+"Tårnfalken kan stå næsten stille i luften."
+],
+[
+"kg775.mp3",
+"Tårnfalken basker med vingerne og står stille over marken, mens den kigger efter mus."
+],
+[
+"kg776.mp3",
+"Så styrtdykker den."
+],
+[
+"kg777.mp3",
+"Hvor meget mælk giver en dansk malkeko om dagen?"
+],
+[
+"kg778.mp3",
+"Tre liter, tredive liter eller tre hundrede liter?"
+],
+[
+"kg779.mp3",
+"En dansk malkeko giver omkring 30 liter mælk om dagen."
+],
+[
+"kg780.mp3",
+"Det er over 11.000 kilo på et år."
+],
+[
+"kg781.mp3",
+"En mariehøne kan spise næsten en bladlus i minuttet."
+],
+[
+"kg782.mp3",
+"En voksen mariehøne kan spise op mod en bladlus i minuttet."
+],
+[
+"kg783.mp3",
+"Derfor er den god at have i marken."
+],
+[
+"kg784.mp3",
+"Hønen har tænder."
+],
+[
+"kg785.mp3",
+"Hønen har ingen tænder."
+],
+[
+"kg786.mp3",
+"Den sluger små sten, der knuser maden i kråsen."
+],
+[
+"kg787.mp3",
+"En honningbi dør, når den stikker et menneske."
+],
+[
+"kg788.mp3",
+"Biens brod har modhager og sidder fast i huden."
+],
+[
+"kg789.mp3",
+"Derfor dør bien."
+],
+[
+"kg790.mp3",
+"Hvepse og humlebier kan stikke flere gange."
+],
+[
+"kg791.mp3",
+"Hvor mange øjne har en bi?"
+],
+[
+"kg792.mp3",
+"To, fem eller otte?"
+],
+[
+"kg793.mp3",
+"Bien har fem øjne."
+],
+[
+"kg794.mp3",
+"To store på siden af hovedet og tre små oppe på toppen."
+],
+[
+"kg795.mp3",
+"Hvor mange liter mælk skal der til et kilo ost?"
+],
+[
+"kg796.mp3",
+"En, ti eller halvtreds?"
+],
+[
+"kg797.mp3",
+"Der skal cirka 10 liter mælk til at lave et kilo ost."
+],
+[
+"kg798.mp3",
+"Der skal omkring 20 liter mælk til et kilo smør."
+],
+[
+"kg799.mp3",
+"Smørret laves af fløden."
+],
+[
+"kg800.mp3",
+"Fra 20 liter mælk får man fløde nok til et kilo smør."
+],
+[
+"kg801.mp3",
+"Koen bruger mange timer om dagen på at tygge drøv."
+],
+[
+"kg802.mp3",
+"En ko tygger drøv 5 til 8 timer om dagen."
+],
+[
+"kg803.mp3",
+"Det gør den tit, mens den ligger ned."
+],
+[
+"kg804.mp3",
+"De små prikker uden på jordbærret er nødder."
+],
+[
+"kg805.mp3",
+"Jordbærret er ikke et rigtigt bær."
+],
+[
+"kg806.mp3",
+"De små prikker udenpå er nødder, og det røde er en opsvulmet blomsterbund."
+],
+[
+"kg807.mp3",
+"Tomaten er et bær."
+],
+[
+"kg808.mp3",
+"Tomaten er et bær, fordi den har saftigt frugtkød med mange frø indeni."
+],
+[
+"kg809.mp3",
+"Grønne kartofler er sunde at spise."
+],
+[
+"kg810.mp3",
+"Kartofler, der har ligget i lys, bliver grønne og giftige."
+],
+[
+"kg811.mp3",
+"Smid dem ud, og gem kartofler et mørkt sted."
+],
+[
+"kg812.mp3",
+"Hvad laver man havregryn af?"
+],
+[
+"kg813.mp3",
+"Havre, rug eller byg?"
+],
+[
+"kg814.mp3",
+"Havregryn er havrekerner, der er valset flade."
+],
+[
+"kg815.mp3",
+"Af rug bager vi rugbrød."
+],
+[
+"kg816.mp3",
+"Dansk holstein er en sort og hvid ko."
+],
+[
+"kg817.mp3",
+"Dansk holstein er sortbroget, altså sort og hvid."
+],
+[
+"kg818.mp3",
+"Det er den mest almindelige malkeko i Danmark."
+],
+[
+"kg819.mp3",
+"Der er flere grise end mennesker i Danmark."
+],
+[
+"kg820.mp3",
+"Der er omkring 12 millioner grise i Danmark."
+],
+[
+"kg821.mp3",
+"Det er dobbelt så mange som mennesker."
+],
+[
+"kg822.mp3",
+"En so går med sine unger i tre måneder, tre uger og tre dage."
+],
+[
+"kg823.mp3",
+"Det er omkring 115 dage."
+],
+[
+"kg824.mp3",
+"Så føder soen mange pattegrise på én gang."
+],
+[
+"kg825.mp3",
+"Hvem lærte danskerne at dyrke kartofler?"
+],
+[
+"kg826.mp3",
+"Tyske bønder, vikinger eller romere?"
+],
+[
+"kg827.mp3",
+"Omkring 1759 kom tyske familier til den jyske hede."
+],
+[
+"kg828.mp3",
+"De lærte danskerne at dyrke kartofler og blev kaldt kartoffeltyskere."
+],
+[
+"kg829.mp3",
+"Gulerødder har altid været orange."
+],
+[
+"kg830.mp3",
+"Før i tiden var mange gulerødder lilla, gule eller hvide."
+],
+[
+"kg831.mp3",
+"De orange blev først almindelige for nogle hundrede år siden."
+],
+[
+"kg832.mp3",
+"Hvor kommer æblet Ingrid Marie fra?"
+],
+[
+"kg833.mp3",
+"Fyn, England eller Amerika?"
+],
+[
+"kg834.mp3",
+"Ingrid Marie blev fundet på Fyn i 1910 og er opkaldt efter en lille pige."
+],
+[
+"kg835.mp3",
+"Det er et af de mest kendte danske æbler."
+],
+[
+"kg836.mp3",
+"Den ældste kendte danske æblesort hedder Gråsten."
+],
+[
+"kg837.mp3",
+"Gråsten er over 300 år gammel og kommer fra Gråsten Slot i Sønderjylland."
+],
+[
+"kg838.mp3",
+"Hvor meget af Danmark er landbrug?"
+],
+[
+"kg839.mp3",
+"En tiendedel, over halvdelen eller det hele?"
+],
+[
+"kg840.mp3",
+"Omkring 60 procent af Danmark er landbrug."
+],
+[
+"kg841.mp3",
+"Det er mere end i noget andet nordisk land."
+],
+[
+"kg842.mp3",
+"Hvor mange bier kan der bo i et bistade om sommeren?"
+],
+[
+"kg843.mp3",
+"Hundrede, fem tusind eller tres tusind?"
+],
+[
+"kg844.mp3",
+"Om sommeren kan der være op til 60.000 bier i et bistade."
+],
+[
+"kg845.mp3",
+"Om vinteren er der omkring 20.000."
+],
+[
+"kg846.mp3",
+"En arbejderbi lever kun nogle få uger om sommeren."
+],
+[
+"kg847.mp3",
+"Om sommeren lever en arbejderbi kun 3 til 6 uger."
+],
+[
+"kg848.mp3",
+"Bierne fra efteråret kan leve hele vinteren."
+],
+[
+"kg849.mp3",
+"Bierne danser for at vise hinanden, hvor blomsterne er."
+],
+[
+"kg850.mp3",
+"Bien laver en logredans i bistadet."
+],
+[
+"kg851.mp3",
+"Dansen viser de andre bier vej til maden."
+],
+[
+"kg852.mp3",
+"Sommerfuglen smager med fødderne."
+],
+[
+"kg853.mp3",
+"Sommerfuglen har smagssanser på benene."
+],
+[
+"kg854.mp3",
+"Når den lander, kan den smage, om bladet er godt at lægge æg på."
+],
+[
+"kg855.mp3",
+"Koen har fortænder i overmunden."
+],
+[
+"kg856.mp3",
+"Koen har ingen fortænder foroven, kun en hård plade."
+],
+[
+"kg857.mp3",
+"Sådan er det hos alle drøvtyggere undtagen kamelerne."
+],
+[
+"kg858.mp3",
+"Hvor mange regnorme kan der være under en kvadratmeter græsmark?"
+],
+[
+"kg859.mp3",
+"Tre, tredive eller tusind?"
+],
+[
+"kg860.mp3",
+"I en økologisk græsmark kan der være op til 1.000 regnorme under en kvadratmeter."
+],
+[
+"kg861.mp3",
+"De vejer mere end alle andre dyr i jorden."
+],
+[
+"kg862.mp3",
+"Tårnfalken kan se, hvor musene har tisset."
+],
+[
+"kg863.mp3",
+"Musetis lyser i ultraviolet lys, som tårnfalken kan se."
+],
+[
+"kg864.mp3",
+"Så ved den, hvor musene løber."
+],
+[
+"kg865.mp3",
+"Ost bliver lavet med noget, der hedder løbe."
+],
+[
+"kg866.mp3",
+"Løbe får mælken til at stivne, så den kan blive til ost."
+],
+[
+"kg867.mp3",
+"Den kommer oprindeligt fra kalvens mave."
+],
+[
+"kg868.mp3",
+"Meget af hveden bliver sået om efteråret."
+],
+[
+"kg869.mp3",
+"Vinterhvede sås om efteråret og spirer før vinteren."
+],
+[
+"kg870.mp3",
+"Den bliver høstet næste sommer."
+],
+[
+"kg871.mp3",
+"Danske malkekøer giver mere mælk end køer i resten af EU."
+],
+[
+"kg872.mp3",
+"I 2024 gav en dansk ko i snit over 10.000 kilo mælk."
+],
+[
+"kg873.mp3",
+"Det er mest i hele EU."
+],
+[
+"kg874.mp3",
+"En dansk malkeko giver mælk i omkring tre år."
+],
+[
+"kg875.mp3",
+"En dansk malkeko bliver i snit omkring fem år og giver mælk i cirka tre af dem."
+],
+[
+"kg876.mp3",
+"Honningen er færdig, når der er under 20 procent vand i den."
+],
+[
+"kg877.mp3",
+"Bierne vifter med vingerne, så vandet fordamper fra nektaren."
+],
+[
+"kg878.mp3",
+"Når der er under 20 procent vand tilbage, er honningen færdig."
+],
+[
+"kg879.mp3",
+"Omkring hver tiende ko og kalv i Danmark er økologisk."
+],
+[
+"kg880.mp3",
+"I 2025 var cirka hver tiende ko og kalv i Danmark økologisk."
+],
+[
+"kg881.mp3",
+"Økologiske køer skal på græs om sommeren."
+],
+[
+"kg882.mp3",
+"Du har samlet 0 af 100 kort."
+],
+[
+"kg883.mp3",
+"Du har samlet 1 af 100 kort."
+],
+[
+"kg884.mp3",
+"Du har samlet 2 af 100 kort."
+],
+[
+"kg885.mp3",
+"Du har samlet 3 af 100 kort."
+],
+[
+"kg886.mp3",
+"Du har samlet 4 af 100 kort."
+],
+[
+"kg887.mp3",
+"Du har samlet 5 af 100 kort."
+],
+[
+"kg888.mp3",
+"Du har samlet 6 af 100 kort."
+],
+[
+"kg889.mp3",
+"Du har samlet 7 af 100 kort."
+],
+[
+"kg890.mp3",
+"Du har samlet 8 af 100 kort."
+],
+[
+"kg891.mp3",
+"Du har samlet 9 af 100 kort."
+],
+[
+"kg892.mp3",
+"Du har samlet 10 af 100 kort."
+],
+[
+"kg893.mp3",
+"Du har samlet 11 af 100 kort."
+],
+[
+"kg894.mp3",
+"Du har samlet 12 af 100 kort."
+],
+[
+"kg895.mp3",
+"Du har samlet 13 af 100 kort."
+],
+[
+"kg896.mp3",
+"Du har samlet 14 af 100 kort."
+],
+[
+"kg897.mp3",
+"Du har samlet 15 af 100 kort."
+],
+[
+"kg898.mp3",
+"Du har samlet 16 af 100 kort."
+],
+[
+"kg899.mp3",
+"Du har samlet 17 af 100 kort."
+],
+[
+"kg900.mp3",
+"Du har samlet 18 af 100 kort."
+],
+[
+"kg901.mp3",
+"Du har samlet 19 af 100 kort."
+],
+[
+"kg902.mp3",
+"Du har samlet 20 af 100 kort."
+],
+[
+"kg903.mp3",
+"Du har samlet 21 af 100 kort."
+],
+[
+"kg904.mp3",
+"Du har samlet 22 af 100 kort."
+],
+[
+"kg905.mp3",
+"Du har samlet 23 af 100 kort."
+],
+[
+"kg906.mp3",
+"Du har samlet 24 af 100 kort."
+],
+[
+"kg907.mp3",
+"Du har samlet 25 af 100 kort."
+],
+[
+"kg908.mp3",
+"Du har samlet 26 af 100 kort."
+],
+[
+"kg909.mp3",
+"Du har samlet 27 af 100 kort."
+],
+[
+"kg910.mp3",
+"Du har samlet 28 af 100 kort."
+],
+[
+"kg911.mp3",
+"Du har samlet 29 af 100 kort."
+],
+[
+"kg912.mp3",
+"Du har samlet 30 af 100 kort."
+],
+[
+"kg913.mp3",
+"Du har samlet 31 af 100 kort."
+],
+[
+"kg914.mp3",
+"Du har samlet 32 af 100 kort."
+],
+[
+"kg915.mp3",
+"Du har samlet 33 af 100 kort."
+],
+[
+"kg916.mp3",
+"Du har samlet 34 af 100 kort."
+],
+[
+"kg917.mp3",
+"Du har samlet 35 af 100 kort."
+],
+[
+"kg918.mp3",
+"Du har samlet 36 af 100 kort."
+],
+[
+"kg919.mp3",
+"Du har samlet 37 af 100 kort."
+],
+[
+"kg920.mp3",
+"Du har samlet 38 af 100 kort."
+],
+[
+"kg921.mp3",
+"Du har samlet 39 af 100 kort."
+],
+[
+"kg922.mp3",
+"Du har samlet 40 af 100 kort."
+],
+[
+"kg923.mp3",
+"Du har samlet 41 af 100 kort."
+],
+[
+"kg924.mp3",
+"Du har samlet 42 af 100 kort."
+],
+[
+"kg925.mp3",
+"Du har samlet 43 af 100 kort."
+],
+[
+"kg926.mp3",
+"Du har samlet 44 af 100 kort."
+],
+[
+"kg927.mp3",
+"Du har samlet 45 af 100 kort."
+],
+[
+"kg928.mp3",
+"Du har samlet 46 af 100 kort."
+],
+[
+"kg929.mp3",
+"Du har samlet 47 af 100 kort."
+],
+[
+"kg930.mp3",
+"Du har samlet 48 af 100 kort."
+],
+[
+"kg931.mp3",
+"Du har samlet 49 af 100 kort."
+],
+[
+"kg932.mp3",
+"Du har samlet 50 af 100 kort."
+],
+[
+"kg933.mp3",
+"Du har samlet 51 af 100 kort."
+],
+[
+"kg934.mp3",
+"Du har samlet 52 af 100 kort."
+],
+[
+"kg935.mp3",
+"Du har samlet 53 af 100 kort."
+],
+[
+"kg936.mp3",
+"Du har samlet 54 af 100 kort."
+],
+[
+"kg937.mp3",
+"Du har samlet 55 af 100 kort."
+],
+[
+"kg938.mp3",
+"Du har samlet 56 af 100 kort."
+],
+[
+"kg939.mp3",
+"Du har samlet 57 af 100 kort."
+],
+[
+"kg940.mp3",
+"Du har samlet 58 af 100 kort."
+],
+[
+"kg941.mp3",
+"Du har samlet 59 af 100 kort."
+],
+[
+"kg942.mp3",
+"Du har samlet 60 af 100 kort."
+],
+[
+"kg943.mp3",
+"Du har samlet 61 af 100 kort."
+],
+[
+"kg944.mp3",
+"Du har samlet 62 af 100 kort."
+],
+[
+"kg945.mp3",
+"Du har samlet 63 af 100 kort."
+],
+[
+"kg946.mp3",
+"Du har samlet 64 af 100 kort."
+],
+[
+"kg947.mp3",
+"Du har samlet 65 af 100 kort."
+],
+[
+"kg948.mp3",
+"Du har samlet 66 af 100 kort."
+],
+[
+"kg949.mp3",
+"Du har samlet 67 af 100 kort."
+],
+[
+"kg950.mp3",
+"Du har samlet 68 af 100 kort."
+],
+[
+"kg951.mp3",
+"Du har samlet 69 af 100 kort."
+],
+[
+"kg952.mp3",
+"Du har samlet 70 af 100 kort."
+],
+[
+"kg953.mp3",
+"Du har samlet 71 af 100 kort."
+],
+[
+"kg954.mp3",
+"Du har samlet 72 af 100 kort."
+],
+[
+"kg955.mp3",
+"Du har samlet 73 af 100 kort."
+],
+[
+"kg956.mp3",
+"Du har samlet 74 af 100 kort."
+],
+[
+"kg957.mp3",
+"Du har samlet 75 af 100 kort."
+],
+[
+"kg958.mp3",
+"Du har samlet 76 af 100 kort."
+],
+[
+"kg959.mp3",
+"Du har samlet 77 af 100 kort."
+],
+[
+"kg960.mp3",
+"Du har samlet 78 af 100 kort."
+],
+[
+"kg961.mp3",
+"Du har samlet 79 af 100 kort."
+],
+[
+"kg962.mp3",
+"Du har samlet 80 af 100 kort."
+],
+[
+"kg963.mp3",
+"Du har samlet 81 af 100 kort."
+],
+[
+"kg964.mp3",
+"Du har samlet 82 af 100 kort."
+],
+[
+"kg965.mp3",
+"Du har samlet 83 af 100 kort."
+],
+[
+"kg966.mp3",
+"Du har samlet 84 af 100 kort."
+],
+[
+"kg967.mp3",
+"Du har samlet 85 af 100 kort."
+],
+[
+"kg968.mp3",
+"Du har samlet 86 af 100 kort."
+],
+[
+"kg969.mp3",
+"Du har samlet 87 af 100 kort."
+],
+[
+"kg970.mp3",
+"Du har samlet 88 af 100 kort."
+],
+[
+"kg971.mp3",
+"Du har samlet 89 af 100 kort."
+],
+[
+"kg972.mp3",
+"Du har samlet 90 af 100 kort."
+],
+[
+"kg973.mp3",
+"Du har samlet 91 af 100 kort."
+],
+[
+"kg974.mp3",
+"Du har samlet 92 af 100 kort."
+],
+[
+"kg975.mp3",
+"Du har samlet 93 af 100 kort."
+],
+[
+"kg976.mp3",
+"Du har samlet 94 af 100 kort."
+],
+[
+"kg977.mp3",
+"Du har samlet 95 af 100 kort."
+],
+[
+"kg978.mp3",
+"Du har samlet 96 af 100 kort."
+],
+[
+"kg979.mp3",
+"Du har samlet 97 af 100 kort."
+],
+[
+"kg980.mp3",
+"Du har samlet 98 af 100 kort."
+],
+[
+"kg981.mp3",
+"Du har samlet 99 af 100 kort."
+],
+[
+"kg982.mp3",
+"Du har samlet 100 af 100 kort."
 ]
 ];

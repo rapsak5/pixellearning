@@ -219,3 +219,9 @@ Replikkerne læses op med færdige lydfiler fra ElevenLabs (stemmen Isabella, el
 - Hunde og katte fra Gemini (brun, sort og plettet hund, rød, sort og grå kat, og jul med nissehue).
 - Introen til laden, husene, butikken, værkstedet, dyrene og bestillinger siges kun første gang. Tryk på overskriften for at høre den igen.
 - 7 nye Isabella-filer (kg691 til kg697). Ny test: tools/test_v032.cjs.
+
+## v0.33 (13/12)
+- 100 Vidste du-kort (57 nye i src/data/cards3.js). De nye kommer efter de gamle og bliver sværere: lette, mellem og svære, med 3, 4 og 5 kløverblade (ja eller nej et blad mindre). Kort med tal viser store tal som svar.
+- Kilder pr. kort står på kortet og samlet øverst i cards3.js: Danmarks Statistik, lex.dk, Danmarks Biavlerforening, Naturhistorisk Museum, Mejeriforeningen, Landbrug & Fødevarer, Fødevarestyrelsen, Pometet (KU), Aarhus Universitet m.fl.
+- Delsalg i laden: salgskassen har knapper til 1, 5 og 10 og "Alle". Så kan man sælge lidt og gemme resten til en bestilling.
+- 285 nye Isabella-filer (kg698 til kg982): de nye kort og "Du har samlet N af 100 kort". Ny test: tools/test_v033.cjs.
