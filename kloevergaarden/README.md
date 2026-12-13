@@ -6,6 +6,10 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## v0.31b (13/12 formiddag): de 12 billeder fra Gemini
+
+Tegnet i Gemini-chatten "Drivhus til Kløvergården" (https://gemini.google.com/app/7d53f174edea0446), hentet med canvas-download, fritlagt (flood fill fra kanten) og bygget med `tools/grafik/byg.py`: `hus_drivhus`, `hus_drivhus_ruin`, `hus_syltehus`, `hus_syltehus_ruin`, `hus_gaardbutik`, `hus_gaardbutik_ruin`, `hegn_bjaelke`, `vare_bacon` og de fire syltetøjsglas. Drivhus, syltehus og gårdbutik står i `HUS` i `src/art/dybde.js`, varerne i `IT`. Hegnet bruger `hegn_bjaelke` (tegningen `hegnbj`, ét stykke pr. flise, anker i venstre stolpes fod), og uden filen tegnes rafterne fra v0.29b i kode. Alle tests grønne.
+
 ## v0.31 (13/12 morgen): hurtigere afgrøder, lavere salgspriser, mindre julegaver
 
 Kaspers ønske 13/12 kl. 8.26: man skal høste 3 til 4 gange, før man har råd til noget, men afgrøderne skal skifte lidt hurtigere, så man kommer tilbage og passer dem.

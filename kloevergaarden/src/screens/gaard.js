@@ -1062,6 +1062,12 @@
   const nytHegn = () => false;
   function hegn(items, len, dir, gx, gy, bias, snow) {
     /* v0.29b (Kaspers ønske 12/12): stolper og to brede rafter, tegnet i kode. ?hegn=gammelt viser Geminis stakit igen */
+    /* v0.31: Geminis hegn med stolper og bjælker (hegn_bjaelke), ét stykke pr. flise. Uden filen tegnes rafterne i kode */
+    if (!G.gammeltHegn && KG.DYBDE && !KG.DYBDE.off && KG.DYBDE.har && KG.DYBDE.har('hegn_bjaelke') && !snow) {
+      const n = Math.max(1, Math.round(len));
+      for (let i = 0; i < n; i++) { const t = i * len / n; items.push({ n: 'hegnbj', p: { dir }, gx: gx + (dir === 'x' ? t : 0), gy: gy + (dir === 'y' ? t : 0), bias }); }
+      return;
+    }
     if (!G.gammeltHegn) { items.push({ n: 'raft', p: { len, dir, snow }, gx, gy, bias }); return; }
     if (!nytHegn()) { items.push({ n: 'fence', p: { len, dir, snow }, gx, gy, bias }); return; }
     const n = Math.max(1, Math.round(len * 2));

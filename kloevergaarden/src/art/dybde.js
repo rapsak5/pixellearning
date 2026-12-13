@@ -46,7 +46,7 @@
      Svarer med { filer: [førstevalg, reserve ...], ref, refFil, slags } eller null (tegningen har ingen planlagt fil).
      slags: 'staa' (står på jorden, får skygge), 'flad' (ligger på jorden), 'mark' (markflade), 'afgroede', 'tom' (intet) */
   var BUSK = { ribs: 1, solbaer: 1, stikkelsbaer: 1, hindbaer: 1 };
-  var HUS = { moelle: 1, bageri: 1, mosteri: 1, mejeri: 1 };
+  var HUS = { moelle: 1, bageri: 1, mosteri: 1, mejeri: 1, drivhus: 1, syltehus: 1, gaardbutik: 1 };   // v0.31: drivhus og syltehus fra Gemini 13/12
   var SORT = {
     kloever: { hvidkloever: 'hvidkloever', roedkloever: 'roedkloever', _: 'hvidkloever' },
     korn: { vaarhvede: 'hvede', spelt: 'spelt', _: 'hvede' },
@@ -135,6 +135,9 @@
       case 'fence': return null;
       /* 0.2c: Geminis hegnstykke. Ét stykke er en halv flise langt. Ankeret er den høje stolpes fod (650, 455 i masteren).
          dir 'y' går ned mod venstre (som billedet), dir 'x' ned mod højre (spejlet) */
+      /* v0.31 (Kaspers ønske 12/12): Geminis hegn med stolper og bjælker. Ét stykke er én flise langt og løber ned mod højre (dir 'x').
+         Ankeret er den venstre stolpes fod (296, 584 i masteren). dir 'y' er spejlet */
+      case 'hegnbj': return { filer: ['hegn_bjaelke'], egen: { w: 40, h: 30, ax: 4, ay: 22 }, anker: [296, 584], skala: 0.0558, spejl: p.dir === 'y', slags: 'hegn' };
       case 'hegnstk': return { filer: ['hegn_stykke'], egen: { w: 20, h: 24, ax: 10, ay: 20 }, anker: [650, 455], skala: 21 / 530, spejl: p.dir === 'x', slags: 'hegn' };
       case 'pond': return { filer: ['soe'], slags: 'flad' };
       case 'duck': return { filer: ['dyr_and_soe'], slags: 'staa', lille: true };
@@ -197,6 +200,7 @@
           blomst: 'vare_blomsterfroe', aeble: 'vare_aeble', aeble2: 'vare_aeble_gul',
           ribs: 'vare_ribs', solbaer: 'vare_solbaer', stikkelsbaer: 'vare_stikkelsbaer', hindbaer: 'vare_hindbaer',
           aeg: 'vare_aeg', maelk: 'vare_maelk', uld: 'vare_uld', honning: 'vare_honning', mel: 'vare_mel',
+          bacon: 'vare_bacon', syltetoej_jordbaer: 'vare_syltetoej_jordbaer', syltetoej_hindbaer: 'vare_syltetoej_hindbaer', syltetoej_solbaer: 'vare_syltetoej_solbaer', ribsgele: 'vare_ribsgele',   // v0.31
           broed: 'vare_broed', most: 'vare_most', smoer: 'vare_smoer', ost: 'vare_ost', kompost: 'vare_goedning', compost: 'vare_goedning',
           regnsky: 'regnsky', kasse: 'ting_kartoffelkasse', regntoej: 'figur_regntoej', biavler: 'figur_biavler', regnorm: 'dyr_regnorm'
         };
