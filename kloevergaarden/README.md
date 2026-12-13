@@ -6,6 +6,15 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## v0.31 (13/12 morgen): hurtigere afgrøder, lavere salgspriser, mindre julegaver
+
+Kaspers ønske 13/12 kl. 8.26: man skal høste 3 til 4 gange, før man har råd til noget, men afgrøderne skal skifte lidt hurtigere, så man kommer tilbage og passer dem.
+
+* **Afgrøderne er hurtigere igen:** et kvarter mere end de oprindelige tider (før en halv time plus 15 %). Kartofler 35 min, gulerødder 1 t 15, løg 2 t 15, kål 3 t 15, tomater 4 t 15, jordbær 6 t 15. Kløver og hvede er uændrede. Træer, dyr og huse er uændrede (`KG.tider` i `src/data/gaard.js`).
+* **Salgspriserne er 40 % lavere** på alle varer (`KG.PRIS_FAKTOR` 0,6 i `src/data/crops.js`, de gamle i `KG.PRIS_FOER`). Købspriserne er de samme. Gårdbutikken giver stadig halvanden gang laden pris. `KG.tider('foer')` sætter også de gamle priser tilbage (testene).
+* **Mindre julegaver** (`KG.JULGAVER`): 50 til 100 mønter eller 1 kløverblad, og hver anden dag gratis pynt, der kun er til at se på: fugleskræmsel, hvidt stakit, fuglebad, rosenbue, blomsterkrukker, rødt stuehus, grøn lade, bænk, hundehus og sort lade. Låge 24 giver juletræet, 500 mønter, 5 kløverblade og en regnsky. Har man pynten i forvejen, får man 50 mønter.
+* 10 nye Isabella-filer (kg681 til kg690). Alle tests grønne.
+
 ## v0.30 (13/12): v0.29 og v0.29b flettet sammen
 
 To chats lavede hver sin v0.29 den 12/12. v0.29b (gårdkat, ræv og gårdhund, pynt for kløverblade, 42 marker, honning) lå kun i en planlagt kørsel uden adgang til repoet og blev hentet som patch, lagt på grenen `kloever-v029` og flettet ind her. Testen fra v0.29b hedder nu `tools/test_v030.cjs`.

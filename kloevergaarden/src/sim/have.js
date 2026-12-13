@@ -347,7 +347,8 @@
     if (v.moenter) st.moenter += v.moenter;
     if (v.blade) st.blade += v.blade;
     if (v.power) for (var k in v.power) st.power[k] = (st.power[k] || 0) + v.power[k];
-    if (v.pynt) { if (st.ejer.indexOf(v.pynt) < 0) st.ejer.push(v.pynt); else st.moenter += KG.ITEM[v.pynt].pris.moenter || 0; }
+    /* v0.31: har man pynten i forvejen, får man 50 mønter i stedet (små gaver) */
+    if (v.pynt) { if (st.ejer.indexOf(v.pynt) < 0) st.ejer.push(v.pynt); else st.moenter += 50; }
     st.jul.aabnet.push(d);
     return { ok: true, d: d, gave: v };
   };

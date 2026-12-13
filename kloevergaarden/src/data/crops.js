@@ -121,6 +121,11 @@
   /* v0.29: en række buske mere (12 pladser) */
   KG.BUSK_PRIS = [150, 250, 400, 600, 850, 1200, 1600, 2100, { moenter: 2700, blade: 1 }, { moenter: 3400, blade: 2 }, { moenter: 4200, blade: 2 }, { moenter: 5000, blade: 3 }];
 
+  /* v0.31 (Kaspers ønske 13/12): alt sælges for mindre, så man skal høste 3 til 4 gange, før man har råd til noget.
+     Købspriserne er de samme. KG.PRIS_FOER har de gamle salgspriser (KG.tider('foer') sætter dem tilbage til testene) */
+  KG.PRIS_FAKTOR = 0.6;
+  KG.PRIS_FOER = {};
+  Object.keys(KG.CROPS).forEach(function (k) { var c = KG.CROPS[k]; if (!c.pris) return; KG.PRIS_FOER[k] = c.pris; c.pris = Math.max(1, Math.round(c.pris * KG.PRIS_FAKTOR)); });
   KG.CROP_ORDER = ['kloever', 'korn', 'kartoffel', 'gulerod', 'loeg', 'kaal', 'tomat', 'jordbaer'];
   /* de afgrøder, man har fra start. Resten låses op med opgaver */
   KG.CROP_START = ['kloever', 'korn'];
@@ -275,12 +280,13 @@
 
   /* Julekalender (v0.7): 24 låger i december. Man kan åbne alle låger til og med dagens dato,
      så man mister intet ved at springe en dag over. Hver låge tænder en pære mere i lyskæden. */
-  KG.JULGAVER = [];
-  (function () {
-    var rund = [{ moenter: 100 }, { blade: 1 }, { moenter: 150 }, { power: { regnsky: 1 } }, { moenter: 200 }, { blade: 2 }];
-    for (var d = 1; d <= 23; d++) KG.JULGAVER.push(d % 7 === 0 ? { power: { kasse: 1 }, blade: 2 } : rund[(d - 1) % rund.length]);
-    KG.JULGAVER.push({ moenter: 1000, blade: 10, power: { regnsky: 2, kasse: 1, bog: 1 } });
-    KG.JULGAVER[11] = { pynt: 'krukker', blade: 1 };   // låge 12: blomsterkrukker
-    KG.JULGAVER[23].pynt = 'juletrae';                  // låge 24: juletræet
-  })();
+  /* v0.31 (Kaspers ønske 13/12): mindre julegaver. Halvt så mange mønter og kløverblade, og hver anden dag gratis pynt,
+     der kun er til at se på (fugleskræmsel, stakit, farver på husene og så videre) */
+  KG.JULGAVER = [
+    { moenter: 50 }, { pynt: 'skraemsel' }, { moenter: 75 }, { power: { regnsky: 1 } }, { pynt: 'stakit' }, { blade: 1 },
+    { power: { kasse: 1 } }, { pynt: 'fuglebad' }, { moenter: 75 }, { pynt: 'rosenbue' }, { blade: 1 }, { pynt: 'krukker' },
+    { moenter: 50 }, { pynt: 'hus_roed' }, { power: { regnsky: 1 } }, { pynt: 'lade_groen' }, { moenter: 75 }, { pynt: 'baenk' },
+    { blade: 1 }, { pynt: 'hundehus' }, { power: { kasse: 1 } }, { pynt: 'lade_sort' }, { moenter: 100 },
+    { moenter: 500, blade: 5, power: { regnsky: 1 }, pynt: 'juletrae' }
+  ];
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

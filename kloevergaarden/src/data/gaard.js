@@ -147,11 +147,16 @@
   if (!KG.tider) {
     var felter = [];   // [objekt, nøgle, gammel, ny]
     var op = function (o, k, ny) { if (o[k]) felter.push([o, k, o[k], ny != null ? ny : KG.TID_OP(o[k])]); };
-    Object.keys(KG.CROPS).forEach(function (id) { if (id !== 'kloever') op(KG.CROPS[id], 'tid', id === 'korn' ? KG.CROPS[id].tid + 150 : null); });
+    /* v0.31 (Kaspers ønske 13/12): afgrøderne er lidt hurtigere igen: et kvarter mere end oprindeligt i stedet for en halv time plus 15 % */
+    Object.keys(KG.CROPS).forEach(function (id) { var c = KG.CROPS[id]; if (id !== 'kloever' && c.tid) op(c, 'tid', id === 'korn' ? c.tid + 150 : Math.ceil((c.tid + 900) / 300) * 300); });
     [KG.TREES, KG.BUSKE].forEach(function (M) { Object.keys(M).forEach(function (id) { op(M[id], 'vokse'); op(M[id], 'frugt'); }); });
     Object.keys(KG.DYR).forEach(function (id) { op(KG.DYR[id], 'tid'); });
     Object.keys(KG.BYG).forEach(function (id) { KG.BYG[id].lvl.forEach(function (l) { op(l, 'tid'); }); (KG.BYG[id].opskrift || []).forEach(function (o) { op(o, 'tid'); }); });
-    KG.tider = function (hvilke) { felter.forEach(function (f) { f[0][f[1]] = hvilke === 'foer' ? f[2] : f[3]; }); KG.TIDER = hvilke; };
+    KG.tider = function (hvilke) {
+      felter.forEach(function (f) { f[0][f[1]] = hvilke === 'foer' ? f[2] : f[3]; }); KG.TIDER = hvilke;
+      /* v0.31: salgspriserne følger med (de gamle bruges af testene) */
+      if (KG.PRIS_FOER) Object.keys(KG.PRIS_FOER).forEach(function (k) { var c = KG.CROPS[k]; if (c) c.pris = hvilke === 'foer' ? KG.PRIS_FOER[k] : Math.max(1, Math.round(KG.PRIS_FOER[k] * KG.PRIS_FAKTOR)); });
+    };
     KG.tider('nu');
   }
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

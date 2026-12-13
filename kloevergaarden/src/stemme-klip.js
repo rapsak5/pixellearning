@@ -2719,5 +2719,45 @@ window.STEMME_KLIP = [
 [
 "kg680.mp3",
 "Din bog. Du har samlet 43 af 43 kort."
+],
+[
+"kg681.mp3",
+"Du fik fugleskræmsel til gården."
+],
+[
+"kg682.mp3",
+"Du fik hvidt stakit til gården."
+],
+[
+"kg683.mp3",
+"Du fik fuglebad til gården."
+],
+[
+"kg684.mp3",
+"Du fik rosenbue til gården."
+],
+[
+"kg685.mp3",
+"Du fik blomsterkrukker til gården."
+],
+[
+"kg686.mp3",
+"Du fik rødt stuehus til gården."
+],
+[
+"kg687.mp3",
+"Du fik grøn lade til gården."
+],
+[
+"kg688.mp3",
+"Du fik bænk til gården."
+],
+[
+"kg689.mp3",
+"Du fik hundehus til gården."
+],
+[
+"kg690.mp3",
+"Du fik sort lade til gården."
 ]
 ];

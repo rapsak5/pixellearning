@@ -39,7 +39,7 @@ const { setup } = require('./testlib.cjs');
   await tap(page, 'boks_saelg'); check('tryk på mønten lægger ét tilbage til salg', (await G(page, 'st.res.kloever.saa')) === saa - 1);
   { const m = await G(page, 'st.moenter'), ov = await G(page, 'window.KG.SIM.overskud(st, "kloever")');
     await tap(page, 'saelg_kloever'); await sleep(1200);
-    check('salgsknappen i mønten sælger det, der ligger der', (await G(page, 'st.moenter')) === m + ov * 3 && (await G(page, 'st.lager.kloever')) === saa - 1); }
+    check('salgsknappen i mønten sælger det, der ligger der', (await G(page, 'st.moenter')) === m + ov * (await G(page, 'window.KG.CROPS.kloever.pris')) && (await G(page, 'st.lager.kloever')) === saa - 1); }
   await tap(page, 'tilbage'); await tap(page, 'vare_korn'); await sleep(500);
   const harFoder = (await G(page, 'k.zones()')).includes('boks_foder');
   await shot(page, 'lade_05_korn');

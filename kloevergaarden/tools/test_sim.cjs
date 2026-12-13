@@ -274,14 +274,15 @@ console.log('--- julekalender ---');
   check('ingen julekalender uden for december', SIM.julLaager(s, nov) === null);
   check('den 5. december kan kun låge 5 åbnes (v0.26)', SIM.julLaager(s, dec5).filter((l) => l.kan).length === 1 && SIM.julIDag(s, dec5) === 5 && SIM.aabnLaage(s, dec5, 6).why === 'laast');
   const dec1 = new Date(2026, 11, 1, 12).getTime(), m0 = s.moenter, r = SIM.aabnLaage(s, dec1, 1);
-  check('en låge giver sin gave og kan ikke åbnes igen', r.ok && s.moenter === m0 + 100 && SIM.aabnLaage(s, dec1, 1).why === 'aaben');
+  check('en låge giver sin gave og kan ikke åbnes igen (v0.31: mindre gaver)', r.ok && s.moenter === m0 + KG.JULGAVER[0].moenter && SIM.aabnLaage(s, dec1, 1).why === 'aaben');
   check('låger, man har sprunget over, kan ikke åbnes bagefter', SIM.aabnLaage(s, dec5, 3).why === 'gaaet' && SIM.aabnLaage(s, dec5).ok && s.jul.aabnet.length === 2 && !SIM.julIDag(s, dec5));
-  check('låge 24 er den store', KG.JULGAVER[23].moenter === 1000 && KG.JULGAVER.length === 24);
+  check('låge 24 er den største (v0.31: 500 mønter)', KG.JULGAVER[23].moenter === 500 && KG.JULGAVER.length === 24 && KG.JULGAVER.every((g, i) => i === 23 || !g.moenter || g.moenter <= 100));
+  check('mindst hver tredje låge er gratis pynt (v0.31)', KG.JULGAVER.filter((g) => g.pynt).length >= 8 && KG.JULGAVER.every((g) => !g.pynt || KG.ITEM[g.pynt]));
   const dec24 = new Date(2026, 11, 24, 12).getTime();
   const dec12 = new Date(2026, 11, 12, 12).getTime();
   check('låge 12 giver blomsterkrukker og låge 24 juletræet', SIM.aabnLaage(s, dec12, 12).ok && SIM.has(s, 'krukker') && SIM.aabnLaage(s, dec24, 24).ok && SIM.has(s, 'juletrae'));
   const s2 = done(T0); s2.moenter = 5000; SIM.buy(s2, 'krukker'); const m2 = s2.moenter; SIM.aabnLaage(s2, dec12, 12);
-  check('har man pynten i forvejen, giver lågen mønterne i stedet', s2.moenter === m2 + KG.ITEM.krukker.pris.moenter && s2.ejer.filter((x) => x === 'krukker').length === 1);
+  check('har man pynten i forvejen, giver lågen 50 mønter i stedet (v0.31)', s2.moenter === m2 + 50 && s2.ejer.filter((x) => x === 'krukker').length === 1);
 }
 console.log('--- pynt ---');
 {
@@ -391,7 +392,7 @@ KG.tider('nu');
 {
   const F = (s) => s / 60;
   check('kløver er uændret 30 sek, hvede 2,5 min mere', C.kloever.tid === 30 && C.korn.tid === 195);
-  check('resten mindst en halv time mere, og mere jo længere det tager', C.kartoffel.tid === 3300 && C.gulerod.tid === 6000 && C.kaal.tid === 14400 && C.jordbaer.tid === 26700 && KG.TREES.aeble.vokse === 14400 && KG.DYR.hoens.tid === 2100 && KG.DYR.faar.tid === 35100);
+  check('afgrøderne et kvarter mere (v0.31), træer og dyr en halv time mere plus 15 %', C.kartoffel.tid === 2100 && C.gulerod.tid === 4500 && C.kaal.tid === 11700 && C.jordbaer.tid === 22500 && KG.TREES.aeble.vokse === 14400 && KG.DYR.hoens.tid === 2100 && KG.DYR.faar.tid === 35100);
   check('byggeri og huse tager også længere', KG.BYG.moelle.lvl[0].tid === 3900 && KG.BYG.moelle.opskrift[0].tid === 18600 && KG.BYG.fuglekasser.lvl[0].tid === 2700);
   check('øvebanen er uændret', C.kartoffel.oeve === 6 && C.korn.oeve === 5);
   check('at gøre noget færdigt koster mindst 25 kløverblade', SIM.skyndPris(60 * 1000) === 25 && SIM.skyndPris(59 * 60 * 1000) === 25);

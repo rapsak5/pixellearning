@@ -1,6 +1,6 @@
 # Lydmanus: replikker til ElevenLabs
 
-Stemme: Isabella (voice_id gIfqD5jrnhkFu8ENVbXC, københavnsk, rolig), model eleven_v4. Kaspers valg 30/11 2026. 269 filer lavet 30/11. Kløvergården har nu 680 filer (kg001 til kg680), kg247 til kg501 lavet 12/12, kg502 til kg541 (bogen med 39 kort) lavet 12/12 om aftenen. Kopier af alle filer ligger på Google Drive.
+Stemme: Isabella (voice_id gIfqD5jrnhkFu8ENVbXC, københavnsk, rolig), model eleven_v4. Kaspers valg 30/11 2026. 269 filer lavet 30/11. Kløvergården har nu 690 filer (kg001 til kg690), kg247 til kg501 lavet 12/12, kg502 til kg541 (bogen med 39 kort) lavet 12/12 om aftenen. Kopier af alle filer ligger på Google Drive.
 
 Hver linje: filnavn og teksten, som ElevenLabs læser. Hvor spillets tekst er anderledes (tal skrevet med bogstaver), står spillets tekst under. Spillet finder filen ud fra spillets tekst.
 
@@ -137,7 +137,7 @@ Hver linje: filnavn og teksten, som ElevenLabs læser. Hvor spillets tekst er an
 * **od110.mp3** Sten. Havodderen bruger en sten som værktøj, når den skal åbne muslinger.
 * **od111.mp3** Flot! Nu har odderen en sten på.
 
-## Kløvergården (680 filer)
+## Kløvergården (690 filer)
 
 * **kg001.mp3** Vil du starte en ny gård? Så bliver din gård, dine mønter og dine kløverblade slettet. Hold fingeren på den røde knap. Eller tryk på krydset.
 * **kg002.mp3** Her er dine mønter, dine kløverblade og dine blomster.
@@ -846,6 +846,19 @@ Flere replikker, som test_flow fandt (hjælpere, dine ting, plager, bær, sorter
   * I spillet: Din bog. Du har samlet 42 af 43 kort.
 * **kg680.mp3** Din bog. Du har samlet treogfyrre af treogfyrre kort.
   * I spillet: Din bog. Du har samlet 43 af 43 kort.
+
+### kg681 til kg690 (10 filer, 13/12 2026): v0.31 pynt i julekalenderen
+
+* **kg681.mp3** Du fik fugleskræmsel til gården.
+* **kg682.mp3** Du fik hvidt stakit til gården.
+* **kg683.mp3** Du fik fuglebad til gården.
+* **kg684.mp3** Du fik rosenbue til gården.
+* **kg685.mp3** Du fik blomsterkrukker til gården.
+* **kg686.mp3** Du fik rødt stuehus til gården.
+* **kg687.mp3** Du fik grøn lade til gården.
+* **kg688.mp3** Du fik bænk til gården.
+* **kg689.mp3** Du fik hundehus til gården.
+* **kg690.mp3** Du fik sort lade til gården.
 
 ## Forsiden af pixellearning.dk (8 filer)
 
