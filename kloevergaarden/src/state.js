@@ -186,7 +186,7 @@
     if (o.ved && typeof o.ved === 'object') { s.ved.log = num(o.ved.log, now); s.ved.hotel = num(o.ved.hotel, now); s.ved.honning = num(o.ved.honning, now); }
     if (o.power && typeof o.power === 'object') for (var pw in s.power) s.power[pw] = Math.floor(num(o.power[pw], 0, 0, 999));
     if (Array.isArray(o.afgr)) s.afgr = KG.CROP_ORDER.filter(function (id) { return o.afgr.indexOf(id) >= 0 || KG.CROP_START.indexOf(id) >= 0; });
-    if (o.opg && typeof o.opg === 'object') { s.opg.i = Math.floor(num(o.opg.i, 0, 0, KG.OPGAVER.length)); s.opg.base = num(o.opg.base, 0, 0); }
+    if (o.opg && typeof o.opg === 'object') { s.opg.i = Math.floor(num(o.opg.i, 0, 0, 99999)); s.opg.base = num(o.opg.base, 0, 0); }
     if (o.tael && typeof o.tael === 'object') for (var tk in o.tael) { var tv = Math.floor(num(o.tael[tk], 0, 0, 1e9)); if (tv > 0) s.tael[str(tk, 30)] = tv; }
     s.ejer = Array.isArray(o.ejer) ? o.ejer.filter(function (id, i, a) { return KG.ITEM[id] && KG.ITEM[id].type !== 'power' && a.indexOf(id) === i; }) : [];
     if (o.omraader && typeof o.omraader === 'object') KG.AREAS.forEach(function (a) { if (o.omraader[a.id] && !a.senere) s.omraader[a.id] = true; });

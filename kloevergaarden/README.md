@@ -232,3 +232,9 @@ Replikkerne læses op med færdige lydfiler fra ElevenLabs (stemmen Isabella, el
 - "Sælg overskud" gemmer det, bestillingerne mangler, og råvarer til ét hold i hvert hus, man har bygget. Forædlede varer sælges aldrig her. Vil man sælge mere, vælger man varen og sælger 1, 5, 10 eller alle.
 - Ræven fra Gemini: den lister (dyr_raev) og løber tilbage i skoven (dyr_raev_loeb). Gårdhunden løber efter den (dyr_hund_loeb). Også på Vidste du-kortet.
 - Ny test: tools/test_v034.cjs.
+
+## v0.35 (13/12)
+- Løbeænderne sitrede, fordi deres tur blev nulstillet i pauserne. Nu går de jævnt fra plet til plet mellem rækkerne, holder en kort pause og går videre.
+- Ottos opgaver: 34 nye (o29 til o62) om møllen, bageriet, mosteriet, mejeriet, syltehuset, drivhuset, gårdbutikken, dyrene og kortene. Nye typer: byg, lav, pluk_busk og butik.
+- Når listen er klaret, kører 12 opgaver på skift for altid (KG.OPGAVER_IGEN), så der altid er en opgave.
+- 80 nye Isabella-filer (kg983 til kg1062): alle opgaverne og beskederne om træer og buske, der går ud. Ny test: tools/test_v035.cjs.

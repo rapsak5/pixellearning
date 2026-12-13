@@ -553,23 +553,26 @@
   };
   const andHash = (a, b) => { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   const andState = [];
+  /* v0.35 (Kaspers ønske 13/12): ænderne sitrede, fordi deres tur blev nulstillet hver gang de holdt pause.
+     Nu går de roligt fra plet til plet mellem rækkerne, snupper snegle, holder en kort pause og går videre.
+     Hver plet har sin egen lille forskydning bagt ind, så de aldrig hopper */
   function andPos(i, t) {
-    const P = andNetOf(), V = 0.55;
+    const P = andNetOf(), V = 0.5;
     let s = andState[i];
-    if (!s || t < s.t0 - 1) { const st = P.findIndex((p) => p.hjem); s = andState[i] = { from: st + (i % 2), to: st + (i % 2), t0: t, dur: 0.1, step: i * 17 }; }
-    while (t >= s.t0 + s.dur) {
-      const a = P[s.to], nab = a.nab, r = andHash(i + 1, ++s.step), b = nab[Math.floor(r * nab.length)];
-      const ventT = andHash(i + 7, s.step) < 0.4 ? 1.5 + 3 * andHash(i + 3, s.step) : 0.2;
-      s.from = s.to; s.to = b; s.t0 = s.t0 + s.dur + ventT;
-      const B = P[b], off = (andHash(i, s.step) - 0.5) * 0.5;
-      s.ox = off; s.oy = (andHash(i + 9, s.step) - 0.5) * 0.4;
-      s.dur = Math.max(0.5, Math.hypot(B.gx - a.gx, B.gy - a.gy) / V);
+    if (!s || t < s.t0 - 30) { const h = P.findIndex((p) => p.hjem) + (i % 2); s = andState[i] = { node: h, a: { gx: P[h].gx, gy: P[h].gy }, b: { gx: P[h].gx, gy: P[h].gy }, t0: t, dur: 0.01, vent: andHash(i + 5, 1) * 2, step: i * 17, flip: false }; }
+    while (t >= s.t0 + s.dur + s.vent) {
+      const nab = P[s.node].nab, nxt = nab[Math.floor(andHash(i + 1, ++s.step) * nab.length)], B = P[nxt];
+      const start = s.t0 + s.dur + s.vent;
+      s.a = s.b; s.b = { gx: B.gx + (andHash(i, s.step) - 0.5) * 0.7, gy: B.gy + (andHash(i + 9, s.step) - 0.5) * 0.5 }; s.node = nxt;
+      s.t0 = start; s.dur = Math.max(0.8, Math.hypot(s.b.gx - s.a.gx, s.b.gy - s.a.gy) / V);
+      s.vent = andHash(i + 7, s.step) < 0.5 ? 0.6 + 2.2 * andHash(i + 3, s.step) : 0.1;   // pause: den snupper en snegl
+      const dx = (s.b.gx - s.a.gx) - (s.b.gy - s.a.gy); if (Math.abs(dx) > 0.05) s.flip = dx < 0;
     }
-    const A = P[s.from], B = P[s.to], u = Math.max(0, Math.min(1, (t - s.t0) / s.dur)), e = u * u * (3 - 2 * u);
-    const gx = A.gx + (B.gx - A.gx) * e + (s.ox || 0), gy = A.gy + (B.gy - A.gy) * e + (s.oy || 0);
-    const dx = (B.gx - A.gx) - (B.gy - A.gy);   // skærmens vandrette retning i iso
-    if (u > 0 && u < 1 && Math.abs(dx) > 0.05) s.flip = dx < 0;
-    return { gx: gx + Math.sin(t * 5 + i) * 0.03, gy, flip: !!s.flip };
+    const u = Math.max(0, Math.min(1, (t - s.t0) / s.dur)), e = u * u * (3 - 2 * u), gaar = u > 0 && u < 1;
+    const gx = s.a.gx + (s.b.gx - s.a.gx) * e, gy = s.a.gy + (s.b.gy - s.a.gy) * e;
+    /* vralten kun mens den går, et lille nik når den står og spiser */
+    const vral = gaar ? Math.sin(t * 9 + i) * 0.025 : 0;
+    return { gx: gx + vral, gy, flip: !!s.flip, spiser: !gaar && Math.sin(t * 3 + i * 2) > 0.6 };
   }
   function drawMarken(ctx, t, live) {
     setIso('marken');
@@ -1349,6 +1352,10 @@
       case 'fodr': return { omr: flokSted(id)[0], fokus: () => flokPt(id), peg: () => ['giv_mad', 'fodr_' + id, 'flok_tap_' + id] };
       case 'kort': return { peg: () => ['kloever*'] };
       case 'lever': return { peg: () => ['lever_*', 'bestil'] };
+      /* v0.35: de nye opgaver om husene, bærrene og gårdbutikken */
+      case 'byg': case 'lav': { const q = KG.BYG_PLADS[id]; return { omr: q ? q[0] : null, peg: () => ['byg_tap_' + id, 'prod_hent*', 'opskrift_*', 'byg_start'] }; }
+      case 'pluk_busk': return { omr: 'frugthaven', peg: () => ['buskpluk*', 'pluk*'] };
+      case 'butik': return { omr: 'gaarden', peg: () => ['kasse_hent', 'byg_tap_gaardbutik'] };
       default: return null;
     }
   }

@@ -237,7 +237,7 @@
   };
 
   /* ---------- Ottos opgaver ---------- */
-  var REL = { hoest: 1, saa: 1, saelg: 1, pluk: 1, fodr: 1, lever: 1 };
+  var REL = { hoest: 1, saa: 1, saelg: 1, pluk: 1, fodr: 1, lever: 1, lav: 1, pluk_busk: 1, butik: 1 };
   SIM.opgTal = function (st, m) {
     switch (m.type) {
       case 'marker': return SIM.openPlots(st);
@@ -258,18 +258,22 @@
       case 'lever': return st.tael.lever || 0;
       case 'busk': return SIM.buskCount(st);
       case 'buskarter': return SIM.buskArter(st);
+      case 'byg': return st.byg[m.id] && st.byg[m.id].lvl ? 1 : 0;   // v0.35
+      case 'lav': return st.tael['prod_' + m.id] || 0;
+      case 'pluk_busk': return st.tael.pluk_busk || 0;
+      case 'butik': return st.tael.butik_kasse || 0;
       default: return 0;
     }
   };
   SIM.opgNu = function (st) {
-    var o = KG.OPGAVER[st.opg.i]; if (!o) return null;
+    var o = KG.opgave(st.opg.i); if (!o) return null;
     var m = o.maal, n = m.n || 1, v = SIM.opgTal(st, m) - (REL[m.type] ? st.opg.base : 0);
     return { o: o, have: Math.max(0, Math.min(n, v)), n: n, done: v >= n };
   };
   /* hvornår låses en afgrøde op? Finder opgaven, der giver den.
      om: antal opgaver til og med den (1 = det er den, man er i gang med) */
   SIM.opgStart = function (st) {
-    var o = KG.OPGAVER[st.opg.i];
+    var o = KG.opgave(st.opg.i);
     st.opg.base = o && REL[o.maal.type] ? SIM.opgTal(st, o.maal) : 0;
   };
   SIM.opgHent = function (st) {

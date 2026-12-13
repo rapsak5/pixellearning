@@ -3927,5 +3927,325 @@ window.STEMME_KLIP = [
 [
 "kg982.mp3",
 "Du har samlet 100 af 100 kort."
+],
+[
+"kg983.mp3",
+"Høst 10 hvede."
+],
+[
+"kg984.mp3",
+"Så kartofler to gange."
+],
+[
+"kg985.mp3",
+"Tjen 500 mønter."
+],
+[
+"kg986.mp3",
+"Få seks marker."
+],
+[
+"kg987.mp3",
+"Pluk æbler tre gange."
+],
+[
+"kg988.mp3",
+"Få en blomsterstribe mere."
+],
+[
+"kg989.mp3",
+"Afprøv tre forskellige sorter."
+],
+[
+"kg990.mp3",
+"Lever tre bestillinger."
+],
+[
+"kg991.mp3",
+"Så kål."
+],
+[
+"kg992.mp3",
+"Få fire æbletræer."
+],
+[
+"kg993.mp3",
+"Plant en bærbusk."
+],
+[
+"kg994.mp3",
+"Køb et bistade."
+],
+[
+"kg995.mp3",
+"Få otte marker."
+],
+[
+"kg996.mp3",
+"Få to høns."
+],
+[
+"kg997.mp3",
+"Giv hønsene mad to gange."
+],
+[
+"kg998.mp3",
+"Så jordbær."
+],
+[
+"kg999.mp3",
+"Få en ko."
+],
+[
+"kg1000.mp3",
+"Få ti marker."
+],
+[
+"kg1001.mp3",
+"Afprøv otte forskellige sorter."
+],
+[
+"kg1002.mp3",
+"Høst 10 jordbær."
+],
+[
+"kg1003.mp3",
+"Tjen 5000 mønter."
+],
+[
+"kg1004.mp3",
+"Få seks æbletræer."
+],
+[
+"kg1005.mp3",
+"Plant alle fire slags bærbuske."
+],
+[
+"kg1006.mp3",
+"Få tolv marker."
+],
+[
+"kg1007.mp3",
+"Få to køer."
+],
+[
+"kg1008.mp3",
+"Saml otte Vidste du kort."
+],
+[
+"kg1009.mp3",
+"Få fjorten marker."
+],
+[
+"kg1010.mp3",
+"Få otte æbletræer."
+],
+[
+"kg1011.mp3",
+"Få seksten marker."
+],
+[
+"kg1012.mp3",
+"Afprøv alle sorter."
+],
+[
+"kg1013.mp3",
+"Byg møllen."
+],
+[
+"kg1014.mp3",
+"Lav mel i møllen to gange."
+],
+[
+"kg1015.mp3",
+"Høst 20 kartofler."
+],
+[
+"kg1016.mp3",
+"Få tre høns."
+],
+[
+"kg1017.mp3",
+"Saml 15 Vidste du kort."
+],
+[
+"kg1018.mp3",
+"Byg bageriet."
+],
+[
+"kg1019.mp3",
+"Bag brød tre gange."
+],
+[
+"kg1020.mp3",
+"Pluk bær fem gange."
+],
+[
+"kg1021.mp3",
+"Lever fem bestillinger."
+],
+[
+"kg1022.mp3",
+"Få to får."
+],
+[
+"kg1023.mp3",
+"Så tomater tre gange."
+],
+[
+"kg1024.mp3",
+"Byg mosteriet."
+],
+[
+"kg1025.mp3",
+"Lav most to gange."
+],
+[
+"kg1026.mp3",
+"Få to løbeænder."
+],
+[
+"kg1027.mp3",
+"Tjen 10000 mønter."
+],
+[
+"kg1028.mp3",
+"Byg mejeriet."
+],
+[
+"kg1029.mp3",
+"Lav smør eller ost tre gange."
+],
+[
+"kg1030.mp3",
+"Saml 20 Vidste du kort."
+],
+[
+"kg1031.mp3",
+"Få tre køer."
+],
+[
+"kg1032.mp3",
+"Byg gårdbutikken."
+],
+[
+"kg1033.mp3",
+"Tøm kassen i gårdbutikken to gange."
+],
+[
+"kg1034.mp3",
+"Byg syltehuset."
+],
+[
+"kg1035.mp3",
+"Kog syltetøj tre gange."
+],
+[
+"kg1036.mp3",
+"Få en gris."
+],
+[
+"kg1037.mp3",
+"Lever ti bestillinger."
+],
+[
+"kg1038.mp3",
+"Saml 25 Vidste du kort."
+],
+[
+"kg1039.mp3",
+"Byg drivhuset."
+],
+[
+"kg1040.mp3",
+"Dyrk tre gange i drivhuset."
+],
+[
+"kg1041.mp3",
+"Høst 50 hvede."
+],
+[
+"kg1042.mp3",
+"Få otte bærbuske."
+],
+[
+"kg1043.mp3",
+"Bag brød ti gange."
+],
+[
+"kg1044.mp3",
+"Høst 20 gulerødder."
+],
+[
+"kg1045.mp3",
+"Tjen 25000 mønter."
+],
+[
+"kg1046.mp3",
+"Få fire får."
+],
+[
+"kg1047.mp3",
+"Høst 30 hvede."
+],
+[
+"kg1048.mp3",
+"Pluk æbler fem gange."
+],
+[
+"kg1049.mp3",
+"Bag brød fem gange."
+],
+[
+"kg1050.mp3",
+"Giv hønsene mad tre gange."
+],
+[
+"kg1051.mp3",
+"Lav mel tre gange."
+],
+[
+"kg1052.mp3",
+"Det var æbletræets sidste høst."
+],
+[
+"kg1053.mp3",
+"Det er blevet for gammelt og er gået ud."
+],
+[
+"kg1054.mp3",
+"Fæld det, og plant et nyt."
+],
+[
+"kg1055.mp3",
+"Det var buskens sidste høst."
+],
+[
+"kg1056.mp3",
+"Den er blevet for gammel og er gået ud."
+],
+[
+"kg1057.mp3",
+"Grav den op, og plant en ny."
+],
+[
+"kg1058.mp3",
+"Æbletræet er blevet for gammelt og er gået ud."
+],
+[
+"kg1059.mp3",
+"Fæld det, så kan du plante et nyt."
+],
+[
+"kg1060.mp3",
+"Busken er blevet for gammel og er gået ud."
+],
+[
+"kg1061.mp3",
+"Grav den op, så kan du plante en ny."
+],
+[
+"kg1062.mp3",
+"Såsæd, foder og det, du skal bruge til bestillinger og husene, ligger stadig i laden."
 ]
 ];

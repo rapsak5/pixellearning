@@ -1167,3 +1167,85 @@ kg979 Du har samlet 97 af 100 kort.
 kg980 Du har samlet 98 af 100 kort.
 kg981 Du har samlet 99 af 100 kort.
 kg982 Du har samlet 100 af 100 kort.
+
+## v0.35 (13/12): Ottos opgaver og slid
+kg983 Høst 10 hvede.
+kg984 Så kartofler to gange.
+kg985 Tjen 500 mønter.
+kg986 Få seks marker.
+kg987 Pluk æbler tre gange.
+kg988 Få en blomsterstribe mere.
+kg989 Afprøv tre forskellige sorter.
+kg990 Lever tre bestillinger.
+kg991 Så kål.
+kg992 Få fire æbletræer.
+kg993 Plant en bærbusk.
+kg994 Køb et bistade.
+kg995 Få otte marker.
+kg996 Få to høns.
+kg997 Giv hønsene mad to gange.
+kg998 Så jordbær.
+kg999 Få en ko.
+kg1000 Få ti marker.
+kg1001 Afprøv otte forskellige sorter.
+kg1002 Høst 10 jordbær.
+kg1003 Tjen 5000 mønter.
+kg1004 Få seks æbletræer.
+kg1005 Plant alle fire slags bærbuske.
+kg1006 Få tolv marker.
+kg1007 Få to køer.
+kg1008 Saml otte Vidste du kort.
+kg1009 Få fjorten marker.
+kg1010 Få otte æbletræer.
+kg1011 Få seksten marker.
+kg1012 Afprøv alle sorter.
+kg1013 Byg møllen.
+kg1014 Lav mel i møllen to gange.
+kg1015 Høst 20 kartofler.
+kg1016 Få tre høns.
+kg1017 Saml 15 Vidste du kort.
+kg1018 Byg bageriet.
+kg1019 Bag brød tre gange.
+kg1020 Pluk bær fem gange.
+kg1021 Lever fem bestillinger.
+kg1022 Få to får.
+kg1023 Så tomater tre gange.
+kg1024 Byg mosteriet.
+kg1025 Lav most to gange.
+kg1026 Få to løbeænder.
+kg1027 Tjen 10000 mønter.
+kg1028 Byg mejeriet.
+kg1029 Lav smør eller ost tre gange.
+kg1030 Saml 20 Vidste du kort.
+kg1031 Få tre køer.
+kg1032 Byg gårdbutikken.
+kg1033 Tøm kassen i gårdbutikken to gange.
+kg1034 Byg syltehuset.
+kg1035 Kog syltetøj tre gange.
+kg1036 Få en gris.
+kg1037 Lever ti bestillinger.
+kg1038 Saml 25 Vidste du kort.
+kg1039 Byg drivhuset.
+kg1040 Dyrk tre gange i drivhuset.
+kg1041 Høst 50 hvede.
+kg1042 Få otte bærbuske.
+kg1043 Bag brød ti gange.
+kg1044 Høst 20 gulerødder.
+kg1045 Tjen 25000 mønter.
+kg1046 Få fire får.
+kg1047 Høst 30 hvede.
+kg1048 Pluk æbler fem gange.
+kg1049 Bag brød fem gange.
+kg1050 Giv hønsene mad tre gange.
+kg1051 Lav mel tre gange.
+kg1052 Det var æbletræets sidste høst.
+kg1053 Det er blevet for gammelt og er gået ud.
+kg1054 Fæld det, og plant et nyt.
+kg1055 Det var buskens sidste høst.
+kg1056 Den er blevet for gammel og er gået ud.
+kg1057 Grav den op, og plant en ny.
+kg1058 Æbletræet er blevet for gammelt og er gået ud.
+kg1059 Fæld det, så kan du plante et nyt.
+kg1060 Busken er blevet for gammel og er gået ud.
+kg1061 Grav den op, så kan du plante en ny.
+kg1062 Såsæd, foder og det, du skal bruge til bestillinger og husene, ligger stadig i laden.
