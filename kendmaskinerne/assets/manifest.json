@@ -20,6 +20,42 @@
       "runtime": "optimized/01_start/startskaerm.webp"
     },
     {
+      "path": "03_backgrounds/banegaarden.png",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/03_backgrounds/banegaarden.webp"
+    },
+    {
+      "path": "03_backgrounds/bondegaarden.png",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/03_backgrounds/bondegaarden.webp"
+    },
+    {
+      "path": "03_backgrounds/byen.png",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/03_backgrounds/byen.webp"
+    },
+    {
+      "path": "03_backgrounds/byggepladsen.png",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/03_backgrounds/byggepladsen.webp"
+    },
+    {
       "path": "03_backgrounds/havet.png",
       "size_px": [
         1920,
@@ -29,6 +65,24 @@
       "runtime": "optimized/03_backgrounds/havet.webp"
     },
     {
+      "path": "03_backgrounds/havnen.png",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/03_backgrounds/havnen.webp"
+    },
+    {
+      "path": "03_backgrounds/lufthavnen.png",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/03_backgrounds/lufthavnen.webp"
+    },
+    {
       "path": "03_backgrounds/oevelsesterraenet.png",
       "size_px": [
         1920,
@@ -36,6 +90,24 @@
       ],
       "quality": "production_candidate",
       "runtime": "optimized/03_backgrounds/oevelsesterraenet.webp"
+    },
+    {
+      "path": "03_backgrounds/udrykning.png",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/03_backgrounds/udrykning.webp"
+    },
+    {
+      "path": "03_backgrounds/vaerkstedet.png",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/03_backgrounds/vaerkstedet.webp"
     },
     {
       "path": "02_machines/havnen/containerkran_helfigur.png",
@@ -2000,6 +2072,24 @@
       "runtime": "optimized/machines/forsvaret/ubaad_portraet.webp"
     },
     {
+      "path": "02_machines/vaerktoej/boremaskine_helfigur.png",
+      "size_px": [
+        1296,
+        955
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/boremaskine_helfigur.webp"
+    },
+    {
+      "path": "02_machines/vaerktoej/haandsav_helfigur.png",
+      "size_px": [
+        1296,
+        479
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/haandsav_helfigur.webp"
+    },
+    {
       "path": "02_machines/vaerktoej/hammer_helfigur.png",
       "size_px": [
         1280,
@@ -2034,6 +2124,15 @@
       ],
       "quality": "production_candidate",
       "runtime": "optimized/machines/vaerktoej/rundsav_portraet.webp"
+    },
+    {
+      "path": "02_machines/vaerktoej/skruemaskine_helfigur.png",
+      "size_px": [
+        1296,
+        1268
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/skruemaskine_helfigur.webp"
     },
     {
       "path": "02_machines/vaerktoej/skruenoegle_helfigur.png",
@@ -2088,6 +2187,24 @@
       ],
       "quality": "production_candidate",
       "runtime": "optimized/machines/vaerktoej/stiksav_portraet.webp"
+    },
+    {
+      "path": "02_machines/vaerktoej/tang_helfigur.png",
+      "size_px": [
+        1296,
+        533
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/tang_helfigur.webp"
+    },
+    {
+      "path": "02_machines/vaerktoej/tommestok_helfigur.png",
+      "size_px": [
+        1296,
+        602
+      ],
+      "quality": "production_candidate",
+      "runtime": "optimized/machines/vaerktoej/tommestok_helfigur.webp"
     },
     {
       "path": "02_machines/vaerktoej/vaterpas_helfigur.png",

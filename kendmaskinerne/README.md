@@ -47,3 +47,8 @@ Saa snart startskaermen er vist, henter spillet alle aktive maskiner (helfigur, 
 * Kun sidebilleder (helfigur) bruges overalt: valg, Lær-bogen, dagens maskine og niveaukortet. De skrå portrætter bruges ikke længere, og nye portrætter tegnes ikke.
 * Runde ikoner (dagens maskine, niveaukort) viser hele maskinen med `object-fit: contain`, så intet beskæres eller strækkes.
 * Hurtigere tempo: 120 ms (før 300) fra "rigtigt" til næste opgave, 400 ms (før 700) efter "Vidste du det?", 80 ms (før 180) mellem replikker. Mærkerne "rigtigt" og "ikke helt rigtigt" hentes ved start, så de vises med det samme.
+
+## Status 13/12 2026 morgen: alt tegnet
+
+* Alle 121 maskiner har sidebillede (helfigur), og alle ti disketter har en malet finalebaggrund. De sidste fem værktøjer (tang, håndsav, tommestok, boremaskine, skruemaskine) og otte baggrunde er tegnet i Gemini 13/12.
+* Al lyd findes (1282 replikker). Alle test grønne.
