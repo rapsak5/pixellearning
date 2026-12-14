@@ -6,6 +6,40 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.01 (14/12 2026)
+
+Kaspers ønske 14/12 kl. 07.02: forslagene fra genre-researchen (alle undtagen 9, 18 og 19), ti nye afgrøder og træer og en ny forside. Bygget i syv dele (A til G) på hver sin gren og samlet i del H på `kloever-v301`. Den fælles plan står i `V301-PLAN.md`. Detaljerne for del B, C, D og E står i deres egne afsnit længere nede.
+
+* **A Afgrøder:** salat, porrer, agurker, squash, selleri, asparges (flerårig), artiskokker og græskar på Marken, én ny ting pr. niveau fra 7 til 16, to sorter hver. Pære- og kirsebærtræer i Frugthaven. Alle varer har `rigtig` (rigtig tid) og `saeson` (måneder). Så-menuen har to sider. Ti nye Vidste du-kort (`src/data/cards4.js`), tegnet i kode i `src/art/afgroeder.js`.
+* **B Forædling:** prisreglen (`KG.PRISREGEL`), portioner 1, 2, 3 og 5 (`KG.PORTION`) og mestring med tre stjerner (`KG.MESTRING`).
+* **C Materialer og natur:** halm, kvas, sten og træ (`st.mat`), materialer på siloen, udvidelser, portioner og de dyre marker, dyr i trin (`KG.DYR_TRIN`) og fem naturprojekter (`KG.NATUR`).
+* **D Bestillinger:** sedler fra seks modtagere (op til 6), afvis med skraldespanden, ugens grøntkasse og sæsonbonus (`KG.iSaeson`).
+* **E Ingen tab:** ræven skræmmer, rotter tager få stykker, sygt træ dør ikke, plager og vejr venter, når man er væk. Lugning, snegle og insekthotellet med hænderne.
+* **F Ø-mærket:** seks krav (ingen gift, dyr på græs, sædskifte, kløver, eget foder, kompost), tre dages omlægning, kontrollantens besøg og det røde Ø-mærke. Med mærket ganges gårdbutikken, sedlerne og grøntkassen med 1,2 (`KG.oeFaktor`). `src/sim/oemaerke.js`, `src/screens/oemaerke.js`, tre Vidste du-kort.
+* **G Forsiden:** baggrunden dækker skærmen uden at blive strakt (`R.cover`) fra 16:9 til 21:9, V3.01 nederst til højre og en glidende overgang fra indlæsningen. `start_v3.jpg` bruges, når den findes.
+* **H Samling og balance** (forslag 1, 16, 20 og 21):
+  * Delene spiller sammen: de nye afgrøder, pærer, kirsebær og hvide asparges står på modtagernes lister og kan komme på sedlerne og i grøntkassen (før tre blindgyder i `tools/kaeder.cjs`). Hvide asparges kommer på sedlerne, når man har dyrket dem. Sneglene kan sidde på salaten, og Ottos tip siger nu "En snegl på marken!". Ø-mærkets sædskifte tæller med de nye afgrøder.
+  * Priser: salat, porrer, agurker, squash, selleri og græskar er rettet, så del B's regel holder (jo længere tid, jo færre mønter pr. minut). `tools/pristabel.cjs` sorterer efter tid og springer asparges over (flerårig).
+  * Niveauerne går langsommere fra niveau 10 (`KG.NIVEAU_XP`, `KG.NIVEAU_STEP`), og marker fra nr. 24 er dyrere. Se `tools/balance_v301.md`.
+  * Rosenbuen stod foran gårdbutikken. Den står nu mellem stuehuset og butikken.
+  * Marken tegnes hurtigere: græsset og engen gemmes som ét billede, så længe kameraet står stille, de låste marker tegnes som én sti, og billederne skaleres med mellemkvalitet. Målt med færdig tegning: 22 ms før, 14 ms nu (`test_play` måler nu med færdig tegning, før målte den kun JavaScript).
+  * Bogen siger "Du har samlet N kort." uden det samlede tal, som ikke passede til lydfilerne (nu 122 kort, filerne siger 100). Bogen viser stadig "N af 122".
+  * Forhåndsvisning: `node tools/forhaandsvisning.cjs` bygger én HTML-fil med alle scripts, grafikken og skrifterne (cirka 17 MB), der kan åbnes uden server. Lydfilerne er ikke med, så den er stille. `UDEN_GRAFIK=1` giver en lille fil, hvor alt tegnes i kode.
+
+**Balance-robot (forslag 20).** `node tools/bot.cjs dage flittig` (eller `doven`, `glemsom`) spiller 30 dage og bruger alt det nye. `node tools/bot.cjs rapport` laver tabellerne i `tools/balance_v301.md`. Den flittige (hver time) når niveau 10 første dag og 20 efter to uger. Den dovne (3 gange om dagen) og den glemsomme (én gang om dagen) får noget vigtigt nyt inden for 1 til 2 besøg og hober ikke mønter op. Efter cirka 19 dage har den flittige købt alt, og så hober mønterne sig op: der mangler indhold fra niveau 20 og op (fx Søen).
+
+**Tidslag (forslag 1).** Hvert lag (under 3 min, 10 til 30 min, 1 til 2 t, 3 til 6 t) har mindst én afgrøde, ét dyr eller én forædling, og intet tager over 6 timer (`KG.TID_MAX`), heller ikke portioner, byggeri og naturprojekter. Tabellen står i `tools/balance_v301.md`.
+
+**Ingen penge for tid (forslag 16).** Intet i spillet kan købes for rigtige penge. Alt koster mønter, kløverblade eller materialer. "Gør færdig" koster kun kløverblade. Der er ingen tilfældige gaver for penge, ingen tilbud med nedtælling og ingen fordele, der udløber: powerups ligger i kurven, til de bruges, og dagens gave og julegaverne er faste lister. Det eneste, der kan gå forbi, er julekalenderens låge, hvis man ikke kigger ind den dag (Kaspers valg 11/12), og ugens grøntkasse, som skiftes ud efter en uge, men så giver salgsprisen for det, man nåede. Tjekket i `tools/test_v301_samling.cjs`.
+
+**Tid efter baggrunden (forslag 21).** Al tid er tidsstempler (`KG.now()`, `st.last`). Skjules fanen, gemmes spillet med det samme. Bliver den synlig igen, eller vågner telefonen, regnes alt frem fra tidsstemplerne: marker, træer, dyr, huse, gårdbutikken og naturprojekterne er lige så langt, som hvis spillet havde været åbent. Plager, vejr og ræv venter, mens man er væk. På Gården tikker næste billede selv, så beskederne (fx et færdigt hus) ikke forsvinder (`KG.onWake` i `src/main.js`). Over 8 timer tæller kun 8 timers vækst, men intet tager over 6 timer, så alt er klar. Ny `tools/test_v301_baggrund.cjs`.
+
+**Testet:** alle tests er grønne, én ad gangen på grenen `kloever-v301`: `test_sim` 230, `test_flow` 130 (kørt tre gange, grøn hver gang. Tjekket af halvfærdig grafik venter nu op til 5 sek. på at figuren bliver tegnet igen, det var det, der fejlede en enkelt gang), `test_play` 51 (Marken 13,7 ms pr. billede, grænsen er 16), `test_guide` 27, `test_lade` 12, `test_rundvisning` 29, `test_toej` 11, `test_vejr` 14, `test_v026` 10, `test_v028` 8, `test_v029` 15, `test_v030` 44, `test_v032` 10, `test_v033` 10, `test_v034` 12, `test_v035` 6, `test_v036` 17, `test_v301_afgroeder` 84, `test_v301_foraedling` 69, `test_v301_materialer` 87, `test_v301_bestillinger` 74, `test_v301_haender` 59, `test_v301_oemaerke` 73, `test_v301_forside` 112, og de nye `test_v301_samling` 54 (delene sammen, tidslag, ingen penge for tid og robottens mål) og `test_v301_baggrund` 19. Rettet efter sammenfletningen: `test_v301_foraedling` (portionerne koster nu også halm, træ eller sten fra del C), `test_v301_materialer` (gemmet i testen havde erfaring nok til niveau 6 med de nye niveauer), `test_v301_afgroeder` (prisreglen fra del B gælder for de nye afgrøder) og `test_v301_bestillinger` (blindgyderne). Skærmbilleder af Gården, Marken, Frugthaven og Skovkanten i 844x390 og 667x375 med alt låst op er set igennem. Forhåndsvisningen er åbnet i Chrome: forsiden og gården kommer frem uden konsolfejl.
+
+**Ikke testet:** på en rigtig telefon (kun hovedløs Chrome i 844x390 og 667x375), lyden i forhåndsvisningen (er slået fra), og balancen med plager, vejr, ræv og hænder slået til (robotten spiller uden dem). Kløverbladene er ikke ændret: den flittige får cirka 200 om dagen, mest fra blomsterstriberne (se rapporten).
+
+**Nye replikker uden lyd** (sætninger, Isabella skal indtale): A cirka 114, B 13, C 72, D 48, E 51, F 55, G 0, og H 124 ("Din bog. Du har samlet N kort." for N fra 0 til 122 og "En snegl på marken!"). Dertil kommer sætninger, der sættes sammen i koden (fx rigtig tid og priser). Find dem sådan: `node tools/test_stemme.cjs` skriver alle faste replikker uden lydfil (afgrøder, kort, butik, områder, guider og bogen), og de andre tests skriver "Stemme, ingen lydfil til:" nederst med det, spillet faktisk sagde uden lyd. `test_stemme` fejler med vilje, indtil filerne er lavet.
+
 ## V3.01 del C: materialer, kapacitet og naturprojekter (forslag 6, 7 og 8)
 
 Mønterne hobede sig op, og kapacitet kostede kun mønter. Nu kommer der materialer fra gården selv, og de bruges til at bygge større og til natur.
@@ -227,7 +261,7 @@ Kræver `puppeteer-core` og en Chrome (`CHROME=/sti`, standard `/usr/bin/google-
 ## Ikke bygget endnu
 
 * Lydfiler med Isabella til de nye replikker i v0.11 og v0.12 (laden, husene, værkstedet, de nye dyr). De er stille, indtil filerne er lavet.
-* Robotten i `tools/bot.cjs` bruger endnu ikke laden og husene, så balancen for forædling er kun regnet, ikke spillet igennem.
+* Robotten i `tools/bot.cjs` spiller nu 30 dage med husene, portionerne, sedlerne og grøntkassen (V3.01), men uden plager, vejr, ræv og hænder.
 * Lydfiler med Isabella til de nye replikker i v0.4 (opgaver, trin 7, Frugthaven, Skovkanten, gaver). De er stille, indtil filerne er lavet. `tools/test_stemme.cjs` viser, hvilke der mangler.
 * Server: ingen fælles tæller og ingen topscorer.
 * Søen. Vinmarken i Frugthaven er kun pynt.
@@ -235,7 +269,7 @@ Kræver `puppeteer-core` og en Chrome (`CHROME=/sti`, standard `/usr/bin/google-
 * Zoom er kun testet med mus, hjul og simulerede fingre i hovedløs Chrome, ikke på en rigtig telefon.
 * Julekalender. Juleudgaven giver kun sne, nissehue og julebaggrunde.
 * Betaling. Butikken tager kun mønter og kløverblade. Powerups er det oplagte at sælge senere.
-* Når alt er købt, hober mønterne sig op. Der mangler noget at bruge dem på (Søen, pynt).
+* Når alt er købt, hober mønterne sig op. Der mangler noget at bruge dem på (Søen, pynt). Robotten viser, at den flittige når dertil efter cirka 19 dage (`tools/balance_v301.md`).
 
 ## Oplæsning med Isabella
 

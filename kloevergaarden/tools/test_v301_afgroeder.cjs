@@ -25,7 +25,8 @@ check('forskellige tidslag: salat kort, selleri og græskar lange', C.salat.tid 
 /* priser: en høst skal give mere, jo længere den tager, men lidt mindre pr. minut (som de gamle) */
 const felt = KG.CROP_ORDER.filter((id) => id !== 'kloever' && id !== 'korn').map((id) => ({ id, min: C[id].tid / 60, R: C[id].pris * C[id].udbytte })).sort((a, b) => a.min - b.min);
 const prMin = felt.map((f) => f.R / f.min);
-check('alle nye afgrøder giver mellem 0,6 og 1,1 mønt pr. minut (de gamle giver 0,7 til 0,9)', NYE.filter((id) => !C[id].flerAar).every((id) => { const x = C[id].pris * C[id].udbytte / (C[id].tid / 60); return x >= 0.6 && x <= 1.1; }), felt.map((f, i) => f.id + ' ' + prMin[i].toFixed(2)).join(', '));
+/* V3.01 del H: del B's prisregel bestemmer nu: jo længere tid, jo færre mønter pr. minut (salat på 25 min giver 1,44, mere end kartofler) */
+check('alle nye afgrøder giver mellem 0,6 og 1,5 mønt pr. minut, og mindre pr. minut, jo længere de tager', NYE.filter((id) => !C[id].flerAar).every((id) => { const x = C[id].pris * C[id].udbytte / (C[id].tid / 60); return x >= 0.6 && x <= 1.5; }) && felt.filter((f) => !C[f.id].flerAar).every((f, i, a) => !i || f.R / f.min <= a[i - 1].R / a[i - 1].min), felt.map((f, i) => f.id + ' ' + prMin[i].toFixed(2)).join(', '));
 check('en lang afgrøde giver mere pr. høst end en kort (græskar mere end salat, selleri mere end porre)', C.graeskar.pris * C.graeskar.udbytte > C.selleri.pris * 3 && C.selleri.pris * C.selleri.udbytte > C.porre.pris * C.porre.udbytte && C.porre.pris * C.porre.udbytte > C.salat.pris * C.salat.udbytte);
 check('frøene koster mindre end en høst', NYE.every((id) => C[id].froe < C[id].pris * C[id].udbytte * (C[id].flerAar ? 4 : 1)));
 check('priserne følger PRIS_FAKTOR (de gamle priser findes i PRIS_FOER)', NYE.every((id) => KG.PRIS_FOER[id] && C[id].pris === Math.round(KG.PRIS_FOER[id] * KG.PRIS_FAKTOR)));
