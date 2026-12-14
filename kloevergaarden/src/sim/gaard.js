@@ -267,11 +267,11 @@
   SIM.HYLDE = 5;
   SIM.hylder = function (st, now) { var L = SIM.bygLvl(st, 'gaardbutik', now); return L ? KG.BYG.gaardbutik.lvl[L - 1].hylder : 0; };
   SIM.butikTid = function (vare) { return 600 + KG.CROPS[vare].pris * 8; };
-  SIM.butikPris = function (vare) { return Math.round(KG.CROPS[vare].pris * 1.5); };
+  SIM.butikPris = function (vare, st) { return Math.round(KG.CROPS[vare].pris * 1.5 * (st && KG.oeFaktor ? KG.oeFaktor(st) : 1)); };   // V3.01: Ø-mærket (del F) giver 1,2
   SIM.butikTjek = function (st, now) {
     var B = st.butik, solgt = 0;
     B.hylder.forEach(function (h) {
-      while (h.vare && h.n > 0 && h.next && now >= h.next) { h.n--; B.kasse += SIM.butikPris(h.vare); B.solgt++; solgt++; h.next += SIM.butikTid(h.vare) * 1000; }
+      while (h.vare && h.n > 0 && h.next && now >= h.next) { h.n--; B.kasse += SIM.butikPris(h.vare, st); B.solgt++; solgt++; h.next += SIM.butikTid(h.vare) * 1000; }
       if (h.vare && h.n <= 0) { h.vare = null; h.n = 0; h.next = 0; }
     });
     return solgt;

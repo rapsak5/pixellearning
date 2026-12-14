@@ -1214,6 +1214,7 @@
       else if (KG.MIDLER.some((id) => { const v = SIM.bygView(st, id, now); return !v.laast && v.naeste && SIM.afford(st, v.naeste.pris); })) bobbel(ctx, c[0], c[1] - 70 * K - 20 + Math.sin(t * 3.2) * 5, { icon: 'hammer', gold: true }, () => G.tapByg('vaerksted'), 'vaerk_plus'); }
     bygUI(ctx, t, 'gaarden');
     { const c = ISO.iso(GD.soe[0] + GD.soe[2] / 2, GD.soe[1] + GD.soe[3] / 2), w = GD.soe[2] * ISO.tw * 0.8; KG.Z(c[0] - w / 2, c[1] - w / 4, w, w / 2, () => { G.rap = 1.2; KG.sfx.tap(); KG.say('Rap rap! Ænderne svømmer i den lille sø.'); }, 'soe'); }
+    if (KG.OE_UI) KG.OE_UI.gaard(ctx, t);   // V3.01 del F: Ø-skiltet på laden og mærket på gårdbutikken
   }
 
   G.gammeltHegn = typeof location !== 'undefined' && /[?&]hegn=gammelt/.test(location.search);
@@ -1442,6 +1443,7 @@
         else if (e.type === 'raev_afvaerget') { KG.sfx.rigtigt(); KG.say(KG.RAEV_TXT.hund); FX.fly('kloeverblad', KG.LW / 2, 160, e.blade, e.blade); G.raevFlugt = { t0: KG.time, dur: 3.2, maal: e.maal, hund: true }; G.dirty = 6; KG.save(); }
         else if (e.type === 'raev_tog') { const D = KG.DYR[e.maal]; KG.sfx.laast(); KG.say('Øv. Ræven nåede ' + (e.maal === 'loebeaender' ? 'løbeænderne' : 'hønsene') + ' og tog ' + (e.n === 1 ? D.en : e.n + ' ' + D.navn.toLowerCase()) + '. Du kan købe nye i ' + (e.maal === 'loebeaender' ? 'folden' : 'hønsehuset') + '. En gårdhund kan holde vagt næste gang.'); G.raevFlugt = { t0: KG.time, dur: 3, maal: e.maal, hund: false, bytte: true }; G.dirty = 6; KG.save(); }
         else if (e.type === 'raev_gik') { G.raevFlugt = { t0: KG.time, dur: 2.4, maal: e.maal, hund: false }; }
+        else if (KG.OE_UI && /^oe_/.test(e.type)) KG.OE_UI.ev(e);   // V3.01 del F: Ø-mærket
         else if (e.type === 'bygget') { const B = KG.BYG[e.id]; KG.sfx.koeb(); if (!KG.top()) KG.say(B.bestemt + (B.flertal ? ' er færdige.' : ' er færdig.')); KG.save(); } }
       FX.update(dt);
       st.plots.forEach((p, i) => { if (G.soil[i] == null) G.soil[i] = p.soil; G.soil[i] += (p.soil - G.soil[i]) * Math.min(1, dt * 2.2); });
