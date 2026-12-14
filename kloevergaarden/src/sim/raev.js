@@ -6,8 +6,11 @@
 
    Har man en gårdhund, står hunden vagt og jager ræven væk med
    det samme (1 kløverblad). Uden hund: tryk på ræven for at jage
-   den (1 til 3 tryk efter niveau, 1 kløverblad). Når uret er nede,
-   tager ræven 1 dyr (2 fra niveau 10). Dyrene kan købes igen.
+   den (1 til 3 tryk efter niveau, 1 kløverblad). V3.01 (ingen tab,
+   man ikke kan rette): når uret er nede, skræmmer ræven dyrene.
+   De gemmer sig og giver intet i én runde (høns lægger ikke æg,
+   ænder går ikke på marken), og så kommer de frem igen. Intet dyr
+   forsvinder.
 
    Ikke i øvebanen og ikke på niveau 1. Venter, mens en plage eller
    vejr er i gang. Uret tæller kun, mens man spiller (som vejret):
@@ -25,20 +28,29 @@
     varer: [60, 90],      // så lang tid har man til at jage den (sekunder spil)
     vaek: 60,             // en pause over 60 sek. tæller som væk (uret står stille)
     blad: 1,              // kløverblade, når ræven bliver jaget væk
-    tab2: 10              // fra dette niveau tager ræven 2 dyr
+    gem: 150              // så mange sekunder gemmer dyrene sig, når ræven har skræmt dem (én runde)
   };
   KG.RAEV_MAAL = ['hoens', 'loebeaender'];
   KG.RAEV_TXT = {
     kommer: 'Ræven kommer! Den lister ind fra Skovkanten mod dyrene. Tryk på ræven for at jage den væk.',
     hund: 'Ræven kom, men gårdhunden stod vagt og jagede den væk. Du får et kløverblad.',
     jaget: 'Væk med dig, ræv! Du jagede ræven tilbage i skoven. Du får et kløverblad.',
-    fakta: 'Ræven tager gerne høns og ænder, mest i skumringen og om natten. En gårdhund kan holde vagt.'
+    skraemt: 'Ræven skræmte dyrene. De gemmer sig lidt og kommer snart frem igen. En gårdhund kan holde vagt næste gang.',
+    frem: 'Dyrene er kommet frem igen.',
+    fakta: 'Ræven tager gerne høns og ænder, mest i skumringen og om natten. En gårdhund kan holde vagt. Ræven skræmmer dyrene, og de gemmer sig, til faren er ovre.'
   };
 
   SIM.raevAktiv = function (st) { return st.raev && st.raev.maal ? st.raev : null; };
-  /* hvor mange tryk skal der til, og hvor mange dyr tager ræven */
+  /* hvor mange tryk skal der til for at jage ræven */
   SIM.raevBehov = function (st) { var n = st.niveau || 1; return n >= 12 ? 3 : n >= 6 ? 2 : 1; };
-  SIM.raevTab = function (st) { return (st.niveau || 1) >= KG.RAEV_R.tab2 ? 2 : 1; };
+  /* er flokken skræmt og gemt lige nu? (tidsstempel, så det virker, uanset om man spiller) */
+  SIM.raevGemt = function (st, id, now) {
+    var f = st.dyr && st.dyr[id]; if (!f || !f.gemtTil) return false;
+    if (now == null) now = st.last;
+    /* uret stillet tilbage: aldrig længere end én runde */
+    return now < f.gemtTil && f.gemtTil - now <= KG.RAEV_R.gem * 1000;
+  };
+  SIM.raevGemtLeft = function (st, id, now) { return SIM.raevGemt(st, id, now) ? st.dyr[id].gemtTil - now : 0; };
   /* hvilke flokke kan ræven gå efter */
   SIM.raevMaal = function (st) { return KG.RAEV_MAAL.filter(function (d) { return st.dyr[d] && st.dyr[d].n > 0; }); };
   var naeste = function (st) { var R = KG.RAEV_R; return (R.hver + (SIM.rand(st) * 2 - 1) * R.hverSpred) * 1000; };
@@ -54,21 +66,28 @@
       return { type: 'raev_afvaerget', maal: maal, blade: KG.RAEV_R.blad };
     }
     var R = KG.RAEV_R, tot = Math.round(R.varer[0] + (R.varer[1] - R.varer[0]) * SIM.rand(st)) * 1000;
-    st.raev = { maal: maal, left: tot, tot: tot, tryk: 0, behov: SIM.raevBehov(st), tab: SIM.raevTab(st) };
+    st.raev = { maal: maal, left: tot, tot: tot, tryk: 0, behov: SIM.raevBehov(st) };
     return { type: 'raev_kommer', maal: maal };
   }
-  function tager(st) {
-    var r = st.raev, f = st.dyr[r.maal], n = Math.min(r.tab, f ? f.n : 0);
-    if (f) { f.n -= n; if (!f.n) { f.readyAt = 0; f.fedAt = 0; } }
+  /* uret er nede: dyrene bliver skræmt og gemmer sig én runde. Intet forsvinder */
+  function skraemmer(st, now) {
+    var r = st.raev, f = st.dyr[r.maal], gem = KG.RAEV_R.gem * 1000;
+    if (f && f.n) {
+      f.gemtTil = now + gem;
+      /* det, der var på vej, bliver først klar efter runden */
+      if (f.readyAt) f.readyAt = Math.max(f.readyAt, now) + gem;
+    }
     st.raev = null; st.raevNext = naeste(st);
-    st.stat.raevTog = (st.stat.raevTog || 0) + n;
-    return { type: 'raev_tog', maal: r.maal, n: n };
+    st.stat.raevSkraemt = (st.stat.raevSkraemt || 0) + 1;
+    return { type: 'raev_skraemt', maal: r.maal, n: f ? f.n : 0, gem: gem };
   }
 
   /* kaldes fra SIM.tick. gap er tiden siden sidste tick */
   SIM.raevTick = function (st, now, gap) {
     if (SIM.inTut(st) || st.niveau < KG.RAEV_R.niveau) return [];
     var R = KG.RAEV_R, ev = [], spiller = gap >= 0 && gap <= R.vaek * 1000;
+    /* dyrene, der har gemt sig, kommer frem igen */
+    ['hoens', 'loebeaender'].forEach(function (d) { var f = st.dyr[d]; if (f && f.gemtTil && now >= f.gemtTil) { f.gemtTil = 0; ev.push({ type: 'raev_frem', maal: d }); } });
     if (st.raevNext == null) st.raevNext = R.foerste * 1000;
     var r = SIM.raevAktiv(st);
     if (r) {
@@ -80,7 +99,7 @@
       }
       if (!st.dyr[r.maal] || !st.dyr[r.maal].n) { st.raev = null; st.raevNext = naeste(st); ev.push({ type: 'raev_gik', maal: r.maal }); return ev; }
       r.left -= gap;
-      if (r.left <= 0) ev.push(tager(st));
+      if (r.left <= 0) ev.push(skraemmer(st, now));
       return ev;
     }
     if (!spiller || st.raevFra === false || KG.RAEV_FRA || (typeof window !== 'undefined' && window.KG_RAEV === false)) return ev;

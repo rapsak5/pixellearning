@@ -335,7 +335,7 @@
     const L = {
       name: 'traeinfo',
       enter() { const st = KG.st, v = SIM.treeView(st, st.trees[slot], KG.now());
-        KG.say(v.udtjent ? 'Æbletræet er blevet for gammelt og er gået ud. Fæld det, så kan du plante et nyt.' : v.doed ? 'Æbletræet er dødt af kræft. Fæld det, så kan du plante et nyt.' : v.syg ? 'Æbletræet har kræft. Beskær de syge grene, før æblerne er modne, ellers dør træet.' : v.gammel ? 'Æbletræet er blevet gammelt og giver færre æbler. Du kan fælde det og plante et nyt.' : v.gen ? 'Æblerne vokser.' : 'Træet vokser. Det giver æbler, når det er stort.'); },
+        KG.say(v.udtjent ? 'Æbletræet er blevet for gammelt og er gået ud. Fæld det, så kan du plante et nyt.' : v.doed ? 'Æbletræet er dødt af kræft. Fæld det, så kan du plante et nyt.' : v.syg ? 'Æbletræet har kræft. Det giver kun halvt så mange æbler, til du beskærer de syge grene.' : v.gammel ? 'Æbletræet er blevet gammelt og giver færre æbler. Du kan fælde det og plante et nyt.' : v.gen ? 'Æblerne vokser.' : 'Træet vokser. Det giver æbler, når det er stort.'); },
       draw(ctx, t) {
         const st = KG.st, tr = st.trees[slot], now = KG.now(), v = SIM.treeView(st, tr, now), s = KG.slideIn(L, t);
         if (!tr.sort || v.ready) { KG.close(L); return; }
@@ -362,7 +362,7 @@
           const kp = { moenter: KG.REGLER.kraeft.beskaer };
           KG.pillBtn(ctx, px + 360, py + 360, 420, 110, 'Beskær', () => { const r = KG.G.beskaer(slot); if (r.ok) KG.close(L); }, 'beskaer', { art: { name: 'icon', params: { kind: 'harvest' } }, disabled: !SIM.afford(st, kp) });
           KG.price(ctx, px + 820, py + 415, kp, 40, { anchor: 'left' });
-          KG.lines(ctx, px + pw / 2 + 120, py + ph - 70, 'Kræft. Beskær, før æblerne er modne, ellers dør træet', 32, pw - 300, { fill: COL.red, weight: 600 });
+          KG.lines(ctx, px + pw / 2 + 120, py + ph - 70, 'Kræft. Træet giver halvt, til du beskærer', 32, pw - 300, { fill: COL.red, weight: 600 });
           ctx.globalAlpha = 1; return;
         }
         if (v.gammel) KG.pillBtn(ctx, px + pw - 330, py + ph - 150, 260, 90, 'Fæld', () => { KG.G.faeld(slot); KG.close(L); }, 'faeld', { art: { name: 'icon', params: { kind: 'hammer' } }, gold: false });

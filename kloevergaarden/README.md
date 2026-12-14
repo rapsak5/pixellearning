@@ -6,6 +6,22 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.01 del E (14/12): ingen tab, man ikke kan rette, og fyldopgaver med hænderne
+
+Forslag 14 og 15 fra genre-researchen. Hay Days vigtigste valg er, at intet dør, og at der ikke er straf for at være væk. Læringen er den samme (hund, kat, hegn, beskæring, kuren mod plagen).
+
+* **Ræven skræmmer, den tager ikke** (`src/sim/raev.js`, `KG.RAEV_R.gem` 150 sek.): når uret er nede, gemmer høns eller løbeænder sig i én runde (`f.gemtTil`, et tidsstempel). Hønsene lægger ikke æg (det, der var på vej, bliver først klart efter runden), og de kan ikke fodres. Ænderne er væk fra marken. Så kommer de frem igen, og intet dyr forsvinder. Hund og tryk på ræven virker som før. `SIM.raevGemt`, `flokView(...).gemt`, boble "Gemmer sig" over folden.
+* **Rotter og mus** (`KG.ROTTE_STK` 2, 3, 4 stk. efter styrke): højst nogle få stykker af én vare, den de har mest af, aldrig en andel af lageret.
+* **Sygt træ** (`SIM.treeTjek`, `treeView`): giver halv høst, til det beskæres, men dør ikke af sygdom. Et træ med modne æbler kan plukkes, selv om det er sygt. Alder gælder stadig (v0.34: træet går ud efter sidste høst).
+* **Plager og vejr, kun mens man spiller:** plagens ur står nu stille, når man er væk (før blev høsten tabt). Uden kur giver de ramte steder halv høst, og kun den ene høst (`KG.PLAGE_R.tab` 0,5, før en tiendedel). Vejr, ræv, bladlus, ukrudt og snegle venter alle, når man har været væk mere end 60 sek. (`gap` mellem to ticks, tid som tidsstempler i `st.last`). Vejr og plager varsler altid først og giver tid til at gøre noget.
+* **Fyldopgaver med hænderne** (`src/sim/haender.js`, `src/screens/haender.js`, `st.haender`, `KG.HAENDER_R`): fra niveau 2, aldrig i øvebanen, aldrig straf.
+  * *Lugning:* ukrudt (mælkebøtte, skvalderkål, tegnet i kode) kommer på en voksende mark hvert 70. til 110. sekund (højst 3). Tryk, så trækkes det op og flyver til kompostbunken: 1 gødning, og hver tredje gang 5 mønter. Forsvinder uden straf, når marken er høstet. Otto: økologer luger i stedet for at sprøjte.
+  * *Snegle:* en snegl på kål eller salat hvert 110. til 170. sekund (højst 2). Tryk, så samles den. Løbeænder får den (4 mønter), ellers kommer den i en spand (2 mønter). Er der en sneglesplage, bygger det ovenpå: hver ramt mark får 2 snegle, og er de samlet, er marken klaret (`pl.fix`). Når alle er klaret, er plagen løst. Køb af løbeænder virker stadig.
+  * *Insekthotellet:* en gang om dagen (første gang en time efter købet) kommer en boble over hotellet. Tryk viser gæsterne (vilde bier, mariehøns og et guldøje) og giver et kløverblad. Gæsterne har faktalinjer, som Otto læser op, når man trykker på dem.
+* `?haender=1` eller `#haender` sender ukrudt og en snegl med det samme (`SIM.haenderNu`). `KG.HAENDER_FRA` og `window.KG_HAENDER = false` slår dem fra (testlib gør det som standard, som for vejr og ræv).
+* **Gem:** `st.haender` og `dyr[x].gemtTil` har standardværdier i gamle gem. Versionsnummeret i `state.js` er ikke hævet.
+* **Test:** ny `tools/test_v301_haender.cjs` (59 tjek). `test_sim` (plage tabt ved fravær og sygt træ er rettet), `test_v030` (ræven skræmmer, rotter få stykker) og `test_vejr` er tilpasset og grønne.
+
 ## v0.31b (13/12 formiddag): de 12 billeder fra Gemini
 
 Tegnet i Gemini-chatten "Drivhus til Kløvergården" (https://gemini.google.com/app/7d53f174edea0446), hentet med canvas-download, fritlagt (flood fill fra kanten) og bygget med `tools/grafik/byg.py`: `hus_drivhus`, `hus_drivhus_ruin`, `hus_syltehus`, `hus_syltehus_ruin`, `hus_gaardbutik`, `hus_gaardbutik_ruin`, `hegn_bjaelke`, `vare_bacon` og de fire syltetøjsglas. Drivhus, syltehus og gårdbutik står i `HUS` i `src/art/dybde.js`, varerne i `IT`. Hegnet bruger `hegn_bjaelke` (tegningen `hegnbj`, ét stykke pr. flise, anker i venstre stolpes fod), og uden filen tegnes rafterne fra v0.29b i kode. Alle tests grønne.
