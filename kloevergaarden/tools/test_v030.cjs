@@ -19,7 +19,7 @@ const B = require('./bot.cjs');
   gl.dyr.hoens.n = 4; gl.dyr.loebeaender.n = 3; gl.omraader.frugthaven = true;
   const page = await T.newPage('?jul=0&grafik=1', { save: gl });
   check('gem fra v0.28 indlæses', await G(page, "!!st && st.navn === 'Ida' && st.blade === 200 && st.dyr.hoens.n === 4"));
-  check('version 0.36', await G(page, "window.KG.VERSION === '0.36'"));
+  check('version 3.01', await G(page, "window.KG.VERSION === '3.01'"));
   check('gamle gem får farve og ræv sat til standard', await G(page, "st.farve && st.farve.hus === '' && st.farve.lade === '' && st.raev === null"));
   await tap(page, 'spil'); await waitScr(page, 'gaard'); await T.settle(page);
   await page.evaluate(() => { window.KG_PLAGER = false; window.KG_VEJR = false; window.KG_RAEV = false; window.KG.G.tips = []; window.KG.G.tipNu = null; });
