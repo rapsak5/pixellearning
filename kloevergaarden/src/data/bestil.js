@@ -19,24 +19,25 @@
   /* hvem sender sedlerne. farve er baggrunden i portrættet. siger læses op, når man trykker på modtageren */
   KG.MODTAGERE = {
     skole: { id: 'skole', navn: 'Skolekøkkenet', farve: '#cfe6f7',
-      varer: ['kartoffel', 'gulerod', 'loeg', 'kaal', 'tomat', 'aeble', 'maelk', 'broed'],
+      varer: ['kartoffel', 'gulerod', 'loeg', 'kaal', 'tomat', 'aeble', 'maelk', 'broed', 'salat', 'porre', 'squash', 'graeskar', 'paere'],
       siger: 'Skolekøkkenet laver mad til børnene på skolen. Det vil gerne have grøntsager, frugt og mælk.' },
     bager: { id: 'bager', navn: 'Bageren', farve: '#ffe3a8',
-      varer: ['mel', 'aeg', 'smoer', 'maelk', 'honning', 'spelt', 'korn', 'aeble', 'hindbaer'],
+      varer: ['mel', 'aeg', 'smoer', 'maelk', 'honning', 'spelt', 'korn', 'aeble', 'hindbaer', 'kirsebaer'],
       siger: 'Bageren i byen bager brød og kager. Han vil gerne have mel, æg, smør og honning.' },
     nabo: { id: 'nabo', navn: 'Naboen', farve: '#d6efc0',
-      varer: ['kloever', 'aeg', 'kartoffel', 'gulerod', 'jordbaer', 'stikkelsbaer', 'aeble', 'uld', 'honning'],
+      varer: ['kloever', 'aeg', 'kartoffel', 'gulerod', 'jordbaer', 'stikkelsbaer', 'aeble', 'uld', 'honning', 'salat', 'kirsebaer'],
       siger: 'Naboen har kaniner, der elsker kløver. Hun vil også gerne have æg, kartofler og bær.' },
     plejehjem: { id: 'plejehjem', navn: 'Plejehjemmet', farve: '#e6dcf5',
-      varer: ['broed', 'most', 'smoer', 'kartoffel', 'ribs', 'solbaer', 'stikkelsbaer', 'ribsgele', 'syltetoej_solbaer', 'syltetoej_jordbaer', 'honningkage'],
+      varer: ['broed', 'most', 'smoer', 'kartoffel', 'ribs', 'solbaer', 'stikkelsbaer', 'ribsgele', 'syltetoej_solbaer', 'syltetoej_jordbaer', 'honningkage', 'asparges', 'asparges_hvid', 'selleri', 'porre', 'paere'],
       siger: 'Plejehjemmet. De gamle vil gerne have brød, most og syltetøj.' },
     boernehave: { id: 'boernehave', navn: 'Børnehaven', farve: '#ffd9e2',
-      varer: ['aeble', 'gulerod', 'tomat', 'jordbaer', 'hindbaer', 'ribs', 'maelk', 'most', 'broed'],
+      varer: ['aeble', 'gulerod', 'tomat', 'jordbaer', 'hindbaer', 'ribs', 'maelk', 'most', 'broed', 'agurk', 'paere', 'kirsebaer'],
       siger: 'Børnehaven vil gerne have æbler, gulerødder og bær til børnenes frugt.' },
     koebmand: { id: 'koebmand', navn: 'Købmanden', farve: '#fff0c8',
-      varer: ['ost', 'bacon', 'smoer', 'aeg', 'uld', 'most', 'mel', 'loeg', 'kaal', 'honning', 'honningkage', 'syltetoej_hindbaer', 'syltetoej_jordbaer'],
+      varer: ['ost', 'bacon', 'smoer', 'aeg', 'uld', 'most', 'mel', 'loeg', 'kaal', 'honning', 'honningkage', 'syltetoej_hindbaer', 'syltetoej_jordbaer', 'artiskok', 'asparges', 'asparges_hvid', 'selleri', 'agurk', 'graeskar'],
       siger: 'Købmanden sælger varer fra gårdene. Han vil gerne have ost, bacon, æg og uld.' }
   };
+  /* V3.01 (del H): de nye afgrøder og frugter fra del A står også på modtagernes lister, så de kan komme på sedlerne */
   KG.MODTAGER_ORDER = ['skole', 'bager', 'nabo', 'plejehjem', 'boernehave', 'koebmand'];
 
   KG.BESTIL = {
@@ -66,7 +67,7 @@
     xp: { rum: 2, fyldt: 10, prRum: 2 },
     delvis: 1,               // ikke fyldt til tiden: det, man nåede, giver salgsprisen. Ingen tab
     /* grøntsager, frugt, bær og æg. Nye afgrøder på marken og nye bærbuske kommer med af sig selv */
-    varer: ['kartoffel', 'gulerod', 'loeg', 'kaal', 'tomat', 'jordbaer', 'aeble', 'ribs', 'solbaer', 'stikkelsbaer', 'hindbaer', 'aeg'],
+    varer: ['kartoffel', 'gulerod', 'loeg', 'kaal', 'tomat', 'jordbaer', 'aeble', 'ribs', 'solbaer', 'stikkelsbaer', 'hindbaer', 'aeg', 'paere', 'kirsebaer', 'asparges_hvid'],
     ikke: ['kloever', 'korn', 'blomst']
   };
 

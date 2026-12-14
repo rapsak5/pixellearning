@@ -186,7 +186,7 @@ console.log('--- naturprojekter ---');
   const now = Date.now();
   const dd = new Date(), dagKey = String(dd.getFullYear() * 10000 + (dd.getMonth() + 1) * 100 + dd.getDate());
   const gl = B.fresh(now);
-  Object.assign(gl, { navn: 'Ida', gaard: 'Solgården', figur: true, moenter: 20000, blade: 60, tut: 8, xp: 600, last: now, dag: { sidst: dagKey, stribe: 1 }, sete: { guide_lade: 1, guide_vaerk: 1, lade_traek: 1 } });
+  Object.assign(gl, { navn: 'Ida', gaard: 'Solgården', figur: true, moenter: 20000, blade: 60, tut: 8, xp: 500, last: now, dag: { sidst: dagKey, stribe: 1 }, sete: { guide_lade: 1, guide_vaerk: 1, lade_traek: 1 } });
   gl.mat = { halm: 1, kvas: 6, sten: 3, trae: 1 }; gl.omraader.frugthaven = true; gl.dyr.hoens.n = 6;
   gl.plots.forEach((p, i) => { p.open = i < 6; }); gl.matx.sten = [1];
   delete gl.natur.vandhul;   // et halvt gem: det manglende projekt skal komme igen

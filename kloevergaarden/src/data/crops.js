@@ -64,23 +64,25 @@
     /* V3.01 del A (Kaspers ønske 14/12): otte nye afgrøder på marken. Tider og priser følger de gamle:
        en lang afgrøde giver mere pr. høst, men lidt mindre pr. minut. celle: hvor stor en plante er på marken
        (artiskok og græskar fylder meget, så der står kun fire planter på en mark). flerAar: plantes én gang og høstes
-       igen og igen (igen = sekunder mellem høsterne, hoester = så mange høster, før bedet er gammelt) */
-    salat:     { id: 'salat',     navn: 'Salat',     tid: 600,   oeve: 5, froe: 8,   saeg: 1, koebX: 1, udbytte: 4, pris: 10, sted: 'mark', lus: 0.3, siger: 'Salat. Den gror hurtigt.',
+       igen og igen (igen = sekunder mellem høsterne, hoester = så mange høster, før bedet er gammelt).
+       V3.01 del H: salat, porrer, agurker, squash, selleri og græskar har fået lidt andre priser, så reglen fra del B holder:
+       jo længere en afgrøde tager, jo færre mønter pr. minut (node tools/pristabel.cjs) */
+    salat:     { id: 'salat',     navn: 'Salat',     tid: 600,   oeve: 5, froe: 8,   saeg: 1, koebX: 1, udbytte: 4, pris: 15, sted: 'mark', lus: 0.3, siger: 'Salat. Den gror hurtigt.',
       info: 'Salat gror hurtigt og spises frisk. Snegle elsker salat, så løbeænder er en god hjælp.' },
-    porre:     { id: 'porre',     navn: 'Porrer',    tid: 8100,  oeve: 7, froe: 40,  saeg: 1, koebX: 1, udbytte: 5, pris: 40, sted: 'mark', siger: 'Porrer. De er i familie med løget.',
+    porre:     { id: 'porre',     navn: 'Porrer',    tid: 8100,  oeve: 7, froe: 40,  saeg: 1, koebX: 1, udbytte: 5, pris: 48, sted: 'mark', siger: 'Porrer. De er i familie med løget.',
       info: 'Porren er i familie med løget. Man spiser den hvide stilk og lidt af de grønne blade.' },
-    agurk:     { id: 'agurk',     navn: 'Agurker',   tid: 9900,  oeve: 7, froe: 45,  saeg: 1, koebX: 1, udbytte: 6, pris: 40, sted: 'mark', siger: 'Agurker. De elsker varme og vand.',
+    agurk:     { id: 'agurk',     navn: 'Agurker',   tid: 9900,  oeve: 7, froe: 45,  saeg: 1, koebX: 1, udbytte: 6, pris: 45, sted: 'mark', siger: 'Agurker. De elsker varme og vand.',
       info: 'Agurker klatrer op ad snore. De elsker varme og vand. I drivhuset giver de mange flere.' },
-    squash:    { id: 'squash',    navn: 'Squash',    tid: 4500,  oeve: 6, froe: 25,  saeg: 1, koebX: 1, udbytte: 5, pris: 25, sted: 'mark', bestoev: true, siger: 'Squash. Bierne hjælper de store, gule blomster.',
+    squash:    { id: 'squash',    navn: 'Squash',    tid: 4500,  oeve: 6, froe: 25,  saeg: 1, koebX: 1, udbytte: 5, pris: 33, sted: 'mark', bestoev: true, siger: 'Squash. Bierne hjælper de store, gule blomster.',
       info: 'Squash har store, gule blomster. Bierne flytter blomsterstøvet, og så vokser squashen.' },
-    selleri:   { id: 'selleri',   navn: 'Selleri',   tid: 18900, oeve: 8, froe: 75,  saeg: 1, koebX: 1, udbytte: 4, pris: 95, sted: 'mark', siger: 'Selleri. Den skal have god tid.',
+    selleri:   { id: 'selleri',   navn: 'Selleri',   tid: 18900, oeve: 8, froe: 75,  saeg: 1, koebX: 1, udbytte: 4, pris: 97, sted: 'mark', siger: 'Selleri. Den skal have god tid.',
       info: 'Selleri skal have god tid og meget vand. Man spiser enten knolden eller de lange stilke.' },
     asparges:  { id: 'asparges',  navn: 'Asparges',  tid: 20700, oeve: 8, froe: 150, udbytte: 4, pris: 35, sted: 'mark', flerAar: true, igen: 7200, hoester: 12, lus: 0.1,
       siger: 'Asparges. Den plantes én gang og giver høst igen og igen. Det første år venter man.',
       info: 'Asparges plantes én gang og bliver i jorden i mange år. Det første år høster man ikke.' },
     artiskok:  { id: 'artiskok',  navn: 'Artiskokker', tid: 17100, oeve: 8, froe: 70, saeg: 1, koebX: 1, udbytte: 4, pris: 90, sted: 'mark', celle: 0.9, siger: 'Artiskokker. De bliver lige så høje som en voksen.',
       info: 'Artiskokken er en stor tidsel. Man spiser blomsterknoppen. Planterne fylder meget.' },
-    graeskar:  { id: 'graeskar',  navn: 'Græskar',   tid: 20700, oeve: 8, froe: 80,  saeg: 1, koebX: 1, udbytte: 4, pris: 105, sted: 'mark', celle: 0.9, bestoev: true, siger: 'Græskar. De fylder meget og skal bruge hele sommeren.',
+    graeskar:  { id: 'graeskar',  navn: 'Græskar',   tid: 20700, oeve: 8, froe: 80,  saeg: 1, koebX: 1, udbytte: 4, pris: 103, sted: 'mark', celle: 0.9, bestoev: true, siger: 'Græskar. De fylder meget og skal bruge hele sommeren.',
       info: 'Græskarplanten kryber hen over jorden. Bier bestøver blomsterne. Græskar kan gemmes.' },
     asparges_hvid: { id: 'asparges_hvid', navn: 'Hvide asparges', pris: 50, sted: 'vare' },
     /* V3.01 del A: frugt fra de nye træer i Frugthaven */
@@ -331,8 +333,10 @@
     stribeM2: 8,           // m² blomster pr. såning
     /* marker: de første fire er gratis. Prisen for mark nr. 5, 6 ... 42.
        v0.29b (Kaspers ønske 12/12): 42 marker og lavere priser, så der er mange marker i gang. 100 + 30 * i^1,7 mønter (rundet til 50),
-       kløverblade fra mark nr. 13 (1, stiger med 1 for hver sjette, højst 6). Før kostede mark nr. 16 6.000 mønter og 4 kløverblade */
-    markPris: [{ moenter: 100 }, { moenter: 150 }, { moenter: 200 }, { moenter: 300 }, { moenter: 400 }, { moenter: 550 }, { moenter: 750 }, { moenter: 900 }, { moenter: 1150, blade: 1 }, { moenter: 1350, blade: 1 }, { moenter: 1600, blade: 1 }, { moenter: 1850, blade: 1 }, { moenter: 2150, blade: 1 }, { moenter: 2450, blade: 1 }, { moenter: 2750, blade: 2 }, { moenter: 3100, blade: 2 }, { moenter: 3450, blade: 2 }, { moenter: 3800, blade: 2 }, { moenter: 4200, blade: 2 }, { moenter: 4600, blade: 2 }, { moenter: 5000, blade: 3 }, { moenter: 5400, blade: 3 }, { moenter: 5850, blade: 3 }, { moenter: 6300, blade: 3 }, { moenter: 6750, blade: 3 }, { moenter: 7250, blade: 3 }, { moenter: 7750, blade: 4 }, { moenter: 8250, blade: 4 }, { moenter: 8750, blade: 4 }, { moenter: 9300, blade: 4 }, { moenter: 9850, blade: 4 }, { moenter: 10400, blade: 4 }, { moenter: 10950, blade: 5 }, { moenter: 11550, blade: 5 }, { moenter: 12150, blade: 5 }, { moenter: 12750, blade: 5 }, { moenter: 13350, blade: 5 }, { moenter: 14000, blade: 5 }],
+       kløverblade fra mark nr. 13 (1, stiger med 1 for hver sjette, højst 6). Før kostede mark nr. 16 6.000 mønter og 4 kløverblade.
+       V3.01 (balance-robotten, tools/balance_v301.md): fra mark nr. 24 stiger prisen 18 % pr. mark (5.000 til 98.500), så den,
+       der spiller hver time, har noget at bruge mønterne på i den tredje og fjerde uge. Marker er låst af niveauet, så det rammer kun dem */
+    markPris: [{ moenter: 100 }, { moenter: 150 }, { moenter: 200 }, { moenter: 300 }, { moenter: 400 }, { moenter: 550 }, { moenter: 750 }, { moenter: 900 }, { moenter: 1150, blade: 1 }, { moenter: 1350, blade: 1 }, { moenter: 1600, blade: 1 }, { moenter: 1850, blade: 1 }, { moenter: 2150, blade: 1 }, { moenter: 2450, blade: 1 }, { moenter: 2750, blade: 2 }, { moenter: 3100, blade: 2 }, { moenter: 3450, blade: 2 }, { moenter: 3800, blade: 2 }, { moenter: 4200, blade: 2 }, { moenter: 5000, blade: 2 }, { moenter: 6000, blade: 3 }, { moenter: 7000, blade: 3 }, { moenter: 8000, blade: 3 }, { moenter: 9500, blade: 3 }, { moenter: 11500, blade: 3 }, { moenter: 13500, blade: 3 }, { moenter: 16000, blade: 4 }, { moenter: 19000, blade: 4 }, { moenter: 22000, blade: 4 }, { moenter: 26000, blade: 4 }, { moenter: 31000, blade: 4 }, { moenter: 36500, blade: 4 }, { moenter: 43000, blade: 5 }, { moenter: 50500, blade: 5 }, { moenter: 60000, blade: 5 }, { moenter: 70500, blade: 5 }, { moenter: 83500, blade: 5 }, { moenter: 98500, blade: 5 }],
     stribePris: [null, { moenter: 500 }, { moenter: 1200, blade: 2 }],
     /* æbler: bestøvning. Én sort alene giver lidt. To sorter giver mere. Bier giver fuld høst */
     enSort: 0.4, toSorter: 0.75,
@@ -367,8 +371,8 @@
   };
   /* samlet erfaring for at nå niveau 1, 2, 3 ... Efter tabellen koster hvert niveau NIVEAU_STEP mere.
      Afstemt med robotten (tools/bot.cjs): kartofler efter cirka 1 min, kål efter 9, Skovkanten 15, jordbær 25 */
-  KG.NIVEAU_XP = [0, 20, 110, 260, 500, 690, 910, 1200, 1500, 2050, 2600, 3300, 4100, 5000, 6000];
-  KG.NIVEAU_STEP = 1100;
+  KG.NIVEAU_XP = [0, 20, 110, 260, 450, 620, 800, 980, 1150, 1300, 2000, 2950, 4300, 6200, 8900, 12700, 18000, 25000, 35000, 48000];
+  KG.NIVEAU_STEP = 14000;
   /* det, der låses op på hvert niveau. marker = så mange marker må man have i alt */
   KG.NIVEAU = {
     /* v0.29b: 42 marker, flere marker tidligere (før 28, den sidste på niveau 26) */

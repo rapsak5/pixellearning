@@ -34,18 +34,18 @@ check('gårdbutikken betaler stadig halvanden gang', SIM.butikPris('mel') === Ma
 
 /* ---------- 2. portioner ---------- */
 console.log('--- portioner ---');
-const ny = () => { const s = fresh(T0); s.niveau = 30; s.moenter = 999999; s.blade = 999; s.lager = {}; return s; };
+const ny = () => { const s = fresh(T0); s.niveau = 30; s.moenter = 999999; s.blade = 999; s.lager = {}; s.mat = { halm: 99, kvas: 99, sten: 99, trae: 99 }; return s; };   // V3.01 del H: del C er flettet ind, så opgraderingen koster også materialer
 let s = ny(); s.byg.moelle.lvl = 1;
 check('fra start laver huset én ad gangen', SIM.portion(s, 'moelle') === 1 && SIM.portioner(s, 'moelle').join() === '1');
 check('en portion, man ikke har, kan ikke vælges', !SIM.vaelgPortion(s, 'moelle', 2).ok);
 const nx = SIM.portionNaeste(s, 'moelle');
-check('opgraderingen koster mønter og kløverblade (1,5 x renoveringen og 2 blade)', nx.n === 2 && nx.pris.moenter === Math.round(KG.BYG.moelle.lvl[0].pris.moenter * 1.5 / 50) * 50 && nx.pris.blade === 2 && !nx.mat, JSON.stringify(nx));
+check('opgraderingen koster mønter, kløverblade og halm (1,5 x renoveringen, 2 blade og 3 halm)', nx.n === 2 && nx.pris.moenter === Math.round(KG.BYG.moelle.lvl[0].pris.moenter * 1.5 / 50) * 50 && nx.pris.blade === 2 && nx.mat && nx.mat.halm === 3, JSON.stringify(nx));
 const fattig = ny(); fattig.byg.moelle.lvl = 1; fattig.moenter = 10;
 check('uden råd kan huset ikke opgraderes', SIM.portionKoeb(fattig, 'moelle', T0).why === 'raad');
 const ikkeBygget = ny();
 check('et hus, der ikke er bygget, kan ikke opgraderes', SIM.portionKoeb(ikkeBygget, 'moelle', T0).why === 'ikke_bygget');
 const m0 = s.moenter, b0 = s.blade, k1 = SIM.portionKoeb(s, 'moelle', T0);
-check('opgrader til 2: betalt, og 2 er valgt', k1.ok && SIM.portion(s, 'moelle') === 2 && s.moenter === m0 - nx.pris.moenter && s.blade === b0 - 2, JSON.stringify(k1));
+check('opgrader til 2: betalt (også halmen), og 2 er valgt', k1.ok && SIM.portion(s, 'moelle') === 2 && s.moenter === m0 - nx.pris.moenter && s.blade === b0 - 2 && s.mat.halm === 96, JSON.stringify(k1));
 check('2 mel ad gangen tager 3 t 30 x 1,75 rundet ned til halve timer (6 t)', SIM.prodTid(s, 'moelle', 0, 2) === 6 * H, SIM.prodTid(s, 'moelle', 0, 2));
 s.lager.korn = 15;
 check('uden råvarer til hele portionen kan den ikke startes', !SIM.kanLave(s, 'moelle', 0) && SIM.kanLave(s, 'moelle', 0, 1));
@@ -80,8 +80,10 @@ check('med materialer koster bageriet halm', nm.mat && nm.mat.halm === 3, JSON.s
 check('uden nok halm kan det ikke opgraderes', SIM.portionKoeb(mt, 'bageri', T0).why === 'mat');
 mt.mat.halm = 5;
 check('med halm bliver det opgraderet, og halmen bruges', SIM.portionKoeb(mt, 'bageri', T0).ok && mt.mat.halm === 2 && brugt && brugt.halm === 3);
-SIM.harMat = harMat0; SIM.brugMat = brugMat0;
+SIM.harMat = null;
 check('uden del C koster det kun mønter og blade', !SIM.portionNaeste(ny(), 'bageri').mat);
+SIM.harMat = harMat0; SIM.brugMat = brugMat0;
+{ const fm = ny(); fm.byg.moelle.lvl = 1; fm.mat = { halm: 2 }; check('med del C: uden halm nok kan møllen ikke opgraderes, og intet er betalt', SIM.portionKoeb(fm, 'moelle', T0).why === 'mat' && fm.moenter === 999999 && fm.blade === 999 && fm.mat.halm === 2); }
 
 /* ---------- 3. mestring ---------- */
 console.log('--- mestring ---');
@@ -135,7 +137,7 @@ async function browser() {
     await tap(page, 'spil'); await waitScr(page, 'gaard'); await T.settle(page);
     await page.evaluate(() => { const KG = window.KG, st = KG.st; KG.tip = () => {}; window.__sagt = []; const s0 = KG.say; KG.say = (t) => { window.__sagt.push(t); return s0(t); };
       ['moelle', 'mosteri', 'bageri', 'mejeri', 'drivhus', 'syltehus'].forEach((id) => { st.byg[id].lvl = 2; st.sete['intro_byg_' + id] = 1; });
-      Object.assign(st.lager, { mel: 30, aeg: 20, maelk: 30, korn: 40 }); st.plots[0].soil = 0.95; KG.save(); });
+      Object.assign(st.lager, { mel: 30, aeg: 20, maelk: 30, korn: 40 }); st.mat = { halm: 20, kvas: 20, sten: 20, trae: 20 }; st.plots[0].soil = 0.95; KG.save(); });   // V3.01 del H: opgraderingen koster også halm (del C)
     await page.evaluate(() => { const KG = window.KG; KG.open(KG.LAG.byg('bageri')); }); await sleep(900);
     const z = await G(page, 'k.zones()');
     check(w + ': panelet har knapperne 1, 2, 3 og 5, opgrader og stjernerne', ['portion1', 'portion2', 'portion3', 'portion5', 'portion_koeb', 'mestring'].every((x) => z.includes(x)), z.filter((x) => /portion|mest/.test(x)).join());

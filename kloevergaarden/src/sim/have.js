@@ -336,6 +336,8 @@
     if (st.dyr.koeer.n) v.push('maelk');
     /* V3.01: spelt, når man har dyrket den, og honning, når man kan tage den */
     if (v.indexOf('korn') >= 0 && (st.sorter.spelt || SIM.har && SIM.har(st, 'spelt'))) v.push('spelt');
+    /* V3.01 (del H): andre sorter, der giver deres egen vare (hvide asparges), når man har dyrket dem */
+    Object.keys(KG.SORT || {}).forEach(function (id) { var so = KG.SORT[id]; if (so.vare && so.vare !== 'spelt' && v.indexOf(so.crop) >= 0 && v.indexOf(so.vare) < 0 && (st.sorter[id] || (SIM.har && SIM.har(st, so.vare)))) v.push(so.vare); });
     if (has(st, 'bistade') && has(st, 'biavler')) v.push('honning');
     return v;
   };

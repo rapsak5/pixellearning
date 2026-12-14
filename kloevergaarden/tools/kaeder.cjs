@@ -15,7 +15,7 @@ const KG = B.KG, SIM = B.SIM, C = KG.CROPS;
 function alt() {
   const s = B.fresh(B.T0); s.niveau = 60; s.xp = SIM.xpFor ? SIM.xpFor(60) : 1e9;
   s.afgr = KG.CROP_ORDER.slice();
-  s.trees.forEach((t, i) => { t.sort = KG.TREE_ORDER[i % KG.TREE_ORDER.length]; });
+  const TA = KG.TREE_ALLE || KG.TREE_ORDER; s.trees.forEach((t, i) => { t.sort = TA[i % TA.length]; });   // V3.01: også pære- og kirsebærtræer
   s.buske.forEach((t, i) => { t.sort = KG.BUSK_ORDER[i % KG.BUSK_ORDER.length]; });
   for (const d in s.dyr) s.dyr[d].n = 1;
   for (const b in s.byg) s.byg[b].lvl = Math.max(1, s.byg[b].lvl);
@@ -34,7 +34,7 @@ function kilder(v) {
   if (C[v].sted === 'mark' && KG.CROP_ORDER.indexOf(v) >= 0) k.push('marken');
   Object.values(KG.SORT || {}).forEach((s) => { if (s.vare === v) k.push('sorten ' + s.navn); });
   if (KG.BUSKE && KG.BUSKE[v]) k.push('bærbusk');
-  if (v === 'aeble') k.push('æbletræer');
+  Object.values(KG.TREES).forEach((t) => { const tv = t.vare || 'aeble'; if (tv === v && k.indexOf('frugttræer') < 0) k.push('frugttræer'); });   // V3.01: æbler, pærer og kirsebær
   Object.values(KG.DYR).forEach((d) => { if (d.giver === v) k.push(d.navn.toLowerCase()); });
   Object.values(KG.BYG).forEach((b) => (b.opskrift || []).forEach((o) => { if (o.ud[v] && k.indexOf(b.bestemt.toLowerCase()) < 0) k.push(b.bestemt.toLowerCase()); }));
   if (v === 'honning' && KG.HONNING) k.push('bistadet');

@@ -43,8 +43,10 @@ function tabel() {
   }));
   return rows;
 }
+/* afgrøderne på marken sorteret efter tid. V3.01 del H: flerårige afgrøder (asparges) er en investering, der høstes
+   igen og igen, så de er ikke med i reglen om mønter pr. minut */
 function afgroeder() {
-  return (KG.CROP_ORDER || []).filter((id) => C[id] && C[id].tid && C[id].udbytte).map((id) => {
+  return (KG.CROP_ORDER || []).filter((id) => C[id] && C[id].tid && C[id].udbytte && !C[id].flerAar).sort((a, b) => C[a].tid - C[b].tid).map((id) => {
     const c = C[id], min = c.tid / 60, v = c.udbytte * c.pris;
     return { id, min, n: c.udbytte, p: c.pris, v, prMin: v / min, A: v / Math.sqrt(min) };
   });
