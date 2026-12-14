@@ -754,7 +754,7 @@
   LAG.bog = () => {
     const L = {
       name: 'bog', page: 0,
-      enter() { const st = KG.st, all = KG.cards().filter(KG.cardOK), n = all.filter((c) => c.id in st.kort).length; KG.say('Din bog. Du har samlet ' + n + ' af ' + all.length + ' kort.'); },
+      enter() { const st = KG.st, all = KG.cards().filter(KG.cardOK), n = all.filter((c) => c.id in st.kort).length; KG.say('Din bog. Du har samlet ' + n + ' kort.'); },   // V3.01 del H: uden det samlede tal, så replikken passer, også når der kommer flere kort (bogen viser N af alle)
       draw(ctx, t) {
         const st = KG.st, s = KG.slideIn(L, t), all = KG.cards().filter(KG.cardOK), have = all.filter((c) => c.id in st.kort).length;
         const pw = 1640, ph = 880, px = (KG.W - pw) / 2, py = 110 + (1 - s) * 60;

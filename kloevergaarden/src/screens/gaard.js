@@ -522,9 +522,16 @@
   }
 
   /* ---------- Marken ---------- */
-  function lockedOutline(ctx, d) {
-    const a = ISO.iso(d.gx, d.gy), b = ISO.iso(d.gx + d.w, d.gy), c = ISO.iso(d.gx + d.w, d.gy + d.d), e = ISO.iso(d.gx, d.gy + d.d);
-    ctx.save(); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(e[0], e[1]); ctx.closePath();
+  function lockedOutline(ctx, d) { lockedOutlines(ctx, [d]); }
+  /* V3.01 del H: alle låste marker tegnes som én sti med én udfyldning og én stiplet streg. Før fik hver af de op til
+     37 låste marker sin egen, og det var det, der gjorde Marken langsom at tegne (test_play: 20 ms pr. billede) */
+  function lockedOutlines(ctx, liste) {
+    if (!liste.length) return;
+    ctx.save(); ctx.beginPath();
+    for (const d of liste) {
+      const a = ISO.iso(d.gx, d.gy), b = ISO.iso(d.gx + d.w, d.gy), c = ISO.iso(d.gx + d.w, d.gy + d.d), e = ISO.iso(d.gx, d.gy + d.d);
+      ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(e[0], e[1]); ctx.closePath();
+    }
     ctx.fillStyle = 'rgba(255,250,220,.16)'; ctx.fill();
     ctx.setLineDash([16, 12]); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,250,225,.75)'; ctx.stroke(); ctx.restore();
   }
@@ -600,9 +607,10 @@
     const st = KG.st, now = KG.now(), F = KG.FIELD, items = [], snow = KG.SNE;
     sideTrees(items, 11, snow);
     for (let i = 0; i < 11; i++) items.push({ n: 'bush', p: { seed: i, snow }, gx: -0.8 + i * 0.95, gy: -2.5 + (i % 2) * 0.12 });
+    const laast = [];
     F.plots.forEach((d) => {
       const p = st.plots[d.id];
-      if (!p.open) { lockedOutline(ctx, d); return; }
+      if (!p.open) { laast.push(d); return; }
       const v = SIM.plotView(st, p, now);
       if (G.soil[d.id] == null) G.soil[d.id] = p.soil;
       R.plotItems(items, d, G.soil[d.id], v.crop, v.stage, v.sick, t, d.id, { sort: p.sort, traet: p.traet });
@@ -610,11 +618,12 @@
     });
     F.strips.forEach((d) => {
       const s = st.strips[d.id];
-      if (!s.open) { lockedOutline(ctx, d); return; }
+      if (!s.open) { laast.push(d); return; }
       const v = SIM.stripView(st, s, now);
       R.plotItems(items, d, 0.8, v.on ? 'blomst' : null, v.stage, false, t, d.id + 7);
       if (v.bloom) { R.flyers(items, 'bee', SIM.has(st, 'bistade') ? 2 : 1, d.gx + d.w / 2, d.gy + d.d / 2, 2.2, t, d.id * 5 + 1); R.flyers(items, 'butterfly', 2, d.gx + d.w / 2, d.gy + d.d / 2, 2.6, t * 0.7, d.id * 9 + 2); }
     });
+    lockedOutlines(ctx, laast);
     /* løbeænderne går i en lille flok ved siden af markerne (v0.12) */
     if (dyrSynlig('loebeaender')) {
       const A = KG.ANDER, n = st.dyr.loebeaender.n;
@@ -1321,12 +1330,30 @@
       KG.put(ctx, e.n, e.n === 'tree' ? { kind: e.seed % 2 ? 'skov' : 'skov2', seed: e.seed, snow, fruit: false, blossom: false } : { seed: e.seed, snow }, p[0], p[1], K * e.k);
     }
   }
+  /* V3.01 del H: græsset og engen tegnes kun igen, når kameraet har flyttet sig. Ellers lægges det gemte billede på i ét stykke.
+     I softwaretegning (test_play) var græsset og engen omkring en fjerdedel af tiden pr. billede. Kun for lærreder op til
+     4 millioner pixels, så telefoner med meget skarpe skærme ikke bruger dobbelt så meget hukommelse */
+  const ENGC = { c: null, key: '' };
+  function drawEngGemt(ctx, t) {
+    const c = wcam(), cv = ctx.canvas;
+    if (typeof document === 'undefined' || !cv || !ctx.getTransform || cv.width * cv.height > 4e6 || KG.pending) { ENGC.key = ''; drawEng(ctx, t); return; }
+    const key = [c.z, c.cx, c.cy, KG.LW, KG.H, cv.width, cv.height, G.bump, KG.SNE, KG.bgState(KG.SNE ? 'jord_sne' : 'jord')].join('|');
+    if (ENGC.key !== key || !ENGC.c) {
+      if (!ENGC.c || ENGC.c.width !== cv.width || ENGC.c.height !== cv.height) { ENGC.c = document.createElement('canvas'); ENGC.c.width = cv.width; ENGC.c.height = cv.height; }
+      const g = ENGC.c.getContext('2d');
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+      g.setTransform(ctx.getTransform()); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = ctx.imageSmoothingQuality;
+      drawEng(g, t);
+      ENGC.key = KG.pending ? '' : key;   // et billede, der ikke var hentet endnu, tegnes igen næste gang
+    }
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(ENGC.c, 0, 0); ctx.restore();
+  }
   /* zoomet langt ud er kortet til at se på: tryk på et område, så flyver man derhen */
   const UDE = 0.6;
   function drawWorld(ctx, t) {
     const c = wcam(), vis = visible(), ude = c.z < UDE;
     ctx.save(); ctx.translate(-G.bump * 300, 0);
-    drawEng(ctx, t);
+    drawEngGemt(ctx, t);
     for (const i of vis) {
       drawArea(ctx, t, i, !ude);
       if (!ude) continue;

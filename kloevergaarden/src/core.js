@@ -445,7 +445,7 @@
   function render() {
     useTick++;
     ctx.setTransform(k, 0, 0, k, 0, 0);
-    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'medium';
     zones = [];
     if (portrait) { drawRotate(ctx, time); return; }
     const S = screens[scr];

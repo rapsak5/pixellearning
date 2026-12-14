@@ -59,7 +59,8 @@
       tekst: 'Tjæret sort lade, som de gamle lader.', siger: 'Sort lade. Laden bliver tjæret sort, som de gamle lader.' },
     { id: 'stakit', type: 'pynt', navn: 'Hvidt stakit', kort: 'Stakit', omraade: 'gaarden', skaerm: [-0.5, 850], pris: { blade: 5 }, art: { name: 'pynt', params: { kind: 'stakit' } },
       tekst: 'Et hvidt stakit foran stuehuset.', siger: 'Hvidt stakit. Det står foran stuehuset.' },
-    { id: 'rosenbue', type: 'pynt', navn: 'Rosenbue', omraade: 'gaarden', skaerm: [-0.08, 600], pris: { blade: 6 }, art: { name: 'pynt', params: { kind: 'rosenbue' } },
+    /* V3.01 del H: rosenbuen stod foran gårdbutikken (butikken kom midt på Gården i v0.32). Nu står den mellem stuehuset og butikken */
+    { id: 'rosenbue', type: 'pynt', navn: 'Rosenbue', omraade: 'gaarden', skaerm: [-0.2, 500], k: 0.75, pris: { blade: 6 }, art: { name: 'pynt', params: { kind: 'rosenbue' } },
       tekst: 'En bue med roser mellem huset og laden.', siger: 'Rosenbue. Roserne klatrer op ad buen.' },
     { id: 'hundehus', type: 'pynt', navn: 'Hundehus', omraade: 'skovkanten', sted: [4.1, 3.0], pris: { blade: 5 }, art: { name: 'pynt', params: { kind: 'hundehus' } },
       tekst: 'Et rødt hundehus ved hønsene.', siger: 'Hundehus. Her kan gårdhunden sove, når den har holdt vagt.' },
