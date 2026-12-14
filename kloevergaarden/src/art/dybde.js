@@ -77,7 +77,8 @@
           var bf = 'afgroede_blomster_' + (1 + ((p.seed | 0) % 3));
           return { filer: [bf], ref: { stage: 3 }, refFil: bf, k: st === 2 ? 0.7 : 1, slags: 'afgroede' };
         }
-        var m = SORT[p.crop]; if (!m) return null;
+        /* V3.01 del A: de nye afgrøder tegnes i kode (src/art/afgroeder.js), til der er malede billeder. Sået jord er mark_saaet */
+        var m = SORT[p.crop]; if (!m) return st === 0 && KG.CROPS && KG.CROPS[p.crop] && D.har('mark_saaet') ? { slags: 'tom' } : null;
         var base = m[p.sort] || m._;
         if (st === 0) return D.har('mark_saaet') ? { slags: 'tom' } : null;
         var moden = 'afgroede_' + base + '_moden';
@@ -93,6 +94,7 @@
           var b = p.kind === 'aeble' ? 'trae_aeble_roed' : 'trae_aeble_gul';
           return { filer: [b + (p.fruit ? '_frugt' : p.blossom ? '_blomst' : '')], ref: { fruit: false, blossom: false }, refFil: b, slags: 'staa' };
         }
+        if (KG.TREES && KG.TREES[p.kind]) return null;   // V3.01 del A: pære- og kirsebærtræer tegnes i kode
         return { filer: [(p.kind === 'skov2' ? 'trae_skov_2' : (p.seed | 0) % 3 === 2 ? 'trae_skov_3' : 'trae_skov_1')], slags: 'staa' };
       }
       case 'pine': return { filer: p.lights ? ['jul_juletrae'] : [(p.seed | 0) % 2 ? 'trae_gran_2' : 'trae_gran_1'], slags: 'staa' };

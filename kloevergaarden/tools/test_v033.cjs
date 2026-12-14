@@ -15,7 +15,7 @@ const { setup } = require('./testlib.cjs');
 
   /* 1. 100 kort, alle gyldige, og de nye kommer til sidst */
   const k = await page.evaluate(() => { const KG = window.KG, C = KG.cards().filter(KG.cardOK); return { n: C.length, ids: new Set(C.map((c) => c.id)).size, sidst: C[C.length - 1].id, kilde: C.slice(43).every((c) => c.kilde), blade: C.slice(43).map((c) => c.blade) }; });
-  check('100 Vidste du-kort, alle med deres eget id', k.n === 100 && k.ids === 100, JSON.stringify(k));
+  check('mindst 100 Vidste du-kort (V3.01: 110), alle med deres eget id', k.n >= 100 && k.ids === k.n, JSON.stringify(k));
   check('alle de nye kort har en kilde', k.kilde);
   check('de svære kort til sidst giver flest kløverblade', k.blade[k.blade.length - 1] >= k.blade[0] && Math.max(...k.blade) === 5, JSON.stringify(k.blade));
   await page.evaluate(() => { const KG = window.KG; KG.open(KG.LAG.kort(KG.cards().find((c) => c.id === 'kylling_dage'))); }); await sleep(700);

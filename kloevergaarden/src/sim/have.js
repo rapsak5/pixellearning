@@ -19,18 +19,34 @@
 
   /* ---------- Frugthaven ---------- */
   SIM.treeCount = function (st) { var n = 0; st.trees.forEach(function (t) { if (t.sort) n++; }); return n; };
-  SIM.treeSorts = function (st) { var s = {}; st.trees.forEach(function (t) { if (t.sort) s[t.sort] = 1; }); return Object.keys(s).length; };
-  /* hvor stor en del af høsten man får: bestøvning */
-  SIM.pollination = function (st) {
-    var R = KG.REGLER, n = SIM.treeSorts(st);
-    if (n >= 2) return has(st, 'bistade') ? 1 : R.toSorter;
+  /* V3.01 del A: art = træets slags (aeble, paere, kirsebaer). Uden art tælles alle sorter */
+  SIM.treeSorts = function (st, art) { var s = {}; st.trees.forEach(function (t) { if (t.sort && (!art || KG.TREES[t.sort].art === art)) s[t.sort] = 1; }); return Object.keys(s).length; };
+  /* hvor stor en del af høsten man får: bestøvning. Regnes for hver slags træ for sig (æbler for sig, pærer for sig).
+     En sort, der bestøver sig selv (kirsebær), tæller som to sorter. Bier fra bistadet giver fuld høst */
+  SIM.pollination = function (st, art) {
+    var R = KG.REGLER; art = art || 'aeble';
+    var n = SIM.treeSorts(st, art), selv = st.trees.some(function (t) { return t.sort && KG.TREES[t.sort].art === art && KG.TREES[t.sort].selv; });
+    if (n >= 2 || selv) return has(st, 'bistade') ? 1 : R.toSorter;
     return R.enSort;
+  };
+  /* V3.01 del A: træets slags og frugt. Pæretræer og kirsebærtræer låses op med niveauer (KG.NIVEAU trae) */
+  SIM.traeArt = function (sort) { return (KG.TREES[sort] && KG.TREES[sort].art) || 'aeble'; };
+  SIM.traeVare = function (sort) { return (KG.TREES[sort] && KG.TREES[sort].vare) || 'aeble'; };
+  SIM.traeNiveau = function (art) { return art === 'aeble' ? 0 : SIM.niveauFor ? SIM.niveauFor('trae', art) : 0; };
+  SIM.traeAaben = function (st, sort) { var L = SIM.traeNiveau(SIM.traeArt(sort)); return !L || st.niveau >= L; };
+  /* hvor mange bier man ser over Frugthaven (0 til 3): den dårligste slags træ bestemmer */
+  SIM.bestoevBier = function (st) {
+    var arter = {}; st.trees.forEach(function (t) { if (t.sort) arter[KG.TREES[t.sort].art] = 1; });
+    var ids = Object.keys(arter); if (!ids.length) return 0;
+    var p = Math.min.apply(null, ids.map(function (a) { return SIM.pollination(st, a); }));
+    return p >= 1 ? 3 : p >= KG.REGLER.toSorter ? 2 : 1;
   };
   SIM.canPlant = function (st, slot, sort) {
     var t = st.trees[slot], d = KG.TREES[sort];
     if (!t || !d) return { ok: false, why: 'ukendt' };
     if (!st.omraader.frugthaven) return { ok: false, why: 'laast' };
     if (t.sort) return { ok: false, why: 'optaget' };
+    if (!SIM.inTut(st) && !SIM.traeAaben(st, sort)) return { ok: false, why: 'niveau', niveau: SIM.traeNiveau(SIM.traeArt(sort)) };
     if (!SIM.inTut(st) && !SIM.afford(st, SIM.treePris(st))) return { ok: false, why: 'raad' };
     return { ok: true };
   };
@@ -40,8 +56,8 @@
     var t = st.trees[slot], d = KG.TREES[sort], tut = SIM.inTut(st);
     if (!tut) SIM.pay(st, SIM.treePris(st));
     t.sort = sort; t.plantet = now; t.readyAt = now + (tut ? d.oeve : d.vokse) * 1000; t.gen = 0; t.syg = t.doed = false;
-    tael(st, 'plant');
-    return { ok: true, sorter: SIM.treeSorts(st) };
+    tael(st, 'plant'); tael(st, 'plant_' + d.art);
+    return { ok: true, sorter: SIM.treeSorts(st, d.art), art: d.art, selv: !!d.selv };
   };
   /* hvad ser man: stage 0 lille træ, 1 halvstort, 2 stort med blomster eller grønne æbler, 3 klar med æbler */
   SIM.treeView = function (st, t, now) {
@@ -79,23 +95,23 @@
     var sort = t.sort; t.sort = null; t.plantet = t.readyAt = 0; t.gen = 0; t.syg = t.doed = t.udtjent = false; t.plage = 0;
     tael(st, 'faeld'); return { ok: true, sort: sort };
   };
-  SIM.pickYield = function (st, t) { return Math.max(1, Math.round(KG.TREES[t.sort].udbytte * SIM.pollination(st) * SIM.alder(t) * (t.syg ? KG.REGLER.kraeft.hoest : 1) * (SIM.aebleFaktor ? SIM.aebleFaktor(st, st.last) : 1) * (t.plage && KG.PLAGE_R ? KG.PLAGE_R.tab : 1))); };
+  SIM.pickYield = function (st, t) { var d = KG.TREES[t.sort]; return Math.max(1, Math.round(d.udbytte * SIM.pollination(st, d.art) * SIM.alder(t) * (t.syg ? KG.REGLER.kraeft.hoest : 1) * (SIM.aebleFaktor && d.art !== 'kirsebaer' ? SIM.aebleFaktor(st, st.last) : 1) * (t.plage && KG.PLAGE_R ? KG.PLAGE_R.tab : 1))); };
   SIM.pick = function (st, slot, now) {
     var t = st.trees[slot]; if (!t || !t.sort) return { ok: false, why: 'tom' };
     if (SIM.treeTjek(st, slot, now)) return { ok: false, why: 'doed' };
     if (now < t.readyAt) return { ok: false, why: 'vokser' };
-    var d = KG.TREES[t.sort], n = SIM.pickYield(st, t), pol = SIM.pollination(st);
-    if (!SIM.kanGemme(st, 'aeble', n)) return SIM.ikkePlads(st, 'aeble', n);
-    var v = SIM.earn(st, 'aeble', n);
+    var d = KG.TREES[t.sort], n = SIM.pickYield(st, t), pol = SIM.pollination(st, d.art), vare = d.vare || 'aeble';
+    if (!SIM.kanGemme(st, vare, n)) return SIM.ikkePlads(st, vare, n);
+    var v = SIM.earn(st, vare, n);
     t.readyAt = now + d.frugt * 1000; t.gen++; t.plage = 0;
     /* v0.34: for gammelt. Træet går ud efter sidste høst */
-    if (!SIM.inTut(st) && SIM.udtjent(t)) { t.doed = true; t.udtjent = true; t.syg = false; tael(st, 'trae_udtjent'); tael(st, 'pluk'); tael(st, 'hoest_aeble', n); st.stat.hoest++;
-      return { ok: true, n: n, moenter: v, pol: pol, sorter: SIM.treeSorts(st), nySort: SIM.nySort(st, t.sort), syg: false, gammel: true, udtjent: true }; }
+    if (!SIM.inTut(st) && SIM.udtjent(t)) { t.doed = true; t.udtjent = true; t.syg = false; tael(st, 'trae_udtjent'); tael(st, 'pluk'); tael(st, 'hoest_' + vare, n); st.stat.hoest++;
+      return { ok: true, n: n, moenter: v, vare: vare, art: d.art, pol: pol, sorter: SIM.treeSorts(st, d.art), nySort: SIM.nySort(st, t.sort), syg: false, gammel: true, udtjent: true }; }
     /* v0.26: kræft. Kun uden for øvebanen */
     var syg = false;
     if (!SIM.inTut(st) && !t.syg && hash(slot + 1, t.gen, Math.floor((t.plantet || 0) / 1000)) < SIM.kraeftChance(t)) { t.syg = true; syg = true; tael(st, 'kraeft'); }
-    tael(st, 'pluk'); tael(st, 'hoest_aeble', n); st.stat.hoest++;
-    return { ok: true, n: n, moenter: v, pol: pol, sorter: SIM.treeSorts(st), nySort: SIM.nySort(st, t.sort), syg: syg, gammel: SIM.gammel(t) };
+    tael(st, 'pluk'); tael(st, 'hoest_' + vare, n); st.stat.hoest++;
+    return { ok: true, n: n, moenter: v, vare: vare, art: d.art, pol: pol, sorter: SIM.treeSorts(st, d.art), nySort: SIM.nySort(st, t.sort), syg: syg, gammel: SIM.gammel(t) };
   };
 
   /* ---------- bærbuske ---------- */
@@ -294,7 +310,7 @@
   /* de varer, man kan skaffe lige nu */
   SIM.bestVarer = function (st) {
     var v = st.afgr.filter(function (c) { return KG.CROPS[c].sted === 'mark'; });
-    if (SIM.treeCount(st)) v.push('aeble');
+    st.trees.forEach(function (t) { var tv = t.sort && SIM.traeVare(t.sort); if (tv && v.indexOf(tv) < 0) v.push(tv); });   // V3.01 del A: æbler, pærer og kirsebær
     st.buske.forEach(function (b) { if (b.sort && v.indexOf(b.sort) < 0) v.push(b.sort); });
     if (st.dyr.hoens.n) v.push('aeg');
     if (st.dyr.koeer.n) v.push('maelk');

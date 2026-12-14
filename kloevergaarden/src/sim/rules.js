@@ -92,7 +92,7 @@
     if (egen) { var sv = SIM.saaVare(st, cropId); st.lager[sv] -= KG.CROPS[cropId].saeg; if (st.lager[sv] <= 0) delete st.lager[sv]; }
     else st.moenter -= Math.min(st.moenter, SIM.saaPris(st, cropId));          // i øvebanen giver Otto frøene, hvis pungen er tom
     p.soil = SIM.soilAfterSow(st, plotId, cropId);
-    p.crop = cropId; p.sort = sort.id; p.sownAt = now; p.readyAt = now + SIM.dur(st, cropId, sort.id);
+    p.crop = cropId; p.sort = sort.id; p.sownAt = now; p.readyAt = now + SIM.dur(st, cropId, sort.id); p.gen = 0;
     p.bonus = !!p.boost && cropId !== 'kloever'; if (cropId !== 'kloever') p.boost = false;
     p.traet = p.soil < R.traet;
     p.sick = false; p.mh = false; p.lusAt = 0; p.vejr = 0;
@@ -129,13 +129,31 @@
     st.stat.hoest++; tael(st, 'hoest_' + id, n);
     if (id === 'kloever') { p.soil = clamp(p.soil + R.kloeverJord * (so.jord || 1), R.jordMin, 1); p.boost = true; }
     res.nySort = SIM.nySort(st, so.id);
-    p.last = id; p.crop = null; p.sort = null; p.sownAt = p.readyAt = 0; p.bonus = p.traet = p.sick = p.mh = false; p.lusAt = 0; p.plage = 0; p.vejr = 0; p.top = 0;
+    /* V3.01 del A: flerårige afgrøder (asparges) bliver stående og gror igen. Efter C.hoester høster er bedet gammelt */
+    var C = KG.CROPS[id];
+    if (C.flerAar) {
+      p.gen = (p.gen || 0) + 1; res.gen = p.gen; res.flerAar = true;
+      if (p.gen < (C.hoester || 99) || SIM.inTut(st)) {
+        p.sownAt = now; p.readyAt = now + SIM.igenDur(st, id); p.bonus = p.sick = p.mh = false; p.lusAt = 0; p.plage = 0; p.vejr = 0; p.top = 0;
+        p.traet = p.soil < R.traet; res.igen = true;
+        if (SIM.rollLus) SIM.rollLus(st, p, now);
+      } else res.gammelt = true;
+    }
+    if (!res.igen) { p.last = id; p.crop = null; p.sort = null; p.sownAt = p.readyAt = 0; p.bonus = p.traet = p.sick = p.mh = false; p.lusAt = 0; p.plage = 0; p.vejr = 0; p.top = 0; p.gen = 0; }
     if (has(st, 'kompost')) {
       st.kompostTael++;
       if (st.kompostTael >= R.kompostHver) { st.kompostTael = 0; if (st.kompost < R.kompostMax) { st.kompost++; res.kompost = true; } }
     }
     res.soil = p.soil;
     return res;
+  };
+  /* V3.01 del A: tid mellem høsterne for en flerårig afgrøde, og grav den op igen (så kan marken sås med noget andet) */
+  SIM.igenDur = function (st, cropId) { var c = KG.CROPS[cropId]; return SIM.inTut(st) ? c.oeve * 1000 : (c.igen || c.tid) * 1000; };
+  SIM.flerAar = function (cropId) { return !!(KG.CROPS[cropId] && KG.CROPS[cropId].flerAar); };
+  SIM.graveOp = function (st, plotId) {
+    var p = st.plots[plotId]; if (!p || !p.crop || !SIM.flerAar(p.crop)) return { ok: false, why: 'ikke' };
+    var id = p.crop; p.last = id; p.crop = null; p.sort = null; p.sownAt = p.readyAt = 0; p.bonus = p.traet = p.sick = p.mh = false; p.lusAt = 0; p.plage = 0; p.vejr = 0; p.top = 0; p.gen = 0;
+    tael(st, 'graveop_' + id); return { ok: true, crop: id };
   };
   SIM.compost = function (st, plotId) {
     var R = KG.REGLER, p = st.plots[plotId];

@@ -61,7 +61,7 @@
   }
   function newPlot(id, open) {
     return { id: id, open: !!open, soil: KG.REGLER.jordStart, last: null, boost: false,
-      crop: null, sort: null, sownAt: 0, readyAt: 0, bonus: false, traet: false, lusAt: 0, sick: false, mh: false, plage: 0, vejr: 0, top: 0 };
+      crop: null, sort: null, sownAt: 0, readyAt: 0, bonus: false, traet: false, lusAt: 0, sick: false, mh: false, plage: 0, vejr: 0, top: 0, gen: 0 };
   }
   function newStrip(id, open) {
     return { id: id, open: !!open, sownAt: 0, bloomAt: 0, endAt: 0, taget: 0 };
@@ -157,6 +157,7 @@
         p.sort = KG.SORT[q.sort] && KG.SORT[q.sort].crop === q.crop ? q.sort : KG.SORTER[q.crop][0].id;
         if (p.readyAt < p.sownAt) p.readyAt = p.sownAt;
         p.bonus = !!q.bonus; p.traet = !!q.traet; p.lusAt = num(q.lusAt, 0, 0); p.sick = !!q.sick; p.mh = !!q.mh; p.plage = q.plage ? 1 : 0; p.vejr = q.vejr === 2 ? 2 : q.vejr ? 1 : 0; p.top = num(q.top, 0, 0, 1);
+        p.gen = Math.floor(num(q.gen, 0, 0, 999));   // V3.01 del A: høster af en flerårig afgrøde (asparges)
       }
     });
     s.strips.forEach(function (t, i) {

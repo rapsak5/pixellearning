@@ -192,6 +192,7 @@
   /* ---------- forædling ---------- */
   SIM.kanLave = function (st, id, r) {
     var o = KG.BYG[id].opskrift[r]; if (!o) return false;
+    if (o.kraever && SIM.cropOpen && !SIM.cropOpen(st, o.kraever)) return false;   // V3.01 del A: agurker i drivhuset kræver, at man har fået agurker
     for (var k in o.ind) if (SIM.har(st, k) < o.ind[k]) return false;
     /* v0.28: drivhuset sår med egen såsæd fra laden, ellers købes frø */
     if (o.saeg && SIM.har(st, o.saeg) < 1 && st.moenter < o.froe) return false;
