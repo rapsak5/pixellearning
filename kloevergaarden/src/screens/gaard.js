@@ -155,7 +155,7 @@
     raev: 'Ræven kommer! Tryk på ræven for at jage den væk, før den når dyrene. Når den når dem, gemmer de sig lidt. En gårdhund kan holde vagt for dig.',
     /* V3.01: fyldopgaver med hænderne */
     ukrudt: 'Ukrudt! Tryk på det og træk det op. Økologer luger i stedet for at sprøjte. Ukrudtet kommer på kompostbunken.',
-    snegl: 'En snegl på kålen! Tryk på den og saml den. Løbeænderne elsker snegle, ellers kommer den i en spand.',
+    snegl: 'En snegl på marken! Tryk på den og saml den. Løbeænderne elsker snegle, ellers kommer den i en spand.',   // V3.01 del H: sneglen kan også sidde på salaten
     hotel: 'Insekthotellet er fuldt af gæster. Tryk og se, hvem der bor der. Du får et kløverblad en gang om dagen.'
   };
   G.tips = []; G.tipNu = null;

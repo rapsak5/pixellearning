@@ -7,7 +7,9 @@
   'use strict';
   const KG = window.KG;
   KG.topDraw = (ctx, t) => { if (KG.scr !== 'gaard') return; if (KG.TUT && KG.TUT.active()) KG.TUT.drawTop(ctx, t); else if (KG.GUIDE && KG.GUIDE.active()) KG.GUIDE.drawTop(ctx, t); else if (KG.RUND && KG.RUND.active()) KG.RUND.draw(ctx, t); else if (KG.G && KG.G.vejTop) KG.G.vejTop(ctx, t); };
-  KG.onWake = () => { KG.SIM.tick(KG.st, KG.now()); };
+  /* V3.01 del H (forslag 21): fanen er synlig igen, eller telefonen er vågnet. Tiden regnes ud fra tidsstempler (KG.now),
+     så alt, der voksede imens, er klar. På gården tikker den næste billedramme selv, så beskederne (fx et færdigt hus) kommer med */
+  KG.onWake = () => { if (KG.scr !== 'gaard') KG.SIM.tick(KG.st, KG.now()); };
   KG.boot();
   KG.requeue();
 
