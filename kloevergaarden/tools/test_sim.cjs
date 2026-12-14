@@ -254,7 +254,8 @@ console.log('--- bestillinger ---');
   const m0 = s.moenter, x0 = s.xp, l0 = SIM.lagerN(s), r = SIM.lever(s, 0);
   let antal = 0; for (const k in b.varer) antal += b.varer[k];
   check('en fuld seddel leveres fra laden og giver bonus i mønter og erfaring og en ny seddel', r.ok && s.moenter === m0 + b.moenter && s.xp === x0 + b.xp && s.best[0] !== b && s.tael.lever === 1 && SIM.lagerN(s) === l0 - antal);
-  check('en seddel kan skiftes ud', SIM.skiftBest(s, 1).ok && s.best.length === 2);
+  /* V3.01: en afvist seddel forsvinder, og en ny kommer efter 10 minutter (tools/test_v301_bestillinger.cjs tjekker resten) */
+  check('en seddel kan afvises, og en ny kommer efter 10 minutter', SIM.afvisBest(s, 1, T0).ok && SIM.bestTjek(s, T0).length === 1 && SIM.bestTjek(s, T0 + 600001).length === 2);
 }
 console.log('--- v0.26: mariehøns som antal ---');
 {

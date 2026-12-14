@@ -989,66 +989,7 @@
     ctx.restore();
   };
   KG.fatBar = fatBar;
-  LAG.bestil = () => {
-    const L = {
-      name: 'bestil', vis: {}, sidst: 0,
-      enter() { const st = KG.st; SIM.bestTjek(st); const n = st.best.filter((b) => SIM.bestKlar(b, st)).length; KG.intro('best', 'Bestillinger. Det, der ligger i laden, tæller med på sedlerne.', 'Bestillinger', n ? 'En seddel er klar. Tryk på lever.' : ''); },
-      lever(i) {
-        const st = KG.st, r = SIM.lever(st, i); if (!r.ok) { KG.sfx.laast(); KG.say('Sedlen er ikke fuld endnu.'); return; }
-        KG.sfx.koeb(); FX.fly('coin', KG.W / 2, 600, Math.min(10, Math.ceil(r.moenter / 30)), r.moenter);
-        FX.text(KG.W / 2, 520, '+' + KG.fmt(r.moenter), { icon: 'coin', fill: '#ffe27a', size: 60 });
-        L.vis = {}; KG.say('Leveret! Du fik ' + KG.fmt(r.moenter) + ' mønter.'); KG.save(); if (KG.RUND) KG.RUND.on('lever');
-      },
-      /* bjælkerne glider op til det rigtige tal. Første gang fra 0, så man ser dem fylde */
-      ease(key, want, dt) { const v = L.vis[key] == null ? 0 : L.vis[key], n = Math.abs(want - v) < 0.002 ? want : v + (want - v) * Math.min(1, dt * 3); L.vis[key] = n; return n; },
-      draw(ctx, t) {
-        const st = KG.st, s = KG.slideIn(L, t), list = SIM.bestTjek(st), n = list.length, dt = L.sidst ? Math.min(0.05, t - L.sidst) : 0; L.sidst = t;
-        const cw = n > 3 ? 420 : 480, gap = 34, pw = Math.max(1100, n * cw + (n - 1) * gap + 120), ph = 900, px = (KG.W - pw) / 2, py = 100 + (1 - s) * 60;
-        KG.dim(ctx, 0.5 * s, () => KG.close(L)); ctx.globalAlpha = s;
-        ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
-        closeBtn(ctx, px + pw - 30, py + 30, L);
-        KG.putFit(ctx, 'icon', { kind: 'opgave' }, px + 120, py + 80, 110, 110);
-        title(ctx, KG.W / 2, py + 80, 'Bestillinger', 70);
-        const x0 = (KG.W - (n * cw + (n - 1) * gap)) / 2, cy = py + 160, ch = 650;
-        list.forEach((b, i) => {
-          const x = x0 + i * (cw + gap), klar = SIM.bestKlar(b, st), ks = Object.keys(b.varer);
-          /* 0.2b: bestillingen står på Geminis seddel. En klar seddel bliver grøn som før */
-          { const se = KG.GRAFIK && KG.GRAFIK.filer.ui_seddel, si = se && se.bb ? Math.min(se.bb[2] - se.bb[0], se.bb[3] - se.bb[1]) * 0.14 : 0;
-            if (klar || !si || !KG.UI.slice(ctx, 'ui_seddel', x - 6, cy - 14, cw + 12, ch + 20, [si, si * 1.6, si, si], [40, 60, 40, 40])) ui.card(ctx, x, cy, cw, ch, { selected: klar, green: klar });
-            else KG.UI.bildAt(ctx, 'ui_naal', x + cw / 2, cy + 4, 70); }
-          /* hele sedlen: én stor bjælke øverst */
-          let sumH = 0, sumN = 0; ks.forEach((v) => { sumH += SIM.bestHar(st, b, v); sumN += b.varer[v]; });
-          const fAlt = L.ease(i + '_alt', sumN ? sumH / sumN : 0, dt);
-          fatBar(ctx, x + 34, cy + 34, cw - 68, 52, fAlt);
-          if (klar) KG.putFit(ctx, 'icon', { kind: 'check' }, x + cw / 2, cy + 60, 64, 64);
-          /* hver vare: stort billede, tal og bjælke */
-          const rh = ks.length > 2 ? 150 : 175;
-          ks.forEach((v, j) => {
-            const y = cy + 190 + j * rh, har = SIM.bestHar(st, b, v), skal = b.varer[v], ok = har >= skal;
-            const hop = ok ? 1 : 1 + Math.sin(t * 3 + i + j) * 0.03;
-            ctx.save(); ctx.translate(x + 92, y - 12); ctx.scale(hop, hop); KG.putFit(ctx, 'item', { kind: v }, 0, 0, 118, 118); ctx.restore();
-            /* v0.26: navnet under billedet, så man kan se, hvad det er (fx tomater: alle slags tæller) */
-            ui.text(ctx, x + 92, y + 62, KG.CROPS[v].navn + (KG.SORTER[v] && KG.SORTER[v].filter((so) => !so.vare).length > 1 ? ', alle slags' : ''), 30, { fill: COL.ink, weight: 700, fit: 176 });
-            KG.Z(x + 20, y - 70, 150, 140, () => { KG.sfx.tap(); KG.say(KG.CROPS[v].navn + '. ' + har + ' af ' + skal + '.'); }, 'bestvare_' + i + '_' + v);
-            ui.text(ctx, x + 180, y - 34, har + ' / ' + skal, 56, { fill: ok ? COL.green : COL.ink, anchor: 'left', weight: 700 });
-            fatBar(ctx, x + 180, y + 10, cw - 180 - 34, 40, L.ease(i + '_' + v, har / skal, dt), { segs: skal });
-            if (ok) KG.putFit(ctx, 'icon', { kind: 'check' }, x + cw - 56, y - 34, 60, 60);
-          });
-          /* belønningen */
-          const ry = cy + ch - 175;
-          KG.price(ctx, x + cw / 2 - 70, ry, { moenter: b.moenter }, 52, { plain: true });
-          KG.putFit(ctx, 'icon', { kind: 'star' }, x + cw / 2 + 85, ry, 60, 60); ui.text(ctx, x + cw / 2 + 122, ry + 2, '+' + b.xp, 46, { fill: COL.ink, anchor: 'left', weight: 700 });
-          if (klar) KG.pillBtn(ctx, x + 34, cy + ch - 116, cw - 68, 96, 'Lever', () => L.lever(i), 'lever_' + i, { gold: true, size: 48, art: { name: 'icon', params: { kind: 'check' } } });
-          else KG.btn(ctx, x + cw / 2, cy + ch - 68, 40, 'back', () => { SIM.skiftBest(st, i); L.vis = {}; KG.sfx.tap(); KG.say('Ny seddel.'); KG.save(); }, 'skift_' + i, { pad: 16 });
-        });
-        ui.text(ctx, KG.W / 2, py + ph - 44, 'Pilen giver en ny seddel', 40, { fill: COL.soft, weight: 600 });
-        ctx.globalAlpha = 1;
-        FX.draw(ctx);
-      },
-      key(k) { if (k === 'Escape') KG.close(L); }
-    };
-    return L;
-  };
+  /* V3.01 (del D): bestillingerne og grøntkassen ligger i screens/bestil.js */
 
   /* ============================================================
      v0.12: laden, husene og værkstedet
