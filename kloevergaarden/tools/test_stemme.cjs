@@ -51,7 +51,7 @@ const TYPES = { '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.woff2': 'font/w
       if (a.spilbar === false) T.push(a.navn + ' er åben!'); }
     for (const it of KG.SHOP) { T.push(it.siger, it.siger + ' Den har du.'); if (it.type !== 'outfit') T.push(it.navn + ' står nu på gården.'); }
     for (const c of KG.CARDS) T.push(c.say || c.q, c.fakta, 'Rigtigt! ' + c.fakta, 'Ikke helt. ' + c.fakta);
-    for (let n = 0; n <= KG.CARDS.length; n++) T.push('Din bog. Du har samlet ' + n + ' af ' + KG.CARDS.length + ' kort.');
+    for (let n = 0; n <= KG.CARDS.length; n++) T.push('Din bog. Du har samlet ' + n + ' kort.');   // V3.01 del H: uden det samlede tal
     try { for (const tb of KG.parts().tabs) if (tb && tb.navn) T.push(tb.navn); } catch (e) { /* ingen dele */ }
     const miss = [];
     for (const t of T.filter(Boolean)) { const p = V.plan(t); if (p.miss.length || !p.files.length) miss.push(t + '  [mangler: ' + p.miss.join(' | ') + ']'); }
