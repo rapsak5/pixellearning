@@ -435,6 +435,8 @@
   }
   UI.logo = function (ctx, x, y, size) {
     size = size || 150; var S = Math.round(size);
+    /* V3.02: Geminis logo (batch 15) med firkløveret. Bogstaverne i kode bruges kun, til billedet er hentet */
+    if (bild('logo')) { var lw = S * 6.2; bildAt(ctx, 'logo', x, y - S * 0.12, lw); return; }
     var w = S * 7.2, h = S * 1.7;
     if (!fontsReady(700) || typeof document === 'undefined') { ctx.save(); ctx.translate(x, y); drawLogo(ctx, S); ctx.restore(); return; }
     blit(ctx, 'logo|' + S, x, y, -w / 2, -h / 2, w, h, function (g) {

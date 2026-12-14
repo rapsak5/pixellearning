@@ -1,4 +1,5 @@
 /* Kløvergården-dybde: grafikmanifest. LAVET AF tools/grafik/byg.py. Ret ikke i hånden, kør værktøjet igen.
+   14/12 2026: 46 filer fra Gemini (V3.02: nye afgrøder, pære- og kirsebærtræer, varer, frø) lagt ind i hånden, b 302, kilde: gemini.
    11/12 2026: ui_indstillinger, ui_fuldskaerm, ui_fuldskaerm_ud og ui_genindlaes fra Gemini lagt ind i hånden (v0.26).
    4/12 2026: 40 filer fra Gemini (batch 14 UI, batch 16 jul og bg_start_jul) lagt ind i hånden, markeret kilde: gemini.
    s: available (findes), provisional (findes, skal laves om), missing (ikke produceret endnu).
@@ -8,7 +9,7 @@
   'use strict';
   KG.GRAFIK = {
     base: 'assets/grafik/', ext: 'webp', skala: 0.625,
-    stat: {"missing": 7, "available": 303},
+    stat: {"missing": 6, "available": 350},
     filer: {
       stilark: {"b":0,"dir":"reference","w":1536,"h":1024,"opaque":1,"bb":[0,0,1536,1024],"s":"missing","ref":1},
       bygning_stuehus: {"b":1,"dir":"buildings","w":1024,"h":1024,"bb":[77,163,946,962],"s":"available"},
@@ -269,7 +270,7 @@
       bg_start: {"b":15,"dir":"backgrounds","w":1536,"h":1024,"opaque":1,"s":"missing"},
       bg_lade_inde: {"b":15,"dir":"backgrounds","w":1536,"h":1024,"opaque":1,"s":"missing"},
       bg_kort: {"b":15,"dir":"backgrounds","w":1536,"h":1024,"opaque":1,"s":"missing"},
-      logo: {"b":15,"dir":"backgrounds","w":1536,"h":768,"s":"missing"},
+      logo: {"b":15,"dir":"backgrounds","w":1536,"h":433,"s":"available","bb":[11,11,1525,422],"kilde":"gemini"},
       jul_nissehue: {"b":16,"dir":"christmas","w":528,"h":528,"s":"available","bb":[96,28,431,500]},
       jul_figur_1: {"b":16,"dir":"christmas","w":1024,"h":1024,"s":"available","bb":[338,54,685,970]},
       jul_hoene: {"b":16,"dir":"christmas","w":587,"h":587,"s":"available","bb":[74,31,513,556]},
@@ -319,7 +320,53 @@
       jul_kat: {"b":32,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[302,133,776,885]},
       dyr_raev: {"b":34,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[147,241,952,820]},
       dyr_raev_loeb: {"b":34,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[95,281,957,768]},
-      dyr_hund_loeb: {"b":34,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[124,258,909,789]}
+      dyr_hund_loeb: {"b":34,"dir":"animals","w":1024,"h":1024,"s":"available","bb":[124,258,909,789]},
+      afgroede_agurk_halv: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[131,176,382,482],"kilde":"gemini"},
+      afgroede_agurk_moden: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[82,46,430,482],"kilde":"gemini"},
+      afgroede_artiskok_halv: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[107,258,405,482],"kilde":"gemini"},
+      afgroede_artiskok_moden: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[66,61,446,482],"kilde":"gemini"},
+      afgroede_artiskok_violet_moden: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[66,61,446,482],"kilde":"gemini"},
+      afgroede_asparges_halv: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[150,131,360,482],"kilde":"gemini"},
+      afgroede_asparges_moden: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[125,82,384,482],"kilde":"gemini"},
+      afgroede_graeskar_halv: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[38,208,474,482],"kilde":"gemini"},
+      afgroede_graeskar_moden: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[74,187,437,482],"kilde":"gemini"},
+      afgroede_porre_halv: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[91,69,421,482],"kilde":"gemini"},
+      afgroede_porre_moden: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[94,77,418,482],"kilde":"gemini"},
+      afgroede_salat_halv: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[38,171,474,482],"kilde":"gemini"},
+      afgroede_salat_moden: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[61,187,451,482],"kilde":"gemini"},
+      afgroede_salat_roed_halv: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[38,178,474,482],"kilde":"gemini"},
+      afgroede_salat_roed_moden: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[78,187,432,482],"kilde":"gemini"},
+      afgroede_selleri_halv: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[78,69,434,482],"kilde":"gemini"},
+      afgroede_selleri_moden: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[94,69,418,482],"kilde":"gemini"},
+      afgroede_squash_halv: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[64,154,446,482],"kilde":"gemini"},
+      afgroede_squash_moden: {"b":302,"dir":"crops","w":512,"h":512,"s":"available","bb":[86,187,424,482],"kilde":"gemini"},
+      trae_kirsebaer: {"b":302,"dir":"orchard","w":1024,"h":1024,"s":"available","bb":[98,133,926,963],"kilde":"gemini"},
+      trae_kirsebaer2_frugt: {"b":302,"dir":"orchard","w":1024,"h":1024,"s":"available","bb":[115,186,907,963],"kilde":"gemini"},
+      trae_kirsebaer_blomst: {"b":302,"dir":"orchard","w":1024,"h":1024,"s":"available","bb":[94,171,928,963],"kilde":"gemini"},
+      trae_kirsebaer_frugt: {"b":302,"dir":"orchard","w":1024,"h":1024,"s":"available","bb":[115,186,907,963],"kilde":"gemini"},
+      trae_paere: {"b":302,"dir":"orchard","w":1024,"h":1024,"s":"available","bb":[102,93,920,963],"kilde":"gemini"},
+      trae_paere2_frugt: {"b":302,"dir":"orchard","w":1024,"h":1024,"s":"available","bb":[115,118,907,963],"kilde":"gemini"},
+      trae_paere_blomst: {"b":302,"dir":"orchard","w":1024,"h":1024,"s":"available","bb":[102,93,920,963],"kilde":"gemini"},
+      trae_paere_frugt: {"b":302,"dir":"orchard","w":1024,"h":1024,"s":"available","bb":[115,122,907,963],"kilde":"gemini"},
+      vare_agurk: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[54,250,970,944],"kilde":"gemini"},
+      vare_artiskok: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[142,78,880,944],"kilde":"gemini"},
+      vare_artiskok_violet: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[142,78,880,944],"kilde":"gemini"},
+      vare_asparges: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[106,78,915,944],"kilde":"gemini"},
+      vare_asparges_hvid: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[54,146,970,944],"kilde":"gemini"},
+      vare_bladselleri: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[91,78,931,944],"kilde":"gemini"},
+      vare_graeskar: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[70,78,952,944],"kilde":"gemini"},
+      vare_hokkaido: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[106,78,915,944],"kilde":"gemini"},
+      vare_kirsebaer: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[54,165,970,944],"kilde":"gemini"},
+      vare_paere: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[54,118,970,944],"kilde":"gemini"},
+      vare_paere_conference: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[90,78,934,944],"kilde":"gemini"},
+      vare_porre: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[70,78,952,944],"kilde":"gemini"},
+      vare_salat: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[54,107,970,944],"kilde":"gemini"},
+      vare_salat_roed: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[54,133,970,944],"kilde":"gemini"},
+      vare_selleri: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[125,78,899,944],"kilde":"gemini"},
+      vare_squash: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[54,144,970,944],"kilde":"gemini"},
+      vare_squash_gul: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[54,150,970,944],"kilde":"gemini"},
+      vare_sylteagurk: {"b":302,"dir":"goods","w":1022,"h":1022,"s":"available","bb":[54,203,970,944],"kilde":"gemini"},
+      dyr_froe: {"b":302,"dir":"wildlife","w":768,"h":624,"s":"available","bb":[0,2,766,624],"kilde":"gemini"}
     }
   };
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

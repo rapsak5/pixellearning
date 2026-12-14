@@ -56,7 +56,10 @@
     loeg: { guleloeg: 'loeg_gul', roedloeg: 'loeg_roed', _: 'loeg_gul' },
     kaal: { hvidkaal: 'hvidkaal', groenkaal: 'groenkaal', _: 'hvidkaal' },
     tomat: { cherrytomat: 'cherrytomat', boeftomat: 'boeftomat', _: 'cherrytomat' },
-    jordbaer: { tidligjordbaer: 'jordbaer_tidlig', senjordbaer: 'jordbaer_sen', _: 'jordbaer_tidlig' }
+    jordbaer: { tidligjordbaer: 'jordbaer_tidlig', senjordbaer: 'jordbaer_sen', _: 'jordbaer_tidlig' },
+    /* V3.02 (14/12): de nye afgrøder fra Gemini. Sorter uden eget billede bruger artens billede */
+    salat: { roedsalat: 'salat_roed', _: 'salat' }, porre: { _: 'porre' }, agurk: { _: 'agurk' }, squash: { _: 'squash' },
+    selleri: { _: 'selleri' }, asparges: { _: 'asparges' }, artiskok: { violetartiskok: 'artiskok_violet', _: 'artiskok' }, graeskar: { _: 'graeskar' }
   };
   function vaelg(name, p) {
     var jul = !!p.nisse;
@@ -77,12 +80,13 @@
           var bf = 'afgroede_blomster_' + (1 + ((p.seed | 0) % 3));
           return { filer: [bf], ref: { stage: 3 }, refFil: bf, k: st === 2 ? 0.7 : 1, slags: 'afgroede' };
         }
-        /* V3.01 del A: de nye afgrøder tegnes i kode (src/art/afgroeder.js), til der er malede billeder. Sået jord er mark_saaet */
+        /* V3.02: de nye afgrøder har Geminis billeder. Koden i src/art/afgroeder.js er kun reserve og målestok. Sået jord er mark_saaet */
         var m = SORT[p.crop]; if (!m) return st === 0 && KG.CROPS && KG.CROPS[p.crop] && D.har('mark_saaet') ? { slags: 'tom' } : null;
         var base = m[p.sort] || m._;
         if (st === 0) return D.har('mark_saaet') ? { slags: 'tom' } : null;
         var moden = 'afgroede_' + base + '_moden';
         if (base === 'jordbaer_sen' && st === 2) base = 'jordbaer_tidlig';          // der er ingen sen halvvoksen
+        if (base === 'artiskok_violet' && st === 2) base = 'artiskok';              // V3.02: der er ingen violet halvvoksen
         var fil = st === 1 ? 'afgroede_spire' : 'afgroede_' + base + (st === 2 ? '_halv' : '_moden');
         if (st >= 2 && p.crop === 'kaal' && p.sick) fil = 'afgroede_kaal_bladlus';
         if (st >= 2 && p.crop === 'korn' && base === 'hvede' && p.traet) fil = 'afgroede_hvede_syg';
@@ -94,7 +98,13 @@
           var b = p.kind === 'aeble' ? 'trae_aeble_roed' : 'trae_aeble_gul';
           return { filer: [b + (p.fruit ? '_frugt' : p.blossom ? '_blomst' : '')], ref: { fruit: false, blossom: false }, refFil: b, slags: 'staa' };
         }
-        if (KG.TREES && KG.TREES[p.kind]) return null;   // V3.01 del A: pære- og kirsebærtræer tegnes i kode
+        /* V3.02: pære- og kirsebærtræer fra Gemini. Anden sort har sin egen frugt, men deler stamme og blomst */
+        if (/^(paere|kirsebaer)2?$/.test(p.kind)) {
+          var tb = p.kind.indexOf('paere') === 0 ? 'trae_paere' : 'trae_kirsebaer', t2 = /2$/.test(p.kind);
+          var tf = p.fruit ? tb + (t2 ? '2_frugt' : '_frugt') : p.blossom ? tb + '_blomst' : tb;
+          return { filer: [tf, tb], ref: { fruit: false, blossom: false }, refFil: tb, slags: 'staa' };
+        }
+        if (KG.TREES && KG.TREES[p.kind]) return null;
         return { filer: [(p.kind === 'skov2' ? 'trae_skov_2' : (p.seed | 0) % 3 === 2 ? 'trae_skov_3' : 'trae_skov_1')], slags: 'staa' };
       }
       case 'pine': return { filer: p.lights ? ['jul_juletrae'] : [(p.seed | 0) % 2 ? 'trae_gran_2' : 'trae_gran_1'], slags: 'staa' };
@@ -157,6 +167,7 @@
       case 'hund': { var hf = 'dyr_hund_' + ({ sort: 'sort', plet: 'plet' }[p.col] || 'brun'); return { filer: p.loeb && hf === 'dyr_hund_brun' && G.filer.dyr_hund_loeb ? ['dyr_hund_loeb', hf] : jul && hf === 'dyr_hund_brun' ? ['jul_hund', hf] : [hf], slags: 'staa', lille: true }; }
       /* v0.34: ræven fra Gemini. Den lister, eller den løber tilbage i skoven */
       case 'raev': if (!G.filer.dyr_raev) return null; return { filer: p.loeb && G.filer.dyr_raev_loeb ? ['dyr_raev_loeb', 'dyr_raev'] : ['dyr_raev'], slags: 'staa', lille: true };   // indtil billederne findes, tegnes den gamle ræv
+      case 'froe': return p.tudse ? null : { filer: ['dyr_froe'], slags: 'staa', lille: true };   // V3.02: Geminis frø (tudsen tegnes stadig i kode)
       case 'bee': return { filer: ['dyr_bi_flyver'], slags: 'luft', lille: true };
       case 'butterfly': return { filer: ['dyr_sommerfugl_gul'], slags: 'luft', lille: true };
       case 'ladybug': return { filer: ['dyr_mariehoene'], slags: 'luft', lille: true };
@@ -210,6 +221,16 @@
           aeg: 'vare_aeg', maelk: 'vare_maelk', uld: 'vare_uld', honning: 'vare_honning', mel: 'vare_mel',
           bacon: 'vare_bacon', syltetoej_jordbaer: 'vare_syltetoej_jordbaer', syltetoej_hindbaer: 'vare_syltetoej_hindbaer', syltetoej_solbaer: 'vare_syltetoej_solbaer', ribsgele: 'vare_ribsgele',   // v0.31
           broed: 'vare_broed', most: 'vare_most', smoer: 'vare_smoer', ost: 'vare_ost', kompost: 'vare_goedning', compost: 'vare_goedning',
+          /* V3.02: nye varer fra Gemini */
+          salat: 'vare_salat', hjertesalat: 'vare_salat', roedsalat: 'vare_salat_roed',
+          porre: 'vare_porre', sommerporre: 'vare_porre', vinterporre: 'vare_porre',
+          agurk: 'vare_agurk', slangeagurk: 'vare_agurk', sylteagurk: 'vare_sylteagurk',
+          squash: 'vare_squash', groensquash: 'vare_squash', gulsquash: 'vare_squash_gul',
+          selleri: 'vare_selleri', knoldselleri: 'vare_selleri', bladselleri: 'vare_bladselleri',
+          asparges: 'vare_asparges', groenasparges: 'vare_asparges', asparges_hvid: 'vare_asparges_hvid', hvidasparges: 'vare_asparges_hvid',
+          artiskok: 'vare_artiskok', groenartiskok: 'vare_artiskok', violetartiskok: 'vare_artiskok_violet',
+          graeskar: 'vare_graeskar', halloween: 'vare_graeskar', hokkaido: 'vare_hokkaido',
+          paere: 'vare_paere', paere2: 'vare_paere_conference', kirsebaer: 'vare_kirsebaer',
           regnsky: 'regnsky', kasse: 'ting_kartoffelkasse', regntoej: 'figur_regntoej', biavler: 'figur_biavler', regnorm: 'dyr_regnorm'
         };
         if (/^plage_/.test(p.kind) || /^vejr_/.test(p.kind)) return { filer: [p.kind], slags: 'ikon' };   /* v0.21 plager, v0.25 vejr */
