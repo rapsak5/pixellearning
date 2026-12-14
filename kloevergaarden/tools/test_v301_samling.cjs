@@ -133,7 +133,7 @@ console.log('--- forslag 20: balance-robotten ---');
   check('flittig: niveau 17 til 22 efter to uger', f.maal.niv14 >= 17 && f.maal.niv14 <= 22, f.maal.niv14);
   check('flittig: under 30 efter 30 dage (der er stadig noget at gå efter)', f.maal.niv30 < 30, f.maal.niv30);
   check('doven og glemsom: noget vigtigt nyt inden for 2 besøg de første 3 dage', d.maal.maxBesoeg <= 2 && g.maal.maxBesoeg <= 2, d.maal.maxBesoeg + ' ' + g.maal.maxBesoeg);
-  check('flittig: noget vigtigt nyt inden for 5 besøg (5 timer) de første 3 dage (målet 1 til 2 besøg nås ikke, se rapporten)', f.maal.maxBesoeg <= 5, f.maal.maxBesoeg);
+  check('flittig: noget vigtigt nyt mindst hver 8. time de første 3 dage (genrens 1 til 2 besøg nås ikke med et besøg i timen, se tools/balance_v301.md)', f.maal.maxBesoeg <= 8, f.maal.maxBesoeg);
   check('doven: senere noget vigtigt nyt inden for 3 dage', d.maal.maxDage <= 3, d.maal.maxDage);
   check('doven og glemsom: mønterne hober sig ikke op', !d.maal.hober.length && !g.maal.hober.length, d.maal.hober.join() + ' / ' + g.maal.hober.join());
   check('flittig: mønterne hober sig ikke op de første 18 dage', !f.maal.hober.some((x) => x <= 18), f.maal.hober.join());

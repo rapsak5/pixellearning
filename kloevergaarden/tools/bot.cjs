@@ -281,7 +281,7 @@ function act2(s, now, ctx) {
   s.trees.forEach((t) => { if (t.sort) arter[t.sort] = (arter[t.sort] || 0) + 1; });
   if (tc < s.trees.length) {
     const sorter = KG.TREE_ALLE.filter((so) => SIM.traeAaben(s, so));
-    const nyArt = sorter.find((so) => !s.trees.some((t) => t.sort && SIM.traeArt(t.sort) === SIM.traeArt(so)));
+    const nyArt = sorter.find((so) => !s.trees.some((t) => t.sort && SIM.traeArt(t.sort) === SIM.traeArt(so)) && !KG.TREE_ALLE.some((x) => s.sorter[x] && SIM.traeArt(x) === SIM.traeArt(so)));
     const sort = nyArt || sorter.slice().sort((a, b) => (arter[a] || 0) - (arter[b] || 0))[0];
     add(nyArt ? 'træ ' + SIM.traeArt(sort) + ' (ny art)' : 'træ ' + sort, SIM.treePris(s), () => SIM.plant(s, s.trees.find((t) => !t.sort).id, sort, now), !!nyArt);
   }
@@ -385,7 +385,23 @@ function dage(o) {
   return { type: o.type, navn: T.navn, rows, vigtigt, afst, log, s, maal };
 }
 
-module.exports = { play, fresh, efterOevebane, T0, KG, SIM, dage, besoeg, nytPaa, TYPER };
+/* tabellerne til tools/balance_v301.md: node tools/bot.cjs rapport */
+function rapport() {
+  const fmt = (x) => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const ud = [];
+  for (const type of Object.keys(TYPER)) {
+    const r = dage({ type, dage: 30 }), T = TYPER[type];
+    ud.push('### ' + T.navn + ' (' + (type === 'flittig' ? 'hver time kl. 7 til 22, 6 min' : type === 'doven' ? 'kl. 8, 15 og 20, 10 min' : 'kl. 19, 15 min, ikke dag ' + T.spring.map((d) => d + 1).join(', ')) + ')', '');
+    ud.push('| Dag | Besøg | Niveau | Mønter ved dagens slut | Højest | Kløverblade | Marker | Låst op og købt (det vigtige) |', '|---|---|---|---|---|---|---|---|');
+    r.rows.forEach((x) => ud.push('| ' + [x.dag, x.besoeg, x.niveau + (x.nyeNiv.length ? ' (+' + x.nyeNiv.length + ')' : ''), fmt(x.moenter) + (x.hober ? ' (hober sig op)' : ''), fmt(x.maxM), fmt(x.blade), x.marker, x.nyt.join(', ') || (x.besoeg ? '' : 'ikke spillet')].join(' | ') + ' |'));
+    const m = r.maal;
+    ud.push('', 'Mål: niveau ' + m.niv1 + ' efter dag 1, ' + m.niv14 + ' efter dag 14, ' + m.niv30 + ' efter dag 30. Længst mellem to vigtige ting de første 3 dage: ' + m.maxBesoeg + ' besøg. Derefter: ' + m.maxDage + ' dage. Sidste vigtige ting: dag ' + m.sidsteVigtige + '. Dage, hvor mønterne hober sig op: ' + (m.hober.length ? m.hober.join(', ') : 'ingen') + '.', '');
+  }
+  return ud.join('\n');
+}
+
+module.exports = { play, fresh, efterOevebane, T0, KG, SIM, dage, besoeg, nytPaa, TYPER, rapport };
+if (require.main === module && process.argv[2] === 'rapport') { console.log(rapport()); process.exit(0); }
 if (require.main === module && process.argv[2] === 'dage') {
   const r = dage({ type: process.argv[3] || 'flittig', dage: +(process.argv[4] || 30) });
   console.log('dag niveau mønter maks næste blade marker silo natur lever gk nyt');

@@ -190,7 +190,9 @@ const { setup } = require('./testlib.cjs');
   if (T.cards.length) console.log('Vidste du-kort undervejs: ' + T.cards.join(', '));
   await tap(page, 'omr_marken'); await waitScr(page, 'gaard'); await sleep(600);
   await page.evaluate(() => { for (let i = 0; i < 3; i++) window.KG.render(); }); await sleep(1200);   // første billeder laver sprites
-  const ms = await page.evaluate(() => { const t0 = performance.now(); for (let i = 0; i < 40; i++) window.KG.render(); return (performance.now() - t0) / 40; });
+  /* V3.01 del H: hvert billede tegnes helt færdigt (getImageData), så tiden også tæller selve tegningen. Uden det kan Chrome
+     gemme arbejdet til senere, og så måler testen kun JavaScript */
+  const ms = await page.evaluate(() => { const c = document.getElementById('c').getContext('2d'); const t0 = performance.now(); for (let i = 0; i < 40; i++) { window.KG.render(); c.getImageData(0, 0, 1, 1); } return (performance.now() - t0) / 40; });
   check('Marken tegnes hurtigt nok (under 16 ms pr. billede i softwaretegning)', ms < 16, `${ms.toFixed(1)} ms`);
   const fb = await G(page, 'k.fallbacks'), ci = await G(page, 'k.cache()');
   console.log(`billedcache: ${ci.n} billeder, ${(ci.px / 1e6).toFixed(1)} mio. pixels (loft ${ci.maxN} billeder og ${ci.maxPx / 1e6} mio. pixels)`);

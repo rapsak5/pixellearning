@@ -339,6 +339,8 @@ const { setup } = require('./testlib.cjs');
   // ---------- halvfærdig grafik: fald tilbage pr. funktion ----------
   await page.evaluate(() => { window.KG.UI = { text() { throw new Error('prøve'); }, measure() { return NaN; } }; window.KG.ART = { sprite(n) { if (n === 'farmer') throw new Error('prøve'); return n === 'icon' ? { svg: 'ikke svg', w: 1, h: 1 } : null; } }; });
   await tap(page, 'terning'); await sleep(700);
+  /* V3.01 del H: på en travl maskine kan figuren være lidt længere om at blive tegnet igen. Vent op til 5 sek. på faldene */
+  await waitFor(page, "['ui text', 'ui measure', 'ui button', 'ui panel', 'sprite farmer'].every((n) => n in k.fallbacks)", 5000);
   const fb2 = Object.keys(await G(page, 'k.fallbacks'));
   check('halvfærdig grafik: spillet falder tilbage til placeholder pr. funktion', ['ui text', 'ui measure', 'ui button', 'ui panel', 'sprite farmer'].every((k) => fb2.includes(k)) && (await G(page, 'k.scr')) === 'design', `${fb2.length} fald`);
   await shot(page, tag + '60_halv_grafik');

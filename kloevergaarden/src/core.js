@@ -445,7 +445,7 @@
   function render() {
     useTick++;
     ctx.setTransform(k, 0, 0, k, 0, 0);
-    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'medium';
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'medium';   // V3.01 del H: før 'high'. Billederne er gemt i den rigtige størrelse, så forskellen kan ikke ses, men tegningen er hurtigere
     zones = [];
     if (portrait) { drawRotate(ctx, time); return; }
     const S = screens[scr];
