@@ -647,6 +647,7 @@
       if (!p.open) return;
       const v = SIM.plotView(st, p, now), by = c[1] - 150;
       small(ctx, c[0], c[1] - 96, 0.78, () => ui.wormbar(ctx, 0, 0, G.soil[d.id], 160));
+      if (SIM.markStjerne && SIM.markStjerne(st, p)) KG.putFit(ctx, 'icon', { kind: 'star' }, c[0] + 86, c[1] - 98, 42, 42);   // V3.01: sund jord
       if (v.ready) { const fuld = !G.pladsTil(SIM.vareOf(p.crop, KG.SORT[p.sort] || KG.SORTER[p.crop][0]), SIM.yieldOf(st, p, KG.now())); small(ctx, c[0], by + bob, 0.85, () => { ui.ready(ctx, 0, 0, v.crop); if (v.sick || fuld) ui.warn(ctx, 52, -30, 24); }); KG.ZC(c[0], by, 64, () => G.tapPlot(d.id), 'klar' + d.id); }
       else if (v.crop && v.sick) { ui.warn(ctx, c[0], by + bob, 30); KG.ZC(c[0], by, 50, () => G.tapPlot(d.id), 'lus' + d.id); }
       else if (v.crop) small(ctx, c[0], by + 20, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
@@ -1034,6 +1035,10 @@
       /* en ruin får en hammer, når man har niveauet til at renovere den. Før det er der ro */
       if (!b.lvl) { if (!v.laast) bobbel(ctx, c[0], by + bob, { icon: 'hammer', gold: SIM.afford(st, v.naeste.pris) }, () => G.tapByg(id), 'nybyg_' + id); return; }
       if (!KG.BYG[id].opskrift) return;
+      /* V3.01: husets stjerner (mestring) ved foden af huset */
+      const ms = SIM.mestring ? SIM.mestring(st, id) : 0;
+      const kk = Math.max(0.6, k / 1.3);
+      for (let i = 0; i < ms; i++) KG.putFit(ctx, 'icon', { kind: 'star' }, c[0] + (i - (ms - 1) / 2) * 28 * kk, c[1] + 30 * kk, 28 * kk, 28 * kk);
       const pv = SIM.prodView(st, id, now);
       if (pv.state === 'faerdig') { small(ctx, c[0], by + bob, 0.85, () => ui.ready(ctx, 0, 0, Object.keys(pv.ud)[0])); KG.ZC(c[0], by, 64, () => G.prodHent(id), 'hent_' + id); }
       else if (pv.state === 'laver') small(ctx, c[0], by + 20, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(pv.left)));
@@ -1070,6 +1075,8 @@
     let c = [KG.LW / 2, KG.H / 2 + 120]; if (q) { setIso(q[0]); c = ISO.iso(q[1], q[2]); } KG.sfx.hoest(); G.farmer.hop = 1;
     const u = r.ud[0]; SIM.sidstGemt = r.gemt; G.sale(u.vare, u.n, r.moenter, c[0], c[1] - 120, true);
     if (!G.said['prod_' + id]) { G.said['prod_' + id] = 1; KG.say(KG.CROPS[u.vare].navn + ' er færdig. Forædlede varer er meget mere værd.'); }
+    /* V3.01: mestring. En ny stjerne på huset */
+    if (r.stjerne) { const M = KG.MESTRING.siger; FX.pop(c[0], c[1] - 160, '#ffd34a'); KG.say(r.mester + M.dygtigere + ' ' + M.stjerne[r.stjerne - 1]); }
     KG.save(); return r;
   };
 

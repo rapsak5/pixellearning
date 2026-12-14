@@ -35,7 +35,8 @@ const { setup } = require('./testlib.cjs');
     return { mel: vaerdi(B.moelle.opskrift[0], 'ud') / vaerdi(B.moelle.opskrift[0], 'ind'), broed: vaerdi(B.bageri.opskrift[0], 'ud') / vaerdi(B.bageri.opskrift[0], 'ind'),
       alle: ['moelle', 'mosteri', 'bageri', 'mejeri', 'syltehus'].every((id) => B[id].opskrift.every((o) => vaerdi(o, 'ud') >= 2 * vaerdi(o, 'ind'))), korn: C.korn.pris, melP: C.mel.pris, broedP: C.broed.pris }; });
   check('mel er mindst dobbelt så meget værd som kornet, det er lavet af', p.mel >= 2.3, JSON.stringify(p));
-  check('brød er mindst dobbelt så meget værd som mel og æg', p.broed >= 2.8, JSON.stringify(p));
+  /* V3.01 (prisreglen, del B): mel er mere værd nu, så brødet sættes af gulvet (2 gange mel og æg), ikke af den gamle faktor 3 */
+  check('brød er mindst dobbelt så meget værd som mel og æg', p.broed >= 2, JSON.stringify(p));
   check('alle huse giver mindst dobbelt værdi', p.alle, JSON.stringify(p));
 
   /* 3. sælg overskud gemmer det, bestillingen og huset skal bruge */

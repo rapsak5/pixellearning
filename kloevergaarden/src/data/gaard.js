@@ -137,16 +137,66 @@
      og bliver aldrig solgt af sig selv, så de kan gemmes til gårdbutikken og bestillingerne */
   KG.KOELERUM = { bacon: 1 };
   ['moelle', 'mosteri', 'bageri', 'mejeri', 'syltehus'].forEach(function (id) { KG.BYG[id].opskrift.forEach(function (o) { for (var k in o.ud) KG.KOELERUM[k] = 1; }); });
-  /* v0.34 (Kaspers ønske 13/12): hvert led i forædlingen skal kunne betale sig. Prisen på det, et hus laver,
-     regnes ud fra råvarerne gange en faktor. Korn bliver til mel (x2,5), og mel og æg bliver til brød (x3).
-     Så er brød 7 til 8 gange så meget værd som det korn, der gik til det */
-  KG.FORAEDL = { mel: 2.5, most: 2.6, smoer: 2.4, ost: 2.8, syltetoej_jordbaer: 2.6, syltetoej_hindbaer: 2.8, syltetoej_solbaer: 2.8, ribsgele: 2.8, broed: 3, honningkage: 3 };
+  /* V3.01 (forslag 3, genrens prisregel som i Hay Day og FarmVille 2). Før (v0.34) var prisen råvarerne gange en
+     faktor pr. vare (KG.FORAEDL), så varer med dyre råvarer fik et kæmpe tillæg, og mel og most næsten intet.
+     Nu er tillægget for tiden i huset det samme for alle huse:
+         udbyttets værdi = råvarernes værdi + A x kvadratroden af minutterne i huset
+     Tillægget vokser med kvadratroden af tiden, så korte varer giver flest mønter pr. minut (til den, der er aktiv),
+     og lange varer giver mest pr. gang (til den, der kommer igen). Hay Day bruger A cirka 3,5 i sin skala.
+     A = 13 holder spillets skala: det samlede tillæg for én portion i hvert hus er næsten det samme som før (2.289 mønter mod 2.279).
+     gulv: v0.34-reglen gælder stadig, forædling giver mindst dobbelt værdi. Er råvarerne dyre (brød, honningkager,
+     jordbærsyltetøj), er det gulvet, der sætter prisen.
+     ret: afgrøder, der falder ud af mønstret på marken (mønter pr. minut skal falde med længden). Kartofler gav
+     0,91 mønt i minuttet mod gulerøddernes 1,25, nu 1,37.
+     Tabellen før og efter: node tools/pristabel.cjs */
+  KG.PRISREGEL = { A: 13, gulv: 2, ret: { kartoffel: 12 } };
   KG.foraedlPriser = function () {
-    var huse = ['moelle', 'mosteri', 'mejeri', 'syltehus', 'bageri'];   // møllen først, for bageriet bruger mel
-    huse.forEach(function (id) { KG.BYG[id].opskrift.forEach(function (o) {
+    var R = KG.PRISREGEL;
+    for (var k0 in R.ret) if (KG.CROPS[k0]) KG.CROPS[k0].pris = R.ret[k0];
+    /* tre gange igennem, så varer lavet af forædlede varer (brød af mel, honningkager af smør) får de nye priser */
+    for (var gang = 0; gang < 3; gang++) (KG.HUSE || []).forEach(function (id) { (KG.BYG[id].opskrift || []).forEach(function (o) {
+      if (o.saeg) return;   // drivhuset dyrker afgrøder. Deres pris følger marken
       var ind = 0, ud = 0, k; for (k in o.ind) ind += o.ind[k] * KG.CROPS[k].pris; for (k in o.ud) ud += o.ud[k];
-      for (k in o.ud) if (KG.FORAEDL[k]) KG.CROPS[k].pris = Math.max(KG.CROPS[k].pris || 0, Math.round(ind * KG.FORAEDL[k] / ud));
+      var v = Math.max(R.gulv * ind, ind + R.A * Math.sqrt(o.tid / 60));
+      for (k in o.ud) KG.CROPS[k].pris = Math.max(1, Math.round(v / ud));
     }); });
+  };
+
+  /* V3.01 (forslag 4, portioner som i FarmVille 2): et hus kan opgraderes til at lave 2, 3 og 5 ad gangen.
+     Råvarer og udbytte ganges med portionen, tiden med tid (så store portioner er lidt hurtigere pr. stk.).
+     Tiden rundes som alt andet (fra 1 time ned til hele halve timer) og må højst være KG.TID_MAX. Bliver den længere,
+     kan portionen ikke vælges til den opskrift.
+     Opgraderingen koster renoveringens pris gange x i mønter, plus kløverblade, og materialer fra del C, hvis de findes
+     (KG.PORTION_MAT: hvilket materiale hvert hus bruger). Den er færdig med det samme */
+  KG.PORTION = [
+    { n: 1, tid: 1 },
+    { n: 2, tid: 1.75, x: 1.5, blade: 2, mat: 3 },
+    { n: 3, tid: 2.5, x: 4, blade: 4, mat: 6 },
+    { n: 5, tid: 4, x: 10, blade: 8, mat: 10 }
+  ];
+  KG.PORTION_MAT = { moelle: 'halm', bageri: 'halm', mosteri: 'trae', syltehus: 'trae', drivhus: 'trae', mejeri: 'sten' };
+
+  /* V3.01 (forslag 5, mestring som i Hay Day): hvert hus samler timer i produktion (når varen hentes).
+     Efter 2, 8 og 24 timer får huset 1, 2 og 3 stjerner. Stjerne 1: 10 % mere i salg af husets varer.
+     Stjerne 2: halvanden gang erfaring, når man henter. Stjerne 3: 15 % kortere tid.
+     mester: hvem der bliver dygtigere (Otto siger det, når en stjerne kommer).
+     mark: en mark med sund jord (godt sædskifte) får en lille stjerne. Den er kun til at se på */
+  KG.MESTRING = {
+    timer: [2, 8, 24], salg: 1.1, xp: 1.5, tid: 0.85,
+    mester: { moelle: 'Mølleren', mosteri: 'Æblepresseren', bageri: 'Bageren', drivhus: 'Gartneren', mejeri: 'Mejeristen', syltehus: 'Syltekokken' },
+    mark: 0.85,
+    /* Ottos replikker (stille, til Isabella har indtalt dem) */
+    siger: {
+      dygtigere: ' er blevet dygtigere.',
+      stjerne: ['Nu får du mere for varerne.', 'Nu giver det mere erfaring.', 'Nu går det hurtigere.'],
+      info: 'Stjernerne viser, hvor dygtigt huset er. Jo mere huset laver, jo flere stjerner får det.',
+      alle: 'Huset har alle tre stjerner. Det er så dygtigt, som det kan blive.',
+      lang: 'Det tager over 6 timer. Vælg en mindre portion.',
+      portionLang: 'Den portion tager over 6 timer.',
+      portionLaast: 'Opgrader huset, så kan det lave flere ad gangen.',
+      opgraderet: 'Huset er opgraderet.',
+      mat: 'Du mangler materialer.'
+    }
   };
   /* v0.29: det, der kan stå på gårdbutikkens hylder */
   KG.BUTIK_VARER = ['broed', 'bacon', 'syltetoej_jordbaer', 'syltetoej_hindbaer', 'syltetoej_solbaer', 'ribsgele', 'ost', 'smoer', 'most', 'maelk', 'aeg', 'mel', 'uld'];
