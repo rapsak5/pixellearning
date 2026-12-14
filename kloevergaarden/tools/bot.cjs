@@ -338,6 +338,11 @@ function dage(o) {
     kNavn.push(n);
   };
   /* mønter, der hober sig op: mere end det dobbelte af det dyreste, man kan købe for mønter lige nu (eller over 20.000, når der intet er) */
+  /* et køb med danske navne til tabellen */
+  const navnPaa = (n) => { const id = n.split(' ')[n.startsWith('ny') ? 2 : 1], lc = (x) => x.toLowerCase();
+    if (/^nyt hus/.test(n)) return lc(KG.BYG[id].navn); if (/^nyt dyr/.test(n)) return lc(KG.DYR[id].navn); if (/^natur/.test(n)) return lc(KG.NATUR[id].navn);
+    if (/^silo/.test(n)) return 'silo trin ' + (SIM.bygLvl(s, 'silo', curNow + 864e5) || ''); if (/\(ny art\)/.test(n)) return lc(KG.TRAE_ARTER[id].navn);
+    if (/^udvid/.test(n)) return lc(KG.BYG[id].bestemt) + ' større'; if (/^dyr .* trin/.test(n)) return 'flere ' + lc(KG.DYR[id].navn); return n; };
   const naesteKoeb = () => { let mx = 0; const pp = SIM.plotPrice(s); if (pp && SIM.openPlots(s) < SIM.maxMarker(s)) mx = Math.max(mx, pp.moenter || 0);
     for (const id of KG.BYG_ORDER) { const B = KG.BYG[id], b = s.byg[id]; const nx = b && !b.doneAt && s.niveau >= (B.niveau || 1) && B.lvl[b.lvl]; if (nx && nx.pris) mx = Math.max(mx, nx.pris.moenter || 0); }
     for (const id of KG.HUSE) if (SIM.bygLvl(s, id, curNow)) { const v = SIM.portionNaeste(s, id); if (v) mx = Math.max(mx, v.pris.moenter); }
@@ -346,7 +351,7 @@ function dage(o) {
   const dagSlut = (d) => {
     const lv = s.niveau, nk = naesteKoeb();
     rows.push({ dag: d + 1, niveau: lv, moenter: s.moenter, maxM, blade: s.blade, xp: s.xp, marker: SIM.openPlots(s), naeste: nk, hober: s.moenter > Math.max(2 * nk, nk ? 0 : 20000),
-      nyt: kNavn.filter((n) => kat(n)).map((n) => n.replace(/^nyt hus |^nyt dyr |^natur |^silo /, '').replace(/^træ (\w+) \(ny art\)/, '$1træ').replace(/^udvid (\w+)/, '$1 større').replace(/^dyr (\w+) trin/, 'flere $1')),
+      nyt: kNavn.filter((n) => kat(n)).map(navnPaa),
       nyeNiv: (() => { const a = []; for (let L = lvlFoer + 1; L <= lv; L++) a.push(L); return a; })(),
       silo: SIM.bygLvl(s, 'silo', curNow), oe: !!(s.oe && s.oe.maerke), besoeg: liste.filter((b) => b.dag === d).length,
       marker_koebt: kNavn.filter((n) => n === 'mark').length, portioner: kNavn.filter((n) => /^portion/.test(n)).length,
@@ -392,8 +397,9 @@ function rapport() {
   for (const type of Object.keys(TYPER)) {
     const r = dage({ type, dage: 30 }), T = TYPER[type];
     ud.push('### ' + T.navn + ' (' + (type === 'flittig' ? 'hver time kl. 7 til 22, 6 min' : type === 'doven' ? 'kl. 8, 15 og 20, 10 min' : 'kl. 19, 15 min, ikke dag ' + T.spring.map((d) => d + 1).join(', ')) + ')', '');
-    ud.push('| Dag | Besøg | Niveau | Mønter ved dagens slut | Højest | Kløverblade | Marker | Låst op og købt (det vigtige) |', '|---|---|---|---|---|---|---|---|');
-    r.rows.forEach((x) => ud.push('| ' + [x.dag, x.besoeg, x.niveau + (x.nyeNiv.length ? ' (+' + x.nyeNiv.length + ')' : ''), fmt(x.moenter) + (x.hober ? ' (hober sig op)' : ''), fmt(x.maxM), fmt(x.blade), x.marker, x.nyt.join(', ') || (x.besoeg ? '' : 'ikke spillet')].join(' | ') + ' |'));
+    ud.push('| Dag | Besøg | Niveau | Mønter ved dagens slut | Højest | Kløverblade | Marker | Låst op (nye niveauer) | Købt og bygget (det vigtige) |', '|---|---|---|---|---|---|---|---|---|');
+    const laast = (x) => { const a = []; x.nyeNiv.forEach((L) => nytPaa(L).forEach((t) => { if (!/ mark(er)?$/.test(t) && a.indexOf(t) < 0) a.push(t); })); return a.join(', '); };
+    r.rows.forEach((x) => ud.push('| ' + [x.dag, x.besoeg, x.niveau + (x.nyeNiv.length ? ' (+' + x.nyeNiv.length + ')' : ''), fmt(x.moenter) + (x.hober ? ' (hober sig op)' : ''), fmt(x.maxM), fmt(x.blade), x.marker, laast(x), x.nyt.join(', ') || (x.besoeg ? '' : 'ikke spillet')].join(' | ') + ' |'));
     const m = r.maal;
     ud.push('', 'Mål: niveau ' + m.niv1 + ' efter dag 1, ' + m.niv14 + ' efter dag 14, ' + m.niv30 + ' efter dag 30. Længst mellem to vigtige ting de første 3 dage: ' + m.maxBesoeg + ' besøg. Derefter: ' + m.maxDage + ' dage. Sidste vigtige ting: dag ' + m.sidsteVigtige + '. Dage, hvor mønterne hober sig op: ' + (m.hober.length ? m.hober.join(', ') : 'ingen') + '.', '');
   }
