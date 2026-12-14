@@ -21,6 +21,7 @@ const { setup } = require('./testlib.cjs');
     st.trees.forEach((t, i) => { t.sort = i % 2 ? 'aeble2' : 'aeble'; t.plantet = n - 9e6; t.readyAt = n + 3e6; t.gen = [0, 5, 14, 18, 22, 26, 30, 40][i]; });
     st.buske.forEach((t, i) => { if (i < 9) { t.sort = KG.BUSK_ORDER[i % 4]; t.plantet = n - 9e6; t.readyAt = n + 3e6; t.gen = i * 3; } });
     Object.assign(st.lager, { mel: 20, aeg: 20, aeble: 60, jordbaer: 20, hindbaer: 30, solbaer: 30, ribs: 30, maelk: 30, bacon: 8, broed: 6, ost: 2 });
+    if (st.mat) st.mat = { halm: 50, kvas: 50, sten: 50, trae: 50 };   // V3.01: udvidelserne koster også træ og sten
     KG.save(); });
 
   /* 1. bageriet kan udvides og laver flere ting på samme tid */
