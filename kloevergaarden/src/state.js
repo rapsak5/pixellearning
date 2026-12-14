@@ -32,6 +32,7 @@
       gem: {},
       byg: newByg(),
       prod: {}, prodX: {},
+      port: {}, mest: {},   // V3.01: portioner og mestring i husene
       butik: { hylder: [], kasse: 0, solgt: 0 },
       ved: { log: now, hotel: now, honning: now },
       power: { regnsky: 0, kasse: 0, bog: 0 },
@@ -101,6 +102,13 @@
     return o;
   }
 
+  /* en plads i et hus. V3.01: n (portionen) og tid (sekunder, til mestringen) */
+  function slotInd(q, now) {
+    var p = { r: q.r | 0, startAt: num(q.startAt, now), readyAt: num(q.readyAt, now) };
+    if (q.n > 1) p.n = Math.floor(num(q.n, 1, 1, 99));
+    if (q.tid > 0) p.tid = num(q.tid, 0, 0, 86400);
+    return p;
+  }
   function migrate(o, now) {
     var s = fresh(now);
     if (!o || typeof o !== 'object') return s;
@@ -120,13 +128,20 @@
     }
     if (o.prod && typeof o.prod === 'object') for (var pk in o.prod) {
       var pq = o.prod[pk], B = KG.BYG[pk]; if (!B || !B.opskrift || !pq || typeof pq !== 'object' || !(num(pq.readyAt, 0) > 0) || !B.opskrift[pq.r | 0]) continue;
-      s.prod[pk] = { r: pq.r | 0, startAt: num(pq.startAt, now), readyAt: num(pq.readyAt, now) };
+      s.prod[pk] = slotInd(pq, now);
     }
     /* v0.29: husenes ekstra pladser og gårdbutikkens hylder */
     if (o.prodX && typeof o.prodX === 'object') for (var xk in o.prodX) {
       var XB = KG.BYG[xk], xa = o.prodX[xk]; if (!XB || !XB.opskrift || !Array.isArray(xa)) continue;
-      s.prodX[xk] = xa.slice(0, 8).map(function (q) { return q && typeof q === 'object' && num(q.readyAt, 0) > 0 && XB.opskrift[q.r | 0] ? { r: q.r | 0, startAt: num(q.startAt, now), readyAt: num(q.readyAt, now) } : { r: 0, startAt: 0, readyAt: 0 }; });
+      s.prodX[xk] = xa.slice(0, 8).map(function (q) { return q && typeof q === 'object' && num(q.readyAt, 0) > 0 && XB.opskrift[q.r | 0] ? slotInd(q, now) : { r: 0, startAt: 0, readyAt: 0 }; });
     }
+    /* V3.01: portioner (st.port) og mestring (st.mest) i husene */
+    if (o.port && typeof o.port === 'object') for (var po in o.port) {
+      var pv = o.port[po]; if (!KG.BYG[po] || !KG.BYG[po].opskrift || !pv || typeof pv !== 'object' || !KG.PORTION) continue;
+      var pl = Math.floor(num(pv.lvl, 0, 0, KG.PORTION.length - 1)), pn = Math.floor(num(pv.n, 1, 1, 99));
+      s.port[po] = { lvl: pl, n: KG.PORTION.slice(0, pl + 1).some(function (q) { return q.n === pn; }) ? pn : 1 };
+    }
+    if (o.mest && typeof o.mest === 'object') for (var mk in o.mest) if (KG.BYG[mk] && KG.BYG[mk].opskrift) { var mv = num(o.mest[mk], 0, 0, 1e9); if (mv > 0) s.mest[mk] = mv; }
     if (o.butik && typeof o.butik === 'object') {
       s.butik.kasse = Math.floor(num(o.butik.kasse, 0, 0, 9999999)); s.butik.solgt = Math.floor(num(o.butik.solgt, 0, 0, 99999999));
       if (Array.isArray(o.butik.hylder)) s.butik.hylder = o.butik.hylder.slice(0, 12).map(function (h) {

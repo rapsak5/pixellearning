@@ -106,7 +106,7 @@
   var earn0 = SIM.earn;
   /* salg uden at fylde bestillinger (de leveres fra laden) */
   SIM.salg = function (st, vare, n) {
-    var v = n * KG.CROPS[vare].pris; if (n <= 0) return 0;
+    var v = Math.round(n * KG.CROPS[vare].pris * SIM.salgFaktor(st, vare)); if (n <= 0) return 0;   // V3.01: mestring giver 10 % mere
     st.moenter += v; st.stat.solgt += n; st.stat.tjent += v;
     return v;
   };
@@ -142,7 +142,7 @@
   SIM.behold = function (st, vare) {
     var n = 0;
     (st.best || []).forEach(function (b) { if (b && b.varer && b.varer[vare]) n += Math.max(0, b.varer[vare] - ((b.har && b.har[vare]) || 0)); });
-    var hus = 0; (KG.HUSE || []).forEach(function (id) { if (st.byg[id] && st.byg[id].lvl) KG.BYG[id].opskrift.forEach(function (o) { if (o.ind[vare]) hus = Math.max(hus, o.ind[vare]); }); });
+    var hus = 0; (KG.HUSE || []).forEach(function (id) { if (st.byg[id] && st.byg[id].lvl) KG.BYG[id].opskrift.forEach(function (o) { if (o.ind[vare]) hus = Math.max(hus, o.ind[vare] * SIM.portion(st, id)); }); });   // V3.01: en hel portion
     return n + hus;
   };
   SIM.overskudSalg = function (st, vare) { if (KG.KOELERUM && KG.KOELERUM[vare]) return 0; return Math.max(0, SIM.overskud(st, vare) - SIM.behold(st, vare)); };
@@ -191,11 +191,17 @@
   };
 
   /* ---------- forædling ---------- */
-  SIM.kanLave = function (st, id, r) {
+  /* V3.01: portion n (1, 2, 3 eller 5) ganger råvarer og udbytte. Uden n bruges husets valgte portion */
+  var gange = function (m, n) { var o = {}; for (var k in m) o[k] = m[k] * n; return o; };
+  /* drivhuset: én såsæd pr. portion fra laden, resten købes som frø */
+  var froePris = function (st, o, n) { return o.saeg ? Math.max(0, n - SIM.har(st, o.saeg)) * o.froe : 0; };
+  SIM.kanLave = function (st, id, r, n) {
     var o = KG.BYG[id].opskrift[r]; if (!o) return false;
-    for (var k in o.ind) if (SIM.har(st, k) < o.ind[k]) return false;
+    if (n == null) n = SIM.portion(st, id);
+    if (!SIM.portionOk(st, id, r, n)) return false;
+    for (var k in o.ind) if (SIM.har(st, k) < o.ind[k] * n) return false;
     /* v0.28: drivhuset sår med egen såsæd fra laden, ellers købes frø */
-    if (o.saeg && SIM.har(st, o.saeg) < 1 && st.moenter < o.froe) return false;
+    if (o.saeg && st.moenter < froePris(st, o, n)) return false;
     return true;
   };
   /* v0.29 (Kaspers ønske 12/12): et hus har en plads pr. trin. Plads 0 er st.prod[id], resten ligger i st.prodX[id] */
@@ -210,9 +216,9 @@
   SIM.slotView = function (st, id, i, now) {
     var p = SIM.slot(st, id, i);
     if (!p.readyAt) return { i: i, state: 'ledig' };
-    var o = KG.BYG[id].opskrift[p.r];
-    if (now >= p.readyAt) return { i: i, state: 'faerdig', r: p.r, ud: o.ud };
-    return { i: i, state: 'laver', r: p.r, ud: o.ud, left: p.readyAt - now, frac: Math.max(0, Math.min(1, (now - p.startAt) / Math.max(1, p.readyAt - p.startAt))), blade: SIM.skyndPris(p.readyAt - now, SIM.SKYND.hus) };
+    var o = KG.BYG[id].opskrift[p.r], n = p.n || 1, ud = gange(o.ud, n);
+    if (now >= p.readyAt) return { i: i, state: 'faerdig', r: p.r, ud: ud, n: n };
+    return { i: i, state: 'laver', r: p.r, ud: ud, n: n, left: p.readyAt - now, frac: Math.max(0, Math.min(1, (now - p.startAt) / Math.max(1, p.readyAt - p.startAt))), blade: SIM.skyndPris(p.readyAt - now, SIM.SKYND.hus) };
   };
   SIM.slots = function (st, id, now) { var n = SIM.pladser(st, id, now), out = []; for (var i = 0; i < n; i++) out.push(SIM.slotView(st, id, i, now)); return out; };
   /* samlet: færdig, hvis én plads er færdig. Laver, hvis alle er i gang. Ellers klar til at starte */
@@ -224,33 +230,39 @@
     if (ledige) return { state: 'klar_til', ledige: ledige, n: S.length, laver: l };
     return { state: 'laver', r: l.r, ud: l.ud, i: l.i, left: l.left, frac: l.frac, blade: l.blade, ledige: 0, n: S.length };
   };
-  SIM.prodStart = function (st, id, r, now) {
+  SIM.prodStart = function (st, id, r, now, n) {
     var B = KG.BYG[id]; if (!B || !B.opskrift || !B.opskrift[r]) return { ok: false, why: 'ukendt' };
     SIM.bygTjek(st, now);
     if (!st.byg[id].lvl) return { ok: false, why: 'ikke_bygget' };
-    var n = SIM.pladser(st, id, now), i = -1;
-    for (var j = 0; j < n; j++) if (!SIM.slot(st, id, j).readyAt) { i = j; break; }
+    if (n == null) n = SIM.portion(st, id);
+    if (SIM.portioner(st, id).indexOf(n) < 0) return { ok: false, why: 'portion' };
+    if (!SIM.portionOk(st, id, r, n)) return { ok: false, why: 'lang' };
+    var pl = SIM.pladser(st, id, now), i = -1;
+    for (var j = 0; j < pl; j++) if (!SIM.slot(st, id, j).readyAt) { i = j; break; }
     if (i < 0) return { ok: false, why: 'travl' };
-    if (!SIM.kanLave(st, id, r)) return { ok: false, why: 'mangler' };
-    var o = B.opskrift[r];
-    for (var k in o.ind) tag(st, k, o.ind[k]);
-    if (o.saeg) { if (SIM.har(st, o.saeg) >= 1) tag(st, o.saeg, 1); else st.moenter -= o.froe; }
-    var p = SIM.slot(st, id, i); p.r = r; p.startAt = now; p.readyAt = now + o.tid * 1000;
+    if (!SIM.kanLave(st, id, r, n)) return { ok: false, why: 'mangler' };
+    var o = B.opskrift[r], tid = SIM.prodTid(st, id, r, n);
+    for (var k in o.ind) tag(st, k, o.ind[k] * n);
+    if (o.saeg) { var fp = froePris(st, o, n); tag(st, o.saeg, Math.min(n, SIM.har(st, o.saeg))); st.moenter -= fp; }
+    var p = SIM.slot(st, id, i); p.r = r; p.n = n; p.tid = tid; p.startAt = now; p.readyAt = now + tid * 1000;
     tael(st, 'prod_' + id);
-    return { ok: true, readyAt: p.readyAt, i: i };
+    return { ok: true, readyAt: p.readyAt, i: i, n: n, tid: tid };
   };
-  /* henter én plads (i) eller alle færdige pladser */
+  /* henter én plads (i) eller alle færdige pladser. V3.01: tiden tæller med i husets mestring */
   SIM.prodHent = function (st, id, now, i) {
     var n = SIM.pladser(st, id, now), idx = [];
     for (var j = 0; j < Math.max(n, 1); j++) { if (i != null && j !== i) continue; var p = SIM.slot(st, id, j); if (p.readyAt && now >= p.readyAt) idx.push(j); }
     if (!idx.length) return { ok: false, why: 'ikke_klar' };
-    var sum = {}, moenter = 0, gemt = 0;
+    var sum = {}, moenter = 0, gemt = 0, por = 1, st0 = SIM.mestring(st, id);
     idx.forEach(function (j) {
-      var p = SIM.slot(st, id, j), o = KG.BYG[id].opskrift[p.r];
-      for (var k in o.ud) { moenter += SIM.earn(st, k, o.ud[k]); gemt += SIM.sidstGemt; sum[k] = (sum[k] || 0) + o.ud[k]; tael(st, 'hoest_' + k, o.ud[k]); }
-      p.r = 0; p.startAt = 0; p.readyAt = 0;
+      var p = SIM.slot(st, id, j), o = KG.BYG[id].opskrift[p.r], m = p.n || 1;
+      for (var k in o.ud) { var u = o.ud[k] * m; moenter += SIM.earn(st, k, u); gemt += SIM.sidstGemt; sum[k] = (sum[k] || 0) + u; tael(st, 'hoest_' + k, u); }
+      SIM.mestTael(st, id, p.tid || o.tid); por = Math.max(por, m);
+      p.r = 0; p.startAt = 0; p.readyAt = 0; delete p.n; delete p.tid;
     });
-    return { ok: true, ud: Object.keys(sum).map(function (k) { return { vare: k, n: sum[k] }; }), moenter: moenter, gemt: gemt, antal: idx.length };
+    var r = { ok: true, ud: Object.keys(sum).map(function (k) { return { vare: k, n: sum[k] }; }), moenter: moenter, gemt: gemt, antal: idx.length, portion: por };
+    var st1 = SIM.mestring(st, id); if (st1 > st0) { r.stjerne = st1; r.mester = KG.MESTRING.mester[id]; }
+    return r;
   };
   /* gør én plads færdig med kløverblade (uden i: den, der er tættest på at blive færdig) */
   SIM.prodSkynd = function (st, id, now, i) {
@@ -262,17 +274,82 @@
     return { ok: true, blade: c };
   };
 
+  /* ---------- portioner (V3.01, forslag 4, som i FarmVille 2) ----------
+     st.port[id] = { lvl, n }. lvl: hvor mange gange huset er opgraderet (0 til 3). n: den valgte portion */
+  SIM.portLvl = function (st, id) { var p = st.port && st.port[id]; return p ? Math.max(0, Math.min(KG.PORTION.length - 1, p.lvl | 0)) : 0; };
+  SIM.portioner = function (st, id) { return KG.PORTION.slice(0, SIM.portLvl(st, id) + 1).map(function (q) { return q.n; }); };
+  SIM.portion = function (st, id) { var p = st.port && st.port[id], n = (p && p.n) || 1; return SIM.portioner(st, id).indexOf(n) >= 0 ? n : 1; };
+  SIM.portionData = function (n) { for (var i = 0; i < KG.PORTION.length; i++) if (KG.PORTION[i].n === n) return KG.PORTION[i]; return KG.PORTION[0]; };
+  /* tiden rundes som alt andet: fra 1 time ned til hele halve timer, under 1 time til hele minutter */
+  SIM.rundTid = function (s) { return s >= 3600 ? Math.floor(s / 1800) * 1800 : Math.max(60, Math.round(s / 60) * 60); };
+  SIM.prodTid = function (st, id, r, n) {
+    var o = KG.BYG[id].opskrift[r]; if (!o) return 0;
+    var f = SIM.portionData(n || 1).tid * (SIM.mestring(st, id) >= 3 ? KG.MESTRING.tid : 1);
+    return f === 1 ? o.tid : SIM.rundTid(o.tid * f);
+  };
+  SIM.portionOk = function (st, id, r, n) { return !n || n === 1 || SIM.prodTid(st, id, r, n) <= (KG.TID_MAX || Infinity); };   // én ad gangen kan altid laves
+  /* kan portionen bruges til mindst én af husets opskrifter? */
+  SIM.portionMulig = function (st, id, n) { return KG.BYG[id].opskrift.some(function (o, r) { return SIM.portionOk(st, id, r, n); }); };
+  SIM.vaelgPortion = function (st, id, n) {
+    if (SIM.portioner(st, id).indexOf(n) < 0) return { ok: false, why: 'laast' };
+    if (!SIM.portionMulig(st, id, n)) return { ok: false, why: 'lang' };
+    var P = st.port || (st.port = {}), p = P[id] || (P[id] = { lvl: 0, n: 1 }); p.n = n;
+    return { ok: true, n: n };
+  };
+  /* næste opgradering: pris i mønter og kløverblade, og materialer, hvis del C er med */
+  SIM.portionNaeste = function (st, id) {
+    var L = SIM.portLvl(st, id), q = KG.PORTION[L + 1]; if (!q) return null;
+    var ren = KG.BYG[id].lvl[0].pris.moenter, v = { n: q.n, trin: L + 1, pris: { moenter: Math.round(ren * q.x / 50) * 50, blade: q.blade } };
+    if (SIM.harMat && KG.PORTION_MAT[id]) { v.mat = {}; v.mat[KG.PORTION_MAT[id]] = q.mat; }
+    return v;
+  };
+  SIM.portionKoeb = function (st, id, now) {
+    if (!KG.BYG[id] || !KG.BYG[id].opskrift) return { ok: false, why: 'ukendt' };
+    if (!SIM.bygLvl(st, id, now)) return { ok: false, why: 'ikke_bygget' };
+    var v = SIM.portionNaeste(st, id); if (!v) return { ok: false, why: 'fuld' };
+    if (!SIM.afford(st, v.pris)) return { ok: false, why: 'raad' };
+    if (v.mat && !SIM.harMat(st, v.mat)) return { ok: false, why: 'mat', mat: v.mat };
+    SIM.pay(st, v.pris); if (v.mat && SIM.brugMat) SIM.brugMat(st, v.mat);
+    var P = st.port || (st.port = {}), p = P[id] || (P[id] = { lvl: 0, n: 1 }); p.lvl = v.trin;
+    if (SIM.portionMulig(st, id, v.n)) p.n = v.n;   // den nye portion vælges, hvis den kan bruges
+    tael(st, 'portion_' + id);
+    return { ok: true, n: v.n, valgt: p.n };
+  };
+
+  /* ---------- mestring (V3.01, forslag 5, som i Hay Day) ----------
+     st.mest[id] = sekunder i produktion, talt når varen hentes. 2, 8 og 24 timer giver 1, 2 og 3 stjerner */
+  SIM.mestTael = function (st, id, s) { var M = st.mest || (st.mest = {}); M[id] = (M[id] || 0) + Math.max(0, s || 0); };
+  SIM.mestring = function (st, id) {
+    var t = ((st.mest && st.mest[id]) || 0) / 3600, T = KG.MESTRING.timer, n = 0;
+    for (var i = 0; i < T.length; i++) if (t >= T[i]) n = i + 1;
+    return n;
+  };
+  SIM.mestView = function (st, id) {
+    var t = ((st.mest && st.mest[id]) || 0) / 3600, n = SIM.mestring(st, id), T = KG.MESTRING.timer, fra = n ? T[n - 1] : 0, til = T[n];
+    return { stjerner: n, timer: t, naeste: til == null ? null : til, mangler: til == null ? 0 : Math.max(0, til - t), frac: til == null ? 1 : Math.max(0, Math.min(1, (t - fra) / (til - fra))) };
+  };
+  /* hvilket hus laver varen? (drivhuset laver tomater og jordbær) */
+  var VARE_HUS = null;
+  SIM.vareHus = function (vare) {
+    if (!VARE_HUS) { VARE_HUS = {}; (KG.HUSE || []).forEach(function (id) { (KG.BYG[id].opskrift || []).forEach(function (o) { for (var k in o.ud) if (!VARE_HUS[k]) VARE_HUS[k] = id; }); }); }
+    return VARE_HUS[vare] || null;
+  };
+  /* stjerne 1: 10 % mere i salg af husets varer */
+  SIM.salgFaktor = function (st, vare) { var h = st && SIM.vareHus(vare); return h && SIM.mestring(st, h) >= 1 ? KG.MESTRING.salg : 1; };
+  /* en mark med sund jord (godt sædskifte) får en lille stjerne */
+  SIM.markStjerne = function (st, p) { return !!(p && p.open && p.soil >= KG.MESTRING.mark); };
+
   /* ---------- gårdbutikken (v0.29) ----------
      Hver hylde har én slags vare, højst HYLDE stk. Kunderne køber ét stk. ad gangen. Jo dyrere varen er, jo længere går der.
      De betaler halvanden gang laden pris, og pengene ligger i kassen, til man henter dem. Det sker også, mens man er væk */
   SIM.HYLDE = 5;
   SIM.hylder = function (st, now) { var L = SIM.bygLvl(st, 'gaardbutik', now); return L ? KG.BYG.gaardbutik.lvl[L - 1].hylder : 0; };
   SIM.butikTid = function (vare) { return 600 + KG.CROPS[vare].pris * 8; };
-  SIM.butikPris = function (vare) { return Math.round(KG.CROPS[vare].pris * 1.5); };
+  SIM.butikPris = function (vare, st) { return Math.round(KG.CROPS[vare].pris * 1.5 * SIM.salgFaktor(st, vare)); };   // V3.01: med mestring
   SIM.butikTjek = function (st, now) {
     var B = st.butik, solgt = 0;
     B.hylder.forEach(function (h) {
-      while (h.vare && h.n > 0 && h.next && now >= h.next) { h.n--; B.kasse += SIM.butikPris(h.vare); B.solgt++; solgt++; h.next += SIM.butikTid(h.vare) * 1000; }
+      while (h.vare && h.n > 0 && h.next && now >= h.next) { h.n--; B.kasse += SIM.butikPris(h.vare, st); B.solgt++; solgt++; h.next += SIM.butikTid(h.vare) * 1000; }
       if (h.vare && h.n <= 0) { h.vare = null; h.n = 0; h.next = 0; }
     });
     return solgt;
@@ -332,5 +409,12 @@
     SIM[name] = function (st) { var r = f.apply(this, arguments); if (r && r.ok && amount) { r.xp = amount; r.nyt = SIM.addXP(st, amount); } return r; };
   }
   var X = KG.XP;
-  xp('bygStart', X.byg); xp('prodStart', X.start); xp('prodHent', X.hent); xp('butikKasse', X.hent);
+  xp('bygStart', X.byg); xp('prodStart', X.start); xp('butikKasse', X.hent);
+  /* V3.01: hent giver erfaring gange portionen, og halvanden gang med husets stjerne 2 */
+  var hent0 = SIM.prodHent;
+  SIM.prodHent = function (st, id) {
+    var r = hent0.apply(this, arguments); if (!r || !r.ok || !X.hent) return r;
+    r.xp = Math.round(X.hent * (r.portion || 1) * (SIM.mestring(st, id) >= 2 ? KG.MESTRING.xp : 1)); r.nyt = SIM.addXP(st, r.xp);
+    return r;
+  };
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));
