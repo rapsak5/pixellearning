@@ -55,7 +55,7 @@ console.log('--- marker og sædskifte ---');
   const s = done(T0); s.moenter = 0;
   check('mark nr. 5 koster 100 mønter (v0.29b)', JSON.stringify(SIM.plotPrice(s)) === '{"moenter":100}');
   check('uden råd kan man ikke købe en mark', SIM.buyPlot(s, 4).why === 'raad');
-  s.moenter = 999999; s.blade = 999;
+  s.moenter = 999999; s.blade = 999; s.mat = { halm: 999, kvas: 999, sten: 999, trae: 999 };   // V3.01: de dyreste marker koster også materialer
   const prices = []; for (let i = 4; i < 42; i++) { prices.push(SIM.plotPrice(s)); SIM.buyPlot(s, i); }
   check('alle 42 marker kan købes, prisen stiger, og de sidste koster kløverblade', SIM.openPlots(s) === 42 && prices.every((p, i) => !i || p.moenter > prices[i - 1].moenter) && prices[37].blade > 0, prices.map((p) => p.moenter).join(' '));
   check('en åben mark kan ikke købes igen, og der er ikke flere', SIM.buyPlot(s, 3).why === 'ejer' && SIM.plotPrice(s) === null);

@@ -82,10 +82,20 @@
   KG.countersReset = () => { shown.moenter = shown.blade = null; };
 
   /* prisen som små mærker: mønter og kløverblade. Rød, hvis der ikke er råd. Returnerer bredden */
-  KG.price = (ctx, x, y, pris, size, o) => {
-    o = o || {}; const st = KG.st, parts = [];
+  /* V3.01 (del C): en pris kan også have materialer (pris.mat = { sten: 2 }). Ikon og tal, rødt når man mangler.
+     o.maxW gør det hele mindre, hvis det ikke kan være der. KG.priceW måler uden at tegne */
+  const priceParts = (pris) => {
+    const st = KG.st, parts = [];
     if (pris.moenter) parts.push(['coin', pris.moenter, st.moenter >= pris.moenter]);
     if (pris.blade) parts.push(['kloeverblad', pris.blade, st.blade >= pris.blade]);
+    if (pris.mat && KG.MAT_ORDER) KG.MAT_ORDER.forEach((k) => { if (pris.mat[k]) parts.push([k, pris.mat[k], ((st.mat && st.mat[k]) || 0) >= pris.mat[k]]); });
+    return parts;
+  };
+  const priceW = (ctx, parts, size) => parts.reduce((a, p) => a + size * 1.15 + ui.measure(ctx, KG.fmt(p[1]), size, 600), 0) + size * 0.7 * (parts.length - 1);
+  KG.priceW = (ctx, pris, size) => priceW(ctx, priceParts(pris), size);
+  KG.price = (ctx, x, y, pris, size, o) => {
+    o = o || {}; const parts = priceParts(pris);
+    if (o.maxW && parts.length > 1) { const w0 = priceW(ctx, parts, size); if (w0 > o.maxW) size = Math.max(20, size * o.maxW / w0); }
     const ws = parts.map((p) => size * 1.15 + ui.measure(ctx, KG.fmt(p[1]), size, 600)), gap = size * 0.7;
     const total = ws.reduce((a, b) => a + b, 0) + gap * (parts.length - 1);
     let cx = o.anchor === 'left' ? x : x - total / 2;

@@ -8,7 +8,7 @@
 */
 const path = require('path');
 const SRC = path.resolve(__dirname, '..', 'src');
-for (const f of ['data/crops.js', 'data/areas.js', 'data/shop.js', 'data/opgaver.js', 'data/gaard.js', 'data/bestil.js', 'state.js', 'sim/time.js', 'sim/rules.js', 'sim/events.js', 'sim/plager.js', 'sim/vejr.js', 'sim/raev.js', 'sim/haender.js', 'sim/have.js', 'sim/gaard.js', 'sim/bestil.js', 'sim/oemaerke.js']) require(path.join(SRC, f));
+for (const f of ['data/crops.js', 'data/areas.js', 'data/shop.js', 'data/opgaver.js', 'data/gaard.js', 'data/bestil.js', 'state.js', 'sim/time.js', 'sim/rules.js', 'sim/events.js', 'sim/plager.js', 'sim/vejr.js', 'sim/raev.js', 'sim/haender.js', 'sim/have.js', 'sim/gaard.js', 'data/materialer.js', 'sim/materialer.js', 'sim/bestil.js', 'sim/oemaerke.js']) require(path.join(SRC, f));
 const KG = globalThis.KG, SIM = KG.SIM, R = KG.REGLER, C = KG.CROPS;
 KG.PLAGER_FRA = true; KG.VEJR_FRA = true; KG.RAEV_FRA = true; KG.HAENDER_FRA = true;   // plager, vejr og ræv slås til i deres egne tjek
 const T0 = Date.UTC(2026, 10, 30, 6, 0, 0);
@@ -39,6 +39,10 @@ function act(s, now, log, lang) {
   for (const id in s.dyr) if (SIM.flokView(s, id, now).state === 'klar') { SIM.collect(s, id, now); return 'saml ' + id; }
   for (let i = 0; i < s.strips.length; i++) if (SIM.stripBlade(s, s.strips[i], now) > 0) { SIM.claimStrip(s, i, now); return 'blad'; }
   for (const k of ['log', 'hotel']) if (SIM.vedBlade(s, k, now) > 0) { SIM.claimVed(s, k, now); return 'ved'; }
+  /* V3.01 (del C): saml sten på markerne, sav væltede stammer op og hent kløverblade fra naturprojekterne */
+  if (SIM.tagSten && s.matx && s.matx.sten.length) { SIM.tagSten(s, s.matx.sten[0]); return 'sten'; }
+  if (SIM.stammeKlar && SIM.stammeKlar(s, now) > 0) { SIM.tagStamme(s, now); return 'stamme'; }
+  if (KG.NATUR_ORDER) for (const id of KG.NATUR_ORDER) if (SIM.naturBlade(s, id, now) > 0) { SIM.naturHent(s, id, now); return 'natur ' + id; }
   /* 2b lever fulde bestillinger */
   SIM.bestTjek(s); for (let i = 0; i < s.best.length; i++) if (SIM.bestKlar(s.best[i], s)) { SIM.lever(s, i); return 'lever'; }
   /* 3 fodr: foderet koster mønter, så kun når der er rigeligt */
@@ -79,6 +83,9 @@ function act(s, now, log, lang) {
   for (let i = 1; i < s.strips.length; i++) if (!s.strips[i].open) { buys.push(['stribe', SIM.stripPrice(s, i), () => SIM.buyStrip(s, i)]); break; }
   if (!s.omraader.skovkanten) buys.push(['skovkanten', KG.AREA.skovkanten.pris, () => SIM.buyArea(s, 'skovkanten')]);
   else for (const id of ['hoens', 'koeer']) { const p = SIM.dyrPris(s, id); if (p) buys.push([id, p, () => { const r = SIM.buyDyr(s, id); SIM.foderResTjek(s, KG.DYR[id].foder); return r; }]); }
+  /* V3.01: naturprojekterne. Et køb, man ikke har materialerne til, springes over */
+  if (KG.NATUR_ORDER) for (const id of KG.NATUR_ORDER) { const n = s.natur[id]; if (!n.lvl && !n.doneAt && s.niveau >= KG.NATUR[id].niveau) buys.push(['natur ' + id, KG.NATUR[id].pris, () => SIM.naturStart(s, id, now)]); }
+  for (let i = buys.length - 1; i >= 0; i--) if (buys[i][1] && buys[i][1].mat && !SIM.harMat(s, buys[i][1].mat)) buys.splice(i, 1);
   /* opgaven først, ellers det billigste */
   const qt = q && q.o.maal;
   const score = (b) => {

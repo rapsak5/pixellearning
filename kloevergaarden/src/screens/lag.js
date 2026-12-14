@@ -478,8 +478,10 @@
         if (v.state === 'sulten') {
           { const fp = SIM.foderPris(st, id), ok = st.moenter >= fp; KG.pillBtn(ctx, px + 80, by, 480, 110, fp ? 'Giv mad ' + KG.fmt(fp) : 'Giv mad', () => { if (KG.G.feed(id).ok) KG.close(L); else KG.say('Du har ikke mønter nok.'); }, 'giv_mad', { gold: ok, disabled: !ok, size: 40, art: { name: 'item', params: { kind: fp ? 'coin' : D.foder } } }); }
         } else if (v.state === 'klar') KG.pillBtn(ctx, px + 80, by, 480, 110, id === 'faar' ? 'Klip' : 'Saml', () => { KG.G.collect(id); KG.close(L); }, 'saml', { gold: true, size: 48, art: { name: 'item', params: { kind: D.giver || 'regnorm' } } });
-        const pr = SIM.dyrPris(st, id);
-        if (pr) {
+        const pr = SIM.dyrPris(st, id), trinNv = SIM.dyrTrinLaast ? SIM.dyrTrinLaast(st, id) : 0;
+        /* V3.01 (del C): flere dyr i næste trin kræver et højere niveau */
+        if (pr && trinNv) { ui.pill(ctx, px + pw - 560, by, 480, 110, { gold: false }); KG.putFit(ctx, 'icon', { kind: 'star' }, px + pw - 490, by + 55, 64, 64); ui.text(ctx, px + pw - 300, by + 57, 'Niveau ' + trinNv, 44, { fill: COL.ink, weight: 700 }); }
+        else if (pr) {
           const ok = SIM.afford(st, pr);
           KG.pillBtn(ctx, px + pw - 560, by, 480, 110, '', () => {
             const r = SIM.buyDyr(st, id); if (!r.ok) { KG.sfx.laast(); KG.say('Du mangler lidt endnu.'); return; }
@@ -489,7 +491,7 @@
             KG.say(D.en.charAt(0).toUpperCase() + D.en.slice(1) + ' flytter ind.' + (r.n === 1 ? ' Laden gemmer nu ' + KG.CROPS[D.foder].navn.toLowerCase() + ' til foder.' : ''));
             KG.save(); if (r.n === 1) KG.trigger(id === 'hoens' ? 'hoens' : 'aabn_skovkanten');
           }, 'koeb_dyr', { gold: ok, disabled: !ok, art: { name: pic, params: { seed: f.n + 1 } } });
-          KG.price(ctx, px + pw - 260, by + 56, pr, 40, {});
+          KG.price(ctx, px + pw - 215, by + 56, pr, 40, { maxW: 180 });
           ui.text(ctx, px + pw - 320, by + 56, '+', 52, { fill: COL.ink, weight: 700 });
         }
         ctx.globalAlpha = 1;
@@ -1107,7 +1109,7 @@
         const st = KG.st, varer = SIM.ladeVarer(st).filter((v) => SIM.har(st, v) > 0);
         const sider = Math.max(1, Math.ceil(varer.length / (PER * 2))); if (L.side >= sider) L.side = sider - 1;
         /* de tre farver forklaret med billeder */
-        { const fx = KG.W / 2 + 10, fy = py + 80;
+        { const fx = KG.W / 2 - 110, fy = py + 80;   // V3.01: rykket til venstre, så skurets hylde kan stå til højre
           ['saa', 'foder', 'saelg'].forEach((id, i) => { const cx = fx - 150 + i * 150; ctx.save(); ctx.fillStyle = KASSE[id].fill2; ctx.strokeStyle = KASSE[id].edge; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(cx - 58, fy - 52, 116, 104, 26); ctx.fill(); ctx.stroke(); ctx.restore();
             if (id === 'foder') KG.putFit(ctx, 'hen', { col: 'brun' }, cx, fy, 76, 72); else kasseIkon(ctx, st, null, id, cx, fy, 72);
             /* dybde 0.2: ordet under billedet, så det er tydeligt, hvad kassen er til */
@@ -1151,7 +1153,7 @@
             const r = SIM.bygStart(st, 'silo', KG.now()); if (!r.ok) { KG.sfx.laast(); KG.say('Du mangler lidt endnu.'); return; }
             KG.sfx.koeb(); KG.say('Laden bliver større. Det tager ' + sigTid(sv.naeste.tid) + '.'); KG.save();
           }, 'silo_op', { gold: ok, disabled: !ok, size: 48, art: { name: 'bygning', params: { kind: 'silo' } } });
-          KG.price(ctx, px + 600, by + 60, sv.naeste.pris, 44);
+          KG.price(ctx, px + 640, by + 60, sv.naeste.pris, 44, { maxW: 300 });
         }
         KG.pillBtn(ctx, KG.W / 2 - 230 + 110, by - 4, 460, 128, alt ? KG.fmt(alt) : '', () => {
           const r = SIM.saelgOverskud(st); if (!r.ok) { KG.sfx.laast(); KG.say('Der er intet til salg. Det hele er gemt.'); return; }
@@ -1324,7 +1326,7 @@
               const r = SIM.bygStart(st, id, KG.now()); if (!r.ok) { KG.sfx.laast(); KG.say('Du mangler lidt endnu.'); return; }
               KG.sfx.koeb(); FX.pop(x0 + 220, py + ph - 150, '#ffe27a'); KG.say(B.bestemt + (ruin ? ' bliver renoveret.' : B.flertal ? ' bliver bygget.' : ' bliver bygget.') + ' Det tager ' + sigTid(nx.tid) + '.'); KG.save();
             }, 'byg_start', { gold: ok, disabled: !ok, size: 48, art: { name: 'icon', params: { kind: 'hammer' } } });
-            KG.price(ctx, x0 + 640, py + ph - 145, nx.pris, 40);
+            KG.price(ctx, x0 + 640, py + ph - 145, nx.pris, 40, { maxW: 360 });
             KG.putFit(ctx, 'icon', { kind: 'sun' }, x0 + 860, py + ph - 145, 50, 50); ui.text(ctx, x0 + 900, py + ph - 143, durTxt(nx.tid), 40, { fill: COL.ink, weight: 700, anchor: 'left' });
           }
         } else if (B.type !== 'hus') {
@@ -1407,7 +1409,7 @@
               KG.sfx.koeb(); KG.say(B.bestemt + ' bliver udvidet med en plads mere. Det tager ' + sigTid(nx.tid) + '.'); KG.save();
             }, 'byg_start', { gold: ok, disabled: !ok, size: 44, art: { name: 'icon', params: { kind: 'hammer' } } });
             ui.text(ctx, x0 + 370, uy + 50, '+1 plads', 34, { fill: COL.ink, weight: 700, anchor: 'left' });
-            KG.price(ctx, x0 + 700, uy + 52, nx.pris, 36);
+            KG.price(ctx, x0 + 715, uy + 52, nx.pris, 36, { maxW: 300 });
             KG.putFit(ctx, 'icon', { kind: 'sun' }, x0 + 905, uy + 50, 44, 44); ui.text(ctx, x0 + 935, uy + 52, durTxt(nx.tid), 34, { fill: COL.ink, weight: 700, anchor: 'left' });
           } else ui.text(ctx, x0 + 300, uy + 50, 'Fuldt udbygget', 36, { fill: COL.green, weight: 700 });
           ui.text(ctx, KG.W / 2, py + 128, 'Varerne tages fra laden', 26, { fill: COL.soft, weight: 500 });
