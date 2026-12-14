@@ -345,7 +345,7 @@
   SIM.HYLDE = 5;
   SIM.hylder = function (st, now) { var L = SIM.bygLvl(st, 'gaardbutik', now); return L ? KG.BYG.gaardbutik.lvl[L - 1].hylder : 0; };
   SIM.butikTid = function (vare) { return 600 + KG.CROPS[vare].pris * 8; };
-  SIM.butikPris = function (vare, st) { return Math.round(KG.CROPS[vare].pris * 1.5 * SIM.salgFaktor(st, vare)); };   // V3.01: med mestring
+  SIM.butikPris = function (vare, st) { return Math.round(KG.CROPS[vare].pris * 1.5 * SIM.salgFaktor(st, vare) * (st && KG.oeFaktor ? KG.oeFaktor(st) : 1)); };   // V3.01: mestring (del B) og Ø-mærket (del F)
   SIM.butikTjek = function (st, now) {
     var B = st.butik, solgt = 0;
     B.hylder.forEach(function (h) {

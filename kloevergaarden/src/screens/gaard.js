@@ -1241,6 +1241,7 @@
       else if (SIM.gkFyldt(st)) bobbel(ctx, c[0], by, { icon: 'check', gold: true }, aab, 'kasse_klar');
       else if (gk && gk.rum) { const i = gk.rum.findIndex((r, j) => SIM.gkKanFylde(st, j)); if (i >= 0) bobbel(ctx, c[0], by, { kind: gk.rum[i].vare, gold: true }, aab, 'kasse_fyld'); } }
     { const c = ISO.iso(GD.soe[0] + GD.soe[2] / 2, GD.soe[1] + GD.soe[3] / 2), w = GD.soe[2] * ISO.tw * 0.8; KG.Z(c[0] - w / 2, c[1] - w / 4, w, w / 2, () => { G.rap = 1.2; KG.sfx.tap(); KG.say('Rap rap! Ænderne svømmer i den lille sø.'); }, 'soe'); }
+    if (KG.OE_UI) KG.OE_UI.gaard(ctx, t);   // V3.01 del F: Ø-skiltet på laden og mærket på gårdbutikken
   }
 
   G.gammeltHegn = typeof location !== 'undefined' && /[?&]hegn=gammelt/.test(location.search);
@@ -1473,6 +1474,7 @@
         else if (e.type === 'ukrudt_kommer' || e.type === 'snegl_kommer' || e.type === 'haender_ryd') { if (KG.HAENDER_UI) KG.HAENDER_UI.haendelse(e); }
         else if (e.type === 'raev_frem') { if (!KG.top()) KG.say(KG.RAEV_TXT.frem); G.dirty = 6; }
         else if (e.type === 'raev_gik') { G.raevFlugt = { t0: KG.time, dur: 2.4, maal: e.maal, hund: false }; }
+        else if (KG.OE_UI && /^oe_/.test(e.type)) KG.OE_UI.ev(e);   // V3.01 del F: Ø-mærket
         else if (e.type === 'bygget') { const B = KG.BYG[e.id]; KG.sfx.koeb(); if (!KG.top()) KG.say(B.bestemt + (B.flertal ? ' er færdige.' : ' er færdig.')); KG.save(); } }
       FX.update(dt);
       st.plots.forEach((p, i) => { if (G.soil[i] == null) G.soil[i] = p.soil; G.soil[i] += (p.soil - G.soil[i]) * Math.min(1, dt * 2.2); });

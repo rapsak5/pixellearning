@@ -8,7 +8,7 @@
 */
 const path = require('path');
 const SRC = path.resolve(__dirname, '..', 'src');
-for (const f of ['data/crops.js', 'data/areas.js', 'data/shop.js', 'data/opgaver.js', 'data/gaard.js', 'data/bestil.js', 'state.js', 'sim/time.js', 'sim/rules.js', 'sim/events.js', 'sim/plager.js', 'sim/vejr.js', 'sim/raev.js', 'sim/haender.js', 'sim/have.js', 'sim/gaard.js', 'sim/bestil.js']) require(path.join(SRC, f));
+for (const f of ['data/crops.js', 'data/areas.js', 'data/shop.js', 'data/opgaver.js', 'data/gaard.js', 'data/bestil.js', 'state.js', 'sim/time.js', 'sim/rules.js', 'sim/events.js', 'sim/plager.js', 'sim/vejr.js', 'sim/raev.js', 'sim/haender.js', 'sim/have.js', 'sim/gaard.js', 'sim/bestil.js', 'sim/oemaerke.js']) require(path.join(SRC, f));
 const KG = globalThis.KG, SIM = KG.SIM, R = KG.REGLER, C = KG.CROPS;
 KG.PLAGER_FRA = true; KG.VEJR_FRA = true; KG.RAEV_FRA = true; KG.HAENDER_FRA = true;   // plager, vejr og ræv slås til i deres egne tjek
 const T0 = Date.UTC(2026, 10, 30, 6, 0, 0);
