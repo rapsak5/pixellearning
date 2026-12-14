@@ -1198,6 +1198,10 @@
     { const g = atScreen(-0.8, 1010); KG.BYG_PLADS.bageri = ['gaarden', g[0], g[1], 1.4]; }
     /* v0.32 (Kaspers ønske 13/12): gårdbutikken står midt på gården mellem huset og laden, så den kan nås */
     { const g = atScreen(0.02, 500); KG.BYG_PLADS.gaardbutik = ['gaarden', g[0], g[1], 1.4]; }
+    /* V3.01 (del D): ugens grøntkasse står mellem stuehuset og gårdbutikken. Den fyldes op, efterhånden som rummene fyldes */
+    GD.gk = null;
+    if (SIM.gkAaben && SIM.gkAaben(st)) { const g = atScreen(-0.3, 570), gk = SIM.gkTjek(st, KG.now()), r = gk && gk.rum; GD.gk = g;
+      items.push({ n: 'groentkasse', p: { fuld: r ? Math.round(r.filter((x) => x.fyldt).length / r.length * 4) / 4 : 0 }, gx: g[0], gy: g[1], k: 0.62 }); }
     { const g = atScreen(0.62, 830); GD.vaerk = [g[0], g[1]]; items.push({ n: 'bygning', p: { kind: 'vaerksted' }, gx: g[0], gy: g[1], k: 1.4 }); }
     bygItems(items, 'gaarden', t);
     put('haybale', {}, 0.92, 740, 1.1); put('haybale', {}, 0.98, 780, 1.1);
@@ -1230,6 +1234,12 @@
       if (travl) { const v = SIM.bygView(st, travl, now); small(ctx, c[0], c[1] - 42 * K, 0.8, () => { ui.timer(ctx, 0, 0, SIM.clock(v.left)); KG.putFit(ctx, 'icon', { kind: 'hammer' }, -110, 0, 50, 50); }); }
       else if (KG.MIDLER.some((id) => { const v = SIM.bygView(st, id, now); return !v.laast && v.naeste && SIM.afford(st, v.naeste.pris); })) bobbel(ctx, c[0], c[1] - 70 * K - 20 + Math.sin(t * 3.2) * 5, { icon: 'hammer', gold: true }, () => G.tapByg('vaerksted'), 'vaerk_plus'); }
     bygUI(ctx, t, 'gaarden');
+    /* V3.01 (del D): grøntkassen. Boble med en mønt (beskeden om en udløbet kasse), et flueben (klar til at sende) eller en vare, der kan fyldes i */
+    if (GD.gk) { const c = ISO.iso(GD.gk[0], GD.gk[1]), K = ISO.K * 0.62, gk = st.gk, by = c[1] - 70 * K - 40 + Math.sin(t * 3.2) * 5, aab = () => { KG.sfx.tap(); KG.open(KG.LAG.groentkasse()); };
+      KG.mark('groentkasse', c[0], c[1]); KG.Z(c[0] - 50 * K, c[1] - 50 * K, 100 * K, 60 * K, aab, 'groentkasse');
+      if (gk && gk.besked) bobbel(ctx, c[0], by, { kind: 'coin', gold: true }, aab, 'kasse_besked');
+      else if (SIM.gkFyldt(st)) bobbel(ctx, c[0], by, { icon: 'check', gold: true }, aab, 'kasse_klar');
+      else if (gk && gk.rum) { const i = gk.rum.findIndex((r, j) => SIM.gkKanFylde(st, j)); if (i >= 0) bobbel(ctx, c[0], by, { kind: gk.rum[i].vare, gold: true }, aab, 'kasse_fyld'); } }
     { const c = ISO.iso(GD.soe[0] + GD.soe[2] / 2, GD.soe[1] + GD.soe[3] / 2), w = GD.soe[2] * ISO.tw * 0.8; KG.Z(c[0] - w / 2, c[1] - w / 4, w, w / 2, () => { G.rap = 1.2; KG.sfx.tap(); KG.say('Rap rap! Ænderne svømmer i den lille sø.'); }, 'soe'); }
   }
 

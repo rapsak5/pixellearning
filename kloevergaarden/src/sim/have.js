@@ -294,30 +294,84 @@
     return { ok: true, o: q.o, gave: g };
   };
 
-  /* ---------- bestillinger (v0.7): sedler, der fyldes, når man høster ----------
-     Høsten sælges stadig med det samme. Det, man høster, tæller desuden med på sedlerne,
-     og en fuld seddel giver en bonus i mønter og erfaring, når man leverer den. */
-  SIM.bestPladser = function (st) { return st.niveau >= 6 ? 4 : st.niveau >= 3 ? 3 : 2; };
-  /* de varer, man kan skaffe lige nu */
+  /* ---------- sæson (V3.01, del D) ----------
+     KG.iSaeson(id, dato): sand, når varen høstes på friland i Danmark den måned.
+     KG.CROPS[id].saeson (del A) er en liste med månedsnumre. Mangler den, bruges den midlertidige
+     tabel KG.SAESON_MIDL i data/bestil.js. Findes ingen af dem, er svaret falsk */
+  KG.saesonMdr = function (id) { var c = KG.CROPS[id]; return (c && Array.isArray(c.saeson) && c.saeson) || (KG.SAESON_MIDL && KG.SAESON_MIDL[id]) || null; };
+  KG.iSaeson = function (id, dato) {
+    var m = KG.saesonMdr(id); if (!m) return false;
+    var d = dato instanceof Date ? dato : new Date(dato == null ? (KG.now ? KG.now() : Date.now()) : dato);
+    return m.indexOf(d.getMonth() + 1) >= 0;
+  };
+  var nu = function (now) { return now != null ? now : (KG.now ? KG.now() : Date.now()); };
+
+  /* ---------- bestillinger (v0.7, V3.01): sedler fra rigtige modtagere ----------
+     Op til 6 sedler (KG.BESTIL.pladser). Korte sedler har én vare, lange to eller tre. Varerne leveres fra laden
+     (sim/gaard.js), og belønningen er salgsprisen gange 1,1 til 1,3, plus 20 % for varer i sæson.
+     En seddel kan afvises. Så kommer der en ny efter 10 minutter (st.bestVent), uden straf */
+  SIM.bestPladser = function (st) { var n = 2; (KG.BESTIL.pladser || []).forEach(function (p) { if (st.niveau >= p[0]) n = p[1]; }); return n; };
+  /* de varer, man kan skaffe lige nu (sim/gaard.js lægger husenes varer, uld og bacon til) */
   SIM.bestVarer = function (st) {
     var v = st.afgr.filter(function (c) { return KG.CROPS[c].sted === 'mark'; });
     if (SIM.treeCount(st)) v.push('aeble');
     st.buske.forEach(function (b) { if (b.sort && v.indexOf(b.sort) < 0) v.push(b.sort); });
     if (st.dyr.hoens.n) v.push('aeg');
     if (st.dyr.koeer.n) v.push('maelk');
+    /* V3.01: spelt, når man har dyrket den, og honning, når man kan tage den */
+    if (v.indexOf('korn') >= 0 && (st.sorter.spelt || SIM.har && SIM.har(st, 'spelt'))) v.push('spelt');
+    if (has(st, 'bistade') && has(st, 'biavler')) v.push('honning');
     return v;
   };
-  SIM.bestNy = function (st) {
-    var vs = SIM.bestVarer(st), varer = {}, n = vs.length > 2 && SIM.rand(st) < 0.5 ? 2 : 1, vaerdi = 0, i = 0;
-    while (Object.keys(varer).length < n && i++ < 20) {
-      var vare = vs[Math.floor(SIM.rand(st) * vs.length)]; if (varer[vare]) continue;
-      var c = KG.CROPS[vare], max = Math.max(4, Math.round(30 / Math.max(3, c.pris)) + st.niveau);
-      varer[vare] = 3 + Math.floor(SIM.rand(st) * (max - 2)); vaerdi += varer[vare] * c.pris;
-    }
-    var antal = 0; for (var k in varer) antal += varer[k];
-    return { varer: varer, har: {}, moenter: Math.round(vaerdi * 0.5 + 20), xp: 3 + Math.round(antal / 2) };
+  /* modtageren og de varer, den kan bede om lige nu */
+  SIM.bestModtagere = function (st) {
+    var vs = SIM.bestVarer(st);
+    return KG.MODTAGER_ORDER.map(function (id) {
+      return { id: id, c: KG.MODTAGERE[id].varer.filter(function (v) { return vs.indexOf(v) >= 0 && KG.CROPS[v] && KG.CROPS[v].pris; }) };
+    }).filter(function (m) { return m.c.length; });
   };
-  SIM.bestTjek = function (st) { while (st.best.length < SIM.bestPladser(st)) st.best.push(SIM.bestNy(st)); return st.best; };
+  /* en gammel seddel uden modtager får den, der passer bedst */
+  SIM.bestGaetFra = function (varer) {
+    var ks = Object.keys(varer || {}), best = 'nabo', bn = 0;
+    KG.MODTAGER_ORDER.forEach(function (id) { var n = ks.filter(function (k) { return KG.MODTAGERE[id].varer.indexOf(k) >= 0; }).length; if (n > bn) { bn = n; best = id; } });
+    return best;
+  };
+  var vaelg = function (st, liste, vaegt) {
+    var sum = 0, i; for (i = 0; i < liste.length; i++) sum += vaegt(liste[i]);
+    var r = SIM.rand(st) * sum; for (i = 0; i < liste.length; i++) { r -= vaegt(liste[i]); if (r < 0) return liste[i]; }
+    return liste[liste.length - 1];
+  };
+  SIM.bestNy = function (st, now) {
+    now = nu(now);
+    var B = KG.BESTIL, mods = SIM.bestModtagere(st), brugt = {};
+    (st.best || []).forEach(function (b) { if (b && b.fra) brugt[b.fra] = 1; });
+    if (!mods.length) { var vs = SIM.bestVarer(st).filter(function (v) { return KG.CROPS[v] && KG.CROPS[v].pris; }); mods = [{ id: 'nabo', c: vs.length ? vs : ['kloever'] }]; }
+    var fri = mods.filter(function (m) { return !brugt[m.id]; }), m = vaelg(st, fri.length ? fri : mods, function () { return 1; });
+    var lang = st.niveau >= B.langFra && m.c.length >= 2 && SIM.rand(st) < B.langAndel, T = lang ? B.lang : B.kort;
+    var nV = Math.min(m.c.length, T.varer[0] + Math.floor(SIM.rand(st) * (T.varer[1] - T.varer[0] + 1)));
+    var maal = (T.vaerdi[0] + T.vaerdi[1] * st.niveau) / nV, max = Math.min(T.max[1], T.max[0] + st.niveau);
+    var varer = {}, saeson = {}, vaerdi = 0, antal = 0, c = m.c.slice();
+    while (Object.keys(varer).length < nV && c.length) {
+      var v = vaelg(st, c, function (x) { return KG.iSaeson(x, now) ? B.saesonVaegt : 1; }); c.splice(c.indexOf(v), 1);
+      var p = KG.CROPS[v].pris, lo = p >= B.dyr ? 1 : T.min;
+      var n = Math.max(lo, Math.min(max, Math.round(maal / p * (0.8 + SIM.rand(st) * 0.4))));
+      varer[v] = n; antal += n;
+      if (KG.iSaeson(v, now)) { saeson[v] = 1; vaerdi += n * p * B.saesonBonus; } else vaerdi += n * p;
+    }
+    var f = T.faktor[0] + Math.round(SIM.rand(st) * (T.faktor[1] - T.faktor[0]) * 20) / 20;
+    return { varer: varer, har: {}, moenter: Math.max(1, Math.round(vaerdi * f)), xp: B.xp.fast + Math.round(antal * B.xp.prStk) + (lang ? B.xp.lang : 0),
+      fra: m.id, type: lang ? 'lang' : 'kort', saeson: saeson };
+  };
+  /* belønningen med Ø-mærket (del F), hvis det findes */
+  SIM.bestBeloen = function (st, b) { var f = typeof KG.oeFaktor === 'function' ? Number(KG.oeFaktor(st)) || 1 : 1; return Math.round(b.moenter * f); };
+  /* hvor mange sedler venter (afviste), og hvornår kommer den næste */
+  SIM.bestVentTjek = function (st, now) { now = nu(now); st.bestVent = (st.bestVent || []).filter(function (t) { return t > now; }); return st.bestVent; };
+  SIM.bestTjek = function (st, now) {
+    if (!st.best) st.best = [];
+    var vent = SIM.bestVentTjek(st, now);
+    while (st.best.length + vent.length < SIM.bestPladser(st)) st.best.push(SIM.bestNy(st, now));
+    return st.best;
+  };
   SIM.bestKlar = function (b) { for (var k in b.varer) if ((b.har[k] || 0) < b.varer[k]) return false; return true; };
   SIM.bestFyld = function (st, vare, n) {
     if (SIM.inTut(st)) return;
@@ -327,11 +381,20 @@
   SIM.lever = function (st, i) {
     var b = st.best[i]; if (!b) return { ok: false, why: 'ukendt' };
     if (!SIM.bestKlar(b)) return { ok: false, why: 'mangler' };
-    st.moenter += b.moenter; st.stat.tjent += b.moenter; tael(st, 'lever');
+    var m = SIM.bestBeloen(st, b);
+    st.moenter += m; st.stat.tjent += m; tael(st, 'lever'); if (b.fra) tael(st, 'lever_' + b.fra);
     st.best[i] = SIM.bestNy(st);
-    return { ok: true, moenter: b.moenter, xpBonus: b.xp, best: b };
+    return { ok: true, moenter: m, xpBonus: b.xp, best: b };
   };
-  SIM.skiftBest = function (st, i) { if (!st.best[i]) return { ok: false }; st.best[i] = SIM.bestNy(st); return { ok: true }; };
+  /* afvis en seddel: den forsvinder, og en ny kommer efter KG.BESTIL.afvisTid. Ingen straf */
+  SIM.afvisBest = function (st, i, now) {
+    now = nu(now); if (!st.best[i]) return { ok: false };
+    var b = st.best.splice(i, 1)[0];
+    (st.bestVent = st.bestVent || []).push(now + KG.BESTIL.afvisTid * 1000);
+    tael(st, 'afvis');
+    return { ok: true, best: b, naeste: now + KG.BESTIL.afvisTid * 1000 };
+  };
+  SIM.skiftBest = SIM.afvisBest;   // det gamle navn (før V3.01 kom den nye seddel med det samme)
 
   /* ---------- Ottos daglige gave ---------- */
   var dagNoegle = function (t) { var d = new Date(t); return String(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()); };

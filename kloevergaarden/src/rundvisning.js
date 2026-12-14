@@ -65,7 +65,7 @@
           peg: () => ptPre('bestvare_0_'), videre: true, slutVedLuk: true },
         { id: 'lever', line: 'Den seddel er fuld. Tryk på Lever, så får du mønter og erfaring.',
           peg: () => ptPre('lever_'), skip: () => topName() !== 'bestil' || !ptPre('lever_'), done: (G) => G.n.lever > 0, slutVedLuk: true },
-        { id: 'skift', line: 'Kan du ikke lave en seddel, giver pilen en ny.', peg: () => ptPre('skift_'), videre: true, slutVedLuk: true }
+        { id: 'skift', line: 'Kan du ikke lave en seddel, så smid den i skraldespanden. Om ti minutter kommer der en ny.', peg: () => ptPre('afvis_'), videre: true, slutVedLuk: true }
       ]
     },
     vaerk: {
@@ -104,7 +104,7 @@
     'Her bygger du hjælpere, der passer på afgrøderne uden gift. Tryk på en af dem.',
     'Her hænger bestillingerne. Hver seddel viser, hvad en kunde gerne vil have. Det, du har i laden, tæller med, og bjælken fyldes, når du høster.',
     'Her ligger alt, du har. Tryk på en vare.',
-    'Kan du ikke lave en seddel, giver pilen en ny.',
+    'Kan du ikke lave en seddel, så smid den i skraldespanden. Om ti minutter kommer der en ny.',
     'Nu bygger værkstedet. Det bliver færdigt, også mens du er væk. Der bygges én ting ad gangen.',
     'Nu kan du bygge i værkstedet. Tryk på værkstedet med hammeren.',
     'Orange er til dyrene. Tryk på dyret, eller træk et stykke derhen.',
