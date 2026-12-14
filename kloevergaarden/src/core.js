@@ -403,10 +403,11 @@
      KG.screen('navn', {enter(arg), leave(), update(dt), draw(ctx, t), key(k, e), swipe(dir), tapFree(x, y)})
      KG.open(lag) lægger et lag ovenpå (menu, butik, kort, pause). Kun det øverste lag kan trykkes på. */
   const screens = {};
-  let scr = 'load', fade = 0, fadeDir = 0, nextScr = null, time = 0;
+  let scr = 'load', fade = 0, fadeDir = 0, nextScr = null, time = 0, cut = false;
   const layers = [];
   KG.screen = (n, o) => { screens[n] = o; };
-  KG.go = (s, arg) => { if (nextScr) return; nextScr = { s, arg }; fadeDir = 1; };
+  /* V3.01: KG.go(s, arg, { cut: true }) skifter uden at blænde ned (fra indlæsningen til forsiden, der ser ens ud) */
+  KG.go = (s, arg, o) => { if (nextScr) return; nextScr = { s, arg }; fadeDir = 1; cut = !!(o && o.cut); if (cut) fade = 1; };
   KG.open = (layer) => { layers.push(layer); layer.t0 = time; if (layer.enter) layer.enter(); return layer; };
   KG.close = (layer) => { const i = layer ? layers.indexOf(layer) : layers.length - 1; if (i < 0) return; const l = layers.splice(i, 1)[0]; if (l && l.leave) l.leave(); };
   KG.top = () => layers[layers.length - 1] || null;
@@ -421,6 +422,7 @@
         while (layers.length) KG.close();
         scr = nextScr.s; const arg = nextScr.arg; nextScr = null; fadeDir = -1;
         const S = screens[scr]; if (S && S.enter) S.enter(arg);
+        if (cut) { fade = 0; fadeDir = 0; cut = false; }
       } else if (fade <= 0) { fade = 0; fadeDir = 0; }
     }
     for (const h of KG.frameHooks) h(dt);
@@ -451,7 +453,7 @@
     for (const l of layers) { zones = []; KG.curOX = l.wide ? 0 : OX; ctx.save(); ctx.translate(KG.curOX, 0); l.draw(ctx, time); ctx.restore(); }
     KG.curOX = 0;
     if (KG.topDraw) { ctx.save(); KG.topDraw(ctx, time); ctx.restore(); }
-    if (fade > 0) { ctx.fillStyle = 'rgba(28,60,30,' + Math.min(1, fade) + ')'; ctx.fillRect(0, 0, LW, LH); }
+    if (fade > 0 && !cut) { ctx.fillStyle = 'rgba(28,60,30,' + Math.min(1, fade) + ')'; ctx.fillRect(0, 0, LW, LH); }
   }
   KG.tap = (x, y) => {
     if (fadeDir || portrait) return false;

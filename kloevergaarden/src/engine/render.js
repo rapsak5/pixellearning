@@ -67,6 +67,70 @@
     ctx.drawImage(composite(src, im ? name : 'ph_' + key), -KG.curOX, 0, KG.LW, KG.H);
     return !!im;
   };
+  /* ---------- V3.01: baggrund, der dækker skærmen uden at blive strakt (cover) ----------
+     R.bgLoad(name) henter et baggrundsbillede og giver { img, state } ('load', 'ok' eller 'none').
+     Kender grafikken navnet (KG.ART.bg), bruges KG.bg. Ellers prøves assets/bg/<navn>.jpg, og mangler
+     filen, er svaret bare 'none' (et billede, der kommer senere, fx start_v3, må gerne mangle).
+     R.cover(ctx, name, {fx}) tegner billedet i hele bredden: højden er 1080, forholdet bevares, og
+     siderne beskæres omkring fokuspunktet fx (0 til 1 af billedets bredde, 0,5 er midten). Er skærmen
+     bredere end billedet, spejles det ud i siderne og tones svagt, så der aldrig er sorte striber.
+     Giver falsk, hvis billedet ikke er klar. Ændrer ikke R.bg, som de andre skærme bruger. */
+  const optBg = {};
+  R.bgLoad = (name) => {
+    const A = KG.ART;
+    let url = null; try { url = A && typeof A.bg === 'function' ? A.bg(name) : null; } catch (e) { url = null; }
+    if (url) { const img = KG.bg(name); return { img, state: KG.bgState(name) }; }
+    let e = optBg[name];
+    if (!e) {
+      e = optBg[name] = { img: null, state: 'none' };
+      if (A && A !== KG.PH_ART && typeof document !== 'undefined') {
+        e.state = 'load';
+        const im = new Image(); im.onload = () => { e.img = im; e.state = 'ok'; }; im.onerror = () => { e.state = 'none'; };
+        im.src = (A.bgBase || 'assets/bg/') + name + '.jpg';
+      }
+    }
+    return e;
+  };
+  /* et færdigt billede (eller lærred) under et navn, fx fra en test, der prøver et nyt baggrundsbillede */
+  R.bgPut = (name, img) => { optBg[name] = { img, state: img ? 'ok' : 'none' }; };
+  function coverPaint(g, im, LW, H, fx) {
+    const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, s = H / ih, dw = iw * s;
+    const x0 = dw >= LW ? KG.clamp(LW / 2 - fx * dw, LW - dw, 0) : (LW - dw) / 2;
+    g.drawImage(im, x0, 0, dw, H);
+    if (dw >= LW - 0.5) return;
+    const left = x0, right = LW - x0 - dw;
+    const side = (w, flipAt, srcX, dx) => { g.save(); g.translate(flipAt, 0); g.scale(-1, 1); g.drawImage(im, srcX, 0, w / s, ih, dx, 0, w, H); g.restore(); };
+    if (left > 0) side(Math.min(left, dw), x0, 0, 0);
+    if (right > 0) { const w = Math.min(right, dw); side(w, x0 + dw, iw - w / s, -w); }
+    /* spejlingen tones mod en let dis ude ved kanten, så den ikke ligner en kopi */
+    const tone = (a, b) => { const gr = g.createLinearGradient(a, 0, b, 0); gr.addColorStop(0, 'rgba(250,244,230,0)'); gr.addColorStop(1, 'rgba(250,244,230,.22)'); g.fillStyle = gr; g.fillRect(Math.min(a, b), 0, Math.abs(b - a), H); };
+    if (left > 0) tone(left, 0);
+    if (right > 0) tone(LW - right, LW);
+    if (left > dw) { g.fillStyle = '#9fc27a'; g.fillRect(0, 0, left - dw, H); }
+    if (right > dw) { g.fillStyle = '#9fc27a'; g.fillRect(LW - right + dw, 0, right - dw, H); }
+  }
+  const coverC = {};
+  R.cover = (ctx, name, o) => {
+    const b = R.bgLoad(name); if (!b.img) return false;
+    const fx = o && o.fx != null ? o.fx : 0.5, k = KG.k, LW = KG.LW, H = KG.H, id = LW + '|' + k.toFixed(3) + '|' + fx;
+    let e = coverC[name];
+    if (!e || e.id !== id || e.src !== b.img) {
+      const c = document.createElement('canvas'); c.width = Math.round(LW * k); c.height = Math.round(H * k);
+      const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); g.imageSmoothingQuality = 'high';
+      coverPaint(g, b.img, LW, H, fx);
+      e = coverC[name] = { id, src: b.img, c };
+    }
+    ctx.drawImage(e.c, -KG.curOX, 0, LW, H);
+    return true;
+  };
+  /* hvor billedets venstre kant og bredde lander på skærmen (hele bredden), til test og layout */
+  R.coverBox = (name, fx) => {
+    const b = R.bgLoad(name); if (!b.img) return null;
+    const im = b.img, iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, dw = iw * KG.H / ih, LW = KG.LW;
+    fx = fx == null ? 0.5 : fx;
+    return { x: dw >= LW ? KG.clamp(LW / 2 - fx * dw, LW - dw, 0) : (LW - dw) / 2, w: dw, h: KG.H, iw, ih };
+  };
+
   /* jorden på brede skærme: billedet i midten af hele bredden */
   R.ground = (ctx) => R.bg(ctx, KG.SNE ? 'jord_sne' : 'jord');
   /* jorden med gårdens kamera: c = {z, cx, cy} (midten af det, man ser, i hele skærmens koordinater ved zoom 1) */
