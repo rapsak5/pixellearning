@@ -6,6 +6,20 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.02 (14/12 2026 aften): al grafik fra Gemini og ChatGPT, racerne, spinderiet og Søen
+
+Kaspers ønske 14/12: alle billeder og små navigationsfiler skal være lavet med Gemini eller ChatGPT, ikke af Claude.
+
+* **Grafik:** 46 Gemini-filer til de nye afgrøder, pære- og kirsebærtræerne og varerne (V3.02-mappen i Drive), 14 ChatGPT-filer (materialer, naturprojekter, ukrudt, sneglen, insekthotellet, grøntkassen) og cirka 45 nye Gemini-filer: runde knapper, tællere, træskilt, bånd, kort, mærker, klar-boblen, træscenen, kalender, skraldespand, kasse, sol, sæsonmærker, Ø-mærket (rødt, og grønt, blåt og gråt farvet af samme billede), giften, kontrollanten, de seks modtagere, honningkagen, bogen, rotten, pindsvinet, firbenet, spurven, tudsen, guldøjet, kampestenen, træstubben, sivene, skiltet, græsset under gården (med og uden sne), app-ikonet og Geminis logo.
+* **Kode:** `src/art/ui.js` bruger billederne (knapbund, tæller, skilt, bånd, kort, mærker, bjælke, boble, podie). Kodetegningerne er kun reserve, hvis et billede mangler. `src/art/dybde.js` kobler naturen, smådyrene, ikonerne og varerne på filerne (`har1`: kun når filen findes) og `A.pngFra` for modtagere.js og oemaerke.js. Blomsterstriberne lægges som flere markflader (`render.js`). Ukrudt, snegl og guldøje i `screens/haender.js` er billeder.
+* **Taget ud:** `assets/bg/kort_jul.jpg` og `start_a_jul.jpg` (Claudes). Med sne bruges kortet og startbilledet uden sne.
+* **Dyrene:** nye Gemini-tegninger af de gamle danske racer: dansk landhøns, jysk kvæg, dansk landfår og Mangalitsa. Racen står i dyrenes tekst, og et Vidste du-kort pr. race kommer med det første dyr (trigger `dyr_<id>`).
+* **Spinderiet** (niveau 8, Skovkanten ved fårene): 2 uld til 1 garn på 3 timer. Garn sælges i gårdbutikken. Følger husenes regler (udvidelser, portioner med træ, mestring: Spinderen).
+* **Søen:** tryk på den lille sø på gården, så åbner et vindue med Geminis maleri af søen og fem dyr (frø, gedde, guldsmed, fiskehejre, ænder). Tryk på et dyr, så fortæller Otto om det (`src/screens/soeen.js`).
+* **Lyd:** 127 nye Isabella-klip (kg1063 til kg1189) fra Drive-mappen V3.02.
+* **Træernes sygdom:** pæretræer får frugttræskræft (svamp), kirsebærtræer bakteriekræft.
+* **Test:** `node tools/test_v302.cjs`.
+
 ## V3.01 (14/12 2026)
 
 Kaspers ønske 14/12 kl. 07.02: forslagene fra genre-researchen (alle undtagen 9, 18 og 19), ti nye afgrøder og træer og en ny forside. Bygget i syv dele (A til G) på hver sin gren og samlet i del H på `kloever-v301`. Den fælles plan står i `V301-PLAN.md`. Detaljerne for del B, C, D og E står i deres egne afsnit længere nede.

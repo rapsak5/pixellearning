@@ -123,6 +123,20 @@
     ctx.restore();
   };
 
+  /* V3.02 (Kaspers ønske 14/12): ukrudtet, sneglen og guldøjet er malede billeder fra ChatGPT og Gemini.
+     Billedets bund står på jorden i (0, 0). Kodetegningerne ovenfor bruges kun, hvis billedet mangler */
+  const malet = (ctx, fil, h, flip, sw) => {
+    const U = KG.UI, im = U && U.bild && U.bild(fil), G = KG.GRAFIK && KG.GRAFIK.filer[fil]; if (!im || !G || !G.bb) return false;
+    const b = G.bb, k = im.naturalWidth / G.w, bw = b[2] - b[0], bh = b[3] - b[1], s = h / bh;
+    ctx.save(); if (flip) ctx.scale(-1, 1); if (sw) ctx.rotate(sw);
+    ctx.drawImage(im, b[0] * k, b[1] * k, bw * k, bh * k, -bw * s / 2, -bh * s, bw * s, bh * s); ctx.restore(); return true;
+  };
+  const kodeM = H.drawMaelkeboette, kodeS = H.drawSkvalderkaal, kodeSn = H.drawSnegl, kodeG = H.drawGuldoeje;
+  H.drawMaelkeboette = (ctx, t, o) => { o = o || {}; if (!malet(ctx, 'ukrudt_maelkeboette', 52, false, Math.sin(t * 1.6 + (o.fase || 0)) * 0.05)) kodeM(ctx, t, o); };
+  H.drawSkvalderkaal = (ctx, t, o) => { o = o || {}; if (!malet(ctx, 'ukrudt_skvalderkaal', 50, false, Math.sin(t * 1.4 + (o.fase || 0)) * 0.04)) kodeS(ctx, t, o); };
+  H.drawSnegl = (ctx, t, k, o) => { o = o || {}; ctx.save(); ctx.scale(k, k); const ok = malet(ctx, KG.GRAFIK && KG.GRAFIK.filer.dyr_snegl_hus ? 'dyr_snegl_hus' : 'dyr_snegl', 26, !!o.flip); ctx.restore(); if (!ok) kodeSn(ctx, t, k, o); };
+  H.drawGuldoeje = (ctx, t, o) => { if (!malet(ctx, 'dyr_guldoeje', 40, false, Math.sin(t * 2 + ((o && o.fase) || 0)) * 0.08)) kodeG(ctx, t, o); };
+
   /* ---------- på markerne ---------- */
   const mid = (d, u) => ISO.iso(d.gx + u.x * d.w, d.gy + u.y * d.d);
   const rr = () => Math.max(56, 40 * ISO.K);

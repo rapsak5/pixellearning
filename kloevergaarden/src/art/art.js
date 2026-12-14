@@ -2464,7 +2464,8 @@
   ART.iso = I;
 
   /* ---------- baggrunde ---------- */
-  var BG = { start_a: 1, start_a_jul: 1, kort: 1, kort_jul: 1, lade: 1, jord: 1, jord_sne: 1 };
+  /* V3.02 (Kaspers ønske 14/12): kort_jul og start_a_jul var Claudes tegninger og er taget ud. Med sne bruges kortet og startbilledet uden sne */
+  var BG = { start_a: 1, kort: 1, lade: 1, jord: 1, jord_sne: 1 };
   ART.bgBase = 'assets/bg/';
   ART.bg = function (name) {
     if (!name) return null;

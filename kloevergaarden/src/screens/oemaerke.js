@@ -60,7 +60,7 @@
   if (KG.ART && typeof KG.ART.sprite === 'function' && !KG.ART.oeNye) {
     const orig = KG.ART.sprite, cache = {};
     KG.ART.sprite = function (name, params) {
-      if (NYE[name]) { const key = name + JSON.stringify(params || {}); if (!(key in cache)) { try { cache[key] = NYE[name](params || {}); } catch (e) { cache[key] = null; } } if (cache[key]) return cache[key]; }
+      if (NYE[name]) { const key = name + JSON.stringify(params || {}); if (!(key in cache)) { try { const o = NYE[name](params || {}); cache[key] = (o && KG.ART.pngFra && KG.ART.pngFra(name, params || {}, o)) || o; } catch (e) { cache[key] = null; } } if (cache[key]) return cache[key]; }   // V3.02: Geminis billede, når det findes
       return orig.apply(this, arguments);
     };
     KG.ART.oeNye = 1;

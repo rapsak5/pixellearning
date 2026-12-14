@@ -164,7 +164,9 @@
     var fn = NYE[name] || (name === 'icon' && params && (params.kind === 'skrald' || params.kind === 'kasse') ? sIkon : null);
     if (!fn) return prev.apply(this, arguments);
     var key = name + stab(params || {});
-    return cache[key] || (cache[key] = fn(Object.assign({}, params || {})));
+    if (cache[key]) return cache[key];
+    var o = fn(Object.assign({}, params || {})), png = A.pngFra ? A.pngFra(name, params || {}, o) : null;   // V3.02: Geminis billede, når det findes
+    return (cache[key] = png || o);
   };
   if (Array.isArray(A.names)) A.names.push('modtager', 'saeson', 'groentkasse');
 })();

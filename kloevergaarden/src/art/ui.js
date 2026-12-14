@@ -134,6 +134,11 @@
   UI.button = function (ctx, x, y, r, icon, o) {
     o = o || {};
     var gold = o.gold !== false, pressed = !!o.pressed, disabled = !!o.disabled, R = Math.round(r * 2) / 2;
+    /* V3.02 (Kaspers ønske 14/12): knappens bund er Geminis runde knap. Koden nedenfor er kun reserve */
+    if (knapBund(ctx, x, y, r, gold && !disabled, pressed, disabled)) {
+      if (icon) { ctx.save(); if (disabled) ctx.globalAlpha *= 0.5; iconAt(ctx, icon, x, y + (pressed ? r * 0.07 : 0), r * (icon === 'play' ? 1.05 : 1.15)); ctx.restore(); }
+      return;
+    }
     blit(ctx, 'btn|' + R + '|' + gold + pressed + disabled, x, y, -R * 1.2, -R * 1.2, R * 2.4, R * 2.6, function (g) { buttonBg(g, R, gold, pressed, disabled); });
     if (icon) {
       ctx.save(); if (disabled) ctx.globalAlpha *= 0.5;
@@ -143,7 +148,7 @@
   };
   UI.lock = function (ctx, x, y, r) {
     r = r || 40; var R = Math.round(r * 2) / 2;
-    blit(ctx, 'lock|' + R, x, y, -R * 1.2, -R * 1.2, R * 2.4, R * 2.6, function (g) { buttonBg(g, R, false, false, false); });
+    if (!knapBund(ctx, x, y, r, false, false, false)) blit(ctx, 'lock|' + R, x, y, -R * 1.2, -R * 1.2, R * 2.4, R * 2.6, function (g) { buttonBg(g, R, false, false, false); });
     iconAt(ctx, 'lock', x, y, r * 1.2);
   };
 
@@ -195,6 +200,25 @@
     ctx.drawImage(im, bb[0] * k, bb[1] * k, bw * k, bh * k, cx - bw * s / 2, cy - bh * s / 2, bw * s, bh * s); return true;
   }
   UI.bildAt = bildAt;
+  /* V3.02: Geminis runde knap som bund. Inaktive knapper bliver grå (filter) og halvt gennemsigtige */
+  function knapBund(ctx, x, y, r, gold, pressed, disabled) {
+    var fil = gold ? 'ui_knap_rund_guld' : 'ui_knap_rund'; if (!bild(fil)) return false;
+    ctx.save(); if (disabled) { try { ctx.filter = 'grayscale(1)'; } catch (e) { /* uden filter */ } ctx.globalAlpha *= 0.75; }
+    bildAt(ctx, fil, x, y + (pressed ? r * 0.07 : 0), r * 2.25); ctx.restore(); return true;
+  }
+  /* et billede strakt ud over (x, y, w, h) med bevarede ender: kv og kh er endernes andel af billedets bredde */
+  function strak(ctx, fil, x, y, w, h, kv, kh) {
+    var e = KG.GRAFIK && KG.GRAFIK.filer[fil]; if (!e || !e.bb || !bild(fil)) return false;
+    var bw = e.bb[2] - e.bb[0], bh = e.bb[3] - e.bb[1], iv = bw * kv, ih = bw * (kh == null ? kv : kh), s = h / bh;
+    return slice(ctx, fil, x, y, w, h, [iv, 0, ih, 0], [Math.min(w / 2, iv * s), 0, Math.min(w / 2, ih * s), 0]);
+  }
+  /* et billede med bevarede hjørner (9-slice): k er hjørnets andel af den korte side */
+  function ramme(ctx, fil, x, y, w, h, k, dmax) {
+    var e = KG.GRAFIK && KG.GRAFIK.filer[fil]; if (!e || !e.bb || !bild(fil)) return false;
+    var i = Math.min(e.bb[2] - e.bb[0], e.bb[3] - e.bb[1]) * k, d = Math.min(dmax || 60, w / 3, h / 3);
+    return slice(ctx, fil, x, y, w, h, [i, i, i, i], [d, d, d, d]);
+  }
+  UI.strak = strak; UI.ramme = ramme;
   UI.pill = function (ctx, x, y, w, h, o) {
     o = o || {};
     if (pilleBild(ctx, o.gold ? 'ui_knap_guld' : 'ui_knap_creme', x - 4, y + (o.pressed ? h * 0.05 : 0) - 4, w + 8, h + 12)) return;
@@ -217,7 +241,10 @@
   /* ---------- tæller (øverste venstre hjørne, højde 68) ---------- */
   UI.counter = function (ctx, x, y, kind, txt, w) {
     w = Math.round(w || 236); var h = 68;
-    blit(ctx, 'cnt|' + w, x, y, -8, -10, w + 20, h + 26, function (g) {
+    if (bild('ui_taeller') && bild('ui_knap_rund')) {   // V3.02: Geminis træplade og runde knap
+      strak(ctx, 'ui_taeller', x + 18, y + 2, w - 10, h - 4, 0.2);
+      bildAt(ctx, 'ui_knap_rund', x + 34, y + h / 2, 74);
+    } else blit(ctx, 'cnt|' + w, x, y, -8, -10, w + 20, h + 26, function (g) {
       softShadow(g, w / 2 + 14, h + 2, w * 0.5, 14, 0.3);
       g.fillStyle = vgrad(g, 6, h - 2, [[0, '#7a4e2c'], [1, '#4f3019']]);
       rr(g, 26, 6, w - 26, h - 8, (h - 8) / 2); g.fill();
@@ -261,6 +288,7 @@
     size = size || 40; o = o || {};
     var rope = o.rope !== false, tw = UI.measure(ctx, txt, size, 600);
     var w = Math.round(tw + size * 1.9), h = Math.round(size * 1.7);
+    if (ramme(ctx, 'ui_skilt', x - w / 2 - 6, y - h / 2 - 8, w + 12, h + 16, 0.18, h * 0.45)) { UI.text(ctx, x, y + size * 0.04, txt, size, { fill: '#fff8e8', stroke: '#5b3417', sw: size * 0.2, weight: 600 }); return; }   // V3.02: Geminis træskilt
     blit(ctx, 'sign|' + w + 'x' + h + '|' + rope, x, y, -w / 2 - 10, -h / 2 - (rope ? 205 : 10), w + 20, h + (rope ? 230 : 34), function (g) { plank(g, w, h, rope); });
     UI.text(ctx, x, y + size * 0.04, txt, size, { fill: '#fff8e8', stroke: '#5b3417', sw: size * 0.2, weight: 600 });
   };
@@ -288,6 +316,11 @@
   UI.bubble = function (ctx, x, y, w, h, lines, o) {
     o = o || {}; var size = o.size || 34, r = Math.min(34, h / 2);
     if (!Array.isArray(lines)) lines = String(lines || '').split('\n');
+    if (ramme(ctx, 'ui_boble', x - 6, y - 6, w + 12, h + 16, 0.22, 46)) {   // V3.02: Geminis boble
+      var lh0 = size * 1.3, y00 = y + h / 2 - (lines.length - 1) * lh0 / 2;
+      for (var i0 = 0; i0 < lines.length; i0++) UI.text(ctx, x + w / 2, y00 + i0 * lh0 + 2, lines[i0], size, { fill: INK, weight: 600 });
+      return;
+    }
     ctx.save();
     ctx.lineJoin = 'round';
     // skygge
@@ -322,6 +355,12 @@
      stort billede. o.icon tegner et ikon i stedet for en vare, o.gold giver en gul kant */
   UI.ready = function (ctx, x, y, kind, o) {
     o = o || {}; var gold = !!o.gold, R = 64;
+    if (bild('ui_boble_klar')) {   // V3.02: Geminis boble med hale
+      bildAt(ctx, 'ui_boble_klar', x, y + 10, R * 2.5);
+      if (gold && bild('ui_maerke_groen')) bildAt(ctx, 'ui_maerke_groen', x + R * 0.78, y - R * 0.72, 40);
+      if (o.icon) iconAt(ctx, o.icon, x, y, 84); else itemAt(ctx, kind, x, y, 96);
+      return;
+    }
     blit(ctx, 'ready3|' + gold, x, y, -R - 14, -R - 14, R * 2 + 28, R * 2 + 52, function (g) {
       softShadow(g, 0, R + 30, 28, 8, 0.28);
       g.save(); g.shadowColor = 'rgba(40,24,8,.35)'; g.shadowBlur = 12; g.shadowOffsetY = 6;
@@ -338,6 +377,7 @@
   /* ---------- advarsel (midten) ---------- */
   UI.warn = function (ctx, x, y, r) {
     r = r || 30; var R = Math.round(r);
+    if (bildAt(ctx, 'ui_maerke_advarsel', x, y, R * 2.4)) return;   // V3.02: Geminis mærke
     blit(ctx, 'warn|' + R, x, y, -R * 1.35, -R * 1.35, R * 2.7, R * 2.9, function (g) {
       softShadow(g, 0, R * 0.9, R, R * 0.35, 0.3);
       circ(g, 0, 0, R * 1.12); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = R * 0.08; g.strokeStyle = '#7a3a08'; g.stroke();
@@ -353,6 +393,10 @@
   UI.wormbar = function (ctx, x, y, frac, w) {
     w = Math.round(w || 170); frac = clamp(+frac || 0, 0, 1);
     var h = 28;
+    if (bild('ui_bjaelke_tom') && bild('ui_bjaelke_fyld') && bild('dyr_regnorm')) {   // V3.02: Geminis bjælke og regnorm
+      UI.bjaelke(ctx, x - w / 2 + 22, y - h / 2, w - 22, h, frac);
+      bildAt(ctx, 'dyr_regnorm', x - w / 2 + 10, y, 40); return;
+    }
     blit(ctx, 'worm|' + w, x, y, -w / 2 - 8, -h / 2 - 8, w + 16, h + 22, function (g) {
       softShadow(g, 0, h / 2 + 2, w * 0.5, 7, 0.25);
       rr(g, -w / 2, -h / 2, w, h, h / 2); g.fillStyle = '#3e2a1a'; g.fill(); g.lineWidth = 3.5; g.strokeStyle = '#fbefd4'; g.stroke();
@@ -379,6 +423,7 @@
   UI.ribbon = function (ctx, x, y, txt, size) {
     size = size || 38;
     var tw = UI.measure(ctx, txt, size, 600), w = Math.round(tw + size * 1.6), h = Math.round(size * 1.55), ex = size * 1.1;
+    if (strak(ctx, 'ui_baand', x - w / 2 - ex, y - h * 0.75, w + ex * 2, h * 1.6, 0.2)) { UI.text(ctx, x, y + size * 0.04, txt, size, { fill: '#ffffff', stroke: '#1c4f18', sw: size * 0.16, weight: 600 }); return; }   // V3.02: Geminis bånd
     blit(ctx, 'rib|' + w + 'x' + h, x, y, -w / 2 - ex - 10, -h / 2 - 8, w + ex * 2 + 20, h + 34, function (g) {
       softShadow(g, 0, h / 2 + 8, w * 0.6, 12, 0.25);
       [-1, 1].forEach(function (s) {
@@ -397,6 +442,7 @@
   /* ---------- tal i en gylden cirkel (midten) ---------- */
   UI.badge = function (ctx, x, y, n, r) {
     r = r || 34; var R = Math.round(r);
+    if (bildAt(ctx, 'ui_maerke_roed', x, y, R * 2.3)) { UI.text(ctx, x, y + r * 0.05, String(n), r * 1.15, { fill: '#ffffff', stroke: '#8a1010', sw: r * 0.18, weight: 700 }); return; }   // V3.02: Geminis mærke
     blit(ctx, 'badge|' + R, x, y, -R * 1.3, -R * 1.3, R * 2.6, R * 2.8, function (g) {
       softShadow(g, 0, R * 0.95, R, R * 0.3, 0.3);
       circ(g, 0, 0, R * 1.08); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = R * 0.08; g.strokeStyle = '#7a4206'; g.stroke();
@@ -475,6 +521,13 @@
   };
   UI.card = function (ctx, x, y, w, h, o) {
     o = o || {}; var W = Math.round(w), H = Math.round(h), sel = !!o.selected, green = !!o.green;
+    /* V3.02: Geminis kort (creme eller grønt). Valgt: varm glød og Geminis flueben */
+    if (bild(green ? 'ui_kortbund_groen' : 'ui_kortbund')) {
+      ctx.save(); if (sel) { ctx.shadowColor = 'rgba(255,190,30,.95)'; ctx.shadowBlur = 26; }
+      ramme(ctx, green ? 'ui_kortbund_groen' : 'ui_kortbund', x - 4, y - 4, W + 8, H + 10, 0.14, 40); ctx.restore();
+      if (sel) bildAt(ctx, 'ui_maerke_groen', x + W - 8, y + 8, 52);
+      return;
+    }
     blit(ctx, 'card|' + W + 'x' + H + '|' + sel + green, x, y, -14, -30, W + 44, H + 50, function (g) {
       var r = Math.min(26, W / 6);
       softShadow(g, W / 2, H + 4, W * 0.5, 12, 0.25);
@@ -541,6 +594,7 @@
   /* ---------- ekstra: træpodie til figurbyggeren (midten af toppen) ---------- */
   UI.podium = function (ctx, x, y, rx) {
     rx = Math.round(rx || 250); var ry = Math.round(rx * 0.21);
+    if (bildAt(ctx, 'ui_podie_rund', x, y + ry * 0.3, rx * 2.15)) return;   // V3.02: Geminis træscene
     blit(ctx, 'podium|' + rx, x, y, -rx - 30, -ry - 10, rx * 2 + 60, ry * 2 + 50, function (g) {
       softShadow(g, 0, ry * 0.9, rx * 1.08, ry * 1.1, 0.35);
       g.fillStyle = vgrad(g, 0, ry + 18, [[0, '#a8743e'], [1, '#6e421e']]);

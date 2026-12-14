@@ -37,7 +37,7 @@
     dyr_hoene_brun: { f: 0.6 }, dyr_hoene_hvid: { f: 0.6 }, dyr_hoene_sort: { f: 0.6 }, dyr_hoene_spiser: { f: 0.6 }, jul_hoene: { f: 0.5 },
     dyr_ko_sortbroget: { f: 0.85 }, dyr_ko_roed: { f: 0.85 }, dyr_ko_ligger: { f: 0.85 }, jul_ko: { f: 0.78 }, dyr_gris_1: { f: 0.85 }, dyr_gris_mudder: { f: 0.85 }, jul_gris: { f: 0.8 },
     dyr_kat_roed: { f: 0.72 }, dyr_kat_sort: { f: 0.72 }, dyr_kat_graa: { f: 0.72 }, jul_kat: { f: 0.72 },   // v0.32: kattene lidt mindre end hundene
-    hus_moelle: { f: 1.05 }, hus_bageri: { f: 1.0 }, hus_mosteri: { f: 1.0 }, hus_mejeri: { f: 1.0 },
+    hus_moelle: { f: 1.05 }, hus_bageri: { f: 1.0 }, hus_mosteri: { f: 1.0 }, hus_mejeri: { f: 1.0 }, hus_spinderi: { f: 0.95 },
     trae_aeble_roed: { f: 0.86 }, trae_aeble_gul: { f: 0.86 },
     afgroede: { f: 1.15 }
   };
@@ -47,7 +47,7 @@
      Svarer med { filer: [førstevalg, reserve ...], ref, refFil, slags } eller null (tegningen har ingen planlagt fil).
      slags: 'staa' (står på jorden, får skygge), 'flad' (ligger på jorden), 'mark' (markflade), 'afgroede', 'tom' (intet) */
   var BUSK = { ribs: 1, solbaer: 1, stikkelsbaer: 1, hindbaer: 1 };
-  var HUS = { moelle: 1, bageri: 1, mosteri: 1, mejeri: 1, drivhus: 1, syltehus: 1, gaardbutik: 1 };   // v0.31: drivhus og syltehus fra Gemini 13/12
+  var HUS = { moelle: 1, bageri: 1, mosteri: 1, mejeri: 1, drivhus: 1, syltehus: 1, gaardbutik: 1, spinderi: 1 };   // v0.31: drivhus og syltehus fra Gemini 13/12
   var SORT = {
     kloever: { hvidkloever: 'hvidkloever', roedkloever: 'roedkloever', _: 'hvidkloever' },
     korn: { vaarhvede: 'hvede', spelt: 'spelt', _: 'hvede' },
@@ -61,12 +61,29 @@
     salat: { roedsalat: 'salat_roed', _: 'salat' }, porre: { _: 'porre' }, agurk: { _: 'agurk' }, squash: { _: 'squash' },
     selleri: { _: 'selleri' }, asparges: { _: 'asparges' }, artiskok: { violetartiskok: 'artiskok_violet', _: 'artiskok' }, graeskar: { _: 'graeskar' }
   };
+  /* V3.02: kun når filen findes. Ellers tegnes den gamle tegning */
+  function har1(fil, slags, lille) { return G.filer[fil] && D.har(fil) ? { filer: [fil], slags: slags, lille: !!lille } : null; }
+  /* V3.02: tegninger, der lægges på af senere filer (modtagere.js, oemaerke.js). De kalder A.pngFra med deres egen tegning som målestok */
+  var SENERE = {
+    modtager: function (p) { return 'modtager_' + (p.kind || 'nabo'); },
+    saeson: function (p) { return { sol: 'ikon_sol', blad: 'saeson_blad', sne: 'saeson_sne' }[p.kind] || null; },
+    groentkasse: function () { return 'ting_groentkasse'; },
+    kontrollant: function () { return 'figur_kontrollant'; },
+    oe_gift: function () { return 'oe_gift'; },
+    oe_maerke: function (p) { return p.graa ? 'oe_maerke_graa' : p.farve && p.farve !== 'roed' ? 'oe_maerke_' + p.farve : 'oe_maerke'; }
+  };
+  A.pngFra = function (name, p, o) {
+    p = p || {}; var f = name === 'icon' ? { skrald: 'ikon_skrald', kasse: 'ikon_kasse' }[p.kind] : SENERE[name] ? SENERE[name](p) : null;
+    if (OFF || !f || !G.filer[f] || !D.har(f) || !o) return null;
+    var m = { filer: [f], slags: name === 'kontrollant' ? 'staa' : 'ikon' };
+    return pngSprite(f, m, name, p, o);
+  };
   function vaelg(name, p) {
     var jul = !!p.nisse;
     switch (name) {
       case 'plot': {
         /* markfladerne er kvadratiske (2:1). Aflange flader (blomsterstriberne) beholder den gamle tegning */
-        if (Math.abs((p.w || 1) - (p.d || 1)) > 0.15 * Math.max(p.w || 1, p.d || 1)) return null;
+        if (Math.abs((p.w || 1) - (p.d || 1)) > 0.3 * Math.max(p.w || 1, p.d || 1)) return null;   // V3.02: render.js deler striberne i næsten kvadratiske stykker
         var soil = p.soil == null ? 0.6 : p.soil;
         var f = soil < 0.4 ? 'mark_traet' : p.saaet ? 'mark_saaet' : soil >= 0.85 ? 'mark_kompost' : 'mark_tom';
         return { filer: [f, 'mark_tom'], slags: 'mark' };
@@ -167,7 +184,21 @@
       case 'hund': { var hf = 'dyr_hund_' + ({ sort: 'sort', plet: 'plet' }[p.col] || 'brun'); return { filer: p.loeb && hf === 'dyr_hund_brun' && G.filer.dyr_hund_loeb ? ['dyr_hund_loeb', hf] : jul && hf === 'dyr_hund_brun' ? ['jul_hund', hf] : [hf], slags: 'staa', lille: true }; }
       /* v0.34: ræven fra Gemini. Den lister, eller den løber tilbage i skoven */
       case 'raev': if (!G.filer.dyr_raev) return null; return { filer: p.loeb && G.filer.dyr_raev_loeb ? ['dyr_raev_loeb', 'dyr_raev'] : ['dyr_raev'], slags: 'staa', lille: true };   // indtil billederne findes, tegnes den gamle ræv
-      case 'froe': return p.tudse ? null : { filer: ['dyr_froe'], slags: 'staa', lille: true };   // V3.02: Geminis frø (tudsen tegnes stadig i kode)
+      case 'froe': return p.tudse ? har1('dyr_tudse', 'staa', true) : { filer: ['dyr_froe'], slags: 'staa', lille: true };   // V3.02: Geminis frø og tudse
+      /* V3.02 (Kaspers ønske 14/12): naturen, materialerne og smådyrene fra ChatGPT og Gemini i stedet for Claudes tegninger.
+         Mangler en fil, tegnes den gamle tegning (ingen pladsholder), indtil billedet er hentet */
+      case 'markSten': return har1('natur_marksten', 'staa');
+      case 'stamme': return { filer: ['stamme_vaeltet'], slags: 'staa' };
+      case 'stendige': return har1('natur_stendige', 'staa');
+      case 'kvasbunke': return har1('natur_kvasbunke', 'staa');
+      case 'vandhul': return har1('natur_vandhul', 'staa');
+      case 'engbund': return har1('natur_blomstereng', 'staa');
+      case 'siv': return har1('natur_siv', 'staa', true);
+      case 'natur_skilt': return har1('natur_skilt', 'staa', true);
+      case 'pindsvin': return har1('dyr_pindsvin', 'staa', true);
+      case 'firben': return har1('dyr_firben', 'staa', true);
+      case 'fugl': return G.filer.dyr_fugl ? har1('dyr_fugl', p.flyv ? 'luft' : 'staa', true) : har1('dyr_musvit', p.flyv ? 'luft' : 'staa', true);
+      case 'rotte': return har1('dyr_rotte', 'staa', true);
       case 'bee': return { filer: ['dyr_bi_flyver'], slags: 'luft', lille: true };
       case 'butterfly': return { filer: ['dyr_sommerfugl_gul'], slags: 'luft', lille: true };
       case 'ladybug': return { filer: ['dyr_mariehoene'], slags: 'luft', lille: true };
@@ -201,6 +232,8 @@
         /* v0.26: tandhjul, fuld skærm og genindlæs. Bruger Geminis fil, når den findes, ellers spillets egen tegning */
         var NY = { gear: 'ui_indstillinger', fullscreen: 'ui_fuldskaerm', fullscreen_exit: 'ui_fuldskaerm_ud', reload: 'ui_genindlaes' };
         if (NY[p.kind]) return D.har(NY[p.kind]) ? { filer: [NY[p.kind]], slags: 'ikon', f: 0.82 } : null;
+        /* V3.02: kalender og sol fra Gemini (skraldespand og kasse kommer via A.pngFra i modtagere.js) */
+        if (p.kind === 'kalender' || p.kind === 'sun') return har1(p.kind === 'sun' ? 'ikon_sol' : 'ikon_kalender', 'ikon');
         if (p.kind === 'back' || p.kind === 'next') return { filer: ['ui_pil'], slags: 'ikon', f: 0.72, spejl: p.kind === 'back' };
         return IC[p.kind] ? { filer: [IC[p.kind]], slags: 'ikon', f: 0.82 } : null;
       }
@@ -231,7 +264,7 @@
           artiskok: 'vare_artiskok', groenartiskok: 'vare_artiskok', violetartiskok: 'vare_artiskok_violet',
           graeskar: 'vare_graeskar', halloween: 'vare_graeskar', hokkaido: 'vare_hokkaido',
           paere: 'vare_paere', paere2: 'vare_paere_conference', kirsebaer: 'vare_kirsebaer',
-          regnsky: 'regnsky', kasse: 'ting_kartoffelkasse', regntoej: 'figur_regntoej', biavler: 'figur_biavler', regnorm: 'dyr_regnorm'
+          garn: 'vare_garn', regnsky: 'regnsky', kasse: 'ting_kartoffelkasse', regntoej: 'figur_regntoej', biavler: 'figur_biavler', regnorm: 'dyr_regnorm'
         };
         if (/^plage_/.test(p.kind) || /^vejr_/.test(p.kind)) return { filer: [p.kind], slags: 'ikon' };   /* v0.21 plager, v0.25 vejr */
         /* v0.25: hver sort sit eget billede, når Gemini har tegnet det (Kaspers ønske 11/12) */
@@ -239,6 +272,9 @@
           cherrytomat: 'vare_cherrytomat', boeftomat: 'vare_boeftomat', tidligjordbaer: 'vare_jordbaer_tidlig', senjordbaer: 'vare_jordbaer_sen' };
         if (SB[p.kind] && KG.harGrafik && KG.harGrafik(SB[p.kind])) return { filer: [SB[p.kind]], slags: 'ikon' };
         if (p.kind === 'snegl') return { filer: ['dyr_snegl'], slags: 'ikon' };
+        /* V3.02: materialer (ChatGPT) og småting (Gemini) */
+        var MAT = { halm: 'vare_halm', kvas: 'vare_kvas', sten: 'vare_sten', trae: 'vare_trae', honningkage: 'item_honningkage', bog: 'item_bog', rotte: 'dyr_rotte', fisk: 'dyr_gedde' };
+        if (MAT[p.kind]) return har1(MAT[p.kind], 'ikon');
         return IT[p.kind] ? { filer: [IT[p.kind]], slags: 'ikon' } : null;
       }
       default: return null;

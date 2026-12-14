@@ -55,7 +55,7 @@ const SIZES = [[667, 375], [844, 390], [932, 430], [1080, 460]];
     await shot(page, 'v301_forside_' + tag);
     await layoutOk(page, tag);
     if (!g) { await coverOk(page, tag); await edgesOk(page, tag); }
-    check(tag + ': versionsnummeret V3.01 står på forsiden', await page.evaluate(() => window.KG.START.boxes.some((b) => b.n === 'version') && window.KG.VERSION === '3.01'));
+    check(tag + ': versionsnummeret står på forsiden', await page.evaluate(() => window.KG.START.boxes.some((b) => b.n === 'version') && /^3\.0[1-9]$/.test(window.KG.VERSION)));
     const zs = await G(page, 'k.zones()');
     check(tag + ': zonerne har de gamle navne', ['spil', 'bog', 'm2', 'lyd'].every((z) => zs.includes(z)) && (!g || ['figur', 'ny_gaard'].every((z) => zs.includes(z))), zs.join(' '));
     if (w === 844 && jul === 0) {
@@ -119,7 +119,7 @@ const SIZES = [[667, 375], [844, 390], [932, 430], [1080, 460]];
     const pn = await T.newPage('?jul=0', { vp: { width: 844, height: 390 } });
     await pn.evaluate(() => window.KG.RENDER.bgPut('start_v3_jul', document.createElement('canvas')));
     await sleep(300);
-    check('uden for december bruges start_v3_jul ikke', (await pn.evaluate(() => window.KG.START.bg)) === 'start_a');
+    check('uden for december bruges start_v3_jul ikke', ['start_a', 'start_v3'].includes(await pn.evaluate(() => window.KG.START.bg)));   // V3.02: start_v3 findes nu
     await pn.close();
   }
 

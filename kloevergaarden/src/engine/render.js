@@ -178,7 +178,13 @@
   R.plotItems = (out, def, soil, crop, stage, sick, t, seed, x) => {
     const pp = { w: def.w, d: def.d, soil: Math.round(soil * 20) / 20 };
     if (crop && stage === 0 && crop !== 'blomst') pp.saaet = 1;
-    out.push({ n: 'plot', p: pp, gx: def.gx, gy: def.gy, flat: true, bias: def.gy * 0.01 });
+    /* V3.02 (Kaspers ønske 14/12): aflange flader (blomsterstriberne) lægges som flere kvadratiske markflader fra Gemini,
+       så ingen jord tegnes i kode */
+    const lang = Math.max(def.w, def.d), kort = Math.min(def.w, def.d);
+    if (lang > kort * 1.15 && KG.DYBDE && !KG.DYBDE.off && KG.DYBDE.har('mark_tom')) {
+      const n = Math.max(1, Math.round(lang / kort)), L = lang / n, ad = def.w >= def.d;
+      for (let i = 0; i < n; i++) out.push({ n: 'plot', p: Object.assign({}, pp, { w: ad ? L : def.w, d: ad ? def.d : L }), gx: def.gx + (ad ? i * L : 0), gy: def.gy + (ad ? 0 : i * L), flat: true, bias: (def.gy + (ad ? 0 : i * L)) * 0.01 });
+    } else out.push({ n: 'plot', p: pp, gx: def.gx, gy: def.gy, flat: true, bias: def.gy * 0.01 });
     if (!crop) return;
     out.push({ n: '__crops', def, crop, stage, sick: !!sick, seed, sort: (x && x.sort) || null, traet: !!(x && x.traet), gx: def.gx + def.w * 0.5, gy: def.gy + def.d * 0.5, bias: 0 });
   };

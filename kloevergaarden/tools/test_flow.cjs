@@ -252,7 +252,9 @@ const { setup } = require('./testlib.cjs');
   check('piletasterne går tilbage til Marken', await waitFor(page, 'k.area === 0 && !k.sliding', 3000));
   await tap(page, 'prik3'); check('det lille kort nederst flyver op til Gården', await waitFor(page, 'k.area === 3 && !k.sliding', 3000));
   await sleep(300); await shot(page, tag + '33_gaarden');
-  await tap(page, 'soe'); check('tryk på søen: ænderne rapper', /Rap rap/.test(await G(page, 'k.lastSay')));
+  /* V3.02: søen rapper og åbner vinduet med søens dyr */
+  await tap(page, 'soe'); check('tryk på søen: vinduet med søens dyr åbner', await waitLayer(page, 'soeen'));
+  await tap(page, 'luk', 600);
   await tap(page, 'lade'); check('laden åbner lageret', await waitLayer(page, 'lade'));
   await sleep(250); await shot(page, tag + '34_laden');
   await tap(page, 'vare_korn'); check('tryk på hveden deler den i tre kasser', await waitFor(page, "k.zones().includes('boks_saa') && k.zones().includes('boks_saelg')", 3000));

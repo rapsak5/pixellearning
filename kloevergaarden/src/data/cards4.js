@@ -45,7 +45,19 @@
     janej('clara_frijs', 'plant_paere', 'Den mest dyrkede pære i Danmark hedder Clara Frijs.', true,
       'Clara Frijs er en dansk pæresort fra midten af 1800-tallet. Pærerne er grønne og skinnende og plukkes i september.', 'lex.dk', 3),
     janej('surkirsebaer_selv', 'plant_kirsebaer', 'Et surkirsebærtræ kan bestøve sig selv.', true,
-      'Surkirsebær kan bestøve sig selv, så ét træ er nok. Mange søde kirsebær skal have en anden sort i nærheden. Bier giver flere bær.', 'Bolius', 3)
+      'Surkirsebær kan bestøve sig selv, så ét træ er nok. Mange søde kirsebær skal have en anden sort i nærheden. Bier giver flere bær.', 'Bolius', 3),
+    /* V3.02 (Kaspers ønske 14/12): de gamle danske husdyrracer. Kortet kommer, første gang man køber dyret.
+       Kilder: Landbrugsstyrelsen og Danske Husdyrracer (gamle danske racer), lex.dk (dansk landhøne, jysk kvæg, dansk landfår), Mangalitsa: avlsforeningen */
+    tre('landhoens', 'dyr_hoens', 'Hvor længe har der været landhøns i Danmark?', 'Hvor længe har der været landhøns i Danmark? Ti år, hundrede år eller to tusind år?',
+      [{ t: 'Ti år', art: art('icon', { kind: 'kalender' }) }, { t: 'Hundrede år', art: art('icon', { kind: 'kalender' }) }, { t: 'To tusind år', art: art('hen', { col: 'brun' }) }], 2,
+      'Dansk landhøne er Danmarks egen hønserace. Fund viser, at den slags høns har levet her i over 2.000 år. Hønsene er små og gode til at finde mad selv.', 'lex.dk'),
+    janej('jysk_kvaeg', 'dyr_koeer', 'Jysk kvæg er en gammel dansk korace, som der kun er få af.', true,
+      'Jysk kvæg er sortbroget eller gråt og har horn. Der er kun et par hundrede køer tilbage. De giver mindre mælk end moderne malkekøer, men klarer sig fint på græs og kløver.', 'Danske Husdyrracer'),
+    janej('landfaar', 'dyr_faar', 'Dansk landfår kan klare sig på mager jord i klitterne.', true,
+      'Dansk landfår kaldes også klitfår. Det er et lille og hårdført får fra klitheden i Vestjylland. Det klarer sig, hvor der kun er lidt at spise.', 'Danske Husdyrracer'),
+    tre('mangalitsa', 'dyr_grise', 'Hvad har grisen Mangalitsa på kroppen?', 'Hvad har grisen Mangalitsa på kroppen? Krøllet uld, fjer eller skæl?',
+      [{ t: 'Krøllet uld', art: art('gris', {}) }, { t: 'Fjer', art: art('hen', { col: 'hvid' }) }, { t: 'Skæl', art: vare('sten') }], 0,
+      'Mangalitsa har en tyk, krøllet pels, næsten som et får. Den holder grisen varm, så den kan gå ude hele året. Den svalebugede Mangalitsa er lys på ryggen og sort på maven.', 'Mangalitsa-avlere')
   ];
   if (Array.isArray(KG.CARDS)) KORT.forEach(function (c) { if (!KG.CARDS.some(function (x) { return x.id === c.id; })) KG.CARDS.push(c); });
   KG.CARDS_V301A = KORT.map(function (c) { return c.id; });

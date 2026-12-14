@@ -50,6 +50,8 @@
     smoer:     { id: 'smoer',     navn: 'Smør',      pris: 85, sted: 'vare' },
     ost:       { id: 'ost',       navn: 'Ost',       pris: 300, sted: 'vare' },
     uld:       { id: 'uld',       navn: 'Uld',       pris: 150, sted: 'vare' },
+    /* V3.02 (Kaspers ønske 14/12): garn fra spinderiet. Prisen sættes af prisreglen (KG.foraedlPriser) */
+    garn:      { id: 'garn',      navn: 'Garn',      pris: 420, sted: 'vare', info: 'Garn spindes af uld fra fårene. Man strikker trøjer, huer og vanter af det.' },
     /* v0.28: grisene giver bacon (på en timer som de andre dyr) */
     bacon:     { id: 'bacon',     navn: 'Bacon',     pris: 120, sted: 'vare' },
     /* v0.29 (Kaspers ønske 12/12): syltetøj fra syltehuset ved siden af mosteriet */
@@ -126,6 +128,7 @@
     aeg:       ['cirka et døgn om et æg', null],
     maelk:     ['cirka en halv dag mellem to malkninger', null],
     uld:       ['cirka et år mellem to klipninger', null],
+    garn:      ['cirka en dag at spinde et nøgle på en rok', null],
     bacon:     ['cirka et halvt år, før grisen er stor', null]
   };
   Object.keys(RS).forEach(function (k) { var c = KG.CROPS[k]; if (!c) return; if (RS[k][0]) c.rigtig = RS[k][0]; if (RS[k][1]) c.saeson = RS[k][1]; });
@@ -272,16 +275,16 @@
   /* Dyrene i Skovkanten. Foderet købes for mønter, og æg og mælk sælges direkte */
   KG.DYR = {
     hoens: { id: 'hoens', navn: 'Høns', en: 'en høne', niveau: 1, max: 6, pris: [250, 400, 600, 850, 1200, 1600], foder: 'korn', aed: 1, tid: 180, giver: 'aeg', antal: 2,
-      siger: 'Hønsene spiser hvede og lægger æg.' },
+      siger: 'Dansk landhøns. Danmarks egen gamle hønserace. De spiser hvede og lægger æg.', race: 'Dansk landhøns' },
     koeer: { id: 'koeer', navn: 'Køer', en: 'en ko', niveau: 5, max: 4, pris: [1000, 1600, { moenter: 2400, blade: 2 }, { moenter: 3500, blade: 3 }], foder: 'kloever', aed: 3, tid: 420, giver: 'maelk', antal: 3, goedning: 1,
-      siger: 'Køerne spiser kløver på marken. De giver mælk og gødning til jorden.' },
+      siger: 'Jysk kvæg. En gammel dansk race. Køerne spiser kløver og græs fra marken, så der skal ikke købes soja. De giver lidt mindre mælk end moderne køer, og gødning til jorden.', race: 'Jysk kvæg' },
     /* v0.12: flere dyr på senere niveauer */
     faar: { id: 'faar', navn: 'Får', en: 'et får', niveau: 3, max: 4, pris: [500, 800, 1200, 1700], foder: 'kloever', aed: 2, tid: 8 * 3600, giver: 'uld', antal: 1,
-      siger: 'Fårene spiser kløver. Når ulden er lang, bliver de klippet.' },
+      siger: 'Dansk landfår. Et lille og hårdført får fra klitterne i Vestjylland. Fårene spiser kløver. Når ulden er lang, bliver de klippet.', race: 'Dansk landfår' },
     loebeaender: { id: 'loebeaender', navn: 'Løbeænder', en: 'en løbeand', niveau: 4, max: 6, pris: [300, 450, 650, 900, 1200, 1600], foder: 'korn', aed: 1, tid: 600, giver: 'aeg', antal: 1, snegle: 0.05,
       siger: 'Løbeænderne går mellem rækkerne og spiser snegle. Så får kål og jordbær lov at gro. De lægger også æg.' },
     grise: { id: 'grise', navn: 'Grise', en: 'en gris', niveau: 7, max: 3, pris: [1500, 2200, 3000], foder: 'kartoffel', aed: 3, tid: 3 * 3600, giver: 'bacon', antal: 2, goedning: 2,
-      siger: 'Grisene spiser kartofler og roder i jorden. De giver bacon og gødning til markerne.' }
+      siger: 'Mangalitsa. En frilandsgris med krøllet pels, lys ryg og sort mave. Grisene spiser kartofler og roder i jorden. De giver bacon og gødning til markerne.', race: 'Mangalitsa' }
   };
   KG.DYR_ORDER = ['hoens', 'loebeaender', 'faar', 'koeer', 'grise'];
   /* V3.01 del A: hvor ofte dyrene giver deres vare i virkeligheden */
@@ -384,7 +387,7 @@
     6: { marker: 12, byg: ['mejeri', 'drivhus'] },
     /* V3.01 del A: de nye afgrøder og træer, én ny ting pr. niveau fra 7 til 16 (trae: en ny slags frugttræ) */
     7: { afgroede: 'salat', marker: 13, dyr: 'grise' },
-    8: { afgroede: 'porre', marker: 14 },
+    8: { afgroede: 'porre', marker: 14, byg: ['spinderi'] },
     9: { afgroede: 'agurk', marker: 16 },
     10: { trae: 'paere', marker: 17 },
     11: { afgroede: 'squash', marker: 18 },

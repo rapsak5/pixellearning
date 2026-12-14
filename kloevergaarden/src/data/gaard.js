@@ -98,6 +98,14 @@
       opskrift: [{ ind: { maelk: 4 }, ud: { smoer: 2 }, tid: 2 * H }, { ind: { maelk: 8 }, ud: { ost: 2 }, tid: 12 * H }],
       siger: 'Mejeriet laver smør og ost af mælk. Osten skal modne længe.', slidt: 'Det gamle mejeri er slidt. Renovér det, så kan det lave smør og ost.'
     },
+    /* V3.02 (Kaspers ønske 14/12): spinderiet ved fårene spinder ulden til garn. Garnet sælges i gårdbutikken */
+    spinderi: {
+      id: 'spinderi', navn: 'Spinderi', bestemt: 'Spinderiet', gammel: 'Det gamle spinderi', type: 'hus', sted: 'skovkanten', niveau: 8,
+      lvl: [{ pris: { moenter: 3000 }, tid: H }],
+      opskrift: [{ ind: { uld: 2 }, ud: { garn: 1 }, tid: 3 * H }],
+      siger: 'Spinderiet spinder uld fra fårene til garn. Garnet kan sælges i gårdbutikken.',
+      slidt: 'Det gamle spinderi er slidt, og rokken er knækket. Renovér det, så kan du spinde uld til garn.'
+    },
     /* v0.29 (Kaspers ønske 12/12): syltehuset ved siden af mosteriet koger bærrene til syltetøj, som sælges i gårdbutikken */
     syltehus: {
       id: 'syltehus', navn: 'Syltehus', bestemt: 'Syltehuset', gammel: 'Det gamle syltehus', type: 'hus', sted: 'frugthaven', niveau: 5,
@@ -128,17 +136,17 @@
   /* v0.29 (Kaspers ønske 12/12): husene kan udvides, så de laver flere ting på samme tid. Hvert trin giver én plads mere
      og koster meget mere end det forrige. Spillet skal kunne vare i måneder */
   KG.UDVID = [{ x: 3, blade: 3, tid: 3 * H }, { x: 8, blade: 8, tid: 8 * H }, { x: 20, blade: 15, tid: 16 * H }];
-  ['moelle', 'mosteri', 'bageri', 'drivhus', 'mejeri', 'syltehus'].forEach(function (id) {
+  ['moelle', 'mosteri', 'bageri', 'drivhus', 'mejeri', 'syltehus', 'spinderi'].forEach(function (id) {
     var B = KG.BYG[id], p = B.lvl[0].pris.moenter;
     KG.UDVID.forEach(function (u) { B.lvl.push({ pris: { moenter: Math.round(p * u.x / 100) * 100, blade: u.blade }, tid: u.tid, udvid: true }); });
   });
-  KG.BYG_ORDER = ['silo', 'fuglekasser', 'faelder', 'insektnet', 'taarnfalk', 'moelle', 'mosteri', 'bageri', 'drivhus', 'mejeri', 'syltehus', 'gaardbutik'];
+  KG.BYG_ORDER = ['silo', 'fuglekasser', 'faelder', 'insektnet', 'taarnfalk', 'moelle', 'mosteri', 'bageri', 'drivhus', 'mejeri', 'syltehus', 'spinderi', 'gaardbutik'];
   KG.MIDLER = ['fuglekasser', 'faelder', 'insektnet', 'taarnfalk', 'regntag'];
-  KG.HUSE = ['moelle', 'mosteri', 'bageri', 'drivhus', 'mejeri', 'syltehus'];
+  KG.HUSE = ['moelle', 'mosteri', 'bageri', 'drivhus', 'mejeri', 'syltehus', 'spinderi'];
   /* v0.29 (Kaspers ønske 12/12): de forædlede varer har deres eget kølerum i laden. De tæller ikke med i laden plads
      og bliver aldrig solgt af sig selv, så de kan gemmes til gårdbutikken og bestillingerne */
   KG.KOELERUM = { bacon: 1 };
-  ['moelle', 'mosteri', 'bageri', 'mejeri', 'syltehus'].forEach(function (id) { KG.BYG[id].opskrift.forEach(function (o) { for (var k in o.ud) KG.KOELERUM[k] = 1; }); });
+  ['moelle', 'mosteri', 'bageri', 'mejeri', 'syltehus', 'spinderi'].forEach(function (id) { KG.BYG[id].opskrift.forEach(function (o) { for (var k in o.ud) KG.KOELERUM[k] = 1; }); });
   /* V3.01 (forslag 3, genrens prisregel som i Hay Day og FarmVille 2). Før (v0.34) var prisen råvarerne gange en
      faktor pr. vare (KG.FORAEDL), så varer med dyre råvarer fik et kæmpe tillæg, og mel og most næsten intet.
      Nu er tillægget for tiden i huset det samme for alle huse:
@@ -176,7 +184,7 @@
     { n: 3, tid: 2.5, x: 4, blade: 4, mat: 6 },
     { n: 5, tid: 4, x: 10, blade: 8, mat: 10 }
   ];
-  KG.PORTION_MAT = { moelle: 'halm', bageri: 'halm', mosteri: 'trae', syltehus: 'trae', drivhus: 'trae', mejeri: 'sten' };
+  KG.PORTION_MAT = { moelle: 'halm', bageri: 'halm', mosteri: 'trae', syltehus: 'trae', drivhus: 'trae', mejeri: 'sten', spinderi: 'trae' };
 
   /* V3.01 (forslag 5, mestring som i Hay Day): hvert hus samler timer i produktion (når varen hentes).
      Efter 2, 8 og 24 timer får huset 1, 2 og 3 stjerner. Stjerne 1: 10 % mere i salg af husets varer.
@@ -185,7 +193,7 @@
      mark: en mark med sund jord (godt sædskifte) får en lille stjerne. Den er kun til at se på */
   KG.MESTRING = {
     timer: [2, 8, 24], salg: 1.1, xp: 1.5, tid: 0.85,
-    mester: { moelle: 'Mølleren', mosteri: 'Æblepresseren', bageri: 'Bageren', drivhus: 'Gartneren', mejeri: 'Mejeristen', syltehus: 'Syltekokken' },
+    mester: { moelle: 'Mølleren', mosteri: 'Æblepresseren', bageri: 'Bageren', drivhus: 'Gartneren', mejeri: 'Mejeristen', syltehus: 'Syltekokken', spinderi: 'Spinderen' },
     mark: 0.85,
     /* Ottos replikker (stille, til Isabella har indtalt dem) */
     siger: {
@@ -201,7 +209,7 @@
     }
   };
   /* v0.29: det, der kan stå på gårdbutikkens hylder */
-  KG.BUTIK_VARER = ['broed', 'bacon', 'syltetoej_jordbaer', 'syltetoej_hindbaer', 'syltetoej_solbaer', 'ribsgele', 'ost', 'smoer', 'most', 'maelk', 'aeg', 'mel', 'uld'];
+  KG.BUTIK_VARER = ['broed', 'bacon', 'syltetoej_jordbaer', 'syltetoej_hindbaer', 'syltetoej_solbaer', 'ribsgele', 'ost', 'smoer', 'most', 'maelk', 'aeg', 'mel', 'uld', 'garn'];
 
   /* v0.28 (Kaspers ønske 11/12): alt tager længere tid. Kløver er uændret, hvede 2,5 min mere,
      og alt andet en halv time mere plus 15 % (så de lange ting stiger mest), rundet op til hele 5 min.

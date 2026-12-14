@@ -321,7 +321,7 @@
         ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
         closeBtn(ctx, px + pw - 30, py + 30, L);
         title(ctx, KG.W / 2, py + 84, isStrip ? 'Ny blomsterstribe' : 'Ny mark', 62);
-        art(ctx, { name: 'plot', params: { w: isStrip ? 2 : 1.6, d: isStrip ? 0.6 : 1.6, soil: 0.8 } }, px + 220, py + 290, 300, 200);
+        art(ctx, { name: 'plot', params: { w: 1.6, d: isStrip ? 1.3 : 1.6, soil: 0.8 } }, px + 220, py + 290, 300, 200);   // V3.02: Geminis markflade (ikke den aflange kodetegning)
         if (isStrip) art(ctx, { name: 'item', params: { kind: 'blomst' } }, px + 220, py + 270, 130, 130);
         const n = SIM.openPlots(st);
         KG.lines(ctx, px + 420, py + 240, isStrip ? 'Flere blomster giver flere kløverblade og flere m² til naturen.' : 'Mark nummer ' + (n + 1) + ' af ' + st.plots.length + '.', 40, pw - 480, { fill: COL.ink, anchor: 'left', weight: 500 });
@@ -564,7 +564,7 @@
           const ok = SIM.afford(st, pr);
           KG.pillBtn(ctx, px + pw - 560, by, 480, 110, '', () => {
             const r = SIM.buyDyr(st, id); if (!r.ok) { KG.sfx.laast(); KG.say('Du mangler lidt endnu.'); return; }
-            KG.sfx.koeb();
+            KG.sfx.koeb(); if (!tut() && KG.trigger) KG.trigger('dyr_' + id);   // V3.02: racekortet kommer med det første dyr
             /* det første dyr: foderet gemmes i laden fra nu af */
             SIM.foderResTjek(st, D.foder);
             KG.say(D.en.charAt(0).toUpperCase() + D.en.slice(1) + ' flytter ind.' + (r.n === 1 ? ' Laden gemmer nu ' + KG.CROPS[D.foder].navn.toLowerCase() + ' til foder.' : ''));

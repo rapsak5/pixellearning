@@ -354,7 +354,7 @@
     G.sale(r.vare || 'aeble', r.n, r.moenter, c[0], c[1] - 140, r.pol >= 1);
     if (!tut()) G.nySort(Object.assign({ sort: st.trees[slot].sort }, r), [c[0], c[1] - 100]);
     if (r.udtjent) { FX.text(c[0], c[1] - 300, 'Træet er gået ud', { size: 40, fill: '#ffb0a0', dur: 2.8 }); KG.say('Det var æbletræets sidste høst. Det er blevet for gammelt og er gået ud. Fæld det, og plant et nyt.'); }
-    else if (r.syg) { FX.text(c[0], c[1] - 300, 'Træet er blevet sygt', { size: 38, fill: '#ffb0a0', dur: 2.6 }); KG.say('Æbletræet har fået kræft. Det giver halvt, til du trykker på træet og beskærer det.'); }
+    else if (r.syg) { FX.text(c[0], c[1] - 300, 'Træet er blevet sygt', { size: 38, fill: '#ffb0a0', dur: 2.6 }); KG.say({ paere: 'Pæretræet har fået frugttræskræft. Det er en svamp.', kirsebaer: 'Kirsebærtræet har fået bakteriekræft. Det er en bakterie.' }[r.art] || 'Æbletræet har fået frugttræskræft. Det er en svamp.'); KG.say('Træet giver halvt, til du trykker på det og beskærer de syge grene.'); }   // V3.02: rigtig sygdom pr. træ (kirsebær får bakteriekræft)
     else if (r.gammel && !G.said['gammel' + slot]) { G.said['gammel' + slot] = 1; FX.text(c[0], c[1] - 300, 'Træet er ved at blive gammelt', { size: 34, fill: '#ffd0a0', dur: 2.4 }); }
     if (!tut() && r.pol < KG.REGLER.toSorter) { FX.text(c[0], c[1] - 250, 'Træet mangler en anden sort', { size: 34, fill: '#ffd0a0', dur: 2.2 }); if (!G.said['pol' + (r.art || '')]) { G.said['pol' + (r.art || '')] = 1; const A = KG.TRAE_ARTER[r.art || 'aeble']; KG.say(A.id === 'aeble' ? 'Æbletræet vil have en anden sort i nærheden. Så får du flere æbler.' : A.navn + 'et vil have en anden sort i nærheden. Så får du flere ' + KG.CROPS[A.vare].navn.toLowerCase() + '.'); } }
     KG.save(); if (tut()) KG.TUT.on('pick', r);
@@ -737,7 +737,7 @@
     });
     O.buske.forEach((s) => {
       const bu = st.buske[s.id], v = SIM.buskView(st, bu, now);
-      const BB = O.buskBed || [0.7, 0.7]; items.push({ n: 'plot', p: { w: BB[0], d: BB[1], soil: 0.9 }, gx: s.gx - BB[0] / 2, gy: s.gy - BB[1] / 2, flat: true });
+      const BB = O.buskBed || [0.7, 0.7]; R.plotItems(items, { gx: s.gx - BB[0] / 2, gy: s.gy - BB[1] / 2, w: BB[0], d: BB[1] }, 0.9, null);   // V3.02: aflange bede som Geminis markflader
       if (!bu.sort) return;
       items.push({ n: 'berrybush', p: { kind: bu.sort, stage: v.doed ? 1 : v.stage, snow, seed: s.id }, gx: s.gx, gy: s.gy, k: v.doed ? 1.05 : 1.25, filter: v.doed ? 'grayscale(0.9) sepia(0.6) brightness(0.62)' : slidFilter(v.alder, true) });
     });
@@ -1272,7 +1272,7 @@
       if (gk && gk.besked) bobbel(ctx, c[0], by, { kind: 'coin', gold: true }, aab, 'kasse_besked');
       else if (SIM.gkFyldt(st)) bobbel(ctx, c[0], by, { icon: 'check', gold: true }, aab, 'kasse_klar');
       else if (gk && gk.rum) { const i = gk.rum.findIndex((r, j) => SIM.gkKanFylde(st, j)); if (i >= 0) bobbel(ctx, c[0], by, { kind: gk.rum[i].vare, gold: true }, aab, 'kasse_fyld'); } }
-    { const c = ISO.iso(GD.soe[0] + GD.soe[2] / 2, GD.soe[1] + GD.soe[3] / 2), w = GD.soe[2] * ISO.tw * 0.8; KG.Z(c[0] - w / 2, c[1] - w / 4, w, w / 2, () => { G.rap = 1.2; KG.sfx.tap(); KG.say('Rap rap! Ænderne svømmer i den lille sø.'); }, 'soe'); }
+    { const c = ISO.iso(GD.soe[0] + GD.soe[2] / 2, GD.soe[1] + GD.soe[3] / 2), w = GD.soe[2] * ISO.tw * 0.8; KG.Z(c[0] - w / 2, c[1] - w / 4, w, w / 2, () => { G.rap = 1.2; KG.sfx.tap(); KG.say('Rap rap!'); if (KG.LAG.soeen && !tut()) KG.open(KG.LAG.soeen()); }, 'soe'); }   // V3.02: søen åbner et vindue med dyrene
     if (KG.OE_UI) KG.OE_UI.gaard(ctx, t);   // V3.01 del F: Ø-skiltet på laden og mærket på gårdbutikken
   }
 

@@ -4247,5 +4247,513 @@ window.STEMME_KLIP = [
 [
 "kg1062.mp3",
 "Såsæd, foder og det, du skal bruge til bestillinger og husene, ligger stadig i laden."
+],
+[
+"kg1063.mp3",
+"Dansk landhøns. Danmarks egen gamle hønserace. De spiser hvede og lægger æg."
+],
+[
+"kg1064.mp3",
+"Jysk kvæg. En gammel dansk race. Køerne spiser kløver og græs fra marken, så der skal ikke købes soja. De giver lidt mindre mælk end moderne køer, og gødning til jorden."
+],
+[
+"kg1065.mp3",
+"Dansk landfår. Et lille og hårdført får fra klitterne i Vestjylland. Fårene spiser kløver. Når ulden er lang, bliver de klippet."
+],
+[
+"kg1066.mp3",
+"Løbeænderne går mellem rækkerne og spiser snegle. Så får kål og jordbær lov at gro. De lægger også æg."
+],
+[
+"kg1067.mp3",
+"Mangalitsa. En frilandsgris med krøllet pels, lys ryg og sort mave. Grisene spiser kartofler og roder i jorden. De giver bacon og gødning til markerne."
+],
+[
+"kg1068.mp3",
+"Siloen. Her ligger det, du gemmer: foder til dyrene og varer til husene."
+],
+[
+"kg1069.mp3",
+"Feromonfælder i æbletræerne. De lokker æbleviklerne væk, så færre æbler får orm. Du får flere æbler."
+],
+[
+"kg1070.mp3",
+"Insektnet over kålen. Kålfluer og kålsommerfugle kan ikke komme ind. Du får mere kål."
+],
+[
+"kg1071.mp3",
+"Et regntag over jordbærrene. Bærrene holdes tørre, så gråskimmel ikke kan gro."
+],
+[
+"kg1072.mp3",
+"Møllen maler hvede til mel."
+],
+[
+"kg1073.mp3",
+"Den gamle mølle er slidt, og vingerne er knækket. Renovér den, så kan den male hvede til mel igen."
+],
+[
+"kg1074.mp3",
+"Mosteriet presser æbler til æblemost."
+],
+[
+"kg1075.mp3",
+"Det gamle mosteri er slidt. Renovér det, så kan det presse æbler til most."
+],
+[
+"kg1076.mp3",
+"Bageriet bager brød af mel og æg."
+],
+[
+"kg1077.mp3",
+"Det gamle bageri er slidt, og ovnen er kold. Renovér det, så kan det bage brød."
+],
+[
+"kg1078.mp3",
+"Drivhuset. Her gror tomater og jordbær i læ og varme. Høsten er stor og sikker."
+],
+[
+"kg1079.mp3",
+"Det gamle drivhus er slidt, og flere ruder er knust. Renovér det, så kan du dyrke tomater og jordbær."
+],
+[
+"kg1080.mp3",
+"Mejeriet laver smør og ost af mælk. Osten skal modne længe."
+],
+[
+"kg1081.mp3",
+"Det gamle mejeri er slidt. Renovér det, så kan det lave smør og ost."
+],
+[
+"kg1082.mp3",
+"Spinderiet spinder uld fra fårene til garn. Garnet kan sælges i gårdbutikken."
+],
+[
+"kg1083.mp3",
+"Det gamle spinderi er slidt, og rokken er knækket. Renovér det, så kan du spinde uld til garn."
+],
+[
+"kg1084.mp3",
+"Kløver. Den giver jorden ny kraft."
+],
+[
+"kg1085.mp3",
+"Kløver henter kvælstof fra luften. Den gør træt jord stærk igen."
+],
+[
+"kg1086.mp3",
+"Kartofler giver mere mad pr. kvadratmeter end korn."
+],
+[
+"kg1087.mp3",
+"Gulerødder vokser nede i jorden. Det grønne top er blade."
+],
+[
+"kg1088.mp3",
+"Løg vokser langsomt og kan gemmes længe, når de er tørret."
+],
+[
+"kg1089.mp3",
+"Kål. Bladlus elsker kål, så så blomster tæt på."
+],
+[
+"kg1090.mp3",
+"Kål er fuld af vitaminer. Bladlus elsker kål, så så blomster tæt på."
+],
+[
+"kg1091.mp3",
+"Tomater. De elsker varme."
+],
+[
+"kg1092.mp3",
+"Tomater elsker sol og varme. De bliver røde, når de er modne."
+],
+[
+"kg1093.mp3",
+"Jordbær. De giver flest bær, når bierne kommer forbi."
+],
+[
+"kg1094.mp3",
+"Bier gør jordbærrene større og flottere. Hold bier eller blomster tæt på."
+],
+[
+"kg1095.mp3",
+"Blomster til bier og mariehøns."
+],
+[
+"kg1096.mp3",
+"Blomster giver mad til bier og husly til mariehøns, som spiser bladlus."
+],
+[
+"kg1097.mp3",
+"Salat. Den gror hurtigt."
+],
+[
+"kg1098.mp3",
+"Salat gror hurtigt og spises frisk. Snegle elsker salat, så løbeænder er en god hjælp."
+],
+[
+"kg1099.mp3",
+"Porrer. De er i familie med løget."
+],
+[
+"kg1100.mp3",
+"Porren er i familie med løget. Man spiser den hvide stilk og lidt af de grønne blade."
+],
+[
+"kg1101.mp3",
+"Agurker. De elsker varme og vand."
+],
+[
+"kg1102.mp3",
+"Agurker klatrer op ad snore. De elsker varme og vand. I drivhuset giver de mange flere."
+],
+[
+"kg1103.mp3",
+"Squash. Bierne hjælper de store, gule blomster."
+],
+[
+"kg1104.mp3",
+"Squash har store, gule blomster. Bierne flytter blomsterstøvet, og så vokser squashen."
+],
+[
+"kg1105.mp3",
+"Selleri. Den skal have god tid: en hel arbejdsdag."
+],
+[
+"kg1106.mp3",
+"Selleri skal have god tid og meget vand. Man spiser enten knolden eller de lange stilke."
+],
+[
+"kg1107.mp3",
+"Asparges. Den plantes én gang og giver høst igen og igen. Det første år venter man."
+],
+[
+"kg1108.mp3",
+"Asparges plantes én gang og bliver i jorden i mange år. Det første år høster man ikke."
+],
+[
+"kg1109.mp3",
+"Artiskokker. De bliver lige så høje som en voksen."
+],
+[
+"kg1110.mp3",
+"Artiskokken er en stor tidsel. Man spiser blomsterknoppen. Planterne fylder meget."
+],
+[
+"kg1111.mp3",
+"Græskar. De fylder meget og skal gro en hel nat."
+],
+[
+"kg1112.mp3",
+"Græskarplanten kryber hen over jorden. Bier bestøver blomsterne. Græskar kan gemmes."
+],
+[
+"kg1113.mp3",
+"Garn spindes af uld fra fårene. Man strikker trøjer, huer og vanter af det."
+],
+[
+"kg1114.mp3",
+"Et æbletræ med røde æbler."
+],
+[
+"kg1115.mp3",
+"Æbletræer skal have blomsterstøv fra en anden sort."
+],
+[
+"kg1116.mp3",
+"Et æbletræ med gule æbler."
+],
+[
+"kg1117.mp3",
+"Et pæretræ. Clara Frijs er en gammel dansk sort med grønne pærer."
+],
+[
+"kg1118.mp3",
+"Pæretræer skal have blomsterstøv fra en anden pæresort."
+],
+[
+"kg1119.mp3",
+"Et pæretræ. Conference har lange pærer med brune pletter."
+],
+[
+"kg1120.mp3",
+"Et kirsebærtræ. Stevnsbær er sure, mørkerøde kirsebær fra Danmark."
+],
+[
+"kg1121.mp3",
+"Surkirsebær kan bestøve sig selv. Bier giver flere bær."
+],
+[
+"kg1122.mp3",
+"Et kirsebærtræ. Stella giver store, søde kirsebær."
+],
+[
+"kg1123.mp3",
+"Stella er et sødkirsebær, der kan bestøve sig selv. Bier giver flere bær."
+],
+[
+"kg1124.mp3",
+"Salat er næsten bare vand. Passer det? Ja eller nej?"
+],
+[
+"kg1125.mp3",
+"Salat er cirka 95 procent vand. Derfor skal den have vand hele tiden, mens den gror."
+],
+[
+"kg1126.mp3",
+"Hvem er porren i familie med? Løget, kartoflen eller æblet?"
+],
+[
+"kg1127.mp3",
+"Porren er i familie med løget og hvidløget. Derfor lugter den også lidt af løg."
+],
+[
+"kg1128.mp3",
+"Agurken er i familie med græskarret. Passer det? Ja eller nej?"
+],
+[
+"kg1129.mp3",
+"Agurk, squash, græskar og melon hører alle til græskarfamilien. De har store blade og gule blomster."
+],
+[
+"kg1130.mp3",
+"Hvem hjælper squashen med at få frugt? Bien, koen eller regnormen?"
+],
+[
+"kg1131.mp3",
+"Squash har hanblomster og hunblomster. Bierne flytter blomsterstøvet fra den ene til den anden, og så vokser der en squash."
+],
+[
+"kg1132.mp3",
+"Hvad spiser man mest af knoldselleri? Knolden, blomsten eller frøene?"
+],
+[
+"kg1133.mp3",
+"Knoldselleri har en tyk, rund knold, der vokser halvt oppe af jorden. Bladselleri dyrker man for de lange, sprøde stilke."
+],
+[
+"kg1134.mp3",
+"Hvor længe venter man, før man høster asparges første gang? En uge, en måned eller tre år?"
+],
+[
+"kg1135.mp3",
+"Man høster først rigtigt det tredje år efter, at aspargesen er plantet. Til gengæld kan bedet give asparges i 15 til 20 år."
+],
+[
+"kg1136.mp3",
+"Hvad spiser man af artiskokken? Blomsterknoppen, roden eller frøene?"
+],
+[
+"kg1137.mp3",
+"Artiskokken er en stor tidsel. Man spiser blomsterknoppen, før den springer ud. Ellers bliver den til en stor, lilla blomst."
+],
+[
+"kg1138.mp3",
+"Græskar høstes om efteråret. Passer det? Ja eller nej?"
+],
+[
+"kg1139.mp3",
+"Græskar skal bruge hele sommeren til at vokse. De høstes i september og oktober og kan gemmes til vinter."
+],
+[
+"kg1140.mp3",
+"Den mest dyrkede pære i Danmark hedder Clara Frijs. Passer det? Ja eller nej?"
+],
+[
+"kg1141.mp3",
+"Clara Frijs er en dansk pæresort fra midten af 1800-tallet. Pærerne er grønne og skinnende og plukkes i september."
+],
+[
+"kg1142.mp3",
+"Et surkirsebærtræ kan bestøve sig selv. Passer det? Ja eller nej?"
+],
+[
+"kg1143.mp3",
+"Surkirsebær kan bestøve sig selv, så ét træ er nok. Mange søde kirsebær skal have en anden sort i nærheden. Bier giver flere bær."
+],
+[
+"kg1144.mp3",
+"Hvor længe har der været landhøns i Danmark? Ti år, hundrede år eller to tusind år?"
+],
+[
+"kg1145.mp3",
+"Dansk landhøne er Danmarks egen hønserace. Fund viser, at den slags høns har levet her i over 2.000 år. Hønsene er små og gode til at finde mad selv."
+],
+[
+"kg1146.mp3",
+"Jysk kvæg er en gammel dansk korace, som der kun er få af. Passer det? Ja eller nej?"
+],
+[
+"kg1147.mp3",
+"Jysk kvæg er sortbroget eller gråt og har horn. Der er kun et par hundrede køer tilbage. De giver mindre mælk end moderne malkekøer, men klarer sig fint på græs og kløver."
+],
+[
+"kg1148.mp3",
+"Dansk landfår kan klare sig på mager jord i klitterne. Passer det? Ja eller nej?"
+],
+[
+"kg1149.mp3",
+"Dansk landfår kaldes også klitfår. Det er et lille og hårdført får fra klitheden i Vestjylland. Det klarer sig, hvor der kun er lidt at spise."
+],
+[
+"kg1150.mp3",
+"Hvad har grisen Mangalitsa på kroppen? Krøllet uld, fjer eller skæl?"
+],
+[
+"kg1151.mp3",
+"Mangalitsa har en tyk, krøllet pels, næsten som et får. Den holder grisen varm, så den kan gå ude hele året. Den svalebugede Mangalitsa er lys på ryggen og sort på maven."
+],
+[
+"kg1152.mp3",
+"Hvorfor kommer der nye sten op i marken hvert år? Ploven og frosten, regnormene eller fuglene?"
+],
+[
+"kg1153.mp3",
+"Ploven hiver sten op, og frosten kan skubbe dem op. Regnormene flytter derimod jord og små sten nedad."
+],
+[
+"kg1154.mp3",
+"Halm er stråene fra kornet. Passer det? Ja eller nej?"
+],
+[
+"kg1155.mp3",
+"Halm er de tørre stængler, der er tilbage, når kornet er høstet. Dyrene ligger blødt på det. Før i tiden lagde man tag af halm."
+],
+[
+"kg1156.mp3",
+"Hvem bor i et gammelt stendige? Firben, fisk eller køer?"
+],
+[
+"kg1157.mp3",
+"Stendiger er levesteder for fugle, krybdyr, padder og insekter. De gamle diger er beskyttet ved lov."
+],
+[
+"kg1158.mp3",
+"Hvem flytter gerne ind i en kvasbunke? Pindsvinet, grisen eller ænderne?"
+],
+[
+"kg1159.mp3",
+"Pindsvinet søger ly i kvasbunker og hegn. Om natten spiser det biller, regnorme og små snegle."
+],
+[
+"kg1160.mp3",
+"Vilde bier og humlebier hjælper med at bestøve æbler og kløver. Passer det? Ja eller nej?"
+],
+[
+"kg1161.mp3",
+"Blomster og redepladser til vilde bier giver bedre bestøvning og større høst. Det har forskere fra Københavns og Aarhus Universitet undersøgt."
+],
+[
+"kg1162.mp3",
+"Hvor langt bag hegnet giver et læhegn læ? To gange hegnets højde, tyve gange eller to hundrede gange?"
+],
+[
+"kg1163.mp3",
+"Et godt læhegn giver læ i 20 gange sin egen højde. Afgrøderne i læ giver 3 til 8 procent mere."
+],
+[
+"kg1164.mp3",
+"Hvad spiser skrubtudsen? Snegle, æbler eller hvede?"
+],
+[
+"kg1165.mp3",
+"Frøer og skrubtudser æder smådyr som regnorme, snegle, larver og bladlus."
+],
+[
+"kg1166.mp3",
+"Nogle familier får en kasse med grøntsager fra gårdene på egnen hver uge. Passer det? Ja eller nej?"
+],
+[
+"kg1167.mp3",
+"I Thy og på Mors bliver der hver uge kørt omkring 100 kasser med grøntsager fra egnens landmænd ud til familier."
+],
+[
+"kg1168.mp3",
+"Hvornår bliver danske jordbær modne på marken? Om vinteren, om sommeren eller om efteråret?"
+],
+[
+"kg1169.mp3",
+"Danske jordbær fra friland er i sæson om sommeren, fra juni til august. Grønkål er i sæson om vinteren."
+],
+[
+"kg1170.mp3",
+"Hvor lang tid tager det at lægge en mark om til økologi? En uge, to år eller halvtreds år?"
+],
+[
+"kg1171.mp3",
+"Marken skal følge reglerne for økologi i 2 år, før det, man sår, er økologisk. Frugttræer og buske skal vente 3 år."
+],
+[
+"kg1172.mp3",
+"En kontrollant besøger alle økologiske gårde mindst én gang om året. Passer det? Ja eller nej?"
+],
+[
+"kg1173.mp3",
+"Alle økologiske gårde får mindst ét kontrolbesøg om året. Nogle af besøgene kommer uden at være meldt."
+],
+[
+"kg1174.mp3",
+"Hvilken farve har det danske Ø-mærke? Rød, grøn eller blå?"
+],
+[
+"kg1175.mp3",
+"Det røde Ø-mærke betyder, at staten har kontrolleret varen. Det kom kort efter Danmarks første lov om økologi fra 1987."
+],
+[
+"kg1176.mp3",
+"Søen. Her bor frøer, fisk, guldsmede, fiskehejren og ænderne."
+],
+[
+"kg1177.mp3",
+"Æbletræet har fået frugttræskræft. Det er en svamp. Træet giver halvt, til du trykker på det og beskærer de syge grene."
+],
+[
+"kg1178.mp3",
+"Pæretræet har fået frugttræskræft. Det er en svamp. Træet giver halvt, til du trykker på det og beskærer de syge grene."
+],
+[
+"kg1179.mp3",
+"Kirsebærtræet har fået bakteriekræft. Det er en bakterie. Træet giver halvt, til du trykker på det og beskærer de syge grene."
+],
+[
+"kg1180.mp3",
+"Søen. Tryk på dyrene, så fortæller jeg om dem."
+],
+[
+"kg1181.mp3",
+"Grøn frø. Hannen har en kvækkepose på hver side af hovedet. Når den kvækker, pustes poserne op som balloner."
+],
+[
+"kg1182.mp3",
+"Gedden er en rovfisk. Den står helt stille mellem sivene og kaster sig lynhurtigt efter små fisk."
+],
+[
+"kg1183.mp3",
+"Guldsmeden starter livet som larve nede i vandet. Larven kan leve der i flere år, før den kravler op og får vinger."
+],
+[
+"kg1184.mp3",
+"Fiskehejren står musestille i vandkanten. Så snapper den fisk og frøer med sit lange, spidse næb."
+],
+[
+"kg1185.mp3",
+"Ænderne smører fjerene med fedt fra en kirtel ved halen. Så bliver de ikke våde."
+],
+[
+"kg1186.mp3",
+"Hvor mange vil du stille op? Jo flere, jo længere er hylden optaget."
+],
+[
+"kg1187.mp3",
+"Garn står nu på hylden."
+],
+[
+"kg1188.mp3",
+"Honning står nu på hylden."
+],
+[
+"kg1189.mp3",
+"Garn."
 ]
 ];
