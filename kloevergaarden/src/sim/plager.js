@@ -3,9 +3,11 @@
    Plager: skadedyr og sygdomme, der kommer cirka hvert 10. minut,
    man spiller. En plage varer 15 til 20 minutters spil. Uret tæller
    kun ned, mens man spiller. Gør man det økologiske rigtige, er
-   afgrøden reddet. Gør man ingenting, eller går man fra gården,
-   mens plagen er der, giver de ramte marker, træer og høns kun
-   en tiendedel af høsten.
+   afgrøden reddet. Gør man ingenting, giver de ramte marker, træer
+   og høns kun halv høst, og det er kun den ene høst. V3.01: går man
+   fra gården, venter plagen (som vejret og ræven). Intet går tabt,
+   mens man er væk. Rotter og mus spiser højst nogle få stykker af
+   én vare.
 
    Løsninger (kur):
      byg:    et middel fra værkstedet (insektnet, feromonfælder,
@@ -25,8 +27,8 @@
     hver: 600,          // sekunders spil mellem to plager
     hverSpred: 120,     // plus/minus
     varer: [900, 1200], // en plage varer 15 til 20 minutters spil
-    tab: 0.1,           // uden kur: en tiendedel af høsten
-    vaek: 60,           // har man været væk mere end 60 sek., mens plagen var der, er høsten tabt
+    tab: 0.5,           // uden kur: halv høst (v3.01, før en tiendedel), kun den ene høst
+    vaek: 60,           // en pause over 60 sek. tæller som væk: plagens ur står stille
     belonning: 2,       // kløverblade for at klare en plage
     afvaerget: 1        // kløverblade, når et middel holdt plagen væk fra start
   };
@@ -63,11 +65,11 @@
       forebyg: 'Så kartofler og tomater med afstand, så de ikke står ved siden af hinanden. Så kan svampen ikke springe fra mark til mark.',
       fakta: 'Kartoffelskimmel er den værste sygdom i kartofler. Sædskifte og robuste sorter hjælper.' },
     snegle: { id: 'snegle', navn: 'Dræbersnegle', niveau: 4, mark: ['kaal', 'jordbaer'], kur: { dyr: 'loebeaender' }, ikon: 'snegl',
-      siger: 'Dræbersneglene er kommet! De spiser kål og jordbær. Køb løbeænder til folden på Marken.',
+      siger: 'Dræbersneglene er kommet! De spiser kål og jordbær. Køb løbeænder til folden på Marken, eller tryk på sneglene og saml dem.',
       loest: 'Løbeænderne spiser sneglene. Afgrøderne er reddet. Du får to kløverblade.',
-      red: 'Køb løbeænder til folden på Marken. De spiser sneglene.',
+      red: 'Køb løbeænder til folden på Marken, eller saml sneglene med hænderne. Tryk på hver snegl på de ramte marker.',
       forebyg: 'Har du løbeænder nok, kommer sneglene ikke ind. Jo højere niveau, jo flere løbeænder skal der til.',
-      fakta: 'Løbeænder elsker snegle. De går rundt mellem planterne og spiser dem.' },
+      fakta: 'Løbeænder elsker snegle. De går rundt mellem planterne og spiser dem. Man kan også samle sneglene med hænderne.' },
     graaskimmel: { id: 'graaskimmel', navn: 'Gråskimmel', niveau: 6, mark: ['jordbaer'], kur: { byg: 'regntag' }, ikon: 'plage_graaskimmel',
       siger: 'Gråskimmel på jordbærrene! Svampen elsker regn. Byg et regntag i værkstedet.',
       red: 'Byg et regntag i værkstedet. Når det er på vej, er jordbærrene sikret.',
@@ -82,7 +84,7 @@
       fakta: 'Tårnfalken lever mest af mus. En redekasse kan lokke den til gården.' },
     mider: { id: 'mider', navn: 'Røde mider', niveau: 3, hoens: true, kur: { tryk: 'rent' }, ikon: 'plage_mider',
       siger: 'Røde mider i hønsehuset! De gemmer sig i sprækkerne om dagen. Tryk på hønsehuset og gør det rent.',
-      loest: 'Hønsehuset er rent. Hønsene lægger æg igen. Du får to kløverblade.', tabt: 'Øv. De røde mider tog det meste af æggene. Næste gang går det bedre.',
+      loest: 'Hønsehuset er rent. Hønsene lægger æg igen. Du får to kløverblade.', tabt: 'Øv. De røde mider tog halvdelen af æggene. Næste gang går det bedre.',
       red: 'Tryk på hønsehuset og gør det rent.',
       forebyg: 'Har du gjort rent, kommer miderne sjældnere i et døgn.',
       fakta: 'Røde mider gemmer sig i sprækker i hønsehuset om dagen og kommer frem om natten.' },
@@ -91,7 +93,7 @@
     rotter: { id: 'rotter', navn: 'Rotter og mus', niveau: 3, lade: true, kur: { ting: 'kat' }, ikon: 'rotte',
       siger: 'Rotter og mus i laden! De spiser af kornet, melet og foderet. Køb en gårdkat i butikken.',
       loest: 'Gårdkatten jager rotterne og musene ud af laden. Lageret er reddet. Du får to kløverblade.',
-      tabt: 'Øv. Rotterne og musene spiste af lageret i laden. En gårdkat holder dem væk næste gang.',
+      tabt: 'Øv. Rotterne og musene nappede nogle få stykker i laden. En gårdkat holder dem væk næste gang.',
       red: 'Køb en gårdkat i butikken. Katten bor i laden og jager rotter og mus.',
       forebyg: 'Har du en gårdkat, kommer rotterne og musene ikke ind i laden.',
       fakta: 'Katte på gårde holder mus og rotter nede, især i lader og foderrum.' }
@@ -109,11 +111,13 @@
     for (var v in st.lager) { if (!(st.lager[v] > 0)) continue; if (v === 'korn' || v === 'mel' || SIM.res(st, v).foder > 0) r[v] = st.lager[v]; }
     return r;
   };
-  KG.ROTTE_TAB = [0.2, 0.3, 0.4];   // så stor en del spiser de (styrke 1, 2 og 3)
+  /* v3.01: rotterne spiser højst nogle få stykker af én vare (styrke 1, 2 og 3), aldrig en andel af lageret */
+  KG.ROTTE_STK = [2, 3, 4];
   SIM.rotterSpiser = function (st, styrke) {
-    var mad = SIM.rotteMad(st), f = KG.ROTTE_TAB[Math.max(1, Math.min(3, styrke || 1)) - 1], tab = {};
-    for (var v in mad) {
-      var n = Math.min(mad[v], Math.max(1, Math.ceil(mad[v] * f)));
+    var mad = SIM.rotteMad(st), stk = KG.ROTTE_STK[Math.max(1, Math.min(3, styrke || 1)) - 1], tab = {}, bedst = null;
+    for (var q in mad) if (bedst === null || mad[q] > mad[bedst]) bedst = q;   // der, hvor der er mest at komme efter
+    if (bedst !== null) {
+      var v = bedst, n = Math.min(mad[v], stk);
       st.lager[v] -= n; if (st.lager[v] <= 0) delete st.lager[v];
       tab[v] = n;
       /* det gemte kan ikke være mere, end der ligger */
@@ -233,7 +237,7 @@
       });
       if (SIM.plageKurOk(st, P, now) || !pl.maal.length || pl.maal.every(function (m) { return pl.fix.indexOf(m.k + m.i) >= 0; })) { ev.push(slut(st, true, now)); return ev; }
       if (SIM.plageKurIGang(st, P, now)) { pl.sikret = true; return ev; }   // midlet er på vej: intet går tabt
-      if (!spiller) { ev.push(slut(st, false, now)); return ev; }               // man gik fra gården, mens plagen var der
+      if (!spiller) return ev;                                                  // v3.01: man er væk, så plagen venter
       pl.left -= gap;
       if (pl.left <= 0) ev.push(slut(st, false, now));
       return ev;

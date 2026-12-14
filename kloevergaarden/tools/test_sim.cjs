@@ -119,10 +119,12 @@ console.log('--- Frugthaven: alder, kræft og fæld (v0.26) ---');
   check('et sygt træ giver halv høst', SIM.pickYield(s, t) === Math.round(KG.TREES.aeble.udbytte * K.hoest));
   const m0 = s.moenter, b = SIM.beskaer(s, 0, T0 + 99 * H);
   check('beskæring koster mønter og gør træet raskt', b.ok && !t.syg && s.moenter === m0 - K.beskaer && !SIM.treeTjek(s, 0, T0 + 101 * H));
-  /* sygt og ikke beskåret: dør, når æblerne er modne */
+  /* V3.01: sygt og ikke beskåret: giver halv høst, men dør ikke af sygdom */
   t.syg = true; t.readyAt = T0 + 102 * H;
-  check('et sygt træ, der ikke beskæres, dør, når æblerne er modne', !SIM.treeTjek(s, 0, T0 + 101 * H) && SIM.treeView(s, t, T0 + 103 * H).doed && SIM.pick(s, 0, T0 + 103 * H).why === 'doed' && t.doed);
-  check('et dødt træ kan ikke få skadedyr', !SIM.plageMaal(s, KG.PLAGER.aeblevikler, T0 + 103 * H).some((x) => x.k === 't' && x.i === 0));
+  check('V3.01: et sygt træ, der ikke beskæres, dør ikke, men giver halv høst', !SIM.treeTjek(s, 0, T0 + 103 * H) && !SIM.treeView(s, t, T0 + 103 * H).doed && SIM.treeView(s, t, T0 + 103 * H).ready && !t.doed && SIM.pickYield(s, t) === Math.max(1, Math.round(KG.TREES.aeble.udbytte * SIM.pollination(s) * SIM.alder(t) * K.hoest * (SIM.aebleFaktor ? SIM.aebleFaktor(s, s.last) : 1))));
+  { const p = SIM.pick(s, 0, T0 + 103 * H); check('V3.01: det syge træ kan plukkes og er stadig sygt bagefter', p.ok && t.syg && !t.doed); }
+  t.doed = true; t.syg = false;
+  check('et dødt træ (gammelt) kan ikke få skadedyr', !SIM.plageMaal(s, KG.PLAGER.aeblevikler, T0 + 103 * H).some((x) => x.k === 't' && x.i === 0));
   const n0 = SIM.treeCount(s), f = SIM.faeld(s, 0);
   check('et dødt træ kan fældes, og pladsen kan plantes igen', f.ok && SIM.treeCount(s) === n0 - 1 && SIM.plant(s, 0, 'aeble', T0 + 104 * H).ok && s.trees[0].gen === 0 && !s.trees[0].doed);
   /* kræft opstår af sig selv over mange høster */
@@ -473,9 +475,10 @@ console.log('\n--- plager (v0.21) ---');
   const x = SIM.plageTryk(s, 'p', 0, r.t), y = SIM.plageTryk(s, 'p', 1, r.t); r = step(s, r.t, 1, 1);
   check('tryk på hver ramt mark redder høsten', x.ok && y.alle && !s.plage && r.ev.some((e) => e.type === 'plage_loest') && !s.plots[0].plage);
   s = mk(); r = step(s, T0, 2, 1); const t2 = r.t + 5 * 60 * 1000; const ev2 = SIM.tick(s, t2);
-  check('går man fra gården midt i en plage, er høsten tabt', !s.plage && ev2.some((e) => e.type === 'plage_tabt') && s.plots[0].plage === 1);
-  const fuld = KG.SORT[s.plots[1].sort || SIM.valgtSort(s, 'kartoffel').id] ? 1 : 1;
-  check('en ramt mark giver kun en tiendedel', SIM.yieldOf(s, s.plots[0], s.plots[0].readyAt) <= Math.ceil(SIM.yieldOf(s, Object.assign({}, s.plots[0], { plage: 0 }), s.plots[0].readyAt) * 0.1) + 1);
+  check('V3.01: går man fra gården midt i en plage, venter plagen og intet går tabt', s.plage && !ev2.some((e) => e.type === 'plage_tabt') && s.plots[0].plage === 0 && s.plots[1].plage === 0);
+  { const l0 = s.plage.left; SIM.tick(s, t2 + 5 * 60 * 1000); check('V3.01: plagens ur står stille, mens man er væk', s.plage.left === l0, `${l0} ${s.plage.left}`); }
+  s.plots[0].plage = 1;
+  check('en ramt mark giver kun halv høst, den ene gang (V3.01)', SIM.yieldOf(s, s.plots[0], s.plots[0].readyAt) <= Math.ceil(SIM.yieldOf(s, Object.assign({}, s.plots[0], { plage: 0 }), s.plots[0].readyAt) * 0.5) + 1);
   s = mk(); r = step(s, T0, 2, 1); s.plage.left = 3000; r = step(s, r.t, 5, 1);
   check('når uret løber ud uden kur, er høsten tabt', !s.plage && s.plots[0].plage === 1 && s.plots[1].plage === 1);
   check('ingen plage før næste runde', s.plageNext > 400 * 1000);

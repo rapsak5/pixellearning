@@ -49,7 +49,7 @@
     var d = KG.TREES[t.sort], start = t.gen ? t.readyAt - d.frugt * 1000 : t.plantet;
     var tot = Math.max(1, t.readyAt - start), frac = Math.max(0, Math.min(1, (now - start) / tot)), ready = now >= t.readyAt;
     var stage = ready ? 3 : t.gen ? 2 : frac < 0.5 ? 0 : 1;
-    var doed = !!t.doed || (!!t.syg && ready);
+    var doed = !!t.doed;
     return { sort: t.sort, ready: ready && !doed, stage: stage, left: Math.max(0, t.readyAt - now), frac: frac, blossom: !ready && t.gen > 0 && frac < 0.45, gen: t.gen, syg: !!t.syg && !doed, doed: doed, udtjent: !!t.udtjent, gammel: SIM.gammel(t), alder: SIM.alder(t), tilbage: SIM.hoestTilbage(t) };
   };
   /* v0.26: alder. 1 er fuld høst, og tallet falder, jo flere gange træet eller busken er høstet */
@@ -61,10 +61,10 @@
   /* fast tilfældighed pr. træ og høst, så testene giver samme resultat hver gang */
   var hash = function (a, b, c) { var h = (a * 374761393 + b * 668265263 + (c | 0)) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   SIM.kraeftChance = function (t) { var K = KG.REGLER.kraeft, g = t.gen || 0; return Math.min(K.max, K.start + Math.max(0, g - K.fra) * K.pr); };
-  /* et sygt træ, der ikke er beskåret, når æblerne er modne, dør. Svarer true, hvis træet er dødt */
+  /* v3.01: et sygt træ dør ikke af sygdom. Det giver halv høst, til det bliver beskåret. Kun alderen kan fælde det (v0.34).
+     Svarer true, hvis træet er dødt (gammelt, eller et gammelt gem, hvor kræften nåede at dræbe det) */
   SIM.treeTjek = function (st, slot, now) {
     var t = st.trees[slot]; if (!t || !t.sort) return false;
-    if (t.syg && !t.doed && now >= t.readyAt) { t.doed = true; t.syg = false; t.plage = 0; tael(st, 'trae_doed'); }
     return !!t.doed;
   };
   SIM.beskaer = function (st, slot, now) {
@@ -152,6 +152,12 @@
   /* foderet købes for mønter, når dyrene skal fodres (der er intet lager) */
   SIM.foderPris = function (st, id) { var D = KG.DYR[id]; return SIM.foderNeed(st, id) * KG.CROPS[D.foder].pris; };
   SIM.flokView = function (st, id, now) {
+    var r = SIM.flokView0(st, id, now);
+    /* v3.01: skræmt af ræven, gemmer sig én runde */
+    if (r.n && SIM.raevGemt && SIM.raevGemt(st, id, now)) { r.gemt = true; r.gemtLeft = st.dyr[id].gemtTil - now; }
+    return r;
+  };
+  SIM.flokView0 = function (st, id, now) {
     var f = st.dyr[id];
     if (!f.n) return { n: 0, state: 'tom' };
     if (!f.readyAt) return { n: f.n, state: 'sulten', pris: SIM.foderPris(st, id), kan: st.moenter >= SIM.foderPris(st, id) };
@@ -160,6 +166,7 @@
   };
   SIM.feed = function (st, id, now, buy) {
     var D = KG.DYR[id], f = st.dyr[id]; if (!D || !f || !f.n) return { ok: false, why: 'tom' };
+    if (SIM.raevGemt && SIM.raevGemt(st, id, now)) return { ok: false, why: 'gemt' };
     if (f.readyAt) return { ok: false, why: 'maet' };
     var pris = SIM.foderPris(st, id); if (st.moenter < pris) return { ok: false, why: 'raad', pris: pris };
     st.moenter -= pris;

@@ -181,6 +181,7 @@
   var feed0 = SIM.feed;
   SIM.feed = function (st, id, now, buy) {
     var D = KG.DYR[id], f = st.dyr[id]; if (!D || !f || !f.n) return { ok: false, why: 'tom' };
+    if (SIM.raevGemt && SIM.raevGemt(st, id, now)) return { ok: false, why: 'gemt' };   // V3.01: skræmt af ræven
     if (f.readyAt) return { ok: false, why: 'maet' };
     var pris = SIM.foderPris(st, id); if (st.moenter < pris) return { ok: false, why: 'raad', pris: pris };
     var fra = Math.min(SIM.foderNeed(st, id), SIM.har(st, D.foder));

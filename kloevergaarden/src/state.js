@@ -52,10 +52,11 @@
       seed: Math.floor(now % 4294967296),
       last: now,
       mute: false,
-      stat: { hoest: 0, solgt: 0, tjent: 0, lus: 0, reddet: 0, plager: 0, plagerLoest: 0, vejr: 0, vejrKlaret: 0, raeve: 0, raeveJaget: 0, raevTog: 0 },
+      stat: { hoest: 0, solgt: 0, tjent: 0, lus: 0, reddet: 0, plager: 0, plagerLoest: 0, vejr: 0, vejrKlaret: 0, raeve: 0, raeveJaget: 0, raevTog: 0, raevSkraemt: 0, lugget: 0, sneglSamlet: 0, hotelTjek: 0 },
       plage: null, plageNext: 600000, plageSidst: '', forebyg: {},
       vejr: null, vejrNext: null, vejrSidst: '',
       raev: null, raevNext: null,
+      haender: { tU: null, tS: null, ukrudt: [], snegle: [], plage: null, hotel: 0, lugget: 0, samlet: 0, spand: 0, hotelTjek: 0, set: {} },   // V3.01: fyldopgaver med hænderne
       farve: { hus: '', lade: '' }
     };
   }
@@ -67,7 +68,7 @@
     return { id: id, open: !!open, sownAt: 0, bloomAt: 0, endAt: 0, taget: 0 };
   }
   function newTree(id) { return { id: id, sort: null, plantet: 0, readyAt: 0, gen: 0, plage: 0, syg: false, doed: false, udtjent: false }; }
-  function newFlok() { return { n: 0, fedAt: 0, readyAt: 0, plage: 0 }; }
+  function newFlok() { return { n: 0, fedAt: 0, readyAt: 0, plage: 0, gemtTil: 0 }; }
   /* fra start gemmes lidt såsæd af det, der kan sås igen (v0.13) */
   function newRes() { var r = {}; for (var k in KG.CROPS) if (KG.CROPS[k].saeg) r[k] = { saa: (KG.REGLER.resSaa || 0) * KG.CROPS[k].saeg, foder: 0 }; return r; }
   function newDyr() { var d = {}; for (var k in KG.DYR) d[k] = newFlok(); return d; }
@@ -181,7 +182,7 @@
     if (o.sorter && typeof o.sorter === 'object') for (var so in o.sorter) if (KG.SORT[so] || KG.TREES[so] || KG.BUSKE[so]) s.sorter[so] = 1;
     if (o.dyr && typeof o.dyr === 'object') for (var d in KG.DYR) {
       var f = o.dyr[d]; if (!f || typeof f !== 'object') continue;
-      s.dyr[d].n = Math.floor(num(f.n, 0, 0, KG.DYR[d].max)); s.dyr[d].fedAt = num(f.fedAt, 0, 0); s.dyr[d].readyAt = num(f.readyAt, 0, 0); s.dyr[d].plage = f.plage ? 1 : 0;
+      s.dyr[d].n = Math.floor(num(f.n, 0, 0, KG.DYR[d].max)); s.dyr[d].fedAt = num(f.fedAt, 0, 0); s.dyr[d].readyAt = num(f.readyAt, 0, 0); s.dyr[d].plage = f.plage ? 1 : 0; s.dyr[d].gemtTil = num(f.gemtTil, 0, 0);
     }
     if (o.ved && typeof o.ved === 'object') { s.ved.log = num(o.ved.log, now); s.ved.hotel = num(o.ved.hotel, now); s.ved.honning = num(o.ved.honning, now); }
     if (o.power && typeof o.power === 'object') for (var pw in s.power) s.power[pw] = Math.floor(num(o.power[pw], 0, 0, 999));
@@ -242,6 +243,18 @@
     var rv = o.raev;
     if (rv && typeof rv === 'object' && KG.DYR && KG.DYR[rv.maal]) {
       s.raev = { maal: rv.maal, left: num(rv.left, 0, 0, 3600000), tot: num(rv.tot, 75000, 1, 3600000), tryk: Math.floor(num(rv.tryk, 0, 0, 9)), behov: Math.floor(num(rv.behov, 1, 1, 3)), tab: Math.floor(num(rv.tab, 1, 1, 3)) };
+    }
+    /* fyldopgaver med hænderne (V3.01): ukrudt, snegle og insekthotellet. Gamle gem får standardværdier */
+    var hd = o.haender;
+    if (hd && typeof hd === 'object') {
+      var np = function (a, mx) { return Array.isArray(a) ? a.slice(0, mx).filter(function (q) { return q && typeof q === 'object' && Math.floor(num(q.p, -1, -1, 99999)) >= 0 && Math.floor(num(q.p, -1, -1, 99999)) < s.plots.length; }) : []; };
+      s.haender.tU = hd.tU == null ? null : num(hd.tU, 0, 0, 3600000); s.haender.tS = hd.tS == null ? null : num(hd.tS, 0, 0, 3600000);
+      s.haender.ukrudt = np(hd.ukrudt, 12).map(function (q) { return { p: Math.floor(num(q.p, 0, 0, 99999)), art: q.art ? 1 : 0, x: num(q.x, 0.5, 0, 1), y: num(q.y, 0.5, 0, 1) }; });
+      s.haender.snegle = np(hd.snegle, 40).map(function (q) { return { p: Math.floor(num(q.p, 0, 0, 99999)), x: num(q.x, 0.5, 0, 1), y: num(q.y, 0.5, 0, 1), plage: q.plage ? 1 : 0 }; });
+      if (hd.plage && typeof hd.plage === 'object') { s.haender.plage = { tot: num(hd.plage.tot, 0, 0), taget: {} }; if (hd.plage.taget && typeof hd.plage.taget === 'object') for (var tp in hd.plage.taget) s.haender.plage.taget[str(tp, 8)] = Math.floor(num(hd.plage.taget[tp], 0, 0, 9)); }
+      s.haender.hotel = num(hd.hotel, 0, 0); s.haender.lugget = Math.floor(num(hd.lugget, 0, 0, 1e9)); s.haender.samlet = Math.floor(num(hd.samlet, 0, 0, 1e9));
+      s.haender.spand = Math.floor(num(hd.spand, 0, 0, 1e9)); s.haender.hotelTjek = Math.floor(num(hd.hotelTjek, 0, 0, 1e9));
+      if (hd.set && typeof hd.set === 'object') for (var hk in hd.set) if (hd.set[hk]) s.haender.set[str(hk, 24)] = 1;
     }
     /* farver på stuehus og lade (v0.29): kun en farve, man har købt */
     if (o.farve && typeof o.farve === 'object') ['hus', 'lade'].forEach(function (d) {

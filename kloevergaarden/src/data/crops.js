@@ -216,7 +216,7 @@
     alderTrae: { fuld: 10, fald: 0.07, min: 0.3, doed: 20 },
     alderBusk: { fuld: 12, fald: 0.06, min: 0.3, doed: 24 },
     /* v0.26: frugttræskræft. Chancen pr. høst er <start> og stiger med <pr> pr. høst over <fra>. Et sygt træ giver halvt,
-       og beskæres det ikke, før æblerne er modne, dør det. Beskæring koster <beskaer> mønter */
+       til det beskæres, men dør ikke af sygdom (v3.01). Beskæring koster <beskaer> mønter */
     kraeft: { start: 0.02, fra: 12, pr: 0.01, max: 0.2, hoest: 0.5, beskaer: 40 },
     vaekMax: 8 * 3600,     // højst 8 timers produktion venter
     /* v0.13: høsten går i laden. Egen såsæd og eget foder er langt billigere end købt */

@@ -13,7 +13,7 @@ const B = require('./bot.cjs');
   const dd = new Date(), dagKey = String(dd.getFullYear() * 10000 + (dd.getMonth() + 1) * 100 + dd.getDate());
   /* et gem, som v0.28 skrev det: uden farve, ræv og de nye tællere */
   const gl = B.fresh(now);
-  ['farve', 'raev', 'raevNext'].forEach((k) => delete gl[k]); ['raeve', 'raeveJaget', 'raevTog'].forEach((k) => delete gl.stat[k]);
+  ['farve', 'raev', 'raevNext', 'haender'].forEach((k) => delete gl[k]); ['raeve', 'raeveJaget', 'raevTog', 'raevSkraemt', 'lugget', 'sneglSamlet', 'hotelTjek'].forEach((k) => delete gl.stat[k]);
   Object.assign(gl, { navn: 'Ida', gaard: 'Solgården', figur: true, moenter: 99000, blade: 200, tut: 8, xp: 60000, last: now, dag: { sidst: dagKey, stribe: 1 }, sete: { guide_lade: 1, guide_vaerk: 1 } });
   gl.lager = { korn: 30, mel: 8, kartoffel: 12 }; gl.res.kartoffel = { saa: 0, foder: 6 };
   gl.dyr.hoens.n = 4; gl.dyr.loebeaender.n = 3; gl.omraader.frugthaven = true;
@@ -33,7 +33,7 @@ const B = require('./bot.cjs');
     let ev = SIM.plageTick(st, n, 1000); r.start = ev.map((e) => e.type + ':' + e.id).join(',');
     r.maalLade = !!(st.plage && st.plage.maal.some((m) => m.k === 'l'));
     st.plage.left = 500; ev = SIM.plageTick(st, n + 1000, 1000);
-    r.tabt = ev.map((e) => e.type).join(','); r.korn = [korn0, st.lager.korn]; r.res = SIM.res(st, 'kartoffel').foder <= (st.lager.kartoffel || 0);
+    r.tabt = ev.map((e) => e.type).join(','); r.korn = [korn0, st.lager.korn]; r.ialt = Object.keys(ev[0].tab || {}).reduce((a, k) => a + ev[0].tab[k], 0); r.res = SIM.res(st, 'kartoffel').foder <= (st.lager.kartoffel || 0);
     /* med kat: plagen bliver afværget med det samme (1 kløverblad) */
     SIM.buy(st, 'kat'); st.plageSidst = ''; st.plageNext = 1; const b1 = st.blade;
     ev = SIM.plageTick(st, n + 2000, 1000); r.afv = ev.map((e) => e.type).join(','); r.blad = st.blade - b1; r.ingen = !st.plage;
@@ -41,7 +41,7 @@ const B = require('./bot.cjs');
     return r;
   });
   check('rotteplagen kommer, når der ingen kat er, og rammer laden', rot.start === 'plage_start:rotter' && rot.maalLade, rot.start);
-  check('uden kat spiser rotterne af kornet', rot.tabt === 'plage_tabt' && rot.korn[1] < rot.korn[0], JSON.stringify(rot.korn));
+  check('uden kat spiser rotterne højst nogle få stykker af én vare (V3.01)', rot.tabt === 'plage_tabt' && rot.korn[1] < rot.korn[0] && rot.korn[0] - rot.korn[1] <= 4 && rot.ialt <= 4, JSON.stringify(rot.korn) + ' ' + rot.ialt);
   check('det gemte foder er aldrig mere, end der ligger', rot.res);
   check('med gårdkat bliver rotteplagen afværget (1 kløverblad)', rot.afv === 'plage_afvaerget' && rot.blad === 1 && rot.ingen, rot.afv + ' ' + rot.blad);
   /* plagen i gang, og katten købes gennem panelet */
@@ -64,12 +64,16 @@ const B = require('./bot.cjs');
   /* ---------- ræven ---------- */
   const uden = await page.evaluate(() => {
     const KG = window.KG, SIM = KG.SIM, st = KG.st, n = Date.now(); st.ejer = st.ejer.filter((x) => KG.HUNDE.indexOf(x) < 0);
-    const e = SIM.raevNu(st, 1, 'hoens'); const h0 = st.dyr.hoens.n, tab = st.raev.tab, tab1 = SIM.raevTab(Object.assign({}, st, { niveau: 3 }));
-    const ev = SIM.raevTick(st, n, 2000);
-    return { e: e && e.type, ev: ev.map((x) => x.type + ':' + x.n).join(','), h: [h0, st.dyr.hoens.n], raev: st.raev, tab, tab1, niv: st.niveau };
+    const e = SIM.raevNu(st, 1, 'hoens'); const h0 = st.dyr.hoens.n, fed = st.dyr.hoens.readyAt = n + 600000;
+    const ev = SIM.raevTick(st, n, 2000), f = st.dyr.hoens, v = SIM.flokView(st, 'hoens', n + 1000);
+    const gemt = SIM.raevGemt(st, 'hoens', n + 1000), feed = SIM.feed(st, 'hoens', n + 1000);
+    const efter = SIM.raevTick(st, n + KG.RAEV_R.gem * 1000 + 5000, 1000);
+    return { e: e && e.type, ev: ev.map((x) => x.type + ':' + x.n).join(','), h: [h0, st.dyr.hoens.n], raev: st.raev, gemt, vgemt: !!v.gemt, feed: feed.why, laegger: f.readyAt >= fed + KG.RAEV_R.gem * 1000, frem: efter.map((x) => x.type).join(','), efterGemt: SIM.raevGemt(st, 'hoens', n + KG.RAEV_R.gem * 1000 + 5000) };
   });
   check('ræven kommer uden hund', uden.e === 'raev_kommer', String(uden.e));
-  check('uden hund tager ræven dyr, når uret er nede (1, eller 2 fra niveau 10)', uden.ev === 'raev_tog:' + uden.tab && uden.h[1] === uden.h[0] - uden.tab && uden.raev === null && uden.tab === (uden.niv >= 10 ? 2 : 1) && uden.tab1 === 1, uden.ev + ' ' + JSON.stringify(uden.h) + ' niveau ' + uden.niv);
+  check('V3.01: uden hund skræmmer ræven dyrene, når uret er nede, og intet dyr forsvinder', uden.ev === 'raev_skraemt:4' && uden.h[1] === uden.h[0] && uden.raev === null, uden.ev + ' ' + JSON.stringify(uden.h));
+  check('V3.01: de skræmte høns gemmer sig, kan ikke fodres og giver intet i én runde', uden.gemt && uden.vgemt && uden.feed === 'gemt' && uden.laegger, JSON.stringify(uden));
+  check('V3.01: efter en runde kommer dyrene frem igen', uden.frem === 'raev_frem' && !uden.efterGemt, uden.frem);
   check('dyrene kan købes igen', await page.evaluate(() => { const KG = window.KG, st = KG.st; let ok = true; while (st.dyr.hoens.n < 4) ok = ok && KG.SIM.buyDyr(st, 'hoens').ok; return ok && st.dyr.hoens.n === 4; }));
   const vent = await page.evaluate(() => { const KG = window.KG, SIM = KG.SIM, st = KG.st; SIM.raevNu(st, 30, 'hoens'); const l0 = st.raev.left; SIM.raevTick(st, Date.now(), 5 * 60000); return st.raev && st.raev.left === l0; });
   check('ræven venter, mens man er væk fra gården', vent);

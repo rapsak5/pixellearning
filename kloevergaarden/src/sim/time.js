@@ -62,6 +62,7 @@
     if (SIM.plageTick) ev = ev.concat(SIM.plageTick(st, now, gap));
     if (SIM.vejrTick) ev = ev.concat(SIM.vejrTick(st, now, gap));
     if (SIM.raevTick) ev = ev.concat(SIM.raevTick(st, now, gap));
+    if (SIM.haenderTick) ev = ev.concat(SIM.haenderTick(st, now, gap));   // V3.01
     return ev;
   };
 
