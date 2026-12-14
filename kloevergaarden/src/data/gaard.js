@@ -85,7 +85,9 @@
     drivhus: {
       id: 'drivhus', navn: 'Drivhus', bestemt: 'Drivhuset', gammel: 'Det gamle drivhus', type: 'hus', sted: 'marken', niveau: 6,
       lvl: [{ pris: { moenter: 3500 }, tid: H }],
-      opskrift: [{ ind: {}, saeg: 'tomat', froe: 80, ud: { tomat: 14 }, tid: 4 * H }, { ind: {}, saeg: 'jordbaer', froe: 80, ud: { jordbaer: 14 }, tid: 6 * H }],
+      opskrift: [{ ind: {}, saeg: 'tomat', froe: 80, ud: { tomat: 14 }, tid: 4 * H }, { ind: {}, saeg: 'jordbaer', froe: 80, ud: { jordbaer: 14 }, tid: 6 * H },
+        /* V3.01 del A: agurker gror også i drivhuset, når man har fået dem (kraever: afgrøden skal være låst op) */
+        { ind: {}, saeg: 'agurk', froe: 45, ud: { agurk: 14 }, tid: 2.5 * H, kraever: 'agurk' }],
       afgroeder: ['tomat', 'jordbaer'],
       siger: 'Drivhuset. Her gror tomater og jordbær i læ og varme. Høsten er stor og sikker.',
       slidt: 'Det gamle drivhus er slidt, og flere ruder er knust. Renovér det, så kan du dyrke tomater og jordbær.'

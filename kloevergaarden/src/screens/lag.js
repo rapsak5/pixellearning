@@ -46,6 +46,23 @@
     return { egen, pris, kan: egen || tut() || st.moenter >= pris };
   };
   const sortUdb = (id, so) => Math.max(1, Math.round(KG.CROPS[id].udbytte * (so && so.udbytte || 1)));
+  /* V3.01 del A (forslag 2): spiltid og rigtig tid side om side. "Gulerødder. En time her. Cirka 3 måneder i virkeligheden." */
+  const stort = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : '');
+  KG.rigtigSig = (navn, sek, rigtig) => (rigtig ? (navn ? navn + '. ' : '') + stort(sigTid(Math.round(sek))) + ' her. ' + stort(rigtig) + ' i virkeligheden.' : '');
+  /* kalenderen og den rigtige tid som en lille linje (venstrestillet fra x) */
+  KG.rigtigLinje = (ctx, x, y, rigtig, size, maxW, o) => {
+    if (!rigtig) return; o = o || {}; const isz = size * 1.6;
+    KG.putFit(ctx, 'icon', { kind: 'kalender' }, x + isz / 2, y, isz, isz);
+    ui.text(ctx, x + isz + 10, y + 2, stort(rigtig), size, { fill: o.fill || COL.soft, anchor: 'left', weight: 600, fit: maxW ? maxW - isz - 10 : undefined });
+    if (o.say) KG.Z(x - 6, y - isz / 2 - 6, Math.min(maxW || 600, isz + 20 + ui.measure(ctx, stort(rigtig), size, 600)), isz + 12, () => { KG.sfx.tap(); KG.say(o.say); }, o.zone || 'rigtig');
+  };
+  KG.rigtigMidt = (ctx, cx, y, rigtig, size, maxW, o) => {
+    if (!rigtig) return; const isz = size * 1.6, tw = Math.min(maxW ? maxW - isz - 10 : 1e9, ui.measure(ctx, stort(rigtig), size, 600));
+    KG.rigtigLinje(ctx, cx - (isz + 10 + tw) / 2, y, rigtig, size, maxW, o);
+  };
+  /* V3.01 del A: så-menuen har sider, når der er mere end 8 afgrøder. Siden huskes, til spillet lukkes */
+  const SAA_PR_SIDE = 8;
+  let saaSide = 0;
   LAG.saa = (target) => {
     const isStrip = target.type === 'strip';
     const L = {
@@ -92,12 +109,19 @@
         KG.G.dragMove(x, y);
       },
       toolEnd() { if (L.trak && L.trak.i) KG.G.dragEnd(); L.trak = null; },
-      showInfo(id) { L.info = id; KG.say(isStrip ? KG.CROPS.blomst.navn + '. ' + KG.CROPS.blomst.info : KG.CROPS[id].navn + '. ' + KG.CROPS[id].info + taalTxt(SIM.taalAfgroede(id))); },
+      showInfo(id) {
+        L.info = id; const c = KG.CROPS[id], st = KG.st, open = isStrip || SIM.cropOpen(st, id);
+        const rt = open && !tut() ? KG.rigtigSig(c.navn, minDur(st, id) / 1000, c.rigtig) : '';
+        KG.say(rt ? rt + ' ' + c.info + (isStrip ? '' : taalTxt(SIM.taalAfgroede(id))) : isStrip ? c.navn + '. ' + c.info : c.navn + '. ' + c.info + taalTxt(SIM.taalAfgroede(id)));
+      },
+      sider() { return isStrip || tut() ? 1 : Math.ceil(KG.CROP_ORDER.length / SAA_PR_SIDE); },
+      ids() { if (isStrip) return ['blomst']; const n = L.sider(), sd = Math.min(saaSide, n - 1); return n > 1 ? KG.CROP_ORDER.slice(sd * SAA_PR_SIDE, sd * SAA_PR_SIDE + SAA_PR_SIDE) : KG.CROP_ORDER; },
+      side(d) { const n = L.sider(); if (n < 2) return; saaSide = (Math.min(saaSide, n - 1) + d + n) % n; L.info = null; KG.sfx.tap(); },
       draw(ctx, t) { if (L.valg) L.drawSort(ctx, t); else L.drawCrops(ctx, t); },
       drawCrops(ctx, t) {
-        const st = KG.st, s = KG.slideIn(L, t), ids = isStrip ? ['blomst'] : KG.CROP_ORDER, n = ids.length;
-        const cw = n > 6 ? 214 : n > 4 ? 280 : 300, gap = n > 6 ? 14 : n > 4 ? 24 : 34, pw = Math.max(980, n * cw + (n - 1) * gap + 120), px = (KG.W - pw) / 2, ch = isStrip ? 400 : 450;
-        const ph = 150 + ch + 110, py = Math.max(16, (KG.H - ph) / 2 - 10) + (1 - s) * 60;
+        const st = KG.st, s = KG.slideIn(L, t), ids = L.ids(), n = ids.length, sider = L.sider(), nL = sider > 1 ? SAA_PR_SIDE : n;   /* V3.01: alle sider har samme mål */
+        const cw = nL > 6 ? 214 : nL > 4 ? 280 : 300, gap = nL > 6 ? 14 : nL > 4 ? 24 : 34, pw = Math.max(980, nL * cw + (nL - 1) * gap + 120), px = (KG.W - pw) / 2, ch = isStrip ? 400 : 450;
+        const ph = 150 + ch + (isStrip || tut() ? 110 : 150), py = Math.max(16, (KG.H - ph) / 2 - 10) + (1 - s) * 60;
         KG.dim(ctx, 0.45 * s, tut() ? null : () => KG.close(L));
         ctx.globalAlpha = s;
         ui.panel(ctx, px, py, pw, ph, {});
@@ -105,7 +129,7 @@
         title(ctx, KG.W / 2, py + 74, isStrip ? 'Blomsterstribe' : 'Hvad vil du så?', 58);
         if (!isStrip) { const p = st.plots[target.id]; ui.wormbar(ctx, px + pw - 230, py + 76, p.soil, 200); }
         if (!tut()) closeBtn(ctx, px + pw - 30, py + 30, L);
-        const x0 = (KG.W - (n * cw + (n - 1) * gap)) / 2, cy = py + 140;
+        const x0 = (KG.W - (nL * cw + (nL - 1) * gap)) / 2, cy = py + 140;
         ids.forEach((id, i) => {
           const c = KG.CROPS[id], x = x0 + i * (cw + gap), p = isStrip ? null : st.plots[target.id], L2 = isStrip ? null : KG.SORTER[id];
           const open = tut() || isStrip || SIM.cropOpen(st, id), mk = isStrip ? { egen: false, pris: c.froe, kan: st.moenter >= c.froe } : minKost(st, id), froe = mk.pris;
@@ -145,11 +169,22 @@
           if (!tut()) KG.btn(ctx, x + 34, cy + 34, 24, 'info', () => L.showInfo(id), 'info_' + id, { pad: 12 });
         });
         /* infolinjen under kortene */
-        const iy = cy + ch + 56;
+        const iy = cy + ch + 56, iw = sider > 1 ? pw - 420 : pw - 120;
         if (!tut()) {
-          if (L.info && (isStrip || SIM.cropOpen(st, L.info))) KG.lines(ctx, KG.W / 2, iy, KG.CROPS[L.info].info, 32, pw - 120, { fill: COL.ink, weight: 500, lh: 1.15 });
-          else if (L.info) KG.lines(ctx, KG.W / 2, iy, unlockTxt(st, L.info).say, 32, pw - 120, { fill: COL.ink, weight: 500, lh: 1.15 });
-          else ui.text(ctx, KG.W / 2, iy, 'Tryk på i for at høre om afgrøden. Træk et frø hen over markerne for at så flere.', 32, { fill: COL.soft, weight: 500 });
+          if (L.info && (isStrip || SIM.cropOpen(st, L.info))) {
+            /* V3.01 del A: den rigtige tid med en kalender under teksten */
+            KG.lines(ctx, KG.W / 2, iy, KG.CROPS[L.info].info, 32, iw, { fill: COL.ink, weight: 500, lh: 1.15 });
+            if (KG.CROPS[L.info].rigtig) KG.rigtigMidt(ctx, KG.W / 2, iy + 62, KG.CROPS[L.info].rigtig + ' i virkeligheden', 30, iw, { fill: COL.green });
+          }
+          else if (L.info) KG.lines(ctx, KG.W / 2, iy, unlockTxt(st, L.info).say, 32, iw, { fill: COL.ink, weight: 500, lh: 1.15 });
+          else ui.text(ctx, KG.W / 2, iy, 'Tryk på i for at høre om afgrøden. Træk et frø hen over markerne for at så flere.', 32, { fill: COL.soft, weight: 500, fit: iw });
+          /* V3.01 del A: flere sider. Pilene står i hver side under kortene, og prikkerne viser, hvor man er */
+          if (sider > 1) {
+            const sd = Math.min(saaSide, sider - 1);
+            KG.btn(ctx, px + 130, iy + 20, 46, 'back', () => L.side(-1), 'saaside_tilbage', { quiet: true });
+            KG.btn(ctx, px + pw - 130, iy + 20, 46, 'next', () => L.side(1), 'saaside_frem', { quiet: true });
+            for (let k = 0; k < sider; k++) { ctx.fillStyle = k === sd ? COL.green : 'rgba(90,52,24,.28)'; ctx.beginPath(); ctx.arc(KG.W / 2 + (k - (sider - 1) / 2) * 34, py + 118, 10, 0, 7); ctx.fill(); }
+          }
         }
         if (!isStrip && !tut() && st.kompost > 0) {
           const p = st.plots[target.id], ok = p.soil < 1;
@@ -160,7 +195,7 @@
       /* trin 2: vælg sort. To store kort side om side */
       drawSort(ctx, t) {
         const st = KG.st, id = L.valg, c = KG.CROPS[id], sorts = KG.SORTER[id], n = sorts.length, cur = SIM.valgtSort(st, id);
-        const cw = 560, gap = 50, ch = 600, pw = n * cw + (n - 1) * gap + 140, ph = 150 + ch + 60, px = (KG.W - pw) / 2, py = Math.max(16, (KG.H - ph) / 2 - 10);
+        const cw = 560, gap = 50, ch = 650, pw = n * cw + (n - 1) * gap + 140, ph = 150 + ch + 50, px = (KG.W - pw) / 2, py = Math.max(16, (KG.H - ph) / 2 - 10);
         const s = Math.min(1, (KG.time - (L.t0 || 0)) * 6);
         KG.dim(ctx, 0.45, () => KG.close(L));
         ui.panel(ctx, px, py, pw, ph, {});
@@ -187,18 +222,22 @@
           /* v0.25: vejret, sorten tåler, som ikoner */
           const tl = SIM.taalListe(id, so.id);
           if (tl.length && KG.taalIkoner) KG.taalIkoner(ctx, tl, x + cw / 2, cy + 420, 56, { gap: 12 });
-          KG.lines(ctx, x + cw / 2, cy + (tl.length ? (so.info.length > 60 ? 525 : 495) : 470), so.info, 30, cw - 70, { fill: COL.soft, weight: 500, lh: 1.15 });
+          /* V3.01 del A: den rigtige tid med en kalender */
+          const rg = KG.rigtigOf(id, so.id), ry = cy + (tl.length ? 488 : 430);
+          if (rg) KG.rigtigMidt(ctx, x + cw / 2, ry, rg, 30, cw - 60, { fill: COL.green });
+          KG.lines(ctx, x + cw / 2, ry + 34, so.info, 30, cw - 70, { fill: COL.soft, weight: 500, lh: 1.15, top: true });
           ctx.restore();
           if (ny) { ui.badge(ctx, x + cw - 60, cy + 44, 'Ny', 22); KG.putFit(ctx, 'item', { kind: 'kloeverblad' }, x + cw - 60, cy + 104, 50, 50); ui.text(ctx, x + cw - 60, cy + 140, '+' + KG.REGLER.nySort, 24, { fill: COL.ink, weight: 700 }); }
           KG.Z(x, cy, cw, ch, () => L.pickSort(so), 'sort_' + so.id);
-          KG.btn(ctx, x + 40, cy + 40, 26, 'info', () => KG.say(so.navn + '. ' + so.info + taalTxt(SIM.taalListe(id, so.id)) + (ny ? ' Første høst giver et kløverblad.' : '')), 'info_' + so.id, { pad: 12 });
+          KG.btn(ctx, x + 40, cy + 40, 26, 'info', () => { const rt = KG.rigtigSig(so.navn, SIM.dur(st, id, so.id) / 1000, KG.rigtigOf(id, so.id)); KG.say((rt ? rt + ' ' : so.navn + '. ') + so.info + taalTxt(SIM.taalListe(id, so.id)) + (ny ? ' Første høst giver et kløverblad.' : '')); }, 'info_' + so.id, { pad: 12 });
         });
         ctx.restore();
       },
       key(k) {
         if (k === 'Escape' && !tut()) { if (L.valg) L.back(); else KG.close(L); }
         else if (L.valg) { const so = KG.SORTER[L.valg][+k - 1]; if (so) L.pickSort(so); }
-        else if (k >= '1' && k <= '5') { const id = (isStrip ? ['blomst'] : KG.CROP_ORDER)[+k - 1]; if (id) L.pick(id); }
+        else if (k === 'ArrowRight' || k === 'ArrowLeft') L.side(k === 'ArrowRight' ? 1 : -1);
+        else if (k >= '1' && k <= '8') { const id = L.ids()[+k - 1]; if (id) L.pick(id); }
       }
     };
     return L;
@@ -216,7 +255,7 @@
       lusHjaelp() { const st = KG.st, now = KG.now(), har = SIM.mariehoens(st, now), skal = SIM.lusBehov(st);
         return 'Bladlus! Du har ' + har + ' mariehøns, og der skal ' + skal + ' til. Mariehønsene bor i blomsterstriberne og i insekthotellet. Så blomster i striberne, eller køb et insekthotel i butikken.' + ((st.power.mariehoens || 0) > 0 ? ' Du kan også bruge din æske med mariehøns.' : ''); },
       name: 'mark', id,
-      enter() { const st = KG.st, p = st.plots[id]; if (p.crop) KG.say(p.sick ? L.lusHjaelp() : KG.CROPS[p.crop].navn + '.' + (p.traet ? ' Jorden er træt.' : '')); },
+      enter() { const st = KG.st, p = st.plots[id], c = p.crop && KG.CROPS[p.crop]; if (p.crop) KG.say(p.sick ? L.lusHjaelp() : c.navn + '.' + (c.flerAar && !p.gen ? ' Det første år venter man. Så bliver planten stærk.' : '') + (p.traet ? ' Jorden er træt.' : '')); },
       draw(ctx, t) {
         const st = KG.st, p = st.plots[id], now = KG.now(), v = SIM.plotView(st, p, now), s = KG.slideIn(L, t);
         if (!v.crop || v.ready) { KG.close(L); return; }
@@ -231,6 +270,11 @@
         KG.btn(ctx, px + pw - 110, py + 30, 30, 'info', () => KG.say(c.info + (so ? ' ' + so.navn + ': ' + so.info : '')), 'info_mark', { pad: 12 });
         ui.timer(ctx, px + 380, py + 178, SIM.clock(v.left));
         ui.wormbar(ctx, px + pw - 210, py + 178, p.soil, 240);
+        /* V3.01 del A: den rigtige tid, og for asparges: hvilket år og hvor mange høster bedet har tilbage */
+        if (c.flerAar) {
+          const g = p.gen || 0, foerste = !g;
+          KG.rigtigLinje(ctx, px + 300, py + 236, foerste ? 'Første år. Ingen høst endnu' : 'Høst ' + (g + 1) + ' af ' + c.hoester, 30, 460, { fill: foerste ? COL.soft : COL.green });
+        } else KG.rigtigLinje(ctx, px + 300, py + 236, KG.rigtigOf(v.crop, p.sort), 28, 460, { say: KG.rigtigSig(c.navn, SIM.dur(st, v.crop, p.sort) / 1000, KG.rigtigOf(v.crop, p.sort)), zone: 'rigtig_mark' });
         /* hvad kommer der ud af det? */
         const n = SIM.yieldOf(st, p, now), y = py + 300, uBier = c.bestoev && !SIM.bestoevet(st, id, now);
         ui.text(ctx, px + 90, y, 'Høst', 40, { fill: COL.soft, anchor: 'left', weight: 600 });
@@ -255,6 +299,8 @@
           bx += 430;
         }
         if (st.kompost > 0) { const ok = p.soil < 1; KG.pillBtn(ctx, bx, by, 380, 96, 'Kompost ' + st.kompost, () => { KG.G.compost(id); }, 'kompost', { gold: ok, disabled: !ok, art: { name: 'compost', params: {} }, size: 42 }); }
+        /* V3.01 del A: en flerårig afgrøde kan graves op, så marken kan bruges til noget andet */
+        if (c.flerAar && !p.sick) KG.pillBtn(ctx, px + pw - 360, by, 300, 96, 'Grav op', () => { KG.open(LAG.spoerg('Grav aspargesbedet op? Så skal du vente forfra næste gang.', () => { KG.G.graveOp(id); })); }, 'grav_op', { gold: false, size: 40, art: { name: 'icon', params: { kind: 'hammer' } } });
         ctx.globalAlpha = 1;
       },
       key(k) { if (k === 'Escape') KG.close(L); }
@@ -296,46 +342,77 @@
     return L;
   };
 
-  /* ---------- plant et æbletræ: to sorter ---------- */
+  /* ---------- plant et frugttræ: æbletræer, og fra V3.01 også pæretræer og kirsebærtræer (to sorter af hver) ---------- */
   LAG.trae = (slot) => {
     const L = {
-      name: 'trae', slot,
-      enter() { KG.say(tut() ? 'Vælg et æbletræ.' : SIM.treeCount(KG.st) ? 'Vælg en sort. To forskellige sorter giver flere æbler.' : 'Vælg et æbletræ.'); },
+      name: 'trae', slot, info: null,
+      enter() { KG.say(tut() ? 'Vælg et æbletræ.' : SIM.treeCount(KG.st) ? 'Vælg et træ. To sorter af samme slags giver mere frugt.' : 'Vælg et frugttræ.'); },
       draw(ctx, t) {
-        const st = KG.st, s = KG.slideIn(L, t), pw = 1080, ph = 700, px = (KG.W - pw) / 2, py = 170 + (1 - s) * 60, pr = SIM.treePris(st);
+        const st = KG.st, s = KG.slideIn(L, t), pr = SIM.treePris(st), alle = !tut();
+        /* øvebanen viser kun de to æbletræer som før. Ellers tre slags med to sorter hver */
+        const arter = alle ? KG.TRAE_ARTER_ORDER : ['aeble'];
+        const cw = alle ? 250 : 400, gap = alle ? 18 : 60, agap = alle ? 56 : 0, nK = arter.length * 2;
+        const rowW = nK * cw + (nK - arter.length) * gap + (arter.length - 1) * agap;
+        const pw = alle ? Math.max(1080, rowW + 120) : 1080, ph = alle ? 760 : 700, px = (KG.W - pw) / 2, py = (alle ? 140 : 170) + (1 - s) * 60;
         KG.dim(ctx, 0.45 * s, tut() ? null : () => KG.close(L)); ctx.globalAlpha = s;
         ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
         if (!tut()) closeBtn(ctx, px + pw - 30, py + 30, L);
-        title(ctx, KG.W / 2, py + 74, 'Plant et æbletræ', 58);
+        title(ctx, KG.W / 2, py + 74, alle ? 'Plant et frugttræ' : 'Plant et æbletræ', 58);
         const have = {}; st.trees.forEach((x) => { if (x.sort) have[x.sort] = (have[x.sort] || 0) + 1; });
-        const cw = 400, gap = 60, x0 = (KG.W - (2 * cw + gap)) / 2, cy = py + 140, ch = 440;
-        KG.TREE_ORDER.forEach((id, i) => {
-          const d = KG.TREES[id], x = x0 + i * (cw + gap), can = (tut() ? KG.TUT.allow('sort', id) : pr && SIM.afford(st, pr));
-          const want = !tut() && Object.keys(have).length === 1 && !have[id];
-          ctx.save(); if (!can) ctx.globalAlpha *= 0.45;
-          ui.card(ctx, x, cy, cw, ch, { selected: want, green: want });
-          art(ctx, { name: 'tree', params: { kind: id, fruit: true, seed: 2 + i } }, x + cw / 2, cy + 170, 280, 260);
-          ui.text(ctx, x + cw / 2, cy + 320, d.kort, 44, { fill: COL.ink, weight: 600 });
-          if (tut()) ui.text(ctx, x + cw / 2, cy + 384, 'Gave fra Otto', 34, { fill: COL.green, weight: 600 });
-          else if (pr) KG.price(ctx, x + cw / 2, cy + 384, pr, 40, { plain: can });
-          ctx.restore();
-          if (want) KG.putFit(ctx, 'bee', {}, x + cw - 50, cy + 50, 70, 60);
-          KG.Z(x, cy, cw, ch, () => { if (!can) { KG.sfx.laast(); KG.say(tut() ? KG.TUT.hint() : 'Du har ikke mønter nok.'); return; } const r = KG.G.plant(slot, id); if (r.ok) KG.close(L); }, 'sort_' + id);
-          if (!tut()) { KG.btn(ctx, x + 36, cy + 36, 24, 'info', () => KG.say(d.siger + ' ' + d.info), 'info_' + id, { pad: 12 }); if (!st.sorter[id]) ui.badge(ctx, x + cw - 40, cy + ch - 40, 'Ny', 22); }
+        const ch = alle ? 470 : 440, cy = py + (alle ? 180 : 140);
+        let x = (KG.W - rowW) / 2;
+        arter.forEach((aid, ai) => {
+          const A = KG.TRAE_ARTER[aid], aaben = !alle || SIM.traeAaben(st, A.sorter[0]), nv = SIM.traeNiveau(aid);
+          const harArt = A.sorter.filter((id) => have[id]).length;
+          if (alle) ui.text(ctx, x + cw + gap / 2, cy - 36, A.navn, 38, { fill: aaben ? COL.ink : COL.soft, weight: 700 });
+          A.sorter.forEach((id, i) => {
+            const d = KG.TREES[id], can = tut() ? KG.TUT.allow('sort', id) : aaben && pr && SIM.afford(st, pr);
+            const want = !tut() && aaben && !d.selv && harArt === 1 && !have[id];
+            ctx.save(); if (!can) ctx.globalAlpha *= aaben ? 0.45 : 0.5;
+            ui.card(ctx, x, cy, cw, ch, { selected: want || L.info === id, green: want });
+            art(ctx, { name: 'tree', params: { kind: id, fruit: true, seed: 2 + i } }, x + cw / 2, cy + (alle ? 150 : 170), alle ? 210 : 280, alle ? 220 : 260);
+            ui.text(ctx, x + cw / 2, cy + (alle ? 296 : 320), d.kort, alle ? 36 : 44, { fill: COL.ink, weight: 600, fit: cw - 24 });
+            if (tut()) ui.text(ctx, x + cw / 2, cy + 384, 'Gave fra Otto', 34, { fill: COL.green, weight: 600 });
+            else if (aaben && pr) KG.price(ctx, x + cw / 2, cy + 360, pr, 36, { plain: can });
+            if (alle && aaben) KG.putFit(ctx, 'item', { kind: id === 'aeble2' ? 'aeble2' : d.vare }, x + cw / 2, cy + 420, 50, 50);
+            ctx.restore();
+            if (!aaben) { ui.lock(ctx, x + cw / 2, cy + 150, 50); ui.pill(ctx, x + 20, cy + 336, cw - 40, 64, { gold: st.niveau + 1 >= nv }); KG.putFit(ctx, 'icon', { kind: 'star' }, x + 56, cy + 368, 46, 46); ui.text(ctx, x + cw / 2 + 18, cy + 370, 'Niveau ' + nv, 30, { fill: COL.ink, weight: 700 }); }
+            if (want) KG.putFit(ctx, 'bee', {}, x + cw - 46, cy + 46, 62, 54);
+            KG.Z(x, cy, cw, ch, () => {
+              if (!aaben) { KG.sfx.laast(); L.info = id; KG.say(A.flertal + ' får du på niveau ' + nv + '. Du er på niveau ' + st.niveau + '.'); return; }
+              if (!can) { KG.sfx.laast(); KG.say(tut() ? KG.TUT.hint() : 'Du har ikke mønter nok.'); return; }
+              const r = KG.G.plant(slot, id); if (r.ok) KG.close(L);
+            }, 'sort_' + id);
+            if (!tut()) {
+              KG.btn(ctx, x + 34, cy + 34, 22, 'info', () => { L.info = id; const rt = KG.rigtigSig('', d.frugt, KG.CROPS[d.vare].rigtig); KG.say(d.siger + ' ' + (rt ? rt + ' ' : '') + d.info); }, 'info_' + id, { pad: 12 });
+              if (aaben && !st.sorter[id]) ui.badge(ctx, x + cw - 36, cy + ch - 36, 'Ny', 20);
+            }
+            x += cw + (i === 0 ? gap : 0);
+          });
+          x += agap;
         });
-        ui.text(ctx, KG.W / 2, py + ph - 50, 'Æbletræer skal have blomsterstøv fra en anden sort', 32, { fill: COL.soft, weight: 500 });
+        /* nederst: hvad den valgte sort skal bruge, og den rigtige tid */
+        const iy = py + ph - 50;
+        if (!alle) ui.text(ctx, KG.W / 2, iy, 'Æbletræer skal have blomsterstøv fra en anden sort', 32, { fill: COL.soft, weight: 500 });
+        else if (L.info) { const d = KG.TREES[L.info], A = KG.TRAE_ARTER[d.art]; KG.rigtigMidt(ctx, KG.W / 2, iy, KG.CROPS[d.vare].rigtig + '. ' + stort(A.rigtigVokse), 30, pw - 160, { fill: COL.green }); }
+        else ui.text(ctx, KG.W / 2, iy, 'To sorter af samme slags og et bistade giver mest frugt', 32, { fill: COL.soft, weight: 500 });
         ctx.globalAlpha = 1;
       },
       key(k) { if (k === 'Escape' && !tut()) KG.close(L); }
     };
     return L;
   };
-  /* ---------- et æbletræ, der vokser ---------- */
+  /* ---------- et frugttræ, der vokser ---------- */
+  /* V3.01 del A: teksterne passer til træets slags. Æbletræerne siger det samme som før (lydfilerne) */
+  const traeOrd = (sort) => {
+    const A = KG.traeArt(sort), f = KG.CROPS[A.vare].navn;
+    return { A, t: A.navn + 'et', f, fl: f.toLowerCase(), fb: A.frugtene, aeble: A.id === 'aeble' };
+  };
   LAG.traeInfo = (slot) => {
     const L = {
       name: 'traeinfo',
-      enter() { const st = KG.st, v = SIM.treeView(st, st.trees[slot], KG.now());
-        KG.say(v.udtjent ? 'Æbletræet er blevet for gammelt og er gået ud. Fæld det, så kan du plante et nyt.' : v.doed ? 'Æbletræet er dødt af kræft. Fæld det, så kan du plante et nyt.' : v.syg ? 'Æbletræet har kræft. Det giver kun halvt så mange æbler, til du beskærer de syge grene.' : v.gammel ? 'Æbletræet er blevet gammelt og giver færre æbler. Du kan fælde det og plante et nyt.' : v.gen ? 'Æblerne vokser.' : 'Træet vokser. Det giver æbler, når det er stort.'); },
+      enter() { const st = KG.st, v = SIM.treeView(st, st.trees[slot], KG.now()), o = traeOrd(st.trees[slot].sort);
+        KG.say(v.udtjent ? o.t + ' er blevet for gammelt og er gået ud. Fæld det, så kan du plante et nyt.' : v.doed ? o.t + ' er dødt af kræft. Fæld det, så kan du plante et nyt.' : v.syg ? o.t + ' har kræft. Det giver kun halvt så mange ' + o.fl + ', til du beskærer de syge grene.' : v.gammel ? o.t + ' er blevet gammelt og giver færre ' + o.fl + '. Du kan fælde det og plante et nyt.' : v.gen ? o.fb.charAt(0).toUpperCase() + o.fb.slice(1) + ' vokser.' : 'Træet vokser. Det giver ' + o.fl + ', når det er stort.'); },
       draw(ctx, t) {
         const st = KG.st, tr = st.trees[slot], now = KG.now(), v = SIM.treeView(st, tr, now), s = KG.slideIn(L, t);
         if (!tr.sort || v.ready) { KG.close(L); return; }
@@ -366,12 +443,13 @@
           ctx.globalAlpha = 1; return;
         }
         if (v.gammel) KG.pillBtn(ctx, px + pw - 330, py + ph - 150, 260, 90, 'Fæld', () => { KG.G.faeld(slot); KG.close(L); }, 'faeld', { art: { name: 'icon', params: { kind: 'hammer' } }, gold: false });
-        const n = SIM.pickYield(st, tr), y = py + 290;
-        ui.text(ctx, px + 360, y, 'Æbler', 40, { fill: COL.soft, anchor: 'left', weight: 600 });
-        for (let i = 0; i < Math.min(n, 12); i++) KG.putFit(ctx, 'item', { kind: 'aeble' }, px + 520 + (i % 6) * 64, y - 30 + Math.floor(i / 6) * 64, 58, 58);
-        const sorts = SIM.treeSorts(st), bi = SIM.has(st, 'bistade');
-        const why = v.gammel ? 'Gamle træer giver færre æbler' : sorts < 2 ? 'Plant en anden sort. Så får du flere æbler' : !bi ? 'Et bistade giver endnu flere æbler' : 'Fuld bestøvning';
+        const n = SIM.pickYield(st, tr), y = py + 290, o = traeOrd(tr.sort);
+        ui.text(ctx, px + 360, y, o.f, 40, { fill: COL.soft, anchor: 'left', weight: 600 });
+        for (let i = 0; i < Math.min(n, 12); i++) KG.putFit(ctx, 'item', { kind: o.A.vare }, px + 520 + (i % 6) * 64, y - 30 + Math.floor(i / 6) * 64, 58, 58);
+        const pol = SIM.pollination(st, o.A.id), sorts = pol >= KG.REGLER.toSorter ? 2 : 1, bi = SIM.has(st, 'bistade');
+        const why = v.gammel ? 'Gamle træer giver færre ' + o.fl : sorts < 2 ? 'Plant en anden sort. Så får du flere ' + o.fl : !bi ? 'Et bistade giver endnu flere ' + o.fl : 'Fuld bestøvning';
         ui.text(ctx, v.gammel ? px + 360 : px + pw / 2 + 120, py + ph - 90, why, 36, { fill: !v.gammel && sorts >= 2 && bi ? COL.green : COL.soft, weight: 600, anchor: v.gammel ? 'left' : 'center' });
+        if (!v.gammel) KG.rigtigLinje(ctx, px + 640, py + 180, KG.CROPS[o.A.vare].rigtig, 26, pw - 700);
         ctx.globalAlpha = 1;
       },
       key(k) { if (k === 'Escape') KG.close(L); }
@@ -401,10 +479,10 @@
           ctx.restore();
           if (!st.sorter[id]) ui.badge(ctx, x + cw - 40, cy + 40, 'Ny', 22);
           KG.Z(x, cy, cw, ch, () => { if (!ok) { KG.sfx.laast(); KG.say('Du har ikke mønter nok.'); return; } const r = KG.G.plantBusk(slot, id); if (r.ok) KG.close(L); }, 'buskart_' + id);
-          KG.btn(ctx, x + 36, cy + 36, 24, 'info', () => { L.info = id; KG.say(d.siger + ' ' + d.info); }, 'info_' + id, { pad: 12 });
+          KG.btn(ctx, x + 36, cy + 36, 24, 'info', () => { L.info = id; const rt = KG.rigtigSig('', d.frugt, KG.CROPS[id] && KG.CROPS[id].rigtig); KG.say(d.siger + ' ' + (rt ? rt + ' ' : '') + d.info); }, 'info_' + id, { pad: 12 });
         });
         const iy = cy + ch + 70;
-        if (L.info) KG.lines(ctx, KG.W / 2, iy, KG.BUSKE[L.info].info, 34, pw - 160, { fill: COL.ink, weight: 500 });
+        if (L.info) { KG.lines(ctx, KG.W / 2, iy - 20, KG.BUSKE[L.info].info, 34, pw - 160, { fill: COL.ink, weight: 500 }); KG.rigtigMidt(ctx, KG.W / 2, iy + 36, KG.CROPS[L.info] && KG.CROPS[L.info].rigtig, 30, pw - 160, { fill: COL.green }); }
         else ui.text(ctx, KG.W / 2, iy, 'Bier giver flere bær. Tryk på i for at høre om busken.', 32, { fill: COL.soft, weight: 500 });
         ctx.globalAlpha = 1;
       },
@@ -473,6 +551,7 @@
           if (D.giver) { KG.putFit(ctx, 'item', { kind: D.giver }, gx, y, 80, 80); ui.text(ctx, gx + 60, y + 2, '+' + D.antal * f.n, 44, { fill: COL.green, anchor: 'left', weight: 700 }); gx += 220; }
           if (D.goedning) { KG.putFit(ctx, 'compost', {}, gx, y, 80, 70); ui.text(ctx, gx + 60, y + 2, '+' + D.goedning * f.n, 44, { fill: COL.green, anchor: 'left', weight: 700 }); }
           ui.timer(ctx, px + pw - 150, y, v.state === 'spiser' ? SIM.clock(v.left) : KG.durLabel(D.tid * 1000));
+          KG.rigtigLinje(ctx, px + 580, y + 80, D.rigtig, 28, pw - 640, { say: KG.rigtigSig(D.navn, D.tid, D.rigtig), zone: 'rigtig_dyr' });   // V3.01 del A: hvor ofte i virkeligheden
         } else KG.lines(ctx, KG.W / 2, y, D.siger, 40, pw - 200, { fill: COL.ink, weight: 500 });
         const by = py + ph - 170;
         if (v.state === 'sulten') {
@@ -809,6 +888,8 @@
   LAG.niveau = (lv) => {
     const u = KG.NIVEAU[lv] || {}, ting = [];
     if (u.afgroede) ting.push({ art: { name: 'item', params: { kind: u.afgroede } }, txt: KG.CROPS[u.afgroede].navn, say: 'Nu kan du dyrke ' + KG.CROPS[u.afgroede].navn.toLowerCase() + '.' });
+    /* V3.01 del A: en ny slags frugttræ i Frugthaven */
+    if (u.trae && KG.TRAE_ARTER[u.trae]) { const A = KG.TRAE_ARTER[u.trae]; ting.push({ art: { name: 'tree', params: { kind: A.sorter[0], fruit: true, seed: 2 } }, txt: A.navn, say: 'Nu kan du plante ' + A.flertal.toLowerCase() + ' i Frugthaven.' }); }
     if (u.dyr) ting.push({ art: { name: KG.DYR_ART[u.dyr], params: {} }, txt: KG.DYR[u.dyr].navn, say: 'Nu kan du få ' + KG.DYR[u.dyr].navn.toLowerCase() + '.' });
     (u.byg || []).forEach((b) => { const B = KG.BYG[b]; ting.push({ art: bygArt(b), txt: B.navn, say: B.gammel ? 'Nu kan du renovere ' + B.gammel.toLowerCase() + '.' : 'Nu kan du bygge ' + B.navn.toLowerCase() + '.' }); });
     if (u.marker) ting.push({ art: { name: 'plot', params: { w: 1.6, d: 1.6, soil: 0.8 } }, txt: u.marker + ' marker', say: 'Du kan få ' + u.marker + ' marker.' });
@@ -1367,6 +1448,14 @@
             KG.putFit(ctx, 'icon', { kind: 'next' }, x + 10, iy + 10, (tæt ? 48 : 60) * Math.max(0.8, f), (tæt ? 48 : 60) * Math.max(0.8, f)); x += tæt ? 56 : 80;
             Object.keys(o.ud).forEach((k) => { KG.putFit(ctx, 'item', { kind: k }, x + 40, iy, isz + 10, isz + 10); ui.text(ctx, x + 40, ty, '+' + o.ud[k] * n, Math.max(30, 36 * f), { fill: COL.green, weight: 700 }); KG.Z(x - 10, y + 10, 110, ch - 20, () => KG.say(KG.CROPS[k].navn + '.'), 'ud_' + r + '_' + k); x += 140; });
             const bx = x0 + ow - 400, bh = Math.max(84, 110 * f), byy = y + (ch - bh) / 2;
+            /* V3.01 del A: agurker i drivhuset kræver, at man har fået agurker (niveau) */
+            if (o.kraever && !SIM.cropOpen(st, o.kraever)) {
+              const nv = SIM.niveauFor('afgroede', o.kraever);
+              ui.pill(ctx, bx + 160, byy, 240, bh, { gold: false }); KG.putFit(ctx, 'icon', { kind: 'star' }, bx + 205, byy + bh / 2, 46, 46);
+              ui.text(ctx, bx + 300, byy + bh / 2 + 2, 'Niveau ' + nv, 32, { fill: COL.ink, weight: 700 });
+              KG.Z(bx + 160, byy, 240, bh, () => { KG.sfx.laast(); KG.say(KG.CROPS[o.kraever].navn + ' får du på niveau ' + nv + '.'); }, 'prod_laast' + r);
+              return;
+            }
             const kan = SIM.kanLave(st, id, r, n) && ledig, tc = forLang ? '#c0503a' : COL.ink;
             if (tæt) ui.text(ctx, bx + 280, y + 26, durTxt(tid), 28, { fill: tc, weight: 700 });
             else { KG.putFit(ctx, 'icon', { kind: 'sun' }, bx + 30, y + ch / 2, 40, 40); ui.text(ctx, bx + 55, y + ch / 2 + 4, durTxt(tid), 32, { fill: tc, weight: 700, anchor: 'left' }); }

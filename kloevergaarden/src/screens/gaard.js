@@ -206,12 +206,22 @@
     else if (r.traet) note('Træt jord. Halv høst', 'Jorden var træt. Du fik kun det halve.');
     else if (r.sick) note('Bladlus. Halv høst', 'Bladlusene spiste med. Du fik kun det halve.');
     else if (r.mh) { FX.text(c[0], c[1] - 160, 'Ekstra fra mariehønsene', { size: 36, fill: '#b9f2a0', dur: 2 }); if (!tut()) KG.say('Mariehønsene gav ekstra høst.'); }
-    else if (r.uBier) note('Ingen bier. Halv høst', 'Jordbærrene fik ikke besøg af bier. Du fik kun det halve.');
+    else if (r.uBier) note('Ingen bier. Halv høst', r.crop === 'jordbaer' ? 'Jordbærrene fik ikke besøg af bier. Du fik kun det halve.' : 'Blomsterne fik ikke besøg af bier. Du fik kun det halve.');
+    /* V3.01 del A: asparges gror igen. Efter den sidste høst er bedet gammelt, og marken er fri */
+    if (r.igen && !tut()) { FX.text(c[0], c[1] - 210, 'Gror igen', { size: 34, fill: '#b9f2a0', dur: 2 }); if (r.gen === 1) KG.say('Asparges gror igen af sig selv. Du skal ikke så.'); }
+    if (r.gammelt) { FX.text(c[0], c[1] - 210, 'Bedet er gammelt', { size: 34, fill: '#ffd0a0', dur: 2.4 }); KG.say('Aspargesbedet er blevet gammelt. Nu er marken fri igen.'); }
     if (r.kompost) FX.text(c[0], c[1] - 210, 'Ny kompost', { size: 34, fill: '#e9d2a8', dur: 2 });
     if (!tut() && r.crop === 'kloever') KG.trigger('foerste_kloever');
     if (!tut() && r.crop === 'jordbaer') KG.trigger('jordbaer');
     KG.save(); if (tut()) KG.TUT.on('harvest', r);
     return r;
+  };
+  /* V3.01 del A: grav en flerårig afgrøde (asparges) op */
+  G.graveOp = (id) => {
+    setIso('marken');
+    const st = KG.st, d = KG.FIELD.plots[id], r = SIM.graveOp(st, id); if (!r.ok) return r;
+    const c = center(d); KG.sfx.tap(); walkPlot(d); G.farmer.hop = 1; FX.pop(c[0], c[1], '#e6c27a');
+    KG.say('Bedet er gravet op. Nu kan du så noget nyt.'); KG.save(); return r;
   };
   /* første høst af en ny sort: kløverblade og en lille fest */
   G.nySort = (r, c) => {
@@ -229,6 +239,7 @@
     else if (r.bonus) FX.text(c[0], c[1] - 140, 'Kløveren hjælper', { size: 36, fill: '#b9f2a0', dur: 2 });
     if (r.traet && !tut()) { KG.trigger('traet_jord'); KG.tip('traet'); }
     if (!tut() && crop === 'kaal') KG.trigger('kaal');
+    if (!tut()) KG.trigger('saa_' + crop);   // V3.01 del A: Vidste du-kort om den nye afgrøde
     if (r.egen) { FX.text(c[0], c[1] - 90, 'Egen såsæd', { size: 32, fill: '#ffe0c0', dur: 1.6 }); if (!G.said.egen) { G.said.egen = 1; KG.say('Du sår med din egen såsæd fra laden. Det er gratis.'); } }
     KG.save(); if (tut()) KG.TUT.on('sow', { plot: id, crop, r });
     return r;
@@ -328,19 +339,24 @@
     if (!r.ok) { KG.sfx.laast(); if (r.why === 'raad') KG.say('Du har ikke mønter nok.'); return r; }
     const c = treePt(slot); KG.sfx.saa(); FX.pop(c[0], c[1] - 40, '#b9f2a0'); G.farmer.hop = 1;
     const s = KG.ORCHARD.slots[slot]; walkTo(s.gx - 0.8, s.gy + 0.6);
-    if (!tut()) { KG.say(r.sorter >= 2 ? 'Nu har du to sorter. Så får du flere æbler.' : 'Æbletræet er plantet. Det skal vokse.'); KG.trigger('aabn_frugthaven'); }
+    /* V3.01 del A: æbletræerne siger det samme som før. Pære- og kirsebærtræer har deres egne ord */
+    if (!tut()) {
+      const A = KG.TRAE_ARTER[r.art || 'aeble'];
+      KG.say(r.art && r.art !== 'aeble' ? (A.navn + 'et er plantet. ' + (r.sorter >= 2 || r.selv ? 'Bier giver flere ' : 'Plant en anden sort af samme slags, så får du flere ') + KG.CROPS[A.vare].navn.toLowerCase() + '.') : r.sorter >= 2 ? 'Nu har du to sorter. Så får du flere æbler.' : 'Æbletræet er plantet. Det skal vokse.');
+      KG.trigger('aabn_frugthaven'); if (r.art) KG.trigger('plant_' + r.art);
+    }
     KG.save(); if (tut()) KG.TUT.on('plant', r);
     return r;
   };
   G.pick = (slot) => {
     const st = KG.st, r = SIM.pick(st, slot, KG.now()); if (!r.ok) { if (r.why === 'plads') { const c = treePt(slot); G.ikkePlads(c[0], c[1] - 140, r); } return r; }
     const c = treePt(slot); KG.sfx.hoest(); G.farmer.hop = 1;
-    G.sale('aeble', r.n, r.moenter, c[0], c[1] - 140, r.pol >= 1);
+    G.sale(r.vare || 'aeble', r.n, r.moenter, c[0], c[1] - 140, r.pol >= 1);
     if (!tut()) G.nySort(Object.assign({ sort: st.trees[slot].sort }, r), [c[0], c[1] - 100]);
     if (r.udtjent) { FX.text(c[0], c[1] - 300, 'Træet er gået ud', { size: 40, fill: '#ffb0a0', dur: 2.8 }); KG.say('Det var æbletræets sidste høst. Det er blevet for gammelt og er gået ud. Fæld det, og plant et nyt.'); }
     else if (r.syg) { FX.text(c[0], c[1] - 300, 'Træet er blevet sygt', { size: 38, fill: '#ffb0a0', dur: 2.6 }); KG.say('Æbletræet har fået kræft. Det giver halvt, til du trykker på træet og beskærer det.'); }
     else if (r.gammel && !G.said['gammel' + slot]) { G.said['gammel' + slot] = 1; FX.text(c[0], c[1] - 300, 'Træet er ved at blive gammelt', { size: 34, fill: '#ffd0a0', dur: 2.4 }); }
-    if (!tut() && r.pol < KG.REGLER.toSorter) { FX.text(c[0], c[1] - 250, 'Træet mangler en anden sort', { size: 34, fill: '#ffd0a0', dur: 2.2 }); if (!G.said.pol) { G.said.pol = 1; KG.say('Æbletræet vil have en anden sort i nærheden. Så får du flere æbler.'); } }
+    if (!tut() && r.pol < KG.REGLER.toSorter) { FX.text(c[0], c[1] - 250, 'Træet mangler en anden sort', { size: 34, fill: '#ffd0a0', dur: 2.2 }); if (!G.said['pol' + (r.art || '')]) { G.said['pol' + (r.art || '')] = 1; const A = KG.TRAE_ARTER[r.art || 'aeble']; KG.say(A.id === 'aeble' ? 'Æbletræet vil have en anden sort i nærheden. Så får du flere æbler.' : A.navn + 'et vil have en anden sort i nærheden. Så får du flere ' + KG.CROPS[A.vare].navn.toLowerCase() + '.'); } }
     KG.save(); if (tut()) KG.TUT.on('pick', r);
     return r;
   };
@@ -744,7 +760,7 @@
       if (v.syg) { const my = top + 40 * K; ctx.save(); ctx.fillStyle = '#d6453a'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(c[0] + 40 * K, my, 26 + Math.sin(t * 5) * 3, 0, 7); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#fff'; ctx.fillRect(c[0] + 40 * K - 4, my - 15, 8, 18); ctx.fillRect(c[0] + 40 * K - 4, my + 7, 8, 8); ctx.restore(); }
       if (v.stage >= 2) alderBar(ctx, c[0], c[1] + 24 * K, v.alder, false);
-      if (v.ready) { const fuld = !G.pladsTil('aeble', SIM.pickYield(st, st.trees[s.id])); small(ctx, c[0], top - 30 + bob, 0.9, () => { ui.ready(ctx, 0, 0, 'aeble'); if (fuld) ui.warn(ctx, 52, -30, 24); }); KG.ZC(c[0], top - 30, 64, () => G.tapTree(s.id), 'pluk' + s.id); }
+      if (v.ready) { const tv = SIM.traeVare(tr.sort), fuld = !G.pladsTil(tv, SIM.pickYield(st, st.trees[s.id])); small(ctx, c[0], top - 30 + bob, 0.9, () => { ui.ready(ctx, 0, 0, tv); if (fuld) ui.warn(ctx, 52, -30, 24); }); KG.ZC(c[0], top - 30, 64, () => G.tapTree(s.id), 'pluk' + s.id); }
       else small(ctx, c[0], top - 6, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
       plageMark(ctx, t, 't', s.id, c[0], top - 130);
     });
@@ -770,11 +786,11 @@
     if (KG.NATUR_UI) KG.NATUR_UI.ui(ctx, t, 'frugthaven');   // V3.01
     /* bestøvning: tre bier. Én sort giver én bi, to sorter to, og bistadet den tredje */
     if (areaId() !== 'frugthaven') return;
-    const n = SIM.treeCount(st) ? (SIM.treeSorts(st) >= 2 ? (SIM.has(st, 'bistade') ? 3 : 2) : 1) : 0;
+    const n = SIM.bestoevBier ? SIM.bestoevBier(st) : SIM.treeCount(st) ? (SIM.treeSorts(st) >= 2 ? (SIM.has(st, 'bistade') ? 3 : 2) : 1) : 0;   // V3.01 del A: hver slags træ for sig
     const bx = 36, byy = 318;
     ui.pill(ctx, bx, byy, 300, 84, { gold: n === 3 });
     for (let i = 0; i < 3; i++) KG.putFit(ctx, 'bee', {}, bx + 70 + i * 80, byy + 42, 64, 56, { alpha: i < n ? 1 : 0.25 });
-    KG.Z(bx, byy, 300, 84, () => KG.say(n >= 3 ? 'Fuld bestøvning. Bierne har travlt.' : n === 2 ? 'To sorter giver flere æbler. Et bistade giver endnu flere.' : 'Æbletræet vil have en anden sort i nærheden. Så får du flere æbler.'), 'bestoevning');
+    KG.Z(bx, byy, 300, 84, () => KG.say(n >= 3 ? 'Fuld bestøvning. Bierne har travlt.' : n === 2 ? 'To sorter giver flere æbler. Et bistade giver endnu flere.' : SIM.treeSorts(st, 'aeble') === 1 || !SIM.treeCount(st) ? 'Æbletræet vil have en anden sort i nærheden. Så får du flere æbler.' : 'Et af træerne vil have en anden sort af samme slags i nærheden. Så får du mere frugt.'), 'bestoevning');
   }
 
   /* ---------- Skovkanten ---------- */

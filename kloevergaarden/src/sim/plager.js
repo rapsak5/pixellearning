@@ -64,7 +64,7 @@
       red: 'Tryk på hver syg mark og fjern toppen. Du høster med det samme, men lidt mindre.',
       forebyg: 'Så kartofler og tomater med afstand, så de ikke står ved siden af hinanden. Så kan svampen ikke springe fra mark til mark.',
       fakta: 'Kartoffelskimmel er den værste sygdom i kartofler. Sædskifte og robuste sorter hjælper.' },
-    snegle: { id: 'snegle', navn: 'Dræbersnegle', niveau: 4, mark: ['kaal', 'jordbaer'], kur: { dyr: 'loebeaender' }, ikon: 'snegl',
+    snegle: { id: 'snegle', navn: 'Dræbersnegle', niveau: 4, mark: ['kaal', 'jordbaer', 'salat'], kur: { dyr: 'loebeaender' }, ikon: 'snegl',
       siger: 'Dræbersneglene er kommet! De spiser kål og jordbær. Køb løbeænder til folden på Marken, eller tryk på sneglene og saml dem.',
       loest: 'Løbeænderne spiser sneglene. Afgrøderne er reddet. Du får to kløverblade.',
       red: 'Køb løbeænder til folden på Marken, eller saml sneglene med hænderne. Tryk på hver snegl på de ramte marker.',
@@ -156,7 +156,7 @@
       var langt = SIM.plageStyrke(st, P) >= 2 && syge.length >= 2;
       syge.forEach(function (p) { if (langt || syge.some(function (q) { return SIM.naboMarker(p.id, q.id); })) r.push({ k: 'p', i: p.id }); });
     } else if (P.mark) st.plots.forEach(function (p) { if (p.open && p.crop && P.mark.indexOf(p.crop) >= 0 && now < p.readyAt) r.push({ k: 'p', i: p.id }); });
-    if (P.trae) (st.trees || []).forEach(function (t, i) { if (t.sort && !t.doed && now < t.readyAt) r.push({ k: 't', i: i }); });
+    if (P.trae) (st.trees || []).forEach(function (t, i) { var pl = t.sort && KG.TREES[t.sort] && KG.TREES[t.sort].plager; if (t.sort && !t.doed && now < t.readyAt && (!pl || pl.indexOf(P.id) >= 0)) r.push({ k: 't', i: i }); });   // V3.01 del A: kun de træer, plagen rammer
     if (P.hoens && st.dyr.hoens && st.dyr.hoens.n > 0) r.push({ k: 'd', i: 'hoens' });
     if (P.lade && Object.keys(SIM.rotteMad(st)).length) r.push({ k: 'l', i: 'lade' });
     return r;

@@ -72,9 +72,18 @@
     loeg:      ['regn', 'storm'],
     kaal:      ['frost', 'regn', 'storm'],
     tomat:     ['hede'],
-    jordbaer:  ['storm']
+    jordbaer:  ['storm'],
+    /* V3.01 del A: de nye afgrøder */
+    salat:     ['regn'],
+    porre:     ['regn', 'storm'],
+    agurk:     ['regn'],
+    squash:    ['regn'],
+    selleri:   ['regn'],
+    asparges:  ['frost', 'hede'],
+    artiskok:  ['hede'],
+    graeskar:  ['hede', 'storm']
   };
-  KG.SORT_TAAL = { roedkloever: ['hede'] };
+  KG.SORT_TAAL = { roedkloever: ['hede'], vinterporre: ['frost'] };
   KG.SORT_VEJRBONUS = { groenkaal: { frost: 1.25 } };
 
   SIM.taaler = function (crop, sort, v) {

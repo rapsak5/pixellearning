@@ -169,8 +169,8 @@
   };
   /* en mark med afgrøder i celler på cirka 0.6 x 0.6 flise (def.cell). Afgrøderne på en mark
      tegnes samlet som ét billede, så seksten marker ikke koster flere hundrede tegninger pr. billede */
-  const cellsOf = (def) => {
-    const cell = def.cell || 0.6, nx = Math.max(1, Math.round(def.w / cell)), ny = Math.max(1, Math.round(def.d / cell)), cw = def.w / nx, cd = def.d / ny, out = [];
+  const cellsOf = (def, celle) => {
+    const cell = celle || def.cell || 0.6, nx = Math.max(1, Math.round(def.w / cell)), ny = Math.max(1, Math.round(def.d / cell)), cw = def.w / nx, cd = def.d / ny, out = [];
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) out.push({ i, j, gx: (i + 0.5) * cw, gy: (j + 0.5) * cd });
     return out;
   };
@@ -185,8 +185,10 @@
   const cropP = (it, s) => { const p = { crop: it.crop, stage: it.stage, sick: it.sick, seed: s }; if (it.sort) p.sort = it.sort; if (it.traet) p.traet = true; return p; };
   const cropCache = new Map();
   function drawCrops(ctx, it) {
-    const def = it.def, K0 = ISO.K, K = KG.quant(K0), f = K0 / K, k = KG.k, cells = cellsOf(def);
-    const key = [it.crop, it.sort || '', it.traet ? 1 : 0, it.stage, it.sick ? 1 : 0, it.seed % 4, def.w, def.d, def.cell || 0.6, K.toFixed(3), k.toFixed(3)].join('|');
+    /* V3.01 del A: store planter (artiskok, græskar) har større celler, så der står færre på marken */
+    const celle = KG.CROPS && KG.CROPS[it.crop] && KG.CROPS[it.crop].celle;
+    const def = it.def, K0 = ISO.K, K = KG.quant(K0), f = K0 / K, k = KG.k, cells = cellsOf(def, celle);
+    const key = [it.crop, it.sort || '', it.traet ? 1 : 0, it.stage, it.sick ? 1 : 0, it.seed % 4, def.w, def.d, celle || def.cell || 0.6, K.toFixed(3), k.toFixed(3)].join('|');
     const o = ISO.iso(def.gx, def.gy);
     let c = cropCache.get(key);
     if (!c) {

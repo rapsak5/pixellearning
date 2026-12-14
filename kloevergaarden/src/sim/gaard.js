@@ -197,6 +197,7 @@
   var froePris = function (st, o, n) { return o.saeg ? Math.max(0, n - SIM.har(st, o.saeg)) * o.froe : 0; };
   SIM.kanLave = function (st, id, r, n) {
     var o = KG.BYG[id].opskrift[r]; if (!o) return false;
+    if (o.kraever && SIM.cropOpen && !SIM.cropOpen(st, o.kraever)) return false;   // V3.01 del A: agurker i drivhuset kræver, at man har fået agurker
     if (n == null) n = SIM.portion(st, id);
     if (!SIM.portionOk(st, id, r, n)) return false;
     for (var k in o.ind) if (SIM.har(st, k) < o.ind[k] * n) return false;
