@@ -71,7 +71,9 @@
       id: 'mosteri', navn: 'Mosteri', bestemt: 'Mosteriet', gammel: 'Det gamle mosteri', type: 'hus', sted: 'frugthaven', niveau: 3,
       lvl: [{ pris: { moenter: 2000 }, tid: 30 * 60 }],
       /* V3.04 (Kaspers ønske 15/12): 50 % flere æbler pr. hold, og most i samme forhold (før 12 æbler til 4 most) */
-      opskrift: [{ ind: { aeble: 18 }, ud: { most: 6 }, tid: 8 * H }],
+      opskrift: [{ ind: { aeble: 18 }, ud: { most: 6 }, tid: 8 * H },
+        /* V3.05: pæremost. kraeverTrae: man skal have nået det niveau, hvor træet kan plantes */
+        { ind: { paere: 18 }, ud: { paeremost: 6 }, tid: 8 * H, kraeverTrae: 'paere' }],
       siger: 'Mosteriet presser æbler til æblemost.', slidt: 'Det gamle mosteri er slidt. Renovér det, så kan det presse æbler til most.'
     },
     bageri: {
@@ -119,7 +121,10 @@
         { ind: { jordbaer: 6 }, ud: { syltetoej_jordbaer: 2 }, tid: 3 * H },
         { ind: { hindbaer: 10 }, ud: { syltetoej_hindbaer: 2 }, tid: 3 * H },
         { ind: { solbaer: 10 }, ud: { syltetoej_solbaer: 2 }, tid: 4 * H },
-        { ind: { ribs: 12 }, ud: { ribsgele: 2 }, tid: 5 * H }
+        { ind: { ribs: 12 }, ud: { ribsgele: 2 }, tid: 5 * H },
+        /* V3.05 (Kaspers ønske 15/12) */
+        { ind: { stikkelsbaer: 12 }, ud: { syltetoej_stikkelsbaer: 2 }, tid: 4 * H },
+        { ind: { kirsebaer: 12 }, ud: { syltetoej_kirsebaer: 2 }, tid: 4 * H, kraeverTrae: 'kirsebaer' }
       ],
       siger: 'Syltehuset koger bær til syltetøj. Syltetøjet sælges i gårdbutikken.',
       slidt: 'Det gamle syltehus er slidt, og gryderne er kolde. Renovér det, så kan du lave syltetøj af bærrene.'
@@ -218,7 +223,12 @@
     }
   };
   /* v0.29: det, der kan stå på gårdbutikkens hylder */
-  KG.BUTIK_VARER = ['broed', 'bacon', 'syltetoej_jordbaer', 'syltetoej_hindbaer', 'syltetoej_solbaer', 'ribsgele', 'ost', 'smoer', 'most', 'maelk', 'aeg', 'mel', 'uld', 'garn', 'rugbroed', 'havregryn', 'rugmel'];
+  KG.BUTIK_VARER = ['broed', 'bacon', 'syltetoej_jordbaer', 'syltetoej_hindbaer', 'syltetoej_solbaer', 'ribsgele', 'ost', 'smoer', 'most', 'maelk', 'aeg', 'mel', 'uld', 'garn', 'rugbroed', 'havregryn', 'rugmel', 'paeremost', 'syltetoej_kirsebaer', 'syltetoej_stikkelsbaer'];
+  /* V3.05 (Kaspers ønske 15/12): frugt og bær kan sælges direkte i gårdbutikken. De står i kasser med 20 på en hylde,
+     og kunderne tager dem hurtigere end de andre varer (sekunder pr. stk.: start + pris * gange) */
+  KG.BUTIK_FRUGT = ['aeble', 'paere', 'kirsebaer', 'jordbaer', 'hindbaer', 'ribs', 'solbaer', 'stikkelsbaer'];
+  KG.BUTIK_FRUGT_R = { plads: 20, start: 100, gange: 12 };
+  KG.BUTIK_VARER = KG.BUTIK_FRUGT.concat(KG.BUTIK_VARER);   // frugten står først, for den fylder mest i laden
 
   /* v0.28 (Kaspers ønske 11/12): alt tager længere tid. Kløver er uændret, hvede 2,5 min mere,
      og alt andet en halv time mere plus 15 % (så de lange ting stiger mest), rundet op til hele 5 min.

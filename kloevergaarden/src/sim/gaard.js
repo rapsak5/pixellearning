@@ -197,7 +197,7 @@
   var froePris = function (st, o, n) { return o.saeg ? Math.max(0, n - SIM.har(st, o.saeg)) * o.froe : 0; };
   SIM.kanLave = function (st, id, r, n) {
     var o = KG.BYG[id].opskrift[r]; if (!o) return false;
-    if (o.kraever && SIM.cropOpen && !SIM.cropOpen(st, o.kraever)) return false;   // V3.01 del A: agurker i drivhuset kræver, at man har fået agurker
+    if (SIM.cropOpen && !SIM.opskriftAaben(st, o)) return false;   // V3.01 del A: agurker i drivhuset kræver, at man har fået agurker
     if (n == null) n = SIM.portion(st, id);
     if (!SIM.portionOk(st, id, r, n)) return false;
     for (var k in o.ind) if (SIM.har(st, k) < o.ind[k] * n) return false;
@@ -208,6 +208,9 @@
   /* v0.29 (Kaspers ønske 12/12): et hus har en plads pr. trin. Plads 0 er st.prod[id], resten ligger i st.prodX[id] */
   var TOM = function () { return { r: 0, startAt: 0, readyAt: 0 }; };
   /* V3.04: nogle huse har to pladser fra start (KG.START_PLADSER) */
+  /* V3.05: er opskriften låst op? kraever: en afgrøde. kraeverTrae: en slags træ */
+  SIM.opskriftNiveau = function (o) { return o.kraeverTrae ? SIM.traeNiveau(o.kraeverTrae) : o.kraever ? SIM.niveauFor('afgroede', o.kraever) : 0; };
+  SIM.opskriftAaben = function (st, o) { return o.kraeverTrae ? st.niveau >= SIM.traeNiveau(o.kraeverTrae) : !o.kraever || SIM.cropOpen(st, o.kraever); };
   SIM.pladser = function (st, id, now) { var L = KG.BYG[id] && KG.BYG[id].opskrift ? Math.max(0, SIM.bygLvl(st, id, now)) : 0; return L ? L + ((KG.START_PLADSER && KG.START_PLADSER[id]) || 1) - 1 : 0; };
   SIM.slot = function (st, id, i) {
     if (!i) return st.prod[id] || (st.prod[id] = TOM());
@@ -346,7 +349,10 @@
      De betaler halvanden gang laden pris, og pengene ligger i kassen, til man henter dem. Det sker også, mens man er væk */
   SIM.HYLDE = 5;
   SIM.hylder = function (st, now) { var L = SIM.bygLvl(st, 'gaardbutik', now); return L ? KG.BYG.gaardbutik.lvl[L - 1].hylder : 0; };
-  SIM.butikTid = function (vare) { return 600 + KG.CROPS[vare].pris * 8; };
+  /* V3.05: frugt og bær har plads til flere på en hylde og sælges hurtigere (KG.BUTIK_FRUGT) */
+  SIM.butikFrugt = function (vare) { return KG.BUTIK_FRUGT.indexOf(vare) >= 0; };
+  SIM.hyldePlads = function (vare) { return SIM.butikFrugt(vare) ? KG.BUTIK_FRUGT_R.plads : SIM.HYLDE; };
+  SIM.butikTid = function (vare) { var R = KG.BUTIK_FRUGT_R; return SIM.butikFrugt(vare) ? R.start + KG.CROPS[vare].pris * R.gange : 600 + KG.CROPS[vare].pris * 8; };
   SIM.butikPris = function (vare, st) { return Math.round(KG.CROPS[vare].pris * 1.5 * SIM.salgFaktor(st, vare) * (st && KG.oeFaktor ? KG.oeFaktor(st) : 1)); };   // V3.01: mestring (del B) og Ø-mærket (del F)
   SIM.butikTjek = function (st, now) {
     var B = st.butik, solgt = 0;
@@ -374,7 +380,7 @@
     if (KG.BUTIK_VARER.indexOf(vare) < 0 || !KG.CROPS[vare]) return { ok: false, why: 'ukendt' };
     SIM.butikTjek(st, now);
     var h = SIM.hylde(st, i); if (h.vare && h.vare !== vare) return { ok: false, why: 'optaget' };
-    n = Math.min(n == null ? SIM.HYLDE : n, SIM.HYLDE - h.n, SIM.har(st, vare)); if (n <= 0) return { ok: false, why: SIM.har(st, vare) ? 'fuld' : 'tom' };
+    var P = SIM.hyldePlads(vare); n = Math.min(n == null ? P : n, P - h.n, SIM.har(st, vare)); if (n <= 0) return { ok: false, why: SIM.har(st, vare) ? 'fuld' : 'tom' };
     tag(st, vare, n);
     if (!h.vare) { h.vare = vare; h.next = now + SIM.butikTid(vare) * 1000; }
     h.n += n; tael(st, 'butik_stil', n);
@@ -401,7 +407,7 @@
     ['loebeaender'].forEach(function (d) { if (st.dyr[d] && st.dyr[d].n && v.indexOf(KG.DYR[d].giver) < 0) v.push(KG.DYR[d].giver); });
     if (st.dyr.faar && st.dyr.faar.n) v.push('uld');
     if (st.dyr.grise && st.dyr.grise.n && v.indexOf('bacon') < 0) v.push('bacon');   // v0.28
-    KG.HUSE.forEach(function (id) { if (st.byg[id] && st.byg[id].lvl) KG.BYG[id].opskrift.forEach(function (o) { if (o.kraever && !SIM.cropOpen(st, o.kraever)) return; for (var k in o.ud) if (v.indexOf(k) < 0) v.push(k); }); });   // V3.04: rugbrød og havregryn først, når man har fået rug og havre
+    KG.HUSE.forEach(function (id) { if (st.byg[id] && st.byg[id].lvl) KG.BYG[id].opskrift.forEach(function (o) { if (!SIM.opskriftAaben(st, o)) return; for (var k in o.ud) if (v.indexOf(k) < 0) v.push(k); }); });   // V3.04: rugbrød og havregryn først, når man har fået rug og havre
     return v;
   };
 

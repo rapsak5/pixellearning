@@ -436,7 +436,7 @@
     return b.done({ box: [-40, -40, 40, 40], pad: 10 });
   }
 
-  var cache = {}, KORNVARE = { rug: 'korn', vinterrug: 'korn', svedjerug: 'korn', havre: 'korn', gulhavre: 'korn', sorthavre: 'korn', rugmel: 'mel', havregryn: 'mel', rugbroed: 'broed' };
+  var cache = {}, KORNVARE = { rug: 'korn', vinterrug: 'korn', svedjerug: 'korn', havre: 'korn', gulhavre: 'korn', sorthavre: 'korn', rugmel: 'mel', havregryn: 'mel', rugbroed: 'broed', paeremost: 'most', syltetoej_kirsebaer: 'syltetoej_hindbaer', syltetoej_stikkelsbaer: 'syltetoej_solbaer' };
   A.sprite = function (name, params) {
     params = params || {};
     /* V3.04: rug og havre har Geminis billeder. Hveden i art.js er målestok og reserve */

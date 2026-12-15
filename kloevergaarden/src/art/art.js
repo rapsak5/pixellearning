@@ -2474,7 +2474,7 @@
       if (BG[n + '_jul']) n = n + '_jul';
       else if (n === 'jord') n = 'jord_sne';
     }
-    return BG[n] ? ART.bgBase + n + '.jpg?v=304' : null;
+    return BG[n] ? ART.bgBase + n + '.jpg?v=305' : null;
   };
   // skærmpositioner i 1920x1080 (se tools/art/README.md)
   ART.mapSpots = { marken: [560, 760], frugthaven: [1340, 650], skovkanten: [1430, 300], soeen: [870, 450] };   // dybde 0.2: Geminis malede kort (bg_kort)

@@ -20,7 +20,7 @@ check('alle forædlede varer følger reglen (højst 1 mønt pr. stk. fra)', rows
 check('ingen vare falder ud af mønstret (A mellem 12 og 24)', rows.every((r) => r.A >= 12 && r.A <= 24), rows.map((r) => r.k + ' ' + r.A.toFixed(1)).join(', '));
 check('forædling giver stadig mindst dobbelt værdi (v0.34)', rows.every((r) => r.vaerdi >= 2 * r.ind - r.n), rows.filter((r) => r.vaerdi < 2 * r.ind - r.n).map((r) => r.k).join());
 check('varer uden dyre råvarer følger kvadratroden (A = 13)', rows.filter((r) => r.vaerdi > 2 * r.ind + r.n).every((r) => Math.abs(r.A - R.A) < 0.5), rows.map((r) => r.k + ' ' + r.A.toFixed(1)).join(', '));
-check('skalaen er holdt: samlet tillæg 2.000 til 2.600 (før 2.279), uden de tre nye varer fra V3.04', (() => { const s = rows.filter((r) => !['rugmel', 'rugbroed', 'havregryn'].includes(r.k)).reduce((a, r) => a + r.till, 0); return s >= 2000 && s <= 2600; })(), rows.reduce((a, r) => a + r.till, 0));
+check('skalaen er holdt: samlet tillæg 2.000 til 2.600 (før 2.279), uden de nye varer fra V3.04 og V3.05', (() => { const s = rows.filter((r) => !['rugmel', 'rugbroed', 'havregryn', 'paeremost', 'syltetoej_kirsebaer', 'syltetoej_stikkelsbaer'].includes(r.k)).reduce((a, r) => a + r.till, 0); return s >= 2000 && s <= 2600; })(), rows.reduce((a, r) => a + r.till, 0));
 const mel = rows.find((r) => r.k === 'mel'), ost = rows.find((r) => r.k === 'ost'), smoer = rows.find((r) => r.k === 'smoer');
 check('korte varer giver flere mønter pr. minut end lange (smør mod ost)', smoer.prMin > ost.prMin, smoer.prMin.toFixed(2) + ' ' + ost.prMin.toFixed(2));
 check('mel er ikke længere næsten gratis (A var 5,1)', mel.A > 12, mel.A.toFixed(1));

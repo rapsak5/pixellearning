@@ -28,13 +28,13 @@
       varer: ['kloever', 'aeg', 'kartoffel', 'gulerod', 'jordbaer', 'stikkelsbaer', 'aeble', 'uld', 'honning', 'salat', 'kirsebaer'],
       siger: 'Naboen har kaniner, der elsker kløver. Hun vil også gerne have æg, kartofler og bær.' },
     plejehjem: { id: 'plejehjem', navn: 'Plejehjemmet', farve: '#e6dcf5',
-      varer: ['broed', 'rugbroed', 'havregryn', 'most', 'smoer', 'kartoffel', 'ribs', 'solbaer', 'stikkelsbaer', 'ribsgele', 'syltetoej_solbaer', 'syltetoej_jordbaer', 'honningkage', 'asparges', 'asparges_hvid', 'selleri', 'porre', 'paere'],
+      varer: ['broed', 'rugbroed', 'havregryn', 'most', 'smoer', 'kartoffel', 'ribs', 'solbaer', 'stikkelsbaer', 'ribsgele', 'syltetoej_solbaer', 'syltetoej_stikkelsbaer', 'paeremost', 'syltetoej_jordbaer', 'honningkage', 'asparges', 'asparges_hvid', 'selleri', 'porre', 'paere'],
       siger: 'Plejehjemmet. De gamle vil gerne have brød, most og syltetøj.' },
     boernehave: { id: 'boernehave', navn: 'Børnehaven', farve: '#ffd9e2',
       varer: ['aeble', 'gulerod', 'tomat', 'jordbaer', 'hindbaer', 'ribs', 'maelk', 'most', 'broed', 'rugbroed', 'havregryn', 'agurk', 'paere', 'kirsebaer'],
       siger: 'Børnehaven vil gerne have æbler, gulerødder og bær til børnenes frugt.' },
     koebmand: { id: 'koebmand', navn: 'Købmanden', farve: '#fff0c8',
-      varer: ['ost', 'bacon', 'smoer', 'aeg', 'uld', 'most', 'mel', 'havregryn', 'loeg', 'kaal', 'honning', 'honningkage', 'syltetoej_hindbaer', 'syltetoej_jordbaer', 'artiskok', 'asparges', 'asparges_hvid', 'selleri', 'agurk', 'graeskar'],
+      varer: ['ost', 'bacon', 'smoer', 'aeg', 'uld', 'most', 'mel', 'havregryn', 'loeg', 'kaal', 'honning', 'honningkage', 'syltetoej_hindbaer', 'syltetoej_kirsebaer', 'syltetoej_jordbaer', 'artiskok', 'asparges', 'asparges_hvid', 'selleri', 'agurk', 'graeskar'],
       siger: 'Købmanden sælger varer fra gårdene. Han vil gerne have ost, bacon, æg og uld.' }
   };
   /* V3.01 (del H): de nye afgrøder og frugter fra del A står også på modtagernes lister, så de kan komme på sedlerne */

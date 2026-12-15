@@ -9,7 +9,7 @@
   'use strict';
   KG.GRAFIK = {
     base: 'assets/grafik/', ext: 'webp', skala: 0.625,
-    stat: {"missing": 6, "available": 423},
+    stat: {"missing": 6, "available": 426},
     filer: {
       stilark: {"b":0,"dir":"reference","w":1536,"h":1024,"opaque":1,"bb":[0,0,1536,1024],"s":"missing","ref":1},
       bygning_stuehus: {"b":1,"dir":"buildings","w":1024,"h":1024,"bb":[77,163,946,962],"s":"available"},
@@ -439,7 +439,10 @@
       afgroede_havre_halv: {"b":304,"dir":"crops","w":512,"h":512,"s":"available","bb":[94,162,418,482],"kilde":"gemini"},
       afgroede_havre_moden: {"b":304,"dir":"crops","w":512,"h":512,"s":"available","bb":[53,82,458,482],"kilde":"gemini"},
       afgroede_rug_halv: {"b":304,"dir":"crops","w":512,"h":512,"s":"available","bb":[89,163,422,482],"kilde":"gemini"},
-      afgroede_rug_moden: {"b":304,"dir":"crops","w":512,"h":512,"s":"available","bb":[48,83,464,482],"kilde":"gemini"}
+      afgroede_rug_moden: {"b":304,"dir":"crops","w":512,"h":512,"s":"available","bb":[48,83,464,482],"kilde":"gemini"},
+      vare_paeremost: {"b":305,"dir":"goods","w":1024,"h":1024,"s":"available","bb":[214,56,810,969],"kilde":"gemini"},
+      vare_syltetoej_kirsebaer: {"b":305,"dir":"goods","w":1024,"h":1024,"s":"available","bb":[209,147,815,877],"kilde":"gemini"},
+      vare_syltetoej_stikkelsbaer: {"b":305,"dir":"goods","w":1024,"h":1024,"s":"available","bb":[209,147,815,877],"kilde":"gemini"}
     }
   };
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

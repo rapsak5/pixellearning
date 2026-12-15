@@ -55,6 +55,10 @@
     /* v0.28: grisene giver bacon (på en timer som de andre dyr) */
     bacon:     { id: 'bacon',     navn: 'Bacon',     pris: 120, sted: 'vare' },
     /* v0.29 (Kaspers ønske 12/12): syltetøj fra syltehuset ved siden af mosteriet */
+    /* V3.05 (Kaspers ønske 15/12): pæremost, kirsebærsyltetøj og stikkelsbærsyltetøj */
+    paeremost:             { id: 'paeremost',             navn: 'Pæremost',            pris: 75, sted: 'vare', farve: '#d8d070' },
+    syltetoej_kirsebaer:   { id: 'syltetoej_kirsebaer',   navn: 'Kirsebærsyltetøj',    pris: 160, sted: 'vare', farve: '#9a1428' },
+    syltetoej_stikkelsbaer: { id: 'syltetoej_stikkelsbaer', navn: 'Stikkelsbærsyltetøj', pris: 160, sted: 'vare', farve: '#a8c450' },
     syltetoej_jordbaer: { id: 'syltetoej_jordbaer', navn: 'Jordbærsyltetøj', pris: 190, sted: 'vare', farve: '#d8262e' },
     syltetoej_hindbaer: { id: 'syltetoej_hindbaer', navn: 'Hindbærsyltetøj', pris: 170, sted: 'vare', farve: '#c8245a' },
     syltetoej_solbaer:  { id: 'syltetoej_solbaer',  navn: 'Solbærsyltetøj',  pris: 160, sted: 'vare', farve: '#4a1a4a' },

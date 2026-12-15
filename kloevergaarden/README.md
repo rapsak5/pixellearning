@@ -6,6 +6,19 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.05 (15/12 2026): frugt og bær i gårdbutikken, pæremost og to nye slags syltetøj
+
+Kaspers ønske kl. 12.15.
+
+- **Frugt og bær på hylderne.** Æbler, pærer, kirsebær, jordbær, hindbær, ribs, solbær og stikkelsbær kan stilles direkte i gårdbutikken.
+  Der er plads til 20 på en hylde (de andre varer har stadig 5), og den billige frugt sælges på 2 til 4 minutter stykket. Prisen er halvanden gang ladens,
+  som for resten af butikken. Tallene står i `KG.BUTIK_FRUGT_R`. Forædlede varer tjener stadig mere pr. hylde.
+- **Pæremost** i mosteriet (18 pærer giver 6). **Kirsebærsyltetøj** og **stikkelsbærsyltetøj** i syltehuset (12 bær giver 2).
+  `kraeverTrae` på en opskrift betyder, at man skal have nået træets niveau. Kunderne bestiller også de nye varer.
+- **Sider i vinduerne.** Vælg en vare viser 12 ad gangen, og et hus viser 4 opskrifter ad gangen. Pilene skifter side.
+- **Grafik:** de tre nye billeder er fra Gemini (batch 305).
+- Test: `tools/test_v305.cjs`.
+
 ## V3.04 (15/12 2026): rug og havre, flere pladser i husene, en tredje række træer og sælg træer
 
 Kaspers ønsker kl. 08.52: der skal være steder at komme kornet og frugten hen.

@@ -255,6 +255,7 @@
           ribs: 'vare_ribs', solbaer: 'vare_solbaer', stikkelsbaer: 'vare_stikkelsbaer', hindbaer: 'vare_hindbaer',
           aeg: 'vare_aeg', maelk: 'vare_maelk', uld: 'vare_uld', honning: 'vare_honning', mel: 'vare_mel',
           bacon: 'vare_bacon', syltetoej_jordbaer: 'vare_syltetoej_jordbaer', syltetoej_hindbaer: 'vare_syltetoej_hindbaer', syltetoej_solbaer: 'vare_syltetoej_solbaer', ribsgele: 'vare_ribsgele',   // v0.31
+          paeremost: 'vare_paeremost', syltetoej_kirsebaer: 'vare_syltetoej_kirsebaer', syltetoej_stikkelsbaer: 'vare_syltetoej_stikkelsbaer',   // V3.05
           broed: 'vare_broed', most: 'vare_most', smoer: 'vare_smoer', ost: 'vare_ost', kompost: 'vare_goedning', compost: 'vare_goedning',
           /* V3.02: nye varer fra Gemini */
           salat: 'vare_salat', hjertesalat: 'vare_salat', roedsalat: 'vare_salat_roed',
