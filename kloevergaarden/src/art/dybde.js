@@ -25,7 +25,7 @@
   var OFF = /[?&]grafik=0/.test(q), NOPH = /[?&]pladsholdere=0/.test(q);
 
   var D = KG.DYBDE = { fejl: {}, brugt: {}, pladsholder: {}, off: OFF };
-  D.url = function (n) { var e = G.filer[n]; if (e && KG.GRAFIK_DATA && KG.GRAFIK_DATA[n]) return KG.GRAFIK_DATA[n]; return e ? G.base + e.dir + '/' + n + '.' + G.ext : null; };   // GRAFIK_DATA: billeder lagt ind i forhåndsvisningens bundle (artefaktet har højst 512 filer)
+  D.url = function (n) { var e = G.filer[n]; if (e && KG.GRAFIK_DATA && KG.GRAFIK_DATA[n]) return KG.GRAFIK_DATA[n]; return e ? G.base + e.dir + '/' + n + '.' + G.ext + '?b=' + (e.b || 0) : null; };   // V3.03: ?b= så en ny udgave af en fil ikke blandes med den gamle i telefonens cache   // GRAFIK_DATA: billeder lagt ind i forhåndsvisningens bundle (artefaktet har højst 512 filer)
   D.har = function (n) { var e = G.filer[n]; return !!e && (e.s === 'available' || e.s === 'provisional') && !D.fejl[n]; };
 
   /* individuelle justeringer pr. fil. f ganges på bredden, dx og dy flytter (flise-enheder, + er højre og ned) */
@@ -158,7 +158,7 @@
       case 'birdhouse': return { filer: ['ting_fuglekasse'], slags: 'staa' };
       case 'log': return { filer: ['stamme_vaeltet'], slags: 'staa' };
       case 'pynt': {
-        var PY = { krukker: 'pynt_krukker', skraemsel: 'pynt_fugleskraemsel', fuglebad: 'pynt_fuglebad', baenk: 'pynt_baenk' };
+        var PY = { krukker: 'pynt_krukker', skraemsel: 'pynt_fugleskraemsel', fuglebad: 'pynt_fuglebad', baenk: 'pynt_baenk', halmballer: 'ting_hoeballe', braende: 'vare_trae', stenbunke: 'natur_marksten' };   // V3.03: de tre sidste koster kun materialer
         return PY[p.kind] ? { filer: [PY[p.kind]], slags: 'staa' } : null;
       }
       /* dybde 0.2: hegn_stykke er ét stykke hegn, men motoren tegner lange hegn i ét stykke. Den gamle tegning bruges */

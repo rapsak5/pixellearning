@@ -337,9 +337,9 @@
     /* marker: de første fire er gratis. Prisen for mark nr. 5, 6 ... 42.
        v0.29b (Kaspers ønske 12/12): 42 marker og lavere priser, så der er mange marker i gang. 100 + 30 * i^1,7 mønter (rundet til 50),
        kløverblade fra mark nr. 13 (1, stiger med 1 for hver sjette, højst 6). Før kostede mark nr. 16 6.000 mønter og 4 kløverblade.
-       V3.01 (balance-robotten, tools/balance_v301.md): fra mark nr. 24 stiger prisen 18 % pr. mark (5.000 til 98.500), så den,
-       der spiller hver time, har noget at bruge mønterne på i den tredje og fjerde uge. Marker er låst af niveauet, så det rammer kun dem */
-    markPris: [{ moenter: 100 }, { moenter: 150 }, { moenter: 200 }, { moenter: 300 }, { moenter: 400 }, { moenter: 550 }, { moenter: 750 }, { moenter: 900 }, { moenter: 1150, blade: 1 }, { moenter: 1350, blade: 1 }, { moenter: 1600, blade: 1 }, { moenter: 1850, blade: 1 }, { moenter: 2150, blade: 1 }, { moenter: 2450, blade: 1 }, { moenter: 2750, blade: 2 }, { moenter: 3100, blade: 2 }, { moenter: 3450, blade: 2 }, { moenter: 3800, blade: 2 }, { moenter: 4200, blade: 2 }, { moenter: 5000, blade: 2 }, { moenter: 6000, blade: 3 }, { moenter: 7000, blade: 3 }, { moenter: 8000, blade: 3 }, { moenter: 9500, blade: 3 }, { moenter: 11500, blade: 3 }, { moenter: 13500, blade: 3 }, { moenter: 16000, blade: 4 }, { moenter: 19000, blade: 4 }, { moenter: 22000, blade: 4 }, { moenter: 26000, blade: 4 }, { moenter: 31000, blade: 4 }, { moenter: 36500, blade: 4 }, { moenter: 43000, blade: 5 }, { moenter: 50500, blade: 5 }, { moenter: 60000, blade: 5 }, { moenter: 70500, blade: 5 }, { moenter: 83500, blade: 5 }, { moenter: 98500, blade: 5 }],
+       V3.01 (balance-robotten, tools/balance_v301.md): fra mark nr. 24 steg prisen 18 % pr. mark (5.000 til 98.500).
+       V3.03 (Kasper 14/12: nogle priser er uforholdsmæssigt dyre): fra mark nr. 24 koster hver mark 600 mere end den forrige (5.600 til 15.200) */
+    markPris: [{ moenter: 100 }, { moenter: 150 }, { moenter: 200 }, { moenter: 300 }, { moenter: 400 }, { moenter: 550 }, { moenter: 750 }, { moenter: 900 }, { moenter: 1150, blade: 1 }, { moenter: 1350, blade: 1 }, { moenter: 1600, blade: 1 }, { moenter: 1850, blade: 1 }, { moenter: 2150, blade: 1 }, { moenter: 2450, blade: 1 }, { moenter: 2750, blade: 2 }, { moenter: 3100, blade: 2 }, { moenter: 3450, blade: 2 }, { moenter: 3800, blade: 2 }, { moenter: 4200, blade: 2 }, { moenter: 5000, blade: 2 }, { moenter: 5600, blade: 3 }, { moenter: 6200, blade: 3 }, { moenter: 6800, blade: 3 }, { moenter: 7400, blade: 3 }, { moenter: 8000, blade: 3 }, { moenter: 8600, blade: 3 }, { moenter: 9200, blade: 4 }, { moenter: 9800, blade: 4 }, { moenter: 10400, blade: 4 }, { moenter: 11000, blade: 4 }, { moenter: 11600, blade: 4 }, { moenter: 12200, blade: 4 }, { moenter: 12800, blade: 5 }, { moenter: 13400, blade: 5 }, { moenter: 14000, blade: 5 }, { moenter: 14600, blade: 5 }, { moenter: 15200, blade: 5 }, { moenter: 15800, blade: 5 }],
     stribePris: [null, { moenter: 500 }, { moenter: 1200, blade: 2 }],
     /* æbler: bestøvning. Én sort alene giver lidt. To sorter giver mere. Bier giver fuld høst */
     enSort: 0.4, toSorter: 0.75,
@@ -368,7 +368,7 @@
      Alt man gør, giver erfaring. Hvert niveau kan låse en afgrøde, et område eller flere marker op. */
   KG.XP = {
     saa: 1, saaStribe: 1, stribe: 2, mark: 5, nyStribe: 4, plant: 3, busk: 3, pluk: 3, pluk_busk: 3,
-    dyr: 3, fodr: 1, saml: 4, ved: 2, mariehoens: 2, kort: 5, opgave: 8, dagsgave: 2, pynt: 6, byg: 10, start: 2, hent: 6, saelg: 0,
+    dyr: 3, fodr: 1, saml: 4, ved: 2, mariehoens: 2, kort: 5, opgave: 8, dagsgave: 2, pynt: 6, byg: 10, start: 2, hent: 6, saelg: 0, klap: 3,   // klap: V3.03, klap gårdhunden eller gårdkatten, når de vil klappes
     hoest: { kloever: 1, korn: 2, kartoffel: 3, gulerod: 5, loeg: 7, kaal: 8, tomat: 10, jordbaer: 12,
       salat: 3, squash: 5, asparges: 6, porre: 7, agurk: 8, selleri: 11, artiskok: 11, graeskar: 12 }
   };

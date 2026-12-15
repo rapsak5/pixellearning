@@ -442,13 +442,15 @@
           KG.lines(ctx, px + pw / 2 + 120, py + ph - 70, 'Kræft. Træet giver halvt, til du beskærer', 32, pw - 300, { fill: COL.red, weight: 600 });
           ctx.globalAlpha = 1; return;
         }
-        if (v.gammel) KG.pillBtn(ctx, px + pw - 330, py + ph - 150, 260, 90, 'Fæld', () => { KG.G.faeld(slot); KG.close(L); }, 'faeld', { art: { name: 'icon', params: { kind: 'hammer' } }, gold: false });
-        const n = SIM.pickYield(st, tr), y = py + 290, o = traeOrd(tr.sort);
+        /* V3.03: alle træer kan fældes. Et sundt træ kræver to tryk, så man ikke fælder det ved et uheld */
+        { const penge = SIM.salgsPris(st, 'trae', slot), sp = L.sikker && KG.time - L.sikker < 6;
+          KG.pillBtn(ctx, px + 50, py + ph - 140, 260, 90, sp ? 'Ja, fæld' : 'Fæld', () => { if (v.gammel || sp) { KG.G.faeld(slot); KG.close(L); return; } L.sikker = KG.time; KG.say('Vil du fælde træet? Du får ' + penge + ' mønter, træ og kvas. Tryk igen for at fælde det.'); }, 'faeld', { art: { name: 'icon', params: { kind: 'hammer' } }, gold: !!sp }); }
+        const n = SIM.pickYield(st, tr), y = py + 320, o = traeOrd(tr.sort);   // V3.03: lidt længere nede, så æblerne ikke dækker "høster tilbage"
         ui.text(ctx, px + 360, y, o.f, 40, { fill: COL.soft, anchor: 'left', weight: 600 });
         for (let i = 0; i < Math.min(n, 12); i++) KG.putFit(ctx, 'item', { kind: o.A.vare }, px + 520 + (i % 6) * 64, y - 30 + Math.floor(i / 6) * 64, 58, 58);
         const pol = SIM.pollination(st, o.A.id), sorts = pol >= KG.REGLER.toSorter ? 2 : 1, bi = SIM.has(st, 'bistade');
         const why = v.gammel ? 'Gamle træer giver færre ' + o.fl : sorts < 2 ? 'Plant en anden sort. Så får du flere ' + o.fl : !bi ? 'Et bistade giver endnu flere ' + o.fl : 'Fuld bestøvning';
-        ui.text(ctx, v.gammel ? px + 360 : px + pw / 2 + 120, py + ph - 90, why, 36, { fill: !v.gammel && sorts >= 2 && bi ? COL.green : COL.soft, weight: 600, anchor: v.gammel ? 'left' : 'center' });
+        KG.lines(ctx, px + 340, py + ph - 110, why, 32, pw - 380, { fill: !v.gammel && sorts >= 2 && bi ? COL.green : COL.soft, weight: 600, anchor: 'left' });   // V3.03: Fæld-knappen står nederst til venstre
         if (!v.gammel) KG.rigtigLinje(ctx, px + 640, py + 180, KG.CROPS[o.A.vare].rigtig, 26, pw - 700);
         ctx.globalAlpha = 1;
       },
@@ -510,15 +512,17 @@
         }
         art(ctx, { name: 'berrybush', params: { kind: bu.sort, stage: v.stage, seed: slot } }, px + 190, py + 230, 260, 260);
         ui.text(ctx, px + 360, py + 100, d.navn, 56, { fill: COL.ink, anchor: 'left', weight: 700 });
-        ui.text(ctx, px + 760, py + 180, v.tilbage + (v.tilbage === 1 ? ' høst tilbage' : ' høster tilbage'), 32, { fill: v.tilbage <= 3 ? COL.red : COL.soft, anchor: 'left', weight: 600 });
+        ui.text(ctx, px + 590, py + 180, v.tilbage + (v.tilbage === 1 ? ' høst tilbage' : ' høster tilbage'), 32, { fill: v.tilbage <= 3 ? COL.red : COL.soft, anchor: 'left', weight: 600 });
         ui.timer(ctx, px + 470, py + 180, SIM.clock(v.left));
         const n = SIM.buskYield(st, bu);
         for (let i = 0; i < Math.min(n, 10); i++) KG.putFit(ctx, 'item', { kind: bu.sort }, px + 380 + (i % 5) * 70, py + 270 + Math.floor(i / 5) * 66, 60, 60);
         if (v.gammel) {
           ui.text(ctx, px + pw - 90, py + 100, 'Gammel', 46, { fill: COL.soft, anchor: 'right', weight: 700 });
-          ui.text(ctx, px + 360, py + ph - 80, 'Gamle buske giver færre bær', 34, { fill: COL.soft, anchor: 'left', weight: 600 });
-          KG.pillBtn(ctx, px + pw - 330, py + ph - 140, 260, 90, 'Grav op', () => { KG.G.fjernBusk(slot); KG.close(L); }, 'fjern_busk', { gold: false });
-        } else KG.lines(ctx, px + pw / 2 + 120, py + ph - 80, SIM.has(st, 'bistade') ? d.info : 'Et bistade giver flere bær.', 32, pw - 300, { fill: COL.soft, weight: 500 });
+          ui.text(ctx, px + 340, py + ph - 80, 'Gamle buske giver færre bær', 34, { fill: COL.soft, anchor: 'left', weight: 600 });
+        } else KG.lines(ctx, px + 340 + (pw - 400) / 2, py + ph - 80, SIM.has(st, 'bistade') ? d.info : 'Et bistade giver flere bær.', 32, pw - 420, { fill: COL.soft, weight: 500 });
+        /* V3.03: alle buske kan graves op. En sund busk kræver to tryk */
+        { const penge = SIM.salgsPris(st, 'busk', slot), sp = L.sikker && KG.time - L.sikker < 6;
+          KG.pillBtn(ctx, px + 50, py + ph - 140, 270, 90, sp ? 'Ja, grav op' : 'Grav op', () => { if (v.gammel || sp) { KG.G.fjernBusk(slot); KG.close(L); return; } L.sikker = KG.time; KG.say('Vil du grave busken op? Du får ' + penge + ' mønter og kvas. Tryk igen for at grave den op.'); }, 'fjern_busk', { gold: !!sp }); }
         ctx.globalAlpha = 1;
       },
       key(k) { if (k === 'Escape') KG.close(L); }

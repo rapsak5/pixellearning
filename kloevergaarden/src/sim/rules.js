@@ -237,7 +237,7 @@
     var it = KG.ITEM[itemId]; if (!it) return { ok: false, why: 'ukendt' };
     if (it.type !== 'power' && has(st, itemId)) return { ok: false, why: 'ejer' };
     if (!SIM.afford(st, it.pris)) return { ok: false, why: 'raad' };
-    pay(st, it.pris);
+    SIM.pay(st, it.pris);   // V3.03: SIM.pay, så materialerne også trækkes (pynt og insekthotel kan koste halm, træ og sten)
     if (it.type === 'power') { st.power[itemId] = (st.power[itemId] || 0) + 1; return { ok: true, item: it, power: true }; }
     st.ejer.push(itemId);
     if (itemId === 'kompost') st.kompost = Math.max(st.kompost, 1);          // den første skovlfuld følger med

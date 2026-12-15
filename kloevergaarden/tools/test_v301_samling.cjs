@@ -110,7 +110,7 @@ console.log('--- forslag 1: tidslag ---');
 
 console.log('--- forslag 16: ingen penge for tid ---');
 {
-  check('alt i butikken koster kun mønter og kløverblade', KG.SHOP.every((i) => Object.keys(i.pris).every((k) => k === 'moenter' || k === 'blade')));
+  check('alt i butikken koster kun mønter, kløverblade og materialer fra gården (V3.03)', KG.SHOP.every((i) => Object.keys(i.pris).every((k) => k === 'moenter' || k === 'blade' || k === 'mat')));
   const priser = [];
   Object.values(KG.BYG).forEach((b) => b.lvl.forEach((l) => l.pris && priser.push(l.pris)));
   Object.values(KG.NATUR).forEach((x) => priser.push(x.pris)); KG.REGLER.markPris.forEach((p) => priser.push(p));
@@ -134,9 +134,10 @@ console.log('--- forslag 20: balance-robotten ---');
   check('flittig: under 30 efter 30 dage (der er stadig noget at gå efter)', f.maal.niv30 < 30, f.maal.niv30);
   check('doven og glemsom: noget vigtigt nyt inden for 2 besøg de første 3 dage', d.maal.maxBesoeg <= 2 && g.maal.maxBesoeg <= 2, d.maal.maxBesoeg + ' ' + g.maal.maxBesoeg);
   check('flittig: noget vigtigt nyt mindst hver 8. time de første 3 dage (genrens 1 til 2 besøg nås ikke med et besøg i timen, se tools/balance_v301.md)', f.maal.maxBesoeg <= 8, f.maal.maxBesoeg);
-  check('doven: senere noget vigtigt nyt inden for 3 dage', d.maal.maxDage <= 3, d.maal.maxDage);
-  check('doven og glemsom: mønterne hober sig ikke op', !d.maal.hober.length && !g.maal.hober.length, d.maal.hober.join() + ' / ' + g.maal.hober.join());
-  check('flittig: mønterne hober sig ikke op de første 18 dage', !f.maal.hober.some((x) => x <= 18), f.maal.hober.join());
+  /* V3.03 (Kasper 14/12: priserne ned): den dovne har købt alt vigtigt efter cirka tre uger. Før holdt det en måned */
+  check('doven: noget vigtigt nyt de første tre uger', d.maal.sidsteVigtige >= 21, d.maal.sidsteVigtige);
+  check('doven og glemsom: mønterne hober sig ikke op de første tre uger (V3.03)', !d.maal.hober.some((x) => x <= 21) && !g.maal.hober.some((x) => x <= 21), d.maal.hober.join() + ' / ' + g.maal.hober.join());
+  check('flittig: mønterne hober sig ikke op de første 14 dage (V3.03, før 18)', !f.maal.hober.some((x) => x <= 14), f.maal.hober.join());
   check('noget nyt på hvert niveau fra 2 til 27', (() => { for (let L = 2; L <= 27; L++) if (!B.nytPaa(L).length) return false; return true; })());
 }
 

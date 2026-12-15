@@ -108,6 +108,7 @@
     x.hoest++;
     if (x.hoest >= R.sten.hver) {
       x.hoest = 0;
+      if (R.sten.nok && (st.mat.sten || 0) >= R.sten.nok) return r;   // V3.03: nok sten i siloen
       if (x.sten.length < R.sten.max && x.sten.indexOf(plotId) < 0) { x.sten.push(plotId); r.sten = true; }
       else if (x.sten.length < R.sten.max) { var fri = st.plots.filter(function (p) { return p.open && x.sten.indexOf(p.id) < 0; })[0]; if (fri) { x.sten.push(fri.id); r.sten = true; } }
     }

@@ -72,7 +72,7 @@
     /* v0.29: syltehuset står lige ved siden af mosteriet */
     syltehus: ['frugthaven', -4.2, 4.6],
     /* v0.28: drivhuset står til højre for de nye marker */
-    drivhus: ['marken', 15.8, 15.2, 2.0],
+    drivhus: ['marken', 19.3, 10.8, 1.7],   // V3.03 (Kaspers ønske 14/12): ude på græsset til højre, så det ikke dækker markerne, og lidt mindre (før 15.8, 15.2, 2.0)
     /* V3.02: spinderiet står ved fårene i Skovkanten */
     spinderi: ['skovkanten', 10.9, 5.2] };
   /* v0.24 (Kaspers ønske 11/12): løbeænderne har deres egen plads på græsset til venstre for markerne (v0.28: uden hegn, kun et lille hus).

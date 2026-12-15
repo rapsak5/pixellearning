@@ -19,9 +19,9 @@
 
   KG.VEJR_R = {
     niveau: 2,             // vejret kommer fra niveau 2
-    foerste: 420,          // sekunders spil før det første varsel
-    hver: 840,             // sekunders spil mellem to slags vejr (efter det forrige er slut)
-    hverSpred: 180,        // plus/minus
+    foerste: 900,          // sekunders spil før det første varsel (V3.03: før 7 min)
+    hver: 2100,            // sekunders spil mellem to slags vejr, efter det forrige er slut (V3.03, Kasper 14/12: for hyppigt. Før 14 min, nu 35)
+    hverSpred: 400,        // plus/minus
     varsel: [150, 240],    // nedtællingen: 2,5 til 4 minutter
     varer: 75,             // så længe er markerne frosset (sekunder spil)
     vaek: 60,              // pause længere end 60 sek. tæller som væk (uret står stille)

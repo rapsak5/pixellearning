@@ -90,10 +90,19 @@
     return { ok: true };
   };
   /* fæld et gammelt eller dødt træ, så pladsen kan plantes igen */
+  /* V3.03 (Kaspers ønske 14/12): et sundt træ eller en sund busk kan også fældes eller graves op, så man kan plante en anden sort.
+     Man får en fjerdedel af det, den sidst købte kostede, tilbage (et dødt træ giver ingen mønter) */
+  SIM.salgsPris = function (st, slags, slot) {
+    var t = slags === 'busk' ? st.buske[slot] : st.trees[slot]; if (!t || !t.sort || t.doed) return 0;
+    var n = slags === 'busk' ? SIM.buskCount(st) : SIM.treeCount(st), p = (slags === 'busk' ? KG.BUSK_PRIS : KG.TREE_PRIS)[Math.max(0, n - 1)];
+    var m = p == null ? 0 : typeof p === 'number' ? p : p.moenter || 0;
+    return Math.round(m * 0.25 / 10) * 10;
+  };
   SIM.faeld = function (st, slot) {
     var t = st.trees[slot]; if (!t || !t.sort) return { ok: false, why: 'tom' };
+    var penge = SIM.inTut(st) ? 0 : SIM.salgsPris(st, 'trae', slot); if (penge) { st.moenter += penge; st.stat.tjent = (st.stat.tjent || 0) + penge; }
     var sort = t.sort; t.sort = null; t.plantet = t.readyAt = 0; t.gen = 0; t.syg = t.doed = t.udtjent = false; t.plage = 0;
-    tael(st, 'faeld'); return { ok: true, sort: sort };
+    tael(st, 'faeld'); return { ok: true, sort: sort, moenter: penge };
   };
   SIM.pickYield = function (st, t) { var d = KG.TREES[t.sort]; return Math.max(1, Math.round(d.udbytte * SIM.pollination(st, d.art) * SIM.alder(t) * (t.syg ? KG.REGLER.kraeft.hoest : 1) * (SIM.aebleFaktor && d.art !== 'kirsebaer' ? SIM.aebleFaktor(st, st.last) : 1) * (t.plage && KG.PLAGE_R ? KG.PLAGE_R.tab : 1))); };
   SIM.pick = function (st, slot, now) {
@@ -139,7 +148,8 @@
   SIM.buskYield = function (st, t) { return Math.max(1, Math.round(KG.BUSKE[t.sort].udbytte * SIM.alder(t, true) * (has(st, 'bistade') ? 1 : KG.REGLER.buskUdenBier))); };
   SIM.fjernBusk = function (st, slot) {
     var t = st.buske[slot]; if (!t || !t.sort) return { ok: false, why: 'tom' };
-    var sort = t.sort; t.sort = null; t.plantet = t.readyAt = 0; t.gen = 0; t.doed = false; tael(st, 'fjern_busk'); return { ok: true, sort: sort };
+    var penge = SIM.inTut(st) ? 0 : SIM.salgsPris(st, 'busk', slot); if (penge) { st.moenter += penge; st.stat.tjent = (st.stat.tjent || 0) + penge; }
+    var sort = t.sort; t.sort = null; t.plantet = t.readyAt = 0; t.gen = 0; t.doed = false; tael(st, 'fjern_busk'); return { ok: true, sort: sort, moenter: penge };
   };
   SIM.pickBusk = function (st, slot, now) {
     var t = st.buske[slot]; if (!t || !t.sort) return { ok: false, why: 'tom' };

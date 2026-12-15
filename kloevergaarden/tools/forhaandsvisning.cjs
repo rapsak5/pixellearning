@@ -35,7 +35,7 @@ if (!UDEN) {
   pre += 'window.KG.GRAFIK_DATA = ' + JSON.stringify(gd) + ';';
   const bg = {}; for (const f of fs.readdirSync(path.join(ROOT, 'assets/bg'))) bg[f.replace(/\.jpg$/, '')] = data(path.join(ROOT, 'assets/bg', f), 'image/jpeg');
   pre += 'window.KG.BG_DATA = ' + JSON.stringify(bg) + ';';
-  bgFix = '(function () { var A = window.KG && window.KG.ART, B = window.KG.BG_DATA; if (!A || !A.bg) return; var bg0 = A.bg; A.bg = function (n) { var u = bg0(n); if (!u) return u; var k = u.replace(/^.*\\//, "").replace(/\\.jpg$/, ""); return B[k] || u; }; })();';
+  bgFix = '(function () { var A = window.KG && window.KG.ART, B = window.KG.BG_DATA; if (!A || !A.bg) return; var bg0 = A.bg; A.bg = function (n) { var u = bg0(n); if (!u) return u; var k = u.replace(/^.*\\//, "").replace(/\\.jpg(\\?.*)?$/, ""); return B[k] || u; }; })();';
   console.log(n + ' grafikfiler og ' + Object.keys(bg).length + ' baggrunde lagt ind');
 } else {
   /* uden grafik: alle billeder findes ikke, så spillet tegner i kode */
@@ -46,6 +46,7 @@ if (!UDEN) {
 const ind = (kode) => '<script>\n' + kode.replace(/<\/script/gi, '<\\/script') + '\n</script>';
 let foerste = true;
 html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, f) => {
+  f = f.split('?')[0];   // V3.03: index.html har ?v= på filerne
   let kode = fs.readFileSync(path.join(ROOT, f), 'utf8'), ud = '';
   if (foerste) { ud += ind(pre); foerste = false; }
   ud += ind(kode);

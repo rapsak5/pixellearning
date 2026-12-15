@@ -46,10 +46,13 @@ console.log('--- materialerne (uden browser) ---');
   /* sten */
   const s = ny(); plads(s); s.plots.forEach((p, i) => { p.open = i < 12; });
   const sten = [];
-  for (let i = 0; i < 6; i++) { SIM.sow(s, i, 'kloever', T0); sten.push(SIM.harvest(s, i, T0 + HOUR).sten ? 1 : 0); }
-  check0('ved hver 3. høst dukker der sten op på marken', sten.join() === '0,0,1,0,0,1' && s.matx.sten.join() === '2,5', sten.join() + ' ' + s.matx.sten.join());
-  const r = SIM.tagSten(s, 2);
-  check0('et tryk på stenene giver 2 sten, og de er væk fra marken', r.ok && r.n === 2 && s.mat.sten === 2 && !SIM.stenPaa(s, 2) && SIM.stenPaa(s, 5));
+  for (let i = 0; i < 12; i++) { SIM.sow(s, i, 'kloever', T0); sten.push(SIM.harvest(s, i, T0 + HOUR).sten ? 1 : 0); }
+  check0('ved hver 8. høst dukker der sten op på marken (V3.03, før hver 3.)', sten.join() === '0,0,0,0,0,0,0,1,0,0,0,0' && s.matx.sten.join() === '7', sten.join() + ' ' + s.matx.sten.join());
+  const r = SIM.tagSten(s, 7);
+  check0('et tryk på stenene giver 2 sten, og de er væk fra marken', r.ok && r.n === 2 && s.mat.sten === 2 && !SIM.stenPaa(s, 7));
+  { const s2 = ny(); plads(s2); s2.plots.forEach((p, i) => { p.open = i < 12; }); SIM.matSikr(s2); s2.mat.sten = 16; let n = 0;
+    for (let k = 0; k < 3; k++) for (let i = 0; i < 12; i++) { SIM.sow(s2, i, 'kloever', T0 + k * 2 * HOUR); if (SIM.harvest(s2, i, T0 + (k * 2 + 1) * HOUR).sten) n++; }
+    check0('med 16 sten i siloen kommer der ikke flere (V3.03)', n === 0 && s2.matx.sten.length === 0, n); }
   check0('der kan ikke samles sten, hvor der ingen er', SIM.tagSten(s, 3).why === 'ingen');
   for (let k = 0; k < 40; k++) { const i = k % 12; SIM.sow(s, i, 'kloever', T0); SIM.harvest(s, i, T0 + HOUR); }
   check0('højst 6 bunker sten venter på markerne', s.matx.sten.length === KG.MAT_R.sten.max, s.matx.sten.length);
@@ -111,7 +114,7 @@ console.log('--- kapacitet kræver materialer ---');
   const s = B.fresh(T0); s.plots.forEach((p, i) => { p.open = i < 5; }); plads(s);
   let t = T0, mat = () => JSON.stringify(s.mat);
   for (let k = 0; k < 6; k++) { for (let i = 0; i < 5; i++) { SIM.sow(s, i, 'korn', t); } t += 5 * MIN; for (let i = 0; i < 5; i++) SIM.harvest(s, i, t); s.matx.sten.slice().forEach((pid) => SIM.tagSten(s, pid)); SIM.tagStamme(s, t); }
-  check0('efter en halv times hvede har man halm, sten og træ (kun faste regler)', s.mat.halm >= 10 && s.mat.sten >= 10 && s.mat.trae >= 2, mat());
+  check0('efter en halv times hvede har man halm, sten og træ (kun faste regler)', s.mat.halm >= 10 && s.mat.sten >= 2 && s.mat.trae >= 2, mat());
   check0('siloens krav på trin 3 (2 træ) kan nås inden for den første halve time', s.mat.trae >= 2);
 }
 
@@ -120,13 +123,13 @@ console.log('--- dyr i trin ---');
   check0('høns: 6 i første trin og 6 mere i andet (12 i alt)', KG.DYR.hoens.max === 12 && KG.DYR.hoens.trin.fra === 6);
   const s = ny(); s.niveau = 5; s.dyr.hoens.n = 6;
   const p = SIM.dyrPris(s, 'hoens');
-  check0('høne nr. 7 koster 1.800 mønter og 1 halm', p.moenter === 1800 && p.mat.halm === 1, JSON.stringify(p));
+  check0('høne nr. 7 koster 1.500 mønter og 1 halm (V3.03, før 1.800)', p.moenter === 1500 && p.mat.halm === 1, JSON.stringify(p));
   check0('og kræver niveau 6', SIM.dyrTrinLaast(s, 'hoens') === 6 && SIM.buyDyr(s, 'hoens').why === 'niveau');
   s.niveau = 6;
   check0('uden halm kan den ikke købes', SIM.buyDyr(s, 'hoens').why === 'raad');
   s.mat.halm = 5; const r1 = SIM.buyDyr(s, 'hoens'), p8 = SIM.dyrPris(s, 'hoens');
   check0('med halm kan den, og halmen bruges', r1.ok && s.dyr.hoens.n === 7 && s.mat.halm === 4);
-  check0('alle dyr i andet trin koster det samme (som i Hay Day)', p8.moenter === 1800);
+  check0('alle dyr i andet trin koster det samme (som i Hay Day)', p8.moenter === 1500);
   check0('første trin er uændret: høne nr. 1 koster 250', (() => { const q = ny(); return SIM.dyrPris(q, 'hoens').moenter === 250; })());
   check0('alle dyr har et andet trin', ['hoens', 'loebeaender', 'faar', 'koeer', 'grise'].every((id) => KG.DYR[id].trin && KG.DYR[id].pris.length === KG.DYR[id].max));
 }
@@ -138,9 +141,9 @@ console.log('--- naturprojekter ---');
   check0('kvasbunken kræver niveau 2', SIM.naturStart(s, 'kvasbunke', T0).why === 'niveau');
   s.niveau = 2;
   const r0 = SIM.naturStart(s, 'kvasbunke', T0);
-  check0('og 5 kvas', r0.why === 'raad' && r0.mangler.kvas === 5, JSON.stringify(r0));
+  check0('og 6 kvas (V3.03: ingen mønter)', r0.why === 'raad' && r0.mangler.kvas === 6 && !KG.NATUR.kvasbunke.pris.moenter, JSON.stringify(r0));
   s.mat.kvas = 6; const m0 = s.moenter, r = SIM.naturStart(s, 'kvasbunke', T0);
-  check0('med kvas og mønter bygges den, og det tager tid', r.ok && s.mat.kvas === 1 && s.moenter === m0 - 800 && !SIM.naturHar(s, 'kvasbunke'));
+  check0('med kvas alene bygges den, og det tager tid', r.ok && s.mat.kvas === 0 && s.moenter === m0 && !SIM.naturHar(s, 'kvasbunke'));
   SIM.tick(s, T0 + 11 * MIN);
   check0('bagefter er den færdig', SIM.naturHar(s, 'kvasbunke'));
   check0('den giver et kløverblad hver anden time, højst to venter', SIM.naturBlade(s, 'kvasbunke', T0 + 11 * MIN + 2 * HOUR) === 1 && SIM.naturBlade(s, 'kvasbunke', T0 + 30 * HOUR) === 2);
@@ -223,7 +226,7 @@ console.log('--- naturprojekter ---');
   check('vinduet for kvasbunken åbner', await G(page, "window.KG.top() && window.KG.top().name === 'natur' && k.zones().includes('natur_byg')"));
   await shot(page, 'v301c_04_kvasbunke_vindue');
   await tap(page, 'natur_byg', 600);
-  check('kvasbunken bygges: mønter og kvas er brugt', await G(page, 'st.natur.kvasbunke.doneAt > 0 && st.mat.kvas === 2'));
+  check('kvasbunken bygges: kvas er brugt', await G(page, 'st.natur.kvasbunke.doneAt > 0 && st.mat.kvas === 1'));
   await tap(page, 'natur_skynd', 600);
   check('den gøres færdig med kløverblade', await G(page, 'st.natur.kvasbunke.lvl === 1'));
   await page.evaluate(() => { const KG = window.KG; while (KG.top()) KG.close(KG.top()); }); await sleep(800);

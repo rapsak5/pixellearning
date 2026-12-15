@@ -1,6 +1,6 @@
 /* ============================================================
    KLØVERGÅRDEN · sim/plager.js  (v0.21, Kaspers ønske 5/12)
-   Plager: skadedyr og sygdomme, der kommer cirka hvert 10. minut,
+   Plager: skadedyr og sygdomme, der kommer cirka hvert 25. minut (V3.03, før 10.),
    man spiller. En plage varer 15 til 20 minutters spil. Uret tæller
    kun ned, mens man spiller. Gør man det økologiske rigtige, er
    afgrøden reddet. Gør man ingenting, giver de ramte marker, træer
@@ -24,8 +24,8 @@
   var SIM = KG.SIM = KG.SIM || {};
 
   KG.PLAGE_R = {
-    hver: 600,          // sekunders spil mellem to plager
-    hverSpred: 120,     // plus/minus
+    hver: 1500,         // sekunders spil mellem to plager (V3.03, Kasper 14/12: for hyppigt. Før 10 min, nu 25)
+    hverSpred: 300,     // plus/minus
     varer: [900, 1200], // en plage varer 15 til 20 minutters spil
     tab: 0.5,           // uden kur: halv høst (v3.01, før en tiendedel), kun den ene høst
     vaek: 60,           // en pause over 60 sek. tæller som væk: plagens ur står stille
@@ -243,6 +243,7 @@
       return ev;
     }
     if (!spiller || st.plageFra === false || KG.PLAGER_FRA || (typeof window !== 'undefined' && window.KG_PLAGER === false)) return ev;
+    if (SIM.vejrAktiv && SIM.vejrAktiv(st)) return ev;   // V3.03: ét problem ad gangen, plagen venter på vejret
     st.plageNext -= gap;
     if (st.plageNext <= 0) {
       var e = start(st, now);

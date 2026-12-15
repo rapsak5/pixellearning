@@ -6,6 +6,22 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.03 (14/12 2026 nat): dyr der går rundt, færre sten og plager, lavere priser og ting for materialer
+
+Kaspers ønsker fra telefonen kl. 22.22.
+
+* **Cache:** alle scripts i `index.html` har `?v=303`, billederne `?b=<batch>` (dybde.js) og baggrundene `?v=303`. Telefonen blandede gamle og nye filer, så kvasbunken, pindsvinet og skiltet blev tegnet i kode, selv om Geminis og ChatGPTs billeder lå på serveren. Husk at hæve `?v=` ved næste udgivelse.
+* **Husdyrene:** de tegnede husdyr fra batch 9 og jul batch 16 er tilbage (mindre realistiske end V3.02's racer). Dyrene går nu rundt i folden, står stille og græsser, vender sig efter vejen og hopper lidt, når de går (`vandre()` i gaard.js). Nye tegninger fra Gemini står i browserkøen.
+* **Sten:** ved hver 8. høst (før hver 3.), højst 2 bunker (før 6), og ingen nye, når der ligger 16 sten.
+* **Plager og vejr:** plager cirka hvert 25. minut (før 10), vejr hvert 35. (før 14), det første vejr efter 15 minutter. En plage venter, mens der er vejr.
+* **Priser:** husenes udvidelser 2, 4 og 8 gange husets pris (før 3, 8 og 20) og 2, 5 og 10 kløverblade. Siloen dobbelt pr. trin (sidste trin 11.200, før 17.500). Gårdbutikken 3.150 og 6.300 (før 4.200 og 10.500). Marker fra nr. 24: 600 mere pr. mark, højst 15.200 (før 98.500). Dyr i andet trin lidt billigere. Konsekvens (balance-robotten): den dovne har købt alt vigtigt efter cirka tre uger, før en måned.
+* **Ting for materialer, uden mønter:** kvasbunke (6 kvas), stendige (12 sten), læhegn (6 træ, 4 kvas), vandhul (10 sten, 4 træ), insekthotel (3 træ, 3 kvas), fugleskræmsel (3 halm, 1 træ), fuglebad (6 sten), bænk (4 træ), og nyt: halmballer (4 halm), brændestabel (5 træ), stenbunke (8 sten). `SIM.buy` trækker nu materialerne (før blev de ikke trukket).
+* **Fæld og grav op:** alle træer og buske kan fældes eller graves op. Et sundt træ eller en sund busk kræver to tryk og giver en fjerdedel af den sidste pris tilbage, plus træ og kvas.
+* **Drivhuset** står ude på græsset til højre for markerne (19,3; 10,8) og er lidt mindre (1,7).
+* **15/12 morgen:** det rolige græs fra før V3.02 er tilbage (`assets/bg/jord.jpg` og `jord_sne.jpg`). Geminis vilde græs var for voldsomt.
+* **Gårdhunden og gårdkatten** (15/12): mindre (0,55 mod 0,85) og ude på bart græs (`GAEST_PLADS` i gaard.js, 4 til 5 pladser pr. område). Skifter man billede, flytter de sig, når deres område er ude af syne. Kommer man tilbage til appen, sidder de et nyt sted. Tryk på dem: landmanden går hen og hilser, og de bliver glade. Har de en boble med en hånd, vil de klappes, og det giver 3 erfaring (`KG.XP.klap`), ingen mønter eller kløverblade. Når ræven er der, står hunden vagt ved hønsene, og når der er rotter, sidder katten ved laden. `KG.GAEST_ALLE = true` viser alle pladserne.
+* Test: `tools/test_v303.cjs` (27 tjek). Rettet: test_sim, test_v301_materialer, test_v301_samling, test_v036 og versionstjek.
+
 ## V3.02 (14/12 2026 aften): al grafik fra Gemini og ChatGPT, racerne, spinderiet og Søen
 
 Kaspers ønske 14/12: alle billeder og små navigationsfiler skal være lavet med Gemini eller ChatGPT, ikke af Claude.

@@ -290,12 +290,16 @@ console.log('--- julekalender ---');
 console.log('--- pynt ---');
 {
   const s = done(T0); s.moenter = 5000; const xp0 = s.xp;
-  const r = SIM.buy(s, 'skraemsel');
-  check('pynt købes for mønter og giver erfaring', r.ok && SIM.has(s, 'skraemsel') && s.moenter === 5000 - KG.ITEM.skraemsel.pris.moenter && s.xp === xp0 + KG.XP.pynt);
-  check('pynt kan kun købes én gang', SIM.buy(s, 'skraemsel').why === 'ejer');
+  const r = SIM.buy(s, 'krukker');
+  check('pynt købes for mønter og giver erfaring', r.ok && SIM.has(s, 'krukker') && s.moenter === 5000 - KG.ITEM.krukker.pris.moenter && s.xp === xp0 + KG.XP.pynt);
+  check('pynt kan kun købes én gang', SIM.buy(s, 'krukker').why === 'ejer');
+  /* V3.03: pynt, der kun koster materialer fra gården */
+  { const s3 = done(T0); s3.moenter = 0; SIM.matSikr(s3); s3.mat.halm = 4; const r3 = SIM.buy(s3, 'halmballer');
+    check('halmballer købes for halm alene og koster ingen mønter (V3.03)', r3.ok && s3.mat.halm === 0 && s3.moenter === 0, JSON.stringify(r3));
+    check('fugleskræmsel, fuglebad, bænk og insekthotel koster kun materialer (V3.03)', ['skraemsel', 'fuglebad', 'baenk', 'hotel'].every((id) => !KG.ITEM[id].pris.moenter && !KG.ITEM[id].pris.blade && KG.ITEM[id].pris.mat)); }
   /* v0.29: pynt for kløverblade. En farve maler stuehuset eller laden, resten står på en plads (sted) eller en plads på skærmen (skaerm) */
-  check('hver ting i pynten har et område og en plads, eller er en farve', KG.PYNT.length >= 5 && KG.PYNT.every((i) => (i.farve ? ['hus', 'lade'].includes(i.farve.del) : (KG.AREA[i.omraade] || i.omraade === 'gaarden') && ((i.sted || i.skaerm || []).length === 2)) && (i.pris.moenter > 0 || i.pris.blade > 0)), KG.PYNT.filter((i) => !(i.farve || ((KG.AREA[i.omraade] || i.omraade === 'gaarden') && (i.sted || i.skaerm)))).map((i) => i.id).join(','));
-  check('den gamle pynt koster stadig mønter, den nye kløverblade (v0.29)', ['krukker', 'skraemsel', 'fuglebad', 'baenk', 'juletrae'].every((id) => KG.ITEM[id].pris.moenter > 0 && !KG.ITEM[id].pris.blade) && KG.PYNT.filter((i) => !['krukker', 'skraemsel', 'fuglebad', 'baenk', 'juletrae'].includes(i.id)).every((i) => i.pris.blade > 0 && !i.pris.moenter));
+  check('hver ting i pynten har et område og en plads, eller er en farve', KG.PYNT.length >= 5 && KG.PYNT.every((i) => (i.farve ? ['hus', 'lade'].includes(i.farve.del) : (KG.AREA[i.omraade] || i.omraade === 'gaarden') && ((i.sted || i.skaerm || []).length === 2)) && (i.pris.moenter > 0 || i.pris.blade > 0 || !!i.pris.mat)), KG.PYNT.filter((i) => !(i.farve || ((KG.AREA[i.omraade] || i.omraade === 'gaarden') && (i.sted || i.skaerm)))).map((i) => i.id).join(','));
+  check('krukker og juletræ koster mønter, pynten fra v0.29 kløverblade, og pynten fra V3.03 kun materialer', ['krukker', 'juletrae'].every((id) => KG.ITEM[id].pris.moenter > 0 && !KG.ITEM[id].pris.blade) && KG.PYNT.filter((i) => !['krukker', 'skraemsel', 'fuglebad', 'baenk', 'juletrae'].includes(i.id) && !i.pris.mat).every((i) => i.pris.blade > 0 && !i.pris.moenter));
   const b0 = s.xp; SIM.buy(s, 'kompost');
   check('ting, der ikke er pynt, giver ingen ekstra erfaring', s.xp === b0);
 }

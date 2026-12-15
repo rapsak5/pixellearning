@@ -13,7 +13,7 @@ const nuOp = KG.BYG.mosteri.opskrift[0].tid, nuMel = KG.BYG.moelle.opskrift[0].t
 
 const ren = KG.BYG.mosteri.lvl[0].pris.moenter, udv = KG.BYG.mosteri.lvl[1].pris.moenter;
 check('renovering 20 % billigere (mosteri 2.000 til 1.600)', ren === 1600, ren);
-check('udvidelse 30 % billigere (mosteri 6.000 til 4.200)', udv === 4200, udv);
+check('udvidelse 30 % billigere (mosteri 4.000 til 2.800 efter V3.03, før 6.000 til 4.200)', udv === 2800, udv);
 check('kløverbladene er de samme', KG.BYG.mosteri.lvl[1].pris.blade === foer.mosteri[1].b);
 check('siloens trin er 30 % billigere (800 til 550)', KG.BYG.silo.lvl[1].pris.moenter === 550, KG.BYG.silo.lvl[1].pris.moenter);
 check('fuglekasser 20 % billigere', KG.BYG.fuglekasser.lvl[0].pris.moenter === 250, KG.BYG.fuglekasser.lvl[0].pris.moenter);

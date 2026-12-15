@@ -1,6 +1,6 @@
 /* ============================================================
    KLØVERGÅRDEN · data/shop.js
-   Butikken. Alt koster mønter eller kløverblade. Intet koster kroner.
+   Butikken. Alt koster mønter, kløverblade eller materialer fra gården (V3.03). Intet koster kroner.
    Kunstgødning og sprøjtemidler findes ikke.
      type 'ting'   stilles på gården og har en virkning
      type 'outfit' kan vælges i figurbyggeren (KG.PARTS ... shop:id)
@@ -14,7 +14,8 @@
       tekst: 'Planterester bliver til ny jord.', siger: 'Kompostbunke. Planterester bliver til ny jord. Den løfter en træt mark.' },
     { id: 'bistade',  type: 'ting',   navn: 'Bistade', pris: { moenter: 900, blade: 3 }, art: { name: 'beehive', params: {} },
       tekst: 'Fuld høst af æbler og jordbær, og honning.', siger: 'Bistade. Bierne bestøver æbletræerne og jordbærrene, så du får fuld høst. Med biavlerdragten kan du tage honningen.' },
-    { id: 'hotel',    type: 'ting',   navn: 'Insekthotel', pris: { moenter: 800 }, art: { name: 'insect_hotel', params: {} },
+    { id: 'hotel',    type: 'ting',   navn: 'Insekthotel', pris: { mat: { trae: 3, kvas: 3 } },   // V3.03: før 800 mønter
+      art: { name: 'insect_hotel', params: {} },
       tekst: 'Bor i Skovkanten. Giver kløverblade.', siger: 'Insekthotel. Vilde bier og biller flytter ind i Skovkanten. Det giver kløverblade.' },
     { id: 'regnsky',  type: 'power',  navn: 'Regnsky', pris: { blade: 30 }, art: { name: 'item', params: { kind: 'regnsky' } },
       tekst: 'Alt i et område bliver klar med det samme.', siger: 'Regnsky. Alt, der vokser i et område, bliver klar med det samme.' },
@@ -35,12 +36,19 @@
     /* v0.29 (Kaspers ønske 12/12): blomsterkrukkerne ("blomsterbordet") stod oven på møllen. Nu står de meget mindre oppe i hjørnet til venstre for markerne */
     { id: 'krukker', type: 'pynt', navn: 'Blomsterkrukker', kort: 'Krukker', omraade: 'marken', sted: [-1.3, -1.6], k: 0.55, pris: { moenter: 300 }, art: { name: 'pynt', params: { kind: 'krukker' } },
       tekst: 'Blomster ved marken. Bier og sommerfugle kigger forbi.', siger: 'Blomsterkrukker. Bier og sommerfugle kigger forbi.' },
-    { id: 'skraemsel', type: 'pynt', navn: 'Fugleskræmsel', omraade: 'marken', sted: [8.6, -1.5], pris: { moenter: 600 }, art: { name: 'pynt', params: { kind: 'skraemsel' } },
+    { id: 'skraemsel', type: 'pynt', navn: 'Fugleskræmsel', omraade: 'marken', sted: [8.6, -1.5], pris: { mat: { halm: 3, trae: 1 } }, art: { name: 'pynt', params: { kind: 'skraemsel' } },
       tekst: 'Står vagt ved marken, så fuglene lader frøene være.', siger: 'Fugleskræmsel. Den står vagt, så fuglene lader frøene være.' },
-    { id: 'fuglebad', type: 'pynt', navn: 'Fuglebad', omraade: 'frugthaven', sted: [-1.2, 5.6], pris: { moenter: 900 }, art: { name: 'pynt', params: { kind: 'fuglebad' } },
+    { id: 'fuglebad', type: 'pynt', navn: 'Fuglebad', omraade: 'frugthaven', sted: [-1.2, 5.6], pris: { mat: { sten: 6 } }, art: { name: 'pynt', params: { kind: 'fuglebad' } },
       tekst: 'Fuglene drikker og bader. Mange fugle spiser larver.', siger: 'Fuglebad. Fuglene drikker og bader her. Mange fugle spiser larver.' },
-    { id: 'baenk', type: 'pynt', navn: 'Bænk', omraade: 'skovkanten', sted: [10.6, 9.4], pris: { moenter: 1200 }, art: { name: 'pynt', params: { kind: 'baenk' } },
+    { id: 'baenk', type: 'pynt', navn: 'Bænk', omraade: 'skovkanten', sted: [10.6, 9.4], pris: { mat: { trae: 4 } }, art: { name: 'pynt', params: { kind: 'baenk' } },
       tekst: 'Sæt dig og lyt til fuglene i skovkanten.', siger: 'Bænk. Sæt dig og lyt til fuglene.' },
+    /* V3.03 (Kaspers ønske 14/12): pynt, der kun koster halm, træ og sten fra gården. Fugleskræmslet, fuglebadet og bænken koster nu også kun materialer */
+    { id: 'halmballer', type: 'pynt', navn: 'Halmballer', omraade: 'marken', sted: [11.6, -1.9], k: 0.8, pris: { mat: { halm: 4 } }, art: { name: 'pynt', params: { kind: 'halmballer' } },
+      tekst: 'Store halmballer ved marken. Musene bor i dem, og tårnfalken holder øje.', siger: 'Halmballer. Halmen fra kornet er rullet sammen. Mus bor i dem, og tårnfalken holder øje.' },
+    { id: 'braende', type: 'pynt', navn: 'Brændestabel', omraade: 'skovkanten', sted: [-0.3, 8.6], k: 0.8, pris: { mat: { trae: 5 } }, art: { name: 'pynt', params: { kind: 'braende' } },
+      tekst: 'Brænde til vinteren. Biller og edderkopper bor mellem stykkerne.', siger: 'Brændestabel. Brænde til vinteren. Biller og edderkopper bor mellem stykkerne.' },
+    { id: 'stenbunke', type: 'pynt', navn: 'Stenbunke', omraade: 'frugthaven', sted: [9.4, 6.8], k: 0.8, pris: { mat: { sten: 8 } }, art: { name: 'pynt', params: { kind: 'stenbunke' } },
+      tekst: 'En bunke sten i solen. Firben og biller varmer sig her.', siger: 'Stenbunke. Firben og biller varmer sig på stenene i solen.' },
     { id: 'juletrae', type: 'pynt', jul: true, navn: 'Juletræ', omraade: 'marken', sted: [-2.3, 2.9], pris: { moenter: 800 }, art: { name: 'pine', params: { lights: true, seed: 3 } },
       tekst: 'Et juletræ med lys. Står på gården i december.', siger: 'Juletræ med lys. Det står på gården i december.' },
     /* pynt for kløverblade (v0.29, Kaspers afgørelse 12/12). Kun for udseendets skyld. Ingen rigtige penge.

@@ -20,12 +20,13 @@
       id: 'silo', navn: 'Silo', bestemt: 'Siloen', type: 'silo', sted: 'gaarden', niveau: 1, start: 1,
       lvl: [
         { plads: 60 },
+        /* V3.03 (Kasper 14/12: for dyrt): hvert trin koster det dobbelte af det forrige (før 2.500, 6.000, 12.000 og 25.000) */
         { plads: 120, pris: { moenter: 800 }, tid: 600 },
-        { plads: 240, pris: { moenter: 2500 }, tid: 30 * 60 },
-        { plads: 400, pris: { moenter: 6000, blade: 2 }, tid: 2 * H },
+        { plads: 240, pris: { moenter: 2000 }, tid: 30 * 60 },
+        { plads: 400, pris: { moenter: 4000, blade: 2 }, tid: 2 * H },
         /* v0.29: plads til alle de forædlede varer (Kaspers ønske 12/12) */
-        { plads: 600, pris: { moenter: 12000, blade: 4 }, tid: 4 * H },
-        { plads: 900, pris: { moenter: 25000, blade: 8 }, tid: 8 * H }
+        { plads: 600, pris: { moenter: 8000, blade: 3 }, tid: 4 * H },
+        { plads: 900, pris: { moenter: 16000, blade: 5 }, tid: 8 * H }
       ],
       siger: 'Siloen. Her ligger det, du gemmer: foder til dyrene og varer til husene.'
     },
@@ -126,8 +127,8 @@
       /* v0.36 (Kaspers ønske 13/12): 5 hylder fra start, derefter 7 og 9 (vinduet har plads til 9) */
       lvl: [
         { pris: { moenter: 2000 }, tid: H, hylder: 5 },
-        { pris: { moenter: 6000, blade: 3 }, tid: 3 * H, hylder: 7 },
-        { pris: { moenter: 15000, blade: 6 }, tid: 6 * H, hylder: 9 }
+        { pris: { moenter: 4500, blade: 2 }, tid: 3 * H, hylder: 7 },     // V3.03: før 6.000 og 15.000
+        { pris: { moenter: 9000, blade: 4 }, tid: 6 * H, hylder: 9 }
       ],
       siger: 'Gårdbutikken. Stil varer på hylderne. Kunderne køber dem lidt efter lidt og betaler godt. Hent pengene i kassen.',
       slidt: 'Den gamle gårdbutik står tom. Renovér den, så kan du sælge brød, bacon, syltetøj og ost til folk, der kører forbi.'
@@ -135,7 +136,8 @@
   };
   /* v0.29 (Kaspers ønske 12/12): husene kan udvides, så de laver flere ting på samme tid. Hvert trin giver én plads mere
      og koster meget mere end det forrige. Spillet skal kunne vare i måneder */
-  KG.UDVID = [{ x: 3, blade: 3, tid: 3 * H }, { x: 8, blade: 8, tid: 8 * H }, { x: 20, blade: 15, tid: 16 * H }];
+  /* V3.03 (Kasper 14/12: udvidelserne var uforholdsmæssigt dyre): 2, 4 og 8 gange husets pris (før 3, 8 og 20) og færre kløverblade */
+  KG.UDVID = [{ x: 2, blade: 2, tid: 3 * H }, { x: 4, blade: 5, tid: 8 * H }, { x: 8, blade: 10, tid: 16 * H }];
   ['moelle', 'mosteri', 'bageri', 'drivhus', 'mejeri', 'syltehus', 'spinderi'].forEach(function (id) {
     var B = KG.BYG[id], p = B.lvl[0].pris.moenter;
     KG.UDVID.forEach(function (u) { B.lvl.push({ pris: { moenter: Math.round(p * u.x / 100) * 100, blade: u.blade }, tid: u.tid, udvid: true }); });

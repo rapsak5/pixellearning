@@ -380,12 +380,12 @@
   G.faeld = (slot) => {
     const st = KG.st, r = SIM.faeld(st, slot); if (!r.ok) return r;
     const c = treePt(slot); KG.sfx.tap(); FX.pop(c[0], c[1] - 40, '#e6c27a'); G.farmer.hop = 1;
-    KG.say('Træet er fældet. Nu kan du plante et nyt.'); KG.save(); return r;
+    KG.say('Træet er fældet. Nu kan du plante et nyt.'); if (r.moenter) { FX.fly('coin', c[0], c[1] - 80, 3, r.moenter); FX.text(c[0] + 90, c[1] - 110, '+' + KG.fmt(r.moenter), { icon: 'coin', fill: '#ffe27a', size: 44 }); } KG.save(); return r;
   };
   G.fjernBusk = (slot) => {
     const st = KG.st, r = SIM.fjernBusk(st, slot); if (!r.ok) return r;
     const c = buskPt(slot); KG.sfx.tap(); FX.pop(c[0], c[1] - 30, '#e6c27a'); G.farmer.hop = 1;
-    KG.say('Busken er gravet op. Nu kan du plante en ny.'); KG.save(); return r;
+    KG.say('Busken er gravet op. Nu kan du plante en ny.'); if (r.moenter) { FX.fly('coin', c[0], c[1] - 60, 3, r.moenter); FX.text(c[0] + 90, c[1] - 90, '+' + KG.fmt(r.moenter), { icon: 'coin', fill: '#ffe27a', size: 44 }); } KG.save(); return r;
   };
 
   /* bærbuske */
@@ -642,7 +642,7 @@
     if (KG.XMAS && !tut()) nisseItem(items, t);
     raevItems(items, 'marken', t);
     if (KG.NATUR_UI) KG.NATUR_UI.items(items, 'marken', t);   // V3.01: naturprojekter og sten
-    farmerItem(items, t);
+    gaestItems(items, t); farmerItem(items, t);
     R.scene(ctx, items);
     /* insektnet over kålen */
     if (SIM.bygLvl(st, 'insektnet', now)) F.plots.forEach((d) => {
@@ -745,7 +745,7 @@
     if (open) { pyntItems(items, 'frugthaven', snow); bygItems(items, 'frugthaven', t); midlerItems(items, 'frugthaven'); }
     else if (open && SIM.treeSorts(st) >= 2) R.flyers(items, 'bee', 1, O.bistade[0], O.bistade[1], 2.4, t, 3);
     if (open && KG.NATUR_UI) KG.NATUR_UI.items(items, 'frugthaven', t);   // V3.01
-    if (open) farmerItem(items, t);
+    if (open) gaestItems(items, t); farmerItem(items, t);
     R.scene(ctx, items);
     if (!live) return;
     if (!open) { lockOverlay(ctx, 'frugthaven'); return; }
@@ -985,6 +985,84 @@
   G.raevPos = raevPos;
   /* hunden: står vagt ved hønsene. Løber efter ræven, når den vender om */
   const HUNDVAGT = [4.1, 1.4];
+  /* ---------- V3.03 (Kaspers ønsker 15/12): gårdhunden og gårdkatten ----------
+     De er mindre end før og sidder ude på græsset, ikke i foldene. Når man skifter billede, flytter de sig et andet sted hen,
+     mens man ikke kigger. Når man kommer tilbage til appen, sidder de et nyt sted.
+     Tryk på dem: landmanden går hen og hilser. Har de en lille boble med en hånd, vil de klappes, og det giver lidt erfaring (ingen mønter, ingen kløverblade).
+     Når ræven er der, står hunden vagt ved hønsene. Når der er rotter, sidder katten ved laden. */
+  const GAEST_K = 0.55;
+  const GAEST_PLADS = G.GAEST_PLADS = {   // set i skærmbilleder: bart græs uden for folde, marker og huse
+    marken: [[-2.6, 12.0], [14.6, 8.0], [4.4, -2.6], [14.2, 12.4]],
+    frugthaven: [[10.0, 2.8], [-1.6, 0.2], [5.6, 8.4], [-1.0, 4.2]],
+    skovkanten: [[10.8, 0.4], [4.2, -1.2], [-0.6, 1.6], [7.4, 10.4], [5.5, -2.0]],
+    gaarden: [{ s: [0.36, 790] }, { s: [0.74, 660] }, [1, 3], [3, 4.5]]
+  };
+  const GAEST = G.GAEST = {};
+  const gaestHar = (id) => SIM.has(KG.st, id);
+  const hundVagt = (st) => SIM.has(st, 'hund') && !!SIM.raevAktiv(st) && !(G.raevFlugt && G.raevFlugt.hund && KG.time - G.raevFlugt.t0 < G.raevFlugt.dur);
+  const katVagt = (st) => { const pl = SIM.has(st, 'kat') && SIM.plageAktiv(st); return !!(pl && pl.id === 'rotter'); };
+  const gaestVaek = (id) => id === 'hund' ? (SIM.raevAktiv(KG.st) || (G.raevFlugt && G.raevFlugt.hund && KG.time - G.raevFlugt.t0 < G.raevFlugt.dur)) : katVagt(KG.st);
+  const aabneOmr = () => LIST.filter((o) => o === 'gaarden' || KG.st.omraader[o]);
+  /* en ny plads, gerne i et område man ikke kan se lige nu */
+  function gaestFlyt(id, skjult) {
+    const omr = aabneOmr().filter((o) => !skjult || skjult.indexOf(o) >= 0); if (!omr.length) return false;
+    const gl = GAEST[id], andet = GAEST[id === 'hund' ? 'kat' : 'hund'];
+    let o, i, n = 0;
+    do { o = omr[Math.floor(Math.random() * omr.length)]; i = Math.floor(Math.random() * GAEST_PLADS[o].length); n++; }
+    while (n < 30 && ((gl && gl.omr === o && gl.i === i) || (andet && andet.omr === o && andet.i === i)));
+    GAEST[id] = { omr: o, i, flip: Math.random() < 0.5, vil: Math.random() < 0.5, hop: 0, glad: -9, hilsen: 0 };
+    return true;
+  }
+  /* når man skifter billede: de flytter sig, så snart deres område er ude af syne */
+  G.gaestSkift = () => { for (const id of ['hund', 'kat']) if (GAEST[id]) GAEST[id].flyt = true; };
+  /* tilbage i appen: et nyt sted med det samme */
+  G.gaestNyt = () => { if (!KG.st) return; gaestFlyt('hund'); gaestFlyt('kat'); };
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (!document.hidden) G.gaestNyt(); });
+  const gaestGrid = (g) => { const p = GAEST_PLADS[g.omr][g.i]; return p.s ? atScreen(p.s[0], p.s[1]) : p; };
+  function gaestTick(dt) {
+    if (!KG.st) return;
+    const vis = visible().map((i) => LIST[i]);
+    for (const id of ['hund', 'kat']) {
+      if (!gaestHar(id)) continue;
+      let g = GAEST[id]; if (!g || aabneOmr().indexOf(g.omr) < 0) { gaestFlyt(id); g = GAEST[id]; if (!g) continue; }
+      if (g.flyt && vis.indexOf(g.omr) < 0 && !g.hilsen) { const skjult = aabneOmr().filter((o) => vis.indexOf(o) < 0); if (gaestFlyt(id, skjult)) g = GAEST[id]; }
+      g.hop = Math.max(0, g.hop - dt * 2.2);
+      /* landmanden er nået hen til dyret (eller det har taget for lang tid): hilsen */
+      if (g.hilsen) {
+        setIso(g.omr); const p = gaestGrid(g), f = G.farmer;
+        if ((f.area === g.omr && Math.hypot(f.gx - p[0], f.gy - p[1]) < 1.2) || KG.time - g.hilsen > 2.6) {
+          g.hilsen = 0; g.hop = 1; g.glad = KG.time; const c = ISO.iso(p[0], p[1]);
+          if (KG.sfx.blad) KG.sfx.blad(); FX.pop(c[0], c[1] - 70, '#ffb3c6');
+          if (g.vil) {
+            g.vil = false; const st = KG.st, x = KG.XP.klap || 3; SIM.addXP(st, x);
+            FX.text(c[0] + 60, c[1] - 120, '+' + x, { icon: 'star', fill: '#ffe27a', size: 44 });
+            KG.say(id === 'hund' ? 'Du klapper gårdhunden. Den logrer med halen.' : 'Du kæler for gårdkatten. Den spinder.'); KG.save();
+          } else KG.say(id === 'hund' ? 'Hej, hund! Vov!' : 'Hej, kat! Miav.');
+        }
+      }
+    }
+  }
+  G.gaestTick = gaestTick;
+  function gaestItems(items, t) {
+    const omr = G.isoArea;
+    if (KG.GAEST_ALLE) { GAEST_PLADS[omr].forEach((q, i) => { const p = q.s ? atScreen(q.s[0], q.s[1]) : q; items.push({ n: i % 2 ? 'kat' : 'hund', p: {}, gx: p[0], gy: p[1], k: GAEST_K }); }); return; }   // til at se alle pladserne
+    for (const id of ['hund', 'kat']) {
+      const g = GAEST[id]; if (!g || g.omr !== omr || !gaestHar(id) || gaestVaek(id)) continue;
+      const p = gaestGrid(g), glad = KG.time - g.glad < 1.6;
+      items.push({ n: id, p: { nisse: KG.XMAS, flip: g.flip, goer: id === 'hund' && glad && Math.sin(t * 12) > 0 }, gx: p[0], gy: p[1], k: GAEST_K, z: Math.sin(g.hop * Math.PI) * 10 });
+    }
+  }
+  function gaestZ(ctx, t, omr) {
+    for (const id of ['hund', 'kat']) {
+      const g = GAEST[id]; if (!g || g.omr !== omr || !gaestHar(id) || gaestVaek(id)) continue;
+      setIso(omr); const p = gaestGrid(g), c = ISO.iso(p[0], p[1]);
+      if (g.vil && !g.hilsen) small(ctx, c[0] + 34, c[1] - 120 + Math.sin(t * 3 + (id === 'kat' ? 1 : 0)) * 5, 0.5, () => ui.ready(ctx, 0, 0, null, { icon: 'hand' }));
+      if (KG.time - g.glad < 1.4) { const a = KG.time - g.glad; ctx.save(); ctx.globalAlpha = Math.max(0, 1 - a / 1.4); ui.text(ctx, c[0] + Math.sin(a * 6) * 12, c[1] - 110 - a * 60, '\u2665', 44, { fill: '#ff6f91', weight: 700 }); ctx.restore(); }
+      KG.Z(c[0] - 60, c[1] - 120, 120, 130, () => {
+        KG.sfx.tap(); setIso(omr); const q = gaestGrid(g); walkTo(q[0] + 0.8, q[1] + 0.6); G.farmer.hop = 1; g.hilsen = KG.time;
+      }, 'gaest_' + id);
+    }
+  }
   function raevItems(items, omr, t) {
     const st = KG.st, r = SIM.raevAktiv(st), F = G.raevFlugt;
     if (r && raevVej(r.maal).omr === omr) {
@@ -996,7 +1074,7 @@
       const v = raevVej(F.maal), f = Math.min(1, (KG.time - F.t0) / F.dur), e = f * f, a = F.fra || v.til;
       const x = a[0] + (v.fra[0] - 1.5 - a[0]) * e, y = a[1] + (v.fra[1] + 0.5 - a[1]) * e, ret = (v.fra[0] - a[0]) - (v.fra[1] - a[1]) > 0;
       if (f < 1) items.push({ n: 'raev', p: { loeb: true, flip: ret }, gx: x, gy: y, k: 1.2 });
-      if (F.hund && f < 1) { const lag = Math.max(0, e - 0.12); items.push({ n: 'hund', p: { goer: Math.sin(t * 14) > 0, loeb: true, flip: ret }, gx: a[0] + 0.6 + (v.fra[0] - 1.5 - a[0]) * lag, gy: a[1] + 0.6 + (v.fra[1] + 0.5 - a[1]) * lag, k: 0.85 }); }
+      if (F.hund && f < 1) { const lag = Math.max(0, e - 0.12); items.push({ n: 'hund', p: { goer: Math.sin(t * 14) > 0, loeb: true, flip: ret }, gx: a[0] + 0.6 + (v.fra[0] - 1.5 - a[0]) * lag, gy: a[1] + 0.6 + (v.fra[1] + 0.5 - a[1]) * lag, k: GAEST_K }); }
       if (F.bytte && f < 1) items.push({ n: F.maal === 'loebeaender' ? 'loebeand' : 'hen', p: { flip: ret, col: 'hvid' }, gx: x + 0.15, gy: y - 0.2, k: 0.7 });
     }
   }
@@ -1138,6 +1216,17 @@
     hegn(items, w.w, 'x', w.gx, w.gy, -0.2, snow); hegn(items, w.d, 'y', w.gx, w.gy, -0.2, snow);
     hegn(items, w.w, 'x', w.gx, w.gy + w.d, 0.3, snow); hegn(items, w.d, 'y', w.gx + w.w, w.gy, 0.3, snow);
   }
+  /* V3.03: en tilfældig, men fast vej rundt i en fold. Dyret står stille lidt over halvdelen af tiden og går så videre til næste punkt.
+     fri: [gx, gy, r] et sted i folden (hytten), som dyret ikke går hen */
+  function vandre(fold, i, t, fart, mx, my, fri) {
+    const P = 10 / fart, tt = t + i * 3.7, k = Math.floor(tt / P), f = tt / P - k;
+    const pt = (n) => { for (let forsoeg = 0; forsoeg < 6; forsoeg++) { const a = Math.sin((n + forsoeg * 17.3) * 12.9898 + i * 78.233) * 43758.5453, b = Math.sin((n + forsoeg * 17.3) * 39.346 + i * 11.135) * 24634.6345;
+      const x = mx + (a - Math.floor(a)) * Math.max(0.01, fold.w - 2 * mx), y = my + (b - Math.floor(b)) * Math.max(0.01, fold.d - 2 * my);
+      if (!fri || Math.hypot(x - fri[0], y - fri[1]) > fri[2]) return [fold.gx + x, fold.gy + y]; } return [fold.gx + fold.w / 2, fold.gy + fold.d * 0.65]; };
+    const A = pt(k), B = pt(k + 1), g = f < 0.55 ? 0 : (f - 0.55) / 0.45, s = g * g * (3 - 2 * g), gaar = g > 0.02 && g < 0.98;
+    const sdx = (B[0] - A[0]) - (B[1] - A[1]);
+    return { x: A[0] + (B[0] - A[0]) * s, y: A[1] + (B[1] - A[1]) * s, flip: sdx < 0, z: gaar ? Math.abs(Math.sin(t * 8 + i)) * 3 : 0, sy: gaar ? 1 : 1 + Math.sin(t * 2.2 + i) * 0.015 };
+  }
   function drawSkovkanten(ctx, t, live) {
     setIso('skovkanten');
     const st = KG.st, now = KG.now(), W = KG.WOODS, items = [], snow = KG.SNE, open = !!st.omraader.skovkanten;
@@ -1150,12 +1239,14 @@
     [['grise', 'gris'], ['faar', 'faar']].forEach(([id, kind]) => { if (dyrSynlig(id) && KG.DYBDE && KG.DYBDE.aktiv('shelter', { kind })) items.push({ n: 'shelter', p: { kind }, gx: W[id].gx + W[id].w * 0.72, gy: W[id].gy + 0.55, k: 1 }); });
     /* V3.01 (del C): dyr i trin. Op til 6 køer (3 pr. række) og 5 grise (to rækker) */
     const nh = st.dyr.hoens.n, nk = st.dyr.koeer.n, hue = KG.XMAS;
-    if (!SIM.raevGemt(st, 'hoens', now)) for (let i = 0; i < nh; i++) { const a = t * 0.3 + i * 1.7, x = W.hoens.gx + 2.1 + Math.cos(a) * 0.8 + (i % 3 - 1) * 0.45, y = W.hoens.gy + 2.1 + Math.sin(a * 1.3) * 0.6 + (i % 2) * 0.35; items.push({ n: 'hen', p: { flip: Math.sin(a) > 0, col: ['brun', 'hvid', 'sort'][i % 3], nisse: hue }, gx: x, gy: y }); }
-    for (let i = 0; i < nk; i++) { const pr = nk > 4 ? 3 : 2, x = W.koeer.gx + (pr === 3 ? 0.9 : 1.1) + (i % pr) * (pr === 3 ? 1.65 : 2.1) + Math.sin(t * 0.15 + i) * 0.25, y = W.koeer.gy + 1.2 + Math.floor(i / pr) * 1.9; items.push({ n: 'cow', p: { flip: i % 2 === 1, seed: i + 1, col: i === 2 ? 'brun' : 'sort', nisse: hue }, gx: x, gy: y, k: 1.15 }); }
+    /* V3.03 (Kaspers ønske 14/12): dyrene går stille rundt i folden, står og græsser ind imellem, vender sig efter vejen og hopper lidt, når de går */
+    const dyrItem = (n, fold, i, fart, mx, my, p, k, fri) => { const v = vandre(fold, i, t, fart, mx, my, fri); items.push({ n, p: Object.assign({ flip: v.flip }, p), gx: v.x, gy: v.y, z: v.z, k, sy: v.sy }); };
+    if (!SIM.raevGemt(st, 'hoens', now)) for (let i = 0; i < nh; i++) dyrItem('hen', W.hoens, i, 1.6, 0.45, 0.45, { col: ['brun', 'hvid', 'sort'][i % 3], nisse: hue }, 1.15, [W.hoens.hus[0], W.hoens.hus[1], 1.0]);
+    for (let i = 0; i < nk; i++) dyrItem('cow', W.koeer, i, 0.7, 1.0, 0.9, { seed: i + 1, col: i === 2 ? 'brun' : 'sort', nisse: hue }, 1);
     /* fårene: klippede lige efter fodring, ulden vokser igen */
     { const v = SIM.flokView(st, 'faar', now), klip = v.state === 'spiser' && v.frac < 0.5;
-      for (let i = 0; i < st.dyr.faar.n; i++) { const x = W.faar.gx + 0.8 + (i % 2) * 1.8 + Math.sin(t * 0.12 + i * 2) * 0.2, y = W.faar.gy + 0.8 + Math.floor(i / 2) * 1.1; items.push({ n: 'faar', p: { flip: i % 2 === 0, klippet: klip, nisse: hue }, gx: x, gy: y, k: 1.0 }); } }
-    for (let i = 0; i < st.dyr.grise.n; i++) { const x = W.grise.gx + 0.7 + (i % 3) * 0.8 + Math.sin(t * 0.2 + i) * 0.15, y = W.grise.gy + 1.0 + (i % 2) * 0.6 + Math.floor(i / 3) * 1.2; items.push({ n: 'gris', p: { flip: i % 2 === 1, mudder: i % 2 === 0, nisse: hue }, gx: x, gy: y, k: 0.95 }); }
+      for (let i = 0; i < st.dyr.faar.n; i++) dyrItem('faar', W.faar, i, 0.9, 0.7, 0.7, { klippet: klip, nisse: hue }, 1.0, [W.faar.w * 0.72, 0.55, 1.0]); }
+    for (let i = 0; i < st.dyr.grise.n; i++) dyrItem('gris', W.grise, i, 1.0, 0.6, 0.6, { mudder: i % 2 === 0, nisse: hue }, 0.95, [W.grise.w * 0.72, 0.55, 1.0]);
     bygItems(items, 'skovkanten', t);
     midlerItems(items, 'skovkanten');
     items.push({ n: 'log', p: {}, gx: W.ved[0], gy: W.ved[1], k: 1.2 }, { n: 'mushroom', p: {}, gx: W.ved[0] + 0.8, gy: W.ved[1] + 0.4 }, { n: 'birdhouse', p: {}, gx: -0.6, gy: 0.6 });
@@ -1165,13 +1256,13 @@
     if (SIM.has(st, 'hotel')) items.push({ n: 'insect_hotel', p: {}, gx: W.hotel[0], gy: W.hotel[1] });
     if (st.omraader.skovkanten) pyntItems(items, 'skovkanten', snow);
     /* v0.29: gårdhunden står vagt ved hønsene (ikke mens den løber efter ræven) */
-    if (SIM.has(st, 'hund') && !(G.raevFlugt && G.raevFlugt.hund && KG.time - G.raevFlugt.t0 < G.raevFlugt.dur)) items.push({ n: 'hund', p: { nisse: KG.XMAS, goer: !!SIM.raevAktiv(st) && Math.sin(t * 12) > 0 }, gx: HUNDVAGT[0], gy: HUNDVAGT[1], k: 0.85 });
+    if (hundVagt(st)) items.push({ n: 'hund', p: { nisse: KG.XMAS, goer: Math.sin(t * 12) > 0 }, gx: HUNDVAGT[0], gy: HUNDVAGT[1], k: GAEST_K });   // V3.03: kun når ræven er der. Ellers går hunden rundt (gaestItems)
     raevItems(items, 'skovkanten', t);
     if (KG.NATUR_UI) KG.NATUR_UI.items(items, 'skovkanten', t);   // V3.01
-    if (open) { R.flyers(items, 'butterfly', 2, 3.5, 6, 2.4, t, 5); farmerItem(items, t); }
+    if (open) { R.flyers(items, 'butterfly', 2, 3.5, 6, 2.4, t, 5); gaestItems(items, t); farmerItem(items, t); }
     R.scene(ctx, items);
     if (!live) return;
-    if (SIM.has(st, 'hund')) { const c = ISO.iso(HUNDVAGT[0], HUNDVAGT[1]); KG.Z(c[0] - 50, c[1] - 80, 100, 90, () => { KG.sfx.tap(); KG.say('Gårdhunden. Den står vagt ved hønsene og jager ræven væk.'); }, 'gaardhund'); }
+    if (hundVagt(st)) { const c = ISO.iso(HUNDVAGT[0], HUNDVAGT[1]); KG.Z(c[0] - 50, c[1] - 80, 100, 90, () => { KG.sfx.tap(); KG.say('Gårdhunden. Den står vagt ved hønsene og jager ræven væk.'); }, 'gaardhund'); }
     const bob = Math.sin(t * 3.2) * 5;
     ['hoens', 'koeer', 'grise', 'faar'].forEach((id) => flokUI(ctx, id, bob, now));
     bygUI(ctx, t, 'skovkanten');
@@ -1219,7 +1310,7 @@
     if (fv.hus) hp.farve = fv.hus; if (fv.lade) lp.farve = fv.lade;
     items.push({ n: 'house', p: hp, gx: GD.hus[0], gy: GD.hus[1], k: KH }, { n: 'barn', p: lp, gx: GD.lade[0], gy: GD.lade[1], k: KH });
     /* v0.29: gårdkatten sidder foran laden. Er der rotter og mus, løber de rundt om laden */
-    if (SIM.has(st, 'kat')) { const g = atScreen(0.36, 790); GD.kat = g; items.push({ n: 'kat', p: { nisse: KG.XMAS, flip: Math.sin(t * 0.4) > 0.6 }, gx: g[0], gy: g[1], k: 0.8 }); }
+    GD.kat = null; if (katVagt(st)) { const g = atScreen(0.36, 790); GD.kat = g; items.push({ n: 'kat', p: { nisse: KG.XMAS, flip: Math.sin(t * 0.4) > 0.6 }, gx: g[0], gy: g[1], k: GAEST_K }); }   // V3.03: ved laden, når der er rotter. Ellers går katten rundt
     { const pl = SIM.plageAktiv(st); if (pl && pl.id === 'rotter') for (let i = 0; i < 4; i++) { const a = t * (0.9 + i * 0.15) + i * 1.6, g = atScreen(0.46 + Math.cos(a) * 0.16, 780 + Math.sin(a) * 40); items.push({ n: 'rotte', p: { flip: Math.sin(a) < 0, mus: i % 2 === 1 }, gx: g[0], gy: g[1], k: i % 2 ? 0.45 : 0.6 }); } }
     items.push({ n: 'pond', p: { w: GD.soe[2], d: GD.soe[3], snow }, gx: GD.soe[0], gy: GD.soe[1], flat: true });
     /* ænderne svømmer rundt i søen. Tryk på søen, så rapper de */
@@ -1243,7 +1334,7 @@
     if (snow) put('snowman', {}, 0.12, 700);
     pyntItems(items, 'gaarden', snow);
     R.flyers(items, 'butterfly', 2, GD.hus[0] + 2, GD.hus[1] + 4, 2.4, t, 9);
-    farmerItem(items, t);
+    gaestItems(items, t); farmerItem(items, t);
     R.scene(ctx, items);
     if (!live) return;
     /* tryk: stuehuset åbner bogen, laden åbner butikken, søen får ænderne til at rappe */
@@ -1279,7 +1370,7 @@
   G.gammeltHegn = typeof location !== 'undefined' && /[?&]hegn=gammelt/.test(location.search);
   const DRAW = { marken: drawMarken, frugthaven: drawFrugthaven, skovkanten: drawSkovkanten, gaarden: drawGaarden };
   const HOME = { marken: [2.4, 11.8], frugthaven: [8.6, 5.4], skovkanten: [4.0, 6.6], gaarden: [5.6, 6.6] };
-  const drawArea = (ctx, t, i, live) => { DRAW[LIST[i]](ctx, t, live); if (live) drawKloevere(ctx, t, LIST[i]); };
+  const drawArea = (ctx, t, i, live) => { DRAW[LIST[i]](ctx, t, live); if (live) { drawKloevere(ctx, t, LIST[i]); gaestZ(ctx, t, LIST[i]); } };
 
   /* ---------- hele gården som ét kvadratisk kort (v0.9) ----------
      Græsset dækker hele kortet. Engen mellem områderne har stier og lidt pynt.
@@ -1546,7 +1637,8 @@
         if (c.tz != null) { const z = c.z + (c.tz - c.z) * Math.min(1, dt * 9); G.zoomAt(KG.LW / 2, KG.H / 2, z / c.z); if (Math.abs(c.z - c.tz) < 0.005) c.tz = null; }
         /* det område, der fylder midten af skærmen, er det, man er i */
         const a = nearest(c.cx, c.cy);
-        if (a !== G.area) { G.area = a; G.areaT = 0; }
+        if (a !== G.area) { G.area = a; G.areaT = 0; G.gaestSkift(); }   // V3.03: hunden og katten flytter sig
+        gaestTick(dt);
         G.areaT = (G.areaT || 0) + dt;
         if (G.sagtArea !== G.area && G.areaT > 0.6 && !G.holder && !G.fly) { G.sagtArea = G.area; if (!KG.top()) KG.say(KG.AREA[areaId()].navn); }
       }

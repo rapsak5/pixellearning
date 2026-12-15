@@ -48,7 +48,7 @@
   /* faste regler for, hvornår man får materialer. Ingen tilfældighed, så børn kan regne med det */
   KG.MAT_R = {
     halm: { korn: 2 },                 // 1 halm for hver 2. mark med hvede eller spelt, man høster
-    sten: { hver: 3, n: 2, max: 6 },   // sten dukker op på marken ved hver 3. høst. Et tryk giver 2 sten. Højst 6 bunker venter
+    sten: { hver: 8, n: 2, max: 2, nok: 16 },   // V3.03 (Kasper 14/12: alt for mange sten): sten dukker op ved hver 8. høst, højst 2 bunker venter, og ingen nye, når der ligger 16 sten i siloen
     kvas: { pluk: 4 },                 // 1 kvas for hver 4. gang, man plukker et træ eller en busk
     beskaer: { kvas: 1 },              // et træ beskæres for kræft
     faeld: { kvas: 2, trae: 2 },       // et gammelt træ fældes
@@ -80,11 +80,11 @@
      Når den første flok er fuld, kan man få n dyr mere fra niveau <niveau>. Hvert ekstra dyr koster det samme.
      Det skal have halm til strøelse, og de store dyr også træ til en større stald */
   KG.DYR_TRIN = {
-    hoens:       { n: 6, niveau: 6,  pris: { moenter: 1800, mat: { halm: 1 } } },
-    loebeaender: { n: 4, niveau: 8,  pris: { moenter: 1800, mat: { halm: 1 } } },
-    faar:        { n: 2, niveau: 9,  pris: { moenter: 2500, mat: { halm: 2 } } },
-    koeer:       { n: 2, niveau: 10, pris: { moenter: 4500, blade: 3, mat: { halm: 3, trae: 1 } } },
-    grise:       { n: 2, niveau: 11, pris: { moenter: 3500, mat: { halm: 2, trae: 1 } } }
+    hoens:       { n: 6, niveau: 6,  pris: { moenter: 1500, mat: { halm: 1 } } },   // V3.03: før 1.800
+    loebeaender: { n: 4, niveau: 8,  pris: { moenter: 1500, mat: { halm: 1 } } },   // V3.03: før 1.800
+    faar:        { n: 2, niveau: 9,  pris: { moenter: 2000, mat: { halm: 2 } } },   // V3.03: før 2.500
+    koeer:       { n: 2, niveau: 10, pris: { moenter: 3500, blade: 2, mat: { halm: 3, trae: 1 } } },   // V3.03: før 4.500 og 3 kløverblade
+    grise:       { n: 2, niveau: 11, pris: { moenter: 2800, mat: { halm: 2, trae: 1 } } }   // V3.03: før 3.500
   };
   (function () {
     Object.keys(KG.DYR_TRIN).forEach(function (id) {
@@ -106,36 +106,38 @@
      sted: [område, gx, gy] (områdets egne fliser). str: [w, d] i fliser */
   KG.NATUR = {
     kvasbunke: { id: 'kvasbunke', navn: 'Kvasbunke', bestemt: 'Kvasbunken', niveau: 2, tid: 600,
-      pris: { moenter: 800, mat: { kvas: 5 } }, sted: ['frugthaven', 8.5, 4.0], str: [1.8, 1.2], dyr: 'pindsvin',
+      pris: { mat: { kvas: 6 } }, sted: ['frugthaven', 8.5, 4.0], str: [1.8, 1.2], dyr: 'pindsvin',
       effekt: { snegleMinus: 1 },
       siger: 'En kvasbunke. Grene og kviste i en stor bunke. Pindsvinet flytter ind og spiser snegle om natten.',
       virker: 'Pindsvinet spiser snegle. Mod dræbersneglene skal du bruge en løbeand mindre.',
       faerdig: 'Kvasbunken er færdig. Et pindsvin er flyttet ind.' },
     stendige: { id: 'stendige', navn: 'Stendige', bestemt: 'Stendiget', niveau: 3, tid: 1800,
-      pris: { moenter: 2000, mat: { sten: 16 } }, sted: ['marken', 1.0, 18.4], str: [9.0, 0.7], dyr: 'firben',
+      pris: { mat: { sten: 12 } }, sted: ['marken', 1.0, 18.4], str: [9.0, 0.7], dyr: 'firben',
       effekt: { mariehoens: 2 },
       siger: 'Et stendige af de sten, du har samlet på markerne. Firben, biller og mariehøns bor mellem stenene.',
       virker: 'Mariehøns sover i sprækkerne om vinteren. Du får to mariehøns mere mod bladlus.',
       faerdig: 'Stendiget er færdigt. Firben og mariehøns bor mellem stenene.' },
     blomstereng: { id: 'blomstereng', navn: 'Blomstereng', bestemt: 'Blomsterengen', niveau: 4, tid: 1800,
-      pris: { moenter: 2500, blade: 2 }, sted: ['frugthaven', 0.6, 8.4], str: [3.0, 2.4], dyr: 'sommerfugl',
+      pris: { moenter: 1500, blade: 2 }, sted: ['frugthaven', 0.6, 8.4], str: [3.0, 2.4], dyr: 'sommerfugl',
       effekt: { bestoev: true, m2: 400 },
       siger: 'En blomstereng med vilde blomster. Humlebier, vilde bier og sommerfugle finder mad her hele sommeren.',
       virker: 'De vilde bier bestøver jordbærrene, så de altid giver fuld høst. Og du får 400 m² blomster mere.',
       faerdig: 'Blomsterengen blomstrer. De vilde bier er kommet.' },
     laehegn: { id: 'laehegn', navn: 'Læhegn', bestemt: 'Læhegnet', niveau: 5, tid: H,
-      pris: { moenter: 4000, mat: { trae: 4 } }, sted: ['marken', -0.6, -4.2], str: [13.6, 0.9], dyr: 'fugl',
+      pris: { mat: { trae: 6, kvas: 4 } }, sted: ['marken', -0.6, -4.2], str: [13.6, 0.9], dyr: 'fugl',
       effekt: { laeRaekker: 4 },
       siger: 'Et læhegn med træer og buske langs Marken. Det tager vinden, og fuglene bygger rede i det.',
       virker: 'Læhegnet tager vinden. I storm klarer de fire rækker marker nærmest hegnet sig.',
       faerdig: 'Læhegnet er plantet. Fuglene synger i buskene.' },
     vandhul: { id: 'vandhul', navn: 'Vandhul', bestemt: 'Vandhullet', niveau: 6, tid: 1.5 * H,
-      pris: { moenter: 6000, mat: { sten: 10, trae: 2 } }, sted: ['marken', -5.6, 1.2], str: [2.8, 2.2], dyr: 'froe',
+      pris: { mat: { sten: 10, trae: 4 } }, sted: ['marken', -5.6, 1.2], str: [2.8, 2.2], dyr: 'froe',
       effekt: { snegleHalv: true },
       siger: 'Et vandhul ved Marken. Frøer og tudser lægger æg i vandet og jager snegle i markerne.',
       virker: 'Frøerne og tudserne spiser snegle. Mod dræbersneglene skal du kun bruge halvt så mange løbeænder.',
       faerdig: 'Vandhullet er gravet. Frøerne kvækker allerede.' }
   };
+  /* V3.03 (Kaspers ønske 14/12: noget at bruge sten, træ og halm til, uden at det koster mønter): kvasbunken, stendiget,
+     læhegnet og vandhullet koster kun materialer. Blomsterengen koster 1.500 mønter (før 2.500) */
   KG.NATUR_ORDER = ['kvasbunke', 'stendige', 'blomstereng', 'laehegn', 'vandhul'];
   KG.NATUR_R = { bladHver: 2 * H, bladMax: 2 };
 
