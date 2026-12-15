@@ -63,13 +63,15 @@
     moelle: {
       id: 'moelle', navn: 'Mølle', bestemt: 'Møllen', gammel: 'Den gamle mølle', type: 'hus', sted: 'marken', niveau: 3,
       lvl: [{ pris: { moenter: 1500 }, tid: 30 * 60 }],
-      opskrift: [{ ind: { korn: 10 }, ud: { mel: 4 }, tid: 4 * H }],
+      /* V3.04 (Kaspers ønske 15/12): rug til rugmel og havre til havregryn */
+      opskrift: [{ ind: { korn: 10 }, ud: { mel: 4 }, tid: 4 * H }, { ind: { rug: 10 }, ud: { rugmel: 4 }, tid: 4 * H, kraever: 'rug' }, { ind: { havre: 10 }, ud: { havregryn: 4 }, tid: 2 * H, kraever: 'havre' }],
       siger: 'Møllen maler hvede til mel.', slidt: 'Den gamle mølle er slidt, og vingerne er knækket. Renovér den, så kan den male hvede til mel igen.'
     },
     mosteri: {
       id: 'mosteri', navn: 'Mosteri', bestemt: 'Mosteriet', gammel: 'Det gamle mosteri', type: 'hus', sted: 'frugthaven', niveau: 3,
       lvl: [{ pris: { moenter: 2000 }, tid: 30 * 60 }],
-      opskrift: [{ ind: { aeble: 12 }, ud: { most: 4 }, tid: 8 * H }],
+      /* V3.04 (Kaspers ønske 15/12): 50 % flere æbler pr. hold, og most i samme forhold (før 12 æbler til 4 most) */
+      opskrift: [{ ind: { aeble: 18 }, ud: { most: 6 }, tid: 8 * H }],
       siger: 'Mosteriet presser æbler til æblemost.', slidt: 'Det gamle mosteri er slidt. Renovér det, så kan det presse æbler til most.'
     },
     bageri: {
@@ -77,7 +79,9 @@
       lvl: [{ pris: { moenter: 3000 }, tid: H }],
       opskrift: [{ ind: { mel: 4, aeg: 2 }, ud: { broed: 3 }, tid: 4 * H },
         /* v0.29b: honningkager af mel, honning, smør og mælk. Dyrere end brød */
-        { ind: { mel: 3, honning: 2, smoer: 1, maelk: 1 }, ud: { honningkage: 2 }, tid: 6 * H }],
+        { ind: { mel: 3, honning: 2, smoer: 1, maelk: 1 }, ud: { honningkage: 2 }, tid: 6 * H },
+        /* V3.04: rugbrød af rugmel */
+        { ind: { rugmel: 4 }, ud: { rugbroed: 3 }, tid: 5 * H, kraever: 'rug' }],
       siger: 'Bageriet bager brød af mel og æg.', slidt: 'Det gamle bageri er slidt, og ovnen er kold. Renovér det, så kan det bage brød.'
     },
     /* v0.28 (Kaspers ønske 11/12): drivhuset. Skal renoveres, før man kan dyrke tomater og jordbær.
@@ -142,6 +146,9 @@
     var B = KG.BYG[id], p = B.lvl[0].pris.moenter;
     KG.UDVID.forEach(function (u) { B.lvl.push({ pris: { moenter: Math.round(p * u.x / 100) * 100, blade: u.blade }, tid: u.tid, udvid: true }); });
   });
+  /* V3.04 (Kaspers ønske 15/12): møllen, syltehuset, bageriet og mosteriet kan lave to ting på samme tid fra start.
+     Udvidelserne lægger én plads til hver, så de ender på 5. De andre huse starter med 1 */
+  KG.START_PLADSER = { moelle: 2, syltehus: 2, bageri: 2, mosteri: 2 };
   KG.BYG_ORDER = ['silo', 'fuglekasser', 'faelder', 'insektnet', 'taarnfalk', 'moelle', 'mosteri', 'bageri', 'drivhus', 'mejeri', 'syltehus', 'spinderi', 'gaardbutik'];
   KG.MIDLER = ['fuglekasser', 'faelder', 'insektnet', 'taarnfalk', 'regntag'];
   KG.HUSE = ['moelle', 'mosteri', 'bageri', 'drivhus', 'mejeri', 'syltehus', 'spinderi'];
@@ -211,7 +218,7 @@
     }
   };
   /* v0.29: det, der kan stå på gårdbutikkens hylder */
-  KG.BUTIK_VARER = ['broed', 'bacon', 'syltetoej_jordbaer', 'syltetoej_hindbaer', 'syltetoej_solbaer', 'ribsgele', 'ost', 'smoer', 'most', 'maelk', 'aeg', 'mel', 'uld', 'garn'];
+  KG.BUTIK_VARER = ['broed', 'bacon', 'syltetoej_jordbaer', 'syltetoej_hindbaer', 'syltetoej_solbaer', 'ribsgele', 'ost', 'smoer', 'most', 'maelk', 'aeg', 'mel', 'uld', 'garn', 'rugbroed', 'havregryn', 'rugmel'];
 
   /* v0.28 (Kaspers ønske 11/12): alt tager længere tid. Kløver er uændret, hvede 2,5 min mere,
      og alt andet en halv time mere plus 15 % (så de lange ting stiger mest), rundet op til hele 5 min.
@@ -221,7 +228,7 @@
     var felter = [];   // [objekt, nøgle, gammel, ny]
     var op = function (o, k, ny) { if (o[k]) felter.push([o, k, o[k], ny != null ? ny : KG.TID_OP(o[k])]); };
     /* v0.31 (Kaspers ønske 13/12): afgrøderne er lidt hurtigere igen: et kvarter mere end oprindeligt i stedet for en halv time plus 15 % */
-    Object.keys(KG.CROPS).forEach(function (id) { var c = KG.CROPS[id]; if (id !== 'kloever' && c.tid) op(c, 'tid', id === 'korn' ? c.tid + 150 : Math.ceil((c.tid + 900) / 300) * 300); });
+    Object.keys(KG.CROPS).forEach(function (id) { var c = KG.CROPS[id]; if (id !== 'kloever' && c.tid) op(c, 'tid', c.tidNu ? c.tidNu : id === 'korn' ? c.tid + 150 : Math.ceil((c.tid + 900) / 300) * 300); });
     [KG.TREES, KG.BUSKE].forEach(function (M) { Object.keys(M).forEach(function (id) { op(M[id], 'vokse'); op(M[id], 'frugt'); }); });
     Object.keys(KG.DYR).forEach(function (id) { op(KG.DYR[id], 'tid'); });
     /* v0.36 (Kaspers ønske 13/12): bygninger og udvidelser er billigere og hurtigere. Første trin (byg eller renovér)

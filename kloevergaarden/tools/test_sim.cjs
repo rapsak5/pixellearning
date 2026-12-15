@@ -169,7 +169,7 @@ console.log('--- bærbuske ---');
   s.ejer.push('bistade');
   check('med bistade giver den fuld høst', SIM.buskYield(s, s.buske[0]) === KG.BUSKE.solbaer.udbytte);
   check('prisen stiger, og der er tolv pladser (v0.29: en række mere)', SIM.buskPris(s).moenter > KG.BUSK_PRIS[0] && s.buske.length === 12);
-  check('der er 42 sorter at afprøve i alt (V3.01: 16 nye sorter og 4 nye træer), og opgaverne beder om højst så mange', Object.keys(KG.SORT).length + Object.keys(KG.TREES).length + Object.keys(KG.BUSKE).length === 42 && KG.OPGAVER.every((o) => o.maal.type !== 'sorter' || o.maal.n <= 42));
+  check('der er 46 sorter at afprøve i alt (V3.04: to sorter rug og to sorter havre), og opgaverne beder om højst så mange', Object.keys(KG.SORT).length + Object.keys(KG.TREES).length + Object.keys(KG.BUSKE).length === 46 && KG.OPGAVER.every((o) => o.maal.type !== 'sorter' || o.maal.n <= 46));
 }
 console.log('--- Skovkanten ---');
 {
@@ -339,7 +339,7 @@ console.log('--- laden, huse og værksted (v0.12) ---');
   check('møllen er færdig efter en halv time', s.byg.moelle.lvl === 1);
   s.lager = { korn: 12 };
   const p = SIM.prodStart(s, 'moelle', 0, T0 + 32 * MIN);
-  check('møllen maler 10 hvede til mel på 4 timer', p.ok && SIM.har(s, 'korn') === 2 && SIM.prodView(s, 'moelle', T0 + 3 * HOUR).state === 'laver' && SIM.prodView(s, 'moelle', T0 + 5 * HOUR).state === 'faerdig');
+  check('møllen maler 10 hvede til mel på 4 timer', p.ok && SIM.har(s, 'korn') === 2 && SIM.slotView(s, 'moelle', 0, T0 + 3 * HOUR).state === 'laver' && SIM.prodView(s, 'moelle', T0 + 3 * HOUR).ledige === 1 && SIM.prodView(s, 'moelle', T0 + 5 * HOUR).state === 'faerdig');
   check('kun én ting ad gangen i et hus', SIM.prodStart(s, 'moelle', 0, T0 + 33 * MIN).why !== undefined && !SIM.prodStart(s, 'moelle', 0, T0 + 33 * MIN).ok);
   const mel = SIM.prodHent(s, 'moelle', T0 + 5 * HOUR);
   check('melet kommer i laden og er mere værd end hveden', mel.ok && SIM.har(s, 'mel') === 4 && 4 * C.mel.pris > 10 * C.korn.pris);

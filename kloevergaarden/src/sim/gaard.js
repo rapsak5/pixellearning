@@ -207,7 +207,8 @@
   };
   /* v0.29 (Kaspers ønske 12/12): et hus har en plads pr. trin. Plads 0 er st.prod[id], resten ligger i st.prodX[id] */
   var TOM = function () { return { r: 0, startAt: 0, readyAt: 0 }; };
-  SIM.pladser = function (st, id, now) { return KG.BYG[id] && KG.BYG[id].opskrift ? Math.max(0, SIM.bygLvl(st, id, now)) : 0; };
+  /* V3.04: nogle huse har to pladser fra start (KG.START_PLADSER) */
+  SIM.pladser = function (st, id, now) { var L = KG.BYG[id] && KG.BYG[id].opskrift ? Math.max(0, SIM.bygLvl(st, id, now)) : 0; return L ? L + ((KG.START_PLADSER && KG.START_PLADSER[id]) || 1) - 1 : 0; };
   SIM.slot = function (st, id, i) {
     if (!i) return st.prod[id] || (st.prod[id] = TOM());
     var X = st.prodX || (st.prodX = {}), a = X[id] || (X[id] = []);
@@ -400,7 +401,7 @@
     ['loebeaender'].forEach(function (d) { if (st.dyr[d] && st.dyr[d].n && v.indexOf(KG.DYR[d].giver) < 0) v.push(KG.DYR[d].giver); });
     if (st.dyr.faar && st.dyr.faar.n) v.push('uld');
     if (st.dyr.grise && st.dyr.grise.n && v.indexOf('bacon') < 0) v.push('bacon');   // v0.28
-    KG.HUSE.forEach(function (id) { if (st.byg[id] && st.byg[id].lvl) KG.BYG[id].opskrift.forEach(function (o) { for (var k in o.ud) if (v.indexOf(k) < 0) v.push(k); }); });
+    KG.HUSE.forEach(function (id) { if (st.byg[id] && st.byg[id].lvl) KG.BYG[id].opskrift.forEach(function (o) { if (o.kraever && !SIM.cropOpen(st, o.kraever)) return; for (var k in o.ud) if (v.indexOf(k) < 0) v.push(k); }); });   // V3.04: rugbrød og havregryn først, når man har fået rug og havre
     return v;
   };
 

@@ -9,7 +9,7 @@
   'use strict';
   KG.GRAFIK = {
     base: 'assets/grafik/', ext: 'webp', skala: 0.625,
-    stat: {"missing": 6, "available": 414},
+    stat: {"missing": 6, "available": 423},
     filer: {
       stilark: {"b":0,"dir":"reference","w":1536,"h":1024,"opaque":1,"bb":[0,0,1536,1024],"s":"missing","ref":1},
       bygning_stuehus: {"b":1,"dir":"buildings","w":1024,"h":1024,"bb":[77,163,946,962],"s":"available"},
@@ -430,7 +430,16 @@
       natur_stamme: {"b":302,"dir":"nature","w":1024,"h":681,"s":"available","bb":[55,55,969,626],"kilde":"gemini"},
       dyr_guldoeje: {"b":302,"dir":"wildlife","w":1024,"h":571,"s":"available","bb":[54,54,969,517],"kilde":"gemini"},
       ui_boble_klar: {"b":302,"dir":"ui","w":1024,"h":945,"s":"available","bb":[55,55,969,890],"kilde":"gemini"},
-      ui_podie_rund: {"b":302,"dir":"ui","w":1024,"h":639,"s":"available","bb":[55,55,969,584],"kilde":"gemini"}
+      ui_podie_rund: {"b":302,"dir":"ui","w":1024,"h":639,"s":"available","bb":[55,55,969,584],"kilde":"gemini"},
+      vare_havre: {"b":304,"dir":"goods","w":1024,"h":1024,"s":"available","bb":[158,55,865,970],"kilde":"gemini"},
+      vare_havregryn: {"b":304,"dir":"goods","w":1024,"h":1024,"s":"available","bb":[56,149,970,875],"kilde":"gemini"},
+      vare_rug: {"b":304,"dir":"goods","w":1024,"h":1024,"s":"available","bb":[185,55,839,970],"kilde":"gemini"},
+      vare_rugbroed: {"b":304,"dir":"goods","w":1024,"h":1024,"s":"available","bb":[56,170,969,854],"kilde":"gemini"},
+      vare_rugmel: {"b":304,"dir":"goods","w":1024,"h":1024,"s":"available","bb":[86,55,939,969],"kilde":"gemini"},
+      afgroede_havre_halv: {"b":304,"dir":"crops","w":512,"h":512,"s":"available","bb":[94,162,418,482],"kilde":"gemini"},
+      afgroede_havre_moden: {"b":304,"dir":"crops","w":512,"h":512,"s":"available","bb":[53,82,458,482],"kilde":"gemini"},
+      afgroede_rug_halv: {"b":304,"dir":"crops","w":512,"h":512,"s":"available","bb":[89,163,422,482],"kilde":"gemini"},
+      afgroede_rug_moden: {"b":304,"dir":"crops","w":512,"h":512,"s":"available","bb":[48,83,464,482],"kilde":"gemini"}
     }
   };
 })(typeof window !== 'undefined' ? (window.KG = window.KG || {}) : (globalThis.KG = globalThis.KG || {}));

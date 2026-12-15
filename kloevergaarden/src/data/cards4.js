@@ -42,6 +42,12 @@
       'Artiskokken er en stor tidsel. Man spiser blomsterknoppen, før den springer ud. Ellers bliver den til en stor, lilla blomst.', 'lex.dk og Royal Horticultural Society'),
     janej('graeskar_efteraar', 'saa_graeskar', 'Græskar høstes om efteråret.', true,
       'Græskar skal bruge hele sommeren til at vokse. De høstes i september og oktober og kan gemmes til vinter.', 'Forbrugerrådet Tænk'),
+    /* V3.04: rug og havre. Kilde: lex.dk (rugbrød og havregryn), tjekket 15/12 2026 */
+    tre('rug_broed', 'saa_rug', 'Hvad bager man af rugmel?', 'Hvad bager man af rugmel? Rugbrød, honningkager eller ost?',
+      [{ t: 'Rugbrød', art: vare('rugbroed') }, { t: 'Honningkager', art: vare('honningkage') }, { t: 'Ost', art: vare('ost') }], 0,
+      'Rugbrød laves af groft rugmel, vand og salt. Surdejen får brødet til at hæve og giver den syrlige smag.', 'lex.dk'),
+    janej('havre_gryn', 'saa_havre', 'Havregryn er havrekerner, der er valset flade.', true,
+      'Hele havrekernen bliver valset flad til havregryn. Derfor er havregryn fuldkorn. Danskerne spiser cirka seks kilo hver om året.', 'lex.dk'),
     janej('clara_frijs', 'plant_paere', 'Den mest dyrkede pære i Danmark hedder Clara Frijs.', true,
       'Clara Frijs er en dansk pæresort fra midten af 1800-tallet. Pærerne er grønne og skinnende og plukkes i september.', 'lex.dk', 3),
     janej('surkirsebaer_selv', 'plant_kirsebaer', 'Et surkirsebærtræ kan bestøve sig selv.', true,

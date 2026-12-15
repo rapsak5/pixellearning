@@ -51,6 +51,7 @@
   var SORT = {
     kloever: { hvidkloever: 'hvidkloever', roedkloever: 'roedkloever', _: 'hvidkloever' },
     korn: { vaarhvede: 'hvede', spelt: 'spelt', _: 'hvede' },
+    rug: { _: 'rug' }, havre: { _: 'havre' },   // V3.04
     kartoffel: { _: 'kartoffel' },
     gulerod: { nantes: 'gulerod_orange', lillagulerod: 'gulerod_lilla', _: 'gulerod_orange' },
     loeg: { guleloeg: 'loeg_gul', roedloeg: 'loeg_roed', _: 'loeg_gul' },
@@ -243,6 +244,7 @@
           coin: 'ikon_moent', kloeverblad: 'ikon_kloeverblad', stjerne: 'ikon_stjerne',
           kloever: 'vare_kloever', hvidkloever: 'vare_kloever', roedkloever: 'vare_kloever',
           korn: 'vare_hvede', vaarhvede: 'vare_hvede', spelt: 'vare_spelt',
+          rug: 'vare_rug', vinterrug: 'vare_rug', svedjerug: 'vare_rug', havre: 'vare_havre', gulhavre: 'vare_havre', sorthavre: 'vare_havre', rugmel: 'vare_rugmel', havregryn: 'vare_havregryn', rugbroed: 'vare_rugbroed',   // V3.04
           kartoffel: 'vare_kartoffel', nyekartofler: 'vare_kartoffel', vinterkartofler: 'vare_kartoffel',
           gulerod: 'vare_gulerod', nantes: 'vare_gulerod', lillagulerod: 'vare_gulerod_lilla',
           loeg: 'vare_loeg', guleloeg: 'vare_loeg', roedloeg: 'vare_loeg_roed',

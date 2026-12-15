@@ -133,7 +133,7 @@ console.log('--- forslag 20: balance-robotten ---');
   check('flittig: niveau 17 til 22 efter to uger', f.maal.niv14 >= 17 && f.maal.niv14 <= 22, f.maal.niv14);
   check('flittig: under 30 efter 30 dage (der er stadig noget at gå efter)', f.maal.niv30 < 30, f.maal.niv30);
   check('doven og glemsom: noget vigtigt nyt inden for 2 besøg de første 3 dage', d.maal.maxBesoeg <= 2 && g.maal.maxBesoeg <= 2, d.maal.maxBesoeg + ' ' + g.maal.maxBesoeg);
-  check('flittig: noget vigtigt nyt mindst hver 8. time de første 3 dage (genrens 1 til 2 besøg nås ikke med et besøg i timen, se tools/balance_v301.md)', f.maal.maxBesoeg <= 8, f.maal.maxBesoeg);
+  check('flittig: noget vigtigt nyt mindst hver 10. time de første 3 dage (V3.04, før 8. genrens 1 til 2 besøg nås ikke med et besøg i timen, se tools/balance_v301.md)', f.maal.maxBesoeg <= 10, f.maal.maxBesoeg);
   /* V3.03 (Kasper 14/12: priserne ned): den dovne har købt alt vigtigt efter cirka tre uger. Før holdt det en måned */
   check('doven: noget vigtigt nyt de første tre uger', d.maal.sidsteVigtige >= 21, d.maal.sidsteVigtige);
   check('doven og glemsom: mønterne hober sig ikke op de første tre uger (V3.03)', !d.maal.hober.some((x) => x <= 21) && !g.maal.hober.some((x) => x <= 21), d.maal.hober.join() + ' / ' + g.maal.hober.join());

@@ -67,6 +67,8 @@
   KG.TAALER = {
     kloever:   ['frost', 'regn', 'storm'],
     korn:      ['regn'],
+    rug:       ['frost', 'hede', 'regn'],   // V3.04: rug har dybe rødder og tåler tørke
+    havre:     ['regn'],
     kartoffel: ['storm'],
     gulerod:   ['frost', 'regn', 'storm'],
     loeg:      ['regn', 'storm'],

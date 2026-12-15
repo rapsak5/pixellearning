@@ -55,7 +55,8 @@
   /* rækkefølgen: forrest først, så det første træ (øvebanen) står tæt på landmanden og ikke bag skiltet */
   /* dybde 0.2 (Kaspers ønske 4/12): træerne står tættere i to rækker på kvadratiske bede, buskene i én række på aflange bede,
      så det er tydeligt, hvad der hører sammen. Forreste række først (øvebanens træ står forrest) */
-  var SL = [[1, 1], [2, 1], [0, 1], [3, 1], [1, 0], [2, 0], [0, 0], [3, 0]];
+  /* V3.04 (Kaspers ønske 15/12): en tredje række bagerst (id 8 til 11) */
+  var SL = [[1, 1], [2, 1], [0, 1], [3, 1], [1, 0], [2, 0], [0, 0], [3, 0], [1, -1], [2, -1], [0, -1], [3, -1]];
   KG.ORCHARD = {
     /* v0.29 (Kaspers ønske 12/12): mere luft mellem træerne og buskene, så det er lettere at høste, og en række bærbuske mere */
     slots: SL.map(function (q, i) { return { id: i, gx: q[0] * 2.4, gy: q[1] * 2.5 }; }),
@@ -80,7 +81,7 @@
   KG.ANDER = { gx: -2.6, gy: 6.3, w: 2.2, d: 2.5, hus: [-0.9, 6.8] };
   /* v0.28: tårnfalkekassen står ude i kanten til venstre for de nye marker (før stod den stort midt mellem Marken og Frugthaven) */
   KG.TAARNFALK = { gx: -2.2, gy: 12.6, k: 0.5 };
-  KG.FUGLEKASSER = [['frugthaven', 5.0, -1.4], ['marken', -1.6, -1.2], ['frugthaven', -1.4, 8.6], ['marken', 16.4, 11.2], ['skovkanten', 11.0, 2.4], ['frugthaven', 9.6, 6.2]];
+  KG.FUGLEKASSER = [['frugthaven', 5.0, -3.9], ['marken', -1.6, -1.2], ['frugthaven', -1.4, 8.6], ['marken', 16.4, 11.2], ['skovkanten', 11.0, 2.4], ['frugthaven', 9.6, 6.2]];
   KG.WOODS = {
     hoens: { gx: 0, gy: 0.2, hus: [0.9, 0.9], w: 3.6, d: 3.4 },
     koeer: { gx: 4.6, gy: -0.4, w: 5.6, d: 4.8 },

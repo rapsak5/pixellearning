@@ -76,7 +76,7 @@
       forebyg: 'Et regntag holder også gråskimmel væk næste gang. På høje niveauer skal regntaget være større.',
       loest: 'Regntaget holder jordbærrene tørre. De er reddet. Du får to kløverblade.',
       fakta: 'Et regntag over jordbærrene er den bedste hjælp mod gråskimmel, når man dyrker økologisk.' },
-    mus: { id: 'mus', navn: 'Markmus', niveau: 2, mark: ['korn'], kur: { byg: 'taarnfalk' }, ikon: 'plage_mus',
+    mus: { id: 'mus', navn: 'Markmus', niveau: 2, mark: ['korn', 'rug', 'havre'], kur: { byg: 'taarnfalk' }, ikon: 'plage_mus',
       siger: 'Markmusene er kommet! De spiser kornet. Byg en redekasse til tårnfalken i værkstedet.',
       loest: 'Tårnfalken er flyttet ind og jager musene. Kornet er reddet. Du får to kløverblade.',
       red: 'Byg en redekasse til tårnfalken i værkstedet.',
@@ -108,7 +108,7 @@
   /* det, rotterne spiser af: korn, mel og alt, der er gemt til foder */
   SIM.rotteMad = function (st) {
     var r = {};
-    for (var v in st.lager) { if (!(st.lager[v] > 0)) continue; if (v === 'korn' || v === 'mel' || SIM.res(st, v).foder > 0) r[v] = st.lager[v]; }
+    for (var v in st.lager) { if (!(st.lager[v] > 0)) continue; if (v === 'korn' || v === 'mel' || v === 'rug' || v === 'havre' || SIM.res(st, v).foder > 0) r[v] = st.lager[v]; }
     return r;
   };
   /* v3.01: rotterne spiser højst nogle få stykker af én vare (styrke 1, 2 og 3), aldrig en andel af lageret */

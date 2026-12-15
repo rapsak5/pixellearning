@@ -86,6 +86,15 @@
       info: 'Artiskokken er en stor tidsel. Man spiser blomsterknoppen. Planterne fylder meget.' },
     graeskar:  { id: 'graeskar',  navn: 'Græskar',   tid: 20700, oeve: 8, froe: 80,  saeg: 1, koebX: 1, udbytte: 4, pris: 103, sted: 'mark', celle: 0.9, bestoev: true, siger: 'Græskar. De fylder meget og skal bruge hele sommeren.',
       info: 'Græskarplanten kryber hen over jorden. Bier bestøver blomsterne. Græskar kan gemmes.' },
+    /* V3.04 (Kaspers ønske 15/12): rug og havre. Som hveden gror de hurtigt (tidNu er tiden i spillet, uden tillægget fra v0.28).
+       Rugen males til rugmel og bages til rugbrød. Havren valses til havregryn */
+    rug:       { id: 'rug',       navn: 'Rug',       tid: 300,   tidNu: 600, oeve: 5, froe: 12, saeg: 1, udbytte: 3, pris: 16, sted: 'mark', siger: 'Rug. Den bliver til rugbrød.',
+      info: 'Rug har lange strå og dybe rødder. Møllen maler den til rugmel, og bageren bager rugbrød.' },
+    havre:     { id: 'havre',     navn: 'Havre',     tid: 180,   tidNu: 360, oeve: 5, froe: 11, saeg: 1, udbytte: 3, pris: 12, sted: 'mark', siger: 'Havre. Den bliver til havregryn.',
+      info: 'Havre har ikke aks, men små klokker, der hænger og dingler. Møllen valser den til havregryn.' },
+    rugmel:    { id: 'rugmel',    navn: 'Rugmel',    pris: 60, sted: 'vare', info: 'Rugmel er malet rug. Det er mørkere og grovere end hvedemel.' },
+    rugbroed:  { id: 'rugbroed',  navn: 'Rugbrød',   pris: 150, sted: 'vare', info: 'Rugbrød bages af rugmel, vand, salt og surdej.' },
+    havregryn: { id: 'havregryn', navn: 'Havregryn', pris: 70, sted: 'vare', info: 'Havregryn er hele havrekerner, der er valset flade.' },
     asparges_hvid: { id: 'asparges_hvid', navn: 'Hvide asparges', pris: 50, sted: 'vare' },
     /* V3.01 del A: frugt fra de nye træer i Frugthaven */
     paere:     { id: 'paere',     navn: 'Pærer',     pris: 13, sted: 'vare' },
@@ -101,6 +110,8 @@
     kloever:   ['cirka 2 måneder', [5, 6, 7, 8, 9]],
     korn:      ['cirka 5 måneder', [8, 9]],
     spelt:     [null, [8, 9]],
+    rug:       ['cirka 11 måneder', [8]],
+    havre:     ['cirka 4 til 5 måneder', [8, 9]],
     kartoffel: ['cirka 3 til 4 måneder', [6, 7, 8, 9, 10]],
     gulerod:   ['cirka 3 måneder', [7, 8, 9, 10, 11]],
     loeg:      ['cirka 4 måneder', [7, 8, 9]],
@@ -147,6 +158,15 @@
     korn: [
       { id: 'vaarhvede', navn: 'Vårhvede', info: 'Almindelig hvede. Gror hurtigt.' },
       { id: 'spelt', navn: 'Spelt', udbytte: 0.75, vare: 'spelt', info: 'En gammel hvedeart. Giver mindre, men sælges dyrere.' }
+    ],
+    /* V3.04: rug og havre */
+    rug: [
+      { id: 'vinterrug', navn: 'Vinterrug', info: 'Sås om efteråret og står på marken hele vinteren. Høstes i august.' },
+      { id: 'svedjerug', navn: 'Svedjerug', tid: 1.3, udbytte: 1.35, info: 'En gammel slags med meget lange strå. Langsommere, men giver mere.' }
+    ],
+    havre: [
+      { id: 'gulhavre', navn: 'Gul havre', info: 'Den almindelige havre med lyse kerner.' },
+      { id: 'sorthavre', navn: 'Sort havre', tid: 1.3, udbytte: 1.35, info: 'En gammel slags med mørke skaller. Langsommere, men giver mere.' }
     ],
     kartoffel: [
       { id: 'nyekartofler', navn: 'Nye kartofler', tid: 0.7, udbytte: 0.8, info: 'Tidlige kartofler. Hurtige, men færre.' },
@@ -238,7 +258,9 @@
   Object.keys(KG.CROPS).forEach(function (k) { var c = KG.CROPS[k]; if (!c.pris) return; KG.PRIS_FOER[k] = c.pris; c.pris = Math.max(1, Math.round(c.pris * KG.PRIS_FAKTOR)); });
   KG.CROP_ORDER = ['kloever', 'korn', 'kartoffel', 'gulerod', 'loeg', 'kaal', 'tomat', 'jordbaer',
     /* V3.01 del A: de nye i den rækkefølge, de låses op */
-    'salat', 'porre', 'agurk', 'squash', 'selleri', 'asparges', 'artiskok', 'graeskar'];
+    'salat', 'porre', 'agurk', 'squash', 'selleri', 'asparges', 'artiskok', 'graeskar',
+    /* V3.04: rug og havre */
+    'rug', 'havre'];
   /* de afgrøder, man har fra start. Resten låses op med opgaver */
   KG.CROP_START = ['kloever', 'korn'];
 
@@ -268,7 +290,8 @@
   KG.TRAE_ARTER_ORDER = ['aeble', 'paere', 'kirsebaer'];
   Object.keys(KG.TREES).forEach(function (id) { var t = KG.TREES[id]; t.art = t.art || 'aeble'; var A = KG.TRAE_ARTER[t.art]; t.vare = A.vare; if (!t.plager) t.plager = A.plager; });
   KG.traeArt = function (sort) { var t = KG.TREES[sort]; return t ? KG.TRAE_ARTER[t.art] : KG.TRAE_ARTER.aeble; };
-  KG.TREE_PRIS = [150, 250, 400, 600, 850, 1200, { moenter: 1700, blade: 2 }, { moenter: 2300, blade: 3 }];
+  /* V3.04 (Kaspers ønske 15/12): en tredje række træer, så der er 12 pladser */
+  KG.TREE_PRIS = [150, 250, 400, 600, 850, 1200, { moenter: 1700, blade: 2 }, { moenter: 2300, blade: 3 }, { moenter: 2800, blade: 3 }, { moenter: 3300, blade: 3 }, { moenter: 3800, blade: 3 }, { moenter: 4400, blade: 3 }];
   KG.TREE_ORDER = ['aeble', 'aeble2'];   // æbletræerne (øvebanen og guiden). Alle træer: KG.TREE_ALLE
   KG.TREE_ALLE = ['aeble', 'aeble2', 'paere', 'paere2', 'kirsebaer', 'kirsebaer2'];
 
@@ -369,7 +392,7 @@
   KG.XP = {
     saa: 1, saaStribe: 1, stribe: 2, mark: 5, nyStribe: 4, plant: 3, busk: 3, pluk: 3, pluk_busk: 3,
     dyr: 3, fodr: 1, saml: 4, ved: 2, mariehoens: 2, kort: 5, opgave: 8, dagsgave: 2, pynt: 6, byg: 10, start: 2, hent: 6, saelg: 0, klap: 3,   // klap: V3.03, klap gårdhunden eller gårdkatten, når de vil klappes
-    hoest: { kloever: 1, korn: 2, kartoffel: 3, gulerod: 5, loeg: 7, kaal: 8, tomat: 10, jordbaer: 12,
+    hoest: { kloever: 1, korn: 2, havre: 2, rug: 3, kartoffel: 3, gulerod: 5, loeg: 7, kaal: 8, tomat: 10, jordbaer: 12,
       salat: 3, squash: 5, asparges: 6, porre: 7, agurk: 8, selleri: 11, artiskok: 11, graeskar: 12 }
   };
   /* samlet erfaring for at nå niveau 1, 2, 3 ... Efter tabellen koster hvert niveau NIVEAU_STEP mere.
@@ -384,12 +407,12 @@
     3: { afgroede: 'gulerod', marker: 8, dyr: 'faar', byg: ['moelle', 'mosteri', 'faelder'] },
     4: { afgroede: 'kaal', marker: 9, dyr: 'loebeaender', byg: ['bageri', 'insektnet'] },
     5: { afgroede: 'loeg', marker: 10, dyr: 'koeer' },
-    6: { marker: 12, byg: ['mejeri', 'drivhus'] },
+    6: { afgroede: 'rug', marker: 12, byg: ['mejeri', 'drivhus'] },   // V3.04: rug
     /* V3.01 del A: de nye afgrøder og træer, én ny ting pr. niveau fra 7 til 16 (trae: en ny slags frugttræ) */
     7: { afgroede: 'salat', marker: 13, dyr: 'grise' },
     8: { afgroede: 'porre', marker: 14, byg: ['spinderi'] },
     9: { afgroede: 'agurk', marker: 16 },
-    10: { trae: 'paere', marker: 17 },
+    10: { afgroede: 'havre', trae: 'paere', marker: 17 },   // V3.04: havre
     11: { afgroede: 'squash', marker: 18 },
     12: { afgroede: 'selleri', marker: 20 },
     13: { trae: 'kirsebaer', marker: 21 },

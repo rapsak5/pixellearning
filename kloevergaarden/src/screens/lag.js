@@ -408,14 +408,25 @@
     const A = KG.traeArt(sort), f = KG.CROPS[A.vare].navn;
     return { A, t: A.navn + 'et', f, fl: f.toLowerCase(), fb: A.frugtene, aeble: A.id === 'aeble' };
   };
+  /* V3.04 (Kaspers ønske 15/12): sælg træet eller busken. Knappen viser, hvor mange mønter man får. Det første tryk spørger, det andet sælger */
+  const saelgKnap = (ctx, L, x, y, penge, strax, hvad, fn, zone) => {
+    const sp = L.sikker && KG.time - L.sikker < 6;
+    KG.pillBtn(ctx, x, y, 300, 90, (sp ? 'Ja, +' : 'Sælg +') + KG.fmt(penge), () => {
+      if (strax || sp) { fn(); KG.close(L); return; }
+      L.sikker = KG.time; KG.say('Vil du sælge ' + hvad + '? Du får ' + penge + ' mønter, og så er pladsen fri. Tryk igen for at sælge.');
+    }, zone, { art: { name: 'item', params: { kind: 'coin' } }, gold: !!sp, size: 32 });
+  };
   LAG.traeInfo = (slot) => {
     const L = {
       name: 'traeinfo',
       enter() { const st = KG.st, v = SIM.treeView(st, st.trees[slot], KG.now()), o = traeOrd(st.trees[slot].sort);
+        if (v.ready) return;   // V3.04: laden er fuld. Det har G.pick sagt
         KG.say(v.udtjent ? o.t + ' er blevet for gammelt og er gået ud. Fæld det, så kan du plante et nyt.' : v.doed ? o.t + ' er dødt af kræft. Fæld det, så kan du plante et nyt.' : v.syg ? o.t + ' har kræft. Det giver kun halvt så mange ' + o.fl + ', til du beskærer de syge grene.' : v.gammel ? o.t + ' er blevet gammelt og giver færre ' + o.fl + '. Du kan fælde det og plante et nyt.' : v.gen ? o.fb.charAt(0).toUpperCase() + o.fb.slice(1) + ' vokser.' : 'Træet vokser. Det giver ' + o.fl + ', når det er stort.'); },
       draw(ctx, t) {
         const st = KG.st, tr = st.trees[slot], now = KG.now(), v = SIM.treeView(st, tr, now), s = KG.slideIn(L, t);
-        if (!tr.sort || v.ready) { KG.close(L); return; }
+        /* V3.04: er laden fuld, bliver vinduet åbent, så man kan sælge træet eller gå i laden */
+        const fuld = !!tr.sort && v.ready && !KG.G.pladsTil(SIM.traeVare(tr.sort), SIM.pickYield(st, tr));
+        if (!tr.sort || (v.ready && !fuld)) { KG.close(L); return; }
         const pw = 1000, ph = 600, px = (KG.W - pw) / 2, py = 230 + (1 - s) * 60;
         KG.dim(ctx, 0.45 * s, () => KG.close(L)); ctx.globalAlpha = s;
         ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
@@ -428,30 +439,33 @@
           KG.pillBtn(ctx, KG.W / 2 - 230, py + ph - 150, 460, 110, 'Fæld', () => { KG.G.faeld(slot); KG.close(L); }, 'faeld', { art: { name: 'icon', params: { kind: 'hammer' } } });
           ctx.globalAlpha = 1; return;
         }
-        art(ctx, { name: 'tree', params: { kind: tr.sort, fruit: false, blossom: !!v.blossom, seed: slot } }, px + 190, py + 250, 260, 300);
+        art(ctx, { name: 'tree', params: { kind: tr.sort, fruit: fuld, blossom: !!v.blossom, seed: slot } }, px + 190, py + 250, 260, 300);
         ui.text(ctx, px + 360, py + 100, KG.TREES[tr.sort].kort, 56, { fill: COL.ink, anchor: 'left', weight: 700 });
         /* v0.34: hvor mange høster træet har tilbage */
         ui.text(ctx, px + 360, py + 240, v.tilbage + (v.tilbage === 1 ? ' høst tilbage' : ' høster tilbage'), 34, { fill: v.tilbage <= 3 ? COL.red : COL.soft, anchor: 'left', weight: 600 });
         if (v.syg) ui.text(ctx, px + pw - 90, py + 100, 'Syg', 46, { fill: COL.red, anchor: 'right', weight: 700 });
         else if (v.gammel) ui.text(ctx, px + pw - 90, py + 100, 'Gammel', 46, { fill: COL.soft, anchor: 'right', weight: 700 });
-        ui.timer(ctx, px + 470, py + 180, SIM.clock(v.left));
-        if (v.syg) {
+        if (fuld) ui.text(ctx, px + 360, py + 180, 'Laden er fuld', 42, { fill: COL.red, anchor: 'left', weight: 700 });
+        else ui.timer(ctx, px + 470, py + 180, SIM.clock(v.left));
+        const saelgTrae = () => saelgKnap(ctx, L, px + 40, py + ph - 140, SIM.salgsPris(st, 'trae', slot), v.gammel, 'træet', () => KG.G.faeld(slot), 'faeld');
+        if (v.syg && !fuld) {
+          saelgTrae();
           const kp = { moenter: KG.REGLER.kraeft.beskaer };
           KG.pillBtn(ctx, px + 360, py + 360, 420, 110, 'Beskær', () => { const r = KG.G.beskaer(slot); if (r.ok) KG.close(L); }, 'beskaer', { art: { name: 'icon', params: { kind: 'harvest' } }, disabled: !SIM.afford(st, kp) });
           KG.price(ctx, px + 820, py + 415, kp, 40, { anchor: 'left' });
-          KG.lines(ctx, px + pw / 2 + 120, py + ph - 70, 'Kræft. Træet giver halvt, til du beskærer', 32, pw - 300, { fill: COL.red, weight: 600 });
+          KG.lines(ctx, px + 366, py + ph - 95, 'Kræft. Træet giver halvt, til du beskærer', 32, pw - 390, { fill: COL.red, weight: 600, anchor: 'left' });
           ctx.globalAlpha = 1; return;
         }
-        /* V3.03: alle træer kan fældes. Et sundt træ kræver to tryk, så man ikke fælder det ved et uheld */
-        { const penge = SIM.salgsPris(st, 'trae', slot), sp = L.sikker && KG.time - L.sikker < 6;
-          KG.pillBtn(ctx, px + 50, py + ph - 140, 260, 90, sp ? 'Ja, fæld' : 'Fæld', () => { if (v.gammel || sp) { KG.G.faeld(slot); KG.close(L); return; } L.sikker = KG.time; KG.say('Vil du fælde træet? Du får ' + penge + ' mønter, træ og kvas. Tryk igen for at fælde det.'); }, 'faeld', { art: { name: 'icon', params: { kind: 'hammer' } }, gold: !!sp }); }
+        /* V3.03 og V3.04: alle træer kan sælges. Et sundt træ kræver to tryk, så det ikke sker ved et uheld */
+        saelgTrae();
+        if (fuld) KG.pillBtn(ctx, px + pw - 320, py + ph - 140, 280, 90, 'Laden', () => { KG.close(L); KG.open(LAG.lade()); }, 'til_laden', { art: { name: 'icon', params: { kind: 'lade' } }, size: 36 });
         const n = SIM.pickYield(st, tr), y = py + 320, o = traeOrd(tr.sort);   // V3.03: lidt længere nede, så æblerne ikke dækker "høster tilbage"
         ui.text(ctx, px + 360, y, o.f, 40, { fill: COL.soft, anchor: 'left', weight: 600 });
         for (let i = 0; i < Math.min(n, 12); i++) KG.putFit(ctx, 'item', { kind: o.A.vare }, px + 520 + (i % 6) * 64, y - 30 + Math.floor(i / 6) * 64, 58, 58);
         const pol = SIM.pollination(st, o.A.id), sorts = pol >= KG.REGLER.toSorter ? 2 : 1, bi = SIM.has(st, 'bistade');
-        const why = v.gammel ? 'Gamle træer giver færre ' + o.fl : sorts < 2 ? 'Plant en anden sort. Så får du flere ' + o.fl : !bi ? 'Et bistade giver endnu flere ' + o.fl : 'Fuld bestøvning';
-        KG.lines(ctx, px + 340, py + ph - 110, why, 32, pw - 380, { fill: !v.gammel && sorts >= 2 && bi ? COL.green : COL.soft, weight: 600, anchor: 'left' });   // V3.03: Fæld-knappen står nederst til venstre
-        if (!v.gammel) KG.rigtigLinje(ctx, px + 640, py + 180, KG.CROPS[o.A.vare].rigtig, 26, pw - 700);
+        const why = fuld ? 'Sælg noget i laden, så kan du plukke' : v.gammel ? 'Gamle træer giver færre ' + o.fl : sorts < 2 ? 'Plant en anden sort. Så får du flere ' + o.fl : !bi ? 'Et bistade giver endnu flere ' + o.fl : 'Fuld bestøvning';
+        KG.lines(ctx, px + 366, py + ph - 110, why, 32, fuld ? pw - 700 : pw - 406, { fill: !v.gammel && sorts >= 2 && bi ? COL.green : COL.soft, weight: 600, anchor: 'left' });   // V3.03: Fæld-knappen står nederst til venstre
+        if (!v.gammel && !fuld) KG.rigtigLinje(ctx, px + 640, py + 180, KG.CROPS[o.A.vare].rigtig, 26, pw - 700);
         ctx.globalAlpha = 1;
       },
       key(k) { if (k === 'Escape') KG.close(L); }
@@ -521,8 +535,7 @@
           ui.text(ctx, px + 340, py + ph - 80, 'Gamle buske giver færre bær', 34, { fill: COL.soft, anchor: 'left', weight: 600 });
         } else KG.lines(ctx, px + 340 + (pw - 400) / 2, py + ph - 80, SIM.has(st, 'bistade') ? d.info : 'Et bistade giver flere bær.', 32, pw - 420, { fill: COL.soft, weight: 500 });
         /* V3.03: alle buske kan graves op. En sund busk kræver to tryk */
-        { const penge = SIM.salgsPris(st, 'busk', slot), sp = L.sikker && KG.time - L.sikker < 6;
-          KG.pillBtn(ctx, px + 50, py + ph - 140, 270, 90, sp ? 'Ja, grav op' : 'Grav op', () => { if (v.gammel || sp) { KG.G.fjernBusk(slot); KG.close(L); return; } L.sikker = KG.time; KG.say('Vil du grave busken op? Du får ' + penge + ' mønter og kvas. Tryk igen for at grave den op.'); }, 'fjern_busk', { gold: !!sp }); }
+        saelgKnap(ctx, L, px + 40, py + ph - 140, SIM.salgsPris(st, 'busk', slot), v.gammel, 'busken', () => KG.G.fjernBusk(slot), 'fjern_busk');   // V3.04
         ctx.globalAlpha = 1;
       },
       key(k) { if (k === 'Escape') KG.close(L); }

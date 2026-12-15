@@ -20,7 +20,7 @@ check('alle forædlede varer følger reglen (højst 1 mønt pr. stk. fra)', rows
 check('ingen vare falder ud af mønstret (A mellem 12 og 24)', rows.every((r) => r.A >= 12 && r.A <= 24), rows.map((r) => r.k + ' ' + r.A.toFixed(1)).join(', '));
 check('forædling giver stadig mindst dobbelt værdi (v0.34)', rows.every((r) => r.vaerdi >= 2 * r.ind - r.n), rows.filter((r) => r.vaerdi < 2 * r.ind - r.n).map((r) => r.k).join());
 check('varer uden dyre råvarer følger kvadratroden (A = 13)', rows.filter((r) => r.vaerdi > 2 * r.ind + r.n).every((r) => Math.abs(r.A - R.A) < 0.5), rows.map((r) => r.k + ' ' + r.A.toFixed(1)).join(', '));
-check('skalaen er holdt: samlet tillæg 2.000 til 2.600 (før 2.279)', (() => { const s = rows.reduce((a, r) => a + r.till, 0); return s >= 2000 && s <= 2600; })(), rows.reduce((a, r) => a + r.till, 0));
+check('skalaen er holdt: samlet tillæg 2.000 til 2.600 (før 2.279), uden de tre nye varer fra V3.04', (() => { const s = rows.filter((r) => !['rugmel', 'rugbroed', 'havregryn'].includes(r.k)).reduce((a, r) => a + r.till, 0); return s >= 2000 && s <= 2600; })(), rows.reduce((a, r) => a + r.till, 0));
 const mel = rows.find((r) => r.k === 'mel'), ost = rows.find((r) => r.k === 'ost'), smoer = rows.find((r) => r.k === 'smoer');
 check('korte varer giver flere mønter pr. minut end lange (smør mod ost)', smoer.prMin > ost.prMin, smoer.prMin.toFixed(2) + ' ' + ost.prMin.toFixed(2));
 check('mel er ikke længere næsten gratis (A var 5,1)', mel.A > 12, mel.A.toFixed(1));
@@ -56,7 +56,8 @@ check('pladsen viser dobbelt udbytte', SIM.slotView(s, 'moelle', 0, T0 + H).ud.m
 const h1 = SIM.prodHent(s, 'moelle', T0 + 6 * HMS);
 check('hent giver 8 mel og dobbelt erfaring', h1.ok && SIM.har(s, 'mel') === 8 && h1.xp === KG.XP.hent * 2, JSON.stringify({ mel: SIM.har(s, 'mel'), xp: h1.xp }));
 SIM.portionKoeb(s, 'moelle', T0);
-check('3 mel tager over 6 timer: kan ikke vælges, og 2 er stadig valgt', SIM.portioner(s, 'moelle').join() === '1,2,3' && !SIM.portionMulig(s, 'moelle', 3) && SIM.vaelgPortion(s, 'moelle', 3).why === 'lang' && SIM.portion(s, 'moelle') === 2);
+check('3 mel tager over 6 timer og kan ikke startes. 3 havregryn kan (V3.04)', SIM.portioner(s, 'moelle').join() === '1,2,3' && !SIM.portionOk(s, 'moelle', 0, 3) && SIM.portionOk(s, 'moelle', 2, 3) && SIM.portionMulig(s, 'moelle', 3));
+SIM.vaelgPortion(s, 'moelle', 2);
 check('prodStart nægter en portion over 6 timer', SIM.prodStart(s, 'moelle', 0, T0 + 7 * HMS, 3).why === 'lang');
 check('én ad gangen kan altid vælges', SIM.vaelgPortion(s, 'moelle', 1).ok && SIM.portion(s, 'moelle') === 1);
 const mj = ny(); mj.byg.mejeri.lvl = 1; mj.port = { mejeri: { lvl: 3, n: 1 } };

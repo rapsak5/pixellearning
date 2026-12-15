@@ -104,7 +104,8 @@
     if (!r || !r.ok || tut(st)) return r;
     SIM.matSikr(st, now);
     var R = KG.MAT_R, x = st.matx;
-    if (r.crop === 'korn') { x.korn++; if (x.korn >= R.halm.korn) { x.korn = 0; r.halm = SIM.giveMat(st, 'halm', 1); } }
+    if (r.crop === 'korn' || r.crop === 'rug' || r.crop === 'havre') {   // V3.04: rug og havre giver også halm
+      x.korn++; if (x.korn >= R.halm.korn) { x.korn = 0; r.halm = SIM.giveMat(st, 'halm', 1); } }
     x.hoest++;
     if (x.hoest >= R.sten.hver) {
       x.hoest = 0;

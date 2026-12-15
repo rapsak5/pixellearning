@@ -6,6 +6,20 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.04 (15/12 2026): rug og havre, flere pladser i husene, en tredje række træer og sælg træer
+
+Kaspers ønsker kl. 08.52: der skal være steder at komme kornet og frugten hen.
+
+* **Rug** (niveau 6, 10 minutter) og **havre** (niveau 10, 6 minutter), hver med to sorter. Begge giver halm, kan gemmes som såsæd og rammes af markmus. Har man nået niveauet, kommer de med det samme i et gammelt gem.
+* **Møllen:** 10 rug bliver til 4 rugmel, 10 havre til 4 havregryn. **Bageriet:** 4 rugmel bliver til 3 rugbrød. Alle tre varer kan sælges fra laden, stå i gårdbutikken og komme på sedlerne. `tidNu` på en afgrøde er tiden i spillet uden tillægget fra v0.28.
+* **Pladser:** møllen, syltehuset, bageriet og mosteriet laver to hold på samme tid fra start (`KG.START_PLADSER`). Hver udvidelse lægger én til, så de ender på 5. Drivhuset, mejeriet og spinderiet starter med 1 som før.
+* **Mosteriet** bruger 18 æbler pr. hold og giver 6 most (før 12 og 4).
+* **Træer:** 12 pladser i tre rækker. Den nye række (id 8 til 11) står bagerst, og hækken er rykket om bag den. Alle slags træer kan stå på alle pladser. Træ nr. 9 til 12 koster 2.800, 3.300, 3.800 og 4.400 mønter og 3 kløverblade.
+* **Sælg:** knappen i træets og buskens vindue hedder nu Sælg og viser mønterne (en fjerdedel af den sidste pris). To tryk på et sundt træ. Er laden fuld, åbner vinduet også for et modent træ, med en knap til laden. Et sygt træ kan også sælges.
+* Billeder: ni nye fra Gemini (batch 304). Nye replikker er stille, til Isabella har indtalt dem.
+* Test: `tools/test_v304.cjs` (29 tjek). Rettet til de nye tal: test_sim, test_v029, test_v301_foraedling, test_v301_samling. test_guide fejler en gang imellem på tid, også på V3.03.
+* V3.03 var aldrig pushet. Den er genskabt fra forhåndsvisningen og ligger som sin egen commit før denne.
+
 ## V3.03 (14/12 2026 nat): dyr der går rundt, færre sten og plager, lavere priser og ting for materialer
 
 Kaspers ønsker fra telefonen kl. 22.22.

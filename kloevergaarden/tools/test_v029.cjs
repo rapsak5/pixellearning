@@ -26,12 +26,12 @@ const { setup } = require('./testlib.cjs');
 
   /* 1. bageriet kan udvides og laver flere ting på samme tid */
   const u = await page.evaluate(() => { const KG = window.KG, st = KG.st, n = Date.now(), S = KG.SIM;
-    const a = S.prodStart(st, 'bageri', 0, n), b = S.prodStart(st, 'bageri', 0, n);
+    const a = S.prodStart(st, 'bageri', 0, n), b1 = S.prodStart(st, 'bageri', 0, n), b = S.prodStart(st, 'bageri', 0, n);
     const r1 = S.bygStart(st, 'bageri', n); S.bygSkynd(st, 'bageri', n);
     const c = S.prodStart(st, 'bageri', 0, n);
-    return { a: a.ok, b: b.ok, bwhy: b.why, r1: r1.ok, lvl: st.byg.bageri.lvl, c: c.ok, pl: S.pladser(st, 'bageri', n), slots: S.slots(st, 'bageri', n).map((q) => q.state) }; });
-  check('bageriet har én plads fra start', u.a && !u.b && u.bwhy === 'travl', JSON.stringify(u));
-  check('bageriet kan udvides til to pladser og bager to ting på samme tid', u.r1 && u.lvl === 2 && u.c && u.pl === 2 && u.slots.join() === 'laver,laver', JSON.stringify(u));
+    return { a: a.ok && b1.ok, b: b.ok, bwhy: b.why, r1: r1.ok, lvl: st.byg.bageri.lvl, c: c.ok, pl: S.pladser(st, 'bageri', n), slots: S.slots(st, 'bageri', n).map((q) => q.state) }; });
+  check('bageriet har to pladser fra start (V3.04, før én)', u.a && !u.b && u.bwhy === 'travl', JSON.stringify(u));
+  check('bageriet kan udvides til tre pladser og bager tre ting på samme tid', u.r1 && u.lvl === 2 && u.c && u.pl === 3 && u.slots.join() === 'laver,laver,laver', JSON.stringify(u));
   check('mosteriet kan også udvides', await G(page, "window.KG.BYG.mosteri.lvl.length === 4 && window.KG.BYG.mosteri.lvl[1].udvid === true"));
   await page.evaluate(() => { const KG = window.KG, st = KG.st, n = Date.now(); KG.st.prod.bageri.readyAt = n - 1; KG.open(KG.LAG.byg('bageri')); });
   await sleep(700); await shot(page, 'v029_01_bageri_pladser');

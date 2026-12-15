@@ -74,6 +74,7 @@
   const centerOf = (id) => [offX(id) + AW(id) / 2, offY(id) + AH(id) / 2];
   /* v0.28: hvor kameraet kigger hen i et område. På Marken er det de første marker, ikke midten af de 28 */
   const fokusOf = (id) => {
+    if (id === 'frugthaven' && !tut()) { const m = centerOf(id); return [m[0] + 150, m[1] - 40]; }   // V3.04: lidt til højre, så den tredje række træer er fri af knapperne
     if (id !== 'marken' || !KG.FIELD.fokus) return centerOf(id);
     const m = MIDT.marken(), f = KG.FIELD.fokus, TW = twBase() * TWMUL.marken;
     const lx = LWa(id) / 2 + ((f[0] - f[1]) - (m[0] - m[1])) * TW / 2, ly = CY + CYA[id] + (Ha(id) - KG.H) / 2 + ((f[0] + f[1]) - (m[0] + m[1])) * TW / 4;
@@ -366,7 +367,7 @@
     if (v.doed || (v.syg && !v.ready)) { KG.sfx.tap(); KG.open(KG.LAG.traeInfo(slot)); return; }   // v3.01: et sygt træ med æbler kan plukkes (halv høst)
     if (SIM.plageRamt(st, 't', slot) && !v.ready) { G.plageTap('t', slot); return; }
     if (!t.sort) { KG.sfx.tap(); KG.open(KG.LAG.trae(slot)); if (tut()) KG.TUT.on('menu'); }
-    else if (v.ready) G.pick(slot);
+    else if (v.ready) { const r = G.pick(slot); if (r && r.why === 'plads' && !tut()) KG.open(KG.LAG.traeInfo(slot)); }   // V3.04: fuld lade, så kan træet sælges her
     else { KG.sfx.tap(); KG.open(KG.LAG.traeInfo(slot)); }
   };
 
@@ -380,12 +381,12 @@
   G.faeld = (slot) => {
     const st = KG.st, r = SIM.faeld(st, slot); if (!r.ok) return r;
     const c = treePt(slot); KG.sfx.tap(); FX.pop(c[0], c[1] - 40, '#e6c27a'); G.farmer.hop = 1;
-    KG.say('Træet er fældet. Nu kan du plante et nyt.'); if (r.moenter) { FX.fly('coin', c[0], c[1] - 80, 3, r.moenter); FX.text(c[0] + 90, c[1] - 110, '+' + KG.fmt(r.moenter), { icon: 'coin', fill: '#ffe27a', size: 44 }); } KG.save(); return r;
+    KG.say(r.moenter ? 'Træet er solgt. Nu kan du plante et nyt.' : 'Træet er fældet. Nu kan du plante et nyt.'); if (r.moenter) { FX.fly('coin', c[0], c[1] - 80, 3, r.moenter); FX.text(c[0] + 90, c[1] - 110, '+' + KG.fmt(r.moenter), { icon: 'coin', fill: '#ffe27a', size: 44 }); } KG.save(); return r;
   };
   G.fjernBusk = (slot) => {
     const st = KG.st, r = SIM.fjernBusk(st, slot); if (!r.ok) return r;
     const c = buskPt(slot); KG.sfx.tap(); FX.pop(c[0], c[1] - 30, '#e6c27a'); G.farmer.hop = 1;
-    KG.say('Busken er gravet op. Nu kan du plante en ny.'); if (r.moenter) { FX.fly('coin', c[0], c[1] - 60, 3, r.moenter); FX.text(c[0] + 90, c[1] - 90, '+' + KG.fmt(r.moenter), { icon: 'coin', fill: '#ffe27a', size: 44 }); } KG.save(); return r;
+    KG.say(r.moenter ? 'Busken er solgt. Nu kan du plante en ny.' : 'Busken er gravet op. Nu kan du plante en ny.'); if (r.moenter) { FX.fly('coin', c[0], c[1] - 60, 3, r.moenter); FX.text(c[0] + 90, c[1] - 90, '+' + KG.fmt(r.moenter), { icon: 'coin', fill: '#ffe27a', size: 44 }); } KG.save(); return r;
   };
 
   /* bærbuske */
@@ -720,7 +721,7 @@
     setIso('frugthaven');
     const st = KG.st, now = KG.now(), O = KG.ORCHARD, items = [], snow = KG.SNE, open = !!st.omraader.frugthaven;
     sideTrees(items, 23, snow);
-    for (let i = 0; i < 9; i++) items.push({ n: 'bush', p: { seed: i + 4, snow }, gx: -1.6 + i * 0.95, gy: -1.9 + (i % 2) * 0.12 });
+    for (let i = 0; i < 9; i++) items.push({ n: 'bush', p: { seed: i + 4, snow }, gx: -1.6 + i * 0.95, gy: -4.4 + (i % 2) * 0.12 });   // V3.04: hækken er rykket om bag den tredje række træer
     /* vinmarken til venstre med roser for enden af rækkerne (kun pynt indtil videre) */
     for (let r = 0; r < 3; r++) for (let i = 0; i < 4; i++) { const g = atScreen(-0.92 + i * 0.08 + r * 0.045, 430 + r * 130 + i * 22); items.push({ n: i === 0 ? 'rose' : 'vine', p: { seed: r * 4 + i }, gx: g[0], gy: g[1] }); }
     /* blomstereng til højre */
