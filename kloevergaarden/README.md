@@ -6,6 +6,15 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.06 (18/12 2026): øvebanen kan gennemføres igen, og den kan altid springes over
+
+Kaspers fejlmelding kl. 13.06: i øvebanen stod alle afgrøder på én lang række, så kløveren lå uden for skærmen og ikke kunne vælges.
+
+- **Så-menuen i øvebanen** viser kun kløver og hvede (`KG.TUT.menuIds`). Kortene står midt på skærmen, og hånden peger altid på et kort, man kan se. Fejlen kom med V3.01, da menuen fik sider: i øvebanen blev siderne slået fra, og så kom alle afgrøderne med på én række.
+- **Spring over** tegnes nu øverst (`KG.TUT.drawTop`), så knappen kan trykkes på i alle trin, også mens så-menuen eller et andet vindue er åbent. Ja lukker alle vinduer og giver Frugthaven og gaverne som før.
+- Cache: alle scripts har `?v=306`.
+- Test: `tools/test_tutorial.cjs` (34 tjek). Robotten gennemfører øvebanen ved kun at følge hånden med rigtige tryk i 844x390, 667x375 og 932x430, og springer over fra menuen og midt i trin 2. test_sim, test_flow, test_play, test_rundvisning, test_v301_afgroeder og test_v305 er grønne. test_guide fejler på tid som før (også uden ændringen).
+
 ## V3.05 (15/12 2026): frugt og bær i gårdbutikken, pæremost og to nye slags syltetøj
 
 Kaspers ønske kl. 12.15.

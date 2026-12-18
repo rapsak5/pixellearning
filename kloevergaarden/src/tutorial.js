@@ -36,6 +36,8 @@
     if (l) KG.say(T.line.replace(/^Hej [^!]+!/, (m) => (KG.VOICE && KG.VOICE.has(m) ? m : 'Hej!')));
   }
   const crop = () => (T.step === 1 ? 'kloever' : 'korn');
+  /* V3.06: så-menuen i øvebanen viser kun de to afgrøder, Otto bruger. Så ligger kløveren altid midt på skærmen */
+  T.menuIds = () => ['kloever', 'korn'].filter((id) => KG.CROPS[id]);
   T.active = () => T.running && KG.st.tut < DONE;
   T.start = () => {
     const st = KG.st, now = KG.now();
@@ -54,7 +56,8 @@
     KG.trigger('oevebane6');                                       // det første spørgsmål venter som en lille kløver
     KG.save(); KG.go('kort', { first: true });
   };
-  T.skip = () => KG.open(KG.LAG.spoerg('Vil du springe øvebanen over?', () => { KG.hush(); T.finish(); }));
+  /* V3.06: Spring over virker altid, også når så-menuen eller et andet vindue er åbent. Vinduerne lukkes først */
+  T.skip = () => { if (KG.top() && KG.top().name === 'spoerg') return; KG.open(KG.LAG.spoerg('Vil du springe øvebanen over?', () => { KG.hush(); while (KG.top()) KG.close(); T.finish(); })); };
   T.cardOK = () => false;
   T.show = () => false;
   T.hint = () => T.line;
@@ -95,8 +98,7 @@
     /* tre prikker: hvor langt er vi */
     for (let i = 1; i <= TRIN; i++) { ctx.fillStyle = i < T.step ? '#6cc94f' : i === T.step ? '#ffc93c' : 'rgba(255,246,224,.6)'; ctx.strokeStyle = '#5a3418'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(bx + 40 + (i - 1) * 38, by - 26, i === T.step ? 15 : 11, 0, 7); ctx.fill(); ctx.stroke(); }
     if (T.sub === 'ros' || T.sub === 'slut') KG.btn(ctx, bx + bw - 20, by + bh - 10, 54, 'next', () => T.next(), 'tut_videre', { gold: true });
-    /* lille knap til voksne */
-    KG.pillBtn(ctx, KG.LW - 320, 1000, 284, 62, 'Spring over', () => T.skip(), 'spring_over', { gold: false, size: 30 });
+    /* Spring over tegnes i drawTop, så den ligger øverst og altid kan trykkes på */
   };
   /* peg-hånden tegnes øverst, også oven på menuer */
   const zonePt = (name) => { const zs = KG.zones(); for (let i = zs.length - 1; i >= 0; i--) if (zs[i].name === name) return [zs[i].x + zs[i].w / 2 + (zs[i].ox || 0), zs[i].y + zs[i].h / 2]; return null; };
@@ -110,5 +112,9 @@
     if (sub === 'ros' || sub === 'slut') return zonePt('tut_videre');
     return null;
   };
-  T.drawTop = (ctx, t) => { const p = T.target(); if (p) ui.hand(ctx, p[0] + 10, p[1] + 20, 1, t); };
+  T.drawTop = (ctx, t) => {
+    const p = T.target(); if (p) ui.hand(ctx, p[0] + 10, p[1] + 20, 1, t);
+    /* lille knap til voksne og til børn, der sidder fast. Ligger oven på alt, undtagen selve spørgsmålet */
+    if (T.active() && !KG.fading && !(KG.top() && KG.top().name === 'spoerg')) KG.pillBtn(ctx, KG.LW - 320, 1000, 284, 62, 'Spring over', () => T.skip(), 'spring_over', { gold: false, size: 30 });
+  };
 })();

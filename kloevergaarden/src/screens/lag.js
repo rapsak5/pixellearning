@@ -115,12 +115,13 @@
         KG.say(rt ? rt + ' ' + c.info + (isStrip ? '' : taalTxt(SIM.taalAfgroede(id))) : isStrip ? c.navn + '. ' + c.info : c.navn + '. ' + c.info + taalTxt(SIM.taalAfgroede(id)));
       },
       sider() { return isStrip || tut() ? 1 : Math.ceil(KG.CROP_ORDER.length / SAA_PR_SIDE); },
-      ids() { if (isStrip) return ['blomst']; const n = L.sider(), sd = Math.min(saaSide, n - 1); return n > 1 ? KG.CROP_ORDER.slice(sd * SAA_PR_SIDE, sd * SAA_PR_SIDE + SAA_PR_SIDE) : KG.CROP_ORDER; },
+      /* V3.06: i øvebanen vises kun kløver og hvede. Før stod alle afgrøder på én lang række, og kløveren lå uden for skærmen */
+      ids() { if (isStrip) return ['blomst']; if (tut()) return KG.TUT.menuIds ? KG.TUT.menuIds() : ['kloever', 'korn']; const n = L.sider(), sd = Math.min(saaSide, n - 1); return n > 1 ? KG.CROP_ORDER.slice(sd * SAA_PR_SIDE, sd * SAA_PR_SIDE + SAA_PR_SIDE) : KG.CROP_ORDER; },
       side(d) { const n = L.sider(); if (n < 2) return; saaSide = (Math.min(saaSide, n - 1) + d + n) % n; L.info = null; KG.sfx.tap(); },
       draw(ctx, t) { if (L.valg) L.drawSort(ctx, t); else L.drawCrops(ctx, t); },
       drawCrops(ctx, t) {
         const st = KG.st, s = KG.slideIn(L, t), ids = L.ids(), n = ids.length, sider = L.sider(), nL = sider > 1 ? SAA_PR_SIDE : n;   /* V3.01: alle sider har samme mål */
-        const cw = nL > 6 ? 214 : nL > 4 ? 280 : 300, gap = nL > 6 ? 14 : nL > 4 ? 24 : 34, pw = Math.max(980, nL * cw + (nL - 1) * gap + 120), px = (KG.W - pw) / 2, ch = isStrip ? 400 : 450;
+        const cw = nL > 6 ? 214 : nL > 4 ? 280 : 300, gap = nL > 6 ? 14 : nL > 4 ? 24 : 34, pw = Math.max(tut() ? 1200 : 980, nL * cw + (nL - 1) * gap + 120), px = (KG.W - pw) / 2, ch = isStrip ? 400 : 450;
         const ph = 150 + ch + (isStrip || tut() ? 110 : 150), py = Math.max(16, (KG.H - ph) / 2 - 10) + (1 - s) * 60;
         KG.dim(ctx, 0.45 * s, tut() ? null : () => KG.close(L));
         ctx.globalAlpha = s;
