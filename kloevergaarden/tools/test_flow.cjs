@@ -289,7 +289,8 @@ const { setup } = require('./testlib.cjs');
   await sleep(200); await shot(page, tag + '40_start_med_figur');
   await tap(page, 'm2'); check('startskærmen viser spillerens egne m² blomster', (await page.evaluate(() => KG.st.m2)) === 64 && /blomster/.test(await G(page, 'k.lastSay')));
   await toFarm(page); await tap(page, 'kort'); await waitScr(page, 'kort'); await sleep(400);
-  await tap(page, 'omr_soeen'); check('søen ligger i tåge og kan ikke købes', (await waitLayer(page, 'omraade')) && !(await G(page, 'k.zones()')).includes('laas_op'));
+  /* V3.07: Søen åbner på niveau 10 (vinduet Tag ned til søen). Før ligger den i tåge og kan ikke købes */
+  await tap(page, 'omr_soeen'); check('søen: i tåge under niveau 10, ellers Tag ned til søen', (await G(page, 'st.niveau')) < 10 ? (await waitLayer(page, 'omraade')) && !(await G(page, 'k.zones()')).includes('laas_op') : await waitLayer(page, 'soe_indgang'));
   await sleep(250); await shot(page, tag + '41_soeen'); await tap(page, 'luk');
   await tap(page, 'omr_skovkanten');
   check('kortet fører direkte til dyrene i Skovkanten', (await waitScr(page, 'gaard')) && (await waitFor(page, 'k.area === 2', 2000)));

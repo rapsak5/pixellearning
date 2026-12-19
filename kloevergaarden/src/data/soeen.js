@@ -142,7 +142,7 @@
   B.redekurv = {
     id: 'redekurv', navn: 'Redekurv', bestemt: 'Redekurven', type: 'soenatur', sted: 'soeen', niveau: 11,
     lvl: [{ pris: { lager: { pil: 6 } }, tid: 20 * M }], blad: 2 * H,
-    siger: 'En redekurv af pil i sivene. Gråænder lægger gerne æg i en kurv, hvor ræven ikke kan komme til.'
+    siger: 'En redekurv af pil i sivene. Ænder kan bygge rede i den, hvor ræven ikke kan komme til.'
   };
   B.flagermus = {
     id: 'flagermus', navn: 'Flagermuskasse', bestemt: 'Flagermuskassen', type: 'soenatur', sted: 'soeen', niveau: 12,
@@ -330,9 +330,9 @@
     janej('soe_odder', 'soe_odder', 'Odderen er fredet i Danmark.', true,
       'Odderen lever ved rent vand og spiser fisk, krebs og frøer.', 'Miljøstyrelsen'),
     janej('soe_tagroer', 'soe_siv', 'Man kan lægge tag af tagrør.', true,
-      'Et stråtag af tagrør kan holde i mange år.', ''),
+      'Tagrør vokser i rørskove ved søer og fjorde. Før i tiden blev de høstet om vinteren, når isen kunne bære.', 'Bolius'),
     janej('soe_flagermus', 'soe_flagermus', 'Vandflagermusen fanger insekter lige over vandet.', true,
-      'Om natten flyver den lavt hen over søen og fanger myg og andre insekter.', '')
+      'Om natten flyver den lavt hen over søen og kan tage insekter lige fra vandoverfladen.', 'Naturhistorisk Museum')
   ];
   KG.SOE_KORT = KORT;
   if (Array.isArray(KG.CARDS)) KORT.forEach(function (c) { if (!KG.CARDS.some(function (x) { return x.id === c.id; })) KG.CARDS.push(c); });
