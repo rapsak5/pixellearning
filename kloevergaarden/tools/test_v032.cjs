@@ -50,6 +50,6 @@ const { setup } = require('./testlib.cjs');
 
   /* 4. hunde og katte er tegnet i Gemini */
   check('hundene og kattene har billeder', await G(page, "['dyr_hund_brun','dyr_hund_sort','dyr_hund_plet','dyr_kat_roed','dyr_kat_sort','dyr_kat_graa','jul_hund','jul_kat'].every((n) => window.KG.DYBDE.har(n))"));
-  check('version 3.05', await G(page, "window.KG.VERSION === '3.05'"));
+  check('version 3.0x', await G(page, "/^3\\.0[5-9]$/.test(window.KG.VERSION)"));
   await T.finish();
 })();

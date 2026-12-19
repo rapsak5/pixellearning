@@ -6,6 +6,21 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.07 (19/12 2026, grenen kloever-soeen): Søen som et nyt lærred
+
+Kaspers ønske 19/12 kl. 19.30. Designet står i projektdokumentet `claude/kloevergaarden-soeen-design.md`. Prototype tegnet i kode af Claude. Billederne fra Gemini og ChatGPT kommer senere (`claude/kloevergaarden-soeen-billedprompt.md`). Ikke på main.
+
+- **Indgangen:** på Gården står billedet **Søen** med knappen **Tag derned** (højre for værkstedet, `G.SOE_SKILT` i `src/screens/gaard.js`), og en lille rund knap med søen ved siden af det lille kort. Første gang åbner vinduet **Tag ned til søen** (`LAG.soeIndgang`): niveau 10 og 2.500 mønter. Gårdskortet og Søens gamle tåge virker også (`KG.AREA.soeen.taage` og `senere` er nu sande under niveau 10).
+- **Lærredet** (`KG.screen('soe')` i `src/screens/soe.js`): 3.400 x 1.900 med en sø i midten. Træk, kast, knib, hjul og lupknapper. **Til gården** nederst til venstre (og Escape). Søskoven (6 træer: fæld, plant igen, vokser 2 t), siv (tagrør) og pil, bådhus, brændeskur, røgeri, fiskekøkken, fiskehandel, badebro, redekurv og flagermuskasse. Net og ruser ude i søen med bøjer. Fiskehejren, minken, odderen og affald kommer kun, mens man er ved søen (`SIM.soeTick`). Gårdens ur (`SIM.tick`) kører ikke ved søen, så plager og vejr på gården venter.
+- **Husene** står i `KG.BYG` med `sted: 'soeen'`, så gårdens byggeri, forædling, pladser, udvidelser, portioner og mestring virker uden ny kode (`LAG.byg`). Ruiner og byggeri ved søen har deres eget vindue (`LAG.soeByg`), fordi prisen kan have varer fra laden (`pris.lager`, fx tagrør). Bådhuset (`LAG.soeBaad`) og fiskehandleren (`LAG.soeHandel`) har deres egne vinduer.
+- **Varerne** (19 stk., `KG.SOE_VARER`) ligger i ladens kølerum og fylder ikke laden. Fiskekøkkenet bruger æg, mel, gulerødder og løg fra gården.
+- **Minispillene** (`src/screens/soe_spil.js`): Fiskestangen (`soe_fisk`): træk op og slip for at kaste (tre zoner), vent (nap er ikke bid), tryk ved bid, hold nede og slip, når fisken trækker, og vælg Behold eller Sæt ud på målebrættet. Mindstemål og fredning for gedde og sandart (`SIM.soeSkalUd`). Isfiskeri i januar og februar (`?is=1`). Svampejagten (`soe_svamp`): 12 svampe på skovbunden, nogle under blade, I kurven eller Lad den stå, 2,5 minut pr. tur. Højst 5 kløverblade om dagen fra minispil, gæster og affald (`SIM.soeBlad`).
+- **Regler:** `src/data/soeen.js` (tal, fakta og kilder) og `src/sim/soeen.js` (logik, `st.soe`). Grafik i kode: `src/art/soeen.js` (pakker `KG.ART.sprite` ind: `soe_*`, `item` og `bygning` for Søens ting). Lydeffekter i kode i `src/screens/soe.js` (`KG.SOE_SND`).
+- **Robotten:** `node tools/bot_soeen.cjs [dage]` spiller Søen sammen med gården (kroge `foer` og `efter` i `tools/bot.cjs`). Tabellerne i `tools/balance_soeen.md`: den flittige når niveau 20 samme dag som uden Søen, og mønterne hober sig op to dage senere (dag 17 i stedet for 15).
+- **Test:** `tools/test_soeen.cjs` (regler, robot og browser). `KUN_SIM=1` springer browseren over.
+- **Lyd:** Søens replikker er stille, til Isabella har indtalt dem (`KG.SOE_LINES`).
+- Cache: scripts `?v=307`.
+
 ## V3.06 (18/12 2026): øvebanen kan gennemføres igen, og den kan altid springes over
 
 Kaspers fejlmelding kl. 13.06: i øvebanen stod alle afgrøder på én lang række, så kløveren lå uden for skærmen og ikke kunne vælges.
@@ -330,7 +345,7 @@ Kræver `puppeteer-core` og en Chrome (`CHROME=/sti`, standard `/usr/bin/google-
 * Robotten i `tools/bot.cjs` spiller nu 30 dage med husene, portionerne, sedlerne og grøntkassen (V3.01), men uden plager, vejr, ræv og hænder.
 * Lydfiler med Isabella til de nye replikker i v0.4 (opgaver, trin 7, Frugthaven, Skovkanten, gaver). De er stille, indtil filerne er lavet. `tools/test_stemme.cjs` viser, hvilke der mangler.
 * Server: ingen fælles tæller og ingen topscorer.
-* Søen. Vinmarken i Frugthaven er kun pynt.
+* Søen er bygget som prototype på grenen kloever-soeen (V3.07). Vinmarken i Frugthaven er kun pynt.
 * Vidste du-kort til jordbær, kål, høns og sorter.
 * Zoom er kun testet med mus, hjul og simulerede fingre i hovedløs Chrome, ikke på en rigtig telefon.
 * Julekalender. Juleudgaven giver kun sne, nissehue og julebaggrunde.
