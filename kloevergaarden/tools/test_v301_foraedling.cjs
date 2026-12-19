@@ -150,7 +150,8 @@ async function browser() {
     await tap(page, 'prod_start0'); await sleep(400);
     check(w + ': Start laver 6 brød af 8 mel og 4 æg', await G(page, 'st.prod.bageri.n === 2 && st.lager.mel === 22 && st.lager.aeg === 16'));
     await tap(page, 'prod_start1'); await sleep(300);
-    check(w + ': honningkager i 2 tager over 6 timer og kan ikke startes', await G(page, '!st.prodX.bageri || !st.prodX.bageri[0] || !st.prodX.bageri[0].readyAt') && await G(page, 'window.__sagt.slice(-1)[0] === window.KG.MESTRING.siger.lang'));
+    /* V3.07: honningkager i 2 tager over 6 timer. Så laves 1 ad gangen i stedet for at låse opskriften (her mangler der honning) */
+    check(w + ': honningkager i 2 er for lange, så huset laver 1 ad gangen', await G(page, 'window.KG.SIM.portionFor(st, "bageri", 1) === 1 && window.__sagt.slice(-1)[0] !== window.KG.MESTRING.siger.lang && (!st.prodX.bageri || !st.prodX.bageri[0] || !st.prodX.bageri[0].readyAt)'));
     await shot(page, 'v301b_02_bageri_portion2_' + w);
     /* mestring: brødet bliver færdigt, og bageriet får sin første stjerne */
     await page.evaluate(() => { const st = window.KG.st; st.prod.bageri.readyAt = Date.now() - 1; });

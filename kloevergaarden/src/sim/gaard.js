@@ -198,7 +198,7 @@
   SIM.kanLave = function (st, id, r, n) {
     var o = KG.BYG[id].opskrift[r]; if (!o) return false;
     if (SIM.cropOpen && !SIM.opskriftAaben(st, o)) return false;   // V3.01 del A: agurker i drivhuset kræver, at man har fået agurker
-    if (n == null) n = SIM.portion(st, id);
+    if (n == null) n = SIM.portionFor(st, id, r);   // V3.07
     if (!SIM.portionOk(st, id, r, n)) return false;
     for (var k in o.ind) if (SIM.har(st, k) < o.ind[k] * n) return false;
     /* v0.28: drivhuset sår med egen såsæd fra laden, ellers købes frø */
@@ -239,7 +239,7 @@
     var B = KG.BYG[id]; if (!B || !B.opskrift || !B.opskrift[r]) return { ok: false, why: 'ukendt' };
     SIM.bygTjek(st, now);
     if (!st.byg[id].lvl) return { ok: false, why: 'ikke_bygget' };
-    if (n == null) n = SIM.portion(st, id);
+    if (n == null) n = SIM.portionFor(st, id, r);   // V3.07
     if (SIM.portioner(st, id).indexOf(n) < 0) return { ok: false, why: 'portion' };
     if (!SIM.portionOk(st, id, r, n)) return { ok: false, why: 'lang' };
     var pl = SIM.pladser(st, id, now), i = -1;
@@ -293,6 +293,13 @@
     return f === 1 ? o.tid : SIM.rundTid(o.tid * f);
   };
   SIM.portionOk = function (st, id, r, n) { return !n || n === 1 || SIM.prodTid(st, id, r, n) <= (KG.TID_MAX || Infinity); };   // én ad gangen kan altid laves
+  /* V3.07 (Kaspers fejlmelding 19/12): en for lang portion låste opskriften (rugbrød og ribsgele med portion 2).
+     Nu laver huset den største portion, der kan nås til den opskrift, og mindst én ad gangen */
+  SIM.portionFor = function (st, id, r, n) {
+    var ps = SIM.portioner(st, id), i = ps.indexOf(n == null ? SIM.portion(st, id) : n); if (i < 0) i = 0;
+    while (i > 0 && !SIM.portionOk(st, id, r, ps[i])) i--;
+    return ps[i] || 1;
+  };
   /* kan portionen bruges til mindst én af husets opskrifter? */
   SIM.portionMulig = function (st, id, n) { return KG.BYG[id].opskrift.some(function (o, r) { return SIM.portionOk(st, id, r, n); }); };
   SIM.vaelgPortion = function (st, id, n) {
@@ -407,7 +414,21 @@
     ['loebeaender'].forEach(function (d) { if (st.dyr[d] && st.dyr[d].n && v.indexOf(KG.DYR[d].giver) < 0) v.push(KG.DYR[d].giver); });
     if (st.dyr.faar && st.dyr.faar.n) v.push('uld');
     if (st.dyr.grise && st.dyr.grise.n && v.indexOf('bacon') < 0) v.push('bacon');   // v0.28
-    KG.HUSE.forEach(function (id) { if (st.byg[id] && st.byg[id].lvl) KG.BYG[id].opskrift.forEach(function (o) { if (!SIM.opskriftAaben(st, o)) return; for (var k in o.ud) if (v.indexOf(k) < 0) v.push(k); }); });   // V3.04: rugbrød og havregryn først, når man har fået rug og havre
+    /* V3.07 (Kaspers fejlmelding 19/12): en forædlet vare kommer kun på sedlerne, når hele kæden kan laves:
+       huset er bygget, opskriften er låst op, og alle råvarer kan skaffes. Rugbrød kræver altså også møllen og rug,
+       ribsgele kræver ribsbuske, pæremost pæretræer og honningkager honning og smør. Gentages, til intet nyt kommer til */
+    var nyt = true;
+    while (nyt) {
+      nyt = false;
+      KG.HUSE.forEach(function (id) {
+        if (!st.byg[id] || !st.byg[id].lvl) return;
+        KG.BYG[id].opskrift.forEach(function (o) {
+          if (!SIM.opskriftAaben(st, o)) return;
+          for (var k in o.ind) if (v.indexOf(k) < 0) return;
+          for (var u in o.ud) if (v.indexOf(u) < 0) { v.push(u); nyt = true; }
+        });
+      });
+    }
     return v;
   };
 

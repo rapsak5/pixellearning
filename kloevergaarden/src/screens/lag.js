@@ -1436,7 +1436,7 @@
           const S = SIM.slots(st, id, now), ledig = S.some((q) => q.state === 'ledig');
           /* V3.05: højst fire opskrifter ad gangen (syltehuset har seks). Pilen til højre viser resten. Vinduet åbner på en side, hvor man kan lave noget */
           const PER = 4, sider = Math.ceil(B.opskrift.length / PER);
-          if (L.oside == null) { const j = B.opskrift.findIndex((o, r) => SIM.kanLave(st, id, r, SIM.portion(st, id))); L.oside = j < 0 ? 0 : Math.floor(j / PER); }
+          if (L.oside == null) { const j = B.opskrift.findIndex((o, r) => SIM.kanLave(st, id, r)); L.oside = j < 0 ? 0 : Math.floor(j / PER); }
           const fra = L.oside * PER, nO = Math.min(PER, B.opskrift.length);
           if (sider > 1) {
             const ax = px + pw - 48, ay = py + 262 + (ph - 262 - 150) / 2;
@@ -1446,12 +1446,13 @@
           }
           /* V3.01: mestringens stjerner øverst til venstre og portionerne over opskrifterne */
           mestStjerner(ctx, id, px + pw - 330, py + 76);
-          const n = SIM.portion(st, id);
+          const nValgt = SIM.portion(st, id);
           portionRad(ctx, L, id, x0, py + 150);
           const top = py + 262, rum = ph - 262 - 150, ch = Math.min(230, Math.floor((rum - (nO - 1) * 16) / nO)), f = ch / 230;
           B.opskrift.forEach((o, r) => {
             if (r < fra || r >= fra + PER) return;
-            const tid = SIM.prodTid(st, id, r, n), forLang = !SIM.portionOk(st, id, r, n);
+            /* V3.07: er den valgte portion for lang til opskriften, laves den største, der kan nås (mindst én) */
+            const n = SIM.portionFor(st, id, r, nValgt), tid = SIM.prodTid(st, id, r, n), forLang = !SIM.portionOk(st, id, r, n);
             const y = top + (r - fra) * (ch + 16), ow = w0 - 40, aktiv = S.some((q) => q.r === r && q.state !== 'ledig');
             ui.card(ctx, x0 - 20, y, ow + 40, ch, { green: aktiv });
             let x = x0 + 40;

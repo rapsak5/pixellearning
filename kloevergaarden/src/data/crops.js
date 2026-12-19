@@ -414,9 +414,9 @@
     6: { afgroede: 'rug', marker: 12, byg: ['mejeri', 'drivhus'] },   // V3.04: rug
     /* V3.01 del A: de nye afgrøder og træer, én ny ting pr. niveau fra 7 til 16 (trae: en ny slags frugttræ) */
     7: { afgroede: 'salat', marker: 13, dyr: 'grise' },
-    8: { afgroede: 'porre', marker: 14, byg: ['spinderi'] },
+    8: { afgroede: 'porre', trae: 'paere', marker: 14, byg: ['spinderi'] },   // V3.07: pæretræer før niveau 10
     9: { afgroede: 'agurk', marker: 16 },
-    10: { afgroede: 'havre', trae: 'paere', marker: 17 },   // V3.04: havre
+    10: { afgroede: 'havre', marker: 17 },   // V3.04: havre
     11: { afgroede: 'squash', marker: 18 },
     12: { afgroede: 'selleri', marker: 20 },
     13: { trae: 'kirsebaer', marker: 21 },

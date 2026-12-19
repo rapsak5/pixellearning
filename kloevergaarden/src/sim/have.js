@@ -397,6 +397,15 @@
   SIM.bestTjek = function (st, now) {
     if (!st.best) st.best = [];
     var vent = SIM.bestVentTjek(st, now);
+    /* V3.07: en seddel, der beder om noget, man ikke kan skaffe (og ikke har i laden), bliver skiftet ud med det samme */
+    if (st.best.length && !SIM.inTut(st)) {
+      var vs = SIM.bestVarer(st), har = function (k) { return SIM.har ? SIM.har(st, k) : 0; };
+      st.best = st.best.map(function (b) {
+        if (!b || !b.varer) return b;
+        for (var k in b.varer) { var m = b.varer[k] - ((b.har && b.har[k]) || 0); if (m > 0 && vs.indexOf(k) < 0 && har(k) < m) return SIM.bestNy(st, now); }
+        return b;
+      });
+    }
     while (st.best.length + vent.length < SIM.bestPladser(st)) st.best.push(SIM.bestNy(st, now));
     return st.best;
   };

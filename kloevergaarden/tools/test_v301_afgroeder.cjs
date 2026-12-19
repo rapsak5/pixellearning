@@ -51,7 +51,8 @@ check('ingen tankestreger i de nye tekster', !/[\u2013\u2014]| - /.test(JSON.str
 console.log('--- niveauer ---');
 const nyNv = NYE.map((id) => SIM.niveauFor('afgroede', id)), traeNv = ['paere', 'kirsebaer'].map((a) => SIM.niveauFor('trae', a));
 const alleNv = nyNv.filter((x) => x).concat(traeNv).sort((a, b) => a - b);
-check('noget nyt på hvert niveau fra 7 til 16 (agurk i drivhuset, træer som trae)', alleNv.join() === '7,8,9,10,11,12,13,14,15,16', alleNv.join());
+const unikNv = [...new Set(alleNv.concat([SIM.niveauFor('afgroede', 'havre')]))].sort((a, b) => a - b);   // V3.07: pæretræer på niveau 8 sammen med porrer, havre (V3.04) på 10
+check('noget nyt på hvert niveau fra 7 til 16 (agurk i drivhuset, træer som trae, havre)', unikNv.join() === '7,8,9,10,11,12,13,14,15,16', unikNv.join());
 {
   const s = B.fresh(T0); s.niveau = 6; s.xp = SIM.xpFor(6); s.afgr = ['kloever', 'korn', 'kartoffel', 'gulerod', 'kaal', 'loeg'];
   check('salat er låst på niveau 6', !SIM.cropOpen(s, 'salat') && SIM.canSow(s, 0, 'salat').why === 'afgroede');
@@ -109,8 +110,8 @@ console.log('--- agurker i drivhuset ---');
 
 console.log('--- pæretræer og kirsebærtræer ---');
 {
-  const s = B.fresh(T0); s.niveau = 9; s.xp = SIM.xpFor(9); s.moenter = 99999; s.blade = 99;
-  check('pæretræer er låst før niveau 10', SIM.plant(s, 0, 'paere', T0).why === 'niveau');
+  const s = B.fresh(T0); s.niveau = 7; s.xp = SIM.xpFor(7); s.moenter = 99999; s.blade = 99;
+  check('pæretræer er låst før niveau 8', SIM.plant(s, 0, 'paere', T0).why === 'niveau');
   s.niveau = 13;
   const p1 = SIM.plant(s, 0, 'paere', T0);
   check('et pæretræ kan plantes på en træplads', p1.ok && p1.art === 'paere' && s.trees[0].sort === 'paere');

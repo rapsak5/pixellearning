@@ -6,6 +6,16 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.07 (19/12 2026): bestillinger kun på det, man kan lave, og portioner låser ikke længere opskrifter
+
+Kaspers fejlmelding kl. 21.33: en seddel bad om rugbrød, som bageriet ikke ville lave, og ribsgele kunne pludselig ikke laves.
+
+- **Sedlerne** (`SIM.bestVarer` i sim/gaard.js): en forædlet vare kommer kun med, når hele kæden kan laves. Huset er bygget, opskriften er låst op, og alle råvarer kan skaffes (gentages, til intet nyt kommer til). Rugbrød kræver altså også møllen, ribsgele ribsbuske, pæremost et pæretræ og honningkager honning og smør. Før kom alle husets varer med, så snart huset stod.
+- **Gamle sedler** (`SIM.bestTjek`): beder en seddel om noget, man hverken kan skaffe eller har i laden, bliver den skiftet ud med det samme.
+- **Portioner** (`SIM.portionFor`): var portion 2 valgt, blev rugbrød, ribsgele, solbær- og stikkelsbærsyltetøj låst, fordi de tog over 6 timer. Nu laver huset den største portion, der kan nås til den opskrift, og mindst 1. Vinduet viser tallene for den portion.
+- **Lidt mere tidligt:** pæretræer (og dermed pæremost) fra niveau 8 i stedet for 10. Resten af rækkefølgen er uændret.
+- Cache: `?v=307`. Test: `tools/test_v307.cjs` (17 tjek). Rettet: test_v301_afgroeder (pæretræer på 8), test_v301_foraedling (honningkager i 2 laver 1), test_v030 (version).
+
 ## V3.06 (18/12 2026): øvebanen kan gennemføres igen, og den kan altid springes over
 
 Kaspers fejlmelding kl. 13.06: i øvebanen stod alle afgrøder på én lang række, så kløveren lå uden for skærmen og ikke kunne vælges.
