@@ -165,6 +165,12 @@
           ui.pill(ctx, px + 470, py + 420, 420, 100, { gold: false }); KG.putFit(ctx, 'icon', { kind: 'star' }, px + 540, py + 470, 70, 70);
           ui.text(ctx, px + 700, py + 472, 'Niveau ' + S.niveau, 46, { fill: COL.ink, weight: 700 });
           KG.price(ctx, px + 470, py + 580, S.pris, 46, { anchor: 'left', plain: true });
+          /* kun i forhåndsvisningen (testudgaven som artefakt): spring frem til niveau 12 med lidt at bygge for, så Søen kan prøves med det samme */
+          if (KG.FORHAANDSVISNING) KG.pillBtn(ctx, px + 760, py + 540, 380, 90, 'Prøv Søen nu', () => {
+            st.niveau = Math.max(st.niveau, 12); st.xp = Math.max(st.xp, SIM.xpFor(st.niveau)); st.moenter += 15000; st.blade += 20;
+            ['halm', 'kvas', 'sten', 'trae'].forEach((k) => { st.mat[k] = (st.mat[k] || 0) + 20; }); st.lager.tagroer = (st.lager.tagroer || 0) + 12; st.lager.pil = (st.lager.pil || 0) + 12;
+            KG.save(); KG.sfx.koeb(); KG.say('Testudgave: niveau 12 og lidt at bygge for.');
+          }, 'soe_proev', { gold: false, size: 32 });
         } else {
           KG.price(ctx, px + 470, py + 440, S.pris, 54, { anchor: 'left' });
           const ok = SIM.afford(st, S.pris);
