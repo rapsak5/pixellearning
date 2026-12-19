@@ -367,8 +367,10 @@ function dage(o) {
     let tom = 0;
     while (now < b.slut) {
       SIM.tick(s, now); curNow = now;
-      const did = act2(s, now, ctx);
-      if (did) { log.push([+(((now - D0) / H).toFixed(2)), did]); now += 2000; tom = 0; }
+      /* V3.07: o.foer og o.efter er ekstra handlinger (fx Søen i tools/bot_soeen.cjs). efter kan bruge længere tid (ms) */
+      let did = (o.foer && o.foer(s, now, ctx)) || act2(s, now, ctx), ms = 2000;
+      if (!did && o.efter) { const e = o.efter(s, now, ctx); if (e) { did = e.txt || e; ms = e.ms || 2000; } }
+      if (did) { log.push([+(((now - D0) / H).toFixed(2)), did]); now += ms; tom = 0; }
       else { now += 5000; tom++; }
       if (s.moenter > maxM) maxM = s.moenter;
     }

@@ -1366,7 +1366,10 @@
       else if (gk && gk.rum) { const i = gk.rum.findIndex((r, j) => SIM.gkKanFylde(st, j)); if (i >= 0) bobbel(ctx, c[0], by, { kind: gk.rum[i].vare, gold: true }, aab, 'kasse_fyld'); } }
     { const c = ISO.iso(GD.soe[0] + GD.soe[2] / 2, GD.soe[1] + GD.soe[3] / 2), w = GD.soe[2] * ISO.tw * 0.8; KG.Z(c[0] - w / 2, c[1] - w / 4, w, w / 2, () => { G.rap = 1.2; KG.sfx.tap(); KG.say('Rap rap!'); if (KG.LAG.soeen && !tut()) KG.open(KG.LAG.soeen()); }, 'soe'); }   // V3.02: søen åbner et vindue med dyrene
     if (KG.OE_UI) KG.OE_UI.gaard(ctx, t);   // V3.01 del F: Ø-skiltet på laden og mærket på gårdbutikken
+    /* V3.07 (Kaspers ønske 19/12): billedet Søen med knappen Tag derned (screens/soe.js) */
+    if (KG.SOE_UI && KG.SOE_UI.skilt && !tut()) { const g = atScreen(G.SOE_SKILT[0], G.SOE_SKILT[1]), c = ISO.iso(g[0], g[1]); KG.SOE_UI.skilt(ctx, t, c[0], c[1], ISO.K * G.SOE_SKILT[2]); }
   }
+  G.SOE_SKILT = [0.86, 1010, 0.42];
 
   G.gammeltHegn = typeof location !== 'undefined' && /[?&]hegn=gammelt/.test(location.search);
   const DRAW = { marken: drawMarken, frugthaven: drawFrugthaven, skovkanten: drawSkovkanten, gaarden: drawGaarden };
@@ -1742,6 +1745,8 @@
           KG.Z(x - 4, y - 4, mw + 8, mh + 8, () => { KG.sfx.tap(); G.flyTo(i, 1); }, 'prik' + i);
         });
       }
+      /* V3.07: en lille knap til Søen ved siden af det lille kort (screens/soe.js) */
+      if (!inTut && KG.SOE_UI && KG.SOE_UI.genvej) KG.SOE_UI.genvej(ctx, t, LW / 2 + 140, 1004);
       drawDrag(ctx, t);
       if (KG.TUT && inTut) KG.TUT.draw(ctx, t);
       else if (KG.GUIDE && KG.GUIDE.active()) KG.GUIDE.draw(ctx, t);
