@@ -79,8 +79,40 @@
     var m = { filer: [f], slags: name === 'kontrollant' ? 'staa' : 'ikon' };
     return pngSprite(f, m, name, p, o);
   };
+  /* V3.10 (Kaspers ønske 20/12): Søens tegninger skiftes til billeder fra Gemini og ChatGPT.
+     Første fil, der findes, bruges. Findes ingen, tegnes Claudes tegning fra art/soeen.js (ingen pladsholder).
+     Filnavnene står i projektets claude/kloevergaarden-soeen-billedprompt.md */
+  var SOE_HUS = { baadhus: 'hus_baadhus', roegeri: 'hus_roegeri', fiskehandel: 'hus_fiskehandel', braendeskur: 'hus_braendeskur', koekken: 'hus_koekken',
+    badebro: 'hus_badebro', redekurv: 'ting_redekurv', flagermus: 'ting_flagermuskasse' };
+  var SOE_RUIN = { baadhus: 1, roegeri: 1, fiskehandel: 1 };
+  var SOE_SKOV = { birk: 'trae_skov_3', el: 'trae_skov_2', boeg: 'trae_skov_1' };   // indtil Geminis birk, el og bøg findes
+  var SOE_DYR = { signalkrebs: ['dyr_signalkrebs'], flodkrebs: ['dyr_flodkrebs'], aal: ['dyr_aal'], mink: ['dyr_mink'], odder: ['dyr_odder'], hejre: ['dyr_fiskehejre_jag', 'dyr_hejre'] };
+  function soeFiler(name, p) {
+    switch (name) {
+      case 'soe_trae': return p.state === 'stub' ? (p.art === 'birk' ? ['trae_stub_birk', 'trae_stub'] : ['trae_stub']) : p.state === 'ung' ? ['trae_ungt'] : ['trae_' + p.art, SOE_SKOV[p.art] || 'trae_skov_1'];
+      case 'soe_siv': return p.klar === false ? ['natur_siv_hoestet'] : ['natur_siv'];
+      case 'soe_pil': return p.klar === false ? ['natur_pil_skaaret'] : ['natur_pil'];
+      case 'soe_hus': case 'bygning': { var id = p.id || p.kind, f = SOE_HUS[id]; if (!f) return null; return p.ruin && SOE_RUIN[id] ? [f + '_ruin'] : [f]; }
+      case 'soe_baad': return ['ting_robaad'];
+      case 'soe_fisk': return p.art === 'gedde' ? ['fisk_gedde', 'dyr_gedde'] : ['fisk_' + p.art];
+      case 'soe_dyr': return SOE_DYR[p.art] || null;
+      case 'soe_svamp': return ['svamp_' + p.art];
+      case 'soe_affald': return [['affald_flaske', 'affald_pose', 'affald_daase'][(p.k | 0) % 3]];
+      case 'item': return ['vare_' + p.kind];
+    }
+    return null;
+  }
+  var SOE_BYG = { braendeskur: 1, baadhus: 1, roegeri: 1, koekken: 1, fiskehandel: 1, badebro: 1, redekurv: 1, flagermus: 1 };
+  function soeVaelg(name, p) {
+    if (!(/^soe_/.test(name) || (name === 'item' && KG.SOE_VARER && KG.SOE_VARER.indexOf(p.kind) >= 0) || (name === 'bygning' && SOE_BYG[p.kind]))) return undefined;
+    var l = soeFiler(name, p); if (!l) return null;
+    for (var i = 0; i < l.length; i++) if (G.filer[l[i]] && D.har(l[i])) return { filer: [l[i]], slags: name === 'item' ? 'ikon' : 'staa', lille: /^soe_(fisk|svamp|affald|dyr)$/.test(name), f: name === 'item' ? 0.9 : 1 };
+    return null;
+  }
+
   function vaelg(name, p) {
     var jul = !!p.nisse;
+    var sv = soeVaelg(name, p); if (sv !== undefined) return sv;
     switch (name) {
       case 'plot': {
         /* markfladerne er kvadratiske (2:1). Aflange flader (blomsterstriberne) beholder den gamle tegning */

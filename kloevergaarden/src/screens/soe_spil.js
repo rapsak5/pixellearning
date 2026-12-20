@@ -60,6 +60,18 @@
   /* tegn himmel, skov, vand og bro */
   function scene(ctx, t) {
     const LW = KG.LW, H = KG.H, vy = vand(), is = F.is;
+    /* V3.10: malet baggrund fra Gemini. bg_fiskeri (udsigten fra broen) når den findes, ellers Geminis maleri af søen,
+       beskåret, så vandet fylder den nederste del. Claudes tegning er kun reserve */
+    if (!is || (KG.DYBDE && KG.DYBDE.har('bg_fiskeri_is'))) {
+      const fil = is ? 'bg_fiskeri_is' : KG.DYBDE && KG.DYBDE.har('bg_fiskeri') ? 'bg_fiskeri' : 'bg_soeen', im = KG.UI && KG.UI.bild && KG.UI.bild(fil);
+      if (im) {
+        const top = fil === 'bg_soeen' ? 0.3 : 0, sw = im.naturalWidth, sh = im.naturalHeight * (1 - top), k = Math.max(LW / sw, H / sh);
+        ctx.drawImage(im, 0, im.naturalHeight * top, sw, sh, (LW - sw * k) / 2, (H - sh * k) / 2, sw * k, sh * k);
+        if (!is) { ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 3; for (let i = 0; i < 14; i++) { const y = vy + 160 + (i * 37) % (H - vy - 260), x = ((i * 233 + t * (14 + i % 5 * 4)) % (LW + 200)) - 100, w = 26 + (y - vy) * 0.08; ctx.beginPath(); ctx.moveTo(x - w, y); ctx.quadraticCurveTo(x, y - 6, x + w, y); ctx.stroke(); } }
+        if (is) { const q = flaadPos(0.5); ctx.fillStyle = '#20405a'; ctx.beginPath(); ctx.ellipse(q[0], q[1] + 8, 70, 22, 0, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.stroke(); }
+        return;
+      }
+    }
     let g = ctx.createLinearGradient(0, 0, 0, vy); g.addColorStop(0, is ? '#cfe2ee' : '#8ecbea'); g.addColorStop(1, is ? '#eef4f8' : '#d8eef4'); ctx.fillStyle = g; ctx.fillRect(0, 0, LW, vy);
     ctx.fillStyle = is ? '#e8eef0' : '#4a7a3a';
     for (let x = -40; x < LW + 80; x += 70) { const h = 60 + Math.sin(x * 0.07) * 20 + Math.sin(x * 0.019) * 30; ctx.beginPath(); ctx.moveTo(x - 50, vy); ctx.lineTo(x, vy - h); ctx.lineTo(x + 50, vy); ctx.fill(); }

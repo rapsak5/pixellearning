@@ -55,7 +55,7 @@ const SIZES = [[667, 375], [844, 390], [932, 430], [1080, 460]];
     await shot(page, 'v301_forside_' + tag);
     await layoutOk(page, tag);
     if (!g) { await coverOk(page, tag); await edgesOk(page, tag); }
-    check(tag + ': versionsnummeret står på forsiden', await page.evaluate(() => window.KG.START.boxes.some((b) => b.n === 'version') && /^3\.0[1-9]$/.test(window.KG.VERSION)));
+    check(tag + ': versionsnummeret står på forsiden', await page.evaluate(() => window.KG.START.boxes.some((b) => b.n === 'version') && /^3\.(0[1-9]|1[0-9])$/.test(window.KG.VERSION)));
     const zs = await G(page, 'k.zones()');
     check(tag + ': zonerne har de gamle navne', ['spil', 'bog', 'm2', 'lyd'].every((z) => zs.includes(z)) && (!g || ['figur', 'ny_gaard'].every((z) => zs.includes(z))), zs.join(' '));
     if (w === 844 && jul === 0) {

@@ -6,7 +6,7 @@
    Huset nederst til venstre (Til gården) går tilbage.
 
    Her ligger også:
-     KG.SOE_UI.skilt   billedet "Søen" med knappen "Tag derned" på Gården (kaldes fra gaard.js)
+     KG.SOE_UI.skilt   skiltet "Tag til søen" ved søen på Gården (kaldes fra gaard.js)
      LAG.soeIndgang    vinduet "Tag ned til søen", hvor Søen låses op
      LAG.soeByg        byg eller renovér et af Søens huse (viser også tagrør, pil og stammer i prisen)
      LAG.soeBaad       båden: net og ruser
@@ -97,37 +97,32 @@
   const blad = (n, x, y) => { if (n > 0) { FX.fly('kloeverblad', x, y, n, n); KG.sfx.blad(); } };
   SOE.blad = blad;
 
-  /* ---------- billedet "Søen" på Gården ---------- */
-  /* x, y: skiltets fod på skærmen. K: skala */
+  /* ---------- skiltet "Tag til søen" på Gården ---------- */
+  /* V3.10 (Kaspers ønske 20/12): et træskilt ved søen på Gården i stedet for Claudes tegnede billede.
+     Skiltet er Geminis natur_skilt med teksten skrevet på. Har spillet et eget billede (ui_skilt_soeen), bruges det.
+     x, y: skiltets fod på skærmen. K: skala */
   SOE.skilt = (ctx, t, x, y, K) => {
     const st = KG.st, aaben = SIM.soeAaben(st), kan = SIM.soeKanAabne(st), k = Math.max(0.5, Math.min(1.4, K || 1));
-    const w = 300 * k, h = 200 * k, x0 = x - w / 2, y0 = y - h - 150 * k;
-    ctx.save();
-    /* stolperne */
-    ctx.fillStyle = '#7a5232'; ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 4 * k;
-    [x0 + 34 * k, x0 + w - 46 * k].forEach((px) => { ctx.beginPath(); ctx.rect(px, y0 + h - 10 * k, 12 * k, 160 * k); ctx.fill(); ctx.stroke(); });
-    /* rammen og billedet af søen */
-    ctx.fillStyle = '#8a5a34'; ctx.beginPath(); ctx.roundRect(x0, y0, w, h, 14 * k); ctx.fill(); ctx.stroke();
-    ctx.save(); ctx.beginPath(); ctx.roundRect(x0 + 14 * k, y0 + 14 * k, w - 28 * k, h - 28 * k, 8 * k); ctx.clip();
-    const g = ctx.createLinearGradient(0, y0, 0, y0 + h); g.addColorStop(0, '#bfe4f2'); g.addColorStop(0.45, '#9fd08a'); g.addColorStop(1, '#7ab860'); ctx.fillStyle = g; ctx.fillRect(x0, y0, w, h);
-    ctx.fillStyle = '#4a7a3a'; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc(x0 + 20 * k + i * 34 * k, y0 + 70 * k, 22 * k, Math.PI, 0); ctx.fill(); }
-    const wg = ctx.createLinearGradient(0, y0 + 90 * k, 0, y0 + h); wg.addColorStop(0, '#6ab8d8'); wg.addColorStop(1, '#3a88b0'); ctx.fillStyle = aaben || kan ? wg : '#9ab0b8';
-    ctx.beginPath(); ctx.ellipse(x, y0 + 130 * k, 120 * k, 48 * k, 0, 0, 7); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 3 * k; for (let i = 0; i < 3; i++) { const wx = x - 60 * k + i * 50 * k + Math.sin(t + i) * 6 * k; ctx.beginPath(); ctx.arc(wx, y0 + 126 * k + i * 6 * k, 12 * k, 1.2 * Math.PI, 1.8 * Math.PI); ctx.stroke(); }
-    ctx.strokeStyle = '#6a8a3a'; ctx.lineWidth = 3 * k; for (let i = 0; i < 7; i++) { const rx = x0 + 30 * k + i * 6 * k; ctx.beginPath(); ctx.moveTo(rx, y0 + 160 * k); ctx.lineTo(rx + 4 * k, y0 + 110 * k); ctx.stroke(); }
-    if (!aaben && !kan) { ctx.fillStyle = 'rgba(240,245,250,.55)'; ctx.fillRect(x0, y0, w, h); }
+    const H = 300 * k, fn = () => { KG.sfx.tap(); if (aaben) KG.go('soe'); else KG.open(LAG.soeIndgang()); };
+    const pulse = !aaben && kan ? 1 + Math.sin(t * 4) * 0.03 : 1;
+    const bildAt = (fil, cx, cy, box) => !!(KG.UI && KG.UI.bildAt && KG.UI.bildAt(ctx, fil, cx, cy, box));
+    const eget = KG.DYBDE && KG.DYBDE.har && KG.DYBDE.har('ui_skilt_soeen');
+    ctx.save(); ctx.translate(x, y); ctx.scale(pulse, pulse); ctx.translate(-x, -y);
+    let tegnet = false, bx = x, by = y - H * 0.72, bw = H * 0.6;
+    if (eget && bildAt('ui_skilt_soeen', x, y - H / 2, H)) { tegnet = true; ui.text(ctx, bx, by - H * 0.14, 'Tag til søen', 30 * k, { fill: '#4a2a12', stroke: '#f6e2b8', sw: 5 * k, weight: 700 }); }
+    if (!tegnet && bildAt('natur_skilt', x, y - H / 2, H)) {
+      tegnet = true;
+      /* brættet sidder i den øverste tredjedel af Geminis skilt */
+      ui.text(ctx, bx, by - H * 0.07, 'Tag til', 34 * k, { fill: '#4a2a12', stroke: '#f6e2b8', sw: 5 * k, weight: 700 });
+      ui.text(ctx, bx, by + H * 0.08, 'søen', 44 * k, { fill: '#1f5f8a', stroke: '#f6e2b8', sw: 6 * k, weight: 700 });
+    }
+    if (!tegnet) ui.sign(ctx, x, y - H * 0.6, 'Tag til søen', 34 * k);
     ctx.restore();
-    ctx.restore();
-    ui.text(ctx, x, y0 - 10 * k, 'Søen', 46 * k, { fill: '#fff6e0', stroke: '#3a2414', sw: 8 * k, weight: 700 });
-    const fn = () => { KG.sfx.tap(); if (aaben) KG.go('soe'); else KG.open(LAG.soeIndgang()); };
-    if (!aaben && !kan) { ui.lock(ctx, x, y0 + h / 2, 34 * k); KG.Z(x0, y0 - 40 * k, w, h + 120 * k, fn, 'soe_skilt'); return; }
-    const by = y0 + h + 22 * k, bw = 230 * k, bh = 64 * k, pulse = aaben ? 1 : 1 + Math.sin(t * 4) * 0.04;
-    ctx.save(); ctx.translate(x, by + bh / 2); ctx.scale(pulse, pulse);
-    ui.pill(ctx, -bw / 2, -bh / 2, bw, bh, { gold: true }); ui.text(ctx, 0, 2, 'Tag derned', 30 * k, { fill: COL.ink, weight: 700 });
-    ctx.restore();
-    const klar = aaben ? SIM.soeKlar(st, KG.now()) : 0; if (klar) ui.badge(ctx, x + w / 2 - 10 * k, y0 + 6 * k, klar, 24 * k);
-    if (!aaben) ui.badge(ctx, x + w / 2 - 10 * k, y0 + 6 * k, '!', 24 * k);
-    KG.Z(x0, y0 - 40 * k, w, h + 140 * k, fn, 'soe_skilt');
+    if (!aaben && !kan) ui.lock(ctx, x + bw * 0.42, by - H * 0.16, 28 * k);
+    else { const klar = aaben ? SIM.soeKlar(st, KG.now()) : 0;
+      if (klar) ui.badge(ctx, x + bw * 0.48, by - H * 0.16, klar, 22 * k);
+      if (!aaben) ui.badge(ctx, x + bw * 0.48, by - H * 0.16, '!', 22 * k); }
+    KG.Z(x - bw * 0.55, y - H, bw * 1.1, H, fn, 'soe_skilt');
     KG.mark && KG.mark('soe_skilt', x, by);
   };
 
@@ -135,6 +130,8 @@
   SOE.genvej = (ctx, t, x, y) => {
     const st = KG.st, aaben = SIM.soeAaben(st); if (!aaben && !SIM.soeKanAabne(st)) return;
     KG.btn(ctx, x, y, 44, 'blank', () => { if (aaben) KG.go('soe'); else KG.open(LAG.soeIndgang()); }, 'soe_genvej', { gold: !aaben });
+    /* V3.10: Geminis sø fra Gården i knappen. Claudes lille tegning er kun reserve */
+    if (KG.UI && KG.UI.bildAt && KG.UI.bildAt(ctx, 'soe', x, y + 2, 66)) { const klar = aaben ? SIM.soeKlar(st, KG.now()) : 0; if (klar) ui.badge(ctx, x + 32, y - 32, klar, 20); return; }
     ctx.save(); ctx.fillStyle = '#4c98c0'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y + 4, 30, 16, 0, 0, 7); ctx.fill(); ctx.stroke();
     ctx.strokeStyle = '#6a8a3a'; ctx.lineWidth = 3; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(x - 26 + i * 5, y + 6); ctx.lineTo(x - 22 + i * 5, y - 18); ctx.stroke(); } ctx.restore();
     const klar = aaben ? SIM.soeKlar(st, KG.now()) : 0; if (klar) ui.badge(ctx, x + 32, y - 32, klar, 20);
@@ -441,13 +438,19 @@
   function drawGround(ctx, t) {
     const st = KG.st, is = SIM.soeIs(KG.now()), snow = KG.SNE;
     ctx.save(); ctx.translate(KG.LW / 2, KG.H / 2); ctx.scale(CAM.z, CAM.z); ctx.translate(-CAM.cx, -CAM.cy);
+    /* V3.10: Geminis malede lærred (bg_soeen_laerred, om vinteren _is), når det findes. Søen skal ligge, hvor S.soe siger */
+    { const fil = is || snow ? 'bg_soeen_laerred_is' : 'bg_soeen_laerred', im = KG.DYBDE && KG.DYBDE.har(fil) && KG.UI && KG.UI.bild && KG.UI.bild(fil);
+      if (im) { ctx.drawImage(im, -400, -400, S.W + 800, S.H + 800); ctx.restore(); return; } }
     /* græs */
     const g = ctx.createLinearGradient(0, 0, 0, S.H); g.addColorStop(0, snow || is ? '#dfe8d8' : '#6fa850'); g.addColorStop(0.25, snow || is ? '#e8efe2' : '#8cc068'); g.addColorStop(1, snow || is ? '#eef3ea' : '#9ccc72');
     ctx.fillStyle = g; ctx.fillRect(-400, -400, S.W + 800, S.H + 800);
+    /* V3.10: Geminis græs fra gården (assets/bg/jord.jpg) i stedet for Claudes grønne flade */
+    const jord = KG.bg && KG.bg(snow || is ? 'jord_sne' : 'jord'), medJord = !!(jord && jord.width);
+    if (medJord) { const bw = 1700, bh = bw * jord.height / jord.width; for (let y = -400; y < S.H + 400; y += bh) for (let x = -400; x < S.W + 400; x += bw) ctx.drawImage(jord, x, y, bw + 2, bh + 2); }
     ctx.strokeStyle = snow || is ? 'rgba(150,170,150,.35)' : 'rgba(60,110,40,.35)'; ctx.lineWidth = 3;
-    for (const q of TOTTER) { ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(q[0] - 4, q[1] - 12 - q[2] * 8); ctx.moveTo(q[0] + 5, q[1]); ctx.lineTo(q[0] + 8, q[1] - 10 - q[2] * 6); ctx.stroke(); }
+    if (!medJord) for (const q of TOTTER) { ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(q[0] - 4, q[1] - 12 - q[2] * 8); ctx.moveTo(q[0] + 5, q[1]); ctx.lineTo(q[0] + 8, q[1] - 10 - q[2] * 6); ctx.stroke(); }
     /* skovbunden øverst */
-    ctx.fillStyle = snow || is ? '#d8e0d0' : '#5a8a40'; ctx.beginPath(); ctx.moveTo(-400, -400); ctx.lineTo(S.W + 400, -400); ctx.lineTo(S.W + 400, 140);
+    ctx.fillStyle = snow || is ? '#d8e0d0' : medJord ? 'rgba(50,90,30,.35)' : '#5a8a40'; ctx.beginPath(); ctx.moveTo(-400, -400); ctx.lineTo(S.W + 400, -400); ctx.lineTo(S.W + 400, 140);
     for (let x = S.W; x >= 0; x -= 120) ctx.lineTo(x, 200 + Math.sin(x * 0.01) * 40 + Math.sin(x * 0.033) * 20); ctx.lineTo(-400, 200); ctx.closePath(); ctx.fill();
     /* stien til gården */
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';

@@ -6,6 +6,17 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.10 (20/12 2026): én sø på gården, skiltet Tag til søen og Geminis billeder ved Søen
+
+Kaspers ønske kl. 11.55: færre vandhuller på gården, søen ved husene længere ind mod midten, et skilt "Tag til søen" ved siden af den, og Claudes tegninger ved Søen skiftet ud med billeder fra Gemini og ChatGPT.
+
+- **Gården:** vandhullet ved dyrene (Skovkanten) er fjernet. Søen ved husene (`GD.soe`) er rykket ned mod midten af kortet, hegnet ved den er fjernet. Tryk på søen åbner vinduet om søen og dyrene som før.
+- **Skiltet Tag til søen** (`SOE.skilt` i `src/screens/soe.js`, `G.SOE_SKILT` i gaard.js) står ved siden af søen. Det er Geminis træskilt (`natur_skilt`) med teksten skrevet på. Kommer `ui_skilt_soeen` fra Gemini, bruges det. Knappen ved det lille kort viser Geminis sø.
+- **Søens billeder:** `soeVaelg` i `src/art/dybde.js` skifter Søens tegninger (træer, siv, pil, huse, båd, fisk, dyr, svampe, affald, varer) til billedfiler, så snart de står i manifestet. Filnavnene står i projektets `claude/kloevergaarden-soeen-billedprompt.md`. Indtil da bruges Geminis siv, skovtræer, fiskehejre og gedde fra gården. `src/art/soeen.js` er flyttet før `dybde.js` i index.html.
+- **Lærredet** har gårdens græs (`jord.jpg`). Kommer `bg_soeen_laerred` (og `_is`), tegnes det i stedet for hele bunden.
+- **Fiskestangen** har Geminis maleri af søen (`bg_soeen`) som baggrund, til `bg_fiskeri` findes.
+- Cache: alle scripts `?v=310`.
+
 ## V3.09 (20/12 2026): Søen
 
 Søen som et nyt lærred, bygget 19/12 og 20/12 på grenen kloever-soeen og lagt på main 20/12. Cache: alle scripts `?v=309`.

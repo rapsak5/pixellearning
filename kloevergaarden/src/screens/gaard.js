@@ -74,6 +74,7 @@
   const centerOf = (id) => [offX(id) + AW(id) / 2, offY(id) + AH(id) / 2];
   /* v0.28: hvor kameraet kigger hen i et område. På Marken er det de første marker, ikke midten af de 28 */
   const fokusOf = (id) => {
+    if (id === 'gaarden' && !tut()) { const m = centerOf(id); return [m[0], m[1] + 60]; }   // V3.10: lidt ned, så søen og skiltet Tag til søen er fri af knapperne
     if (id === 'frugthaven' && !tut()) { const m = centerOf(id); return [m[0] + 150, m[1] - 40]; }   // V3.04: lidt til højre, så den tredje række træer er fri af knapperne
     if (id !== 'marken' || !KG.FIELD.fokus) return centerOf(id);
     const m = MIDT.marken(), f = KG.FIELD.fokus, TW = twBase() * TWMUL.marken;
@@ -1253,7 +1254,7 @@
     items.push({ n: 'log', p: {}, gx: W.ved[0], gy: W.ved[1], k: 1.2 }, { n: 'mushroom', p: {}, gx: W.ved[0] + 0.8, gy: W.ved[1] + 0.4 }, { n: 'birdhouse', p: {}, gx: -0.6, gy: 0.6 });
     /* 0.2c: blomsterne ligger uden for kofolden (gx 4.6 til 9.6) */
     R.plotItems(items, { gx: 10.2, gy: 1.0, w: 1.4, d: 1.4 }, 0.8, 'blomst', 3, false, t, 43);
-    { const g = atScreen(-0.7, 760); items.push({ n: 'pond', p: { w: 2, d: 1.5 }, gx: g[0] - 1, gy: g[1] - 0.75, flat: true }); }
+    /* V3.10 (Kaspers ønske 20/12): vandhullet ved dyrene er fjernet. Der er kun én sø på gården, den ved husene */
     if (SIM.has(st, 'hotel')) items.push({ n: 'insect_hotel', p: {}, gx: W.hotel[0], gy: W.hotel[1] });
     if (st.omraader.skovkanten) pyntItems(items, 'skovkanten', snow);
     /* v0.29: gårdhunden står vagt ved hønsene (ikke mens den løber efter ræven) */
@@ -1304,7 +1305,7 @@
     const at = (fx, y, w, d) => { const g = atScreen(fx, y); return [g[0] - w / 2, g[1] - d / 2, w, d]; };
     /* 5/12: stuehus og lade lidt mindre og længere fra hinanden (Kaspers ønske) */
     /* v0.29b (Kaspers ønske 12/12): mere luft mellem stuehus, bageri, sø og lade */
-    GD.hus = at(-0.56, 440, 3.4 * KH, 1.8 * KH); GD.lade = at(0.48, 420, 2.2 * KH, 2.5 * KH); GD.soe = at(-0.06, 790, 5.4, 3.6);
+    GD.hus = at(-0.56, 440, 3.4 * KH, 1.8 * KH); GD.lade = at(0.48, 420, 2.2 * KH, 2.5 * KH); GD.soe = at(0.1, 860, 5.4, 3.6);   // V3.10: rykket ned mod midten af kortet, skiltet Tag til søen står ved siden af
     sideTrees(items, 51, snow, [[-1.02, 250], [-1.16, 1080], [1.0, 260], [0.86, 1000]]);
     /* v0.29: farven på stuehuset og laden (pynt for kløverblade) */
     const fv = st.farve || {}, hp = { snow, lit: snow }, lp = { snow, lit: false };
@@ -1330,8 +1331,7 @@
     bygItems(items, 'gaarden', t);
     put('haybale', {}, 0.92, 740, 1.1); put('haybale', {}, 0.98, 780, 1.1);
     put('tree', { kind: 'skov', seed: 61, snow, fruit: false, blossom: false }, -0.98, 640, 1.1); put('tree', { kind: 'skov2', seed: 62, snow, fruit: false, blossom: false }, 0.84, 820, 1.1);
-    put('bush', { seed: 3, snow }, -0.42, 560); put('bush', { seed: 4, snow }, 0.1, 930);
-    { const g = atScreen(0.3, 950); hegn(items, 4, 'x', g[0] - 2, g[1], 0.3, snow); }
+    put('bush', { seed: 3, snow }, -0.42, 560); put('bush', { seed: 4, snow }, -0.38, 860);   // V3.10: hegnet ved søen er fjernet
     if (snow) put('snowman', {}, 0.12, 700);
     pyntItems(items, 'gaarden', snow);
     R.flyers(items, 'butterfly', 2, GD.hus[0] + 2, GD.hus[1] + 4, 2.4, t, 9);
@@ -1369,7 +1369,7 @@
     /* V3.07 (Kaspers ønske 19/12): billedet Søen med knappen Tag derned (screens/soe.js) */
     if (KG.SOE_UI && KG.SOE_UI.skilt && !tut()) { const g = atScreen(G.SOE_SKILT[0], G.SOE_SKILT[1]), c = ISO.iso(g[0], g[1]); KG.SOE_UI.skilt(ctx, t, c[0], c[1], ISO.K * G.SOE_SKILT[2]); }
   }
-  G.SOE_SKILT = [0.86, 1010, 0.42];
+  G.SOE_SKILT = [0.42, 960, 0.42];   // V3.10: ved siden af søen
 
   G.gammeltHegn = typeof location !== 'undefined' && /[?&]hegn=gammelt/.test(location.search);
   const DRAW = { marken: drawMarken, frugthaven: drawFrugthaven, skovkanten: drawSkovkanten, gaarden: drawGaarden };
