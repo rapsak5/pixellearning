@@ -109,7 +109,12 @@
     const eget = KG.DYBDE && KG.DYBDE.har && KG.DYBDE.har('ui_skilt_soeen');
     ctx.save(); ctx.translate(x, y); ctx.scale(pulse, pulse); ctx.translate(-x, -y);
     let tegnet = false, bx = x, by = y - H * 0.72, bw = H * 0.6;
-    if (eget && bildAt('ui_skilt_soeen', x, y - H / 2, H)) { tegnet = true; ui.text(ctx, bx, by - H * 0.14, 'Tag til søen', 30 * k, { fill: '#4a2a12', stroke: '#f6e2b8', sw: 5 * k, weight: 700 }); }
+    if (eget && bildAt('ui_skilt_soeen', x, y - H / 2, H)) {
+      /* V3.12: Geminis skilt. Teksten står på det øverste bræt i to linjer, og mærket sidder over brættets hjørne */
+      tegnet = true; by = y - H * 0.8;
+      ui.text(ctx, x, y - H * 0.875, 'Tag til', 28 * k, { fill: '#4a2a12', stroke: '#f6e2b8', sw: 5 * k, weight: 700 });
+      ui.text(ctx, x, y - H * 0.775, 'søen', 36 * k, { fill: '#1f5f8a', stroke: '#f6e2b8', sw: 6 * k, weight: 700 });
+    }
     if (!tegnet && bildAt('natur_skilt', x, y - H / 2, H)) {
       tegnet = true;
       /* brættet sidder i den øverste tredjedel af Geminis skilt */
@@ -415,6 +420,8 @@
     CAM.cx = hw * 2 >= S.W ? S.W / 2 : KG.clamp(CAM.cx, hw, S.W - hw);
     CAM.cy = hh * 2 >= S.H ? S.H / 2 : KG.clamp(CAM.cy, hh, S.H - hh);
   };
+  /* V3.12: ChatGPTs ikoner på knapperne, når de findes */
+  const ikonB = (ctx, fil, x, y, box) => !!(KG.DYBDE && KG.DYBDE.har && KG.DYBDE.har(fil) && KG.UI && KG.UI.bildAt && KG.UI.bildAt(ctx, fil, x, y, box));
   const W2S = (x, y) => [(x - CAM.cx) * CAM.z + KG.LW / 2, (y - CAM.cy) * CAM.z + KG.H / 2];
   const zoomAt = (sx, sy, f) => { const wx = (sx - KG.LW / 2) / CAM.z + CAM.cx, wy = (sy - KG.H / 2) / CAM.z + CAM.cy; CAM.z = KG.clamp(CAM.z * f, zmin(), S.zmax); CAM.cx = wx - (sx - KG.LW / 2) / CAM.z; CAM.cy = wy - (sy - KG.H / 2) / CAM.z; clampCam(); };
   SO.W2S = W2S;
@@ -442,7 +449,19 @@
     ctx.save(); ctx.translate(KG.LW / 2, KG.H / 2); ctx.scale(CAM.z, CAM.z); ctx.translate(-CAM.cx, -CAM.cy);
     /* V3.10: Geminis malede lærred (bg_soeen_laerred, om vinteren _is), når det findes. Søen skal ligge, hvor S.soe siger */
     { const fil = is || snow ? 'bg_soeen_laerred_is' : 'bg_soeen_laerred', im = KG.DYBDE && KG.DYBDE.har(fil) && KG.UI && KG.UI.bild && KG.UI.bild(fil);
-      if (im) { ctx.drawImage(im, -400, -400, S.W + 800, S.H + 800); ctx.restore(); return; } }
+      if (im) {
+        /* V3.12: søens plads i billedet står i manifestet (soe: [cx, cy, rx, ry] som andele af billedet). Billedet skaleres, så dens sø
+           falder oven i S.soe (højst 12 % skævt), og spejles ud til kanterne, så der ingen samlinger er */
+        const e = KG.GRAFIK.filer[fil], c = e.soe || [0.5, 0.516, 0.288, 0.247], iw = im.naturalWidth, ih = im.naturalHeight;
+        let sx = S.soe.rx / (c[2] * iw), sy = S.soe.ry / (c[3] * ih); const kk = Math.sqrt(sx * sy);
+        sx = Math.min(kk * 1.12, Math.max(kk / 1.12, sx)); sy = Math.min(kk * 1.12, Math.max(kk / 1.12, sy));
+        const w = iw * sx, h = ih * sy, x0 = S.soe.cx - c[0] * w, y0 = S.soe.cy - c[1] * h;
+        for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) {
+          const x = x0 + i * w, y = y0 + j * h; if (x > S.W + 400 || x + w < -400 || y > S.H + 400 || y + h < -400) continue;
+          ctx.save(); ctx.translate(x + (i & 1 ? w : 0), y + (j & 1 ? h : 0)); ctx.scale(i & 1 ? -1 : 1, j & 1 ? -1 : 1); ctx.drawImage(im, 0, 0, w + 1, h + 1); ctx.restore();
+        }
+        ctx.restore(); return;
+      } }
     /* græs */
     const g = ctx.createLinearGradient(0, 0, 0, S.H); g.addColorStop(0, snow || is ? '#dfe8d8' : '#6fa850'); g.addColorStop(0.25, snow || is ? '#e8efe2' : '#8cc068'); g.addColorStop(1, snow || is ? '#eef3ea' : '#9ccc72');
     ctx.fillStyle = g; ctx.fillRect(-400, -400, S.W + 800, S.H + 800);
@@ -695,9 +714,9 @@
       /* til gården: stor knap med huset nederst til venstre */
       KG.pillBtn(ctx, 30, 930, 330, 100, 'Til gården', hjem, 'til_gaarden', { gold: true, size: 38, art: { name: 'icon', params: { kind: 'home' } } });
       KG.btn(ctx, LW - 550, 978, 66, 'lade', () => KG.open(LAG.lade()), 'laden', { gold: false });
-      KG.btn(ctx, LW - 700, 978, 66, 'blank', () => { KG.sfx.tap(); KG.go('soe_braende'); }, 'knap_braende', { gold: true }); KG.putFit(ctx, 'item', { kind: 'braende' }, LW - 700, 978, 80, 80);
-      KG.btn(ctx, LW - 400, 978, 66, 'blank', () => { KG.sfx.tap(); KG.go('soe_fisk'); }, 'knap_fisk', { gold: true }); KG.putFit(ctx, 'soe_fisk', { art: 'aborre' }, LW - 400, 978, 96, 60);
-      KG.btn(ctx, LW - 244, 978, 66, 'blank', () => { KG.sfx.tap(); KG.go('soe_svamp'); }, 'knap_svamp', { gold: true }); KG.putFit(ctx, 'soe_svamp', { art: 'kantarel' }, LW - 244, 978, 70, 80);
+      KG.btn(ctx, LW - 700, 978, 66, 'blank', () => { KG.sfx.tap(); KG.go('soe_braende'); }, 'knap_braende', { gold: true }); if (!ikonB(ctx, 'ikon_oekse', LW - 700, 978, 92)) KG.putFit(ctx, 'item', { kind: 'braende' }, LW - 700, 978, 80, 80);
+      KG.btn(ctx, LW - 400, 978, 66, 'blank', () => { KG.sfx.tap(); KG.go('soe_fisk'); }, 'knap_fisk', { gold: true }); if (!ikonB(ctx, 'ikon_fiskestang', LW - 400, 978, 92)) KG.putFit(ctx, 'soe_fisk', { art: 'aborre' }, LW - 400, 978, 96, 60);
+      KG.btn(ctx, LW - 244, 978, 66, 'blank', () => { KG.sfx.tap(); KG.go('soe_svamp'); }, 'knap_svamp', { gold: true }); if (!ikonB(ctx, 'ikon_svampekurv', LW - 244, 978, 92)) KG.putFit(ctx, 'soe_svamp', { art: 'kantarel' }, LW - 244, 978, 70, 80);
       KG.btn(ctx, LW - 88, 978, 66, 'map', () => KG.go('kort'), 'kort');
       FX.draw(ctx);
       if (KG.GUIDE && KG.GUIDE.active()) KG.GUIDE.draw(ctx, t);

@@ -327,10 +327,19 @@
   };
   /* ---------- tegninger i kode ---------- */
   function pil(ctx, x, y, dir, r) { ctx.save(); ctx.fillStyle = '#f6c445'; ctx.strokeStyle = '#3a2414'; ctx.lineWidth = r * 0.12; ctx.beginPath(); ctx.moveTo(x, y + dir * r); ctx.lineTo(x - r * 0.8, y); ctx.lineTo(x - r * 0.3, y); ctx.lineTo(x - r * 0.3, y - dir * r * 0.8); ctx.lineTo(x + r * 0.3, y - dir * r * 0.8); ctx.lineTo(x + r * 0.3, y); ctx.lineTo(x + r * 0.8, y); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
-  function hjerte(ctx, x, y, r, fuld) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = fuld ? '#e0443a' : 'rgba(255,255,255,.35)'; ctx.strokeStyle = '#3a2414'; ctx.lineWidth = r * 0.14; ctx.beginPath(); ctx.moveTo(0, r * 0.9); ctx.bezierCurveTo(-r * 1.3, 0, -r * 0.7, -r * 1, 0, -r * 0.35); ctx.bezierCurveTo(r * 0.7, -r * 1, r * 1.3, 0, 0, r * 0.9); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  function hjerte(ctx, x, y, r, fuld) { if (fuld && KG.DYBDE && KG.DYBDE.har && KG.DYBDE.har('ikon_hjerte') && KG.UI && KG.UI.bildAt && KG.UI.bildAt(ctx, 'ikon_hjerte', x, y - r * 0.05, r * 2.3)) return; ctx.save(); ctx.translate(x, y); ctx.fillStyle = fuld ? '#e0443a' : 'rgba(255,255,255,.35)'; ctx.strokeStyle = '#3a2414'; ctx.lineWidth = r * 0.14; ctx.beginPath(); ctx.moveTo(0, r * 0.9); ctx.bezierCurveTo(-r * 1.3, 0, -r * 0.7, -r * 1, 0, -r * 0.35); ctx.bezierCurveTo(r * 0.7, -r * 1, r * 1.3, 0, 0, r * 0.9); ctx.fill(); ctx.stroke(); ctx.restore(); }
   function stjerne(ctx, x, y, r, fuld) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = fuld ? '#ffd34d' : 'rgba(120,100,70,.25)'; ctx.strokeStyle = '#3a2414'; ctx.lineWidth = r * 0.1; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
   SOE.ikoner.hjerte = hjerte; SOE.ikoner.stjerne = stjerne; SOE.ikoner.pil = pil;
+  /* V3.12: billeder fra Gemini på svampestien (sti_*, bg_svampesti). Den synlige del (bb) passes ind i w x h med bunden midt på (x, y) */
+  const harB = (fil) => KG.DYBDE && KG.DYBDE.har && KG.DYBDE.har(fil) && KG.UI && KG.UI.bild ? KG.UI.bild(fil) : null;
+  function fod(ctx, fil, x, y, w, h) {
+    const im = harB(fil); if (!im) return false;
+    const e = KG.GRAFIK.filer[fil], q = im.naturalWidth / e.w, bb = e.bb, bw = bb[2] - bb[0], bh = bb[3] - bb[1], s = Math.min(w / bw, h / bh);
+    ctx.drawImage(im, bb[0] * q, bb[1] * q, bw * q, bh * q, x - bw * s / 2, y - bh * s, bw * s, bh * s); return true;
+  }
+  const STI_FIL = { gren: 'sti_gren', sten: 'sti_sten', myretue: 'sti_myretue', krat: 'sti_krat' };
   function forhindring(ctx, art, x, y, k) {
+    if (harB(STI_FIL[art] || 'sti_krat')) { ctx.save(); ctx.fillStyle = 'rgba(40,30,15,.3)'; ctx.beginPath(); ctx.ellipse(x, y + 4 * k, 110 * k, 18 * k, 0, 0, 7); ctx.fill(); fod(ctx, STI_FIL[art] || 'sti_krat', x, y + 8 * k, 240 * k, 150 * k); ctx.restore(); return; }
     ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 4;
     ctx.fillStyle = 'rgba(40,30,15,.3)'; ctx.beginPath(); ctx.ellipse(0, 4, 110, 18, 0, 0, 7); ctx.fill();
     if (art === 'gren') {
@@ -354,13 +363,22 @@
     ctx.restore();
   }
   function bladbunke(ctx, x, y, k, t) {
+    if (fod(ctx, 'sti_bladbunke', x, y + 14 * k, 190 * k, 110 * k)) return;
     const r = KG.rng(Math.round(x * 7 + y)), cols = ['#c86a2a', '#e0a040', '#a8502a', '#d8b050', '#8a6a2a'];
     for (let i = 0; i < 16; i++) { const a = r() * 6.28, d = r() * 70 * k; ctx.save(); ctx.translate(x + Math.cos(a) * d, y - 20 * k + Math.sin(a) * d * 0.45); ctx.rotate(r() * 6.28); ctx.fillStyle = cols[i % 5]; ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, 0, 22 * k, 11 * k, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-20 * k, 0); ctx.lineTo(20 * k, 0); ctx.stroke(); ctx.restore(); }
   }
-  function stub(ctx, x, y, k) { ctx.save(); ctx.fillStyle = '#7a5a3a'; ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(x - 60 * k, y - 90 * k, 120 * k, 92 * k, 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#e8c890'; ctx.beginPath(); ctx.ellipse(x, y - 90 * k, 60 * k, 18 * k, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(x, y - 90 * k, 30 * k, 8 * k, 0, 0, 7); ctx.stroke(); ctx.restore(); }
+  function stub(ctx, x, y, k) { if (fod(ctx, 'sti_stub', x, y + 6 * k, 150 * k, 96 * k)) return; ctx.save(); ctx.fillStyle = '#7a5a3a'; ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(x - 60 * k, y - 90 * k, 120 * k, 92 * k, 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#e8c890'; ctx.beginPath(); ctx.ellipse(x, y - 90 * k, 60 * k, 18 * k, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(x, y - 90 * k, 30 * k, 8 * k, 0, 0, 7); ctx.stroke(); ctx.restore(); }
   /* skoven: lag, der glider forbi med forskellig fart */
   function skov(ctx, t) {
     const LW = KG.LW, H = KG.H, d = SV.d;
+    /* V3.12: Geminis skovsti. Hvert andet stykke spejles, så samlingerne passer */
+    const bg = harB('bg_svampesti') || harB('bg_svampeskov');
+    if (bg) {
+      const bw = bg.naturalWidth * H / bg.naturalHeight, off = d % (bw * 2);
+      for (let x = -off, i = 0; x < LW; x += bw, i++) { if (x + bw < 0) continue; if (i % 2) { ctx.save(); ctx.translate(x + bw, 0); ctx.scale(-1, 1); ctx.drawImage(bg, 0, 0, bw + 1, H); ctx.restore(); } else ctx.drawImage(bg, x, 0, bw + 1, H); }
+      ctx.fillStyle = 'rgba(230,200,140,.22)'; for (let l = 0; l < 3; l++) { ctx.beginPath(); ctx.ellipse(LW / 2, laneY(l) + 6, LW * 0.7, 26 * laneK(l), 0, 0, 7); ctx.fill(); }
+      return;
+    }
     let g = ctx.createLinearGradient(0, 0, 0, 600); g.addColorStop(0, '#9cc8d8'); g.addColorStop(1, '#d8e8c0'); ctx.fillStyle = g; ctx.fillRect(0, 0, LW, 620);
     /* fjerne træer */
     ctx.fillStyle = '#6a8a58'; for (let i = -1; i < LW / 160 + 2; i++) { const x = i * 160 - (d * 0.15) % 160; ctx.beginPath(); ctx.ellipse(x, 300 + (i * 37 % 3) * 20, 110, 230, 0, 0, 7); ctx.fill(); }

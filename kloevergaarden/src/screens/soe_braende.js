@@ -108,6 +108,9 @@
   }
   function scene(ctx, t) {
     const LW = KG.LW, H = KG.H;
+    /* V3.12: Geminis brændeplads (lysning, huggeblok og brændeskur), når den findes */
+    const bg = KG.DYBDE && KG.DYBDE.har && KG.DYBDE.har('bg_braendeplads') && KG.UI && KG.UI.bild && KG.UI.bild('bg_braendeplads');
+    if (bg) { const k = Math.max(LW / bg.naturalWidth, H / bg.naturalHeight); ctx.drawImage(bg, (LW - bg.naturalWidth * k) / 2, (H - bg.naturalHeight * k) / 2, bg.naturalWidth * k, bg.naturalHeight * k); return; }
     let g = ctx.createLinearGradient(0, 0, 0, 560); g.addColorStop(0, '#8ecbea'); g.addColorStop(1, '#dcefd0'); ctx.fillStyle = g; ctx.fillRect(0, 0, LW, 560);
     ctx.fillStyle = '#5a8a46'; for (let x = -60; x < LW + 120; x += 120) { ctx.beginPath(); ctx.ellipse(x, 420 + Math.sin(x * 0.03) * 30, 110, 200, 0, 0, 7); ctx.fill(); }
     ctx.fillStyle = '#4a7a3a'; for (let x = 0; x < LW + 160; x += 160) { ctx.beginPath(); ctx.ellipse(x + 60, 500, 120, 140, 0, 0, 7); ctx.fill(); }

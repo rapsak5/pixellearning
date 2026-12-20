@@ -6,6 +6,20 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.12 (20/12 2026): Søens billeder fra Gemini og ChatGPT
+
+Kaspers ønske 20/12 kl. 18.40: Søens billeder skal laves med ChatGPT og Gemini og bygges ind. Lavet af en planlagt kørsel med Claude i Chrome. Prompterne står i projektdokumentet `claude/kloevergaarden-soeen-billedprompt.md`.
+
+- **Gemini** (del 8, 1, 2, 3, 4, 7 og 5): skiltet `ui_skilt_soeen`, baggrundene `bg_soeen_laerred` (og `_is`), `bg_fiskeri` (og `_is`), `bg_svampeskov`, `bg_svampesti` og `bg_braendeplads`, husene ved søen (bådhus, røgeri og fiskehandel med ruiner, fiskekøkken, brændeskur, badebro), redekurv, flagermuskasse, robåd, net og ruse, birk, el, bøg, stubbe, ungt træ, siv og pil (høstet og beskåret), otte fisk, krebs, ål, mink, odder, fiskehejre, svampestiens forhindringer, huggeblok, kløvekølle, kævler og svampe.
+- **ChatGPT** (del 6): de 19 varer, ikonerne og affaldet.
+- **Mapperne:** `assets/grafik/soeen/` (fritlagte motiver, WebP) og `assets/grafik/backgrounds/` (baggrunde i fuld bredde op til 2048 px). Manifestet er `src/data/grafik.js` med `b: 312`, kilde gemini eller chatgpt.
+- **Søens siv** hedder `natur_siv_soe`, så gårdens siv (`natur_siv`) ikke skifter.
+- **Lærredet:** manifestet har søens plads i billedet (`soe: [cx, cy, rx, ry]` som andele af billedet). `drawGround` i `src/screens/soe.js` skalerer billedet, så dets sø falder oven i `S.soe` (højst 12 % skævt), og spejler det ud til kanterne, så der ingen samlinger er.
+- **Svampestien** (`skov` i `src/screens/soe_spil.js`): `bg_svampesti` (ellers `bg_svampeskov`) glider forbi, hvert andet stykke spejlet. Grene, sten, myretuer, krat, stubbe og bladbunker er billeder (`fod()`), og fulde hjerter er `ikon_hjerte`.
+- **Brændespillet** (`scene` i `src/screens/soe_braende.js`): `bg_braendeplads` som baggrund. Kævlerne og kløvekøllen er stadig tegnet i kode, fordi revnen og øksen hænger sammen med tegningen.
+- **Knapperne** på Søen (Flæk brænde, Fisk, Svampe) viser ChatGPTs ikoner (`ikon_oekse`, `ikon_fiskestang`, `ikon_svampekurv`).
+- Cache: alle scripts `?v=312`.
+
 ## V3.11 (20/12 2026): tutorials ved Søen og i menuerne, tydeligere portioner
 
 Kaspers ønske kl. 18.40: tutorials til Søen og alle dens elementer, en introduktion til hver menu (en tester fandt ikke porre, fordi hun ikke så næste-pilen i såmenuen), og tydeligere, at fx mosteriet laver 1, 2, 3 eller 5 ad gangen på én plads, for alle varer (mange troede, at syltehuset kun kunne lave ribssyltetøj).

@@ -90,7 +90,7 @@
   function soeFiler(name, p) {
     switch (name) {
       case 'soe_trae': return p.state === 'stub' ? (p.art === 'birk' ? ['trae_stub_birk', 'trae_stub'] : ['trae_stub']) : p.state === 'ung' ? ['trae_ungt'] : ['trae_' + p.art, SOE_SKOV[p.art] || 'trae_skov_1'];
-      case 'soe_siv': return p.klar === false ? ['natur_siv_hoestet'] : ['natur_siv'];
+      case 'soe_siv': return p.klar === false ? ['natur_siv_hoestet'] : ['natur_siv_soe', 'natur_siv'];   // V3.12: Søens eget siv, gårdens natur_siv er reserve
       case 'soe_pil': return p.klar === false ? ['natur_pil_skaaret'] : ['natur_pil'];
       case 'soe_hus': case 'bygning': { var id = p.id || p.kind, f = SOE_HUS[id]; if (!f) return null; return p.ruin && SOE_RUIN[id] ? [f + '_ruin'] : [f]; }
       case 'soe_baad': return ['ting_robaad'];
