@@ -6,7 +6,11 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
-## V3.08 (20/12 2026, grenen kloever-soeen): brændespillet og svampestien
+## V3.09 (20/12 2026): Søen
+
+Søen som et nyt lærred, bygget 19/12 og 20/12 på grenen kloever-soeen og lagt på main 20/12. Cache: alle scripts `?v=309`.
+
+### Brændespillet og svampestien
 
 Kaspers ønske 20/12: et spil, hvor man flækker brænde, der kan sælges, og en svampejagt med mere interaktion og udfordring, også for de små.
 
@@ -14,9 +18,8 @@ Kaspers ønske 20/12: et spil, hvor man flækker brænde, der kan sælges, og en
 - **Svampestien** (erstatter svampejagten, `soe_svamp` i `src/screens/soe_spil.js`): figuren går selv ad en skovsti med tre spor. Stryg op eller ned (eller tryk på det spor, du vil over i) for at skifte ét spor, tryk for at plukke svampen foran dig. Blade skal blæses væk først. Plukker man en giftig svamp, mister man et hjerte, og går man forbi den i sit spor, tæller det som rigtigt. Grene, sten, myretuer og brombærkrat koster et hjerte og en svamp. Farten stiger, og der er ingen game over. Hjerterne bliver til stjerner. Stien laves af `SIM.svampSti` (22 svampe, forhindringer først efter en femtedel, aldrig oven i en svamp i samme spor, de første 4 svampe ligger frit).
 - Nyt Vidste du-kort `soe_braende` om tørt brænde (Bolius).
 - Robotten flækker brænde og går svampestien (`tools/bot_soeen.cjs`, tabeller i `tools/balance_soeen.md`).
-- Cache: scripts `?v=308`.
 
-## V3.07 (19/12 2026, grenen kloever-soeen): Søen som et nyt lærred
+### Søen som et nyt lærred
 
 Kaspers ønske 19/12 kl. 19.30. Designet står i projektdokumentet `claude/kloevergaarden-soeen-design.md`. Prototype tegnet i kode af Claude. Billederne fra Gemini og ChatGPT kommer senere (`claude/kloevergaarden-soeen-billedprompt.md`). Ikke på main.
 
@@ -29,7 +32,6 @@ Kaspers ønske 19/12 kl. 19.30. Designet står i projektdokumentet `claude/kloev
 - **Robotten:** `node tools/bot_soeen.cjs [dage]` spiller Søen sammen med gården (kroge `foer` og `efter` i `tools/bot.cjs`). Tabellerne i `tools/balance_soeen.md`: den flittige når niveau 20 samme dag som uden Søen, og mønterne hober sig op to dage senere (dag 17 i stedet for 15).
 - **Test:** `tools/test_soeen.cjs` (regler, robot og browser). `KUN_SIM=1` springer browseren over.
 - **Lyd:** Søens replikker er stille, til Isabella har indtalt dem (`KG.SOE_LINES`).
-- Cache: scripts `?v=307`.
 
 ## V3.08 (20/12 2026): alle opskrifter er åbne, og portionen låser aldrig
 
