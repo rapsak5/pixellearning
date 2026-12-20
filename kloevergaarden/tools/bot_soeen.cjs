@@ -2,7 +2,7 @@
    Bruger tools/bot.cjs (dage) med to kroge:
      foer   det korte ved søen, før gården: hent færdige ting, tøm og sæt net og ruser, fæld og plant,
             høst siv og pil, start røgeri, køkken og brændeskur, fyld fiskehandlerens hylder og køb Søens huse
-     efter  når gården ikke har mere at lave i besøget: fiskestangen (45 sek. pr. fisk) og svampejagten (2 min pr. tur)
+     efter  når gården ikke har mere at lave i besøget: fiskestangen (45 sek. pr. fisk), svampestien (2 min pr. tur) og brændespillet (1,5 min)
    Robotten vælger altid rigtigt i minispillene (den kender mindstemål og fredningstider).
 
    node tools/bot_soeen.cjs [dage]          tabellerne for de tre spillertyper, med og uden Søen (standard 21 dage)
@@ -69,6 +69,10 @@ function krog(stat) {
       const r = SIM.svampSlut(s, { kurv, rigtige, giftigIKurv: false }, now); stat.svampe += r.ud[0].n; stat.blade += r.blade; dagMin.svamp += 2;
       return { txt: 'svampejagt', ms: 120000 };
     }
+    if (rnd() < 0.2 && ctx.slut - now >= 90000) {
+      const t = SIM.braendeTur(s, now);
+      if (t.ok) { const r = SIM.braendeSlut(s, { egne: t.egne, vind: t.vind, perfekte: Math.round(t.n * rnd()) }, now); stat.braende = (stat.braende || 0) + r.ud[0].n; stat.blade += r.blade; dagMin.fisk += 1.5; return { txt: 'brænde', ms: 90000 }; }
+    }
     const zone = rnd() < 0.35 ? 'f' : rnd() < 0.5 ? 'm' : 'n';
     if (rnd() < 0.2) { dagMin.fisk += 0.75; return { txt: 'fisken slap', ms: 45000 }; }
     const f = SIM.fiskVaelg(zone, rnd(), rnd(), now), r = SIM.fiskValg(s, f, !f.skalUd, now);
@@ -98,7 +102,7 @@ function tabel(dage) {
     }
     const st = med.stat, minDag = st.dagMin.filter(Boolean), snit = minDag.length ? minDag.reduce((x, q) => x + q.fisk + q.svamp, 0) / dage : 0;
     ud.push('', 'Søen: åbnet dag ' + (() => { const i = med.r.log.findIndex((q) => q[1] === 'søen åben'); return i < 0 ? 'aldrig' : Math.floor(med.r.log[i][0] / 24) + 1; })() +
-      '. Fisk fra net ' + st.fisk + ', fra stangen ' + st.stang + ', krebs ' + st.krebs + ', svampe ' + st.svampe + ', varer fra husene ' + st.lavet +
+      '. Fisk fra net ' + st.fisk + ', fra stangen ' + st.stang + ', krebs ' + st.krebs + ', svampe ' + st.svampe + ', vådt brænde fra brændespillet ' + (st.braende || 0) + ', varer fra husene ' + st.lavet +
       '. Mønter fra fiskehandleren og salg af Søens varer: ' + fmt(st.moenter) + '. Kløverblade fra Søen: ' + st.blade +
       '. Minispil i snit ' + snit.toFixed(1) + ' min om dagen. Købt ved søen: ' + (st.koebt.join(', ') || 'intet') + '.', '');
     ud.push('Hober sig op uden Søen: ' + (uden.r.maal.hober.join(', ') || 'ingen') + '. Med Søen: ' + (med.r.maal.hober.join(', ') || 'ingen') + '.', '');

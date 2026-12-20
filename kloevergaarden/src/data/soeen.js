@@ -36,6 +36,11 @@
     /* minispillenes erfaring */
     xp: { fisk: 2, udsat: 2, fri: 1, svampTur: 5, svamp: 1, faeld: 2, plant: 1, siv: 1, pil: 1, net: 4, ruse: 3, affald: 1, hejre: 1, mink: 1, odder: 2, bad: 10, natur: 2 },
     kurv: [8, 12], kurvPris: { pil: 8 },
+    /* V3.08: brændespillet. Egne stammer fra lageret giver 4 stykker vådt brænde (som brændeskuret), vindfælder 1.
+       En kævle, der flækkes med lutter perfekte hug, giver et ekstra stykke. */
+    braende: { kaevler: 8, vindDag: 12, egne: 4, vind: 1, perfekt: 1, tid: 90, bladPerfekt: 5 },
+    /* V3.08: svampestien. Figuren går selv, tre spor, stryg op og ned, tryk for at plukke */
+    sti: { tid: 100, svampe: 22, forhindringer: 14, hjerter: 3 },
     /* tider i sekunder */
     traeVokse: 2 * H, sivIgen: 45 * M, pilIgen: H, netTid: 2 * H, ruseTid: 90 * M,
     netFangst: [4, 6], ruseFangst: [4, 7],
@@ -283,6 +288,15 @@
     spiseligStaa: 'Den var faktisk spiselig.',
     kurvFuld: 'Kurven er fuld.',
     svampSlut: 'Turen er slut.',
+    sti: 'Gå ad stien. Stryg op eller ned for at skifte spor. Tryk for at plukke de spiselige svampe.',
+    stiBlade: 'Tryk på bladene. Måske gemmer der sig en svamp.',
+    stiForhindring: 'Av! Gå uden om grenene og stenene.',
+    stiTabt: 'Der røg en svamp ud af kurven.',
+    braendeStart: 'Hug brændet. Tryk, når øksen er lige over revnen.',
+    braendePerfekt: 'Perfekt!',
+    braendeFast: 'Øksen sidder fast. Tryk igen.',
+    braendeSlut: 'Flot hugget. Det våde brænde skal tørre i brændeskuret, før man kan fyre med det.',
+    braendeIngen: 'Der er ingen kævler lige nu. Fæld et træ, eller kom igen i morgen.',
     tomBlade: 'Ingen svamp her.',
     bad: 'Plask! Dagens bad er taget.',
     vinterbad: 'Plask! Vinterbad er koldt. Bad kun sammen med en voksen.',
@@ -332,7 +346,9 @@
     janej('soe_tagroer', 'soe_siv', 'Man kan lægge tag af tagrør.', true,
       'Tagrør vokser i rørskove ved søer og fjorde. Før i tiden blev de høstet om vinteren, når isen kunne bære.', 'Bolius'),
     janej('soe_flagermus', 'soe_flagermus', 'Vandflagermusen fanger insekter lige over vandet.', true,
-      'Om natten flyver den lavt hen over søen og kan tage insekter lige fra vandoverfladen.', 'Naturhistorisk Museum')
+      'Om natten flyver den lavt hen over søen og kan tage insekter lige fra vandoverfladen.', 'Naturhistorisk Museum'),
+    janej('soe_braende', 'soe_flaek', 'Nyt brænde skal tørre, før man fyrer med det.', true,
+      'Nyfældet træ skal tørre cirka et år under tag, til der kun er 18 til 20 procent vand tilbage. Vådt brænde ryger og forurener mere.', 'Bolius')
   ];
   KG.SOE_KORT = KORT;
   if (Array.isArray(KG.CARDS)) KORT.forEach(function (c) { if (!KG.CARDS.some(function (x) { return x.id === c.id; })) KG.CARDS.push(c); });

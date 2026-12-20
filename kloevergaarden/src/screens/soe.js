@@ -168,7 +168,7 @@
           /* kun i forhåndsvisningen (testudgaven som artefakt): spring frem til niveau 12 med lidt at bygge for, så Søen kan prøves med det samme */
           if (KG.FORHAANDSVISNING) KG.pillBtn(ctx, px + 760, py + 540, 380, 90, 'Prøv Søen nu', () => {
             st.niveau = Math.max(st.niveau, 12); st.xp = Math.max(st.xp, SIM.xpFor(st.niveau)); st.moenter += 15000; st.blade += 20;
-            ['halm', 'kvas', 'sten', 'trae'].forEach((k) => { st.mat[k] = (st.mat[k] || 0) + 20; }); st.lager.tagroer = (st.lager.tagroer || 0) + 12; st.lager.pil = (st.lager.pil || 0) + 12;
+            ['halm', 'kvas', 'sten', 'trae'].forEach((k) => { st.mat[k] = (st.mat[k] || 0) + 20; }); st.lager.tagroer = (st.lager.tagroer || 0) + 12; st.lager.pil = (st.lager.pil || 0) + 12; st.lager.stamme = (st.lager.stamme || 0) + 6;
             KG.save(); KG.sfx.koeb(); KG.say('Testudgave: niveau 12 og lidt at bygge for.');
           }, 'soe_proev', { gold: false, size: 32 });
         } else {
@@ -685,6 +685,7 @@
       /* til gården: stor knap med huset nederst til venstre */
       KG.pillBtn(ctx, 30, 930, 330, 100, 'Til gården', hjem, 'til_gaarden', { gold: true, size: 38, art: { name: 'icon', params: { kind: 'home' } } });
       KG.btn(ctx, LW - 550, 978, 66, 'lade', () => KG.open(LAG.lade()), 'laden', { gold: false });
+      KG.btn(ctx, LW - 700, 978, 66, 'blank', () => { KG.sfx.tap(); KG.go('soe_braende'); }, 'knap_braende', { gold: true }); KG.putFit(ctx, 'item', { kind: 'braende' }, LW - 700, 978, 80, 80);
       KG.btn(ctx, LW - 400, 978, 66, 'blank', () => { KG.sfx.tap(); KG.go('soe_fisk'); }, 'knap_fisk', { gold: true }); KG.putFit(ctx, 'soe_fisk', { art: 'aborre' }, LW - 400, 978, 96, 60);
       KG.btn(ctx, LW - 244, 978, 66, 'blank', () => { KG.sfx.tap(); KG.go('soe_svamp'); }, 'knap_svamp', { gold: true }); KG.putFit(ctx, 'soe_svamp', { art: 'kantarel' }, LW - 244, 978, 70, 80);
       KG.btn(ctx, LW - 88, 978, 66, 'map', () => KG.go('kort'), 'kort');

@@ -251,6 +251,28 @@
     for (var q = ud.length - 1; gift < 2 && q >= 0; q--) if (KG.SOE_SVAMPE[ud[q]].spis && spis > 3) { ud[q] = gift ? 'groenflue' : 'roedflue'; gift++; spis--; }
     return ud;
   };
+  /* V3.08: svampestien. Svampe og forhindringer langs en sti med tre spor (0 øverst, 2 nederst).
+     d: hvor langt henne på stien (pixels). Forhindringer kommer først efter den første femtedel,
+     står aldrig oven i en svamp i samme spor og spærrer aldrig mere end ét spor ad gangen.
+     De første 4 svampe ligger altid frit (ingen blade), så de små lærer det først. */
+  SIM.svampSti = function (now, r, laengde) {
+    var P = S.sti, arter = SIM.svampTur(now, r, P.svampe), ud = [], L = laengde || 32000, start = 1400, slut = L - 900;
+    var step = (slut - start) / arter.length;
+    arter.forEach(function (a, i) {
+      var V = KG.SOE_SVAMPE[a], d = start + i * step + r() * step * 0.4, lane = Math.floor(r() * 3);
+      ud.push({ type: 'svamp', art: a, d: Math.round(d), lane: lane, skjult: i >= 4 && V.paa !== 'stamme' && r() < 0.38 });
+    });
+    var hind = ['gren', 'sten', 'myretue', 'krat'];
+    for (var k = 0, forsoeg = 0; k < P.forhindringer && forsoeg < 400; forsoeg++) {
+      var d2 = L * 0.2 + r() * (slut - L * 0.2), l2 = Math.floor(r() * 3);
+      var fri = ud.every(function (q) { return Math.abs(q.d - d2) > (q.type === 'hind' ? 700 : q.lane === l2 ? 420 : 160); });
+      if (!fri) continue;
+      ud.push({ type: 'hind', art: hind[Math.floor(r() * hind.length)], d: Math.round(d2), lane: l2 }); k++;
+    }
+    ud.sort(function (a, b) { return a.d - b.d; });
+    ud.forEach(function (q, i) { q.i = i; });
+    return { items: ud, laengde: L };
+  };
   /* turen er slut. res = { kurv: [art], rigtige, giftigIKurv } */
   SIM.svampSlut = function (st, res, now) {
     var s = SIM.soeSikr(st, now), n = (res.kurv || []).filter(function (a) { return KG.SOE_SVAMPE[a] && KG.SOE_SVAMPE[a].spis; }).length;
@@ -260,6 +282,26 @@
     var bl = !res.giftigIKurv && (res.rigtige || 0) >= 3 ? SIM.soeBlad(st, now, 1) : 0, x = X.svampTur + (res.rigtige || 0) * X.svamp;
     tael(st, 'soe_svampetur'); tael(st, 'hoest_svampe', n);
     return { ok: true, ud: [{ vare: 'svampe', n: n }], blade: bl, xp: x, nyt: xp(st, x) };
+  };
+
+  /* ---------- brændespillet (V3.08) ----------
+     En tur har højst 8 kævler: først egne stammer fra lageret, så dagens vindfælder (12 om dagen).
+     res = { egne, vind, perfekte }: kævler flækket helt, og hvor mange af dem med lutter perfekte hug */
+  SIM.braendeTur = function (st, now) {
+    var B = S.braende, d = SIM.soeDag(st, now), egne = Math.min(st.lager.stamme || 0, B.kaevler);
+    var vind = Math.max(0, Math.min(B.vindDag - (d.vind || 0), B.kaevler - egne));
+    return { ok: egne + vind > 0, egne: egne, vind: vind, n: egne + vind };
+  };
+  SIM.braendeSlut = function (st, res, now) {
+    var B = S.braende, d = SIM.soeDag(st, now), tur = SIM.braendeTur(st, now);
+    var egne = Math.max(0, Math.min(res.egne || 0, tur.egne)), vind = Math.max(0, Math.min(res.vind || 0, tur.vind)), perf = Math.max(0, Math.min(res.perfekte || 0, egne + vind));
+    if (egne) { st.lager.stamme -= egne; if (st.lager.stamme <= 0) delete st.lager.stamme; }
+    d.vind = (d.vind || 0) + vind;
+    var n = egne * B.egne + vind * B.vind + perf * B.perfekt;
+    if (n) SIM.earn(st, 'vaadt_braende', n);
+    var bl = perf >= B.bladPerfekt ? SIM.soeBlad(st, now, 1) : 0, x = (egne + vind) * X.faeld;
+    tael(st, 'soe_braendetur'); tael(st, 'hoest_vaadt_braende', n);
+    return { ok: true, ud: [{ vare: 'vaadt_braende', n: n }], blade: bl, xp: x, nyt: xp(st, x), egne: egne, vind: vind, perfekte: perf };
   };
 
   /* ---------- fiskehandleren (som gårdbutikken) ---------- */
