@@ -48,7 +48,7 @@ const m0 = s.moenter, b0 = s.blade, k1 = SIM.portionKoeb(s, 'moelle', T0);
 check('opgrader til 2: betalt (også halmen), og 2 er valgt', k1.ok && SIM.portion(s, 'moelle') === 2 && s.moenter === m0 - nx.pris.moenter && s.blade === b0 - 2 && s.mat.halm === 96, JSON.stringify(k1));
 check('2 mel ad gangen tager 3 t 30 x 1,75 rundet ned til halve timer (6 t)', SIM.prodTid(s, 'moelle', 0, 2) === 6 * H, SIM.prodTid(s, 'moelle', 0, 2));
 s.lager.korn = 15;
-check('uden råvarer til hele portionen kan den ikke startes', !SIM.kanLave(s, 'moelle', 0) && SIM.kanLave(s, 'moelle', 0, 1));
+check('V3.08: uden råvarer til hele portionen laves en mindre', SIM.kanLave(s, 'moelle', 0) && SIM.portionFor(s, 'moelle', 0) < SIM.portion(s, 'moelle'));
 s.lager.korn = 25;
 const p1 = SIM.prodStart(s, 'moelle', 0, T0);
 check('portionen bruger dobbelt så meget korn', p1.ok && p1.n === 2 && s.lager.korn === 5 && s.prod.moelle.n === 2, JSON.stringify(p1));

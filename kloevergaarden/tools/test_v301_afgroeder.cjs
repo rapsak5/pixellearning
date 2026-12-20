@@ -101,7 +101,7 @@ console.log('--- agurker i drivhuset ---');
 {
   const s = B.fresh(T0); s.niveau = 8; s.xp = SIM.xpFor(8); s.moenter = 99999; s.byg.drivhus.lvl = 1; s.afgr = KG.STATE.migrate(JSON.parse(JSON.stringify(s)), T0).afgr;
   const ri = KG.BYG.drivhus.opskrift.findIndex((o) => o.ud.agurk);
-  check('agurker i drivhuset er låst før niveau 9', !SIM.kanLave(s, 'drivhus', ri) && SIM.kanLave(s, 'drivhus', 0));
+  check('V3.08: agurker i drivhuset er åbne fra start', SIM.kanLave(s, 'drivhus', ri) && SIM.kanLave(s, 'drivhus', 0));
   s.niveau = 9; s.xp = SIM.xpFor(9); s.afgr.push('agurk');
   const r = SIM.prodStart(s, 'drivhus', ri, T0); s.prod.drivhus.readyAt = T0; const h = SIM.prodHent(s, 'drivhus', T0 + 1);
   check('på niveau 9 gror 14 agurker i drivhuset', r.ok && h.ok && SIM.har(s, 'agurk') === 14, JSON.stringify(h));

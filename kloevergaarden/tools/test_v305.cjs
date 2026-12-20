@@ -41,7 +41,7 @@ check('ingen vare står to gange på listen', new Set(KG.BUTIK_VARER).size === K
   check(ud + ' har et billede', fs.existsSync(path.join(__dirname, '../assets/grafik/goods/vare_' + ud + '.webp')));
 });
 { const np = SIM.traeNiveau('paere'), s = ny(np - 1); s.lager = { paere: 40 };
-  check('pæremost er låst til niveau ' + np, !SIM.prodStart(s, 'mosteri', r('mosteri', 'paeremost'), T0).ok && SIM.bestVarer(s).indexOf('paeremost') < 0);
+  check('V3.08: pæremost kan laves før niveau ' + np + ', men kommer ikke på sedlerne uden pæretræ', SIM.prodStart(s, 'mosteri', r('mosteri', 'paeremost'), T0).ok && SIM.bestVarer(s).indexOf('paeremost') < 0); s.prod = {}; s.prodX = {}; s.lager.paere = 40;
   s.niveau = np; check('og åben på niveau ' + np, SIM.prodStart(s, 'mosteri', r('mosteri', 'paeremost'), T0).ok); }
 check('de gamle opskrifter står, hvor de stod (gemte spil)', r('mosteri', 'most') === 0 && r('syltehus', 'syltetoej_jordbaer') === 0 && r('syltehus', 'ribsgele') === 3);
 

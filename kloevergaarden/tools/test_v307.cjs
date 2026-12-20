@@ -42,7 +42,7 @@ const V = (s) => SIM.bestVarer(s);
   check('portion 2 er valgt, men rugbrød i 2 tager over 6 timer: der laves 1', SIM.portionFor(s, 'bageri', rb) === 1 && SIM.kanLave(s, 'bageri', rb));
   const r = SIM.prodStart(s, 'bageri', rb, T0); check('rugbrød kan startes', r.ok && r.n === 1, JSON.stringify(r));
   const g = SIM.prodStart(s, 'syltehus', rg, T0); check('ribsgele kan startes med portion 2 valgt', g.ok && g.n === 1, JSON.stringify(g));
-  check('brød laves stadig 2 ad gangen, når det kan nås', SIM.portionFor(s, 'bageri', 0) === 2); }
+  s.lager.mel = 8; s.lager.aeg = 4; check('brød laves stadig 2 ad gangen, når det kan nås', SIM.portionFor(s, 'bageri', 0) === 2); }
 check('pæretræer fra niveau 8, kirsebær stadig fra 13', SIM.traeNiveau('paere') === 8 && SIM.traeNiveau('kirsebaer') === 13);
 console.log(failed ? `FEJL: ${failed} af ${count}` : `ALT GRØNT (${count} tjek)`);
 process.exit(failed ? 1 : 0);

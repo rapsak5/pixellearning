@@ -6,6 +6,15 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.08 (20/12 2026): alle opskrifter er åbne, og portionen låser aldrig
+
+Kaspers fejlmelding kl. 7.47: mel og ribsgele kunne pludselig ikke laves.
+
+- **Alle opskrifter åbne** (`SIM.opskriftAaben` i sim/gaard.js): så snart et hus står, kan alle dets opskrifter laves. Ingen niveaukrav længere på rugmel, havregryn, rugbrød, pæremost, kirsebærsyltetøj eller agurker i drivhuset. Husene selv skal stadig bygges på deres niveau.
+- **Portionen følger råvarerne** (`SIM.portionFor`): stod møllen på portion 3, krævede mel 30 korn, og knappen var grå med 10 korn. Nu laver huset den største portion, man har råvarer (og frø) til, og mindst 1. Vinduet viser tallene for den portion.
+- Sedlerne kræver stadig, at råvarerne kan skaffes (V3.07), så pæremost kommer først på sedlerne, når der står et pæretræ.
+- Cache: `?v=308`. Test: `tools/test_v308.cjs` (12 tjek). Rettet til den nye regel: test_v301_afgroeder, test_v301_foraedling, test_v305, test_v307, test_v030 (version).
+
 ## V3.07 (19/12 2026): bestillinger kun på det, man kan lave, og portioner låser ikke længere opskrifter
 
 Kaspers fejlmelding kl. 21.33: en seddel bad om rugbrød, som bageriet ikke ville lave, og ribsgele kunne pludselig ikke laves.

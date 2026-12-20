@@ -210,7 +210,8 @@
   /* V3.04: nogle huse har to pladser fra start (KG.START_PLADSER) */
   /* V3.05: er opskriften låst op? kraever: en afgrøde. kraeverTrae: en slags træ */
   SIM.opskriftNiveau = function (o) { return o.kraeverTrae ? SIM.traeNiveau(o.kraeverTrae) : o.kraever ? SIM.niveauFor('afgroede', o.kraever) : 0; };
-  SIM.opskriftAaben = function (st, o) { return o.kraeverTrae ? st.niveau >= SIM.traeNiveau(o.kraeverTrae) : !o.kraever || SIM.cropOpen(st, o.kraever); };
+  /* V3.08 (Kaspers ønske 20/12): alle opskrifter er åbne, så snart huset står. Ingen niveaukrav på mel, rugbrød, pæremost, syltetøj eller agurker */
+  SIM.opskriftAaben = function (st, o) { return true; };
   SIM.pladser = function (st, id, now) { var L = KG.BYG[id] && KG.BYG[id].opskrift ? Math.max(0, SIM.bygLvl(st, id, now)) : 0; return L ? L + ((KG.START_PLADSER && KG.START_PLADSER[id]) || 1) - 1 : 0; };
   SIM.slot = function (st, id, i) {
     if (!i) return st.prod[id] || (st.prod[id] = TOM());
@@ -297,8 +298,16 @@
      Nu laver huset den største portion, der kan nås til den opskrift, og mindst én ad gangen */
   SIM.portionFor = function (st, id, r, n) {
     var ps = SIM.portioner(st, id), i = ps.indexOf(n == null ? SIM.portion(st, id) : n); if (i < 0) i = 0;
-    while (i > 0 && !SIM.portionOk(st, id, r, ps[i])) i--;
+    while (i > 0 && (!SIM.portionOk(st, id, r, ps[i]) || !harNok(st, id, r, ps[i]))) i--;
     return ps[i] || 1;
+  };
+  /* V3.08 (Kaspers fejlmelding 20/12: mel og ribsgele kunne pludselig ikke laves): en stor portion kræver mange råvarer
+     (portion 3 mel = 30 korn). Har man ikke nok, laver huset den største portion, man har råvarer til, og mindst 1 */
+  var harNok = function (st, id, r, n) {
+    var o = KG.BYG[id].opskrift[r]; if (!o) return false;
+    for (var k in o.ind) if (SIM.har(st, k) < o.ind[k] * n) return false;
+    if (o.saeg && st.moenter < froePris(st, o, n)) return false;
+    return true;
   };
   /* kan portionen bruges til mindst én af husets opskrifter? */
   SIM.portionMulig = function (st, id, n) { return KG.BYG[id].opskrift.some(function (o, r) { return SIM.portionOk(st, id, r, n); }); };
