@@ -6,6 +6,16 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.08 (20/12 2026, grenen kloever-soeen): brændespillet og svampestien
+
+Kaspers ønske 20/12: et spil, hvor man flækker brænde, der kan sælges, og en svampejagt med mere interaktion og udfordring, også for de små.
+
+- **Brændespillet** (`src/screens/soe_braende.js`, knappen med brænde nederst på Søen, `knap_braende`): en kævle står på huggeblokken, og kløvekøllen glider frem og tilbage. Tryk, når den er over revnen (det lysegrønne felt). Store kævler skal flækkes tre gange, knaster gør feltet smallere, og det går hurtigere for hver kævle. Rammer man ved siden af, sidder øksen fast, og man trykker igen. 8 kævler eller 90 sekunder pr. tur. Først egne stammer fra laden (4 stykker vådt brænde hver, som brændeskuret), så dagens 12 vindfælder (1 stykke). Lutter perfekte hug på en kævle giver et ekstra stykke. Det våde brænde tørrer til brænde i brændeskuret og kan sælges hos fiskehandleren. Regler: `SIM.braendeTur` og `SIM.braendeSlut`, tal i `KG.SOE.braende`.
+- **Svampestien** (erstatter svampejagten, `soe_svamp` i `src/screens/soe_spil.js`): figuren går selv ad en skovsti med tre spor. Stryg op eller ned (eller tryk på det spor, du vil over i) for at skifte ét spor, tryk for at plukke svampen foran dig. Blade skal blæses væk først. Plukker man en giftig svamp, mister man et hjerte, og går man forbi den i sit spor, tæller det som rigtigt. Grene, sten, myretuer og brombærkrat koster et hjerte og en svamp. Farten stiger, og der er ingen game over. Hjerterne bliver til stjerner. Stien laves af `SIM.svampSti` (22 svampe, forhindringer først efter en femtedel, aldrig oven i en svamp i samme spor, de første 4 svampe ligger frit).
+- Nyt Vidste du-kort `soe_braende` om tørt brænde (Bolius).
+- Robotten flækker brænde og går svampestien (`tools/bot_soeen.cjs`, tabeller i `tools/balance_soeen.md`).
+- Cache: scripts `?v=308`.
+
 ## V3.07 (19/12 2026, grenen kloever-soeen): Søen som et nyt lærred
 
 Kaspers ønske 19/12 kl. 19.30. Designet står i projektdokumentet `claude/kloevergaarden-soeen-design.md`. Prototype tegnet i kode af Claude. Billederne fra Gemini og ChatGPT kommer senere (`claude/kloevergaarden-soeen-billedprompt.md`). Ikke på main.

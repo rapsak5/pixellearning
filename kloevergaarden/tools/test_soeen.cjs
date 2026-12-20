@@ -101,6 +101,34 @@ console.log('--- svampene ---');
   check('kurven har plads til 8, og en større kurv af pil til 12', SIM.kurvPlads(s) === 8 && !SIM.kurvStoerre(s, DEC).ok && ((s.lager.pil = 8), SIM.kurvStoerre(s, DEC).ok) && SIM.kurvPlads(s) === 12);
 }
 
+console.log('--- svampestien og brændespillet (V3.08) ---');
+{
+  let okSti = true, okFri = true, okSpor = true, okFoerst = true;
+  for (let i = 0; i < 200; i++) {
+    const sti = SIM.svampSti(DEC + i * 864e5, Math.random, 36000), it = sti.items, sv = it.filter((q) => q.type === 'svamp'), hi = it.filter((q) => q.type === 'hind');
+    if (sv.length !== KG.SOE.sti.svampe || hi.length < 8) okSti = false;
+    hi.forEach((h) => { if (h.d < 36000 * 0.2) okFri = false; if (sv.some((q) => q.lane === h.lane && Math.abs(q.d - h.d) < 420)) okSpor = false; if (hi.some((o) => o !== h && Math.abs(o.d - h.d) < 700)) okSpor = false; });
+    if (sv.slice(0, 4).some((q) => q.skjult)) okFoerst = false;
+  }
+  check('stien har 22 svampe og mindst 8 forhindringer', okSti);
+  check('ingen forhindringer i den første femtedel af stien', okFri);
+  check('en forhindring står aldrig oven i en svamp i samme spor og spærrer kun ét spor ad gangen', okSpor);
+  check('de første 4 svampe ligger frit, ingen under blade', okFoerst);
+  const s = gaard(DEC); SIM.soeAabn(s, DEC); s.lager.stamme = 3;
+  const t1 = SIM.braendeTur(s, DEC);
+  check('en tur med brænde: først egne stammer, så vindfælder, højst 8 kævler', t1.ok && t1.egne === 3 && t1.vind === 5 && t1.n === 8);
+  const r = SIM.braendeSlut(s, { egne: 3, vind: 5, perfekte: 5 }, DEC);
+  check('egne stammer giver 4 stykker vådt brænde, vindfælder 1, perfekte kævler 1 ekstra', r.ud[0].n === 3 * 4 + 5 + 5 && s.lager.vaadt_braende === 22 && !s.lager.stamme && r.blade === 1);
+  const t2 = SIM.braendeTur(s, DEC);
+  check('dagens vindfælder slipper op (12 om dagen)', t2.egne === 0 && t2.vind === 7);
+  SIM.braendeSlut(s, { egne: 0, vind: 7, perfekte: 0 }, DEC);
+  check('når vindfælderne er brugt og laden har ingen stammer, er der ingen tur', !SIM.braendeTur(s, DEC).ok && SIM.braendeTur(s, DEC + 24 * H).ok);
+  const r3 = SIM.braendeSlut(s, { egne: 5, vind: 9, perfekte: 9 }, DEC + 24 * H);
+  check('man kan ikke snyde med flere kævler end turen har', r3.ud[0].n === 8 * 1 + 8 && r3.egne === 0 && r3.vind === 8);
+  check('det våde brænde tørrer i brændeskuret og kan så sælges hos fiskehandleren', KG.SOE_HANDEL.includes('braende') && JSON.stringify(KG.BYG.braendeskur).includes('vaadt_braende'));
+  check('nyt Vidste du-kort om tørt brænde med kilde', KG.SOE_KORT.some((c) => c.id === 'soe_braende' && c.kilde));
+}
+
 console.log('--- husene og fiskehandleren ---');
 {
   const s = gaard(DEC, 14); SIM.soeAabn(s, DEC); s.lager.tagroer = 20;
@@ -283,32 +311,75 @@ const T = require('./testlib.cjs');
     L.check('tryk før bid: fisken bliver bange', (await page.evaluate(() => window.KG.SOE_F.fase)) === 'skraemt');
     await tap(page, 'til_soeen'); L.check('Til søen går tilbage til lærredet', await waitScr(page, 'soe'));
 
-    /* svampejagten */
+    /* svampestien (V3.08) */
     await page.evaluate(() => window.KG.go('soe_svamp')); await waitScr(page, 'soe_svamp');
-    L.check('svampejagten starter med reglen', await waitLayer(page, 'svamp_start'));
+    L.check('svampestien starter med billedinstruktioner og reglen', await waitLayer(page, 'svamp_start'));
     await shot(page, 'soe_13_svamp_start');
     await tap(page, 'svamp_start', 500);
-    await page.evaluate(() => { window.KG.SOE_SV.svampe.forEach((s) => { s.x = 300 + s.i * 120; }); window.KG.SOE_SV.x = 0; }); await sleep(300);
-    const sv = await page.evaluate(() => window.KG.SOE_SV.svampe.map((s) => ({ i: s.i, art: s.art, skjult: s.skjult, spis: window.KG.SOE_SVAMPE[s.art].spis })));
-    const skjult = sv.find((s) => s.skjult);
-    if (skjult) { await tap(page, 'blade' + skjult.i, 500); L.check('tryk på bladene viser svampen under dem', await page.evaluate((i) => !window.KG.SOE_SV.svampe[i].skjult, skjult.i)); }
-    else L.check('tryk på bladene viser svampen under dem (ingen blade i denne tur)', true);
-    await shot(page, 'soe_14_svamp_skov');
-    let i0 = 0;
-    for (const s of sv.slice(0, 6)) {
-      await page.evaluate((i) => { const s = window.KG.SOE_SV.svampe[i]; s.skjult = false; window.KG.SOE_SV.x = Math.max(0, Math.min(window.KG.SOE_SV.SW - window.KG.LW, s.x - window.KG.LW / 2)); }, s.i); await sleep(200);
-      await tap(page, 'svamp' + s.i, 500);
-      if (!(await waitLayer(page, 'svamp_kort', 2000))) continue;
-      if (i0++ === 0) await shot(page, 'soe_15_svamp_kort');
-      await tap(page, s.spis ? 'i_kurven' : 'lad_staa', 500);
-    }
-    const kurv = await page.evaluate(() => window.KG.SOE_SV.kurv.length), forvent = sv.slice(0, 6).filter((s) => s.spis).length;
-    L.check('de spiselige kommer i kurven, de giftige får lov at stå', kurv === forvent && (await page.evaluate(() => window.KG.SOE_SV.rigtige)) === 6, kurv + '/' + forvent);
+    const d0 = await page.evaluate(() => window.KG.SOE_SV.d); await sleep(800);
+    L.check('figuren går selv ad stien', (await page.evaluate(() => window.KG.SOE_SV.d)) > d0 + 100);
+    await shot(page, 'soe_14_svamp_sti');
+    /* stryg op skifter ét spor */
+    const l0 = await page.evaluate(() => window.KG.SOE_SV.lane);
+    await page.keyboard.press('ArrowUp'); await sleep(200);
+    L.check('stryg op: ét spor op', (await page.evaluate(() => window.KG.SOE_SV.lane)) === Math.max(0, l0 - 1));
+    await page.mouse.move(700, 900); await page.mouse.down(); await page.mouse.move(700, 960, { steps: 3 }); await page.mouse.move(700, 1040, { steps: 3 }); await page.mouse.up(); await sleep(200);
+    L.check('stryg ned med fingeren: ét spor ned', (await page.evaluate(() => window.KG.SOE_SV.lane)) === Math.max(0, l0 - 1) + 1);
+    /* læg en spiselig, en giftig, en under blade og en gren lige foran figuren */
+    const put = (art, extra) => page.evaluate((a, e) => { const SV = window.KG.SOE_SV; const q = Object.assign({ type: 'svamp', art: a, d: SV.d + 150, lane: SV.lane, state: 'vokser', skjult: false, i: 900 + SV.items.length }, e || {}); SV.items.push(q); return q.i; }, art, extra);
+    const k0 = await page.evaluate(() => window.KG.SOE_SV.kurv.length);
+    await put('kantarel'); await page.keyboard.press(' '); await sleep(150);
+    L.check('tryk: den spiselige svamp foran dig kommer i kurven', (await page.evaluate(() => window.KG.SOE_SV.kurv.length)) === k0 + 1);
+    const h0 = await page.evaluate(() => window.KG.SOE_SV.hjerter);
+    await put('groenflue'); await page.keyboard.press(' '); await sleep(150);
+    L.check('plukker man en giftig svamp, mister man et hjerte, og den kommer ikke i kurven', (await page.evaluate(() => window.KG.SOE_SV.hjerter)) === h0 - 1 && (await page.evaluate(() => window.KG.SOE_SV.kurv.length)) === k0 + 1);
+    await put('karljohan', { skjult: true }); await page.keyboard.press(' '); await sleep(150);
+    const sk = await page.evaluate(() => { const q = window.KG.SOE_SV.items[window.KG.SOE_SV.items.length - 1]; return { skjult: q.skjult, state: q.state }; });
+    L.check('første tryk blæser bladene væk, andet tryk plukker', !sk.skjult && sk.state === 'vokser');
+    await page.keyboard.press(' '); await sleep(150);
+    await shot(page, 'soe_15_svamp_pluk');
+    const r0 = await page.evaluate(() => window.KG.SOE_SV.rigtige);
+    await put('roedflue'); await page.evaluate(() => { const SV = window.KG.SOE_SV; SV.items[SV.items.length - 1].d = SV.d + 10; }); await sleep(700);
+    L.check('en giftig svamp, man går forbi i sit spor, tæller som rigtigt', (await page.evaluate(() => window.KG.SOE_SV.rigtige)) === r0 + 1);
+    const h1 = await page.evaluate(() => window.KG.SOE_SV.hjerter), kk = await page.evaluate(() => window.KG.SOE_SV.kurv.length);
+    await page.evaluate(() => { const SV = window.KG.SOE_SV; SV.items.push({ type: 'hind', art: 'gren', d: SV.d + 120, lane: SV.lane, i: 999 }); }); await sleep(900);
+    L.check('går man ind i en gren, mister man et hjerte og en svamp', (await page.evaluate(() => window.KG.SOE_SV.hjerter)) === Math.max(0, h1 - 1) && (await page.evaluate(() => window.KG.SOE_SV.kurv.length)) === Math.max(0, kk - 1));
+    const lyd = await page.evaluate(() => { const SV = window.KG.SOE_SV; SV.items.push({ type: 'hind', art: 'sten', d: SV.d + 220, lane: SV.lane, i: 998 }); SV.test.skift(SV.lane === 2 ? -1 : 1); return SV.hjerter; }); await sleep(900);
+    L.check('skifter man spor, kommer man uden om stenen', (await page.evaluate(() => window.KG.SOE_SV.hjerter)) === lyd);
+    const kurv = await page.evaluate(() => window.KG.SOE_SV.kurv.length);
     const s0 = await G(page, 'st.lager.svampe || 0');
     await page.evaluate(() => window.KG.SOE_SV.test.slutTur()); await sleep(600);
-    L.check('turen er slut: svampene ligger i laden', (await waitLayer(page, 'svamp_slut')) && (await G(page, 'st.lager.svampe || 0')) === s0 + kurv);
+    L.check('turen er slut: svampene ligger i laden', (await waitLayer(page, 'svamp_slut')) && (await G(page, 'st.lager.svampe || 0')) === s0 + kurv, kurv);
     await shot(page, 'soe_16_svamp_slut');
     await tap(page, 'svamp_hjem'); await waitScr(page, 'soe');
+
+    /* brændespillet (V3.08) */
+    await page.evaluate(() => { window.KG.st.lager.stamme = 3; }); 
+    await tap(page, 'knap_braende', 600); await waitScr(page, 'soe_braende');
+    L.check('brændespillet åbner fra knappen ved søen', await waitLayer(page, 'braende_start'));
+    await shot(page, 'soe_18_braende_start');
+    await tap(page, 'braende_start', 500);
+    const b = (e) => page.evaluate(e);
+    let perf = 0, kv = 0;
+    for (let i = 0; i < 40 && kv < 3; i++) {
+      const f = await b(() => window.KG.SOE_B.fase); if (f !== 'sigt') { await sleep(120); continue; }
+      const idx = await b(() => window.KG.SOE_B.idx);
+      await b(() => { window.KG.SOE_B.test.sigt(true); window.KG.SOE_B.test.hug(); }); await sleep(700);
+      if ((await b(() => window.KG.SOE_B.idx)) > idx) kv++;
+      if (i === 0) await shot(page, 'soe_19_braende_hug');
+    }
+    perf = await b(() => window.KG.SOE_B.perfekte);
+    L.check('hug lige på revnen flækker kævlen, og lutter perfekte hug tæller', kv >= 3 && perf >= 3, kv + ' kævler, ' + perf + ' perfekte');
+    await b(() => { window.KG.SOE_B.test.sigt(false); window.KG.SOE_B.test.hug(); }); await sleep(400);
+    L.check('hug ved siden af: øksen sidder fast', (await b(() => window.KG.SOE_B.fase)) === 'fast');
+    await shot(page, 'soe_20_braende_fast');
+    await b(() => window.KG.SOE_B.test.hug()); await sleep(500);
+    L.check('tryk igen: øksen kommer ud', (await b(() => window.KG.SOE_B.fase)) === 'sigt');
+    const vb0 = await G(page, 'st.lager.vaadt_braende || 0');
+    await b(() => window.KG.SOE_B.test.slutTur()); await sleep(600);
+    L.check('egne stammer bliver til vådt brænde i laden (4 pr. stamme plus 1 pr. perfekt)', (await waitLayer(page, 'braende_slut')) && (await G(page, 'st.lager.vaadt_braende || 0')) === vb0 + 3 * 4 + perf && (await G(page, 'st.lager.stamme || 0')) === 0, (await G(page, 'st.lager.vaadt_braende || 0')) - vb0);
+    await shot(page, 'soe_21_braende_slut');
+    await tap(page, 'braende_hjem'); await waitScr(page, 'soe');
 
     /* fiskehandleren */
     await page.evaluate(() => { const st = window.KG.st; st.niveau = 13; st.byg.fiskehandel.lvl = 1; st.lager.krebs = 14; window.KG.SOE_G.kig(1750, 1500, 1); }); await sleep(500);
