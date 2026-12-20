@@ -50,8 +50,30 @@
     busk: 'Du kan også plante bærbuske. Tryk på et lille plus.',
     pluk: 'Når der kommer en boble over træet, trykker du og plukker æblerne.'
   };
+  /* V3.11 (Kaspers ønske 20/12): en guide første gang man er ved Søen. Den viser træerne, brændeskuret, siv og pil,
+     bådhuset, de tre minispil og vejen hjem. Hvert sted har desuden sin egen boble første gang (menuhjaelp.js) */
+  const SOE = {
+    velkommen: 'Velkommen ved søen. Her kan du lave en masse, mens du venter på gården.',
+    trae: 'Tryk på et træ, og fæld det. Træet giver stammer. Birken giver også bark.',
+    braende: 'Stammerne bliver til brænde i brændeskuret. Brændet skal tørre, før du kan bruge det i røgeriet.',
+    siv: 'Høst siv og pil ved bredden. Dem bruger du til at sætte husene i stand.',
+    baad: 'Bådhuset er en ruin. Sæt det i stand. Så kan du sætte net og ruser ude i søen.',
+    spil: 'Mens du venter, kan du flække brænde, fiske med stangen eller plukke svampe. Tryk på knapperne nederst.',
+    hjem: 'Knappen med huset fører dig hjem til gården.'
+  };
   /* trinene. peg: zoner, hånden peger på (første, der findes; * er et præfiks). klar: trinet er gjort */
   function steps(id) {
+    if (id === 'soeen') {
+      return [
+        { scr: 'soe', say: SOE.velkommen, knap: true },
+        { scr: 'soe', say: SOE.trae, peg: () => ['trae*'], klar: (st) => (st.lager.stamme || 0) > 0, knap: true },
+        { scr: 'soe', say: SOE.braende, peg: () => ['hus_braendeskur'], knap: true },
+        { scr: 'soe', say: SOE.siv, peg: () => ['siv_omr*', 'pil_omr*'], knap: true },
+        { scr: 'soe', say: SOE.baad, peg: () => ['hus_baadhus'], knap: true },
+        { scr: 'soe', say: SOE.spil, peg: () => ['knap_fisk', 'knap_svamp', 'knap_braende'], knap: true },
+        { scr: 'soe', say: SOE.hjem, peg: () => ['til_gaarden'], knap: true }
+      ];
+    }
     if (id === 'frugthaven') {
       const mangler = () => { const st = KG.st, h = {}; st.trees.forEach((t) => { if (t.sort) h[t.sort] = 1; }); return KG.TREE_ORDER.filter((s) => !h[s]); };
       return [
@@ -71,7 +93,7 @@
       { omr, say: tx.saml, peg: () => ['saml', 'saml_' + id, 'flok_tap_' + id], knap: true }
     ];
   }
-  const GU = KG.GUIDE = { kø: [], nu: null, LINES: [].concat(Object.values(FH), ...Object.values(DYRTXT).map((x) => Object.values(x))) };
+  const GU = KG.GUIDE = { kø: [], nu: null, LINES: [].concat(Object.values(FH), Object.values(SOE), ...Object.values(DYRTXT).map((x) => Object.values(x))) };
   const tut = () => KG.TUT && KG.TUT.active();
   GU.active = () => !!GU.nu;
   /* hvilke guider hører til et niveau */
@@ -83,7 +105,7 @@
   };
   GU.queue = (id, force) => {
     const st = KG.st; if (!st || (!force && st.sete['guide_' + id]) || GU.kø.includes(id) || (GU.nu && GU.nu.id === id)) return;
-    if (id !== 'frugthaven' && !KG.DYR[id]) return;
+    if (id !== 'frugthaven' && id !== 'soeen' && !KG.DYR[id]) return;
     GU.kø.push(id);
   };
   /* testene slår guiderne fra med window.KG_GUIDE = false (som KG_PLAGER) */
@@ -92,7 +114,7 @@
   const alleredeGjort = (id) => steps(id).every((s) => s.klar && s.klar(KG.st));
   function begin(id) {
     const st = KG.st; st.sete['guide_' + id] = 1;
-    if (id === 'frugthaven') st.sete.tip_frugthaven = 1; else st.sete.tip_skovkanten = 1;
+    if (id === 'frugthaven') st.sete.tip_frugthaven = 1; else if (id !== 'soeen') st.sete.tip_skovkanten = 1;
     if (alleredeGjort(id)) { KG.save(); return; }
     GU.nu = { id, steps: steps(id), i: -1, age: 0 };
     KG.save(); next();
@@ -111,26 +133,33 @@
   const qs = (() => { try { return new URLSearchParams(location.search).get('guide'); } catch (e) { return null; } })();
   let qsDone = false;
   GU.update = (dt) => {
-    if (tut() || KG.scr !== 'gaard') return;
+    if (tut() || (KG.scr !== 'gaard' && KG.scr !== 'soe')) return;
+    /* V3.11: en guide hører til én skærm. Går man derfra, stopper den */
+    if (GU.nu && (GU.nu.id === 'soeen') !== (KG.scr === 'soe')) GU.nu = null;
     if (qs && !qsDone) { qsDone = true; qs.split(',').forEach((x) => GU.queue(x, true)); }
     const g = GU.nu;
     if (g) {
       g.age += dt;
       const s = g.steps[g.i], G = KG.G;
       /* kameraet flyver én gang pr. trin hen til stedet, når der er ro */
-      if (!g.flown && !KG.top() && !KG.fading && !G.fly && !G.holder) {
+      if (KG.scr === 'gaard' && !g.flown && !KG.top() && !KG.fading && !G.fly && !G.holder) {
         g.flown = true;
         const p = s.fokus && s.fokus(), j = LIST.indexOf(s.omr);
         if (p && (p[0] < 300 || p[0] > KG.LW - 300 || p[1] < 260 || p[1] > KG.H - 300)) G.flyToScreen(p[0] + KG.LW * 0.15, p[1] - 60, p[1] > KG.H - 300 ? 0.72 : 1);   // lidt til venstre for midten, så det lille kort nederst ikke dækker
         else if (!p && j >= 0 && G.area !== j) G.flyTo(j, 1);
       }
+      /* V3.11: ved Søen glider kameraet én gang pr. trin hen til det, Otto peger på, hvis det ligger i kanten */
+      if (KG.scr === 'soe' && !g.flown && g.age > 0.55 && !KG.top() && KG.SOE_UI && KG.SOE_UI.kigPaa) {
+        g.flown = true; const p = GU.target();
+        if (p && (p[0] < 420 || p[0] > KG.LW - 420 || p[1] < 260 || p[1] > KG.H - 300) && !(s.peg && /^(knap_|til_)/.test(s.peg()[0]))) KG.SOE_UI.kigPaa(p[0], p[1]);
+      }
       if (s.klar && g.age > 0.4 && s.klar(KG.st) && !KG.FX.busy) { if (!KG.top() || g.age > 1.2) next(); }
       return;
     }
     const G = KG.G;
-    if (GU.kø.length && !(KG.RUND && KG.RUND.active()) && !KG.top() && !KG.fading && !G.holder && !G.fly && !G.tipNu && !(KG.st._nye && KG.st._nye.length)) {
+    if (GU.kø.length && !(KG.RUND && KG.RUND.active()) && !KG.top() && !KG.fading && (KG.scr !== 'gaard' || (!G.holder && !G.fly && !G.tipNu)) && !(KG.st._nye && KG.st._nye.length)) {
       /* den første guide, der kan vises nu. De andre bliver i køen */
-      const ok = (id) => (id === 'frugthaven' ? !!KG.st.omraader.frugthaven : KG.st.niveau >= (KG.DYR[id].niveau || 1));
+      const ok = (id) => (id === 'soeen' ? KG.scr === 'soe' : KG.scr !== 'gaard' ? false : id === 'frugthaven' ? !!KG.st.omraader.frugthaven : KG.st.niveau >= (KG.DYR[id].niveau || 1));
       const j = GU.kø.findIndex(ok);
       if (j >= 0) begin(GU.kø.splice(j, 1)[0]);
     }
@@ -159,18 +188,24 @@
     const zs = KG.zones();
     for (const n of names) {
       const pre = n.endsWith('*') ? n.slice(0, -1) : null;
+      /* V3.11: er der flere (fx træerne ved søen), peges der på den, der ligger mest frit af knapperne i kanten */
+      let bedst = null, bv = -1e9;
       for (let i = zs.length - 1; i >= 0; i--) {
         const z = zs[i]; if (pre ? !z.name.startsWith(pre) : z.name !== n) continue;
         const x = z.x + z.w / 2 + (z.ox || 0), y = z.y + z.h / 2;
         if (x < 0 || x > KG.LW || y < 0 || y > KG.H) continue;
-        return [x, y];
+        if (!pre) return [x, y];
+        const v = Math.min(x - 260, KG.LW - 260 - x, y - 200, KG.H - 160 - y);
+        if (v > bv) { bv = v; bedst = [x, y]; }
       }
+      if (bedst) return bedst;
     }
     return null;
   };
   GU.target = () => {
     const g = GU.nu; if (!g || KG.fading || (KG.G && KG.G.fly)) return null;
     const s = g.steps[g.i]; if (g.age < 0.5 || !s.peg) return null;
+    if (KG.top() && s.scr === 'soe') return null;
     return find(s.peg());
   };
   GU.drawTop = (ctx, t) => { const p = GU.target(); if (p) ui.hand(ctx, p[0] + 10, p[1] + 20, 1, t); };

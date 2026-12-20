@@ -183,7 +183,7 @@
           if (sider > 1) {
             const sd = Math.min(saaSide, sider - 1);
             KG.btn(ctx, px + 130, iy + 20, 46, 'back', () => L.side(-1), 'saaside_tilbage', { quiet: true });
-            KG.btn(ctx, px + pw - 130, iy + 20, 46, 'next', () => L.side(1), 'saaside_frem', { quiet: true });
+            KG.btn(ctx, px + pw - 130, iy + 20, 54, 'next', () => L.side(1), 'saaside_frem', { quiet: true, gold: true });   // V3.11: guld og større, så den er let at se (en tester fandt ikke porre)
             for (let k = 0; k < sider; k++) { ctx.fillStyle = k === sd ? COL.green : 'rgba(90,52,24,.28)'; ctx.beginPath(); ctx.arc(KG.W / 2 + (k - (sider - 1) / 2) * 34, py + 118, 10, 0, 7); ctx.fill(); }
           }
         }
@@ -1357,19 +1357,23 @@
   /* knapper med store tal: 1, 2, 3 og 5. Grå med lås, hvis huset ikke er opgraderet til den, eller den tager over 6 timer */
   const portionRad = (ctx, L, id, x0, y) => {
     const st = KG.st, B = KG.BYG[id], har = SIM.portioner(st, id), valgt = SIM.portion(st, id), M = KG.MESTRING.siger;
-    KG.putFit(ctx, 'item', { kind: Object.keys(B.opskrift[0].ud)[0] }, x0 + 20, y + 48, 70, 70);
+    /* V3.11 (Kaspers ønske 20/12): før stod den første vare (fx ribssyltetøj) her, så mange troede, at huset kun kunne lave den.
+       Nu står der, at tallet gælder hver plads og alle varer i huset, og en lille stak kasser viser "flere ad gangen" */
+    ui.text(ctx, x0 + 80, y - 18, 'Antal ad gangen på hver plads. Gælder alle varer.', 26, { fill: COL.soft, weight: 700, anchor: 'left' });
+    for (let j = 0; j < 3; j++) KG.putFit(ctx, 'groentkasse', { fuld: 1 }, x0 + 14 + j * 12, y + 70 - j * 22, 58, 50);
+    KG.Z(x0 - 20, y, 96, 96, () => KG.say(M.portionInfo || 'Tallene vælger, hvor mange huset laver ad gangen på én plads. Det gælder alle varerne i huset.'), 'portion_info');
     KG.PORTION.forEach((q, i) => {
       const bx = x0 + 80 + i * 122, bw = 110, bh = 96, ejet = har.indexOf(q.n) >= 0, mulig = SIM.portionMulig(st, id, q.n);
       if (!ejet || !mulig) {
-        ui.pill(ctx, bx, y, bw, bh, { gold: false }); ctx.save(); ctx.globalAlpha *= 0.45; ui.text(ctx, bx + bw / 2 - 16, y + bh / 2 + 3, String(q.n), 56, { fill: COL.ink, weight: 700 }); ctx.restore();
+        ui.pill(ctx, bx, y, bw, bh, { gold: false }); ctx.save(); ctx.globalAlpha *= 0.45; ui.text(ctx, bx + bw / 2 - 16, y + bh / 2 + 3, q.n + '×', 52, { fill: COL.ink, weight: 700 }); ctx.restore();
         ui.lock(ctx, bx + bw - 26, y + bh - 24, 18);
         KG.Z(bx - 4, y - 6, bw + 8, bh + 12, () => { KG.sfx.laast(); KG.say(ejet ? M.portionLang : M.portionLaast); }, 'portion' + q.n);
         return;
       }
-      KG.pillBtn(ctx, bx, y, bw, bh, String(q.n), () => {
+      KG.pillBtn(ctx, bx, y, bw, bh, q.n + '×', () => {
         const r = SIM.vaelgPortion(st, id, q.n); if (!r.ok) { KG.sfx.laast(); return; }
-        KG.say('Nu laver huset ' + ORD[q.n] + ' ad gangen.'); KG.save();
-      }, 'portion' + q.n, { gold: q.n === valgt, size: 58 });
+        KG.say('Nu laver huset ' + ORD[q.n] + ' ad gangen. Det gælder alle varerne i huset.'); KG.save();
+      }, 'portion' + q.n, { gold: q.n === valgt, size: 54 });
       if (q.n === valgt) KG.putFit(ctx, 'icon', { kind: 'check' }, bx + bw - 14, y + 10, 38, 38);
     });
     /* opgrader til den næste portion */
@@ -1495,7 +1499,7 @@
               KG.Z(bx + 152, byy - 8, 256, bh + 16, () => { KG.sfx.laast(); KG.say(KG.MESTRING.siger.lang); }, 'prod_start' + r);
               return;
             }
-            KG.pillBtn(ctx, bx + 160, byy, 240, bh, 'Start', () => {
+            KG.pillBtn(ctx, bx + 160, byy, 240, bh, n > 1 ? 'Start ' + n + '×' : 'Start', () => {   // V3.11: knappen viser, hvor mange der laves
               const res = SIM.prodStart(st, id, r, KG.now());
               if (!res.ok) { KG.sfx.laast(); KG.say(res.why === 'travl' ? (S.length > 1 ? 'Alle pladser er i gang. Vent, eller udvid huset.' : 'Huset er i gang. Vent til det er færdigt, eller udvid huset.') : res.why === 'lang' ? KG.MESTRING.siger.lang : 'Du mangler noget i laden. Gem det, når du høster.'); return; }
               KG.sfx.saa(); KG.say('Sådan. Det tager ' + sigTid(res.tid || tid) + '. Kom tilbage senere.'); KG.save();
@@ -1531,7 +1535,7 @@
             KG.price(ctx, x0 + 715, uy + 52, nx.pris, 36, { maxW: 300 });
             KG.putFit(ctx, 'icon', { kind: 'sun' }, x0 + 905, uy + 50, 44, 44); ui.text(ctx, x0 + 935, uy + 52, durTxt(nx.tid), 34, { fill: COL.ink, weight: 700, anchor: 'left' });
           } else ui.text(ctx, x0 + 300, uy + 50, 'Fuldt udbygget', 36, { fill: COL.green, weight: 700 });
-          ui.text(ctx, KG.W / 2, py + 128, 'Varerne tages fra laden', 26, { fill: COL.soft, weight: 500 });
+          /* V3.11: teksten om laden står nu i linjen over tallene (portionRad) */
         }
         ctx.globalAlpha = 1;
         FX.draw(ctx);

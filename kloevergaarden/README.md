@@ -6,6 +6,17 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.11 (20/12 2026): tutorials ved Søen og i menuerne, tydeligere portioner
+
+Kaspers ønske kl. 18.40: tutorials til Søen og alle dens elementer, en introduktion til hver menu (en tester fandt ikke porre, fordi hun ikke så næste-pilen i såmenuen), og tydeligere, at fx mosteriet laver 1, 2, 3 eller 5 ad gangen på én plads, for alle varer (mange troede, at syltehuset kun kunne lave ribssyltetøj).
+
+- **Ottos guide ved Søen** (`steps('soeen')` i `src/guide.js`): første gang ved Søen viser Otto træerne, brændeskuret, siv og pil, bådhuset, de tre minispil og vejen hjem. Guiden kører nu også på skærmen `soe` (`GU.update` og `GU.draw` kaldes fra soe.js, hånden fra `KG.topDraw` i main.js). Er der flere af det samme (træerne), peger hånden på det, der ligger mest frit.
+- **Menuhjælp** (`src/menuhjaelp.js`): første gang en menu åbner, kommer en boble med Otto og en hånd på det vigtigste. Den forsvinder med fluebenet, eller når man gør det, hånden peger på. Menuer: såmenuen, laden, butikken, forædlingshusene, gårdbutikken, bestillinger, naturen, værkstedet, bogen, dyrene, husene ved Søen, båden og fiskehandleren. Teksterne står i `MH.TXT`. Talte menuen selv, da den åbnede, afbrydes den ikke (`_said` i `KG.open`).
+- **Næste-pilen:** har en menu en pil til næste side, lyser den med en ring, en hånd og ordet "Flere", til man har trykket på den én gang (`st.sete.side_<menu>`). Pilen i såmenuen er nu guld og større.
+- **Portioner:** linjen over tallene siger "Antal ad gangen på hver plads. Gælder alle varer.", tallene hedder 1×, 2×, 3× og 5×, og Start-knappen viser antallet (fx "Start 3×"). Den første vare (fx ribssyltetøj) står ikke længere ved tallene, men en lille stak kasser.
+- Testene slår menuhjælpen fra med `window.KG_MENUHJAELP = false` (testlib.cjs). `tools/test_v311.cjs` slår den til og tester den.
+- Cache: alle scripts `?v=311`.
+
 ## V3.10 (20/12 2026): én sø på gården, skiltet Tag til søen og Geminis billeder ved Søen
 
 Kaspers ønske kl. 11.55: færre vandhuller på gården, søen ved husene længere ind mod midten, et skilt "Tag til søen" ved siden af den, og Claudes tegninger ved Søen skiftet ud med billeder fra Gemini og ChatGPT.

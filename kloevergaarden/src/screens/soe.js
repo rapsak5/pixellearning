@@ -404,6 +404,8 @@
 
   /* ---------- lærredet ---------- */
   const CAM = { z: S.zstart, cx: 1250, cy: 1050, tz: null };
+  /* V3.11: skub kameraet, så et punkt på skærmen (sx, sy) kommer lidt over midten (bruges af Ottos guide) */
+  SOE.kigPaa = (sx, sy) => { CAM.tc = [CAM.cx + (sx - KG.LW / 2) / CAM.z, CAM.cy + (sy - KG.H * 0.42) / CAM.z]; };
   const SO = { fling: null, spor: [], holder: false, knibAt: 0, faeld: {}, odder: null, said: {}, dirty: 0, sjov: [] };
   KG.SOE_CAM = CAM; KG.SOE_G = SO;
   const zmin = () => Math.max(S.zmin, Math.min(KG.LW / S.W, KG.H / S.H) * 1.02);
@@ -659,6 +661,8 @@
       clampCam(); st.soe.besoeg++;
       KG.say(st.soe.besoeg === 1 ? L.aaben : L.ankomst);
       KG.trigger('soe_aaben');
+      /* V3.11: Ottos guide første gang ved søen (guide.js). Testene slår den fra med KG_GUIDE = false */
+      if (KG.GUIDE && window.KG_GUIDE !== false) KG.GUIDE.queue('soeen');
     },
     leave() { KG.save(); },
     update(dt) {
@@ -669,9 +673,12 @@
         else if (e.type === 'gaest_tog') { KG.sfx.laast(); KG.say(KG.SOE_GAEST[e.id].tog); KG.save(); }
         else if (e.type === 'odder' && !SO.odder) SO.odder = { t0: KG.time, a0: Math.random() * 6.28 };
       }
+      if (KG.GUIDE) KG.GUIDE.update(dt);
       FX.update(dt);
       if (SO.fling && !SO.holder) { const v = SO.fling, x0 = CAM.cx, y0 = CAM.cy; CAM.cx -= v[0] * dt / CAM.z; CAM.cy -= v[1] * dt / CAM.z; clampCam(); if (CAM.cx === x0) v[0] = 0; if (CAM.cy === y0) v[1] = 0; const k = Math.pow(0.04, dt); v[0] *= k; v[1] *= k; if (Math.hypot(v[0], v[1]) < 30) SO.fling = null; }
       if (CAM.tz != null) { const z = CAM.z + (CAM.tz - CAM.z) * Math.min(1, dt * 9); zoomAt(KG.LW / 2, KG.H / 2, z / CAM.z); if (Math.abs(CAM.z - CAM.tz) < 0.005) CAM.tz = null; }
+      /* V3.11: Ottos guide kan glide kameraet hen til det, han peger på (SOE.kigPaa) */
+      if (CAM.tc && !SO.holder) { const f = Math.min(1, dt * 5); CAM.cx += (CAM.tc[0] - CAM.cx) * f; CAM.cy += (CAM.tc[1] - CAM.cy) * f; clampCam(); if (Math.hypot(CAM.tc[0] - CAM.cx, CAM.tc[1] - CAM.cy) < 4) CAM.tc = null; } else if (SO.holder) CAM.tc = null;
       SO.dirty += dt; if (SO.dirty > 6) { SO.dirty = 0; KG.save(); }
       /* nyt niveau: vis det, når der er ro */
       if (st._nye && st._nye.length && !KG.top() && !KG.fading && !FX.busy && !SO.holder) KG.open(LAG.niveau(st._nye.shift()));
@@ -693,6 +700,7 @@
       KG.btn(ctx, LW - 244, 978, 66, 'blank', () => { KG.sfx.tap(); KG.go('soe_svamp'); }, 'knap_svamp', { gold: true }); KG.putFit(ctx, 'soe_svamp', { art: 'kantarel' }, LW - 244, 978, 70, 80);
       KG.btn(ctx, LW - 88, 978, 66, 'map', () => KG.go('kort'), 'kort');
       FX.draw(ctx);
+      if (KG.GUIDE && KG.GUIDE.active()) KG.GUIDE.draw(ctx, t);
     },
     tapFree() { if (SO.fling) SO.fling = null; },
     canDrag() { return true; },
