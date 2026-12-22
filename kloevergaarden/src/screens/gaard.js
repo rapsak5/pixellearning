@@ -1305,8 +1305,8 @@
     const at = (fx, y, w, d) => { const g = atScreen(fx, y); return [g[0] - w / 2, g[1] - d / 2, w, d]; };
     /* 5/12: stuehus og lade lidt mindre og længere fra hinanden (Kaspers ønske) */
     /* v0.29b (Kaspers ønske 12/12): mere luft mellem stuehus, bageri, sø og lade */
-    GD.hus = at(-0.56, 440, 3.4 * KH, 1.8 * KH); GD.lade = at(0.48, 420, 2.2 * KH, 2.5 * KH); GD.soe = at(0.1, 860, 5.4, 3.6);   // V3.10: rykket ned mod midten af kortet, skiltet Tag til søen står ved siden af
-    sideTrees(items, 51, snow, [[-1.02, 250], [-1.16, 1080], [1.0, 260], [0.86, 1000]]);
+    GD.hus = at(-0.56, 440, 3.4 * KH, 1.8 * KH); GD.lade = at(0.53, 400, 2.2 * KH, 2.5 * KH); GD.soe = at(0.06, 1010, 5.4, 3.6);   // V3.14 (Kaspers ønske 22/12): laden, siloen, værkstedet og søen har luft imellem sig (før lappede de over)
+    sideTrees(items, 51, snow, [[-1.02, 250], [-1.16, 1080], [1.04, 220]]);
     /* v0.29: farven på stuehuset og laden (pynt for kløverblade) */
     const fv = st.farve || {}, hp = { snow, lit: snow }, lp = { snow, lit: false };
     if (fv.hus) hp.farve = fv.hus; if (fv.lade) lp.farve = fv.lade;
@@ -1319,7 +1319,7 @@
     if (!snow) for (let i = 0; i < 3; i++) { const a = t * 0.08 + i * 2.1, q = G.rap > 0 ? Math.sin(t * 30) * 0.05 : 0; items.push({ n: 'duck', p: { flip: Math.cos(a) < 0, seed: i, nisse: KG.XMAS }, gx: GD.soe[0] + GD.soe[2] / 2 + Math.cos(a) * GD.soe[2] * 0.2 + q, gy: GD.soe[1] + GD.soe[3] / 2 + Math.sin(a) * GD.soe[3] * 0.18, k: 0.45 }); }
     const put = (n, p, fx, y, k) => { const g = atScreen(fx, y); items.push({ n, p, gx: g[0], gy: g[1], k: k || 1 }); };
     /* siloen ved laden, værkstedet og bageriet (v0.12) */
-    { const g = atScreen(0.69, 590); KG.BYG_PLADS.silo = ['gaarden', g[0], g[1], 1.4, false]; }   // v0.32: rykket ind, så den kan ses og trykkes på
+    { const g = atScreen(0.93, 470); KG.BYG_PLADS.silo = ['gaarden', g[0], g[1], 1.4, false]; }   // v0.32: rykket ind, så den kan ses og trykkes på
     { const g = atScreen(-0.8, 1010); KG.BYG_PLADS.bageri = ['gaarden', g[0], g[1], 1.4]; }
     /* v0.32 (Kaspers ønske 13/12): gårdbutikken står midt på gården mellem huset og laden, så den kan nås */
     { const g = atScreen(0.02, 500); KG.BYG_PLADS.gaardbutik = ['gaarden', g[0], g[1], 1.4]; }
@@ -1327,11 +1327,11 @@
     GD.gk = null;
     if (SIM.gkAaben && SIM.gkAaben(st)) { const g = atScreen(-0.3, 570), gk = SIM.gkTjek(st, KG.now()), r = gk && gk.rum; GD.gk = g;
       items.push({ n: 'groentkasse', p: { fuld: r ? Math.round(r.filter((x) => x.fyldt).length / r.length * 4) / 4 : 0 }, gx: g[0], gy: g[1], k: 0.62 }); }
-    { const g = atScreen(0.62, 830); GD.vaerk = [g[0], g[1]]; items.push({ n: 'bygning', p: { kind: 'vaerksted' }, gx: g[0], gy: g[1], k: 1.4 }); }
+    { const g = atScreen(0.86, 900); GD.vaerk = [g[0], g[1]]; items.push({ n: 'bygning', p: { kind: 'vaerksted' }, gx: g[0], gy: g[1], k: 1.4 }); }
     bygItems(items, 'gaarden', t);
-    put('haybale', {}, 0.92, 740, 1.1); put('haybale', {}, 0.98, 780, 1.1);
-    put('tree', { kind: 'skov', seed: 61, snow, fruit: false, blossom: false }, -0.98, 640, 1.1); put('tree', { kind: 'skov2', seed: 62, snow, fruit: false, blossom: false }, 0.84, 820, 1.1);
-    put('bush', { seed: 3, snow }, -0.42, 560); put('bush', { seed: 4, snow }, -0.38, 860);   // V3.10: hegnet ved søen er fjernet
+    put('haybale', {}, -0.14, 640, 1.1); put('haybale', {}, -0.08, 680, 1.1);
+    put('tree', { kind: 'skov', seed: 61, snow, fruit: false, blossom: false }, -0.98, 640, 1.1); put('tree', { kind: 'skov2', seed: 62, snow, fruit: false, blossom: false }, 1.12, 690, 1.0);
+    put('bush', { seed: 3, snow }, -0.42, 560); put('bush', { seed: 4, snow }, 0.44, 1080);   // V3.10: hegnet ved søen er fjernet
     if (snow) put('snowman', {}, 0.12, 700);
     pyntItems(items, 'gaarden', snow);
     R.flyers(items, 'butterfly', 2, GD.hus[0] + 2, GD.hus[1] + 4, 2.4, t, 9);
@@ -1369,7 +1369,7 @@
     /* V3.07 (Kaspers ønske 19/12): billedet Søen med knappen Tag derned (screens/soe.js) */
     if (KG.SOE_UI && KG.SOE_UI.skilt && !tut()) { const g = atScreen(G.SOE_SKILT[0], G.SOE_SKILT[1]), c = ISO.iso(g[0], g[1]); KG.SOE_UI.skilt(ctx, t, c[0], c[1], ISO.K * G.SOE_SKILT[2]); }
   }
-  G.SOE_SKILT = [0.42, 960, 0.42];   // V3.10: ved siden af søen
+  G.SOE_SKILT = [-0.32, 1050, 0.42];   // V3.10: ved siden af søen
 
   G.gammeltHegn = typeof location !== 'undefined' && /[?&]hegn=gammelt/.test(location.search);
   const DRAW = { marken: drawMarken, frugthaven: drawFrugthaven, skovkanten: drawSkovkanten, gaarden: drawGaarden };

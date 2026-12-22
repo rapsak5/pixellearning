@@ -6,6 +6,18 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.14 (22/12 2026): skovhugst og brændeplads som små spil, bøjer, hvidt væk og luft på gården
+
+Kaspers ønske 22/12 kl. 16.25 ud fra tre skærmbilleder fra sin telefon.
+
+- **Skovhugst** (`src/screens/soe_skov.js`, skærmen `soe_skov`): de seks træer, man kunne vælte midt på lærredet, og deres stubbe og små træer er fjernet. I stedet er der ét område, Fæld træer (`KG.SOE_PLADS.skovhugst`), og en knap med saven. Spillet: hug det samme grønne felt tre gange, og træk så saven frem og tilbage i takt med kuglen. For hurtigt, og saven sætter sig fast. Træet vælter, stammerne ryger i laden, og et nyt træ plantes og vokser på to timer. Tre stjerner giver en ekstra stamme. Reglerne: `SIM.skovView` og `SIM.skovFaeld`. Stubbe i gamle gem bliver til voksne træer.
+- **Brændepladsen** (Flæk brænde) er et område ved brændeskuret. Små kævler flækker på ét slag, mellemstore på to, store på tre rigtige slag i streg (`S.braende.slag`). Ved siden af betyder forfra. Kævler, økse, huggeblok og stak er nu Geminis billeder. En tur er 120 sekunder.
+- **Bøjer:** malede bøjer til net og ruser (ChatGPT). Den nederste del ligger under vandet.
+- **Kan samles:** en grøn hånd på boblen betyder, at man kan samle noget (siv, pil, stammer, brænde, affald, net, ruser, varer). Det, der gror, viser varens billede med en ring om (`paaVej`). Pyntesivene, der lignede dem, man kan høste, er fjernet, og det samme er de løse grantræer i siderne.
+- **Hvidt væk:** 24 af Søens billeder er renset for hvide huller og lyse kanter (`b: 314` i manifestet, så telefonen henter dem igen).
+- **Gården:** laden, siloen, værkstedet og søen har luft imellem sig. Skiltet Tag til søen står til venstre for søen.
+- Nye replikker (`skov*`, `braendeplads`, `braendeStreg`) har ingen lydfil. Cache: alle scripts `?v=314`.
+
 ## V3.13 (22/12 2026): spinderiet flyttet, backup af gården og de sidste ikoner ved Søen
 
 Kaspers ønske 22/12: spinderiet skal længere ned, for man kan ikke købe køer. Og en backup i indstillingerne, så gården ikke går tabt, når man rydder browserdata.

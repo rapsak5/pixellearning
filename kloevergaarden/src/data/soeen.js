@@ -38,7 +38,7 @@
     kurv: [8, 12], kurvPris: { pil: 8 },
     /* V3.08: brændespillet. Egne stammer fra lageret giver 4 stykker vådt brænde (som brændeskuret), vindfælder 1.
        En kævle, der flækkes med lutter perfekte hug, giver et ekstra stykke. */
-    braende: { kaevler: 8, vindDag: 12, egne: 4, vind: 1, perfekt: 1, tid: 90, bladPerfekt: 5 },
+    braende: { kaevler: 8, vindDag: 12, egne: 4, vind: 1, perfekt: 1, tid: 120, slag: [1, 2, 3],  bladPerfekt: 5 },
     /* V3.08: svampestien. Figuren går selv, tre spor, stryg op og ned, tryk for at plukke */
     sti: { tid: 100, svampe: 22, forhindringer: 14, hjerter: 3 },
     /* tider i sekunder */
@@ -189,7 +189,7 @@
   /* husene og tingene på lærredet: [x, y] er foden */
   KG.SOE_PLADS = {
     baadhus: [640, 960], braendeskur: [330, 820], roegeri: [2900, 860], koekken: [3080, 1080], fiskehandel: [1750, 1660],
-    badebro: [2560, 1420], redekurv: [1560, 560], flagermus: [2180, 330], svampeskov: [1980, 190], fiskeplads: [1110, 1350], gaarden: [190, 1760]
+    badebro: [2560, 1420], redekurv: [2060, 560], flagermus: [2330, 400], svampeskov: [1980, 190], skovhugst: [830, 430], braendeplads: [330, 1190], fiskeplads: [1110, 1350], gaarden: [190, 1760]
   };
 
   /* ---------- fangst ---------- */
@@ -249,6 +249,16 @@
     hjem: 'Tilbage til gården.',
     fiskeplads: 'Fisk fra broen. Træk fingeren op og slip for at kaste.',
     svampeskov: 'Svampeskoven. Find de spiselige svampe, og lad de giftige stå.',
+    /* V3.14: skovhugst som et lille spil */
+    skovhugst: 'Skovhugst. Hug og sav et træ, så får du stammer.',
+    skovStart: 'Hug det samme sted tre gange. Sav så frem og tilbage i takt.',
+    skovHug: 'Tryk, når øksen er ud for det grønne felt. Ram det samme sted tre gange.',
+    skovSav: 'Træk saven frem og tilbage. Følg kuglen.',
+    skovVaelt: 'Pas på! Træet vælter.',
+    skovPlantet: 'Der er plantet et nyt træ. Det vokser i to timer.',
+    skovIngen: 'Træerne er små endnu. Kom tilbage, når de er vokset.',
+    braendeplads: 'Brændepladsen. Flæk stammerne til brænde.',
+    braendeStreg: 'De store kævler skal rammes rigtigt tre gange i streg.',
     faeld: 'Træet er fældet. Plant et nyt, så der også er træer i morgen.',
     plant: 'Et nyt træ er plantet. Det vokser i to timer.',
     vokser: 'Træet vokser stadig.',
@@ -292,7 +302,7 @@
     stiBlade: 'Tryk på bladene. Måske gemmer der sig en svamp.',
     stiForhindring: 'Av! Gå uden om grenene og stenene.',
     stiTabt: 'Der røg en svamp ud af kurven.',
-    braendeStart: 'Hug brændet. Tryk, når øksen er lige over revnen.',
+    braendeStart: 'Tryk, når øksen er lige over revnen. De store kævler skal rammes tre gange i streg.',
     braendePerfekt: 'Perfekt!',
     braendeFast: 'Øksen sidder fast. Tryk igen.',
     braendeSlut: 'Flot hugget. Det våde brænde skal tørre i brændeskuret, før man kan fyre med det.',

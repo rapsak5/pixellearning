@@ -2,7 +2,8 @@
    KLØVERGÅRDEN · screens/soe_braende.js  (V3.08, Kaspers ønske 20/12 2026)
    Brændespillet ved søen: flæk kævler på huggeblokken.
    Øksen glider frem og tilbage over kævlen. Tryk (eller stryg ned), når den er lige over revnen.
-   Store kævler skal flækkes tre gange (først midt over, så hver halvdel). Knaster gør revnen sværere at ramme.
+   V3.14 (Kaspers ønske 22/12): små kævler flækker på ét slag, mellemstore på to og store på tre RIGTIGE slag i streg i
+   den samme revne. Rammer man forbi, starter man forfra på kævlen. Knaster gør revnen sværere at ramme.
    Rammer man ved siden af, sidder øksen fast: tryk igen for at trække den ud.
    Først egne stammer fra laden (4 stykker vådt brænde hver), så dagens vindfælder (1 stykke).
    Lutter perfekte hug på en kævle giver et ekstra stykke. Brændet er vådt og skal tørre i brændeskuret.
@@ -20,21 +21,22 @@
     const tur = SIM.braendeTur(KG.st, KG.now()), list = [];
     for (let i = 0; i < tur.n; i++) {
       const arter = Object.keys(ART);
-      list.push({ art: arter[Math.floor(Math.random() * arter.length)], stor: i >= 1 && Math.random() < 0.6, knast: i >= 3 && Math.random() < 0.4, egen: i < tur.egne });
+      const n = i === 0 ? 1 : i === 1 ? 2 : i === 2 ? 3 : S.braende.slag[Math.floor(Math.random() * S.braende.slag.length)];
+      list.push({ art: arter[Math.floor(Math.random() * arter.length)], slag: n, stor: n >= 3, knast: i >= 3 && Math.random() < 0.35, egen: i < tur.egne });
     }
     Object.assign(B, { aktiv: false, kaevler: list, idx: 0, stykker: [], cur: null, perfekte: 0, egne: 0, vind: 0, stak: 0, msg: null, tur, flyv: [] });
   }
   function naesteKaevle() {
     if (B.idx >= B.kaevler.length) { slutTur(); return; }
     const k = B.kaevler[B.idx]; B.perfLog = true;
-    B.stykker = [{ r: k.stor ? 1 : 0.78, halv: false }]; naesteStykke();
+    B.stykker = [{ r: [0, 0.68, 0.82, 0.96][k.slag] || 0.8, n: k.slag, ramt: 0 }]; naesteStykke();
   }
   function naesteStykke() {
     const k = B.kaevler[B.idx], p = B.stykker.shift();
-    const base = p.halv ? 0.26 : k.stor ? 0.2 : 0.24, w = base * (k.knast ? 0.6 : 1) * Math.max(0.55, 1 - B.idx * 0.05);
-    B.cur = Object.assign(p, { c: (Math.random() - 0.5) * (p.halv ? 0.5 : 0.9), w });
+    const w = [0, 0.27, 0.27, 0.25][p.n] * (k.knast ? 0.7 : 1) * Math.max(0.65, 1 - B.idx * 0.04);
+    B.cur = Object.assign(p, { c: (Math.random() - 0.5) * 0.7, w });
     B.m = Math.random() < 0.5 ? -0.95 : 0.95; B.dir = B.m < 0 ? 1 : -1; B.fase = 'sigt'; B.t0 = KG.time;
-    B.spd = 1.0 + B.idx * 0.16 + (p.halv ? 0.15 : 0);
+    B.spd = 1.0 + B.idx * 0.12;
   }
   const besked = (txt, col) => { B.msg = { txt, col: col || '#fff6e0', t0: KG.time }; };
   function hug() {
@@ -47,11 +49,13 @@
     const p = B.cur, diff = Math.abs(B.slag - p.c), k = B.kaevler[B.idx];
     if (diff <= p.w) {
       const perf = diff <= p.w * 0.4; if (!perf) B.perfLog = false;
-      SND.oekse(); besked(perf ? L.braendePerfekt : 'Flækket', perf ? '#ffe27a' : '#fff6e0');
-      B.flyv.push({ t0: KG.time, r: p.r, halv: p.halv, art: k.art }); B.fase = 'flyv'; B.t0 = KG.time;
-      if (!p.halv && k.stor) B.stykker.push({ r: 0.62, halv: true }, { r: 0.62, halv: true }); else B.stak += 2;
+      SND.oekse(); p.ramt++; B.ryst = KG.time;
+      if (p.ramt < p.n) { besked(p.ramt + ' af ' + p.n, perf ? '#ffe27a' : '#fff6e0'); B.fase = 'ud'; B.t0 = KG.time; B.spd *= 1.1; return; }
+      if (p.n > 1) SND.knaek();
+      besked(perf ? L.braendePerfekt : 'Flækket', perf ? '#ffe27a' : '#fff6e0');
+      B.flyv.push({ t0: KG.time, r: p.r, art: k.art }); B.fase = 'flyv'; B.t0 = KG.time; B.stak += 1 + p.n;
     } else {
-      B.perfLog = false; B.fase = 'fast'; B.t0 = KG.time; KG.sfx.forkert(); besked('Øksen sidder fast', '#ffd0a0');
+      B.perfLog = false; B.fase = 'fast'; B.t0 = KG.time; KG.sfx.forkert(); besked(p.n > 1 && p.ramt ? 'Forfra. ' + p.n + ' i streg' : 'Øksen sidder fast', '#ffd0a0'); p.ramt = 0;
       if (!KG.st.soe.set.oekseFast) { KG.st.soe.set.oekseFast = 1; KG.say(L.braendeFast); }
     }
   }
@@ -68,7 +72,25 @@
   function startTur() { B.aktiv = true; B.tStart = KG.time; naesteKaevle(); KG.say(L.braendeStart); }
 
   /* ---------- tegninger i kode ---------- */
-  function kaevleTegn(ctx, x, y, r, art, halv, c, w, vis) {
+  const billede = (fil) => (KG.DYBDE && KG.DYBDE.har && KG.DYBDE.har(fil) && KG.UI && KG.UI.bild && KG.UI.bild(fil) ? KG.GRAFIK.filer[fil] : null);
+  const KB = 330, KT = 0.19;                                  // V3.14: kævlens bredde ved r = 1, og hvor midten af endetræet er i billedet (andel af højden)
+  const topAf = (y, r, art) => { const e = billede('braende_kaevle_' + art); return e ? y - KB * r * (e.bb[3] - e.bb[1]) / (e.bb[2] - e.bb[0]) * (1 - KT) + 22 * r : y - 250 * r; };
+  const bredde = (r, art) => (billede('braende_kaevle_' + art) ? KB : 300) * r;
+  /* Geminis kævle med det grønne felt og revnen, der vokser for hvert rigtigt slag. Ellers tegningen i kode */
+  function kaevleTegn(ctx, x, y, r, art, halv, c, w, vis, ramt, n) {
+    const fil = (halv ? 'braende_halv_' : 'braende_kaevle_') + art, e = billede(fil);
+    if (e) {
+      const bw = KB * r * (halv ? 0.8 : 1), bh = bw * (e.bb[3] - e.bb[1]) / (e.bb[2] - e.bb[0]), ty = topAf(y, r, art), ey = bw * 0.235;
+      KG.UI.bildAt(ctx, fil, x, y - bh / 2 + 22 * r, Math.max(bw, bh));
+      if (!vis) return;
+      const cx = x + c * bw / 2, ww = w * bw / 2, kl = Math.sqrt(Math.max(0.1, 1 - c * c)), k = (ramt || 0) / Math.max(1, n || 1);
+      ctx.save(); ctx.beginPath(); ctx.ellipse(x, ty, bw / 2 - 6, ey, 0, 0, 7); ctx.clip();
+      ctx.fillStyle = 'rgba(120,225,70,.5)'; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(cx - ww, ty - ey - 10, ww * 2, ey * 2 + 20, 16); ctx.fill(); ctx.stroke(); ctx.restore();
+      /* revnen: smal først, bred og ned ad siden efter hvert slag */
+      const b = 5 + k * 20 * r, ned = ey * kl + 20 * r + k * 170 * r;
+      ctx.save(); ctx.fillStyle = '#2a1408'; ctx.beginPath(); ctx.moveTo(cx - 2, ty - ey * kl); ctx.lineTo(cx + b, ty - ey * 0.2); ctx.lineTo(cx + b * 0.8, ty + ey * kl); ctx.lineTo(cx + 3, ty + ned); ctx.lineTo(cx - b * 0.8, ty + ey * kl); ctx.lineTo(cx - b, ty - ey * 0.1); ctx.closePath(); ctx.fill(); ctx.restore();
+      return;
+    }
     const A = ART[art], bw = 300 * r * (halv ? 0.62 : 1), h = 250 * r, ey = 36 * r;
     ctx.save(); ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 5;
     ctx.fillStyle = A.bark; ctx.beginPath(); ctx.moveTo(x - bw / 2, y - h); ctx.lineTo(x - bw / 2, y); ctx.ellipse(x, y, bw / 2, ey, 0, Math.PI, 0, true); ctx.lineTo(x + bw / 2, y - h); ctx.fill(); ctx.stroke();
@@ -89,6 +111,8 @@
   }
   function knast(ctx, x, y) { ctx.save(); ctx.fillStyle = '#6a3a1a'; ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y, 14, 10, 0.4, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
   function oekse(ctx, x, y, rot) {
+    const e = billede('braende_kloevekoelle');
+    if (e) { const s = 400; ctx.save(); ctx.translate(x, y + 30); ctx.rotate((rot || 0) - 0.12); KG.UI.bildAt(ctx, 'braende_kloevekoelle', -s * 0.2, -s * 0.47, s); ctx.restore(); return; }
     ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0); ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 5;
     ctx.fillStyle = '#a87a48'; ctx.beginPath(); ctx.roundRect(-11, -260, 22, 250, 10); ctx.fill(); ctx.stroke();
     /* kløvekøllens hoved set forfra: en kile med æggen nederst */
@@ -98,6 +122,8 @@
     ctx.restore();
   }
   function blok(ctx, x, y) {
+    const e = billede('braende_huggeblok');
+    if (e) { const bw = 640, bh = bw * (e.bb[3] - e.bb[1]) / (e.bb[2] - e.bb[0]); ctx.save(); ctx.fillStyle = 'rgba(30,20,10,.3)'; ctx.beginPath(); ctx.ellipse(x, y + bh * 0.72, bw * 0.5, 44, 0, 0, 7); ctx.fill(); ctx.restore(); KG.UI.bildAt(ctx, 'braende_huggeblok', x, y + bh * 0.3, bw); return; }
     ctx.save(); ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 5;
     ctx.fillStyle = 'rgba(30,20,10,.3)'; ctx.beginPath(); ctx.ellipse(x, y + 170, 260, 40, 0, 0, 7); ctx.fill();
     ctx.fillStyle = '#7a5434'; ctx.beginPath(); ctx.moveTo(x - 220, y); ctx.lineTo(x - 230, y + 160); ctx.ellipse(x, y + 160, 230, 40, 0, Math.PI, 0, true); ctx.lineTo(x + 220, y); ctx.fill(); ctx.stroke();
@@ -123,9 +149,10 @@
   /* stakken af flækket brænde til højre og kævlerne, der venter, til venstre */
   function stakke(ctx) {
     const LW = KG.LW, n = B.stak;
-    for (let i = 0; i < n; i++) { const row = Math.floor(i / 7), col = i % 7, x = LW - 520 + col * 52 + (row % 2) * 26, y = 1000 - row * 44; ctx.save(); ctx.fillStyle = '#e8c48a'; ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - 24, y + 20); ctx.lineTo(x, y - 22); ctx.lineTo(x + 24, y + 20); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
+    if (billede('braende_stak')) { if (n) KG.UI.bildAt(ctx, 'braende_stak', LW - 420, 940 - Math.min(n, 24) * 3, 150 + Math.min(n, 24) * 9); }
+    else for (let i = 0; i < n; i++) { const row = Math.floor(i / 7), col = i % 7, x = LW - 520 + col * 52 + (row % 2) * 26, y = 1000 - row * 44; ctx.save(); ctx.fillStyle = '#e8c48a'; ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - 24, y + 20); ctx.lineTo(x, y - 22); ctx.lineTo(x + 24, y + 20); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
     const rest = B.kaevler.slice(B.idx + 1);
-    rest.forEach((k, i) => { const x = 440 + (i % 4) * 90, y = 1010 - Math.floor(i / 4) * 70, A = ART[k.art]; ctx.save(); ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 4; ctx.fillStyle = A.bark; ctx.beginPath(); ctx.roundRect(x - 40, y - 34, 80, 68, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = A.ved; ctx.beginPath(); ctx.ellipse(x + 40, y, 14, 34, 0, 0, 7); ctx.fill(); ctx.stroke(); if (!k.egen) { ctx.fillStyle = '#5a8a3a'; ctx.beginPath(); ctx.ellipse(x - 10, y - 36, 16, 8, 0.3, 0, 7); ctx.fill(); } ctx.restore(); });
+    rest.forEach((k, i) => { const x = 440 + (i % 4) * 90, y = 1010 - Math.floor(i / 4) * 70, A = ART[k.art]; if (billede('braende_kaevle_' + k.art)) { KG.UI.bildAt(ctx, 'braende_kaevle_' + k.art, x, y - 10, 62 + k.slag * 16); return; } ctx.save(); ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 4; ctx.fillStyle = A.bark; ctx.beginPath(); ctx.roundRect(x - 40, y - 34, 80, 68, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = A.ved; ctx.beginPath(); ctx.ellipse(x + 40, y, 14, 34, 0, 0, 7); ctx.fill(); ctx.stroke(); if (!k.egen) { ctx.fillStyle = '#5a8a3a'; ctx.beginPath(); ctx.ellipse(x - 10, y - 36, 16, 8, 0.3, 0, 7); ctx.fill(); } ctx.restore(); });
   }
   LAG.braendeStart = () => {
     const tur = B.tur || SIM.braendeTur(KG.st, KG.now());
@@ -137,11 +164,10 @@
         KG.dim(ctx, 0.45 * sl); ctx.globalAlpha = sl;
         ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
         ui.text(ctx, KG.W / 2, py + 76, 'Flæk brænde', 60, { fill: COL.ink, weight: 700 });
-        kaevleTegn(ctx, px + 300, py + 430, 0.62, 'birk', false, 0.1, 0.3, true); oekse(ctx, px + 300 + 0.1 * 93, py + 430 - 155 - 60 - Math.abs(Math.sin(t * 3)) * 40, 0);
-        ui.hand && ui.hand(ctx, px + 420, py + 380, 1, t);
+        { const tr = Math.floor(t * 0.9) % 4; kaevleTegn(ctx, px + 300, py + 500, 0.7, 'birk', false, 0.1, 0.3, true, Math.min(tr, 2), 3); ctx.save(); ctx.translate(px + 312, topAf(py + 500, 0.7, 'birk') - 10 - Math.abs(Math.sin(t * 0.9 * Math.PI)) * 50); ctx.scale(0.55, 0.55); oekse(ctx, 0, 0, 0); ctx.restore(); for (let i = 0; i < 3; i++) { ctx.fillStyle = i < tr ? COL.green : 'rgba(90,52,24,.2)'; ctx.beginPath(); ctx.arc(px + 480, py + 290 + i * 56, 20, 0, 7); ctx.fill(); } }
         if (tur.ok) {
           KG.putFit(ctx, 'item', { kind: 'stamme' }, px + 640, py + 230, 90, 90); ui.text(ctx, px + 710, py + 230, tur.egne + ' egne stammer', 38, { fill: COL.ink, weight: 700, anchor: 'left' });
-          KG.putFit(ctx, 'soe_trae', { art: 'boeg', state: 'stub' }, px + 640, py + 340, 90, 90); ui.text(ctx, px + 710, py + 340, tur.vind + ' vindfælder i dag', 38, { fill: COL.ink, weight: 700, anchor: 'left' });
+          KG.putFit(ctx, 'soe_trae', { art: 'el' }, px + 640, py + 340, 90, 100); ui.text(ctx, px + 710, py + 340, tur.vind + ' vindfælder i dag', 38, { fill: COL.ink, weight: 700, anchor: 'left' });
           KG.putFit(ctx, 'item', { kind: 'vaadt_braende' }, px + 640, py + 450, 90, 90); ui.text(ctx, px + 710, py + 450, 'bliver til vådt brænde', 38, { fill: COL.green, weight: 700, anchor: 'left' });
           KG.lines(ctx, KG.W / 2, py + 560, L.braendeStart, 32, pw - 180, { fill: COL.ink, weight: 600 });
           KG.pillBtn(ctx, KG.W / 2 - 220, py + ph - 130, 440, 100, 'Start', () => { KG.close(Ls); startTur(); }, 'braende_start', { gold: true, size: 48, art: { name: 'icon', params: { kind: 'play' } } });
@@ -198,22 +224,25 @@
       scene(ctx, t); blok(ctx, cx, TOP + 30); stakke(ctx);
       const k = B.kaevler[B.idx], p = B.cur;
       if (B.aktiv && k && p && B.fase !== 'flyv') {
-        kaevleTegn(ctx, cx, TOP + 30, p.r, k.art, p.halv, p.c, p.w, true);
-        if (k.knast) knast(ctx, cx + (p.c + 0.25) * 150 * p.r, TOP + 30 - 130 * p.r);
-        const bw = 300 * p.r * (p.halv ? 0.62 : 1), top = TOP + 30 - 250 * p.r;
-        if (B.fase === 'sigt') { const ax = cx + B.m * bw / 2; ctx.save(); ctx.setLineDash([10, 10]); ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(ax, top - 200); ctx.lineTo(ax, top); ctx.stroke(); ctx.restore(); oekse(ctx, ax, top - 220, 0); }
-        else if (B.fase === 'hug') { const f = Math.min(1, (KG.time - B.t0) / 0.16); oekse(ctx, cx + B.slag * bw / 2, top - 220 + f * 220, 0); }
-        else if (B.fase === 'fast' || B.fase === 'ud') { const f = B.fase === 'ud' ? Math.min(1, (KG.time - B.t0) / 0.25) : 0; oekse(ctx, cx + B.slag * bw / 2, top + 10 - f * 220, Math.sin(KG.time * 20) * 0.05 * (1 - f)); if (B.fase === 'fast') ui.text(ctx, cx, top - 330, 'Tryk igen', 54, { fill: '#ffd0a0', stroke: '#3a2414', sw: 10, weight: 800 }); }
+        const rs = B.ryst && KG.time - B.ryst < 0.2 ? Math.sin(KG.time * 80) * 5 : 0;
+        kaevleTegn(ctx, cx + rs, TOP + 30, p.r, k.art, false, p.c, p.w, true, p.ramt, p.n);
+        const bw = bredde(p.r, k.art), top = topAf(TOP + 30, p.r, k.art);
+        if (k.knast) knast(ctx, cx + (p.c > 0 ? p.c - 0.42 : p.c + 0.42) * bw / 2, top + 4);
+        /* hvor mange rigtige slag i streg kævlen skal have */
+        for (let i = 0; i < p.n; i++) { ctx.save(); ctx.fillStyle = i < p.ramt ? '#7cd04a' : 'rgba(255,246,224,.75)'; ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx + bw / 2 + 70, top + i * 58, 21, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+        if (B.fase === 'sigt') { const ax = cx + B.m * bw / 2; ctx.save(); ctx.setLineDash([10, 10]); ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(ax, top - 150); ctx.lineTo(ax, top); ctx.stroke(); ctx.restore(); oekse(ctx, ax, top - 170, 0.25); }
+        else if (B.fase === 'hug') { const f = Math.min(1, (KG.time - B.t0) / 0.16); oekse(ctx, cx + B.slag * bw / 2, top - 170 + f * 170, 0.25 * (1 - f)); }
+        else if (B.fase === 'fast' || B.fase === 'ud') { const f = B.fase === 'ud' ? Math.min(1, (KG.time - B.t0) / 0.25) : 0; oekse(ctx, cx + B.slag * bw / 2, top + 10 - f * 180, Math.sin(KG.time * 20) * 0.05 * (1 - f)); if (B.fase === 'fast') ui.text(ctx, cx, TOP + 230, 'Tryk igen', 54, { fill: '#ffd0a0', stroke: '#3a2414', sw: 10, weight: 800 }); }
       }
       /* stykkerne flyver ud til siderne */
-      for (const f of B.flyv) { const a = (KG.time - f.t0) / 0.45; if (a > 1) continue; [-1, 1].forEach((s) => { ctx.save(); ctx.translate(cx + s * (40 + a * 260), TOP + 30 - a * 120 + a * a * 200); ctx.rotate(s * a * 1.2); kaevleTegn(ctx, 0, 0, f.r * 0.8, f.art, true, 0, 0, false); ctx.restore(); }); }
+      for (const f of B.flyv) { const a = (KG.time - f.t0) / 0.45; if (a > 1) continue; [-1, 1].forEach((s) => { ctx.save(); ctx.translate(cx + s * (40 + a * 260), TOP + 30 - a * 120 + a * a * 200); ctx.rotate(s * a * 1.2); ctx.scale(s, 1); kaevleTegn(ctx, 0, 0, f.r * 0.9, f.art, true, 0, 0, false); ctx.restore(); }); }
       B.flyv = B.flyv.filter((f) => KG.time - f.t0 < 0.5);
       if (B.aktiv) {
         const f = Math.max(0, 1 - (KG.time - B.tStart) / S.braende.tid); SOE.bar(ctx, LW / 2 - 320, 40, 640, 32, f, f < 0.2 ? '#e05a3a' : '#f6c445'); KG.putFit(ctx, 'icon', { kind: 'sun' }, LW / 2 - 360, 56, 54, 54);
-        ui.text(ctx, LW / 2, 130, (B.idx + 1) + ' / ' + B.kaevler.length, 44, { fill: '#fff6e0', stroke: '#3a5a2a', sw: 10, weight: 700 });
+        ui.text(ctx, LW / 2 + 410, 58, (B.idx + 1) + ' / ' + B.kaevler.length, 44, { fill: '#fff6e0', stroke: '#3a5a2a', sw: 10, weight: 700 });
         if (B.idx === 0 && B.fase === 'sigt' && ui.hand) ui.hand(ctx, cx + 160, TOP - 120, 1, t);
       }
-      if (B.msg) { const a = KG.time - B.msg.t0; if (a > 1.1) B.msg = null; else ui.text(ctx, cx, 300 - a * 40, B.msg.txt, 70, { fill: B.msg.col, stroke: '#3a2414', sw: 12, weight: 800 }); }
+      if (B.msg) { const a = KG.time - B.msg.t0; if (a > 1.1) B.msg = null; else ui.text(ctx, cx, 190 - a * 40, B.msg.txt, 70, { fill: B.msg.col, stroke: '#3a2414', sw: 12, weight: 800 }); }
       KG.pillBtn(ctx, 30, 950, 320, 100, 'Til søen', () => { if (B.aktiv) slutTur(); else KG.go('soe'); }, 'til_soeen', { gold: true, size: 38, art: { name: 'icon', params: { kind: 'back' } } });
       KG.sayBtn(ctx, LW - 230, 84, 50, L.braendeStart, 'hjaelp');
       KG.btn(ctx, LW - 88, 84, 50, 'gear', () => KG.open(LAG.indstil()), 'indstillinger');

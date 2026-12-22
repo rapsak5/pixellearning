@@ -55,7 +55,7 @@
         try { s.soe = JSON.parse(JSON.stringify(o.soe)); } catch (e) { s.soe = tom(now); }
         SIM.soeSikr(s, now);
         var num = function (v) { v = Number(v); return isFinite(v) && v > 0 ? Math.min(v, now + 7 * 864e5) : 0; };
-        s.soe.traer.forEach(function (q) { q.stub = q.stub ? 1 : 0; q.klarAt = num(q.klarAt); });
+        s.soe.traer.forEach(function (q) { q.klarAt = q.stub ? 0 : num(q.klarAt); q.stub = 0;   /* V3.14: stubbene er væk, træet står der igen */ });
         s.soe.siv = s.soe.siv.map(num); s.soe.pil = s.soe.pil.map(num);
         s.soe.net.forEach(function (q) { q.klarAt = num(q.klarAt); }); s.soe.ruser.forEach(function (q) { q.klarAt = num(q.klarAt); });
         s.soe.gaest = null;
@@ -142,6 +142,20 @@
     var q = SIM.soeSikr(st, now).traer[i]; if (!q.stub) return { ok: false, why: 'ikke_stub' };
     q.stub = 0; q.klarAt = now + S.traeVokse * 1000; tael(st, 'soe_plant');
     return { ok: true, klarAt: q.klarAt, xp: X.plant, nyt: xp(st, X.plant) };
+  };
+  /* V3.14 (Kaspers ønske 22/12): skovhugst er ét område med et lille spil (screens/soe_skov.js).
+     klar: træerne, der er store nok. left: til det næste er vokset. Et fældet træ plantes igen med det samme.
+     perfekt (tre stjerner) giver en ekstra stamme */
+  SIM.skovView = function (st, now) {
+    var klar = [], left = 0;
+    KG.SOE_TRAER.forEach(function (T, i) { var v = SIM.traeView(st, i, now); if (v.state === 'stub') { SIM.soePlant(st, i, now); v = SIM.traeView(st, i, now); } if (v.state === 'voksen') klar.push(i); else if (!left || v.left < left) left = v.left; });
+    return { klar: klar, n: KG.SOE_TRAER.length, left: left, frac: left ? 1 - left / (S.traeVokse * 1000) : 1 };
+  };
+  SIM.skovFaeld = function (st, i, now, perfekt) {
+    var r = SIM.soeFaeld(st, i, now); if (!r.ok) return r;
+    SIM.soePlant(st, i, now); tael(st, 'soe_skovhugst');
+    if (perfekt) { SIM.earn(st, 'stamme', 1); r.ud[0].n++; tael(st, 'soe_skov_perfekt'); }
+    r.perfekt = !!perfekt; return r;
   };
   /* ---------- siv og pil ---------- */
   var gror = function (liste, i, now, tid) { var k = liste[i]; return k && now < k ? { klar: false, left: k - now, frac: 1 - (k - now) / (tid * 1000) } : { klar: true }; };
@@ -425,7 +439,7 @@
   SIM.soeKlar = function (st, now) {
     if (!SIM.soeAaben(st)) return 0;
     var n = 0, i;
-    for (i = 0; i < KG.SOE_TRAER.length; i++) if (SIM.traeView(st, i, now).state !== 'vokser') n++;
+    if (SIM.skovView(st, now).klar.length) n++;   // V3.14: skoven er ét sted
     for (i = 0; i < SIM.antalNet(st, now); i++) if (SIM.netView(st, i, now).state !== 'ude') n++;
     for (i = 0; i < SIM.antalRuser(st, now); i++) { var v = SIM.ruseView(st, i, now); if (v.state === 'klar' || (v.state === 'hjemme' && !v.is)) n++; }
     KG.SOE_HUSE.forEach(function (id) { if (SIM.bygLvl(st, id, now) && SIM.prodView(st, id, now).state === 'faerdig') n++; });

@@ -54,11 +54,11 @@
      bådhuset, de tre minispil og vejen hjem. Hvert sted har desuden sin egen boble første gang (menuhjaelp.js) */
   const SOE = {
     velkommen: 'Velkommen ved søen. Her kan du lave en masse, mens du venter på gården.',
-    trae: 'Tryk på et træ, og fæld det. Træet giver stammer. Birken giver også bark.',
-    braende: 'Stammerne bliver til brænde i brændeskuret. Brændet skal tørre, før du kan bruge det i røgeriet.',
+    trae: 'Her fælder du træer. Hug, og sav i takt. Træet giver stammer. Birken giver også bark.',
+    braende: 'Her flækker du stammerne til brænde. Brændet skal tørre i brændeskuret, før du kan bruge det i røgeriet.',
     siv: 'Høst siv og pil ved bredden. Dem bruger du til at sætte husene i stand.',
     baad: 'Bådhuset er en ruin. Sæt det i stand. Så kan du sætte net og ruser ude i søen.',
-    spil: 'Mens du venter, kan du flække brænde, fiske med stangen eller plukke svampe. Tryk på knapperne nederst.',
+    spil: 'Mens du venter, kan du fælde træer, flække brænde, fiske med stangen eller plukke svampe. Tryk på knapperne nederst.',
     hjem: 'Knappen med huset fører dig hjem til gården.'
   };
   /* trinene. peg: zoner, hånden peger på (første, der findes; * er et præfiks). klar: trinet er gjort */
@@ -66,11 +66,11 @@
     if (id === 'soeen') {
       return [
         { scr: 'soe', say: SOE.velkommen, knap: true },
-        { scr: 'soe', say: SOE.trae, peg: () => ['trae*'], klar: (st) => (st.lager.stamme || 0) > 0, knap: true },
-        { scr: 'soe', say: SOE.braende, peg: () => ['hus_braendeskur'], knap: true },
+        { scr: 'soe', say: SOE.trae, peg: () => ['skovhugst'], klar: (st) => (st.lager.stamme || 0) > 0, knap: true },
+        { scr: 'soe', say: SOE.braende, peg: () => ['braendeplads'], knap: true },
         { scr: 'soe', say: SOE.siv, peg: () => ['siv_omr*', 'pil_omr*'], knap: true },
         { scr: 'soe', say: SOE.baad, peg: () => ['hus_baadhus'], knap: true },
-        { scr: 'soe', say: SOE.spil, peg: () => ['knap_fisk', 'knap_svamp', 'knap_braende'], knap: true },
+        { scr: 'soe', say: SOE.spil, peg: () => ['knap_fisk', 'knap_svamp', 'knap_braende', 'knap_skov'], knap: true },
         { scr: 'soe', say: SOE.hjem, peg: () => ['til_gaarden'], knap: true }
       ];
     }

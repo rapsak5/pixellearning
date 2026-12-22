@@ -47,6 +47,7 @@
     knaek() { stoej(0.12, 3000, 0.2, 0, 3); tone(300, 0.2, 'sawtooth', 0.03, -200); },
     oekse() { stoej(0.08, 1800, 0.22, 0, 2); tone(140, 0.12, 'triangle', 0.05, -40); },
     vaelt() { stoej(0.7, 300, 0.18); },
+    sav(god) { stoej(0.13, god ? 1500 : 1100, 0.12, 0, 1.5); },
     rasl() { stoej(0.3, 2600, 0.09, 0, 0.7); },
     fanget() { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.16, 'triangle', 0.06, 0, i * 0.08)); },
     fugl() { tone(1800, 0.08, 'sine', 0.04, 400); tone(2200, 0.1, 'sine', 0.04, -300, 0.1); }
@@ -59,17 +60,25 @@
     ctx.fillStyle = col || '#7cc04a'; ctx.beginPath(); ctx.roundRect(x, y, Math.max(h, w * Math.max(0, Math.min(1, f))), h, h / 2); ctx.fill(); ctx.restore();
   };
   SOE.bar = bar;
+  /* V3.14: noget, der gror eller er på vej: varens billede i en lille rund brik med en ring om, så man kan se, hvad der kommer */
+  const paaVej = (ctx, x, y, a, f) => {
+    ctx.save(); ctx.fillStyle = 'rgba(255,250,235,.8)'; ctx.beginPath(); ctx.arc(x, y, 30, 0, 7); ctx.fill(); ctx.globalAlpha *= 0.5; KG.putFit(ctx, a.name, a.params || {}, x, y, 40, 40); ctx.restore();
+    ring(ctx, x, y, 33, f);
+  };
   const ring = (ctx, x, y, r, f, col) => {
     ctx.save(); ctx.lineWidth = Math.max(4, r * 0.22); ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
     ctx.strokeStyle = col || '#7cc04a'; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.02, Math.min(1, f))); ctx.stroke(); ctx.restore();
   };
   SOE.ring = ring;
   /* en boble med et billede over noget, man kan trykke på */
-  const boble = (ctx, x, y, a, fn, name, gold) => {
+  /* saml (V3.14): en lille hånd på boblen betyder, at man kan samle noget her */
+  const boble = (ctx, x, y, a, fn, name, gold, saml) => {
+    if (saml) y += Math.sin(KG.time * 3 + x * 0.01) * 6;
     ctx.save(); ctx.fillStyle = gold === false ? 'rgba(255,255,255,.92)' : '#fff3c4'; ctx.strokeStyle = gold === false ? '#8a6a48' : '#e0a020'; ctx.lineWidth = 5;
     ctx.beginPath(); ctx.arc(x, y, 44, 0, 7); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x - 12, y + 40); ctx.lineTo(x, y + 60); ctx.lineTo(x + 12, y + 40); ctx.fill(); ctx.restore();
     if (a) KG.putFit(ctx, a.name, a.params || {}, x, y, 62, 62);
+    if (saml) { ctx.save(); ctx.fillStyle = '#5cb83c'; ctx.strokeStyle = '#fff6e0'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x + 38, y + 30, 26, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); if (!(KG.UI && KG.UI.bildAt && KG.UI.bildAt(ctx, 'ui_haand', x + 39, y + 31, 46))) KG.putFit(ctx, 'icon', { kind: 'hand' }, x + 36, y + 28, 32, 32); }
     if (fn) KG.ZC(x, y, 56, fn, name);
   };
   SOE.boble = boble;
@@ -413,7 +422,7 @@
   const CAM = { z: S.zstart, cx: 1250, cy: 1050, tz: null };
   /* V3.11: skub kameraet, så et punkt på skærmen (sx, sy) kommer lidt over midten (bruges af Ottos guide) */
   SOE.kigPaa = (sx, sy) => { CAM.tc = [CAM.cx + (sx - KG.LW / 2) / CAM.z, CAM.cy + (sy - KG.H * 0.42) / CAM.z]; };
-  const SO = { fling: null, spor: [], holder: false, knibAt: 0, faeld: {}, odder: null, said: {}, dirty: 0, sjov: [] };
+  const SO = { fling: null, spor: [], holder: false, knibAt: 0, odder: null, said: {}, dirty: 0, sjov: [] };
   KG.SOE_CAM = CAM; KG.SOE_G = SO;
   const zmin = () => Math.max(S.zmin, Math.min(KG.LW / S.W, KG.H / S.H) * 1.02);
   const clampCam = () => {
@@ -440,9 +449,7 @@
   /* pynt: træer i kanten af skoven og siv langs bredden, som ikke kan bruges */
   const PYNT = (() => { const r = KG.rng(17), o = [];
     for (let i = 0; i < 26; i++) { const x = 60 + i * 130 + r() * 60; if (x > 1500 && x < 2000) continue; o.push({ n: r() < 0.45 ? 'pine' : 'soe_trae', p: r() < 0.45 ? { seed: i } : { art: ['birk', 'el', 'boeg'][i % 3] }, x, y: 90 + r() * 60, k: 0.7 + r() * 0.25 }); }
-    for (let i = 0; i < 6; i++) o.push({ n: 'pine', p: { seed: 40 + i }, x: S.W - 140 - r() * 120, y: 200 + i * 160 + r() * 40, k: 0.8 + r() * 0.2 });
-    for (let i = 0; i < 5; i++) o.push({ n: 'pine', p: { seed: 60 + i }, x: 60 + r() * 80, y: 300 + i * 220, k: 0.8 + r() * 0.2 });
-    [[-2.75, 1.03], [-0.6, 1.04], [0.2, 1.03], [1.2, 1.03], [1.55, 1.04], [2.9, 1.02]].forEach((q, i) => { const p = iSoe(q[0], q[1]); o.push({ n: 'soe_siv', p: { klar: true }, x: p[0], y: p[1], k: 0.85, siv: 1 }); });
+    /* V3.14: pyntesivene er fjernet. De lignede dem, man kan samle (lærredet har selv malede siv) */
     return o; })();
   const STI = [[180, 1820], [420, 1560], [820, 1500], [1200, 1600], [1750, 1700], [2300, 1600], [2560, 1500], [2900, 1300], [3000, 1120]];
 
@@ -507,25 +514,24 @@
     drawGround(ctx, t);
     const put = (n, p, x, y, k, extra) => items.push(Object.assign({ n, p, x, y, k: k || 1 }, extra || {}));
     PYNT.forEach((q) => { if (q.siv && is) return; put(q.n, Object.assign({ snow }, q.p), q.x, q.y, q.n === 'pine' ? q.k * 1.6 : q.k); });
-    /* søskoven: fæld, plant, vokser */
-    KG.SOE_TRAER.forEach((T, i) => {
-      const v = SIM.traeView(st, i, now), f = SO.faeld[i];
-      if (f && KG.time - f.t0 < 0.9) { put('soe_trae', { art: T.art, snow }, T.x, T.y, 1, { rot: Math.min(1.4, (KG.time - f.t0) / 0.6) * 1.4 * f.dir }); return; }
-      put('soe_trae', { art: T.art, state: v.state === 'voksen' ? 'voksen' : v.state === 'stub' ? 'stub' : 'ung', snow }, T.x, T.y, 1, {
-        ui: (sx, sy) => {
-          const fn = () => tapTrae(i, sx, sy);
-          if (v.state === 'vokser') { ring(ctx, sx, sy - 160 * z, 26, v.frac); KG.Z(sx - 80 * z, sy - 220 * z, 160 * z, 240 * z, fn, 'trae' + i); }
-          else if (v.state === 'stub') { boble(ctx, sx, sy - 110 * z - 40, { name: 'icon', params: { kind: 'seed' } }, fn, 'trae' + i, false); KG.Z(sx - 60 * z, sy - 80 * z, 120 * z, 100 * z, fn, 'trae_stub' + i); }
-          else { KG.Z(sx - 70 * z, sy - 280 * z, 140 * z, 300 * z, fn, 'trae' + i); if (KG.time % 6 < 0.05) { /* intet */ } }
-          mark('trae' + i, sx, sy - 120 * z);
-        } });
-    });
+    /* V3.14 (Kaspers ønske 22/12): ét område til at fælde træer og ét ved brændeskuret til at flække brænde. Begge åbner et lille spil */
+    { const q = KG.SOE_PLADS.skovhugst, v = SIM.skovView(st, now); put('_sted', { fil: 'sted_skovhugst', b: 400, reserve: ['item', { kind: 'stamme' }] }, q[0], q[1], 1, { ui: (sx, sy) => {
+      const fn = () => { KG.sfx.tap(); KG.go('soe_skov'); };
+      ui.sign(ctx, sx, sy - 300 * z - 24, 'Fæld træer', Math.max(28, 38 * Math.min(1.2, z / 0.62)), { rope: false });
+      if (v.klar.length) { boble(ctx, sx + 200 * z + 60, sy - 130 * z - 40, { name: 'item', params: { kind: 'stamme' } }, fn, 'skov_klar', true, true); if (v.klar.length > 1) ui.badge(ctx, sx + 200 * z + 98, sy - 130 * z - 76, v.klar.length, 20); }
+      else paaVej(ctx, sx + 200 * z + 60, sy - 130 * z - 40, { name: 'item', params: { kind: 'stamme' } }, v.frac);
+      KG.Z(sx - 210 * z, sy - 350 * z - 40, 420 * z, 370 * z + 40, fn, 'skovhugst'); mark('skovhugst', sx, sy - 120 * z); } }); }
+    { const q = KG.SOE_PLADS.braendeplads, tur = SIM.braendeTur(st, now); put('_sted', { fil: 'sted_braendeplads', b: 360, reserve: ['item', { kind: 'braende' }] }, q[0], q[1], 1, { ui: (sx, sy) => {
+      const fn = () => { KG.sfx.tap(); KG.go('soe_braende'); };
+      ui.sign(ctx, sx, sy - 270 * z - 24, 'Flæk brænde', Math.max(28, 38 * Math.min(1.2, z / 0.62)), { rope: false });
+      if (tur.ok) boble(ctx, sx + 190 * z + 60, sy - 110 * z - 36, { name: 'item', params: { kind: 'vaadt_braende' } }, fn, 'braende_klar', true, true);
+      KG.Z(sx - 190 * z, sy - 320 * z - 40, 380 * z, 340 * z + 40, fn, 'braendeplads'); mark('braendeplads', sx, sy - 100 * z); } }); }
     /* siv og pil */
     KG.SOE_SIV.forEach((q, i) => { const v = SIM.sivView(st, i, now); if (is) return; put('soe_siv', { klar: v.klar }, q.x, q.y, 1.1, { ui: (sx, sy) => {
-      const fn = () => tapSiv(i, sx, sy); if (v.klar) boble(ctx, sx, sy - 190 * z - 30, { name: 'item', params: { kind: 'tagroer' } }, fn, 'siv' + i); else ring(ctx, sx, sy - 80 * z, 22, v.frac);
+      const fn = () => tapSiv(i, sx, sy); if (v.klar) boble(ctx, sx, sy - 190 * z - 30, { name: 'item', params: { kind: 'tagroer' } }, fn, 'siv' + i, true, true); else paaVej(ctx, sx, sy - 100 * z, { name: 'item', params: { kind: 'tagroer' } }, v.frac);
       KG.Z(sx - 110 * z, sy - 160 * z, 220 * z, 170 * z, fn, 'siv_omr' + i); mark('siv' + i, sx, sy - 90 * z); } }); });
     KG.SOE_PIL.forEach((q, i) => { const v = SIM.pilView(st, i, now); put('soe_pil', { klar: v.klar }, q.x, q.y, 1.1, { ui: (sx, sy) => {
-      const fn = () => tapPil(i, sx, sy); if (v.klar) boble(ctx, sx, sy - 230 * z - 30, { name: 'item', params: { kind: 'pil' } }, fn, 'pil' + i); else ring(ctx, sx, sy - 100 * z, 22, v.frac);
+      const fn = () => tapPil(i, sx, sy); if (v.klar) boble(ctx, sx, sy - 230 * z - 30, { name: 'item', params: { kind: 'pil' } }, fn, 'pil' + i, true, true); else paaVej(ctx, sx, sy - 120 * z, { name: 'item', params: { kind: 'pil' } }, v.frac);
       KG.Z(sx - 100 * z, sy - 200 * z, 200 * z, 210 * z, fn, 'pil_omr' + i); mark('pil' + i, sx, sy - 100 * z); } }); });
     /* husene */
     KG.SOE_BYG.forEach((id) => {
@@ -550,7 +556,7 @@
     for (let i = 0; i < SIM.antalNet(st, now); i++) { const v = SIM.netView(st, i, now); if (v.state === 'hjemme') continue; const p = NET_POS[i]; put('_boeje', { net: 1, v, i }, p[0], p[1], 1); }
     for (let i = 0; i < SIM.antalRuser(st, now); i++) { const v = SIM.ruseView(st, i, now); if (v.state === 'hjemme') continue; const p = RUSE_POS[i]; put('_boeje', { net: 0, v, i }, p[0], p[1], 1); }
     /* affald, der driver ind */
-    (st.soe.affaldNu || []).forEach((a, i) => { const p = iSoe(a.v * 6.28, 0.9); put('soe_affald', { k: a.k }, p[0], p[1] + Math.sin(t * 1.5 + i) * 4, 0.8, { ui: (sx, sy) => { KG.ZC(sx, sy - 10, 60, () => tapAffald(i, sx, sy), 'affald' + i); mark('affald' + i, sx, sy); } }); });
+    (st.soe.affaldNu || []).forEach((a, i) => { const p = iSoe(a.v * 6.28, 0.9); put('soe_affald', { k: a.k }, p[0], p[1] + Math.sin(t * 1.5 + i) * 4, 0.8, { ui: (sx, sy) => { boble(ctx, sx, sy - 90 * z - 40, { name: 'soe_affald', params: { k: a.k } }, () => tapAffald(i, sx, sy), 'affald_boble' + i, true, true); KG.ZC(sx, sy - 10, 60, () => tapAffald(i, sx, sy), 'affald' + i); mark('affald' + i, sx, sy); } }); });
     /* gæsterne: hejren ved broen, minken ved fangsten */
     if (g0) {
       let p = null;
@@ -568,6 +574,7 @@
     for (const it of items) {
       const p = W2S(it.x, it.y); if (p[0] < -500 || p[0] > KG.LW + 500 || p[1] < -200 || p[1] > KG.H + 600) continue;
       if (it.n === '_boeje') { boeje(ctx, t, it.p, p[0], p[1], z); continue; }
+      if (it.n === '_sted') { const b = it.p.b * z; if (!(KG.UI.bildAt && KG.UI.bildAt(ctx, it.p.fil, p[0], p[1] - b * 0.33, b))) KG.putFit(ctx, it.p.reserve[0], it.p.reserve[1], p[0], p[1] - 80 * z, 160 * z, 160 * z); uis.push([it.ui, p]); continue; }
       const sc = it.farm ? z * 1.4 : it.n === 'pine' ? z * it.k : z * it.k;
       if (it.rot) { KG.put(ctx, it.n, it.p, p[0], p[1], sc, { rot: it.rot }); }
       else KG.put(ctx, it.n, it.p, p[0], p[1], sc, it.alpha != null && it.alpha < 1 ? { alpha: it.alpha } : undefined);
@@ -587,12 +594,22 @@
   /* bøjen for et net (orange) eller flådet for en ruse (rødt) */
   function boeje(ctx, t, q, x, y, z) {
     const v = q.v, k = Math.max(0.7, z * 1.3), b = Math.sin(t * 2 + q.i) * 4 * k;
+    /* V3.14: malede bøjer fra ChatGPT. Den nederste del ligger under vandet, og bøjen vipper lidt */
+    const fil = q.net ? 'ting_boeje_net' : 'ting_boeje_ruse', e = KG.DYBDE && KG.DYBDE.har && KG.DYBDE.har(fil) && KG.UI.bild(fil) && KG.GRAFIK.filer[fil];
+    if (e) {
+      const hh = (q.net ? 118 : 96) * k, vl = q.net ? 0.74 : 0.7;      // højden og hvor vandlinjen går
+      ctx.save(); ctx.fillStyle = 'rgba(20,60,80,.28)'; ctx.beginPath(); ctx.ellipse(x, y + 5 * k, (q.net ? 40 : 24) * k, 10 * k, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.rect(x - 200 * k, y - 300 * k, 400 * k, 300 * k + 3 * k); ctx.ellipse(x, y + 3 * k, (q.net ? 30 : 17) * k, 7 * k, 0, 0, Math.PI); ctx.clip();
+      ctx.translate(x, y + b); ctx.rotate(Math.sin(t * 1.6 + q.i) * 0.07); KG.UI.bildAt(ctx, fil, 0, hh * (0.5 - vl), hh); ctx.restore();
+      ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y + 5 * k, ((q.net ? 40 : 25) + Math.sin(t * 2 + q.i) * 3) * k, 10 * k, 0, 0.15, Math.PI - 0.15); ctx.stroke(); ctx.restore();
+    } else {
     ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y + 6 * k, 28 * k, 9 * k, 0, 0, 7); ctx.stroke();
     ctx.fillStyle = q.net ? '#f08a30' : '#e04a2a'; ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y - 6 * k + b, 16 * k, 0, 7); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x, y - 20 * k + b); ctx.lineTo(x, y - 52 * k + b); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(x, y - 52 * k + b); ctx.lineTo(x + 22 * k, y - 45 * k + b); ctx.lineTo(x, y - 38 * k + b); ctx.fill(); ctx.stroke(); ctx.restore();
+    }
     const hvad = q.net ? 'net' : 'ruse', name = hvad + '_boeje' + q.i;
-    if (v.state === 'klar') boble(ctx, x, y - 110 * k, q.net ? { name: 'soe_fisk', params: { art: 'aborre' } } : { name: 'soe_dyr', params: { art: 'signalkrebs' } }, () => toem(hvad, q.i, x, y - 60), name);
-    else { ring(ctx, x, y - 80 * k, 20, v.frac); KG.ZC(x, y - 30, 60, () => KG.say((hvad === 'net' ? 'Nettet' : 'Rusen') + ' er ude. Der er ' + sigTid((v.left || 0) / 1000) + ' tilbage.'), name); }
+    if (v.state === 'klar') boble(ctx, x, y - 110 * k, q.net ? { name: 'soe_fisk', params: { art: 'aborre' } } : { name: 'soe_dyr', params: { art: 'signalkrebs' } }, () => toem(hvad, q.i, x, y - 60), name, true, true);
+    else { paaVej(ctx, x, y - (q.net ? 132 : 112) * k, q.net ? { name: 'soe_fisk', params: { art: 'aborre' } } : { name: 'soe_dyr', params: { art: 'signalkrebs' } }, v.frac); KG.ZC(x, y - 30, 60, () => KG.say((hvad === 'net' ? 'Nettet' : 'Rusen') + ' er ude. Der er ' + sigTid((v.left || 0) / 1000) + ' tilbage.'), name); }
     mark(name, x, y - 60);
   }
   /* knapperne og boblerne over et hus */
@@ -606,14 +623,14 @@
     if (!v.lvl) { boble(ctx, sx, by, { name: 'icon', params: { kind: 'hammer' } }, tap, 'hus_byg_' + id, SIM.afford(st, v.naeste.pris)); return; }
     if (B.type === 'hus') {
       const pv = SIM.prodView(st, id, now);
-      if (pv.state === 'faerdig') { const k = Object.keys(pv.ud)[0]; boble(ctx, sx, by, { name: 'item', params: { kind: k } }, () => hent(id, sx, sy - h / 2), 'hus_hent_' + id); }
-      else if (pv.state === 'laver') ring(ctx, sx, by, 24, pv.frac);
+      if (pv.state === 'faerdig') { const k = Object.keys(pv.ud)[0]; boble(ctx, sx, by, { name: 'item', params: { kind: k } }, () => hent(id, sx, sy - h / 2), 'hus_hent_' + id, true, true); }
+      else if (pv.state === 'laver') { const o = B.opskrift[(pv.laver && pv.laver.r) || pv.r || 0]; paaVej(ctx, sx, by, { name: 'item', params: { kind: Object.keys(pv.ud || o.ud)[0] } }, pv.frac); }
       else if (B.opskrift.some((o, r) => SIM.kanLave(st, id, r))) boble(ctx, sx, by, { name: 'icon', params: { kind: 'play' } }, tap, 'hus_start_' + id, false);
     } else if (id === 'baadhus') {
       let klar = 0, hjemme = 0;
       for (let i = 0; i < SIM.antalNet(st, now); i++) { const s0 = SIM.netView(st, i, now).state; if (s0 === 'klar') klar++; if (s0 === 'hjemme') hjemme++; }
       for (let i = 0; i < SIM.antalRuser(st, now); i++) { const w = SIM.ruseView(st, i, now); if (w.state === 'klar') klar++; if (w.state === 'hjemme' && !w.is) hjemme++; }
-      if (klar) boble(ctx, sx, by, { name: 'soe_fisk', params: { art: 'aborre' } }, tap, 'baad_klar');
+      if (klar) boble(ctx, sx, by, { name: 'soe_fisk', params: { art: 'aborre' } }, tap, 'baad_klar', true, true);
       else if (hjemme) boble(ctx, sx, by, { name: 'soe_baad', params: {} }, tap, 'baad_saet', false);
     } else if (id === 'fiskehandel') {
       const hv = SIM.handelView(st, now);
@@ -623,7 +640,7 @@
       if (SIM.soeBadKan(st, now)) boble(ctx, sx, by, { name: 'item', params: { kind: 'kloeverblad' } }, tap, 'bad');
     } else if (B.type === 'soenatur') {
       const nv = SIM.soeNaturView(st, id, now);
-      if (nv.klar) boble(ctx, sx, by, { name: 'item', params: { kind: 'kloeverblad' } }, tap, 'natur_' + id); else ring(ctx, sx, by, 20, nv.frac);
+      if (nv.klar) boble(ctx, sx, by, { name: 'item', params: { kind: 'kloeverblad' } }, tap, 'natur_' + id, true, true); else paaVej(ctx, sx, by, { name: 'item', params: { kind: 'kloeverblad' } }, nv.frac);
     }
   }
 
@@ -647,15 +664,6 @@
     }
   }
   function hent(id, x, y) { if (KG.G && KG.G.prodHent) { const r = KG.G.prodHent(id); if (r && r.ok) SND.fanget(); } }
-  function tapTrae(i, sx, sy) {
-    const st = KG.st, now = KG.now(), v = SIM.traeView(st, i, now), T = KG.SOE_TRAER[i], A = KG.SOE_TRAE_ART[T.art];
-    if (v.state === 'vokser') { KG.say(L.vokser + ' Der er ' + sigTid((v.left || 0) / 1000) + ' tilbage.'); return; }
-    if (v.state === 'stub') { const r = SIM.soePlant(st, i, now); if (r.ok) { KG.sfx.saa(); FX.pop(sx, sy - 40, '#c8f0a0'); KG.say(L.plant); KG.save(); } return; }
-    SND.oekse(); setTimeout(() => SND.oekse(), 180);
-    const r = SIM.soeFaeld(st, i, now); if (!r.ok) return;
-    SO.faeld[i] = { t0: KG.time, dir: sx > KG.LW / 2 ? -1 : 1 }; setTimeout(() => SND.vaelt(), 450);
-    sale(r.ud, sx, sy - 160); KG.say(A.navn + '. ' + L.faeld + ' ' + A.info); KG.save();
-  }
   function tapSiv(i, sx, sy) {
     const st = KG.st, now = KG.now(), v = SIM.sivView(st, i, now);
     if (!v.klar) { KG.say(L.sivVokser); return; }
@@ -670,7 +678,7 @@
   function jag(sx, sy) { const r = SIM.soeJag(KG.st, KG.now()); if (!r.ok) return; SND.fugl(); FX.pop(sx, sy - 60, '#fff'); KG.say(KG.SOE_GAEST[r.id].vaek); if (r.id === 'mink') KG.trigger('soe_mink'); KG.save(); }
   function tapOdder(sx, sy) { const r = SIM.soeOdder(KG.st, KG.now()); SND.plask(); blad(r.blade, sx, sy); KG.say(KG.SOE_GAEST.odder.hej); KG.trigger('soe_odder'); SO.odder = null; KG.save(); }
   function hjem() { KG.sfx.tap(); KG.say(L.hjem); KG.go('gaard', { area: 'gaarden' }); }
-  SO.tap = { hus: tapHus, trae: tapTrae, siv: tapSiv, pil: tapPil, toem, saet, jag, hjem };
+  SO.tap = { hus: tapHus, siv: tapSiv, pil: tapPil, toem, saet, jag, hjem };
 
   KG.screen('soe', {
     wide: true,
@@ -716,6 +724,7 @@
       /* til gården: stor knap med huset nederst til venstre */
       KG.pillBtn(ctx, 30, 930, 330, 100, 'Til gården', hjem, 'til_gaarden', { gold: true, size: 38, art: { name: 'icon', params: { kind: 'home' } } });
       KG.btn(ctx, LW - 550, 978, 66, 'lade', () => KG.open(LAG.lade()), 'laden', { gold: false });
+      KG.btn(ctx, LW - 850, 978, 66, 'blank', () => { KG.sfx.tap(); KG.go('soe_skov'); }, 'knap_skov', { gold: true }); if (!ikonB(ctx, 'skov_sav', LW - 850, 978, 104)) KG.putFit(ctx, 'item', { kind: 'stamme' }, LW - 850, 978, 80, 80);
       KG.btn(ctx, LW - 700, 978, 66, 'blank', () => { KG.sfx.tap(); KG.go('soe_braende'); }, 'knap_braende', { gold: true }); if (!ikonB(ctx, 'ikon_oekse', LW - 700, 978, 92)) KG.putFit(ctx, 'item', { kind: 'braende' }, LW - 700, 978, 80, 80);
       KG.btn(ctx, LW - 400, 978, 66, 'blank', () => { KG.sfx.tap(); KG.go('soe_fisk'); }, 'knap_fisk', { gold: true }); if (!ikonB(ctx, 'ikon_fiskestang', LW - 400, 978, 92)) KG.putFit(ctx, 'soe_fisk', { art: 'aborre' }, LW - 400, 978, 96, 60);
       KG.btn(ctx, LW - 244, 978, 66, 'blank', () => { KG.sfx.tap(); KG.go('soe_svamp'); }, 'knap_svamp', { gold: true }); if (!ikonB(ctx, 'ikon_svampekurv', LW - 244, 978, 92)) KG.putFit(ctx, 'soe_svamp', { art: 'kantarel' }, LW - 244, 978, 70, 80);

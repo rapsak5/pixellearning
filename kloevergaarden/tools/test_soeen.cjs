@@ -34,6 +34,10 @@ console.log('--- søskoven, siv og pil ---');
   check('en birk giver 2 stammer, 2 birkebark og 1 kvas', r.ok && s.lager.stamme === 2 && s.lager.birkebark === 2 && s.mat.kvas === 31);
   check('en stub kan ikke fældes igen', SIM.soeFaeld(s, 0, DEC).why === 'stub');
   check('plant et nyt træ i stubben', SIM.soePlant(s, 0, DEC).ok && SIM.traeView(s, 0, DEC + H).state === 'vokser' && SIM.traeView(s, 0, DEC + 2 * H).state === 'voksen');
+  { const g = gaard(DEC); SIM.soeAabn(g, DEC); const v0 = SIM.skovView(g, DEC), a = SIM.skovFaeld(g, v0.klar[0], DEC, true), v1 = SIM.skovView(g, DEC);
+    check('skovhugst: seks træer, et perfekt fældet træ giver en ekstra stamme, og et nyt plantes med det samme', v0.klar.length === 6 && a.ok && a.ud[0].n === 3 && g.lager.stamme === 3 && v1.klar.length === 5 && SIM.traeView(g, v0.klar[0], DEC).state === 'vokser' && SIM.skovView(g, DEC + 2 * H).klar.length === 6);
+    for (const i of v1.klar) SIM.skovFaeld(g, i, DEC, false);
+    check('skovhugst: er alle fældet, siger skoven, hvornår det næste er vokset', SIM.skovView(g, DEC).klar.length === 0 && SIM.skovView(g, DEC + H).left === H); }
   check('en bøg giver kun stammer', SIM.soeFaeld(s, 2, DEC).ok && s.lager.stamme === 4 && s.lager.birkebark === 2);
   check('siv giver 3 tagrør og gror igen på 45 min', SIM.soeSiv(s, 0, DEC).ok && s.lager.tagroer === 3 && !SIM.sivView(s, 0, DEC + 44 * 60e3).klar && SIM.sivView(s, 0, DEC + 45 * 60e3).klar);
   check('pil giver 3 pil og gror igen på 1 time', SIM.soePil(s, 0, DEC).ok && s.lager.pil === 3 && !SIM.pilView(s, 0, DEC + 59 * 60e3).klar && SIM.pilView(s, 0, DEC + H).klar);
@@ -174,7 +178,7 @@ console.log('--- gem, tekster og kort ---');
 {
   const s = gaard(DEC); SIM.soeAabn(s, DEC); SIM.soeFaeld(s, 1, DEC); s.soe.bog.aborre = { n: 2, max: 30 };
   const m = KG.STATE.migrate(JSON.parse(JSON.stringify(s)), DEC);
-  check('Søen og dens tilstand gemmes og hentes igen', m.omraader.soeen && m.soe.traer[1].stub === 1 && m.soe.bog.aborre.max === 30 && m.byg.baadhus);
+  check('Søen og dens tilstand gemmes og hentes igen', m.omraader.soeen && m.soe.traer[1].stub === 0 && SIM.traeView(m, 1, DEC).state === 'voksen' && m.soe.bog.aborre.max === 30 && m.byg.baadhus);
   const gl = JSON.parse(JSON.stringify(gaard(DEC))); delete gl.soe;
   check('et gammelt gem uden Søen får den', !!KG.STATE.migrate(gl, DEC).soe);
   const tekster = JSON.stringify([KG.SOE_LINES, KG.SOE_KORT, KG.SOE_VARER.map((k) => KG.CROPS[k]), KG.SOE_BYG.map((id) => KG.BYG[id]), KG.SOE_FISK, KG.SOE_SVAMPE, KG.SOE_GAEST, KG.SOE_SVAMP_REGEL, KG.SOE_TRAE_ART]);
@@ -228,7 +232,7 @@ const T = require('./testlib.cjs');
     L.check('Lås op koster 2.500 og går ned til søen', (await waitScr(page, 'soe')) && (await G(page, 'st.omraader.soeen && st.moenter === 27500')));
     await sleep(1200); await shot(page, 'soe_04_soeen');
     const zk = await G(page, 'k.zones()');
-    L.check('lærredet har fiskeplads, svampeskov, træer, siv, bådhus og Til gården', ['fiskeplads', 'svampeskov', 'trae0', 'siv_omr0', 'hus_baadhus', 'til_gaarden', 'laden'].every((z) => zk.includes(z)), zk.filter((z) => !/^(trae|siv|pil|hus_)/.test(z)).join(' '));
+    L.check('lærredet har fiskeplads, svampeskov, træer, siv, bådhus og Til gården', ['fiskeplads', 'svampeskov', 'skovhugst', 'braendeplads', 'siv_omr0', 'hus_baadhus', 'til_gaarden', 'laden'].every((z) => zk.includes(z)), zk.filter((z) => !/^(trae|siv|pil|hus_)/.test(z)).join(' '));
     /* træk og zoom */
     const c0 = await page.evaluate(() => Object.assign({}, window.KG.SOE_CAM));
     await L.swipe(page, 1200, 600, -500, -200, 12); await sleep(300);
@@ -236,13 +240,24 @@ const T = require('./testlib.cjs');
     L.check('én finger trækker lærredet', c1.cx > c0.cx + 100 && c1.cy > c0.cy + 30, `${Math.round(c0.cx)},${Math.round(c0.cy)} til ${Math.round(c1.cx)},${Math.round(c1.cy)}`);
     await tap(page, 'zoom_ind', 900);
     L.check('lupknappen zoomer ind', (await page.evaluate(() => window.KG.SOE_CAM.z)) > c1.z * 1.2);
-    await page.evaluate(() => window.KG.SOE_G.kig(560, 520, 1));
+    await page.evaluate(() => window.KG.SOE_G.kig(900, 560, 1));
     await sleep(500);
-    await tap(page, 'trae0', 900);
-    L.check('tryk på birken fælder den: stammer og birkebark i laden', await G(page, 'st.lager.stamme === 2 && st.lager.birkebark === 2 && st.soe.traer[0].stub === 1'));
+    /* V3.14: skovhugst er et lille spil: hug tre gange, sav i takt */
+    await tap(page, 'skovhugst', 600); await waitScr(page, 'soe_skov');
+    L.check('tryk på Fæld træer åbner skovhugsten', await waitLayer(page, 'skov_start'));
+    await tap(page, 'skov_start', 400);
+    const T = (e) => page.evaluate(e);
+    const hugT = async (ok) => { await page.evaluate((o) => { window.KG.SOE_T.test.sigt(o); window.KG.SOE_T.test.hug(); }, ok); await sleep(420); };
+    await hugT(false); L.check('et hug ved siden af tæller ikke', (await T(() => window.KG.SOE_T.hug)) === 0);
+    for (let i = 0; i < 3; i++) await hugT(true);
+    await sleep(1200); L.check('tre hug samme sted: saven kommer frem', (await T(() => window.KG.SOE_T.fase)) === 'sav');
+    { const lw = await T(() => window.KG.LW / 2), p0 = await L.toClient(page, lw, 640); await page.touchscreen.touchStart(p0.x, p0.y);
+      for (let i = 0; i < 900 && (await T(() => window.KG.SOE_T.fase)) === 'sav'; i++) { const k = await T(() => window.KG.SOE_T.test.kugle()), q = await L.toClient(page, lw + k, 640); await page.touchscreen.touchMove(q.x, q.y); await sleep(10); }
+      await page.touchscreen.touchEnd(); }
+    L.check('sav i takt med kuglen fælder træet', (await T(() => window.KG.SOE_T.fase)) === 'falder' && (await T(() => window.KG.SOE_T.takt / window.KG.SOE_T.ialt)) > 0.6);
+    L.check('birken er fældet: stammer og birkebark i laden, nyt træ plantet', (await waitLayer(page, 'skov_slut', 6000)) && await G(page, 'st.lager.stamme === 2 && st.lager.birkebark === 2 && st.soe.traer[0].stub === 0 && st.soe.traer[0].klarAt > k.now()'));
     await shot(page, 'soe_05_faeldet');
-    await tap(page, 'trae_stub0', 600);
-    L.check('tryk på stubben planter et nyt træ', await G(page, 'st.soe.traer[0].stub === 0 && st.soe.traer[0].klarAt > k.now()'));
+    await tap(page, 'skov_hjem', 600); await waitScr(page, 'soe'); await sleep(500);
     await page.evaluate(() => window.KG.SOE_G.kig(820, 700, 1)); await sleep(400);
     await tap(page, 'siv_omr0', 700);
     L.check('tryk på sivene giver tagrør', await G(page, 'st.lager.tagroer === 3'));
@@ -369,6 +384,15 @@ const T = require('./testlib.cjs');
       if (i === 0) await shot(page, 'soe_19_braende_hug');
     }
     perf = await b(() => window.KG.SOE_B.perfekte);
+    /* V3.14: en stor kævle skal rammes rigtigt tre gange i streg */
+    { const st = (ok) => page.evaluate((o) => { window.KG.SOE_B.test.sigt(o); window.KG.SOE_B.test.hug(); }, ok), sigt = async () => { for (let i = 0; i < 40 && (await b(() => window.KG.SOE_B.fase)) !== 'sigt'; i++) await sleep(60); };
+      await sigt(); await b(() => { const B = window.KG.SOE_B; B.cur.n = 3; B.cur.ramt = 0; B.t3 = B.idx; });
+      await st(true); await sleep(250); await sigt(); await st(true); await sleep(250);
+      L.check('stor kævle: to rigtige slag er ikke nok', await b(() => window.KG.SOE_B.idx === window.KG.SOE_B.t3 && window.KG.SOE_B.cur.ramt === 2));
+      await sigt(); await st(false); await sleep(300); L.check('stor kævle: ved siden af, og man starter forfra', await b(() => window.KG.SOE_B.cur.ramt === 0 && window.KG.SOE_B.fase === 'fast'));
+      await b(() => window.KG.SOE_B.test.hug()); await sleep(200);
+      for (let i = 0; i < 3; i++) { await sigt(); await st(true); await sleep(250); }
+      await sleep(600); L.check('stor kævle: tre rigtige i streg flækker den', await b(() => window.KG.SOE_B.idx === window.KG.SOE_B.t3 + 1)); await sigt(); }
     L.check('hug lige på revnen flækker kævlen, og lutter perfekte hug tæller', kv >= 3 && perf >= 3, kv + ' kævler, ' + perf + ' perfekte');
     await b(() => { window.KG.SOE_B.test.sigt(false); window.KG.SOE_B.test.hug(); }); await sleep(400);
     L.check('hug ved siden af: øksen sidder fast', (await b(() => window.KG.SOE_B.fase)) === 'fast');
@@ -377,7 +401,7 @@ const T = require('./testlib.cjs');
     L.check('tryk igen: øksen kommer ud', (await b(() => window.KG.SOE_B.fase)) === 'sigt');
     const vb0 = await G(page, 'st.lager.vaadt_braende || 0');
     await b(() => window.KG.SOE_B.test.slutTur()); await sleep(600);
-    L.check('egne stammer bliver til vådt brænde i laden (4 pr. stamme plus 1 pr. perfekt)', (await waitLayer(page, 'braende_slut')) && (await G(page, 'st.lager.vaadt_braende || 0')) === vb0 + 3 * 4 + perf && (await G(page, 'st.lager.stamme || 0')) === 0, (await G(page, 'st.lager.vaadt_braende || 0')) - vb0);
+    L.check('egne stammer bliver til vådt brænde i laden (4 pr. stamme plus 1 pr. perfekt)', (await waitLayer(page, 'braende_slut')) && (await G(page, 'st.lager.vaadt_braende || 0')) === vb0 + 3 * 4 + 1 + perf && (await G(page, 'st.lager.stamme || 0')) === 0, (await G(page, 'st.lager.vaadt_braende || 0')) - vb0);
     await shot(page, 'soe_21_braende_slut');
     await tap(page, 'braende_hjem'); await waitScr(page, 'soe');
 
