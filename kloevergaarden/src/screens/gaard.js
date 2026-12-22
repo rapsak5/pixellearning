@@ -1526,7 +1526,7 @@
       case 'kort': return { peg: () => ['kloever*'] };
       case 'lever': return { peg: () => ['lever_*', 'bestil'] };
       /* v0.35: de nye opgaver om husene, bærrene og gårdbutikken */
-      case 'byg': case 'lav': { const q = KG.BYG_PLADS[id]; return { omr: q ? q[0] : null, peg: () => ['byg_tap_' + id, 'prod_hent*', 'opskrift_*', 'byg_start'] }; }
+      case 'byg': case 'lav': { const q = KG.BYG_PLADS[id]; return { omr: q ? q[0] : null, fokus: id === 'spinderi' && q ? () => { setIso(q[0]); return ISO.iso(q[1], q[2]); } : undefined, peg: () => ['byg_tap_' + id, 'prod_hent*', 'opskrift_*', 'byg_start'] }; }
       case 'pluk_busk': return { omr: 'frugthaven', peg: () => ['buskpluk*', 'pluk*'] };
       case 'butik': return { omr: 'gaarden', peg: () => ['kasse_hent', 'byg_tap_gaardbutik'] };
       default: return null;

@@ -23,9 +23,11 @@
     ui.text(ctx, x + h * 1.15, y + h / 2 + 3 + (pressed ? 3 : 0), label, h * 0.36, { fill: COL.ink, weight: 700, anchor: 'left' });
     KG.Z(x - 8, y - 8, w + 16, h + 16, () => { KG.sfx.tap(); fn(); }, name);
   };
-  const spand = (ctx, x, y, r) => { ctx.save(); ctx.strokeStyle = '#3a2414'; ctx.lineWidth = r * 0.12; ctx.fillStyle = '#8ab0c8'; ctx.beginPath(); ctx.moveTo(x - r * 0.8, y - r * 0.5); ctx.lineTo(x + r * 0.8, y - r * 0.5); ctx.lineTo(x + r * 0.6, y + r * 0.8); ctx.lineTo(x - r * 0.6, y + r * 0.8); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(x, y - r * 0.5, r * 0.8, Math.PI, 0); ctx.stroke(); ctx.fillStyle = '#4a8ab0'; ctx.beginPath(); ctx.ellipse(x, y - r * 0.5, r * 0.75, r * 0.18, 0, 0, 7); ctx.fill(); ctx.restore(); };
-  const boelge = (ctx, x, y, r) => { ctx.save(); ctx.strokeStyle = '#2a6a9a'; ctx.lineWidth = r * 0.22; ctx.lineCap = 'round'; for (let i = 0; i < 2; i++) { ctx.beginPath(); for (let j = 0; j <= 16; j++) { const xx = x - r + j * r / 8, yy = y - r * 0.2 + i * r * 0.55 + Math.sin(j / 16 * Math.PI * 3) * r * 0.18; if (j) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); } ctx.stroke(); } ctx.fillStyle = '#2a6a9a'; ctx.beginPath(); ctx.moveTo(x + r * 0.2, y - r * 0.95); ctx.lineTo(x + r * 0.2, y - r * 0.45); ctx.lineTo(x - r * 0.2, y - r * 0.7); ctx.closePath(); ctx.fill(); ctx.restore(); };
-  const kurvIkon = (ctx, x, y, r) => { ctx.save(); ctx.strokeStyle = '#3a2414'; ctx.lineWidth = r * 0.1; ctx.fillStyle = '#c8a060'; ctx.beginPath(); ctx.moveTo(x - r, y - r * 0.2); ctx.lineTo(x + r, y - r * 0.2); ctx.lineTo(x + r * 0.75, y + r * 0.8); ctx.lineTo(x - r * 0.75, y + r * 0.8); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(x, y - r * 0.2, r * 0.8, Math.PI, 0); ctx.stroke(); for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(x - r * 0.9 + i * 0.05 * r, y + r * 0.1 + i * r * 0.22); ctx.lineTo(x + r * 0.9 - i * 0.05 * r, y + r * 0.1 + i * r * 0.22); ctx.stroke(); } ctx.restore(); };
+  /* V3.13: billederne fra ChatGPT, når de findes. Ellers tegningen i kode */
+  const billede = (ctx, fil, x, y, box) => !!(KG.DYBDE && KG.DYBDE.har && KG.DYBDE.har(fil) && KG.UI && KG.UI.bildAt && KG.UI.bildAt(ctx, fil, x, y, box));
+  const spand = (ctx, x, y, r) => { if (billede(ctx, 'ikon_spand', x, y, r * 2.5)) return; ctx.save(); ctx.strokeStyle = '#3a2414'; ctx.lineWidth = r * 0.12; ctx.fillStyle = '#8ab0c8'; ctx.beginPath(); ctx.moveTo(x - r * 0.8, y - r * 0.5); ctx.lineTo(x + r * 0.8, y - r * 0.5); ctx.lineTo(x + r * 0.6, y + r * 0.8); ctx.lineTo(x - r * 0.6, y + r * 0.8); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(x, y - r * 0.5, r * 0.8, Math.PI, 0); ctx.stroke(); ctx.fillStyle = '#4a8ab0'; ctx.beginPath(); ctx.ellipse(x, y - r * 0.5, r * 0.75, r * 0.18, 0, 0, 7); ctx.fill(); ctx.restore(); };
+  const boelge = (ctx, x, y, r) => { if (billede(ctx, 'ikon_saet_ud', x, y, r * 2.6)) return; ctx.save(); ctx.strokeStyle = '#2a6a9a'; ctx.lineWidth = r * 0.22; ctx.lineCap = 'round'; for (let i = 0; i < 2; i++) { ctx.beginPath(); for (let j = 0; j <= 16; j++) { const xx = x - r + j * r / 8, yy = y - r * 0.2 + i * r * 0.55 + Math.sin(j / 16 * Math.PI * 3) * r * 0.18; if (j) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); } ctx.stroke(); } ctx.fillStyle = '#2a6a9a'; ctx.beginPath(); ctx.moveTo(x + r * 0.2, y - r * 0.95); ctx.lineTo(x + r * 0.2, y - r * 0.45); ctx.lineTo(x - r * 0.2, y - r * 0.7); ctx.closePath(); ctx.fill(); ctx.restore(); };
+  const kurvIkon = (ctx, x, y, r) => { if (billede(ctx, 'ikon_svampekurv', x, y, r * 2.5)) return; ctx.save(); ctx.strokeStyle = '#3a2414'; ctx.lineWidth = r * 0.1; ctx.fillStyle = '#c8a060'; ctx.beginPath(); ctx.moveTo(x - r, y - r * 0.2); ctx.lineTo(x + r, y - r * 0.2); ctx.lineTo(x + r * 0.75, y + r * 0.8); ctx.lineTo(x - r * 0.75, y + r * 0.8); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(x, y - r * 0.2, r * 0.8, Math.PI, 0); ctx.stroke(); for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(x - r * 0.9 + i * 0.05 * r, y + r * 0.1 + i * r * 0.22); ctx.lineTo(x + r * 0.9 - i * 0.05 * r, y + r * 0.1 + i * r * 0.22); ctx.stroke(); } ctx.restore(); };
   const ladStaa = (ctx, x, y, r) => { ctx.save(); ctx.strokeStyle = '#c83a2a'; ctx.lineWidth = r * 0.24; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - r * 0.6, y - r * 0.6); ctx.lineTo(x + r * 0.6, y + r * 0.6); ctx.moveTo(x + r * 0.6, y - r * 0.6); ctx.lineTo(x - r * 0.6, y + r * 0.6); ctx.stroke(); ctx.restore(); };
   SOE.ikoner = { spand, boelge, kurvIkon, ladStaa };
 
@@ -141,15 +143,18 @@
     ui.text(ctx, KG.LW / 2, py + 76, Fd.navn + ', ' + f.cm + ' cm', 58, { fill: COL.ink, weight: 700 });
     KG.Z(px + 300, py + 30, pw - 600, 90, () => KG.say(Fd.navn + '. ' + f.cm + ' centimeter. ' + Fd.fakta), 'fisk_info');
     /* målebrættet: 0 til 100 cm */
-    const bx = px + 120, bw = pw - 240, by = py + 300, cm = (c) => bx + bw * c / 100;
-    ctx.save(); ctx.fillStyle = '#f0d8a8'; ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(bx - 20, by - 120, bw + 40, 180, 14); ctx.fill(); ctx.stroke();
+    const bx = px + 120, bw = pw - 240, by = py + 345, cm = (c) => bx + bw * c / 100;
+    ctx.save(); ctx.fillStyle = '#f0d8a8'; ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(bx - 20, by - 225, bw + 40, 285, 14); ctx.fill(); ctx.stroke();
     ctx.lineWidth = 2; for (let c = 0; c <= 100; c += 5) { ctx.beginPath(); ctx.moveTo(cm(c), by + 60); ctx.lineTo(cm(c), by + 60 - (c % 10 ? 14 : 26)); ctx.stroke(); if (c % 10 === 0) ui.text(ctx, cm(c), by + 82, String(c), 24, { fill: COL.ink, weight: 600 }); }
-    if (Fd.maal) { ctx.strokeStyle = '#d6453a'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(cm(Fd.maal), by - 120); ctx.lineTo(cm(Fd.maal), by + 60); ctx.stroke(); ui.text(ctx, cm(Fd.maal), by - 140, 'Mindst ' + Fd.maal + ' cm', 30, { fill: '#d6453a', weight: 700 }); }
+    if (Fd.maal) { ctx.strokeStyle = '#d6453a'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(cm(Fd.maal), by - 225); ctx.lineTo(cm(Fd.maal), by + 60); ctx.stroke(); }
     ctx.restore();
     /* fisken lagt på brættet: hovedet mod 0 */
-    const fl = bw * f.cm / 100, sp = KG.spriteSize('soe_fisk', { art: f.art }); if (sp) KG.put(ctx, 'soe_fisk', { art: f.art }, cm(0) + fl / 2, by - 30, fl / (sp.w * 0.82), { flip: true });
-    KG.lines(ctx, KG.LW / 2, py + 470, Fd.fakta, 30, pw - 260, { fill: COL.soft, weight: 600 });
-    if (fred) { KG.putFit(ctx, 'icon', { kind: 'kalender' }, px + pw - 150, py + 140, 80, 80); ui.text(ctx, px + pw - 150, py + 200, 'Fredet nu', 28, { fill: '#d6453a', weight: 700 }); }
+    /* V3.13: den synlige fisk er præcis så lang som målet og ligger over tallene, også de høje (brasen og karpe) */
+    const fl = bw * f.cm / 100, sp = KG.spriteSize('soe_fisk', { art: f.art, fyld: 1 });
+    if (sp) { const fh = fl * (sp.vh || sp.h) / (sp.vw || sp.w), sy = Math.min(1, 235 / fh); ctx.save(); ctx.translate(cm(0) + fl / 2, by + 28 - fh * sy / 2); ctx.scale(-1, sy); KG.putFit(ctx, 'soe_fisk', { art: f.art }, 0, 0, fl, fh); ctx.restore(); }
+    if (Fd.maal) ui.text(ctx, cm(Fd.maal) + 16, by - 196, 'Mindst ' + Fd.maal + ' cm', 30, { fill: '#d6453a', weight: 700, anchor: 'left', stroke: '#f0d8a8', sw: 8 });
+    KG.lines(ctx, KG.LW / 2, py + 500, Fd.fakta, 30, pw - 260, { fill: COL.soft, weight: 600 });
+    if (fred) { KG.putFit(ctx, 'icon', { kind: 'kalender' }, px + pw - 170, py + 175, 80, 80); ui.text(ctx, px + pw - 170, py + 235, 'Fredet nu', 28, { fill: '#d6453a', weight: 700 }); }
     if (F.fase === 'fanget') {
       storKnap(ctx, px + 140, py + ph - 180, 480, 120, 'Behold', spand, () => valg(true), 'behold', true);
       storKnap(ctx, px + pw - 620, py + ph - 180, 480, 120, 'Sæt ud', boelge, () => valg(false), 'saet_ud', true);

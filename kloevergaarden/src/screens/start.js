@@ -154,7 +154,8 @@
     const bog = { x: playB.x + r + 34 + sr, y: 906, r: sr };
     const figur = { x: bog.x + sr * 2 + 30, y: 906, r: sr };
     const lyd = { x: R0 - 56, y: 40 + 56, r: 56 };
-    return { LW, EL, ER, L0, R0, padL, padR, logo, rib, farmer, play: playB, bog, figur, lyd, ver: { x: R0, y: H - 30 }, bottom: H - 66 };
+    const backup = { x: lyd.x - 142, y: lyd.y, r: 56 };
+    return { LW, EL, ER, L0, R0, padL, padR, logo, rib, farmer, play: playB, bog, figur, lyd, backup, ver: { x: R0, y: H - 30 }, bottom: H - 66 };
   }
 
   /* ---------- baggrund og logo (deles med indlæsningen) ---------- */
@@ -261,9 +262,11 @@
       KG.btn(ctx, Lo.bog.x, Lo.bog.y, Lo.bog.r * pop, 'book', () => KG.open(KG.LAG.bog()), 'bog');
       if (st.figur) KG.btn(ctx, Lo.figur.x, Lo.figur.y, Lo.figur.r * pop, 'star', () => KG.go('design', { from: 'start' }), 'figur');
       KG.soundBtn(ctx, Lo.lyd.x, Lo.lyd.y, Lo.lyd.r);
+      /* V3.13: backup på forsiden, så gården kan hentes igen, når browseren er ryddet */
+      KG.BACKUP.knap(ctx, Lo.backup.x, Lo.backup.y, Lo.backup.r, 'ikon_backup', () => KG.open(KG.LAG.backup()), 'backup');
       ctx.restore();
       const cb = (c, n) => boxes.push({ n, x: c.x - c.r * 1.03, y: c.y - c.r * 1.03, w: c.r * 2.06, h: c.r * 2.06 });
-      cb(Lo.play, 'spil'); cb(Lo.bog, 'bog'); cb(Lo.lyd, 'lyd'); if (st.figur) cb(Lo.figur, 'figur');
+      cb(Lo.play, 'spil'); cb(Lo.bog, 'bog'); cb(Lo.lyd, 'lyd'); cb(Lo.backup, 'backup'); if (st.figur) cb(Lo.figur, 'figur');
       /* kortet til højre får pladsen fra knapperne og ud til kanten */
       const leftEdge = (st.figur ? Lo.figur.x + Lo.figur.r : Lo.bog.x + Lo.bog.r) + 40;
       const maxW = Lo.R0 - leftEdge;

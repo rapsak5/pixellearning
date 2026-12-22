@@ -6,6 +6,21 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.13 (22/12 2026): spinderiet flyttet, backup af gården og de sidste ikoner ved Søen
+
+Kaspers ønske 22/12: spinderiet skal længere ned, for man kan ikke købe køer. Og en backup i indstillingerne, så gården ikke går tabt, når man rydder browserdata.
+
+- **Spinderiet** (`KG.BYG_PLADS.spinderi`) står nu på (12, 13) nede på engen under fårene. Før (10.9, 5.2) lå husets trykzone oven på køernes plusknap. Opgavepilen flyver ned til huset (`fokus` i `vejFor`).
+- **Backup** (`src/screens/backup.js`, `KG.BACKUP`, `LAG.backup`, `LAG.backupHent`): knappen Backup i indstillingerne og øverst på forsiden (så man kan hente gården, når browseren er tom).
+  - **Send:** telefonens delemenu med filen (mail, sms, drev). Uden delemenu gemmes filen, og en mail åbnes med besked om at vedhæfte den.
+  - **Gem:** `backup-<gård>-<dato>.txt` i Overførsler.
+  - **Hent:** viser gården nu og gården i filen. Man holder knappen nede for at skifte. Den gamle gård ligger i `kloevergaarden_foer_backup`, og Fortryd hent giver den tilbage.
+  - Filen går gennem `KG.STATE.migrate` som et almindeligt gem. Forkerte, ødelagte og nyere filer afvises. Intet sendes til en server.
+- **Billeder:** `ikon_backup` (Gemini) og `ikon_backup_send`, `_gem`, `_hent` (ChatGPT) i `assets/grafik/ui/`.
+- **Søen:** nettet og ruserne i båden, spanden (Behold), bølgen (Sæt ud) og svampekurven bruger nu billederne fra V3.12. Kævler, kløvekølle, huggeblok og brændestak i brændespillet er stadig tegnet i kode.
+- **Målebrættet:** brættet er højere, og fisken er præcis så lang som målet. Før dækkede brasen og karpe tallene og teksten.
+- Test: `node tools/test_v313.cjs`. Backup har ingen oplæsning. Cache: alle scripts `?v=313`.
+
 ## V3.12 (20/12 2026): Søens billeder fra Gemini og ChatGPT
 
 Kaspers ønske 20/12 kl. 18.40: Søens billeder skal laves med ChatGPT og Gemini og bygges ind. Lavet af en planlagt kørsel med Claude i Chrome. Prompterne står i projektdokumentet `claude/kloevergaarden-soeen-billedprompt.md`.

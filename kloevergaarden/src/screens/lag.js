@@ -814,7 +814,7 @@
       name: 'indstillinger', tip: 0,
       enter() { KG.hush(); KG.save(); },
       draw(ctx, t) {
-        const s = KG.slideIn(L, t), pw = 1240, ph = 800, px = (KG.W - pw) / 2, py = 140 + (1 - s) * 60, inTut = tut();
+        const s = KG.slideIn(L, t), pw = 1440, ph = 800, px = (KG.W - pw) / 2, py = 140 + (1 - s) * 60, inTut = tut();
         KG.dim(ctx, 0.55 * s, () => KG.close(L)); ctx.globalAlpha = s;
         ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
         const tw = ui.measure(ctx, 'Indstillinger', 62, 700);
@@ -829,7 +829,7 @@
         items.forEach((it, i) => { const r = it[4] ? 96 : 74; KG.btn(ctx, x0 + i * gap, y, r, it[0], it[2], it[3], { gold: !!it[4] }); ui.text(ctx, x0 + i * gap, y + 135, it[1], 40, { fill: COL.ink, weight: 600 }); });
         /* skillelinje og nederste række */
         ctx.save(); ctx.strokeStyle = 'rgba(90,52,24,.18)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(px + 90, py + 470); ctx.lineTo(px + pw - 90, py + 470); ctx.stroke(); ctx.restore();
-        const kan = KG.fuld && KG.fuld.kan(), er = kan && KG.fuld.er(), y2 = py + 585, g2 = 330, x2 = KG.W / 2 - g2;
+        const kan = KG.fuld && KG.fuld.kan(), er = kan && KG.fuld.er(), y2 = py + 585, g2 = 330, x2 = KG.W / 2 - g2 * 1.5;   // V3.13: fire knapper, backup er den sidste
         KG.btn(ctx, x2, y2, 70, er ? 'fullscreen_exit' : 'fullscreen', () => {
           if (!kan) { L.tip = t + 5; KG.sfx.laast(); return; }
           KG.fuld.skift();
@@ -840,6 +840,8 @@
         ui.text(ctx, x2 + g2, y2 + 125, 'Genindlæs', 40, { fill: COL.ink, weight: 600 });
         KG.soundBtn(ctx, x2 + g2 * 2, y2, 70);
         ui.text(ctx, x2 + g2 * 2, y2 + 125, KG.st.mute ? 'Lyd fra' : 'Lyd til', 40, { fill: COL.ink, weight: 600 });
+        KG.BACKUP.knap(ctx, x2 + g2 * 3, y2, 70, 'ikon_backup', () => KG.open(LAG.backup()), 'backup');
+        ui.text(ctx, x2 + g2 * 3, y2 + 125, 'Backup', 40, { fill: COL.ink, weight: 600 });
         if (L.tip > t) ui.text(ctx, KG.W / 2, py + ph - 30, 'Fuld skærm virker ikke på iPhone. Læg spillet på hjemmeskærmen i stedet.', 32, { fill: COL.soft, weight: 600 });
         ctx.globalAlpha = 1;
       },

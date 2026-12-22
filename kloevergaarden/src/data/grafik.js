@@ -9,7 +9,7 @@
   'use strict';
   KG.GRAFIK = {
     base: 'assets/grafik/', ext: 'webp', skala: 0.625,
-    stat: {"missing": 6, "available": 524},
+    stat: {"missing": 6, "available": 528},
     filer: {
       stilark: {"b":0,"dir":"reference","w":1536,"h":1024,"opaque":1,"bb":[0,0,1536,1024],"s":"missing","ref":1},
       bygning_stuehus: {"b":1,"dir":"buildings","w":1024,"h":1024,"bb":[77,163,946,962],"s":"available"},
@@ -473,6 +473,10 @@
       ikon_fiskestang: {"b":312,"dir":"soeen","w":986,"h":1024,"s":"available","kilde":"chatgpt","bb":[7,7,979,1017]},
       ikon_hjerte: {"b":312,"dir":"soeen","w":957,"h":858,"s":"available","kilde":"chatgpt","bb":[8,8,949,850]},
       ikon_lad_staa: {"b":312,"dir":"soeen","w":1024,"h":814,"s":"available","kilde":"chatgpt","bb":[7,7,1017,807]},
+      ikon_backup: {"b":313,"dir":"ui","w":846,"h":845,"s":"available","kilde":"gemini","bb":[6,6,841,840]},
+      ikon_backup_gem: {"b":313,"dir":"ui","w":766,"h":896,"s":"available","kilde":"chatgpt","bb":[6,6,761,891]},
+      ikon_backup_hent: {"b":313,"dir":"ui","w":766,"h":912,"s":"available","kilde":"chatgpt","bb":[6,6,761,907]},
+      ikon_backup_send: {"b":313,"dir":"ui","w":807,"h":608,"s":"available","kilde":"chatgpt","bb":[6,6,802,603]},
       ikon_oekse: {"b":312,"dir":"soeen","w":786,"h":1024,"s":"available","kilde":"chatgpt","bb":[6,6,780,1018]},
       ikon_saet_ud: {"b":312,"dir":"soeen","w":932,"h":1024,"s":"available","kilde":"chatgpt","bb":[7,7,925,1017]},
       ikon_soeen: {"b":312,"dir":"soeen","w":1021,"h":1024,"s":"available","kilde":"chatgpt","bb":[7,7,1014,1017]},

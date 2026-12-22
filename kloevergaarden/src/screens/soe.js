@@ -336,6 +336,7 @@
   };
   /* nettet og rusen tegnet i kode */
   function drawNet(ctx, x, y, k) {
+    if (ikonB(ctx, 'ting_net', x, y, 150 * k)) return;   // V3.13: Geminis net
     ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 3;
     ctx.fillStyle = 'rgba(240,240,230,.6)'; ctx.beginPath(); ctx.moveTo(-70, -40); ctx.quadraticCurveTo(0, -60, 70, -40); ctx.lineTo(60, 50); ctx.quadraticCurveTo(0, 64, -60, 50); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.lineWidth = 1.5; for (let i = -5; i <= 5; i++) { ctx.beginPath(); ctx.moveTo(i * 12, -50); ctx.lineTo(i * 11, 55); ctx.stroke(); } for (let j = 0; j < 7; j++) { ctx.beginPath(); ctx.moveTo(-66, -36 + j * 13); ctx.lineTo(64, -36 + j * 13); ctx.stroke(); }
@@ -343,6 +344,7 @@
     ctx.restore();
   }
   function drawRuse(ctx, x, y, k) {
+    if (ikonB(ctx, 'ting_ruse', x, y, 150 * k)) return;   // V3.13: Geminis ruse
     ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 3; ctx.fillStyle = 'rgba(200,170,110,.55)';
     for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(-50 + i * 32, 0, 14, 40 - i * 7, 0, 0, 7); ctx.fill(); ctx.stroke(); }
     ctx.beginPath(); ctx.moveTo(-50, -40); ctx.lineTo(56, -19); ctx.moveTo(-50, 40); ctx.lineTo(56, 19); ctx.stroke();
