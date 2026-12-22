@@ -136,8 +136,8 @@
       { pris: { moenter: 5000, blade: 2 }, tid: 3 * H, hylder: 6, niveau: 17 },
       { pris: { moenter: 9000, blade: 4 }, tid: 6 * H, hylder: 8, niveau: 20 }
     ],
-    siger: 'Fiskehandleren. Stil varer fra søen på hylderne. Kunderne køber dem lidt efter lidt. Hent pengene i kassen.',
-    slidt: 'Den gamle fiskebod står tom, og taget er utæt. Istandsæt den, så kan du sælge fisk, krebs og røget fisk.'
+    siger: 'Fiskehandleren. Stil fisk, svampe og andre varer fra søen på hylderne. Kunderne køber dem lidt efter lidt. Hent pengene i kassen.',
+    slidt: 'Den gamle fiskebod står tom, og taget er utæt. Istandsæt den, så kan du sælge fisk, krebs, svampe og brænde.'
   };
   B.badebro = {
     id: 'badebro', navn: 'Badebro', bestemt: 'Badebroen', type: 'soeting', sted: 'soeen', niveau: 15,
@@ -171,8 +171,13 @@
   if (KG.NIVEAU && KG.NIVEAU[KG.SOE.niveau]) KG.NIVEAU[KG.SOE.niveau].omraade = 'soeen';
 
   /* ---------- fiskehandleren ---------- */
-  KG.SOE_HANDEL = ['fisk', 'oerred', 'krebs', 'braende', 'saltfisk', 'varmroeget', 'birkeroeget', 'koldroeget', 'fiskefrikadeller', 'fiskesuppe', 'krebs_kogte', 'svampe_toerrede', 'svampe_syltede'];
+  /* V3.15 (Kaspers ønske 22/12): friske svampe kan sælges, og brændet har fået sin egen bod ved siden af */
+  KG.SOE_HANDEL = ['fisk', 'oerred', 'krebs', 'svampe', 'saltfisk', 'varmroeget', 'birkeroeget', 'koldroeget', 'fiskefrikadeller', 'fiskesuppe', 'krebs_kogte', 'svampe_toerrede', 'svampe_syltede'];
   KG.SOE_HANDEL_R = { plads: 5, raaPlads: 10, start: 600, gange: 8, faktor: 1.5 };
+  /* V3.15: brændeboden, halvtaget ved siden af fiskeboden. Den følger med, når fiskeboden er sat i stand, og bliver større med den.
+     plads: hvor meget brænde der kan ligge til salg (fiskebodens trin 1, 2 og 3). tid: sekunder mellem hvert salg. Prisen er som på hylderne */
+  KG.SOE_BRAENDEBOD = { vare: 'braende', plads: [24, 36, 48], tid: 300, bundt: 4,
+    navn: 'Brænde til salg', siger: 'Brændeboden. Læg tørt brænde under halvtaget, så køber folk det til deres brændeovn.' };
 
   /* ---------- søskoven, sivene og pilen (lærredets koordinater) ---------- */
   KG.SOE_TRAER = [
@@ -188,7 +193,7 @@
   KG.SOE_PIL = [{ x: 2620, y: 380 }, { x: 2850, y: 520 }];
   /* husene og tingene på lærredet: [x, y] er foden */
   KG.SOE_PLADS = {
-    baadhus: [640, 960], braendeskur: [330, 820], roegeri: [2900, 860], koekken: [3080, 1080], fiskehandel: [1750, 1660],
+    baadhus: [640, 960], braendeskur: [330, 820], roegeri: [2900, 860], koekken: [3080, 1080], fiskehandel: [1750, 1660], braendebod: [2035, 1668],
     badebro: [2560, 1420], redekurv: [2060, 560], flagermus: [2330, 400], svampeskov: [1980, 190], skovhugst: [830, 430], braendeplads: [330, 1190], fiskeplads: [1110, 1350], gaarden: [190, 1760]
   };
 
@@ -314,6 +319,13 @@
     badVoksen: 'Bad kun sammen med en voksen.',
     natur: 'Den er færdig. Den giver et kløverblad en gang imellem.',
     kasse: 'Pengene fra fiskehandleren.',
+    bodKasse: 'Pengene for brændet.',
+    bodLagt: 'Brændet er til salg.',
+    bodFuld: 'Der er ikke plads til mere brænde.',
+    bodIngen: 'Du har ikke noget tørt brænde. Flæk brænde, og lad det tørre i brændeskuret.',
+    bodVaadt: 'Brændet er vådt endnu. Lad det tørre i brændeskuret først.',
+    bodTom: 'Kassen er tom. Læg brænde til salg.',
+    svampeSalg: 'Svampe står på hylden. De skal steges, før man spiser dem.',
     blade: 'Du får et kløverblad.'
   };
 

@@ -129,7 +129,7 @@ console.log('--- svampestien og brændespillet (V3.08) ---');
   check('når vindfælderne er brugt og laden har ingen stammer, er der ingen tur', !SIM.braendeTur(s, DEC).ok && SIM.braendeTur(s, DEC + 24 * H).ok);
   const r3 = SIM.braendeSlut(s, { egne: 5, vind: 9, perfekte: 9 }, DEC + 24 * H);
   check('man kan ikke snyde med flere kævler end turen har', r3.ud[0].n === 8 * 1 + 8 && r3.egne === 0 && r3.vind === 8);
-  check('det våde brænde tørrer i brændeskuret og kan så sælges hos fiskehandleren', KG.SOE_HANDEL.includes('braende') && JSON.stringify(KG.BYG.braendeskur).includes('vaadt_braende'));
+  check('det våde brænde tørrer i brændeskuret og kan så sælges i brændeboden', KG.SOE_BRAENDEBOD.vare === 'braende' && JSON.stringify(KG.BYG.braendeskur).includes('vaadt_braende'));
   check('nyt Vidste du-kort om tørt brænde med kilde', KG.SOE_KORT.some((c) => c.id === 'soe_braende' && c.kilde));
 }
 
@@ -153,10 +153,33 @@ console.log('--- husene og fiskehandleren ---');
   s.lager.krebs = 12;
   const st0 = SIM.handelStil(s, 0, 'krebs', 99, t);
   check('en hylde med råvarer tager 10', st0.ok && st0.n === 10 && s.lager.krebs === 2);
-  check('rå svampe kan ikke sælges hos fiskehandleren', !SIM.handelStil(s, 1, 'svampe', 2, t).ok);
+  s.lager.svampe = 3;
+  check('friske svampe kan sælges hos fiskehandleren (V3.15)', SIM.handelStil(s, 1, 'svampe', 10, t).n === 3 && !s.lager.svampe && SIM.handelPris('svampe', s) === 15);
+  SIM.handelTom(s, 1, t);
   const tid = SIM.handelTid('krebs') * 1000; SIM.handelTjek(s, t + tid * 3 + 10);
   check('kunderne køber ét ad gangen til halvanden gang prisen', s.soe.handel.kasse === 3 * SIM.handelPris('krebs', s) && SIM.handelPris('krebs', s) === 12);
   const m0 = s.moenter; check('kassen tømmes', SIM.handelKasse(s, t + tid * 3 + 10).ok && s.moenter === m0 + 36 && s.soe.handel.kasse === 0);
+}
+
+console.log('--- brændeboden (V3.15) ---');
+{
+  const s = gaard(DEC, 14); SIM.soeAabn(s, DEC); s.lager.braende = 30; s.lager.tagroer = 20;
+  check('boden er lukket, til fiskeboden er sat i stand', !SIM.bodView(s, DEC).aaben && SIM.bodLaeg(s, 4, DEC).why === 'laast' && s.lager.braende === 30);
+  SIM.bygStart(s, 'fiskehandel', DEC); const t = DEC + 2 * H; SIM.bygTjek(s, t);
+  check('boden følger med fiskeboden og har plads til 24', SIM.bodView(s, t).aaben && SIM.bodView(s, t).plads === 24);
+  check('Fyld op lægger det, der er plads til', SIM.bodLaeg(s, 99, t).n === 24 && s.lager.braende === 6 && SIM.bodLaeg(s, 4, t).why === 'fuld');
+  SIM.bodTjek(s, t + 3 * 300e3 + 5);
+  check('folk køber ét stykke hvert femte minut til halvanden gang prisen', s.soe.bod.n === 21 && s.soe.bod.kasse === 63);
+  const g = KG.STATE.migrate(JSON.parse(JSON.stringify(s)), t + 4e5 * 3);
+  check('boden er med i gemmet', g.soe.bod.kasse === s.soe.bod.kasse + 0 && g.soe.bod.n === 21);
+  const gl = JSON.parse(JSON.stringify(s)); delete gl.soe.bod; gl.soe.handel.hylder = [{ vare: 'braende', n: 2, next: t + 1000 }];
+  const g2 = KG.STATE.migrate(gl, t);
+  check('et gammelt gem uden bod virker, og brænde på en hylde bliver stadig solgt', SIM.bodView(g2, t).n === 0 && SIM.handelTjek(g2, t + 4 * H) === 2);
+  const m0 = s.moenter; check('pengene hentes i kassen', SIM.bodKasse(s, t + 3 * 300e3 + 5).moenter === 63 && s.moenter === m0 + 63);
+  check('man kan tage brændet hjem igen', SIM.bodTag(s, t + 3 * 300e3 + 5).n === 21 && s.lager.braende === 27 && !s.soe.bod.n);
+  delete s.lager.braende; s.lager.vaadt_braende = 8;
+  check('vådt brænde kan ikke sælges, det skal tørre først', SIM.bodLaeg(s, 4, t + H).why === 'vaadt' && s.lager.vaadt_braende === 8);
+  SIM.bodTjek(s, t + 90 * 864e5); check('en tom bod sælger intet', s.soe.bod.kasse === 0);
 }
 
 console.log('--- plager og gæster ---');
@@ -411,7 +434,22 @@ const T = require('./testlib.cjs');
     L.check('fiskehandleren åbner', await waitLayer(page, 'soe_handel'));
     await tap(page, 'hylde0', 600); await waitLayer(page, 'soe_vaelg'); await tap(page, 'vare_krebs', 600);
     L.check('krebs på hylden', await G(page, "st.soe.handel.hylder[0].vare === 'krebs' && st.soe.handel.hylder[0].n === 10"));
+    await page.evaluate(() => { const l = window.KG.st.lager; l.svampe = 6; window.KG.SOE_HANDEL.forEach((k) => { l[k] = l[k] || 3; }); });
+    await tap(page, 'hylde1', 600); await waitLayer(page, 'soe_vaelg'); await shot(page, 'soe_17b_vaelg');
+    L.check('alle 13 varer kan vælges', await page.evaluate(() => window.KG.SOE_HANDEL.every((k) => window.KG.zones().some((z) => z.name === 'vare_' + k))));
+    await tap(page, 'vare_svampe', 600);
+    L.check('svampe på hylden', await G(page, "st.soe.handel.hylder[1].vare === 'svampe' && st.soe.handel.hylder[1].n === 6"));
     await shot(page, 'soe_17_handel'); await tap(page, 'luk');
+    /* V3.15: brændeboden */
+    await page.evaluate(() => { const st = window.KG.st; st.lager.braende = 10; delete st.lager.vaadt_braende; window.KG.SOE_G.kig(1880, 1500, 1); }); await sleep(700); await shot(page, 'soe_22_bod');
+    await tap(page, 'braendebod', 600);
+    L.check('brændeboden åbner', await waitLayer(page, 'soe_bod'));
+    await tap(page, 'bod_laeg', 400); L.check('+4 lægger fire stykker', await G(page, 'st.soe.bod.n === 4 && st.lager.braende === 6'));
+    await tap(page, 'bod_fyld', 400); L.check('Fyld op lægger resten', await G(page, 'st.soe.bod.n === 10 && !st.lager.braende'));
+    await page.evaluate(() => { const b = window.KG.st.soe.bod; b.next -= 2 * 300e3; }); await sleep(1500); await shot(page, 'soe_23_bod_vindue');
+    L.check('kunderne har købt, og kassen kan tømmes', (await G(page, 'st.soe.bod.kasse')) > 0 && (await tap(page, 'bod_kasse', 400)) && (await G(page, 'st.soe.bod.kasse')) === 0);
+    await page.evaluate(() => { const st = window.KG.st; st.soe.bod.n = 0; st.lager.vaadt_braende = 8; st.byg.braendeskur.lvl = Math.max(1, st.byg.braendeskur.lvl); }); await sleep(300); await shot(page, 'soe_24_bod_toer');
+    await tap(page, 'bod_toer', 700); L.check('Tør dit brænde åbner brændeskuret', await waitLayer(page, 'byg')); await tap(page, 'luk');
 
     /* tilbage til gården */
     await tap(page, 'til_gaarden');

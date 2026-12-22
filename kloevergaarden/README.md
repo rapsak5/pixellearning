@@ -6,6 +6,16 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.15 (22/12 2026): brændebod ved fiskeboden og svampe på hylderne
+
+Kaspers ønske 22/12 kl. 18.12: ved siden af fiskeboden skal der ligge et halvtag med brænde, så man kan se, at brændet kan købes dér. Og svampe, man har samlet, skal kunne sælges i fiskeboden.
+
+- **Brændeboden** (`KG.SOE_BRAENDEBOD`, `KG.SOE_PLADS.braendebod`, `LAG.soeBod`): kommer af sig selv, når fiskeboden er sat i stand. Plads til 24, 36 eller 48 stykker (følger fiskebodens trin). Folk køber ét stykke hvert femte minut til halvanden gang ladens pris, også mens man er væk. Egen kasse. Reglerne: `SIM.bodView`, `bodLaeg`, `bodTag`, `bodKasse`, og `st.soe.bod` i gemmet.
+- **Kun tørt brænde.** Har man kun vådt brænde, fører knappen Tør dit brænde til brændeskuret. Har man intet, fører den til Flæk brænde.
+- **Hylderne:** svampe kan stilles op (15 mønter, 10 på en hylde). Brænde er flyttet fra hylderne til boden. Brænde, der allerede stod på en hylde i et gammelt gem, bliver solgt som før.
+- **Billedet** `hus_braendebod` er sat sammen af Geminis brændeskur (spejlet) og brændestak.
+- De nye replikker har ingen lydfil. Cache: alle scripts `?v=315`.
+
 ## V3.14 (22/12 2026): skovhugst og brændeplads som små spil, bøjer, hvidt væk og luft på gården
 
 Kaspers ønske 22/12 kl. 16.25 ud fra tre skærmbilleder fra sin telefon.

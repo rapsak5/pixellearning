@@ -452,6 +452,7 @@
       hus_baadhus_ruin: {"b":314,"dir":"soeen","w":835,"h":738,"s":"available","kilde":"gemini","bb":[8,8,827,730]},
       hus_badebro: {"b":314,"dir":"soeen","w":892,"h":661,"s":"available","kilde":"gemini","bb":[8,8,884,653]},
       hus_braendeskur: {"b":314,"dir":"soeen","w":823,"h":760,"s":"available","kilde":"gemini","bb":[8,8,815,752]},
+      hus_braendebod: {"b":315,"dir":"soeen","w":515,"h":477,"s":"available","kilde":"gemini","bb":[4,4,511,473]},
       hus_fiskehandel: {"b":314,"dir":"soeen","w":773,"h":727,"s":"available","kilde":"gemini","bb":[8,8,765,719]},
       hus_fiskehandel_ruin: {"b":314,"dir":"soeen","w":790,"h":727,"s":"available","kilde":"gemini","bb":[8,8,782,719]},
       hus_koekken: {"b":312,"dir":"soeen","w":795,"h":795,"s":"available","kilde":"gemini","bb":[8,8,787,787]},

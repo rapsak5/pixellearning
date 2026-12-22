@@ -30,7 +30,8 @@
     dyr: { say: 'Her ser du dine dyr. Giv dem mad, og saml det, de giver.', peg: ['sulten', 'klar'] },
     soe_hus: { say: 'Vælg en vare, og tryk Start. Når den er færdig, henter du den her.', peg: ['prod_start*', 'hus_hent_*', 'byg_start'] },
     soe_baad: { say: 'Sæt net og ruser ud i søen. Når de er klar, tømmer du dem her.', peg: ['*_toem', '*_saet'] },
-    soe_handel: { say: 'Sæt fisk og andre varer fra søen på hylderne. Kunderne køber dem, og du henter pengene i kassen.', peg: ['hylde_tom', 'handel_kasse'] }
+    soe_handel: { say: 'Sæt fisk, svampe og andre varer fra søen på hylderne. Kunderne køber dem, og du henter pengene i kassen.', peg: ['hylde_tom', 'handel_kasse'] },
+    soe_bod: { say: 'Læg tørt brænde til salg her. Folk køber det lidt efter lidt, og du henter pengene i kassen.', peg: ['bod_fyld', 'bod_kasse'] }
   };
   MH.FLERE = 'Der er flere. Tryk på pilen.';
   MH.LINES = Object.values(MH.TXT).map((x) => x.say).concat([MH.FLERE]);

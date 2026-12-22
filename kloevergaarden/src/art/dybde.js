@@ -82,7 +82,7 @@
   /* V3.10 (Kaspers ønske 20/12): Søens tegninger skiftes til billeder fra Gemini og ChatGPT.
      Første fil, der findes, bruges. Findes ingen, tegnes Claudes tegning fra art/soeen.js (ingen pladsholder).
      Filnavnene står i projektets claude/kloevergaarden-soeen-billedprompt.md */
-  var SOE_HUS = { baadhus: 'hus_baadhus', roegeri: 'hus_roegeri', fiskehandel: 'hus_fiskehandel', braendeskur: 'hus_braendeskur', koekken: 'hus_koekken',
+  var SOE_HUS = { baadhus: 'hus_baadhus', roegeri: 'hus_roegeri', fiskehandel: 'hus_fiskehandel', braendeskur: 'hus_braendeskur', braendebod: 'hus_braendebod', koekken: 'hus_koekken',
     badebro: 'hus_badebro', redekurv: 'ting_redekurv', flagermus: 'ting_flagermuskasse' };
   var SOE_RUIN = { baadhus: 1, roegeri: 1, fiskehandel: 1 };
   var SOE_SKOV = { birk: 'trae_skov_3', el: 'trae_skov_2', boeg: 'trae_skov_1' };   // indtil Geminis birk, el og bøg findes
@@ -102,7 +102,7 @@
     }
     return null;
   }
-  var SOE_BYG = { braendeskur: 1, baadhus: 1, roegeri: 1, koekken: 1, fiskehandel: 1, badebro: 1, redekurv: 1, flagermus: 1 };
+  var SOE_BYG = { braendeskur: 1, braendebod: 1, baadhus: 1, roegeri: 1, koekken: 1, fiskehandel: 1, badebro: 1, redekurv: 1, flagermus: 1 };
   function soeVaelg(name, p) {
     if (!(/^soe_/.test(name) || (name === 'item' && KG.SOE_VARER && KG.SOE_VARER.indexOf(p.kind) >= 0) || (name === 'bygning' && SOE_BYG[p.kind]))) return undefined;
     var l = soeFiler(name, p); if (!l) return null;

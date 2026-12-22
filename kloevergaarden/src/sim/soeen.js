@@ -8,6 +8,7 @@
      siv: [klarAt], pil: [klarAt]      sivbælterne og pilebuskene
      net: [{ klarAt }], ruser: [...]   klarAt 0 = i bådhuset. Ellers ude i søen til klarAt
      handel: { hylder: [{ vare, n, next }], kasse, solgt }
+     bod: { n, next, kasse, solgt }     brændeboden ved fiskeboden (V3.15)
      natur: { id: blad }               tidspunktet for næste kløverblad fra redekurven og flagermuskassen
      kurv: 0 eller 1                    svampekurvens størrelse
      bog: { art: { n, max } }           fiskebogen og svampebogen
@@ -32,7 +33,7 @@
       traer: KG.SOE_TRAER.map(function () { return { stub: 0, klarAt: 0 }; }),
       siv: KG.SOE_SIV.map(function () { return 0; }), pil: KG.SOE_PIL.map(function () { return 0; }),
       net: [{ klarAt: 0 }, { klarAt: 0 }, { klarAt: 0 }], ruser: [0, 1, 2, 3, 4, 5].map(function () { return { klarAt: 0 }; }),
-      handel: { hylder: [], kasse: 0, solgt: 0 }, natur: {}, kurv: 0, bog: {}, dag: { d: '', blade: 0, bad: 0, odder: 0 },
+      handel: { hylder: [], kasse: 0, solgt: 0 }, bod: { n: 0, next: 0, kasse: 0, solgt: 0 }, natur: {}, kurv: 0, bog: {}, dag: { d: '', blade: 0, bad: 0, odder: 0 },
       affald: 0, besoeg: 0, seed: 7919, gaest: null, set: {}
     };
   }
@@ -58,6 +59,7 @@
         s.soe.traer.forEach(function (q) { q.klarAt = q.stub ? 0 : num(q.klarAt); q.stub = 0;   /* V3.14: stubbene er væk, træet står der igen */ });
         s.soe.siv = s.soe.siv.map(num); s.soe.pil = s.soe.pil.map(num);
         s.soe.net.forEach(function (q) { q.klarAt = num(q.klarAt); }); s.soe.ruser.forEach(function (q) { q.klarAt = num(q.klarAt); });
+        { var bo = s.soe.bod; bo.n = Math.min(48, Math.floor(num(bo.n))); bo.next = num(bo.next); bo.kasse = Math.floor(num(bo.kasse)); bo.solgt = Math.floor(num(bo.solgt)); if (bo.n && !bo.next) bo.next = now + KG.SOE_BRAENDEBOD.tid * 1000; }
         s.soe.gaest = null;
       }
       if (o && o.omraader && o.omraader.soeen) s.omraader.soeen = true;
@@ -365,6 +367,43 @@
     SIM.handelTjek(st, now);
     var H0 = st.soe.handel, m = H0.kasse; if (!m) return { ok: false, why: 'tom' };
     st.moenter += m; st.stat.tjent += m; H0.kasse = 0; tael(st, 'soe_kasse');
+    return { ok: true, moenter: m, xp: KG.XP.hent || 6, nyt: xp(st, KG.XP.hent || 6) };
+  };
+
+  /* ---------- brændeboden ved siden af fiskeboden (V3.15) ----------
+     Kun tørt brænde. Folk køber ét stykke ad gangen, også mens man er væk */
+  var BB = KG.SOE_BRAENDEBOD;
+  SIM.bodPlads = function (st, now) { var L = SIM.bygLvl(st, 'fiskehandel', now); return L ? BB.plads[Math.min(L, BB.plads.length) - 1] : 0; };
+  SIM.bodTjek = function (st, now) {
+    var b = SIM.soeSikr(st, now).bod, solgt = 0;
+    while (b.n > 0 && b.next && now >= b.next) { b.n--; b.solgt++; solgt++; b.kasse += SIM.handelPris(BB.vare, st); b.next += BB.tid * 1000; }
+    if (b.n <= 0) { b.n = 0; b.next = 0; }
+    return solgt;
+  };
+  SIM.bodView = function (st, now) {
+    SIM.bodTjek(st, now);
+    var b = st.soe.bod, plads = SIM.bodPlads(st, now), left = b.n ? Math.max(0, b.next - now) : 0, har = SIM.har(st, BB.vare);
+    return { aaben: plads > 0, n: b.n, plads: plads, kasse: b.kasse, left: left, frac: b.n ? Math.max(0, Math.min(1, 1 - left / (BB.tid * 1000))) : 0, har: har, vaadt: SIM.har(st, 'vaadt_braende'), kan: Math.max(0, Math.min(har, plads - b.n)), pris: SIM.handelPris(BB.vare, st) };
+  };
+  SIM.bodLaeg = function (st, n, now) {
+    var v = SIM.bodView(st, now), b = st.soe.bod;
+    if (!v.aaben) return { ok: false, why: 'laast' };
+    if (!v.har) return { ok: false, why: v.vaadt ? 'vaadt' : 'ingen' };
+    n = Math.min(Math.floor(n), v.kan); if (!(n > 0)) return { ok: false, why: 'fuld' };
+    st.lager[BB.vare] -= n; if (st.lager[BB.vare] <= 0) delete st.lager[BB.vare];
+    if (!b.n) b.next = now + BB.tid * 1000;
+    b.n += n; tael(st, 'soe_bod_lagt', n);
+    return { ok: true, n: n };
+  };
+  SIM.bodTag = function (st, now) {
+    SIM.bodTjek(st, now);
+    var b = st.soe.bod, n = b.n; if (!n) return { ok: false };
+    st.lager[BB.vare] = (st.lager[BB.vare] || 0) + n; b.n = 0; b.next = 0; return { ok: true, n: n };
+  };
+  SIM.bodKasse = function (st, now) {
+    SIM.bodTjek(st, now);
+    var b = st.soe.bod, m = b.kasse; if (!m) return { ok: false, why: 'tom' };
+    st.moenter += m; st.stat.tjent += m; b.kasse = 0; tael(st, 'soe_kasse');
     return { ok: true, moenter: m, xp: KG.XP.hent || 6, nyt: xp(st, KG.XP.hent || 6) };
   };
 

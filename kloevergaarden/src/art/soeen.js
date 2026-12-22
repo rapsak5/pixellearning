@@ -193,7 +193,7 @@
       if (ruin) b += P('M60,160 L80,180 M70,200 L90,190', 'none', 3);
       return svg(340, 270, 170, 262, b);
     }
-    if (id === 'braendeskur') {
+    if (id === 'braendeskur' || id === 'braendebod') {   // V3.15: braendebod er halvtaget ved fiskeboden
       b += skygge(140, 222, 130, 14);
       b += Rr(30, 90, 12, 130, 0, '#6a4a2a') + Rr(240, 90, 12, 130, 0, '#6a4a2a');
       b += P('M16,96 L140,52 L266,96 L256,104 L140,64 L26,104 Z', '#8a5a34');
@@ -297,7 +297,7 @@
   }
 
   /* ---------- KG.ART.sprite ---------- */
-  var HUS = { braendeskur: 1, baadhus: 1, roegeri: 1, koekken: 1, fiskehandel: 1, badebro: 1, redekurv: 1, flagermus: 1 };
+  var HUS = { braendeskur: 1, braendebod: 1, baadhus: 1, roegeri: 1, koekken: 1, fiskehandel: 1, badebro: 1, redekurv: 1, flagermus: 1 };
   var cache = {};
   var sprite0 = KG.ART.sprite;
   KG.ART.sprite = function (name, params) {

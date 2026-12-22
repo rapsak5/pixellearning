@@ -11,6 +11,7 @@
      LAG.soeByg        byg eller renovér et af Søens huse (viser også tagrør, pil og stammer i prisen)
      LAG.soeBaad       båden: net og ruser
      LAG.soeHandel     fiskehandleren (som gårdbutikken)
+     LAG.soeBod        brændeboden ved siden af fiskeboden (V3.15)
      LAG.soeFangst     det, der var i nettet eller rusen
    Minispillene ligger i screens/soe_spil.js.
    ============================================================ */
@@ -372,12 +373,12 @@
         KG.btn(ctx, px + pw - 30, py + 30, 46, 'close', () => KG.close(Lv), 'luk');
         ui.text(ctx, KG.W / 2, py + 76, 'Vælg en vare', 56, { fill: COL.ink, weight: 700 });
         if (!varer.length) KG.lines(ctx, KG.W / 2, py + 360, 'Du har ingen varer fra søen i laden endnu. Fisk, sæt net og ruser, eller lav noget i røgeriet.', 40, pw - 200, { fill: COL.soft, weight: 600 });
-        varer.slice(0, 12).forEach((k, j) => {
-          const cw = 220, x = px + 70 + (j % 6) * (cw + 15), y = py + 140 + Math.floor(j / 6) * 290;
+        varer.slice(0, 14).forEach((k, j) => {
+          const kol = varer.length > 12 ? 7 : 6, cw = kol === 7 ? 184 : 220, x = px + 70 + (j % kol) * (cw + (kol === 7 ? 12 : 15)), y = py + 140 + Math.floor(j / kol) * 290;   // V3.15: 13 varer med svampene
           ui.card(ctx, x, y, cw, 270, {}); KG.putFit(ctx, 'item', { kind: k }, x + cw / 2, y + 90, 130, 130);
           ui.text(ctx, x + cw / 2, y + 186, KG.CROPS[k].navn, 28, { fill: COL.ink, weight: 700, fit: cw - 16 });
           ui.text(ctx, x + cw / 2, y + 230, SIM.har(st, k) + ' stk.', 28, { fill: COL.soft, weight: 600 });
-          KG.Z(x, y, cw, 270, () => { const r = SIM.handelStil(st, i, k, SIM.handelPlads(k), KG.now()); if (!r.ok) { KG.sfx.laast(); return; } KG.sfx.koeb(); KG.say(KG.CROPS[k].navn + ' står på hylden.'); KG.save(); KG.close(Lv); }, 'vare_' + k);
+          KG.Z(x, y, cw, 270, () => { const r = SIM.handelStil(st, i, k, SIM.handelPlads(k), KG.now()); if (!r.ok) { KG.sfx.laast(); return; } KG.sfx.koeb(); KG.say(k === 'svampe' ? L.svampeSalg : KG.CROPS[k].navn + ' står på hylden.'); KG.save(); KG.close(Lv); }, 'vare_' + k);
         });
         ctx.globalAlpha = 1;
       },
@@ -416,6 +417,47 @@
       key(k) { if (k === 'Escape') KG.close(Lh); }
     };
     return Lh;
+  };
+
+  /* ---------- brændeboden (V3.15, Kaspers ønske 22/12) ---------- */
+  const bodHent = (x, y) => { const st = KG.st, r = SIM.bodKasse(st, KG.now()); if (!r.ok) { KG.sfx.laast(); KG.say(L.bodTom); return; } KG.sfx.moent(); FX.fly('coin', x, y, 8, r.moenter); KG.say(L.bodKasse); KG.save(); };
+  LAG.soeBod = () => {
+    const BB = KG.SOE_BRAENDEBOD;
+    const Lo = {
+      name: 'soe_bod',
+      enter() { KG.intro('soe_bod', BB.siger, 'Brændeboden'); },
+      draw(ctx, t) {
+        const st = KG.st, now = KG.now(), s = KG.slideIn(Lo, t), v = SIM.bodView(st, now), pw = 1400, ph = 800, px = (KG.W - pw) / 2, py = 130 + (1 - s) * 60;
+        KG.dim(ctx, 0.45 * s, () => KG.close(Lo)); ctx.globalAlpha = s;
+        ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
+        KG.btn(ctx, px + pw - 30, py + 30, 46, 'close', () => KG.close(Lo), 'luk');
+        ui.text(ctx, KG.W / 2 + 60, py + 82, BB.navn, 58, { fill: COL.ink, weight: 700 });
+        ui.pill(ctx, px + 60, py + 40, 320, 90, { gold: v.kasse > 0 }); KG.putFit(ctx, 'item', { kind: 'coin' }, px + 110, py + 85, 60, 60);
+        ui.text(ctx, px + 150, py + 87, KG.fmt(v.kasse), 40, { fill: COL.ink, weight: 700, anchor: 'left' });
+        KG.Z(px + 60, py + 40, 320, 90, () => bodHent(px + 110, py + 85), 'bod_kasse');
+        KG.putFit(ctx, 'soe_hus', { id: 'braendebod' }, px + 330, py + 400, 480, 430);
+        KG.Z(px + 90, py + 180, 480, 440, () => KG.say(BB.siger), 'bod_info');
+        /* hvor meget der ligger til salg, og hvad det koster */
+        const x0 = px + 660, w0 = pw - 740;
+        KG.putFit(ctx, 'item', { kind: BB.vare }, x0 + 60, py + 230, 120, 120);
+        ui.text(ctx, x0 + 140, py + 232, v.n + ' / ' + v.plads, 64, { fill: COL.ink, weight: 700, anchor: 'left' });
+        KG.putFit(ctx, 'item', { kind: 'coin' }, x0 + w0 - 130, py + 230, 60, 60); ui.text(ctx, x0 + w0 - 90, py + 232, String(v.pris), 46, { fill: COL.ink, weight: 700, anchor: 'left' });
+        bar(ctx, x0, py + 310, w0, 34, v.n / v.plads);
+        if (v.n) { ui.text(ctx, x0, py + 385, 'Næste kunde om ' + SIM.clock(v.left), 32, { fill: COL.soft, weight: 600, anchor: 'left' });
+          KG.pillBtn(ctx, x0 + w0 - 250, py + 420, 250, 80, 'Tag hjem', () => { const r = SIM.bodTag(st, KG.now()); if (r.ok) { KG.sfx.tap(); KG.save(); } }, 'bod_tag', { gold: false, size: 32 }); }
+        ui.text(ctx, x0, py + 460, 'I laden: ' + v.har, 36, { fill: COL.ink, weight: 700, anchor: 'left' });
+        const laeg = (n) => { const r = SIM.bodLaeg(st, n, KG.now()); if (!r.ok) { KG.sfx.laast(); KG.say(r.why === 'fuld' ? L.bodFuld : r.why === 'vaadt' ? L.bodVaadt : L.bodIngen); return; } SND.oekse(); FX.pop(px + 330, py + 480, '#ffe27a'); FX.text(px + 330, py + 380, '+' + r.n, { icon: BB.vare, size: 44 }); KG.say(L.bodLagt); KG.save(); };
+        const by = py + ph - 190;
+        if (v.har || v.n >= v.plads) {
+          KG.pillBtn(ctx, x0, by, 230, 110, '+' + BB.bundt, () => laeg(BB.bundt), 'bod_laeg', { gold: v.kan > 0, disabled: !v.kan, size: 50 });
+          KG.pillBtn(ctx, x0 + 260, by, w0 - 260, 110, 'Fyld op', () => laeg(v.plads), 'bod_fyld', { gold: v.kan > 0, disabled: !v.kan, size: 50, art: { name: 'item', params: { kind: BB.vare } } });
+        } else if (v.vaadt && SIM.bygLvl(st, 'braendeskur', now)) KG.pillBtn(ctx, x0, by, w0, 110, 'Tør dit brænde', () => { KG.close(Lo); KG.say(L.bodVaadt); KG.open(LAG.byg('braendeskur')); }, 'bod_toer', { gold: true, size: 46, art: { name: 'item', params: { kind: 'vaadt_braende' } } });
+        else KG.pillBtn(ctx, x0, by, w0, 110, 'Flæk brænde', () => { KG.close(Lo); KG.go('soe_braende'); }, 'bod_flaek', { gold: true, size: 46, art: { name: 'item', params: { kind: 'stamme' } } });
+        ctx.globalAlpha = 1; FX.draw(ctx);
+      },
+      key(k) { if (k === 'Escape') KG.close(Lo); }
+    };
+    return Lo;
   };
 
   /* ---------- lærredet ---------- */
@@ -539,6 +581,14 @@
       const k = id === 'redekurv' || id === 'flagermus' ? 0.9 : 1;
       put('soe_hus', { id, ruin, roeg: id === 'roegeri' && v.lvl > 0 && SIM.prodView(st, id, now).state === 'laver' }, q[0], q[1], k, { alpha: !v.lvl && !v.bygger && !ruin ? 0.45 : 1, ui: (sx, sy) => husUI(ctx, t, id, B, v, sx, sy, z, laast) });
     });
+    /* V3.15: brændeboden ved siden af fiskeboden. Den kommer, når fiskeboden er sat i stand */
+    { const v = SIM.bodView(st, now); if (v.aaben) { const q = KG.SOE_PLADS.braendebod; put('soe_hus', { id: 'braendebod' }, q[0], q[1], 0.75, { ui: (sx, sy) => {
+      const fn = () => { KG.sfx.tap(); KG.open(LAG.soeBod()); }, by = sy - 215 * z - 100;
+      ui.sign(ctx, sx, sy - 215 * z - 22, 'Brænde', Math.max(26, 34 * Math.min(1.2, z / 0.62)), { rope: false });
+      KG.Z(sx - 120 * z, sy - 215 * z - 50, 240 * z, 215 * z + 60, fn, 'braendebod'); mark('braendebod', sx, sy - 90 * z);
+      if (v.kasse > 0) boble(ctx, sx, by, { name: 'item', params: { kind: 'coin' } }, () => bodHent(sx, by), 'bod_kasse_boble');
+      else if (!v.n && v.har) boble(ctx, sx, by, { name: 'item', params: { kind: 'braende' } }, fn, 'bod_tom', false);
+      if (v.n) ui.badge(ctx, sx + 110 * z, sy - 30 * z, v.n, 22); } }); } }
     /* båden ved bådhuset, og fiskepladsen på broen */
     if (SIM.bygLvl(st, 'baadhus', now)) { const q = KG.SOE_PLADS.baadhus; put('soe_baad', {}, q[0] + 240, q[1] + 70 + Math.sin(t * 1.3) * 3, 1); }
     { const q = KG.SOE_PLADS.fiskeplads; put('soe_hus', { id: 'badebro' }, q[0], q[1], 0.9, { ui: (sx, sy) => {

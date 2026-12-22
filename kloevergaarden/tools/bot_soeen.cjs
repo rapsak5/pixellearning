@@ -39,8 +39,11 @@ function krog(stat) {
     if (SIM.bygLvl(s, 'fiskehandel', now)) {
       const hv = SIM.handelView(s, now);
       if (hv.kasse > 0) { tjen(s, () => SIM.handelKasse(s, now)); return 'kasse'; }
+      const bod = SIM.bodView(s, now);
+      if (bod.kasse > 0) { tjen(s, () => SIM.bodKasse(s, now)); return 'kasse brænde'; }
+      if ((s.lager.braende || 0) > 12 && bod.kan >= 4) { SIM.bodLaeg(s, s.lager.braende - 12, now); return 'læg brænde'; }
       const tom = hv.hylder.find((h) => !h.vare);
-      if (tom) { const kan = SIM.handelKan(s).filter((k) => k !== 'braende' || (s.lager.braende || 0) > 10).sort((a, b) => KG.CROPS[b].pris - KG.CROPS[a].pris); if (kan.length) { SIM.handelStil(s, tom.i, kan[0], SIM.handelPlads(kan[0]), now); return 'hylde ' + kan[0]; } }
+      if (tom) { const kan = SIM.handelKan(s).sort((a, b) => KG.CROPS[b].pris - KG.CROPS[a].pris); if (kan.length) { SIM.handelStil(s, tom.i, kan[0], SIM.handelPlads(kan[0]), now); return 'hylde ' + kan[0]; } }
     }
     /* husene: start det dyreste, der kan laves */
     for (const id of KG.SOE_HUSE) {
