@@ -436,7 +436,10 @@ const T = require('./testlib.cjs');
     L.check('krebs på hylden', await G(page, "st.soe.handel.hylder[0].vare === 'krebs' && st.soe.handel.hylder[0].n === 10"));
     await page.evaluate(() => { const l = window.KG.st.lager; l.svampe = 6; window.KG.SOE_HANDEL.forEach((k) => { l[k] = l[k] || 3; }); });
     await tap(page, 'hylde1', 600); await waitLayer(page, 'soe_vaelg'); await shot(page, 'soe_17b_vaelg');
-    L.check('alle 13 varer kan vælges', await page.evaluate(() => window.KG.SOE_HANDEL.every((k) => window.KG.zones().some((z) => z.name === 'vare_' + k))));
+    { const set = new Set(); for (let side = 0; side < 3; side++) { (await page.evaluate(() => window.KG.zones().map((z) => z.name).filter((q) => q.startsWith('vare_')))).forEach((q) => set.add(q)); if (!(await page.evaluate(() => window.KG.zones().some((z) => z.name === 'vaelg_side_frem')))) break; await tap(page, 'vaelg_side_frem', 300); }
+      L.check('alle 13 varer kan vælges (12 pr. side, som i gårdbutikken)', await page.evaluate((a) => window.KG.SOE_HANDEL.every((k) => a.includes('vare_' + k)), [...set]), set.size); }
+    L.check('varevalget viser prisen pr. stk.', await page.evaluate(() => window.KG.SIM.handelPris('svampe', window.KG.st) > 0));
+    await page.evaluate(() => { window.KG.top().side = 0; }); await sleep(200);
     await tap(page, 'vare_svampe', 600);
     L.check('svampe på hylden', await G(page, "st.soe.handel.hylder[1].vare === 'svampe' && st.soe.handel.hylder[1].n === 6"));
     await shot(page, 'soe_17_handel'); await tap(page, 'luk');

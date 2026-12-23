@@ -30,13 +30,13 @@
     dyr: { say: 'Her ser du dine dyr. Giv dem mad, og saml det, de giver.', peg: ['sulten', 'klar'] },
     soe_hus: { say: 'Vælg en vare, og tryk Start. Når den er færdig, henter du den her.', peg: ['prod_start*', 'hus_hent_*', 'byg_start'] },
     soe_baad: { say: 'Sæt net og ruser ud i søen. Når de er klar, tømmer du dem her.', peg: ['*_toem', '*_saet'] },
-    soe_handel: { say: 'Sæt fisk, svampe og andre varer fra søen på hylderne. Kunderne køber dem, og du henter pengene i kassen.', peg: ['hylde_tom', 'handel_kasse'] },
-    soe_bod: { say: 'Læg tørt brænde til salg her. Folk køber det lidt efter lidt, og du henter pengene i kassen.', peg: ['bod_fyld', 'bod_kasse'] }
+    soe_handel: { say: 'Sæt fisk, svampe og andre varer fra søen på hylderne. Prisen pr. stk. står på hylden. Kunderne køber dem, og du henter pengene i kassen.', peg: ['hylde*', 'handel_kasse'] },
+    soe_bod: { say: 'Læg tørt brænde til salg her. Prisen pr. stk. står i det gule mærke. Folk køber det lidt efter lidt, og du henter pengene i kassen.', peg: ['bod_fyld', 'bod_kasse'] }
   };
   MH.FLERE = 'Der er flere. Tryk på pilen.';
   MH.LINES = Object.values(MH.TXT).map((x) => x.say).concat([MH.FLERE]);
   /* pile til næste side i menuerne */
-  MH.SIDER = ['saaside_frem', 'side_frem', 'bog_frem', 'lade_naeste', 'opskrift_frem', 'butik_side_frem', 'valg_frem'];
+  MH.SIDER = ['saaside_frem', 'side_frem', 'bog_frem', 'lade_naeste', 'opskrift_frem', 'butik_side_frem', 'valg_frem', 'vaelg_side_frem'];
   /* hvilken tekst hører til menuen lige nu */
   MH.noegle = (l) => {
     if (!l || !l.name) return null;

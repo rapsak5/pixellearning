@@ -80,6 +80,18 @@
     ui.counter(ctx, x, 114 - b2, 'kloever', KG.fmt(shown.blade), 250);
   };
   KG.countersReset = () => { shown.moenter = shown.blade = null; };
+  /* niveau og erfaring ved siden af tællerne. V3.16: samme pille på Gården og ved Søen */
+  KG.niveauPille = (ctx, sig) => {
+    const st = KG.st, ui = KG.ui, SIM = KG.SIM, nf = SIM.niveauInfo(st), hx = 300, hy = 30;
+    ui.pill(ctx, hx, hy, 300, 70, { gold: false });
+    KG.putFit(ctx, 'icon', { kind: 'star' }, hx + 40, hy + 34, 70, 70);
+    ui.text(ctx, hx + 40, hy + 37, String(nf.niveau), 30, { fill: '#fff', stroke: '#9a5a06', sw: 6, weight: 700 });
+    if (!(KG.UI.bjaelke && KG.UI.bjaelke(ctx, hx + 80, hy + 20, 204, 30, nf.frac))) {
+      ctx.fillStyle = 'rgba(90,52,24,.3)'; ctx.beginPath(); ctx.roundRect(hx + 86, hy + 26, 190, 18, 9); ctx.fill();
+      ctx.fillStyle = '#7fb6ff'; ctx.beginPath(); ctx.roundRect(hx + 86, hy + 26, Math.max(18, 190 * nf.frac), 18, 9); ctx.fill();
+    }
+    KG.Z(hx, hy, 300, 70, () => { KG.sfx.tap(); const nx = KG.NIVEAU[nf.niveau + 1]; KG.say('Niveau ' + nf.niveau + '. ' + (sig || '') + (nx && nx.afgroede ? ' På næste niveau får du ' + KG.CROPS[nx.afgroede].navn.toLowerCase() + '.' : '')); }, 'niveau');
+  };
 
   /* prisen som små mærker: mønter og kløverblade. Rød, hvis der ikke er råd. Returnerer bredden */
   /* V3.01 (del C): en pris kan også have materialer (pris.mat = { sten: 2 }). Ikon og tal, rødt når man mangler.
@@ -105,6 +117,16 @@
       cx += ws[i] + gap;
     });
     return total;
+  };
+
+  /* V3.16: en salgspris med "pr. stk." efter, ens på Gården og ved Søen. o.n giver også "i alt". Returnerer bredden */
+  KG.prisStk = (ctx, x, y, p, size, o) => {
+    o = o || {}; const ui = KG.ui, pr = { moenter: p };
+    const wp = KG.priceW(ctx, pr, size), sm = Math.round(size * 0.78), t2 = 'pr. stk.' + (o.n ? '  ·  ' + KG.fmt(p * o.n) + ' i alt' : '');
+    const w = wp + 12 + ui.measure(ctx, t2, sm, 600), cx = o.anchor === 'left' ? x : x - w / 2;
+    KG.price(ctx, cx, y, pr, size, { anchor: 'left', plain: true });
+    ui.text(ctx, cx + wp + 12, y + 2, t2, sm, { fill: KG.COL.soft, weight: 600, anchor: 'left' });
+    return w;
   };
 
   /* ---------- figuren ---------- */

@@ -199,6 +199,8 @@
         if (v > bv) { bv = v; bedst = [x, y]; }
       }
       if (bedst) return bedst;
+      /* V3.16: ved Søen kan stedet ligge uden for skærmen (fx skovhugsten). Så peges der på dets plads på lærredet, og kameraet glider derhen */
+      if (KG.scr === 'soe' && !pre && KG.SOE_PLADS && KG.SOE_PLADS[n] && KG.SOE_UI && KG.SOE_UI.W2S) { const q = KG.SOE_PLADS[n]; return KG.SOE_UI.W2S(q[0], q[1] - 120); }
     }
     return null;
   };

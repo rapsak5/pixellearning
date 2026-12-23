@@ -1580,7 +1580,7 @@
             ui.card(ctx, x, y, 330, 176, {});
             KG.putFit(ctx, 'item', { kind: k }, x + 76, y + 74, 104, 104);
             ui.badge(ctx, x + 34, y + 32, stk, 26);
-            KG.price(ctx, x + 228, y + 48, { moenter: SIM.butikPris(k, st) }, 32);
+            KG.price(ctx, x + 228, y + 48, { moenter: SIM.butikPris(k, st) }, 32, { plain: true });
             ui.text(ctx, x + 228, y + 94, SIM.har(st, k) + ' i laden', 26, { fill: COL.soft, weight: 600 });
             ui.text(ctx, x + 165, y + 148, KG.CROPS[k].navn, KG.CROPS[k].navn.length > 15 ? 26 : 30, { fill: COL.ink, weight: 700 });
             KG.Z(x, y, 330, 176, () => {
@@ -1605,7 +1605,7 @@
             KG.putFit(ctx, 'item', { kind: h.vare }, x + 80, y + 80, 110, 110);
             ui.badge(ctx, x + 36, y + 30, h.n, 28);
             ui.text(ctx, x + 285, y + 48, KG.CROPS[h.vare].navn, KG.CROPS[h.vare].navn.length > 17 ? 23 : 26, { fill: COL.ink, weight: 700 });
-            KG.price(ctx, x + 290, y + 92, { moenter: SIM.butikPris(h.vare, st) }, 30);
+            KG.prisStk(ctx, x + 290, y + 92, SIM.butikPris(h.vare, st), 30);   // V3.16: som ved Søen
             bar(ctx, x + 175, y + 118, 230, 20, h.frac); ui.text(ctx, x + 270, y + 158, 'Næste kunde ' + SIM.clock(h.left), 23, { fill: COL.soft, weight: 600 });
             KG.Z(x, y, 300, 172, () => KG.say(KG.CROPS[h.vare].navn + '. ' + h.n + ' stk. på hylden. Kunderne betaler ' + SIM.butikPris(h.vare, st) + ' mønter stykket. Hylden er tom om ' + sigTid(Math.round(h.helt / 1000)) + '.'), 'hylde_info' + i);
             KG.btn(ctx, x + 425, y + 150, 26, 'close', () => { const r2 = SIM.butikTom(st, i, KG.now()); if (r2.ok) { KG.sfx.tap(); KG.say('Varerne er lagt tilbage i laden.'); KG.save(); } }, 'hylde_tom' + i);

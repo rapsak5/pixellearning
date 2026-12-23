@@ -155,6 +155,8 @@
     if (Fd.maal) ui.text(ctx, cm(Fd.maal) + 16, by - 196, 'Mindst ' + Fd.maal + ' cm', 30, { fill: '#d6453a', weight: 700, anchor: 'left', stroke: '#f0d8a8', sw: 8 });
     KG.lines(ctx, KG.LW / 2, py + 500, Fd.fakta, 30, pw - 260, { fill: COL.soft, weight: 600 });
     if (fred) { KG.putFit(ctx, 'icon', { kind: 'kalender' }, px + pw - 170, py + 175, 80, 80); ui.text(ctx, px + pw - 170, py + 235, 'Fredet nu', 28, { fill: '#d6453a', weight: 700 }); }
+    /* V3.16: hvad fisken giver hos fiskehandleren, oppe i venstre hjørne */
+    if (Fd.vare && KG.CROPS[Fd.vare]) { ui.pill(ctx, px + 40, py + 26, 250, 96, { gold: !fred }); KG.price(ctx, px + 165, py + 60, { moenter: SIM.handelPris(Fd.vare, KG.st) }, 38, { plain: true }); ui.text(ctx, px + 165, py + 102, 'pr. stk.', 24, { fill: COL.ink, weight: 700 }); }
     if (F.fase === 'fanget') {
       storKnap(ctx, px + 140, py + ph - 180, 480, 120, 'Behold', spand, () => valg(true), 'behold', true);
       storKnap(ctx, px + pw - 620, py + ph - 180, 480, 120, 'Sæt ud', boelge, () => valg(false), 'saet_ud', true);
@@ -320,9 +322,10 @@
         for (let i = 0; i < 3; i++) stjerne(ctx, KG.W / 2 - 130 + i * 130, py + 170, 50, i < stjerner);
         kurvIkon(ctx, KG.W / 2 - 330, py + 300, 60);
         SV.kurv.slice(0, 12).forEach((a, i) => KG.putFit(ctx, 'soe_svamp', { art: a }, KG.W / 2 - 200 + (i % 6) * 90, py + 270 + Math.floor(i / 6) * 90, 86, 86));
-        ui.text(ctx, KG.W / 2, py + 460, '+' + r.ud[0].n + ' svampe til laden', 40, { fill: COL.green, weight: 700 });
-        if (r.blade) ui.text(ctx, KG.W / 2, py + 506, '+' + r.blade + ' kløverblad', 36, { fill: COL.green, weight: 700 });
-        KG.lines(ctx, KG.W / 2, py + 556, KG.SOE_SVAMP_REGEL, 28, pw - 180, { fill: COL.ink, weight: 600 });
+        ui.text(ctx, KG.W / 2, py + 440, '+' + r.ud[0].n + ' svampe til laden' + (r.blade ? ', +' + r.blade + ' kløverblad' : ''), 40, { fill: COL.green, weight: 700 });
+        /* V3.16: hvad svampene giver hos fiskehandleren */
+        if (SOE.prisStk) SOE.prisStk(ctx, KG.W / 2, py + 500, 'svampe', 36, { n: r.ud[0].n });
+        KG.lines(ctx, KG.W / 2, py + 566, KG.SOE_SVAMP_REGEL, 28, pw - 180, { fill: COL.ink, weight: 600 });
         KG.pillBtn(ctx, px + 120, py + ph - 130, 460, 100, 'En tur mere', () => { KG.close(Le); nyTur(); KG.open(LAG.svampStart()); }, 'svamp_igen', { gold: true, size: 42, art: { name: 'icon', params: { kind: 'play' } } });
         KG.pillBtn(ctx, px + pw - 580, py + ph - 130, 460, 100, 'Til søen', () => { KG.close(Le); KG.go('soe'); }, 'svamp_hjem', { gold: false, size: 42, art: { name: 'icon', params: { kind: 'back' } } });
         ctx.globalAlpha = 1;

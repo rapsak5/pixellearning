@@ -6,6 +6,18 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+## V3.16 (23/12 2026): priser ved Søen og samme vinduer som på gården
+
+Kaspers ønske 23/12 kl. 7.01: ved Søen skal prisen stå tydeligt, så man kan se, hvad man får for svampe og brænde. Søens udseende må gerne være lidt anderledes end gårdens, men brugerfladen skal være ens.
+
+- **Pris pr. stk. overalt ved Søen** (`KG.prisStk` i common.js, `SOE.prisStk`): på fiskehandlerens hylder, i varevalget, i brændeboden (gult mærke med pris pr. stk., hvad der står til salg i alt og hvad brændet i laden er værd), på målebrættet når man har fanget en fisk, når svampeturen er slut (pris og i alt) og når brændet er flækket (hvad tørt brænde sælges for).
+- **Fiskehandleren som gårdbutikken:** samme vindue (1500 x 880), samme kasse, hylder i tre kolonner med navn, pris pr. stk., bjælke og næste kunde, Tom hylde med plus, og Udvid nederst med pris og tid. Er niveauet for lavt, står der Niveau 17.
+- **Varevalget som gårdbutikkens:** fire kolonner, antal på hylden, pris, antal i laden, 12 varer pr. side med pile, og Tilbage.
+- **Brændeboden** har samme vindue og kasse som fiskehandleren. Tag hjem er nu det lille kryds på kortet, som på hylderne.
+- **Niveau og erfaring** står nu også øverst ved Søen (`KG.niveauPille`, fælles med gården).
+- **Gårdbutikken** viser også pr. stk. på hylderne, så de to butikker ser ens ud.
+- Menuhjælpen kender varevalgets næste-pil. Cache: alle scripts `?v=316`.
+
 ## V3.15 (22/12 2026): brændebod ved fiskeboden og svampe på hylderne
 
 Kaspers ønske 22/12 kl. 18.12: ved siden af fiskeboden skal der ligge et halvtag med brænde, så man kan se, at brændet kan købes dér. Og svampe, man har samlet, skal kunne sælges i fiskeboden.

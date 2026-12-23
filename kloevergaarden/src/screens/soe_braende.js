@@ -188,7 +188,7 @@
       name: 'braende_slut',
       enter() { KG.say('Du flækkede ' + (n === 1 ? 'en kævle.' : n + ' kævler.') + ' ' + L.braendeSlut); },
       draw(ctx, t) {
-        const sl = KG.slideIn(Le, t), pw = 1300, ph = 720, px = (KG.W - pw) / 2, py = 170 + (1 - sl) * 60;
+        const sl = KG.slideIn(Le, t), pw = 1300, ph = 770, px = (KG.W - pw) / 2, py = 145 + (1 - sl) * 60;
         KG.dim(ctx, 0.45 * sl); ctx.globalAlpha = sl;
         ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
         ui.text(ctx, KG.W / 2, py + 76, 'Brændet er flækket', 60, { fill: COL.ink, weight: 700 });
@@ -197,7 +197,9 @@
         ui.text(ctx, KG.W / 2 - 110, py + 320, '+' + r.ud[0].n + ' vådt brænde', 44, { fill: COL.green, weight: 700, anchor: 'left' });
         if (r.perfekte) ui.text(ctx, KG.W / 2, py + 400, r.perfekte + ' perfekte kævler', 34, { fill: COL.soft, weight: 700 });
         if (r.blade) ui.text(ctx, KG.W / 2, py + 446, '+' + r.blade + ' kløverblad', 34, { fill: COL.green, weight: 700 });
-        KG.lines(ctx, KG.W / 2, py + 510, L.braendeSlut, 30, pw - 180, { fill: COL.ink, weight: 600 });
+        KG.lines(ctx, KG.W / 2, py + 568, L.braendeSlut, 30, pw - 180, { fill: COL.ink, weight: 600 });
+        /* V3.16: hvad det tørre brænde giver i brændeboden */
+        if (SOE.prisStk) { ui.text(ctx, KG.W / 2 + 20, py + 498, 'Tørt brænde sælges for', 30, { fill: COL.soft, weight: 700, anchor: 'right' }); SOE.prisStk(ctx, KG.W / 2 + 40, py + 498, KG.SOE_BRAENDEBOD.vare, 30, { anchor: 'left' }); }
         if (SIM.braendeTur(KG.st, KG.now()).ok) KG.pillBtn(ctx, px + 120, py + ph - 130, 460, 100, 'Flæk mere', () => { KG.close(Le); nyTur(); KG.open(LAG.braendeStart()); }, 'braende_igen', { gold: true, size: 42, art: { name: 'icon', params: { kind: 'play' } } });
         KG.pillBtn(ctx, px + pw - 580, py + ph - 130, 460, 100, 'Til søen', () => { KG.close(Le); KG.go('soe'); }, 'braende_hjem', { gold: false, size: 42, art: { name: 'icon', params: { kind: 'back' } } });
         ctx.globalAlpha = 1;
