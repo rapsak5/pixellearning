@@ -1,4 +1,4 @@
-// Jeg kan selv. Prototype med oevebanen: se vejret, find toejet, og tag det paa i den rigtige raekkefoelge. Bygget paa Skraldeheltens motor (kit3d).
+// Ka' selv (mappen hedder stadig jegkanselv). Prototype med oevebanen: se vejret, find toejet, og tag det paa i den rigtige raekkefoelge. Bygget paa Skraldeheltens motor (kit3d).
 import{boot,roomlight,THREE,Snd,$,V}from'../kit3d/engine.js';
 import{makeKid}from'../kit3d/kid.js';
 import{std,phys,box,mesh,bake,foliage,tube}from'../skraldehelten/js/world.js';

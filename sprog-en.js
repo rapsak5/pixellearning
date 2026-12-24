@@ -21,8 +21,8 @@ PL.ord({
 "Spil Må jeg være med?": "Play Can I Join In?",
 "Klar til toget": "Ready for the Train",
 "Spil Klar til toget": "Play Ready for the Train",
-"Jeg kan selv": "I Can Do It Myself",
-"Spil Jeg kan selv": "Play I Can Do It Myself",
+"Ka' selv": "I Can Do It Myself",
+"Spil Ka' selv": "Play I Can Do It Myself",
 /* Skraldehelten (24/12) */
 "Skraldehelten": "The Rubbish Hero",
 "Spil Skraldehelten": "Play The Rubbish Hero",

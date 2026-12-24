@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="da"><head><meta charset="utf-8">
-<title>Jeg kan selv | PixelLearning</title>
+<title>Ka' selv | PixelLearning</title>
 <link rel="canonical" href="https://pixellearning.dk/jegkanselv/">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f1c9a0">
@@ -9,7 +9,7 @@
 <meta property="og:site_name" content="PixelLearning">
 <meta property="og:locale" content="da_DK">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Spil Jeg kan selv">
+<meta property="og:title" content="Spil Ka' selv">
 <meta property="og:description" content="Kig ud ad vinduet, find det rigtige tøj, og tag det på i den rigtige rækkefølge. Et spil om at kunne selv. Prototype med én øvebane. Spil direkte i browseren. Ingen app, intet login.">
 <meta property="og:url" content="https://pixellearning.dk/jegkanselv/">
 <meta property="og:image" content="https://pixellearning.dk/img/del/jegkanselv-spil-nu.jpg">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Et barn i entréen foran knagerækken med regntøj og flyverdragt">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Spil Jeg kan selv">
+<meta name="twitter:title" content="Spil Ka' selv">
 <meta name="twitter:description" content="Kig ud ad vinduet, find det rigtige tøj, og tag det på i den rigtige rækkefølge. Et spil om at kunne selv. Prototype med én øvebane. Spil direkte i browseren. Ingen app, intet login.">
 <meta name="twitter:image" content="https://pixellearning.dk/img/del/jegkanselv-spil-nu.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -48,16 +48,16 @@ h1{margin:0;font:400 clamp(36px,6.4vw,92px)/.95 "Titan One","Baloo 2",sans-serif
 #load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:#f1c9a0;color:#fff;font-size:20px;text-align:center;padding:20px}#load span{width:64px;height:64px;border-radius:50%;border:9px solid rgba(255,255,255,.45);border-top-color:#fff;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<canvas id="c" aria-label="Jeg kan selv, øvebane: se vejret, og tryk på det tøj, der passer"></canvas>
+<canvas id="c" aria-label="Ka' selv, øvebane: se vejret, og tryk på det tøj, der passer"></canvas>
 <div id="load"><span></span><div id="msg">Entréen bliver bygget</div></div>
-<div id="title" hidden><div><h1>Jeg kan<b>selv</b></h1><span id="proto">Prototype</span></div><button class="big" id="play" aria-label="Spil øvebanen"><svg viewBox="0 0 24 24" stroke-width="3" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg></button></div>
+<div id="title" hidden><div><h1>Ka'<b>selv</b></h1><span id="proto">Prototype</span></div><button class="big" id="play" aria-label="Spil øvebanen"><svg viewBox="0 0 24 24" stroke-width="3" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg></button></div>
 <a id="pl" href="/" aria-label="Til PixelLearning"><svg viewBox="0 0 9 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FFE9A8" d="M2 0h5v1h-5zM1 1h7v1h-7zM0 2h9v4h-9zM1 6h7v1h-7zM2 7h5v1h-5z"/><path fill="#FFC83D" d="M1 4h7v2h-7zM2 6h5v1h-5z"/><path fill="#8A93B8" d="M2 8h5v1h-5zM2 10h5v1h-5z"/><path fill="#5A6390" d="M2 9h5v1h-5zM3 11h3v1h-3z"/></svg></a>
 <div id="hud" hidden aria-hidden="true"></div>
 <button id="snd" aria-label="Slå lyden fra" aria-pressed="false"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M4 10v4h3l5 4V6L7 10z" stroke-linejoin="round"/><path class="w" d="M16 9q2 3 0 6M18.500 6.500q4 5.500 0 11" fill="none"/><path class="x" d="M16 9.500l5 5m0-5l-5 5"/></svg></button>
 <div id="hand" hidden aria-hidden="true"><svg viewBox="0 0 80 96"><path d="M24 8c6-2 11 2 12 8l3 22c2-5 13-5 14 1 4-4 12-2 13 4 5-2 10 1 10 8 0 20-4 38-24 41-17 3-27-4-34-16L6 56c-4-8 5-14 11-8l8 8-6-38c-1-5 1-9 5-10z" fill="#ffd22e" stroke="#b3410a" stroke-width="5" stroke-linejoin="round"/><path d="M40 40l2 12M53 42l1 11M66 46v9" stroke="#d98a00" stroke-width="4" stroke-linecap="round"/></svg></div>
 <div id="hold" hidden aria-hidden="true"><i></i><svg viewBox="0 0 80 96"><path d="M24 8c6-2 11 2 12 8l3 22c2-5 13-5 14 1 4-4 12-2 13 4 5-2 10 1 10 8 0 20-4 38-24 41-17 3-27-4-34-16L6 56c-4-8 5-14 11-8l8 8-6-38c-1-5 1-9 5-10z" fill="#ffd22e" stroke="#b3410a" stroke-width="5" stroke-linejoin="round"/></svg></div>
 <div id="cap" hidden aria-live="polite"></div>
-<div id="end" hidden><p>Jeg kan selv!</p><button class="big" id="again" aria-label="Spil igen"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><path d="M19 12a7 7 0 1 1-2.200-5.100M19.500 3v5h-5"/></svg></button></div>
+<div id="end" hidden><p>Ka' selv!</p><button class="big" id="again" aria-label="Spil igen"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><path d="M19 12a7 7 0 1 1-2.200-5.100M19.500 3v5h-5"/></svg></button></div>
 <script>window.__lyd=["flyverdragt", "gummistoevler", "hej", "hue", "igen", "klar_regn", "klar_sne", "nej_regn", "nej_sne", "orden_bukser", "orden_dragt", "orden_vanter", "regn", "regnbukser", "regnjakke", "slut", "sne", "tryk", "vanter", "vinterstoevler"];addEventListener('error',e=>{const l=document.getElementById('load');if(!l.hidden)document.getElementById('msg').textContent='Spillet kunne ikke starte her. Prøv en nyere browser, eller genindlæs siden.'},true)</script>
 <script type="importmap">{"imports":{"three":"../skraldehelten/vendor/three.module.min.js","three/addons/":"../skraldehelten/vendor/jsm/"}}</script>
 <script type="module" src="spil.js"></script>

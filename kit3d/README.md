@@ -6,7 +6,7 @@ Trukket ud af Skraldehelten 24/12 2026. Bruges af tre prototyper med én øveban
 |---|---|---|
 | `majegvaeremed/` | Må jeg være med? | Tryk på det, du vil gøre: hende, der står alene, og ham, der faldt |
 | `klartiltoget/` | Klar til toget | Tryk for at stoppe bag den gule streg, sig det til en voksen, vent ved døren |
-| `jegkanselv/` | Jeg kan selv | Se vejret, og tryk på tøjet i den rigtige rækkefølge |
+| `jegkanselv/` | Ka' selv | Se vejret, og tryk på tøjet i den rigtige rækkefølge |
 
 - `engine.js` tegning, efterbehandling, kamera, tweens, partikler, tryk, ringe, pegehånd og undertekst. `daylight()` og `roomlight()` sætter lys.
 - `kid.js` børn og voksne med valgfrit hår, tøj og humør (`makeKid`), og bolden.

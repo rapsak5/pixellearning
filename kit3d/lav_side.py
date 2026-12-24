@@ -10,9 +10,9 @@ SPIL = {
   'klartiltoget': dict(navn='Klar til toget', h1='Klar til<b>toget</b>', bg='#bfd9ea', ink='#1f2f45', streg='#27496d', dyb='#152b45', sol='#ffd22e', slut='Du er klar til toget!',
     besk='Stop bag stregen, gå aldrig ned på skinnerne, og vent, til de andre er steget ud. Et spil om at færdes sikkert på perronen. Prototype med én øvebane.',
     aria='Klar til toget, øvebane: tryk for at stoppe bag stregen', load='Perronen bliver bygget', alt='Et barn og en voksen på en perron, mens toget kører ind'),
-  'jegkanselv': dict(navn='Jeg kan selv', h1='Jeg kan<b>selv</b>', bg='#f1c9a0', ink='#4a2108', streg='#b3410a', dyb='#7a2704', sol='#ffd22e', slut='Jeg kan selv!',
+  'jegkanselv': dict(navn="Ka' selv", h1="Ka'<b>selv</b>", bg='#f1c9a0', ink='#4a2108', streg='#b3410a', dyb='#7a2704', sol='#ffd22e', slut="Ka' selv!",
     besk='Kig ud ad vinduet, find det rigtige tøj, og tag det på i den rigtige rækkefølge. Et spil om at kunne selv. Prototype med én øvebane.',
-    aria='Jeg kan selv, øvebane: se vejret, og tryk på det tøj, der passer', load='Entréen bliver bygget', alt='Et barn i entréen foran knagerækken med regntøj og flyverdragt'),
+    aria="Ka' selv, øvebane: se vejret, og tryk på det tøj, der passer", load='Entréen bliver bygget', alt='Et barn i entréen foran knagerækken med regntøj og flyverdragt'),
 }
 T = r'''<!DOCTYPE html>
 <html lang="da"><head><meta charset="utf-8">
