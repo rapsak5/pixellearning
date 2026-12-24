@@ -1,8 +1,8 @@
-# Kend maskinerne (prototype 0.3, 12/12 2026)
+# Kend maskinerne (version 1.0, live 24/12 2026)
 
 Søsterspil til Kend Dyrene. Samme motor: barnet vælger en diskette, stemmen siger "Find gravkoen", og barnet trykker. Ti disketter med 121 maskiner (Byggepladsen, Byen, Bondegården, Udrykning, Værktøj, Havnen, Lufthavnen, Skinner, Både, Forsvaret). Dansk, engelsk og tysk.
 
-**Live som prototype på pixellearning.dk/kendmaskinerne/ (11/12).** Flisen på forsiden er mærket Prototype og linker hertil. Spillet har noindex som Kend Dyrene. Se tegnestatus nedenfor og i manifest.json.
+**Live på pixellearning.dk/kendmaskinerne/ (24/12, ikke længere prototype).** Se tegnestatus nedenfor og i manifest.json.
 
 ## Niveauer
 

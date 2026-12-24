@@ -1,8 +1,8 @@
-# Kend bogstaverne og tallene (v0.1, prototype)
+# Kend bogstaverne og tallene (version 1.0, live 24/12 2026)
 
 Et lyttespil for børn på cirka 3 til 6 år. Barnet vælger en diskette og et niveau, stemmen siger opgaven, og barnet trykker. Bygget 11. december 2026 på Kend Dyrenes motor (`../kenddyrene/`). Designet står i projektets `claude/kend-bogstaverne-design.md`.
 
-**Det er en prototype.** Ingen fagperson har set ordlisterne, og stemmerne mangler (se Lyd).
+**Live 24/12 2026, ikke længere prototype.** Ingen fagperson har set ordlisterne.
 
 ## Fire disketter, tre niveauer
 

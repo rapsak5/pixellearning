@@ -603,7 +603,7 @@
     document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('#app')) e.preventDefault(); });
   }
 
-  $('versionsnote').textContent = 'Version ' + KB.VERSION + ' (prototype). Fire disketter med tre niveauer hver: Bogstaver, Tal, Ord og Regning. Dansk, engelsk og tysk.';
+  $('versionsnote').textContent = 'Version ' + KB.VERSION + '. Fire disketter med tre niveauer hver: Bogstaver, Tal, Ord og Regning. Dansk, engelsk og tysk.';
   bygHjem(); bind(); tegnSprog(); bygStart(); baggrund(null);
   KB.visHjem = visHjem; KB.vaelgNiveau = vaelgNiveau; KB.vaelgDisk = vaelgDisk; KB.vaelgSprog = vaelgSprog; KB.nyOpgave = nyOpgave;
 })();

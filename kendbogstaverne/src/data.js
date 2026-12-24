@@ -2,7 +2,7 @@
 // Bygget paa Kend Dyrenes motor (11/12 2026). Motoren i spil.js skal ikke aendres for at tilfoeje et ord eller en ting.
 window.KB = window.KB || {};
 
-KB.VERSION = '0.1';
+KB.VERSION = '1.0';
 KB.SPROG = 'da';
 KB.SPROGLISTE = [
   { id: 'da', navn: 'Dansk', lang: 'da-DK', under: 'Leg med bogstaver og tal' },
