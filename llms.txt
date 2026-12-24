@@ -2,7 +2,7 @@
 
 > PixelLearning laver små pixelspil til mobilen, der lærer fra sig. Spillene kører direkte i browseren uden app, login eller reklamer. Nogle er til børn (havmiljø, dyr, tænder, økologisk landbrug, bogstaver), andre er julespil til kolleger. PixelLearning laver også spil til museer, zoologiske haver, tandklinikker, skoler og virksomheder.
 
-Bag PixelLearning står Kasper Bergstrøm, læringsspecialist og e-læringskonsulent med baggrund i pædagogik og en kandidat i IT, læring og organisatorisk omstilling. Han har udviklet digital undervisning på Københavns Universitet siden 2020. Kontakt: kasper@pixellearning.dk, +45 24 42 54 25. Siden findes på dansk og engelsk. Senest opdateret 2026-12-11.
+Bag PixelLearning står Kasper Bergstrøm, læringsspecialist og e-læringskonsulent med baggrund i pædagogik og en kandidat i IT, læring og organisatorisk omstilling. Han har udviklet digital undervisning på Københavns Universitet siden 2020. Kontakt: kasper@pixellearning.dk, +45 24 42 54 25. Siden findes på dansk og engelsk. Senest opdateret 2026-12-24.
 
 ## Spil til børn
 - [Odderen redder havet](https://pixellearning.dk/odderen-spil): Odderen svømmer op og ned, samler plastik og befrier dyr, der sidder fast. Om havmiljø. Dansk.
@@ -12,6 +12,7 @@ Bag PixelLearning står Kasper Bergstrøm, læringsspecialist og e-læringskonsu
 - [Kend Dyrene](https://pixellearning.dk/kenddyrene-spil): Lyttespil for børn på 2 til 5 år. Lyt til stemmen og find dyret. 153 danske dyr, tolv temaer, tre niveauer. Dansk, engelsk og tysk.
 - [Kend maskinerne](https://pixellearning.dk/kendmaskinerne-spil): Lyttespil om gravkoen, traktoren, brandbilen og andre maskiner. Dansk, engelsk og tysk med oplæsning. Prototype. [Spil](https://pixellearning.dk/kendmaskinerne/)
 - [Kend bogstaverne og tallene](https://pixellearning.dk/kendbogstaverne-spil): Lyttespil for de mindste om bogstaver, tal, de første ord og lidt regning. Dansk, engelsk og tysk med oplæsning. Prototype. [Spil](https://pixellearning.dk/kendbogstaverne/)
+- [Skraldehelten](https://pixellearning.dk/skraldehelten-spil): 3D-spil om affaldssortering for børn, der ikke kan læse endnu. Saml skraldet op, og giv det til den rigtige spand: madaffald, plast, papir eller glas. Dansk med oplæsning. Prototype med én øvebane. [Spil](https://pixellearning.dk/skraldehelten/)
 
 ## Spil til voksne
 - [Julefrokost på Amager](https://pixellearning.dk/julefrokost-spil): En skagenfisker løber gennem Amager med en kæmpe pokal. Tretten baner, quizkasser og en fælles topscorerliste. Dansk. [Spil](https://pixellearning.dk/julefrokost/)
