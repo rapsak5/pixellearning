@@ -127,3 +127,4 @@ export function build(scene,renderer,hi){
   const warm=new THREE.PointLight('#ff9d45',0,14,1.6);warm.position.set(0,4.6,.8);scene.add(warm);scene.fog=new THREE.Fog('#e9c9a4',26,70);
   return{sun,update(t,clean){live.time.value=t;bm.emissiveIntensity=.15+clean*5.2*(clean>.98?1:.35);warm.intensity=clean>.98?34:0;
     for(const o of wash){const p=o.geometry.attributes.position,b=o.userData.b;for(let i=0;i<p.count;i++){const x=b[i*3],y=b[i*3+1];p.array[i*3+2]=Math.sin(t*1.8+x*2.4+o.position.x)*.13*-y+Math.sin(t*2.7+y*3)*.04*-y+.1*-y}p.needsUpdate=true;o.geometry.computeVertexNormals()}}}}
+export{flowers,grass,tube,living};

@@ -1,0 +1,12 @@
+const run=require('./t3d.cjs');
+run('jegkanselv',async({p,koer,skud,ok,s,til,navn})=>{await skud('titel');await p.tap('#play');const klar=()=>til(()=>__spil.s.choosing&&!__spil.s.locked,30);ok(navn+' runde 1 klar',await klar());await skud('valg');
+ const tap=async id=>{await p.evaluate(()=>__g.comp.render());const q=await p.evaluate(id=>{const it=__spil.items[id],v=it.home.clone();v.y+=it.cy;return __g.project(v)},id);await p.touchscreen.tap(q[0],q[1]);await koer(.2)};
+ await tap('sandaler');ok(navn+' sandaler i regn afvises',(await s()).fails===1&&(await s()).worn.length===0);await koer(.4);await skud('nej');await klar();
+ await tap('gummistoevler');ok(navn+' stoevler foer bukser afvises',(await s()).worn.length===0);await klar();
+ await tap('regnbukser');await koer(.4);await skud('flyver');await klar();ok(navn+' regnbukser paa',(await s()).worn+''==='regnbukser');await tap('gummistoevler');await klar();await skud('toj2');await tap('regnjakke');await koer(2.4);ok(navn+' regntoej paa',(await s()).worn.length===3);await skud('klar');await koer(4);await skud('ude');
+ ok(navn+' runde 2 klar',await til(()=>__spil.s.round===1&&__spil.s.choosing&&!__spil.s.locked,40));await skud('sne');
+ await tap('regnjakke');ok(navn+' regnjakke i sne afvises',(await s()).worn.length===0);await klar();await tap('vanter');ok(navn+' vanter foerst afvises',(await s()).worn.length===0);await klar();
+ for(const k of['flyverdragt','vinterstoevler','hue','vanter']){await tap(k);if(k==='hue'){await klar();await skud('vinter')}else if(k!=='vanter')await klar()}await koer(2);ok(navn+' vintertoej paa',(await s()).worn.length===4);await skud('klar2');
+ ok(navn+' slut',await til(()=>!document.getElementById('end').hidden,40));await skud('slut');const said=await p.evaluate(()=>__g.Snd.said);console.log(said.join(' '));
+ await p.tap('#again');ok(navn+' igen',await klar()&&(await s()).round===0&&(await s()).worn.length===0);
+},[['tvaers',844,390],['hoejkant',390,844]]);

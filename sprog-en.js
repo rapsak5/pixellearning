@@ -16,6 +16,15 @@ PL.ord({
 "Late for the Party: julespil til kolleger": "Late for the Party: a Christmas game for colleagues",
 "Nå julefrokosten: julespil til kolleger": "Get to the Christmas Lunch: a Christmas game for colleagues",
 
+/* Fire prototyper paa Skraldeheltens motor (24/12) */
+"Må jeg være med?": "Can I Join In?",
+"Spil Må jeg være med?": "Play Can I Join In?",
+"Klar til toget": "Ready for the Train",
+"Spil Klar til toget": "Play Ready for the Train",
+"Musen på biblioteket": "The Mouse in the Library",
+"Spil Musen på biblioteket": "Play The Mouse in the Library",
+"Jeg kan selv": "I Can Do It Myself",
+"Spil Jeg kan selv": "Play I Can Do It Myself",
 /* Skraldehelten (24/12) */
 "Skraldehelten": "The Rubbish Hero",
 "Spil Skraldehelten": "Play The Rubbish Hero",

@@ -1,0 +1,10 @@
+const run=require('./t3d.cjs');
+run('klartiltoget',async({p,koer,skud,ok,s,navn,til})=>{await skud('titel');await p.tap('#play');await til(()=>__spil.s.m1==='walk');await koer(.3);
+ await p.touchscreen.tap(300,200);await koer(.5);ok(navn+' for tidligt stop',(await s()).m1==='early');await til(()=>__spil.s.fails===1);ok(navn+' over stregen',(await s()).fails===1);await skud('over');await til(()=>__spil.s.m1==='walk');
+ await til(()=>__spil.s.z<-.45);await p.touchscreen.tap(300,200);await koer(.4);ok(navn+' stop i feltet',(await s()).m1==='done');await skud('stop');
+ ok(navn+' valg',await til(()=>__spil.s.valg+''==='voksen,bold'));await skud('valg');await p.evaluate(()=>__spil.vaelg('bold'));await koer(1.6);await skud('kryds');await koer(1);ok(navn+' forkert giver nyt valg',await til(()=>__spil.s.valg+''==='voksen,bold'));
+ await p.evaluate(()=>__g.comp.render());const q=await p.evaluate(()=>{const v=__g.taps[0].p.clone();v.y+=1.5;return __g.project(v)});await p.touchscreen.tap(q[0],q[1]);await koer(4.2);await skud('personale');
+ ok(navn+' doer aaben',await til(()=>__spil.s.dor));await p.evaluate(()=>__spil.dor());await koer(.6);await skud('vent');ok(navn+' vent',(await p.evaluate(()=>__g.Snd.said)).includes('vent')&&(await s()).dor);ok(navn+' fri bane',await til(()=>__spil.s.doorOK));await koer(.5);await skud('fri');
+ const d=await p.evaluate(()=>__g.project(new __g.THREE.Vector3(0,1.2,-2.3)));await p.touchscreen.tap(d[0],d[1]);await koer(3.4);await skud('ind');await koer(3);await skud('afgang');await til(()=>!document.getElementById('end').hidden);ok(navn+' slut',await p.isVisible('#again')&&(await s()).state==='end');await skud('slut');
+ console.log((await p.evaluate(()=>__g.Snd.said)).join(' '));await p.tap('#again');ok(navn+' igen',await til(()=>__spil.s.m1==='walk'));
+},[['tvaers',844,390],['hoejkant',390,844]]);
