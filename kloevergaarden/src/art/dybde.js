@@ -168,7 +168,7 @@
       case 'house': return { filer: KG.XMAS && p.snow ? ['jul_stuehus', 'bygning_stuehus'] : ['bygning_stuehus'], slags: 'staa' };
       case 'barn': return { filer: KG.XMAS && p.snow ? ['jul_lade', 'bygning_lade'] : ['bygning_lade'], slags: 'staa' };
       case 'coop': return { filer: ['bygning_hoensehus'], slags: 'staa' };
-      case 'shelter': return { filer: [p.kind === 'gris' ? 'bygning_grisehytte' : 'bygning_faareshelter'], egen: { w: 84, h: 70, ax: 42, ay: 66 }, slags: 'staa' };
+      case 'shelter': return { filer: [p.kind === 'gris' ? 'bygning_grisehytte' : p.kind === 'ko' ? 'bygning_koskur' : 'bygning_faareshelter'], egen: p.kind === 'ko' ? { w: 116, h: 98, ax: 58, ay: 93 } : { w: 84, h: 70, ax: 42, ay: 66 }, slags: 'staa' };
       case 'bygning': {
         var k = p.kind;
         if (k === 'silo') { var L = Math.max(1, Math.min(4, p.lvl | 0 || 1)); return { filer: ['bygning_silo_' + L], ref: { kind: 'silo', lvl: 4 }, refFil: 'bygning_silo_4', slags: 'staa' }; }

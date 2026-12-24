@@ -69,7 +69,7 @@
 
   /* Skovkanten: hønsegård til venstre, kofold til højre, dødt ved og insekthotel foran */
   /* v0.12: hvor husene og dyrene står (områdets egne koordinater). Gårdens huse sættes i gaard.js */
-  KG.BYG_PLADS = { moelle: ['marken', 15.6, 2.2], mosteri: ['frugthaven', -4.4, 1.6], mejeri: ['skovkanten', -1.8, 2.9],
+  KG.BYG_PLADS = { moelle: ['marken', 15.6, 2.2], mosteri: ['frugthaven', -4.4, 1.6], mejeri: ['skovkanten', -2.2, 4.1],   // V3.17 (Kaspers ønske 24/12): lidt til venstre og lidt ned (før -1.8, 2.9)
     /* v0.29: syltehuset står lige ved siden af mosteriet */
     syltehus: ['frugthaven', -4.2, 4.6],
     /* v0.28: drivhuset står til højre for de nye marker */

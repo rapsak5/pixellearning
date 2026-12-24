@@ -9,7 +9,7 @@
   'use strict';
   KG.GRAFIK = {
     base: 'assets/grafik/', ext: 'webp', skala: 0.625,
-    stat: {"missing": 6, "available": 537},
+    stat: {"missing": 6, "available": 539},
     filer: {
       stilark: {"b":0,"dir":"reference","w":1536,"h":1024,"opaque":1,"bb":[0,0,1536,1024],"s":"missing","ref":1},
       bygning_stuehus: {"b":1,"dir":"buildings","w":1024,"h":1024,"bb":[77,163,946,962],"s":"available"},
@@ -20,8 +20,9 @@
       bygning_silo_4: {"b":1,"dir":"buildings","w":1024,"h":1024,"bb":[289,94,735,962],"s":"available"},
       bygning_vaerksted: {"b":1,"dir":"buildings","w":1024,"h":1024,"bb":[77,170,947,963],"s":"available"},
       bygning_hoensehus: {"b":1,"dir":"buildings","w":1024,"h":1024,"bb":[90,93,933,963],"s":"available"},
+      bygning_koskur: {"b":317,"dir":"buildings","w":620,"h":535,"bb":[6,6,614,529],"s":"available","kilde":"gemini"},
       bygning_grisehytte: {"b":1,"dir":"buildings","w":1024,"h":1024,"bb":[77,318,947,963],"s":"available"},
-      bygning_faareshelter: {"b":1,"dir":"buildings","w":1024,"h":1024,"bb":[77,302,947,963],"s":"available"},
+      bygning_faareshelter: {"b":317,"dir":"buildings","kilde":"gemini","w":620,"h":535,"bb":[6,6,614,529],"s":"available"},
       hus_moelle_ruin: {"b":2,"dir":"production","w":1024,"h":1024,"bb":[180,93,843,963],"s":"available"},
       hus_moelle: {"b":2,"dir":"production","w":1024,"h":1024,"bb":[186,93,838,963],"s":"available"},
       hus_bageri_ruin: {"b":2,"dir":"production","w":1024,"h":1024,"bb":[77,136,947,963],"s":"available"},

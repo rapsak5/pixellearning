@@ -1238,16 +1238,17 @@
     ['grise', 'faar'].forEach((id) => { if (dyrSynlig(id)) fenceBox(items, W[id], snow); });
     items.push({ n: 'coop', p: { snow }, gx: W.hoens.gx + W.hoens.hus[0], gy: W.hoens.gy + W.hoens.hus[1], k: 1.3 });
     /* v0.29b (Kaspers ønske 12/12): grisehytten og fåreshelteret er tilbage, inde bagerst i de større folde */
-    [['grise', 'gris'], ['faar', 'faar']].forEach(([id, kind]) => { if (dyrSynlig(id) && KG.DYBDE && KG.DYBDE.aktiv('shelter', { kind })) items.push({ n: 'shelter', p: { kind }, gx: W[id].gx + W[id].w * 0.72, gy: W[id].gy + 0.55, k: 1 }); });
+    /* V3.17 (Kaspers ønske 24/12): køerne har fået deres eget skur (Gemini), og fårenes skur er skiftet og står inde i folden, så det ikke ligner køernes */
+    [['grise', 'gris', 0.72, 0.55], ['faar', 'faar', 0.72, 1.0], ['koeer', 'ko', 0.6, 1.3]].forEach(([id, kind, fx, dy]) => { if (dyrSynlig(id) && KG.DYBDE && KG.DYBDE.aktiv('shelter', { kind })) items.push({ n: 'shelter', p: { kind }, gx: W[id].gx + W[id].w * fx, gy: W[id].gy + dy, k: 1 }); });
     /* V3.01 (del C): dyr i trin. Op til 6 køer (3 pr. række) og 5 grise (to rækker) */
     const nh = st.dyr.hoens.n, nk = st.dyr.koeer.n, hue = KG.XMAS;
     /* V3.03 (Kaspers ønske 14/12): dyrene går stille rundt i folden, står og græsser ind imellem, vender sig efter vejen og hopper lidt, når de går */
     const dyrItem = (n, fold, i, fart, mx, my, p, k, fri) => { const v = vandre(fold, i, t, fart, mx, my, fri); items.push({ n, p: Object.assign({ flip: v.flip }, p), gx: v.x, gy: v.y, z: v.z, k, sy: v.sy }); };
     if (!SIM.raevGemt(st, 'hoens', now)) for (let i = 0; i < nh; i++) dyrItem('hen', W.hoens, i, 1.6, 0.45, 0.45, { col: ['brun', 'hvid', 'sort'][i % 3], nisse: hue }, 1.15, [W.hoens.hus[0], W.hoens.hus[1], 1.0]);
-    for (let i = 0; i < nk; i++) dyrItem('cow', W.koeer, i, 0.7, 1.0, 0.9, { seed: i + 1, col: i === 2 ? 'brun' : 'sort', nisse: hue }, 1);
+    for (let i = 0; i < nk; i++) dyrItem('cow', W.koeer, i, 0.7, 1.0, 0.9, { seed: i + 1, col: i === 2 ? 'brun' : 'sort', nisse: hue }, 1, [W.koeer.w * 0.6, 1.3, 1.75]);
     /* fårene: klippede lige efter fodring, ulden vokser igen */
     { const v = SIM.flokView(st, 'faar', now), klip = v.state === 'spiser' && v.frac < 0.5;
-      for (let i = 0; i < st.dyr.faar.n; i++) dyrItem('faar', W.faar, i, 0.9, 0.7, 0.7, { klippet: klip, nisse: hue }, 1.0, [W.faar.w * 0.72, 0.55, 1.0]); }
+      for (let i = 0; i < st.dyr.faar.n; i++) dyrItem('faar', W.faar, i, 0.9, 0.7, 0.7, { klippet: klip, nisse: hue }, 1.0, [W.faar.w * 0.72, 1.0, 1.15]); }
     for (let i = 0; i < st.dyr.grise.n; i++) dyrItem('gris', W.grise, i, 1.0, 0.6, 0.6, { mudder: i % 2 === 0, nisse: hue }, 0.95, [W.grise.w * 0.72, 0.55, 1.0]);
     bygItems(items, 'skovkanten', t);
     midlerItems(items, 'skovkanten');

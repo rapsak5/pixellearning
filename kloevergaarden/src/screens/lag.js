@@ -26,6 +26,7 @@
   };
   /* v0.33: et svar kan være et stort tal i stedet for et billede (art: { stor: '21' }) */
   const art = (ctx, a, cx, cy, w, h, o) => {
+    if (KG.SPM && KG.SPM.er(a)) return KG.SPM.tegn(ctx, a, cx, cy, w, h);
     if (a && a.stor) { const t = String(a.stor), sz = Math.min(h * 0.62, w * 1.7 / Math.max(1.2, t.length)); ui.text(ctx, cx, cy + sz * 0.05, t, sz, { fill: COL.green, weight: 800 }); return true; }
     return a && a.name ? KG.putFit(ctx, a.name, a.params || {}, cx, cy, w, h, o) : false;
   };
@@ -715,13 +716,13 @@
     return L;
   };
 
-  /* ---------- Vidste du-kort: tre billedsvar, ét rigtigt ---------- */
+  /* ---------- Vidste du-kort: billedsvar, ét rigtigt. V3.17: læs mere-siden (L.laes), så man kan læse om det, før man svarer ---------- */
   LAG.kort = (card, fromBook) => {
     const L = {
-      name: 'vidste', card, phase: fromBook ? 'vis' : 'ask', pick: -1, at: 0,
+      name: 'vidste', card, phase: fromBook ? 'vis' : 'ask', pick: -1, at: 0, laes: false,
       enter() { KG.say(fromBook ? card.fakta : (card.say || card.q)); if (!fromBook) KG.sfx.blad(); },
       answer(i) {
-        if (L.phase !== 'ask') return;
+        if (L.phase !== 'ask' || L.laes) return;
         const st = KG.st, ok = i === card.rigtig; L.pick = i; L.phase = ok ? 'right' : 'wrong'; L.at = KG.time;
         st.kort[card.id] = ok ? 1 : 0;
         if (ok) { const n = card.blade || 1; st.blade += n; SIM.addXP(st, KG.XP.kort); KG.sfx.rigtigt(); FX.fly('kloeverblad', KG.W / 2, 560, Math.min(6, n), n); KG.say('Rigtigt! ' + card.fakta); }
@@ -729,10 +730,39 @@
         KG.save();
       },
       done() { KG.close(L); if (!fromBook && tut()) KG.TUT.on('cardClosed'); },
+      aabnLaes() { L.laes = true; KG.say(card.fakta); },
+      lukLaes() { L.laes = false; if (L.phase === 'ask') KG.say(card.say || card.q); else KG.hush(); },
+      /* læs mere: billede, tekst, kilden i sin egen ramme og en stor knap tilbage */
+      drawLaes(ctx, px, py, pw, ph) {
+        ui.ribbon(ctx, KG.W / 2, py + 6, 'Læs mere', 50);
+        KG.sayBtn(ctx, px + 86, py + 96, 50, card.fakta, 'laes');
+        const B = card.billede || (L.phase !== 'ask' ? card.svar[card.rigtig].art : null) || { name: 'otto', params: {} };
+        ui.card(ctx, px + 80, py + 180, 360, 400, {}); art(ctx, B, px + 260, py + 380, 290, 310);
+        const tx = px + 500, tw = pw - 580, ty = py + 92; let y = ty;
+        y += KG.lines(ctx, tx, y, card.q, 46, tw - 40, { fill: COL.ink, weight: 700, anchor: 'left', top: true }) + 24;
+        const krop = card.fakta + (card.mere ? ' ' + card.mere : ''), size = krop.length > 330 ? 36 : 41;
+        y += KG.lines(ctx, tx, y, krop, size, tw, { fill: COL.ink, weight: 500, anchor: 'left', top: true, lh: 1.38 }) + 22;
+        if (card.citat) KG.lines(ctx, tx, y, '\u201d' + card.citat.tekst + '\u201d ' + card.citat.af, 34, tw, { fill: COL.soft, weight: 500, anchor: 'left', top: true });
+        /* kilden */
+        const kx = px + 500, ky = py + ph - 246, kw = pw - 580, kh = 192, k = card.link;
+        if (k || card.kilde) {
+          ctx.save(); ctx.fillStyle = '#eaf4dc'; ctx.strokeStyle = COL.green; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(kx, ky, kw, kh, 28); ctx.fill(); ctx.stroke(); ctx.restore();
+          KG.putFit(ctx, 'icon', { kind: 'book' }, kx + 74, ky + kh / 2, 92, 92);
+          const lw = kw - 160 - (k ? 280 : 0);
+          ui.text(ctx, kx + 146, ky + 44, 'Kilde', 32, { fill: COL.green, weight: 700, anchor: 'left' });
+          KG.lines(ctx, kx + 146, ky + (k ? 88 : 104), k ? k.hvem : card.kilde, 38, lw, { fill: COL.ink, weight: 700, anchor: 'left', lh: 1.1 });
+          if (k) {
+            ui.text(ctx, kx + 146, ky + 150, k.titel, 32, { fill: COL.soft, weight: 500, anchor: 'left', fit: lw });
+            KG.pillBtn(ctx, kx + kw - 276, ky + 48, 248, 92, 'Se siden', () => KG.aabnKilde(k.url), 'kilde_link', { gold: false, size: 36 });
+          }
+        }
+        KG.btn(ctx, px + 260, py + ph - 150, 84, 'back', () => L.lukLaes(), 'laes_tilbage', { gold: true });
+      },
       draw(ctx, t) {
-        const s = KG.slideIn(L, t), pw = 1560, ph = 900, px = (KG.W - pw) / 2, py = 100 + (1 - s) * 60, n = card.svar.length;
+        const s = KG.slideIn(L, t), pw = 1560, ph = 900, px = (KG.W - pw) / 2, py = 100 + (1 - s) * 60, n = card.svar.length, jn = card.type === 'janej';
         KG.dim(ctx, 0.55 * s); ctx.globalAlpha = s;
         ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
+        if (L.laes) { L.drawLaes(ctx, px, py, pw, ph); ctx.globalAlpha = 1; FX.draw(ctx); return; }
         ui.ribbon(ctx, KG.W / 2, py + 6, 'Vidste du?', 50);
         KG.sayBtn(ctx, px + 86, py + 96, 50, L.phase === 'ask' ? (card.say || card.q) : card.fakta, 'laes');
         const top = py + 150;
@@ -741,32 +771,41 @@
           if (!fromBook) ui.text(ctx, KG.W / 2, top - 44, L.phase === 'right' ? 'Rigtigt!' : 'Ikke helt. Nu ved du det', 46, { fill: L.phase === 'right' ? COL.green : COL.soft, weight: 700 });
           KG.lines(ctx, KG.W / 2, top + (fromBook ? 0 : 50), card.fakta, 44, pw - 360, { fill: COL.ink, weight: 600 });
         }
-        /* 0.2c: to, tre eller fire svar. Ja eller nej får store kort med flueben og kryds */
-        const cw = n >= 4 ? 330 : n === 2 ? 440 : 400, gap = n >= 4 ? 34 : n === 2 ? 120 : 50, x0 = (KG.W - (n * cw + (n - 1) * gap)) / 2, cy = py + 280, ch = 400, aw = n >= 4 ? 230 : 260;
+        /* 0.2c: to, tre eller fire svar. V3.17: ja eller nej har billedet af det, kortet handler om, til venstre */
+        const cw = n >= 4 ? 330 : n === 2 ? 340 : 400, gap = n >= 4 ? 34 : n === 2 ? 60 : 50, bw = jn && card.billede ? 480 : 0, x0 = (KG.W - (n * cw + (n - 1) * gap + (bw ? bw + 50 : 0))) / 2 + (bw ? bw + 50 : 0), cy = py + 270, ch = 400, aw = n >= 4 ? 250 : 300;
+        if (bw) art(ctx, card.billede, x0 - 50 - bw / 2, cy + ch / 2, bw - 50, ch - 20);
         card.svar.forEach((a, i) => {
           const x = x0 + i * (cw + gap), right = i === card.rigtig, shown = L.phase !== 'ask';
           const shake = L.phase === 'wrong' && i === L.pick ? Math.sin((KG.time - L.at) * 40) * Math.max(0, 1 - (KG.time - L.at) * 2.5) * 14 : 0;
           ctx.save(); if (shown && !right) ctx.globalAlpha *= 0.45;
           ui.card(ctx, x + shake, cy, cw, ch, { selected: shown && right, green: shown && right });
-          art(ctx, a.art, x + cw / 2 + shake, cy + 160, card.type === 'janej' ? 200 : aw, card.type === 'janej' ? 200 : 240);
+          art(ctx, a.art, x + cw / 2 + shake, cy + 160, jn ? 200 : aw, jn ? 200 : 240);
           KG.lines(ctx, x + cw / 2 + shake, cy + 334, a.t || '', 40, cw - 30, { fill: COL.ink, weight: 600 });
           ctx.restore();
           if (!shown) KG.Z(x, cy, cw, ch, () => L.answer(i), 'svar' + i);
         });
-        if (L.phase !== 'ask') {
-          if (card.kilde) ui.text(ctx, px + 90, py + ph - 90, 'Kilde: ' + card.kilde, 32, { fill: COL.soft, anchor: 'left', weight: 500 });
-          if (L.phase === 'right' && !fromBook) { KG.putFit(ctx, 'item', { kind: 'kloeverblad' }, KG.W / 2 - 60, py + ph - 92, 70, 70); ui.text(ctx, KG.W / 2 - 10, py + ph - 88, '+' + (card.blade || 1), 54, { fill: COL.green, anchor: 'left', weight: 700 }); }
-          else if (L.phase === 'wrong') ui.text(ctx, KG.W / 2, py + ph - 88, 'Kortet ligger i din bog', 36, { fill: COL.soft, weight: 500 });
+        /* læs mere: midt for neden, før man svarer. Bagefter til venstre */
+        const bogArt = { name: 'icon', params: { kind: 'book' } };
+        if (L.phase === 'ask') { if (!tut()) KG.pillBtn(ctx, KG.W / 2 - 200, py + ph - 176, 400, 108, 'Læs mere', () => L.aabnLaes(), 'laes_mere', { gold: false, size: 46, art: bogArt }); }
+        else {
+          KG.pillBtn(ctx, px + 80, py + ph - 150, 340, 96, 'Læs mere', () => L.aabnLaes(), 'laes_mere', { gold: false, size: 42, art: bogArt });
+          if (L.phase === 'right' && !fromBook) { KG.putFit(ctx, 'item', { kind: 'kloeverblad' }, KG.W / 2 - 60, py + ph - 102, 70, 70); ui.text(ctx, KG.W / 2 - 10, py + ph - 98, '+' + (card.blade || 1), 54, { fill: COL.green, anchor: 'left', weight: 700 }); }
+          else if (L.phase === 'wrong') ui.text(ctx, KG.W / 2 + 40, py + ph - 98, 'Kortet ligger i din bog', 36, { fill: COL.soft, weight: 500 });
           KG.btn(ctx, px + pw - 130, py + ph - 100, 76, fromBook ? 'back' : 'check', () => L.done(), 'kort_videre', { gold: true });
         }
         ctx.globalAlpha = 1;
         FX.draw(ctx);
       },
       update(dt) { if (KG.scr !== 'gaard') FX.update(dt); },
-      key(k) { if (L.phase === 'ask' && k >= '1' && k <= String(card.svar.length)) L.answer(+k - 1); else if (L.phase !== 'ask' && (k === 'Enter' || k === ' ' || k === 'Escape')) L.done(); }
+      key(k) {
+        if (L.laes) { if (k === 'Escape' || k === 'Enter') L.lukLaes(); return; }
+        if (L.phase === 'ask' && k >= '1' && k <= String(card.svar.length)) L.answer(+k - 1); else if (L.phase !== 'ask' && (k === 'Enter' || k === ' ' || k === 'Escape')) L.done();
+      }
     };
     return L;
   };
+  /* kildens side åbner i et nyt vindue, så spillet bliver liggende */
+  KG.aabnKilde = (url) => { if (/^https:\/\//.test(url)) window.open(url, '_blank', 'noopener,noreferrer'); };
 
   /* ---------- bogen med de kort, man har samlet ---------- */
   LAG.bog = () => {
@@ -788,7 +827,7 @@
           const x = x0 + (i % 5) * (cw + gap), y = y0 + Math.floor(i / 5) * (ch + gap), got = c.id in st.kort;
           ui.card(ctx, x, y, cw, ch, { selected: false, green: got && st.kort[c.id] === 1 });
           if (got) {
-            const a = c.svar[c.rigtig]; art(ctx, a.art, x + cw / 2, y + 118, 170, 160);
+            const a = c.svar[c.rigtig]; art(ctx, c.billede || a.art, x + cw / 2, y + 118, 190, 165);
             KG.lines(ctx, x + cw / 2, y + 240, a.t || '', 32, cw - 24, { fill: COL.ink, weight: 600 });
             KG.Z(x, y, cw, ch, () => { KG.sfx.tap(); KG.open(LAG.kort(c, true)); }, 'bogkort_' + c.id);
           } else { ui.text(ctx, x + cw / 2, y + ch / 2, '?', 130, { fill: '#d9c4a0', weight: 700 }); KG.Z(x, y, cw, ch, () => { KG.sfx.laast(); KG.say('Det kort har du ikke fundet endnu.'); }, 'bogtom'); }

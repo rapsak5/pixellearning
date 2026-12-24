@@ -4755,5 +4755,325 @@ window.STEMME_KLIP = [
 [
 "kg1189.mp3",
 "Garn."
+],
+[
+"kg1190.mp3",
+"Hvad beskytter biavlerens dragt mod? Sneen, bierne eller regnen?"
+],
+[
+"kg1191.mp3",
+"Hvem fanger mus og rotter på gården? Koen, grisen, katten eller anden?"
+],
+[
+"kg1192.mp3",
+"Hvad spiser mariehønen helst? Æbler, bladlus eller mælk?"
+],
+[
+"kg1193.mp3",
+"Hvad er sommerfuglen, før den får vinger? En frø, en snegl eller en larve?"
+],
+[
+"kg1194.mp3",
+"Hvem er lige blevet klippet? Koen, det lodne får eller det korthårede får?"
+],
+[
+"kg1195.mp3",
+"Hvad laver bierne af blomsternes saft? Mælk, æblemost eller honning?"
+],
+[
+"kg1196.mp3",
+"Hvem får unger, der hedder pattegrise? Fåret, grisen, hønen eller koen?"
+],
+[
+"kg1197.mp3",
+"Hvem har svømmehud mellem tæerne? Hønen, katten, anden eller fåret?"
+],
+[
+"kg1198.mp3",
+"Hvornår jager de fleste ugler? Når solen skinner, når det er nat, eller når det regner?"
+],
+[
+"kg1199.mp3",
+"Hvornår galer hanen især? Midt om dagen, tidligt om morgenen eller når det sner?"
+],
+[
+"kg1200.mp3",
+"Hvornår bliver de fleste lam født? Om vinteren, om efteråret eller om foråret?"
+],
+[
+"kg1201.mp3",
+"Hvad får brødet til at hæve? Sten, sne eller gær?"
+],
+[
+"kg1202.mp3",
+"Hvad er der inde i et æble? Mønter, et æg eller kerner?"
+],
+[
+"kg1203.mp3",
+"Hvem graver gange, så jorden får luft og vand? Hønen, regnormen eller bien?"
+],
+[
+"kg1204.mp3",
+"Hvem kommer flyvende til kløverens blomster? Katten, hunden eller bierne?"
+],
+[
+"kg1205.mp3",
+"Hvor bygger landsvalen sin rede? I jorden, i søen eller inde i stalden?"
+],
+[
+"kg1206.mp3",
+"Hvor flyver svalen hen om vinteren? Op til isen, til Afrika eller ingen steder?"
+],
+[
+"kg1207.mp3",
+"Hvor mange bladlus kan en mariehøne spise på en dag? En, tre eller tredive?"
+],
+[
+"kg1208.mp3",
+"En voksen mariehøne spiser mellem tyve og fyrre bladlus om dagen."
+],
+[
+"kg1209.mp3",
+"Hvor mange gange kan en honningbi stikke et menneske? En gang, ti gange eller hundrede gange?"
+],
+[
+"kg1210.mp3",
+"Hvor meget mælk skal der til et kilo smør? To liter, tyve liter eller to hundrede liter?"
+],
+[
+"kg1211.mp3",
+"Hvor mange timer om dagen tygger koen drøv? En time, omkring syv timer eller hele døgnet?"
+],
+[
+"kg1212.mp3",
+"Hvilken af dem er et bær? Guleroden, kartoflen eller tomaten?"
+],
+[
+"kg1213.mp3",
+"Hvem er en dansk holstein? Den røde ko, den sorte og hvide ko eller fåret?"
+],
+[
+"kg1214.mp3",
+"Hvad er der flest af i Danmark? Køer, mennesker eller grise?"
+],
+[
+"kg1215.mp3",
+"Hvor længe har soen sine unger i maven? En uge, knap fire måneder eller to år?"
+],
+[
+"kg1216.mp3",
+"Hvad er en Gråsten? En ko, et gammelt dansk æble eller en gulerod?"
+],
+[
+"kg1217.mp3",
+"Hvor længe lever en arbejderbi om sommeren? En dag, nogle få uger eller ti år?"
+],
+[
+"kg1218.mp3",
+"Hvad kommer man i mælken, når man laver ost? Sten, løbe eller sne?"
+],
+[
+"kg1219.mp3",
+"Hvornår bliver det meste af hveden sået? Om sommeren, om efteråret eller midt om vinteren?"
+],
+[
+"kg1220.mp3",
+"Hvor giver køerne mest mælk? I Tyskland, i Italien eller i Danmark?"
+],
+[
+"kg1221.mp3",
+"Hvor længe giver en dansk malkeko mælk? En uge, omkring tre år eller tyve år?"
+],
+[
+"kg1222.mp3",
+"Hvordan får bierne vandet ud af honningen? De lægger den i sneen, de vifter med vingerne, eller de hælder den i søen?"
+],
+[
+"kg1223.mp3",
+"Hvor mange ud af ti køer er økologiske? Ti, fem eller en?"
+],
+[
+"kg1224.mp3",
+"Hvad er der mest af i salat? Mælk, mel eller vand?"
+],
+[
+"kg1225.mp3",
+"Hvem er agurken i familie med? Løget, græskarret eller æblet?"
+],
+[
+"kg1226.mp3",
+"Hvornår høster man græskar? Om foråret, om vinteren eller om efteråret?"
+],
+[
+"kg1227.mp3",
+"Hvad bager man af rugmel? Rugbrød, honningkager eller ost?"
+],
+[
+"kg1228.mp3",
+"Rugbrød laves af groft rugmel, vand og salt. Surdejen får brødet til at hæve og giver den syrlige smag."
+],
+[
+"kg1229.mp3",
+"Hvad laver man af havre? Ost, havregryn eller æblemost?"
+],
+[
+"kg1230.mp3",
+"Hele havrekernen bliver valset flad til havregryn. Derfor er havregryn fuldkorn. Danskerne spiser cirka seks kilo hver om året."
+],
+[
+"kg1231.mp3",
+"Hvad er Clara Frijs? En ko, et æble eller en pære?"
+],
+[
+"kg1232.mp3",
+"Hvor mange surkirsebærtræer skal der til, før man får bær? Et træ, tre træer eller ti træer?"
+],
+[
+"kg1233.mp3",
+"Hvor mange køer af racen jysk kvæg er der tilbage? To, et par hundrede eller en million?"
+],
+[
+"kg1234.mp3",
+"Hvor kan dansk landfår klare sig? Nede i søen, oppe på isen eller ude i klitterne?"
+],
+[
+"kg1235.mp3",
+"Hvad ligger dyrene blødt på? Sten, halm eller mønter?"
+],
+[
+"kg1236.mp3",
+"Hvem hjælper med at bestøve æbler og kløver? Sneglen, hunden eller de vilde bier?"
+],
+[
+"kg1237.mp3",
+"Hvad er der i en grøntkasse fra gården? Garn, sten eller grøntsager?"
+],
+[
+"kg1238.mp3",
+"Hvilken fisk er akut truet? Ålen, aborren eller skallen?"
+],
+[
+"kg1239.mp3",
+"Ålen er akut truet. Lystfiskere må ikke fange ål, hverken i havet eller i søer og åer."
+],
+[
+"kg1240.mp3",
+"Hvor lang skal en gedde være, før man må tage den med hjem? Ti, tredive eller tres centimeter?"
+],
+[
+"kg1241.mp3",
+"Er gedden kortere, skal den sættes ud igen. Gedden er også fredet fra 15. marts til 30. april."
+],
+[
+"kg1242.mp3",
+"Hvor lang skal en sandart være, før man må tage den med hjem? 30, 50 eller 80 centimeter?"
+],
+[
+"kg1243.mp3",
+"Sandarten skal være mindst 50 centimeter. Den er fredet hele maj."
+],
+[
+"kg1244.mp3",
+"Hvor kommer signalkrebsen fra? Italien, Nordamerika eller Danmark?"
+],
+[
+"kg1245.mp3",
+"Den blev sat ud i Danmark i 1970’erne. Nu er den invasiv og kan smitte vores egen flodkrebs med krebsepest."
+],
+[
+"kg1246.mp3",
+"Hvem hører naturligt hjemme i Danmark? Signalkrebsen, minken eller flodkrebsen?"
+],
+[
+"kg1247.mp3",
+"Alle de andre krebs i danske søer og åer kommer fra andre lande."
+],
+[
+"kg1248.mp3",
+"Hvilken svamp er dødeligt giftig? Grøn fluesvamp, kantarel eller Karl Johan?"
+],
+[
+"kg1249.mp3",
+"Grøn fluesvamp er dødeligt giftig. Spis aldrig en svamp, før en voksen, der kender svampe, har tjekket den."
+],
+[
+"kg1250.mp3",
+"Vilde svampe skal varmes, før man spiser dem."
+],
+[
+"kg1251.mp3",
+"Mange vilde svampe giver ondt i maven, hvis man spiser dem rå."
+],
+[
+"kg1252.mp3",
+"Fra hvilken alder skal man have fisketegn for at fiske med stang? Fra 18 år, fra 5 år eller aldrig?"
+],
+[
+"kg1253.mp3",
+"Fra man er 18, til man får folkepension. Net og ruser kræver et fritidsfiskertegn, og det kan man få fra 12 år."
+],
+[
+"kg1254.mp3",
+"Hvordan er røgen, når man koldrøger en fisk? Brændende varm, kølet af eller våd?"
+],
+[
+"kg1255.mp3",
+"Røgen køler af, før den når fisken. Ved varmrøgning er der 75 til 90 grader, så fisken bliver varm hele vejen igennem."
+],
+[
+"kg1256.mp3",
+"Hvilket træ er bedst til røgning? Bøg, gran eller fyr?"
+],
+[
+"kg1257.mp3",
+"Hårdt træ som bøg og el er bedst til røgning. Gran og fyr er ikke gode til det."
+],
+[
+"kg1258.mp3",
+"Minken hører naturligt hjemme i Danmark."
+],
+[
+"kg1259.mp3",
+"Minken kommer fra Nordamerika. De vilde mink stammer fra dyr, der er sluppet ud fra minkfarme."
+],
+[
+"kg1260.mp3",
+"Hvad spiser odderen? Gulerødder, brød eller fisk?"
+],
+[
+"kg1261.mp3",
+"Odderen lever ved rent vand og spiser fisk, krebs og frøer."
+],
+[
+"kg1262.mp3",
+"Hvad kan man lave af tagrør? Ost, et tag eller mønter?"
+],
+[
+"kg1263.mp3",
+"Tagrør vokser i rørskove ved søer og fjorde. Før i tiden blev de høstet om vinteren, når isen kunne bære."
+],
+[
+"kg1264.mp3",
+"Hvad fanger vandflagermusen over søen? Gulerødder, insekter eller æbler?"
+],
+[
+"kg1265.mp3",
+"Om natten flyver den lavt hen over søen og kan tage insekter lige fra vandoverfladen."
+],
+[
+"kg1266.mp3",
+"Hvad skal der ske med nyt brænde, før man fyrer med det? Det skal i søen, det skal ud i sneen, eller det skal tørre under tag?"
+],
+[
+"kg1267.mp3",
+"Nyfældet træ skal tørre cirka et år under tag, til der kun er 18 til 20 procent vand tilbage. Vådt brænde ryger og forurener mere."
+],
+[
+"kg1268.mp3",
+"Hvor mange gange om året bliver en økologisk gård mindst kontrolleret? Aldrig, en gang eller halvtreds gange?"
+],
+[
+"kg1269.mp3",
+"Økologiske gårde bliver kontrolleret mindst én gang om året. Nogle af besøgene kommer uden at være meldt."
 ]
 ];

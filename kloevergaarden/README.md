@@ -6,6 +6,18 @@ Siden ligger på https://pixellearning.dk/kloevergaarden/. Det her er prototypen
 Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen server. Alle stier er relative.
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
+
+## V3.17 (Kaspers ønske 24/12 2026): kløverspørgsmålene, mejeriet og køernes skur
+
+* **Før:** 143 kort, 75 af dem ja eller nej, og 64 af de 75 var ja. **Nu:** 22 ja/nej-kort (11 ja, 11 nej) og 121 kort med tre eller fire billeder.
+* `src/data/cards5.js` retter kortene efter alle andre kortfiler: 53 omskrevne spørgsmål, billeder på svar der manglede, billede på ja/nej-kortene og læs mere (`mere`, `link`). Samme id, så gemte spil passer.
+* `src/art/spoerg.js`: `spm` (små tegninger), `fil` (en malet fil direkte) og `KG.SPM` (mængder, kalender, lineal, ur, kage).
+* **Læs mere** (`LAG.kort`, `L.laes`): billede, tekst, kilde og stor pil tilbage. Kan åbnes, før man svarer, ikke i øvebanen. "Se siden" åbner kilden i et nyt vindue. 79 kort har link. Feltet `citat: { tekst, af }` er klar til kildens egen tekst, når der er lov til at bruge den.
+* Rettede fakta: ål (lystfiskeri forbudt overalt), mariehøns (20 til 40 bladlus om dagen) og økologikontrol.
+* 80 nye lydfiler, kg1190 til kg1269, Isabella, eleven_v4.
+* Mejeriet flyttet (`KG.BYG_PLADS.mejeri`). Køerne har fået `bygning_koskur`, og fårenes skur er skiftet (samme tegning uden skilt). Lavet med Gemini.
+* Test: `tools/test_v317.cjs`.
+
 ## V3.16 (23/12 2026): priser ved Søen og samme vinduer som på gården
 
 Kaspers ønske 23/12 kl. 7.01: ved Søen skal prisen stå tydeligt, så man kan se, hvad man får for svampe og brænde. Søens udseende må gerne være lidt anderledes end gårdens, men brugerfladen skal være ens.
