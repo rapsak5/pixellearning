@@ -15,7 +15,6 @@ Bag PixelLearning står Kasper Bergstrøm, læringsspecialist og e-læringskonsu
 - [Skraldehelten](https://pixellearning.dk/skraldehelten-spil): 3D-spil om affaldssortering for børn, der ikke kan læse endnu. Saml skraldet op, og giv det til den rigtige spand: madaffald, plast, papir eller glas. Dansk med oplæsning. Prototype med én øvebane. [Spil](https://pixellearning.dk/skraldehelten/)
 - [Må jeg være med?](https://pixellearning.dk/majegvaeremed/): 3D-spil om venskab på legepladsen for børn, der ikke kan læse endnu. Se, hvem der står alene, og hvem der har brug for hjælp. Dansk med oplæsning. Prototype med én øvebane.
 - [Klar til toget](https://pixellearning.dk/klartiltoget/): 3D-spil om at færdes sikkert på perronen. Stop bag den gule streg, gå aldrig ned på skinnerne, og vent, til de andre er steget ud. Dansk med oplæsning. Prototype med én øvebane.
-- [Musen på biblioteket](https://pixellearning.dk/musen/): 3D-spil om at tage hensyn. Hold fingeren nede, så lister musen, og slip, når nogen kigger op. Dansk med oplæsning. Prototype med én øvebane.
 - [Jeg kan selv](https://pixellearning.dk/jegkanselv/): 3D-spil om at klæde sig på efter vejret og i den rigtige rækkefølge. Dansk med oplæsning. Prototype med én øvebane.
 
 ## Spil til voksne

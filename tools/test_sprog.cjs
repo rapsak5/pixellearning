@@ -25,7 +25,7 @@ const erNeutral = t => NEUTRAL.has(t) || !/[A-Za-zÆØÅæøå]{2}/.test(t) || /
 const LATIN = new Set();   // latinske artsnavne paa Kend Dyrene-siden, fyldes fra siden selv
 
 const SIDER = ['/', '/odderen-spil', '/tandfeen-spil', '/zoo-spil', '/kloevergaarden-spil', '/kenddyrene-spil', '/kendmaskinerne-spil', '/skraldehelten-spil', '/julefrokost-spil', '/deloitte-spil', '/frb-spil', '/findes-ikke'];
-const FLAG = { odderen: 1, tandfeen: 1, zoo: 1, kloevergaarden: 1, kenddyrene: 3, kendmaskinerne: 3, skraldehelten: 1, majegvaeremed: 1, klartiltoget: 1, musen: 1, jegkanselv: 1, julefrokost: 1, deloitte: 1, frb: 1 };
+const FLAG = { odderen: 1, tandfeen: 1, zoo: 1, kloevergaarden: 1, kenddyrene: 3, kendmaskinerne: 3, skraldehelten: 1, majegvaeremed: 1, klartiltoget: 1, jegkanselv: 1, julefrokost: 1, deloitte: 1, frb: 1 };
 
 (async () => {
   const srv = http.createServer((q, s) => {
@@ -132,7 +132,7 @@ const FLAG = { odderen: 1, tandfeen: 1, zoo: 1, kloevergaarden: 1, kenddyrene: 3
     const pg = await side('/', null);
     tjek('uden valg er siden dansk', await pg.evaluate(() => document.documentElement.lang === 'da' && document.querySelector('h1').getAttribute('aria-label') === 'Vælg et spil'));
     const fl = await pg.evaluate(() => [...document.querySelectorAll('.tile')].map(t => [t.getAttribute('href').replace(/[\/?].*$|^\//g, '') || t.getAttribute('href'), t.querySelectorAll('.scr .pl-flag').length, t.querySelector('.pl-flags').getAttribute('aria-label')]));
-    tjek('femten spil med flag', fl.length === 15 && fl.every(f => f[1] >= 1), JSON.stringify(fl));
+    tjek('fjorten spil med flag', fl.length === 14 && fl.every(f => f[1] >= 1), JSON.stringify(fl));
     tjek('Kend Dyrene har tre flag og Late for the Party det engelske', await pg.evaluate(() => document.querySelector('.tile[data-id=kend]').querySelectorAll('.pl-flag').length === 3 && document.querySelector('.tile[data-id=party] .pl-flags').getAttribute('aria-label') === 'Sprog: engelsk'));
     await Promise.all([pg.waitForNavigation(), pg.click('.pl-sprog [data-pl-sprog=en]')]); await vent(300);
     tjek('flaget skifter til engelsk', await pg.evaluate(() => document.documentElement.lang === 'en' && /lang=en/.test(location.search) && document.querySelector('h1').getAttribute('aria-label') === 'Pick a game'));
