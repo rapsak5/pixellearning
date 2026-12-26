@@ -7,6 +7,28 @@ Ren canvas og almindelig JavaScript. Ingen build, ingen biblioteker, ingen serve
 Aftalen mellem motor og grafik står i `KONTRAKT.md`.
 
 
+## V3.18 (Kaspers ønske 26/12 2026): mere at lave, når gården er bygget op
+
+Kasper og hans kone har efter 3 til 4 uger 50.000 mønter og har bygget det, de har lyst til. V3.18 er motoren til næste lag. Billederne kommer bagefter fra Gemini og ChatGPT.
+
+* **Flere bistader:** det første købes i butikken som før. Plusset ved bistadet åbner vinduet Bistader, hvor nr. 2 til 5 købes (2.000, 3.500, 5.500 og 8.000 mønter og 2 til 5 kløverblade). Hvert bistade giver 2 honning mere pr. omgang. `KG.BISTADER`, `SIM.bistader`, `SIM.koebBistade`, `st.bistader`.
+* **Dyrene kan give kød:** høns æg eller kylling, køer mælk eller oksekød, får uld eller lammekød, grise bacon eller skinke. En rund knap ved folden viser, hvad flokken giver, og åbner valget (to store knapper i dyrets vindue). Skiftet gælder fra næste fodring. Kød tager 4 til 6 timer og giver lidt mindre i timen, men mere pr. gang. Dyrene bliver på gården, som da grisene kun gav bacon. `KG.DYR[id].valg`, `SIM.dyrP`, `SIM.dyrValg`, `f.v` og `f.pv`.
+* **Slagterboden:** gårdbutikkens nabo på Gården (niveau 9, 3, 5 og 7 hylder). Egne hylder til kød, bacon, skinke og det røgede. Samme vindue som gårdbutikken med to faner. `SIM.BUTIK`, `SIM.sb*`, `st.slagter`, `LAG.gaardbutik('slagter')`.
+* **Røgeriet ved Søen:** røget skinke, spegepølse (skinke og bacon), saltkød, røget lammekølle og røget kylling.
+* **Sylteriet** (Marken ved drivhuset, niveau 9): sylteagurker, syltede løg og surkål. **Ismejeriet** (Skovkanten, niveau 10): jordbæris, hindbæris, kirsebæris og honningis af mælk, æg, bær og honning. Begge er ruiner, der renoveres, har to pladser fra start og kan udvides, få portioner og stjerner som de andre huse.
+* **Mejeriet:** hytteost (4 mælk til 3 hytteost på 1 time). **Spinderiet:** halstørklæde (2 garn, 3 timer) og sweater (3 garn, 5 timer). Prisen står på opskriften (`o.pris`), ellers ville reglen om dobbelt værdi blive lagt oven på garnets.
+* **Figentræet** (niveau 17): én sort, Bornholmerfigen. Sætter frugt uden bier og uden en anden sort (`uafh`). 12 figner hver 2,5 time. Syltehuset koger figensyltetøj.
+* **Flere får:** op til 8 (før 6).
+* **Bestillingerne** kan bede om de nye varer, og gårdbutikken kan sælge is, hytteost, syltede grøntsager, figner, sweatere og halstørklæder.
+
+**Filer:** `src/data/udvid.js` (varer, opskrifter, huse, tal), `src/sim/udvid.js` (slagterboden), `src/art/udvid.js` (de 21 nye varer tegnet i kode). Dyrenes valg og bistaderne står i `src/sim/have.js`. Vinduerne i `src/screens/lag.js` (`LAG.dyr`, `LAG.gaardbutik`, `LAG.bistader`, `LAG.trae`), kortet i `src/screens/gaard.js`.
+
+**Billeder, der mangler:** sylteriet, ismejeriet og slagterboden låner et spejlvendt billede af syltehuset, mejeriet og gårdbutikken. Figentræet låner pæretræet uden frugt. De 21 varer er tegnet i kode. Når et billede med det rigtige navn står i manifestet (`hus_sylteri`, `hus_sylteri_ruin`, `hus_ismejeri`, `hus_ismejeri_ruin`, `hus_slagterbod`, `hus_slagterbod_ruin`, `trae_figen`, `trae_figen_ung`, `trae_figen_frugt`, `vare_<id>`), bruger `src/art/dybde.js` det af sig selv. Prompterne står i projektets `claude/kloevergaarden-v318-billedprompt.md`.
+
+**Test:** `tools/test_v318.cjs` (69 tjek af reglerne i Node og 28 i hovedløs Chrome). **Ikke testet:** rigtig telefon, balancen over flere dage (robotten kender ikke det nye), og ingen af de nye replikker har lyd med Isabella.
+
+**Spørgsmål til Kasper eller en fagperson:** skal dyrene blive på gården, når de giver kød, eller skal de købes igen? Er saltkød, spegepølse (skinke og bacon) og røget lammekølle de rigtige varer? Hytteost eller mozzarella?
+
 ## V3.17 (Kaspers ønske 24/12 2026): kløverspørgsmålene, mejeriet og køernes skur
 
 * **Før:** 143 kort, 75 af dem ja eller nej, og 64 af de 75 var ja. **Nu:** 22 ja/nej-kort (11 ja, 11 nej) og 121 kort med tre eller fire billeder.

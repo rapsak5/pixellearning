@@ -26,6 +26,7 @@
   SIM.pollination = function (st, art) {
     var R = KG.REGLER; art = art || 'aeble';
     var n = SIM.treeSorts(st, art), selv = st.trees.some(function (t) { return t.sort && KG.TREES[t.sort].art === art && KG.TREES[t.sort].selv; });
+    if (KG.TRAE_ARTER[art] && KG.TRAE_ARTER[art].sorter.every(function (so) { return KG.TREES[so].uafh; })) return 1;   // V3.18: figner sætter frugt uden bestøvning
     if (n >= 2 || selv) return has(st, 'bistade') ? 1 : R.toSorter;
     return R.enSort;
   };
@@ -175,6 +176,22 @@
     return { ok: true, n: f.n };
   };
   SIM.foderNeed = function (st, id) { return KG.DYR[id].aed * st.dyr[id].n; };
+  /* V3.18 (Kaspers ønske 26/12): flokken kan give kød i stedet (KG.DYR[id].valg). f.v er det, man har valgt.
+     f.pv er det, flokken giver i den omgang, der er i gang (sat ved fodring), så et skift først gælder fra næste fodring.
+     SIM.dyrP svarer med det, der gælder lige nu: { i, giver, antal, tid, navn, rigtig } */
+  SIM.dyrP = function (st, id, i) {
+    var D = KG.DYR[id], f = st && st.dyr[id], V = D.valg;
+    if (i == null) i = f ? (f.readyAt ? f.pv | 0 : f.v | 0) : 0;
+    var m = V && V[i] && i > 0 ? V[i] : null;
+    return { i: m ? i : 0, giver: m ? m.giver : D.giver, antal: m ? m.antal : D.antal, tid: m ? m.tid : D.tid, navn: V && V[m ? i : 0] ? V[m ? i : 0].navn : '', rigtig: m && m.rigtig ? m.rigtig : D.rigtig };
+  };
+  SIM.dyrValg = function (st, id, i) {
+    var D = KG.DYR[id], f = st.dyr[id]; if (!D || !f || !D.valg || !D.valg[i]) return { ok: false, why: 'ukendt' };
+    if ((f.v | 0) === i) return { ok: true, i: i, uaendret: true, senere: !!f.readyAt && (f.pv | 0) !== i };
+    f.v = i; if (!f.readyAt) f.pv = i;
+    tael(st, 'dyrvalg_' + id);
+    return { ok: true, i: i, senere: !!f.readyAt };
+  };
   /* foderet købes for mønter, når dyrene skal fodres (der er intet lager) */
   SIM.foderPris = function (st, id) { var D = KG.DYR[id]; return SIM.foderNeed(st, id) * KG.CROPS[D.foder].pris; };
   SIM.flokView = function (st, id, now) {
@@ -196,19 +213,20 @@
     if (f.readyAt) return { ok: false, why: 'maet' };
     var pris = SIM.foderPris(st, id); if (st.moenter < pris) return { ok: false, why: 'raad', pris: pris };
     st.moenter -= pris;
-    f.fedAt = now; f.readyAt = now + D.tid * 1000;
+    f.pv = f.v | 0;   // V3.18: det, flokken er valgt til at give, låses for denne omgang
+    f.fedAt = now; f.readyAt = now + SIM.dyrP(st, id).tid * 1000;
     tael(st, 'fodr_' + id);
     return { ok: true };
   };
   SIM.collect = function (st, id, now) {
     var D = KG.DYR[id], f = st.dyr[id]; if (!f || !f.readyAt || now < f.readyAt) return { ok: false, why: 'ikke_klar' };
-    var n = D.antal * f.n, g = 0;
-    if (D.giver && n && !SIM.kanGemme(st, D.giver, f.plage && KG.PLAGE_R ? Math.max(1, Math.round(n * KG.PLAGE_R.tab)) : n)) return SIM.ikkePlads(st, D.giver, n);
+    var P = SIM.dyrP(st, id), n = P.antal * f.n, g = 0;   // V3.18: æg eller kød, mælk eller kød, uld eller kød, bacon eller skinke
+    if (P.giver && n && !SIM.kanGemme(st, P.giver, f.plage && KG.PLAGE_R ? Math.max(1, Math.round(n * KG.PLAGE_R.tab)) : n)) return SIM.ikkePlads(st, P.giver, n);
     if (f.plage && KG.PLAGE_R) { n = Math.max(1, Math.round(n * KG.PLAGE_R.tab)); f.plage = 0; }   // mider uden rengøring (v0.21)
-    var v = 0; if (D.giver && n) { v = SIM.earn(st, D.giver, n); tael(st, 'hoest_' + D.giver, n); }
+    var v = 0; if (P.giver && n) { v = SIM.earn(st, P.giver, n); tael(st, 'hoest_' + P.giver, n); }
     if (D.goedning) { var before = st.kompost; st.kompost = Math.min(KG.REGLER.kompostMax, st.kompost + D.goedning * f.n); g = st.kompost - before; }
-    f.fedAt = 0; f.readyAt = 0;
-    return { ok: true, vare: D.giver, n: n, moenter: v, goedning: g, gemt: D.giver ? SIM.sidstGemt || 0 : 0 };
+    f.fedAt = 0; f.readyAt = 0; f.pv = f.v | 0;
+    return { ok: true, vare: P.giver, n: n, moenter: v, goedning: g, gemt: P.giver ? SIM.sidstGemt || 0 : 0 };
   };
   /* dødt ved (altid i Skovkanten) og insekthotel (fra butikken) */
   SIM.vedOpen = function (st, key) { return !!st.omraader.skovkanten && (key === 'log' || has(st, 'hotel')); };
@@ -227,6 +245,17 @@
   /* ---------- honning (v0.29b, Kaspers ønske 12/12) ----------
      Bistadet laver en portion honning hvert halvanden time (højst tre venter). Man skal have biavlerdragten for at tage den */
   KG.HONNING = { hver: 5400, portion: 2, max: 3 };
+  /* V3.18 (Kaspers ønske 26/12): flere bistader. Det første købes i butikken, de næste ved bistadet (KG.BISTADER).
+     st.bistader er de ekstra. Alle bistader har honning klar på samme tid */
+  SIM.bistader = function (st) { return has(st, 'bistade') ? 1 + Math.max(0, Math.min((KG.BISTADER ? KG.BISTADER.max : 1) - 1, st.bistader | 0)) : 0; };
+  SIM.bistadePris = function (st) { var n = SIM.bistader(st); if (!n || !KG.BISTADER || n >= KG.BISTADER.max) return null; return KG.BISTADER.pris[n - 1] || null; };
+  SIM.koebBistade = function (st) {
+    if (!has(st, 'bistade')) return { ok: false, why: 'bistade' };
+    var p = SIM.bistadePris(st); if (!p) return { ok: false, why: 'fuld' };
+    if (!SIM.afford(st, p)) return { ok: false, why: 'raad' };
+    SIM.pay(st, p); st.bistader = (st.bistader | 0) + 1; tael(st, 'bistade');
+    return { ok: true, n: SIM.bistader(st) };
+  };
   SIM.honningKlar = function (st, now) {
     if (!has(st, 'bistade')) return 0;
     var H = KG.HONNING; return Math.max(0, Math.min(H.max, Math.floor((now - (st.ved.honning || now)) / (H.hver * 1000))));
@@ -236,7 +265,7 @@
     if (!has(st, 'bistade')) return { ok: false, why: 'bistade' };
     var n = SIM.honningKlar(st, now); if (n < 1) return { ok: false, why: 'ingen' };
     if (!has(st, 'biavler')) return { ok: false, why: 'dragt', n: n };
-    var H = KG.HONNING, k = n * H.portion;
+    var H = KG.HONNING, k = n * H.portion * SIM.bistader(st);   // V3.18: hvert bistade giver en portion
     if (!SIM.kanGemme(st, 'honning', k)) return SIM.ikkePlads(st, 'honning', k);
     st.ved.honning = n >= H.max ? now : st.ved.honning + n * H.hver * 1000;
     var v = SIM.earn(st, 'honning', k); tael(st, 'hoest_honning', k); st.stat.hoest++;
@@ -349,6 +378,8 @@
     /* V3.01 (del H): andre sorter, der giver deres egen vare (hvide asparges), når man har dyrket dem */
     Object.keys(KG.SORT || {}).forEach(function (id) { var so = KG.SORT[id]; if (so.vare && so.vare !== 'spelt' && v.indexOf(so.crop) >= 0 && v.indexOf(so.vare) < 0 && (st.sorter[id] || (SIM.har && SIM.har(st, so.vare)))) v.push(so.vare); });
     if (has(st, 'bistade') && has(st, 'biavler')) v.push('honning');
+    /* V3.18: det, flokkene er valgt til at give lige nu (kød eller skinke) */
+    for (var dk in KG.DYR) if (KG.DYR[dk].valg && st.dyr[dk] && st.dyr[dk].n) { var pg = SIM.dyrP(st, dk).giver; if (pg && v.indexOf(pg) < 0) v.push(pg); }
     return v;
   };
   /* modtageren og de varer, den kan bede om lige nu */

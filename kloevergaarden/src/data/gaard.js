@@ -180,6 +180,7 @@
     /* tre gange igennem, så varer lavet af forædlede varer (brød af mel, honningkager af smør) får de nye priser */
     for (var gang = 0; gang < 3; gang++) (KG.HUSE || []).forEach(function (id) { (KG.BYG[id].opskrift || []).forEach(function (o) {
       if (o.saeg) return;   // drivhuset dyrker afgrøder. Deres pris følger marken
+      if (o.pris) { for (var kp in o.ud) if (KG.CROPS[kp]) KG.CROPS[kp].pris = o.pris; return; }   // V3.18: prisen står på opskriften (sweater og halstørklæde)
       var ind = 0, ud = 0, k; for (k in o.ind) ind += o.ind[k] * KG.CROPS[k].pris; for (k in o.ud) ud += o.ud[k];
       var v = Math.max(R.gulv * ind, ind + R.A * Math.sqrt(o.tid / 60));
       for (k in o.ud) KG.CROPS[k].pris = Math.max(1, Math.round(v / ud));

@@ -743,7 +743,9 @@
       if (!bu.sort) return;
       items.push({ n: 'berrybush', p: { kind: bu.sort, stage: v.doed ? 1 : v.stage, snow, seed: s.id }, gx: s.gx, gy: s.gy, k: v.doed ? 1.05 : 1.25, filter: v.doed ? 'grayscale(0.9) sepia(0.6) brightness(0.62)' : slidFilter(v.alder, true) });
     });
-    if (SIM.has(st, 'bistade')) { items.push({ n: 'beehive', p: {}, gx: O.bistade[0], gy: O.bistade[1] }); if (open) R.flyers(items, 'bee', 3, O.bistade[0], O.bistade[1], 2.6, t, 3); }
+    if (SIM.has(st, 'bistade')) { items.push({ n: 'beehive', p: {}, gx: O.bistade[0], gy: O.bistade[1] }); if (open) R.flyers(items, 'bee', 3, O.bistade[0], O.bistade[1], 2.6, t, 3);
+      /* V3.18: de ekstra bistader står ved siden af det første */
+      if (KG.BISTADER) for (let i = 0; i < SIM.bistader(st) - 1; i++) { const q = KG.BISTADER.plads[i]; if (q) items.push({ n: 'beehive', p: {}, gx: O.bistade[0] + q[0], gy: O.bistade[1] + q[1] }); } }
     if (open) { pyntItems(items, 'frugthaven', snow); bygItems(items, 'frugthaven', t); midlerItems(items, 'frugthaven'); }
     else if (open && SIM.treeSorts(st) >= 2) R.flyers(items, 'bee', 1, O.bistade[0], O.bistade[1], 2.4, t, 3);
     if (open && KG.NATUR_UI) KG.NATUR_UI.items(items, 'frugthaven', t);   // V3.01
@@ -793,6 +795,8 @@
       KG.Z(c[0] - 50, c[1] - 100, 100, 110, () => G.tagHonning(), 'bistade');
       if (n > 0) { small(ctx, c[0], by + bob, 0.85, () => { ui.ready(ctx, 0, 0, 'honning'); if (n > 1) ui.badge(ctx, 40, -34, n, 22); if (!SIM.has(st, 'biavler')) ui.warn(ctx, 48, -30, 22); }); KG.ZC(c[0], by, 64, () => G.tagHonning(), 'honning'); }
       else small(ctx, c[0], by + 20, 0.7, () => ui.timer(ctx, 0, 0, SIM.clock(SIM.honningLeft(st, now))));
+      /* V3.18 (Kaspers ønske 26/12): flere bistader. Plusset åbner bistadernes vindue */
+      if (KG.BISTADER && KG.LAG.bistader && !(KG.TUT && KG.TUT.active())) KG.plusBtn(ctx, c[0] + 74, c[1] - 6, () => { KG.sfx.tap(); KG.open(KG.LAG.bistader()); }, 'flere_bistader', 20);
     }
     if (KG.NATUR_UI) KG.NATUR_UI.ui(ctx, t, 'frugthaven');   // V3.01
     /* bestøvning: tre bier. Én sort giver én bi, to sorter to, og bistadet den tredje */
@@ -818,11 +822,18 @@
     if (v.gemt) { small(ctx, c[0], by + 20, 0.85, () => { ui.pill(ctx, -110, -40, 220, 80, { gold: false }); ui.text(ctx, 0, 2, 'Gemmer sig', 32, { fill: KG.COL.ink, weight: 700, fit: 190 }); }); return; }
     if (v.state === 'tom' && st.niveau < (D.niveau || 1)) { ui.pill(ctx, c[0] - 110, c[1] - 70, 220, 70, { gold: false }); KG.putFit(ctx, 'icon', { kind: 'star' }, c[0] - 62, c[1] - 35, 50, 50); ui.text(ctx, c[0] + 18, c[1] - 33, 'Niv. ' + D.niveau, 36, { fill: KG.COL.ink, weight: 700 }); }
     else if (v.state === 'tom') KG.plusBtn(ctx, c[0], c[1] - 40, () => G.tapFlok(id), 'dyr_' + id, 30);
-    else if (v.state === 'klar') { const fuld = D.giver && !G.pladsTil(D.giver, D.antal * v.n); small(ctx, c[0], by + bob, 0.85, () => { ui.ready(ctx, 0, 0, D.giver || 'regnorm'); if (fuld) ui.warn(ctx, 48, -30, 22); }); KG.ZC(c[0], by, 64, () => G.tapFlok(id), 'saml_' + id); }
+    else if (v.state === 'klar') { const P = SIM.dyrP(st, id), fuld = P.giver && !G.pladsTil(P.giver, P.antal * v.n); small(ctx, c[0], by + bob, 0.85, () => { ui.ready(ctx, 0, 0, P.giver || 'regnorm'); if (fuld) ui.warn(ctx, 48, -30, 22); }); KG.ZC(c[0], by, 64, () => G.tapFlok(id), 'saml_' + id); }   // V3.18: æg eller kød
     else if (v.state === 'sulten') { small(ctx, c[0], by + bob, 0.85, () => { ui.ready(ctx, 0, 0, D.foder); if (!v.kan) ui.warn(ctx, 48, -30, 22); }); KG.ZC(c[0], by, 64, () => G.tapFlok(id), 'fodr_' + id); }
     else small(ctx, c[0], by + 20, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(v.left)));
     if (id === 'hoens') plageMark(ctx, KG.time || 0, 'd', 'hoens', c[0] + 150, by - 40);
     if (v.n && v.n < D.max) { const e = ISO.iso(w.gx + w.w, w.gy + w.d); KG.plusBtn(ctx, e[0] + 24, e[1] - 20, () => KG.open(KG.LAG.dyr(id)), 'flere_' + id, 20); }
+    /* V3.18 (Kaspers ønske 26/12): en lille rund knap ved folden viser, hvad flokken giver (æg eller kød). Tryk åbner valget */
+    if (v.n && D.valg && !(KG.TUT && KG.TUT.active())) {
+      const e2 = ISO.iso(w.gx, w.gy + w.d), P2 = SIM.dyrP(st, id, st.dyr[id].v | 0), vx = e2[0] - 20, vy = e2[1] - 26;
+      ctx.save(); ctx.fillStyle = '#fff8e6'; ctx.strokeStyle = '#8a5a2a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(vx, vy, 34, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore();
+      KG.putFit(ctx, 'item', { kind: P2.giver }, vx, vy, 46, 46);
+      KG.ZC(vx, vy, 40, () => { KG.sfx.tap(); KG.open(KG.LAG.dyr(id)); }, 'valg_' + id);
+    }
   }
 
   /* ---------- huse og hjælpere (v0.12) ---------- */
@@ -1163,27 +1174,32 @@
       else { const r = KG.BYG[id].opskrift.findIndex((o, j) => SIM.kanLave(st, id, j)); if (r >= 0) bobbel(ctx, c[0], by + bob, { kind: Object.keys(KG.BYG[id].opskrift[r].ud)[0], gold: true }, () => G.tapByg(id), 'kan_' + id);
         else if (pv.laver) small(ctx, c[0], by + 20, 0.8, () => ui.timer(ctx, 0, 0, SIM.clock(pv.laver.left))); }
     });
-    if (area === 'gaarden') butikUI(ctx, t);
+    if (area === 'gaarden') { butikUI(ctx, t); butikUI(ctx, t, 'slagter'); }
   }
   /* v0.29: gårdbutikken. Penge i kassen giver en mønt-boble, tomme hylder en vare-boble */
-  function butikUI(ctx, t) {
-    const st = KG.st, now = KG.now(), q = KG.BYG_PLADS.gaardbutik; if (!q || !SIM.bygLvl(st, 'gaardbutik', now) || st.byg.gaardbutik.doneAt) return;
-    const c = ISO.iso(q[1], q[2]), k = (q[3] || 1.3) * ISO.K, by = c[1] - 70 * k - 20, bob = Math.sin(t * 3.2) * 5, v = SIM.butikView(st, now);
-    if (v.kasse > 0) { bobbel(ctx, c[0], by + bob, { kind: 'coin', gold: true }, () => G.butikKasse(), 'kasse'); return; }
-    const kan = SIM.butikKan(st);
-    if (v.tomme && kan.length) bobbel(ctx, c[0], by + bob, { kind: kan[0], gold: true }, () => G.tapByg('gaardbutik'), 'hylde_tom');
+  /* V3.18: hvem er 'slagter' for slagterboden. Uden hvem er det gårdbutikken som før (SIM.BUTIK i sim/udvid.js) */
+  function butikUI(ctx, t, hvem) {
+    const BU = hvem && SIM.BUTIK ? SIM.BUTIK[hvem] : null, bid = BU ? BU.byg : 'gaardbutik', sl = !!BU;
+    const st = KG.st, now = KG.now(), q = KG.BYG_PLADS[bid]; if (!q || !KG.BYG[bid] || !SIM.bygLvl(st, bid, now) || st.byg[bid].doneAt) return;
+    const c = ISO.iso(q[1], q[2]), k = (q[3] || 1.3) * ISO.K, by = c[1] - 70 * k - 20, bob = Math.sin(t * 3.2) * 5, v = sl ? BU.view(st, now) : SIM.butikView(st, now);
+    if (v.kasse > 0) { bobbel(ctx, c[0], by + bob, { kind: 'coin', gold: true }, () => G.butikKasse(hvem), sl ? 'kasse_slagter' : 'kasse'); return; }
+    const kan = sl ? BU.kan(st) : SIM.butikKan(st);
+    if (v.tomme && kan.length) bobbel(ctx, c[0], by + bob, { kind: kan[0], gold: true }, () => G.tapByg(bid), sl ? 'hylde_tom_slagter' : 'hylde_tom');
   }
-  G.butikKasse = () => {
-    const st = KG.st, q = KG.BYG_PLADS.gaardbutik, r = SIM.butikKasse(st, KG.now()); if (!r.ok) return r;
+  G.butikKasse = (hvem) => {
+    const BU = hvem && SIM.BUTIK ? SIM.BUTIK[hvem] : null, bid = BU ? BU.byg : 'gaardbutik';
+    const st = KG.st, q = KG.BYG_PLADS[bid], r = BU ? BU.kasse(st, KG.now()) : SIM.butikKasse(st, KG.now()); if (!r.ok) return r;
     let c = [KG.LW / 2, KG.H / 2 + 120]; if (q) { setIso(q[0]); c = ISO.iso(q[1], q[2]); } KG.sfx.moent(); G.farmer.hop = 1;
     FX.fly('coin', c[0], c[1] - 120, Math.min(12, Math.max(2, Math.ceil(r.moenter / 60))), r.moenter);
-    if (!G.said.kasse) { G.said.kasse = 1; KG.say('Kunderne har købt dine varer. Du fik mønter fra kassen.'); }
+    if (BU) { if (!G.said.kasse_slagter) { G.said.kasse_slagter = 1; KG.say(KG.V318.siger.slagterKasse); } }
+    else if (!G.said.kasse) { G.said.kasse = 1; KG.say('Kunderne har købt dine varer. Du fik mønter fra kassen.'); }
     KG.save(); return r;
   };
   G.tapByg = (id) => {
     KG.sfx.tap();
     if (id === 'silo') KG.open(KG.LAG.lade());
     else if (id === 'gaardbutik' && KG.st.byg.gaardbutik.lvl) KG.open(KG.LAG.gaardbutik());
+    else if (id === 'slagterbod' && KG.st.byg.slagterbod && KG.st.byg.slagterbod.lvl) KG.open(KG.LAG.gaardbutik('slagter'));   // V3.18
     else if (id === 'vaerksted') KG.open(KG.LAG.vaerksted());
     else KG.open(KG.LAG.byg(id));
   };
@@ -1324,13 +1340,15 @@
     { const g = atScreen(-0.8, 1010); KG.BYG_PLADS.bageri = ['gaarden', g[0], g[1], 1.4]; }
     /* v0.32 (Kaspers ønske 13/12): gårdbutikken står midt på gården mellem huset og laden, så den kan nås */
     { const g = atScreen(0.02, 500); KG.BYG_PLADS.gaardbutik = ['gaarden', g[0], g[1], 1.4]; }
+    /* V3.18 (Kaspers ønske 26/12): slagterboden står lige ved siden af gårdbutikken */
+    if (KG.BYG.slagterbod) { const g = atScreen(-0.05, 790); KG.BYG_PLADS.slagterbod = ['gaarden', g[0], g[1], 1.15]; }
     /* V3.01 (del D): ugens grøntkasse står mellem stuehuset og gårdbutikken. Den fyldes op, efterhånden som rummene fyldes */
     GD.gk = null;
     if (SIM.gkAaben && SIM.gkAaben(st)) { const g = atScreen(-0.3, 570), gk = SIM.gkTjek(st, KG.now()), r = gk && gk.rum; GD.gk = g;
       items.push({ n: 'groentkasse', p: { fuld: r ? Math.round(r.filter((x) => x.fyldt).length / r.length * 4) / 4 : 0 }, gx: g[0], gy: g[1], k: 0.62 }); }
     { const g = atScreen(0.86, 900); GD.vaerk = [g[0], g[1]]; items.push({ n: 'bygning', p: { kind: 'vaerksted' }, gx: g[0], gy: g[1], k: 1.4 }); }
     bygItems(items, 'gaarden', t);
-    put('haybale', {}, -0.14, 640, 1.1); put('haybale', {}, -0.08, 680, 1.1);
+    put('haybale', {}, 0.33, 975, 1.1); put('haybale', {}, 0.39, 1012, 1.1);   // V3.18: halmballerne er flyttet hen foran laden, så slagterboden kan stå ved gårdbutikken (før -0.14, 640 og -0.08, 680)
     put('tree', { kind: 'skov', seed: 61, snow, fruit: false, blossom: false }, -0.98, 640, 1.1); put('tree', { kind: 'skov2', seed: 62, snow, fruit: false, blossom: false }, 1.12, 690, 1.0);
     put('bush', { seed: 3, snow }, -0.42, 560); put('bush', { seed: 4, snow }, 0.44, 1080);   // V3.10: hegnet ved søen er fjernet
     if (snow) put('snowman', {}, 0.12, 700);

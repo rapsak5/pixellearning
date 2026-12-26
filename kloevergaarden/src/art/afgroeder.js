@@ -256,7 +256,9 @@
     paere:      { h: 18, w: 4.6, R: 26, cy: -46, sy: 1.15, sx: 0.98, cols: ['#4a8a30', '#76b044', '#b4d86a'], frugt: ['#e6ec50', '#90a018'], blomst: ['#ffffff', '#fbf6f0'], russet: false },
     paere2:     { h: 18, w: 4.6, R: 25, cy: -46, sy: 1.2, sx: 0.94, cols: ['#4f8e34', '#7ab44a', '#b8da70'], frugt: ['#b8c04a', '#7a7a2a'], blomst: ['#ffffff', '#fbf6f0'], russet: true },
     kirsebaer:  { h: 16, w: 4.8, R: 28, cy: -40, sy: 0.88, sx: 1.12, cols: ['#3f8030', '#68a840', '#a6d466'], frugt: ['#a81028', '#5a0614'], blomst: ['#ffffff', '#fff0f4'] },
-    kirsebaer2: { h: 16, w: 4.8, R: 28, cy: -40, sy: 0.9, sx: 1.1, cols: ['#44862f', '#6eae44', '#acd86c'], frugt: ['#e0283a', '#8a0c1c'], blomst: ['#ffffff', '#ffe4ee'] }
+    kirsebaer2: { h: 16, w: 4.8, R: 28, cy: -40, sy: 0.9, sx: 1.1, cols: ['#44862f', '#6eae44', '#acd86c'], frugt: ['#e0283a', '#8a0c1c'], blomst: ['#ffffff', '#ffe4ee'] },
+    /* V3.18: figentræet. Lav og bred krone med store, mørke blade. Figner har ingen synlige blomster: de små, grønne figner kommer i stedet */
+    figen:      { h: 12, w: 5.2, R: 27, cy: -34, sy: 0.82, sx: 1.2, cols: ['#2f6e2e', '#4f9438', '#8cc458'], frugt: ['#8a4a8a', '#3e1a44'], blomst: ['#9ccf5a', '#7ab040'], figen: true }
   };
   function sTree(p) {
     var cfg = TCFG[p.kind], b = new B('nytrae' + stab(p)), r = rng('nytrae' + (p.seed || 0) + p.kind), snow = !!p.snow, i;
@@ -278,7 +280,9 @@
       b.ell(lx, ly, 2.2 + r() * 1.6, 1.4 + r(), lc, { op: 0.55, rot: r() * 180 });
     }
     if (snow) { tops.sort(function (a, c) { return a[1] - c[1]; }); tops.forEach(function (t) { snowCap(b, t[0], t[1], t[2]); }); b.pop(); return b.done({ flip: !!p.flip }); }
-    if (p.blossom) {
+    if (p.blossom && cfg.figen) {
+      for (i = 0; i < 9; i++) { var af = r() * Math.PI * 2, df = (0.3 + 0.6 * Math.sqrt(r())) * cfg.R * 0.8; pear(b, Math.cos(af) * df * cfg.sx, cfg.cy + Math.sin(af) * df * 0.75 * cfg.sy + 2, 0.85, cfg.blomst[0], cfg.blomst[1], false); }
+    } else if (p.blossom) {
       var n = p.kind.indexOf('kirsebaer') === 0 ? 34 : 24;
       for (i = 0; i < n; i++) {
         var a = r() * Math.PI * 2, d = Math.sqrt(r()) * cfg.R * 0.85;

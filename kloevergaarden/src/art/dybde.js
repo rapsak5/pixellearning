@@ -47,6 +47,7 @@
      Svarer med { filer: [førstevalg, reserve ...], ref, refFil, slags } eller null (tegningen har ingen planlagt fil).
      slags: 'staa' (står på jorden, får skygge), 'flad' (ligger på jorden), 'mark' (markflade), 'afgroede', 'tom' (intet) */
   var BUSK = { ribs: 1, solbaer: 1, stikkelsbaer: 1, hindbaer: 1 };
+  var NYHUS = { sylteri: 'syltehus', ismejeri: 'mejeri', slagterbod: 'gaardbutik' };   // V3.18: det hus, de låner billede af, til deres eget er malet
   var HUS = { moelle: 1, bageri: 1, mosteri: 1, mejeri: 1, drivhus: 1, syltehus: 1, gaardbutik: 1, spinderi: 1 };   // v0.31: drivhus og syltehus fra Gemini 13/12
   var SORT = {
     kloever: { hvidkloever: 'hvidkloever', roedkloever: 'roedkloever', _: 'hvidkloever' },
@@ -154,6 +155,12 @@
           var tf = p.fruit ? tb + (t2 ? '2_frugt' : '_frugt') : p.blossom ? tb + '_blomst' : tb;
           return { filer: [tf, tb], ref: { fruit: false, blossom: false }, refFil: tb, slags: 'staa' };
         }
+        /* V3.18: figentræet. Har det sine egne billeder (trae_figen ...), bruges de. Indtil Gemini har malet dem, står det malede
+           pæretræ uden frugt der i stedet, i pæretræets størrelse. Boblen over træet viser stadig figner, når de er modne */
+        if (p.kind === 'figen') {
+          if (G.filer.trae_figen && D.har('trae_figen')) return { filer: [p.fruit ? 'trae_figen_frugt' : p.blossom ? 'trae_figen_ung' : 'trae_figen', 'trae_figen'], ref: { fruit: false, blossom: false }, refFil: 'trae_figen', slags: 'staa' };
+          return { filer: ['trae_paere'], ref: { kind: 'paere', fruit: false, blossom: false }, refFil: 'trae_paere', slags: 'staa' };
+        }
         if (KG.TREES && KG.TREES[p.kind]) return null;
         return { filer: [(p.kind === 'skov2' ? 'trae_skov_2' : (p.seed | 0) % 3 === 2 ? 'trae_skov_3' : 'trae_skov_1')], slags: 'staa' };
       }
@@ -174,6 +181,15 @@
         if (k === 'silo') { var L = Math.max(1, Math.min(4, p.lvl | 0 || 1)); return { filer: ['bygning_silo_' + L], ref: { kind: 'silo', lvl: 4 }, refFil: 'bygning_silo_4', slags: 'staa' }; }
         if (k === 'vaerksted') return { filer: ['bygning_vaerksted'], slags: 'staa' };
         if (HUS[k]) return { filer: ['hus_' + k + (p.ruin ? '_ruin' : '')], ref: { kind: k, lvl: 1 }, refFil: 'hus_' + k, slags: 'staa' };
+        /* V3.18: sylteri, ismejeri og slagterbod. Har huset sit eget billede (hus_sylteri ...), bruges det.
+           Indtil Gemini har malet dem, står et spejlvendt billede af et beslægtet hus der i stedet (syltehuset, mejeriet, gårdbutikken),
+           så de nye huse er malet som resten af gården. Tegningen i art.js er kun målestok */
+        if (NYHUS[k]) {
+          var hf = 'hus_' + k + (p.ruin ? '_ruin' : '');
+          if (G.filer[hf] && D.har(hf)) return { filer: [hf], ref: { kind: k, lvl: 1 }, refFil: G.filer['hus_' + k] && D.har('hus_' + k) ? 'hus_' + k : hf, slags: 'staa' };
+          var laan = 'hus_' + NYHUS[k];
+          return { filer: [laan + (p.ruin ? '_ruin' : '')], ref: { kind: k, lvl: 1 }, refFil: laan, slags: 'staa', spejl: true };
+        }
         if (k === 'fuglekasse') return { filer: ['ting_fuglekasse'], slags: 'staa' };
         if (k === 'faelde') return { filer: ['ting_feromonfaelde'], slags: 'staa' };
         if (k === 'taarnfalk') return { filer: ['plage_taarnfalk'], slags: 'staa' };
@@ -181,7 +197,7 @@
       }
       case 'byggeplads': {
         var r = p.kind === 'silo' ? { kind: 'silo', lvl: 4 } : { kind: p.kind, lvl: 1 };
-        return { filer: ['byggeplads'], refNavn: 'bygning', ref: r, refFil: p.kind === 'silo' ? 'bygning_silo_4' : 'hus_' + p.kind, f: 1.05, slags: 'overlay' };
+        return { filer: ['byggeplads'], refNavn: 'bygning', ref: r, refFil: p.kind === 'silo' ? 'bygning_silo_4' : 'hus_' + (NYHUS[p.kind] && !(G.filer['hus_' + p.kind] && D.har('hus_' + p.kind)) ? NYHUS[p.kind] : p.kind), f: 1.05, slags: 'overlay' };
       }
       case 'beehive': return { filer: ['ting_bistade'], slags: 'staa' };
       case 'insect_hotel': return { filer: ['ting_insekthotel'], slags: 'staa' };
@@ -310,6 +326,7 @@
         /* V3.02: materialer (ChatGPT) og småting (Gemini) */
         var MAT = { halm: 'vare_halm', kvas: 'vare_kvas', sten: 'vare_sten', trae: 'vare_trae', honningkage: 'item_honningkage', bog: 'item_bog', rotte: 'dyr_rotte', fisk: 'dyr_gedde' };
         if (MAT[p.kind]) return har1(MAT[p.kind], 'ikon');
+        if (KG.V318 && KG.V318.varer.indexOf(p.kind) >= 0) return har1('vare_' + p.kind, 'ikon');   // V3.18: de nye varer, når ChatGPT har tegnet dem
         return IT[p.kind] ? { filer: [IT[p.kind]], slags: 'ikon' } : null;
       }
       default: return null;
@@ -390,7 +407,7 @@
     if (OFF) return name === 'byggeplads' || name === 'shelter' || name === 'insektnet' ? TOM : prev(name, p);
     /* v0.28: møllen hoppede op og ned, mens den malede. Vingernes vinkel (rot) ændrede den gamle tegnings kasse,
        som billedets størrelse og plads måles fra. Billedet står stille, så vinklen fjernes, når huset har en fil */
-    if (name === 'bygning' && p.rot && HUS[p.kind]) p = Object.assign({}, p, { rot: 0 });
+    if (name === 'bygning' && p.rot && (HUS[p.kind] || NYHUS[p.kind])) p = Object.assign({}, p, { rot: 0 });
     var m = vaelg(name, p);
     if (!m) return name === 'byggeplads' || name === 'shelter' || name === 'insektnet' ? TOM : prev(name, p);
     if (m.slags === 'tom') return TOM;

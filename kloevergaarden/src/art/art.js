@@ -2235,7 +2235,11 @@
         bageri:    { wall: '#f2d48a', roof: '#c8483a', wl: 32, wr: 28, h: 28, rh: 16 },
         mejeri:    { wall: '#f6f4ec', roof: '#3a7ad8', wl: 34, wr: 30, h: 28, rh: 16 },
         syltehus:  { wall: '#f4e2c8', roof: '#b8323a', wl: 28, wr: 24, h: 24, rh: 15 },
-        gaardbutik: { wall: '#c8463a', roof: '#4a3a30', wl: 34, wr: 26, h: 24, rh: 14 }
+        gaardbutik: { wall: '#c8463a', roof: '#4a3a30', wl: 34, wr: 26, h: 24, rh: 14 },
+        /* V3.18: sylteriet, ismejeriet og slagterboden (til Gemini har malet dem) */
+        sylteri:    { wall: '#efe2c4', roof: '#5f8a3e', wl: 30, wr: 26, h: 25, rh: 15 },
+        ismejeri:   { wall: '#fbe2ea', roof: '#4fb6c6', wl: 30, wr: 26, h: 25, rh: 15 },
+        slagterbod: { wall: '#f4ece0', roof: '#9a3a32', wl: 30, wr: 24, h: 23, rh: 13 }
       }[k] || { wall: '#c8945a', roof: '#7a5a3a', wl: 30, wr: 26, h: 24, rh: 14 };
       if (ruin) {
         q = isoHus(b, C.wl, C.wr, C.h, C.rh, { wall: slid(C.wall, 0.55), roof: slid(C.roof, 0.6), win: '#3a3028', door: '#3a2a1e' });
@@ -2259,6 +2263,29 @@
       else if (k === 'bageri') { b.ell(ex, ey + 1, 7, 4.2, '#d8903a', { s: '#6a3a14', w: 0.8 }); [-3, 0, 3].forEach(function (d) { b.line([[ex + d - 1, ey - 1], [ex + d + 1, ey + 2]], '#f8d8a0', 1); }); }
       else if (k === 'mejeri') { b.rect(ex - 3.5, ey - 6, 7, 12, 1.5, '#ffffff', { s: '#5a6a78', w: 0.9 }); b.rect(ex - 3.5, ey - 1, 7, 3.5, 0, '#5ab0ff'); }
       else if (k === 'syltehus') { b.path(b.P().M(ex - 4, ey - 3).Q(ex - 5, ey + 5, ex - 3, ey + 6).L(ex + 3, ey + 6).Q(ex + 5, ey + 5, ex + 4, ey - 3).Z(), '#d8262e', { s: '#5a1a14', w: 0.6 }); b.rect(ex - 4.5, ey - 6, 9, 3, 0.8, '#f6f0e4', { s: '#7a2a20', w: 0.5 }); }
+      else if (k === 'sylteri') {
+        /* et glas med grønne agurker på skiltet og to glas på en kasse foran */
+        b.rect(ex - 4, ey - 4, 8, 10, 2, '#9ccf6a', { s: '#3a5a20', w: 0.6 }); b.rect(ex - 4.6, ey - 7, 9.2, 3, 0.8, '#f6f0e4', { s: '#6a5a40', w: 0.5 });
+        b.ell(ex - 1.2, ey + 1, 1.2, 3, '#4f8a2e'); b.ell(ex + 1.6, ey + 1.4, 1.2, 2.8, '#5a9a34');
+        b.rect(-C.wl * 0.62, 3, 13, 6, 1, '#a8743a', { s: '#4a2c18', w: 0.6 });
+        [[-C.wl * 0.56, '#8cc85a'], [-C.wl * 0.34, '#f0e6c8']].forEach(function (q2) { b.rect(q2[0] - 2.6, -4, 5.2, 7, 1.4, q2[1], { s: '#4a4a30', w: 0.5 }); b.rect(q2[0] - 3, -5.6, 6, 2, 0.6, '#d8b060', { s: '#6a4a20', w: 0.4 }); });
+      }
+      else if (k === 'ismejeri') {
+        /* en isvaffel på skiltet og en stor is ved døren */
+        b.poly([[ex - 3.4, ey - 0.5], [ex + 3.4, ey - 0.5], [ex, ey + 7]], '#e0a85a', { s: '#7a4a20', w: 0.6 });
+        b.circle(ex, ey - 2.6, 4, '#ff9ab8', { s: '#b84a6a', w: 0.6 }); b.circle(ex - 1.2, ey - 3.8, 1.1, '#ffffff', { op: 0.7 });
+        var ix = -C.wl * 0.5;
+        b.poly([[ix - 4, -2], [ix + 4, -2], [ix, 9]], '#e0a85a', { s: '#7a4a20', w: 0.7 });
+        b.circle(ix - 2.4, -4.6, 3.6, '#fff4d8', { s: '#b89a5a', w: 0.6 }); b.circle(ix + 2.4, -4.6, 3.6, '#ff9ab8', { s: '#b84a6a', w: 0.6 }); b.circle(ix, -8.4, 3.6, '#c88ad8', { s: '#7a4a8a', w: 0.6 });
+      }
+      else if (k === 'slagterbod') {
+        /* en skinke på skiltet, rød og hvid markise og pølser på en stang */
+        b.ell(ex + 0.6, ey + 0.6, 5.4, 4.4, '#e88a8a', { s: '#8a3a3a', w: 0.7, rot: -20 }); b.ell(ex + 1.4, ey + 0.8, 2.6, 2, '#fbd0c8', { rot: -20 }); b.rect(ex - 7, ey - 3.4, 4, 2, 1, '#f6f0e4', { s: '#8a7a60', w: 0.5, rot: -20 });
+        var sx2 = -C.wl * 0.5, sy2 = C.wl * 0.25 - C.h * 0.55;
+        for (var j3 = 0; j3 < 5; j3++) b.poly([[sx2 - 14 + j3 * 6, sy2 - 10 + j3 * 3], [sx2 - 8 + j3 * 6, sy2 - 7 + j3 * 3], [sx2 - 10 + j3 * 6, sy2 - 1 + j3 * 3], [sx2 - 16 + j3 * 6, sy2 - 4 + j3 * 3]], j3 % 2 ? '#ffffff' : '#c8343a', { s: '#7a1e22', w: 0.4 });
+        b.line([[sx2 - 13, sy2 + 3], [sx2 + 11, sy2 + 15]], '#6a4a2a', 1);
+        [0, 1, 2].forEach(function (j4) { b.rect(sx2 - 9 + j4 * 7, sy2 + 6 + j4 * 3.5, 2.6, 8, 1.3, '#a8443a', { s: '#5a1e1a', w: 0.5 }); });
+      }
       else if (k === 'gaardbutik') {
         /* markise over disken og en lille bænk med kasser foran */
         b.circle(ex, ey, 6, '#f6c445', { s: '#8a5a10', w: 0.8 }); b.line([[ex - 3, ey], [ex + 3, ey]], '#8a5a10', 1);

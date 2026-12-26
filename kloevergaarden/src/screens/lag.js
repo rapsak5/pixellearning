@@ -353,7 +353,9 @@
         const st = KG.st, s = KG.slideIn(L, t), pr = SIM.treePris(st), alle = !tut();
         /* øvebanen viser kun de to æbletræer som før. Ellers tre slags med to sorter hver */
         const arter = alle ? KG.TRAE_ARTER_ORDER : ['aeble'];
-        const cw = alle ? 250 : 400, gap = alle ? 18 : 60, agap = alle ? 56 : 0, nK = arter.length * 2;
+        /* V3.18: figentræet har kun én sort, så kortene tælles, og de er lidt smallere, når der er fire slags */
+        const nK = arter.reduce((n, aid) => n + KG.TRAE_ARTER[aid].sorter.length, 0), mange = alle && nK > 6;
+        const cw = alle ? (mange ? 222 : 250) : 400, gap = alle ? (mange ? 14 : 18) : 60, agap = alle ? (mange ? 40 : 56) : 0;
         const rowW = nK * cw + (nK - arter.length) * gap + (arter.length - 1) * agap;
         const pw = alle ? Math.max(1080, rowW + 120) : 1080, ph = alle ? 760 : 700, px = (KG.W - pw) / 2, py = (alle ? 140 : 170) + (1 - s) * 60;
         KG.dim(ctx, 0.45 * s, tut() ? null : () => KG.close(L)); ctx.globalAlpha = s;
@@ -366,7 +368,7 @@
         arter.forEach((aid, ai) => {
           const A = KG.TRAE_ARTER[aid], aaben = !alle || SIM.traeAaben(st, A.sorter[0]), nv = SIM.traeNiveau(aid);
           const harArt = A.sorter.filter((id) => have[id]).length;
-          if (alle) ui.text(ctx, x + cw + gap / 2, cy - 36, A.navn, 38, { fill: aaben ? COL.ink : COL.soft, weight: 700 });
+          if (alle) ui.text(ctx, x + (A.sorter.length > 1 ? cw + gap / 2 : cw / 2), cy - 36, A.navn, mange ? 34 : 38, { fill: aaben ? COL.ink : COL.soft, weight: 700 });
           A.sorter.forEach((id, i) => {
             const d = KG.TREES[id], can = tut() ? KG.TUT.allow('sort', id) : aaben && pr && SIM.afford(st, pr);
             const want = !tut() && aaben && !d.selv && harArt === 1 && !have[id];
@@ -465,7 +467,8 @@
         ui.text(ctx, px + 360, y, o.f, 40, { fill: COL.soft, anchor: 'left', weight: 600 });
         for (let i = 0; i < Math.min(n, 12); i++) KG.putFit(ctx, 'item', { kind: o.A.vare }, px + 520 + (i % 6) * 64, y - 30 + Math.floor(i / 6) * 64, 58, 58);
         const pol = SIM.pollination(st, o.A.id), sorts = pol >= KG.REGLER.toSorter ? 2 : 1, bi = SIM.has(st, 'bistade');
-        const why = fuld ? 'Sælg noget i laden, så kan du plukke' : v.gammel ? 'Gamle træer giver færre ' + o.fl : sorts < 2 ? 'Plant en anden sort. Så får du flere ' + o.fl : !bi ? 'Et bistade giver endnu flere ' + o.fl : 'Fuld bestøvning';
+        const uafh = !!KG.TREES[v.sort] && !!KG.TREES[v.sort].uafh;   // V3.18: figner sætter frugt uden bier
+        const why = fuld ? 'Sælg noget i laden, så kan du plukke' : v.gammel ? 'Gamle træer giver færre ' + o.fl : uafh ? 'Figner sætter frugt helt uden bier' : sorts < 2 ? 'Plant en anden sort. Så får du flere ' + o.fl : !bi ? 'Et bistade giver endnu flere ' + o.fl : 'Fuld bestøvning';
         KG.lines(ctx, px + 366, py + ph - 110, why, 32, fuld ? pw - 700 : pw - 406, { fill: !v.gammel && sorts >= 2 && bi ? COL.green : COL.soft, weight: 600, anchor: 'left' });   // V3.03: Fæld-knappen står nederst til venstre
         if (!v.gammel && !fuld) KG.rigtigLinje(ctx, px + 640, py + 180, KG.CROPS[o.A.vare].rigtig, 26, pw - 700);
         ctx.globalAlpha = 1;
@@ -552,7 +555,8 @@
       name: 'dyr', id,
       enter() { const f = KG.st.dyr[id]; if (!f.n) KG.say(D.siger + ' Køb ' + D.en + '.'); else KG.intro('dyr_' + id, D.siger, D.navn); },
       draw(ctx, t) {
-        const st = KG.st, s = KG.slideIn(L, t), f = st.dyr[id], now = KG.now(), v = SIM.flokView(st, id, now), pw = 1200, ph = 700, px = (KG.W - pw) / 2, py = 170 + (1 - s) * 60;
+        /* V3.18 (Kaspers ønske 26/12): flokken kan give kød i stedet. P er det, der gælder nu, og vinduet er lidt højere, når der er et valg */
+        const st = KG.st, s = KG.slideIn(L, t), f = st.dyr[id], now = KG.now(), v = SIM.flokView(st, id, now), harValg = !!D.valg && f.n > 0 && !tut(), P = SIM.dyrP(st, id), pw = 1200, ph = harValg ? 830 : 700, px = (KG.W - pw) / 2, py = (harValg ? 110 : 170) + (1 - s) * 60;
         KG.dim(ctx, 0.45 * s, () => KG.close(L)); ctx.globalAlpha = s;
         ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
         closeBtn(ctx, px + pw - 30, py + 30, L);
@@ -567,15 +571,28 @@
           { const hl = SIM.har(st, D.foder); KG.putFit(ctx, 'icon', { kind: 'lade' }, px + 150, y + 76, 44, 44); ui.text(ctx, px + 185, y + 78, hl + ' i laden', 30, { fill: hl >= SIM.foderNeed(st, id) ? COL.green : COL.soft, anchor: 'left', weight: 600 }); }
           KG.putFit(ctx, 'icon', { kind: 'next' }, px + 470, y, 60, 60);
           let gx = px + 580;
-          if (D.giver) { KG.putFit(ctx, 'item', { kind: D.giver }, gx, y, 80, 80); ui.text(ctx, gx + 60, y + 2, '+' + D.antal * f.n, 44, { fill: COL.green, anchor: 'left', weight: 700 }); gx += 220; }
+          if (P.giver) { KG.putFit(ctx, 'item', { kind: P.giver }, gx, y, 80, 80); ui.text(ctx, gx + 60, y + 2, '+' + P.antal * f.n, 44, { fill: COL.green, anchor: 'left', weight: 700 }); KG.Z(gx - 50, y - 50, 200, 100, () => { KG.sfx.tap(); KG.say(KG.CROPS[P.giver].navn + '.'); }, 'dyr_giver'); gx += 220; }
           if (D.goedning) { KG.putFit(ctx, 'compost', {}, gx, y, 80, 70); ui.text(ctx, gx + 60, y + 2, '+' + D.goedning * f.n, 44, { fill: COL.green, anchor: 'left', weight: 700 }); }
-          ui.timer(ctx, px + pw - 150, y, v.state === 'spiser' ? SIM.clock(v.left) : KG.durLabel(D.tid * 1000));
-          KG.rigtigLinje(ctx, px + 580, y + 80, D.rigtig, 28, pw - 640, { say: KG.rigtigSig(D.navn, D.tid, D.rigtig), zone: 'rigtig_dyr' });   // V3.01 del A: hvor ofte i virkeligheden
+          ui.timer(ctx, px + pw - 150, y, v.state === 'spiser' ? SIM.clock(v.left) : KG.durLabel(P.tid * 1000));
+          KG.rigtigLinje(ctx, px + 580, y + 80, P.rigtig, 28, pw - 640, { say: KG.rigtigSig(D.navn, P.tid, P.rigtig), zone: 'rigtig_dyr' });   // V3.01 del A: hvor ofte i virkeligheden
+          /* V3.18: vælg, hvad flokken giver. To store knapper med billede. Skiftet gælder fra næste fodring */
+          if (harValg) {
+            const vy = py + 500, bw = 330, x0 = KG.W / 2 - bw - 20, valgt = f.v | 0;
+            D.valg.forEach((m, i) => {
+              const Pi = SIM.dyrP(st, id, i), on = valgt === i;
+              KG.pillBtn(ctx, x0 + i * (bw + 40), vy, bw, 110, m.navn, () => {
+                const r = SIM.dyrValg(st, id, i); if (!r.ok) { KG.sfx.laast(); return; }
+                KG.sfx.tap(); KG.say(r.senere ? KG.V318.siger.skift : KG.V318.siger.skiftNu + KG.CROPS[Pi.giver].navn.toLowerCase() + '.'); KG.save();
+              }, 'dyrvalg' + i, { gold: on, size: 44, art: { name: 'item', params: { kind: Pi.giver } } });
+              if (on) KG.putFit(ctx, 'icon', { kind: 'check' }, x0 + i * (bw + 40) + bw - 16, vy + 12, 50, 50);
+            });
+            if (f.readyAt && (f.pv | 0) !== valgt) ui.text(ctx, KG.W / 2, vy + 138, 'Skifter efter denne omgang', 28, { fill: COL.soft, weight: 600 });
+          }
         } else KG.lines(ctx, KG.W / 2, y, D.siger, 40, pw - 200, { fill: COL.ink, weight: 500 });
         const by = py + ph - 170;
         if (v.state === 'sulten') {
           { const fp = SIM.foderPris(st, id), ok = st.moenter >= fp; KG.pillBtn(ctx, px + 80, by, 480, 110, fp ? 'Giv mad ' + KG.fmt(fp) : 'Giv mad', () => { if (KG.G.feed(id).ok) KG.close(L); else KG.say('Du har ikke mønter nok.'); }, 'giv_mad', { gold: ok, disabled: !ok, size: 40, art: { name: 'item', params: { kind: fp ? 'coin' : D.foder } } }); }
-        } else if (v.state === 'klar') KG.pillBtn(ctx, px + 80, by, 480, 110, id === 'faar' ? 'Klip' : 'Saml', () => { KG.G.collect(id); KG.close(L); }, 'saml', { gold: true, size: 48, art: { name: 'item', params: { kind: D.giver || 'regnorm' } } });
+        } else if (v.state === 'klar') KG.pillBtn(ctx, px + 80, by, 480, 110, id === 'faar' && !P.i ? 'Klip' : 'Saml', () => { KG.G.collect(id); KG.close(L); }, 'saml', { gold: true, size: 48, art: { name: 'item', params: { kind: P.giver || 'regnorm' } } });
         const pr = SIM.dyrPris(st, id), trinNv = SIM.dyrTrinLaast ? SIM.dyrTrinLaast(st, id) : 0;
         /* V3.01 (del C): flere dyr i næste trin kræver et højere niveau */
         if (pr && trinNv) { ui.pill(ctx, px + pw - 560, by, 480, 110, { gold: false }); KG.putFit(ctx, 'icon', { kind: 'star' }, px + pw - 490, by + 55, 64, 64); ui.text(ctx, px + pw - 300, by + 57, 'Niveau ' + trinNv, 44, { fill: COL.ink, weight: 700 }); }
@@ -1589,13 +1606,17 @@
   /* ---------- gårdbutikken (v0.29, Kaspers ønske 12/12) ----------
      Hylderne: tryk på en tom hylde og vælg en vare fra laden. Kunderne køber et stk. ad gangen, også mens man er væk.
      Pengene ligger i kassen, til man henter dem. Udvid giver flere hylder */
-  LAG.gaardbutik = () => {
-    const B = KG.BYG.gaardbutik;
+  /* V3.18 (Kaspers ønske 26/12): slagterboden er gårdbutikkens nabo og bruger samme vindue. hvem er 'slagter' eller intet.
+     BU har de samme greb for begge butikker (SIM.BUTIK i sim/udvid.js). To faner øverst skifter mellem dem */
+  LAG.gaardbutik = (hvem) => {
+    const sl = hvem === 'slagter' && !!(SIM.BUTIK && KG.BYG.slagterbod);
+    const BU = SIM.BUTIK ? SIM.BUTIK[sl ? 'slagter' : 'gaard'] : { byg: 'gaardbutik', view: SIM.butikView, kan: SIM.butikKan, stil: SIM.butikStil, tom: SIM.butikTom, hylder: SIM.hylder };
+    const bid = BU.byg, B = KG.BYG[bid];
     const L = {
-      name: 'gaardbutik', valg: -1, vside: 0,
-      enter() { KG.intro('byg_gaardbutik', B.siger, B.navn); },
+      name: 'gaardbutik', hvem: sl ? 'slagter' : 'gaard', valg: -1, vside: 0,
+      enter() { KG.intro('byg_' + bid, B.siger, B.navn); },
       draw(ctx, t) {
-        const st = KG.st, now = KG.now(), s = KG.slideIn(L, t), v = SIM.butikView(st, now), bv = SIM.bygView(st, 'gaardbutik', now);
+        const st = KG.st, now = KG.now(), s = KG.slideIn(L, t), v = BU.view(st, now), bv = SIM.bygView(st, bid, now);
         const pw = 1500, ph = 880, px = (KG.W - pw) / 2, py = 100 + (1 - s) * 60;
         KG.dim(ctx, 0.45 * s, () => KG.close(L)); ctx.globalAlpha = s;
         ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
@@ -1605,13 +1626,28 @@
         ui.pill(ctx, px + 50, py + 40, 330, 80, { gold: v.kasse > 0 });
         KG.putFit(ctx, 'item', { kind: 'coin' }, px + 100, py + 80, 60, 60);
         ui.text(ctx, px + 140, py + 82, KG.fmt(v.kasse), 40, { fill: COL.ink, weight: 700, anchor: 'left' });
-        if (v.kasse > 0) KG.Z(px + 50, py + 40, 330, 80, () => { KG.close(L); KG.G.butikKasse(); }, 'kasse_hent');
+        if (v.kasse > 0) KG.Z(px + 50, py + 40, 330, 80, () => { KG.close(L); KG.G.butikKasse(sl ? 'slagter' : undefined); }, 'kasse_hent');
         else KG.Z(px + 50, py + 40, 330, 80, () => KG.say('Kassen er tom. Når kunderne køber noget, ligger pengene her.'), 'kasse_info');
         if (KG.OE_UI && L.valg < 0) KG.OE_UI.knap(ctx, px + pw - 160, py + 80, L);   // V3.01 del F: Ø-mærket
+        /* V3.18: fanerne. Gårdbutikken og slagterboden. Er slagterboden ikke sat i stand, åbner fanen dens eget vindue */
+        if (L.valg < 0 && KG.BYG.slagterbod && st.niveau >= (KG.BYG.slagterbod.niveau || 1) && !tut()) {
+          const fw = 96, fx = px + pw - 250 - 2 * fw - 12, fy = py + 44, harSl = SIM.bygLvl(st, 'slagterbod', now) > 0;
+          [['gaard', 'broed'], ['slagter', 'skinke']].forEach((q, i) => {
+            const on = (q[0] === 'slagter') === sl;
+            ui.pill(ctx, fx + i * (fw + 12), fy, fw, 72, { gold: on });
+            KG.putFit(ctx, 'item', { kind: q[1] }, fx + i * (fw + 12) + fw / 2, fy + 36, 54, 54, { alpha: on || q[0] === 'gaard' || harSl ? 1 : 0.6 });
+            if (q[0] === 'slagter' && !harSl) KG.putFit(ctx, 'icon', { kind: 'hammer' }, fx + i * (fw + 12) + fw - 14, fy + 14, 36, 36);
+            KG.Z(fx + i * (fw + 12), fy, fw, 72, () => {
+              KG.sfx.tap(); if (on) { KG.say(B.navn + '.'); return; }
+              KG.close(L);
+              if (q[0] === 'slagter' && !harSl) KG.open(LAG.byg('slagterbod')); else KG.open(LAG.gaardbutik(q[0] === 'slagter' ? 'slagter' : undefined));
+            }, 'fane_' + q[0]);
+          });
+        }
         if (L.valg >= 0) {
           /* vælg en vare fra laden */
-          const kan = SIM.butikKan(st);
-          if (!kan.length) KG.lines(ctx, px + 120, py + 300, 'Laden har ingen varer til butikken. Pluk frugt og bær, eller lav brød, syltetøj, ost eller most.', 40, pw - 240, { fill: COL.ink, anchor: 'left', weight: 600 });
+          const kan = BU.kan(st);
+          if (!kan.length) KG.lines(ctx, px + 120, py + 300, sl ? KG.V318.siger.slagterTom : 'Laden har ingen varer til butikken. Pluk frugt og bær, eller lav brød, syltetøj, ost eller most.', 40, pw - 240, { fill: COL.ink, anchor: 'left', weight: 600 });
           /* V3.05: 12 varer pr. side, for nu kan frugt og bær også sælges her. Pilene nederst viser resten */
           const PER = 12, sider = Math.max(1, Math.ceil(kan.length / PER)); if (L.vside >= sider) L.vside = sider - 1;
           kan.slice(L.vside * PER, L.vside * PER + PER).forEach((k, j) => {
@@ -1623,7 +1659,7 @@
             ui.text(ctx, x + 228, y + 94, SIM.har(st, k) + ' i laden', 26, { fill: COL.soft, weight: 600 });
             ui.text(ctx, x + 165, y + 148, KG.CROPS[k].navn, KG.CROPS[k].navn.length > 15 ? 26 : 30, { fill: COL.ink, weight: 700 });
             KG.Z(x, y, 330, 176, () => {
-              const r2 = SIM.butikStil(st, L.valg, k, null, KG.now());
+              const r2 = BU.stil(st, L.valg, k, null, KG.now());
               if (!r2.ok) { KG.sfx.laast(); return; }
               KG.sfx.saa(); KG.say(KG.CROPS[k].navn + ' står nu på hylden.'); L.valg = -1; KG.save();
             }, 'butik_vare_' + k);
@@ -1647,7 +1683,7 @@
             KG.prisStk(ctx, x + 290, y + 92, SIM.butikPris(h.vare, st), 30);   // V3.16: som ved Søen
             bar(ctx, x + 175, y + 118, 230, 20, h.frac); ui.text(ctx, x + 270, y + 158, 'Næste kunde ' + SIM.clock(h.left), 23, { fill: COL.soft, weight: 600 });
             KG.Z(x, y, 300, 172, () => KG.say(KG.CROPS[h.vare].navn + '. ' + h.n + ' stk. på hylden. Kunderne betaler ' + SIM.butikPris(h.vare, st) + ' mønter stykket. Hylden er tom om ' + sigTid(Math.round(h.helt / 1000)) + '.'), 'hylde_info' + i);
-            KG.btn(ctx, x + 425, y + 150, 26, 'close', () => { const r2 = SIM.butikTom(st, i, KG.now()); if (r2.ok) { KG.sfx.tap(); KG.say('Varerne er lagt tilbage i laden.'); KG.save(); } }, 'hylde_tom' + i);
+            KG.btn(ctx, x + 425, y + 150, 26, 'close', () => { const r2 = BU.tom(st, i, KG.now()); if (r2.ok) { KG.sfx.tap(); KG.say('Varerne er lagt tilbage i laden.'); KG.save(); } }, 'hylde_tom' + i);
           });
           /* flere hylder */
           const uy = py + ph - 130, x0 = px + 60;
@@ -1655,14 +1691,14 @@
             KG.putFit(ctx, 'icon', { kind: 'hammer' }, x0 + 30, uy + 50, 60, 60);
             ui.text(ctx, x0 + 80, uy + 30, 'Bliver udvidet', 36, { fill: COL.ink, weight: 700, anchor: 'left' });
             bar(ctx, x0 + 80, uy + 64, 420, 26, bv.frac); ui.text(ctx, x0 + 640, uy + 78, SIM.clock(bv.left), 34, { fill: COL.ink, weight: 700 });
-            KG.pillBtn(ctx, x0 + 760, uy, 260, 100, String(bv.blade), () => { const r = SIM.bygSkynd(st, 'gaardbutik', KG.now()); if (!r.ok) { KG.sfx.laast(); KG.say('Du mangler kløverblade.'); return; } KG.sfx.koeb(); KG.say('Gårdbutikken har fået flere hylder.'); KG.save(); }, 'skynd', { gold: st.blade >= bv.blade, size: 40, art: { name: 'item', params: { kind: 'kloeverblad' } } });
+            KG.pillBtn(ctx, x0 + 760, uy, 260, 100, String(bv.blade), () => { const r = SIM.bygSkynd(st, bid, KG.now()); if (!r.ok) { KG.sfx.laast(); KG.say('Du mangler kløverblade.'); return; } KG.sfx.koeb(); KG.say(B.bestemt + ' har fået flere hylder.'); KG.save(); }, 'skynd', { gold: st.blade >= bv.blade, size: 40, art: { name: 'item', params: { kind: 'kloeverblad' } } });
           } else if (bv.naeste) {
             const nx = bv.naeste, ok = SIM.afford(st, nx.pris);
             KG.pillBtn(ctx, x0, uy, 440, 100, 'Udvid', () => {
-              const r = SIM.bygStart(st, 'gaardbutik', KG.now()); if (!r.ok) { KG.sfx.laast(); KG.say('Du mangler lidt endnu.'); return; }
-              KG.sfx.koeb(); KG.say('Gårdbutikken bliver udvidet med flere hylder. Det tager ' + sigTid(nx.tid) + '.'); KG.save();
+              const r = SIM.bygStart(st, bid, KG.now()); if (!r.ok) { KG.sfx.laast(); KG.say('Du mangler lidt endnu.'); return; }
+              KG.sfx.koeb(); KG.say(B.bestemt + ' bliver udvidet med flere hylder. Det tager ' + sigTid(nx.tid) + '.'); KG.save();
             }, 'byg_start', { gold: ok, disabled: !ok, size: 44, art: { name: 'icon', params: { kind: 'hammer' } } });
-            ui.text(ctx, x0 + 470, uy + 50, '+' + (nx.hylder - SIM.hylder(st, now)) + ' hylder', 34, { fill: COL.ink, weight: 700, anchor: 'left' });
+            ui.text(ctx, x0 + 470, uy + 50, '+' + (nx.hylder - BU.hylder(st, now)) + ' hylder', 34, { fill: COL.ink, weight: 700, anchor: 'left' });
             KG.price(ctx, x0 + 790, uy + 52, nx.pris, 36);
             KG.putFit(ctx, 'icon', { kind: 'sun' }, x0 + 990, uy + 50, 44, 44); ui.text(ctx, x0 + 1025, uy + 52, durTxt(nx.tid), 34, { fill: COL.ink, weight: 700, anchor: 'left' });
           } else ui.text(ctx, KG.W / 2, uy + 50, 'Fuldt udbygget', 36, { fill: COL.green, weight: 700 });
@@ -1671,6 +1707,46 @@
         FX.draw(ctx);
       },
       key(k) { if (k === 'Escape') { if (L.valg >= 0) L.valg = -1; else KG.close(L); } }
+    };
+    return L;
+  };
+
+  /* ---------- bistaderne (V3.18, Kaspers ønske 26/12): flere bistader giver mere honning ---------- */
+  LAG.bistader = () => {
+    const BI = KG.BISTADER;
+    const L = {
+      name: 'bistader',
+      enter() { KG.intro('bistader', BI.siger, 'Bistader'); },
+      draw(ctx, t) {
+        const st = KG.st, now = KG.now(), s = KG.slideIn(L, t), n = SIM.bistader(st), pr = SIM.bistadePris(st);
+        const pw = 1200, ph = 660, px = (KG.W - pw) / 2, py = 190 + (1 - s) * 60;
+        KG.dim(ctx, 0.45 * s, () => KG.close(L)); ctx.globalAlpha = s;
+        ui.panel(ctx, px, py, pw, ph, {}); KG.Z(px, py, pw, ph, () => {}, 'panel');
+        closeBtn(ctx, px + pw - 30, py + 30, L);
+        title(ctx, KG.W / 2, py + 80, 'Bistader', 62);
+        const step = (pw - 240) / BI.max;
+        for (let i = 0; i < BI.max; i++) KG.putFit(ctx, 'beehive', {}, px + 120 + step / 2 + i * step, py + 250, step - 30, 170, { alpha: i < n ? 1 : 0.22 });
+        /* hvad de giver pr. omgang */
+        const y = py + 400, H = KG.HONNING;
+        KG.putFit(ctx, 'item', { kind: 'honning' }, px + 180, y, 90, 90);
+        ui.text(ctx, px + 250, y + 2, '+' + H.portion * n, 48, { fill: COL.green, anchor: 'left', weight: 700 });
+        ui.timer(ctx, px + 520, y, KG.durLabel(H.hver * 1000));
+        if (pr) { KG.putFit(ctx, 'icon', { kind: 'next' }, px + 720, y, 56, 56); KG.putFit(ctx, 'item', { kind: 'honning' }, px + 830, y, 90, 90, { alpha: 0.75 }); ui.text(ctx, px + 900, y + 2, '+' + H.portion * (n + 1), 48, { fill: COL.soft, anchor: 'left', weight: 700 }); }
+        KG.Z(px + 100, y - 60, pw - 200, 120, () => { KG.sfx.tap(); KG.say(BI.siger); }, 'bistader_info');
+        const by = py + ph - 150;
+        if (pr) {
+          const ok = SIM.afford(st, pr);
+          KG.pillBtn(ctx, KG.W / 2 - 330, by, 660, 110, '', () => {
+            const r = SIM.koebBistade(st); if (!r.ok) { KG.sfx.laast(); KG.say(r.why === 'fuld' ? KG.V318.siger.bistadeMax : 'Du mangler lidt endnu.'); return; }
+            KG.sfx.koeb(); FX.pop(KG.W / 2, by + 50, '#ffe27a'); KG.say(KG.V318.siger.bistadeKoebt); KG.save();
+          }, 'koeb_bistade', { gold: ok, disabled: !ok, art: { name: 'beehive', params: {} } });
+          ui.text(ctx, KG.W / 2 - 150, by + 56, '+', 52, { fill: COL.ink, weight: 700 });
+          KG.price(ctx, KG.W / 2 + 60, by + 56, pr, 40, { maxW: 330 });
+        } else { KG.putFit(ctx, 'icon', { kind: 'check' }, KG.W / 2 - 170, by + 55, 70, 70); ui.text(ctx, KG.W / 2 + 30, by + 57, 'Alle bistader står her', 44, { fill: COL.green, weight: 700 }); }
+        ctx.globalAlpha = 1;
+        FX.draw(ctx);
+      },
+      key(k) { if (k === 'Escape') KG.close(L); }
     };
     return L;
   };

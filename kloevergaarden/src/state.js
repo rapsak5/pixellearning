@@ -34,6 +34,7 @@
       prod: {}, prodX: {},
       port: {}, mest: {},   // V3.01: portioner og mestring i husene
       butik: { hylder: [], kasse: 0, solgt: 0 },
+      slagter: { hylder: [], kasse: 0, solgt: 0 }, bistader: 0,   // V3.18: slagterboden og de ekstra bistader
       ved: { log: now, hotel: now, honning: now },
       power: { regnsky: 0, kasse: 0, bog: 0 },
       afgr: KG.CROP_START.slice(),
@@ -69,7 +70,7 @@
     return { id: id, open: !!open, sownAt: 0, bloomAt: 0, endAt: 0, taget: 0 };
   }
   function newTree(id) { return { id: id, sort: null, plantet: 0, readyAt: 0, gen: 0, plage: 0, syg: false, doed: false, udtjent: false }; }
-  function newFlok() { return { n: 0, fedAt: 0, readyAt: 0, plage: 0, gemtTil: 0 }; }
+  function newFlok() { return { n: 0, fedAt: 0, readyAt: 0, plage: 0, gemtTil: 0, v: 0, pv: 0 }; }   // V3.18: v og pv, det flokken giver (0 som altid, 1 kød)
   /* fra start gemmes lidt såsæd af det, der kan sås igen (v0.13) */
   function newRes() { var r = {}; for (var k in KG.CROPS) if (KG.CROPS[k].saeg) r[k] = { saa: (KG.REGLER.resSaa || 0) * KG.CROPS[k].saeg, foder: 0 }; return r; }
   function newDyr() { var d = {}; for (var k in KG.DYR) d[k] = newFlok(); return d; }
@@ -148,6 +149,14 @@
         return h && typeof h === 'object' && CROPS[h.vare] && num(h.n, 0) > 0 ? { vare: h.vare, n: Math.floor(num(h.n, 0, 0, 99)), next: num(h.next, now) } : { vare: null, n: 0, next: 0 };
       });
     }
+    /* V3.18: slagterboden (som gårdbutikken) og de ekstra bistader */
+    if (o.slagter && typeof o.slagter === 'object') {
+      s.slagter.kasse = Math.floor(num(o.slagter.kasse, 0, 0, 9999999)); s.slagter.solgt = Math.floor(num(o.slagter.solgt, 0, 0, 99999999));
+      if (Array.isArray(o.slagter.hylder)) s.slagter.hylder = o.slagter.hylder.slice(0, 12).map(function (h) {
+        return h && typeof h === 'object' && CROPS[h.vare] && num(h.n, 0) > 0 ? { vare: h.vare, n: Math.floor(num(h.n, 0, 0, 99)), next: num(h.next, now) } : { vare: null, n: 0, next: 0 };
+      });
+    }
+    s.bistader = Math.floor(num(o.bistader, 0, 0, KG.BISTADER ? KG.BISTADER.max - 1 : 0));
     if (o.res && typeof o.res === 'object') for (var rk in o.res) {
       var rq = o.res[rk]; if (!CROPS[rk] || !rq || typeof rq !== 'object') continue;
       s.res[rk] = { saa: Math.floor(num(rq.saa, 0, 0, 99)), foder: Math.floor(num(rq.foder, 0, 0, 99)) };
@@ -199,6 +208,7 @@
     if (o.dyr && typeof o.dyr === 'object') for (var d in KG.DYR) {
       var f = o.dyr[d]; if (!f || typeof f !== 'object') continue;
       s.dyr[d].n = Math.floor(num(f.n, 0, 0, KG.DYR[d].max)); s.dyr[d].fedAt = num(f.fedAt, 0, 0); s.dyr[d].readyAt = num(f.readyAt, 0, 0); s.dyr[d].plage = f.plage ? 1 : 0; s.dyr[d].gemtTil = num(f.gemtTil, 0, 0);
+      if (KG.DYR[d].valg) { s.dyr[d].v = KG.DYR[d].valg[f.v | 0] ? f.v | 0 : 0; s.dyr[d].pv = KG.DYR[d].valg[f.pv | 0] ? f.pv | 0 : 0; }   // V3.18
     }
     if (o.ved && typeof o.ved === 'object') { s.ved.log = num(o.ved.log, now); s.ved.hotel = num(o.ved.hotel, now); s.ved.honning = num(o.ved.honning, now); }
     if (o.power && typeof o.power === 'object') for (var pw in s.power) s.power[pw] = Math.floor(num(o.power[pw], 0, 0, 999));
